@@ -70,6 +70,8 @@ The full tables are in the [agent memory leaderboard](/articles/agent-memory-lea
 - You run a server, or pay for Hindsight Cloud. The `retain` step calls an LLM, so every write costs model calls.
 - Recall returns more context by default. Set `max_tokens` lower if you need a smaller prompt. Mem0's measurement puts Hindsight at 23.9K tokens per retrieval on LongMemEval. That number comes from Mem0, not from Hindsight.
 
+Other options for LangMem users: [LangMem alternatives](/articles/langmem-alternatives/), with Mem0, Graphiti, Cognee and Hindsight side by side.
+
 ## Checked on 28 November 2026
 
 - LangMem: repository and README (read 2026-11-28). About 1,800 stars, last push 2026-11-16, not archived.

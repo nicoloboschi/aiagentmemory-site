@@ -67,6 +67,8 @@ The full tables are in the [agent memory leaderboard](/articles/agent-memory-lea
 - You run a server or pay for Hindsight Cloud. `retain` calls an LLM on every write.
 - Recall returns more context per retrieval by default. Set `max_tokens` lower if the prompt gets too large.
 
+Other options for MemOS users: [MemOS alternatives](/articles/memos-alternatives/), with Mem0, Cognee, Graphiti and Hindsight side by side.
+
 ## Checked on 28 November 2026
 
 - MemOS: repository and README (read 2026-11-28). About 12,500 stars, last push 2026-11-27, not archived.

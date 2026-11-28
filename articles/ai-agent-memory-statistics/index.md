@@ -214,6 +214,10 @@ Three facts that change how to read the table:
 
 Hindsight's README says research collaborators at Virginia Tech and The Washington Post reproduced its results. That's a reproduction by collaborators, not an independent audit. The Agent Memory Benchmark at agentmemorybenchmark.ai is also run by Vectorize. For a head-to-head with Mem0, see [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
+## Research projects
+
+Nine memory projects that come from papers or research labs, with stars, license and last push, are in the [agent memory research statistics](/articles/agent-memory-research-statistics/) page (collected 2026-11-28).
+
 ## Methodology
 
 **When.** All GitHub, PyPI and npm numbers were collected on 2026-10-20 between about 18:45 and 18:56 UTC by aiagentmemory.org. The November update was collected on 2026-11-17 with the same endpoints, through a script without a GitHub login. Four PyPI calls hit rate limits and were retried after a pause. Benchmark scores were copied from vendor pages on 2026-10-12 and not re-run.
