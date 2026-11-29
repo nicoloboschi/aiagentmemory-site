@@ -2,7 +2,7 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-11-20 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-11-29 · aiagentmemory.org
 
 
 **Claude Code memory** is two built-in systems. **CLAUDE.md files** hold instructions you write, and Claude Code loads them at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight.
@@ -173,11 +173,12 @@ ECC (Everything Claude Code, 294,084 GitHub stars on 1 November 2026) is a bigge
 
 ### Hindsight for Claude Code
 
-**[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed memory server from Vectorize. Its old Claude Code plugin is retired. Its replacement is the npm package `@vectorize-io/hindsight-coding-agents`, which covers Claude Code and about 20 other coding agents. Install it for Claude Code with `npx @vectorize-io/hindsight-coding-agents install claude-code` from your repo folder ([Hindsight Coding Agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents), read 2026-11-12). Instead of keeping a log of sessions, it extracts facts, times, entities and relations from what it retains, then merges related facts into **observations**: beliefs with supporting quotes that get refined as new sessions add evidence. Recall runs semantic, keyword, graph and time-range search in parallel and reranks the results. `reflect` reasons over many memories to answer questions like "why did we drop the Redis cache?"
+**[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed memory server from Vectorize. Its old Claude Code plugin is retired. Its replacement is the npm package `@vectorize-io/hindsight-coding-agents`, which covers Claude Code and 21 other coding agents. Install it for Claude Code with `npx @vectorize-io/hindsight-coding-agents install claude-code` from your repo folder ([Hindsight Coding Agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents), read 2026-11-12). Instead of keeping a log of sessions, it extracts facts, times, entities and relations from what it retains, then merges related facts into **observations**: beliefs with supporting quotes that get refined as new sessions add evidence. Recall runs semantic, keyword, graph and time-range search in parallel and reranks the results. `reflect` reasons over many memories to answer questions like "why did we drop the Redis cache?"
 
 Where it leads, by the numbers:
 
 - **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform. Those figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and all are vendor-run. Months of coding sessions are this kind of history.
+- **Fewer corrections, measured on Claude Code.** On sdebench (61 real repository tasks, 3 runs each, from the Hindsight Coding Agents page, read 2026-11-29), Claude Code's corrections per task fell from 0.85 to 0.36, and cost per task from $0.445 to $0.338. The solve rate did not move: 60 to 61 of 61 tasks either way. Vectorize published this on its own page, so it is not independent, and the tasks are ones a good agent can already do.
 - **Everything open source.** Graph and temporal recall, observations, mental models and `reflect` are all in the MIT server, with no paid tier needed.
 - **No extra API key.** It works with 25+ LLM providers, local Ollama included, or your existing Claude subscription.
 - **Shared memory.** It runs as a server (Docker, pip or Hindsight Cloud), so several machines and agents can use the same memory bank, which built-in auto memory can't do.

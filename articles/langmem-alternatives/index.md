@@ -75,6 +75,8 @@ Limits to check first:
 
 ## Which one to pick
 
+LangMem against Mem0 in detail, with each one's published numbers: [Mem0 vs LangMem](/articles/mem0-vs-langmem/).
+
 | If you need | Pick |
 |---|---|
 | Memory tools inside a LangGraph graph, saved to a store you run | LangMem |

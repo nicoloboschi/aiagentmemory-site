@@ -1,0 +1,88 @@
+# ChatGPT Memory vs Hindsight (November 2026): The App Memory and a Memory Server for Your Own Agent
+
+> ChatGPT memory (saved memories, chat history, memory summary) vs Hindsight, an open-source memory server for your own agent. What OpenAI's Memory FAQ says (read 2026-11-29), what Hindsight stores, the limits of each, and which one fits.
+
+Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-11-29 · aiagentmemory.org
+
+
+**Short answer:** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
+
+Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, via its text copy), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
+
+## What each one is
+
+| | ChatGPT memory | Hindsight |
+|---|---|---|
+| **What it is** | A feature of the ChatGPT app | An open-source memory server (MIT) |
+| **Who uses it** | You, in ChatGPT | Your own agent or app, through its API, MCP server or SDKs |
+| **Setup** | Turn it on in Settings, Personalization, Memory | Run a server (one `docker run` from the README) or sign up for Hindsight Cloud, then connect your agent |
+| **What it remembers from** | Past chats, saved memories, custom instructions, saved files, connected apps such as Gmail (depends on plan and region) | Whatever your agent sends it with `retain`: facts, experiences, observations, mental models |
+| **How it is read back** | ChatGPT chooses what is relevant to each reply | Your agent calls `recall` (semantic, keyword, graph and time search) or `reflect` (a reasoned answer) |
+| **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
+| **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
+| **Cost** | Part of ChatGPT; what you get depends on plan and region | Self-hosting is free; Cloud is usage-based; every retain and recall calls a model |
+
+## What OpenAI's help page says
+
+The Memory help page is clear on the points that matter for comparison:
+
+- **Scope.** ChatGPT decides which available information is relevant to each reply. Memory does not keep every detail from every conversation.
+- **Sources.** Memory can draw on past chats, saved memories, custom instructions, files in Library or Space, and connected apps.
+- **Control.** You can correct or delete a saved memory, mark a source as relevant or not, and turn off Reference chat history or Reference saved memories.
+- **Deletion.** Deleting a chat does not automatically delete the separate saved memory made from it. You have to delete the memory and the chat, and remove the information from other sources too. OpenAI may keep logs of deleted saved memories for up to 30 days.
+- **Temporary chats.** They do not create or update memories.
+- **Workspaces.** In ChatGPT for Healthcare and in ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default and is not covered by the BAA.
+
+The page does not describe an API that lets your own program read or write ChatGPT's memory. We found none, so the comparison treats ChatGPT memory as closed to your own code.
+
+## What Hindsight does that ChatGPT memory does not
+
+- **Your own agent.** Hindsight has Python, Node/TypeScript, Go and CLI clients, an MCP server, and an LLM wrapper (`pip install hindsight-litellm`). `wrap_openai()` and `wrap_anthropic()` recall before each call and retain after it, so an app that calls the OpenAI or Anthropic API gets memory without rewriting its calls.
+- **Your data.** The server is MIT-licensed and the full server is in the open-source release. You can run it with Docker or pip, on local models through Ollama, LM Studio or llama.cpp.
+- **Structure you can query.** Hindsight extracts facts, times, entities and relations, and builds observations and mental models. `reflect` answers a question by reasoning over the bank.
+- **Memory defense.** An opt-in scan checks each retained item against 45 secret and PII patterns and redacts or blocks a match before it is stored.
+
+## What ChatGPT memory does that Hindsight does not
+
+- **Zero setup.** It is already on in your ChatGPT account, with a memory summary you can read.
+- **Built-in sources.** It reads your past ChatGPT chats, files and connected apps without you wiring anything.
+- **Good for personal use.** Preferences, names and recurring tasks in ChatGPT just work.
+
+Hindsight is not a chat app. You build the agent that calls it, so it does not replace ChatGPT.
+
+## Limits to know
+
+- **ChatGPT memory:** no export or API to your own code in the help page; memory is decided by ChatGPT; deleting a chat is not enough to forget something.
+- **Hindsight:** you run the server or pay for Cloud; each write and read calls an LLM, which costs money; recall returns more context by default (set `max_tokens` lower if prompts grow); we found no benchmark that compares the two, so there is no accuracy number to set side by side.
+
+## Verdict
+
+- **Use ChatGPT memory** if you use ChatGPT yourself and want it to know your preferences.
+- **Use Hindsight** if you build an agent or app and need its memory in a store you control and readable by your code.
+- **Use both** if you chat in ChatGPT and your own agent should also remember the same work. The help page describes no export, so you would copy the facts you want shared into the Hindsight bank yourself.
+
+## Related
+
+- [How to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/): where the setting is and how to review it.
+- [Best chatbot for memory](/articles/best-chatbot-for-memory/): how the main chat apps compare.
+- [Hindsight AI memory](/articles/ai-memory-hindsight/): how Hindsight stores and recalls.
+
+
+## FAQ
+
+### Is ChatGPT memory the same as Hindsight?
+
+No. ChatGPT memory is built into the ChatGPT app. It remembers details from your chats and connected sources, and you review and delete it there. Hindsight is a memory server you run or buy, and your own agent calls it. It is for building an agent that keeps its own memory.
+
+### Can I use ChatGPT's memory in my own agent?
+
+OpenAI's Memory help page describes memory inside ChatGPT only. It does not describe an API that lets your own agent read or write it. To give your own agent memory, use a separate memory store such as Hindsight.
+
+### What are the limits of ChatGPT memory?
+
+Memory does not keep every detail from every chat, and ChatGPT decides what is relevant. Temporary chats do not create memories. Deleting a chat does not delete the saved memory made from it, so you must delete both. In ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default.
+
+### When should I use Hindsight instead of ChatGPT memory?
+
+When your own agent or app needs memory it controls: its own data store, its own model, and the option to self-host. Hindsight is MIT-licensed and the full server is in the open-source release. The cost is that you run it, or pay for Hindsight Cloud, and you pay for the model calls that retain and recall make.
+

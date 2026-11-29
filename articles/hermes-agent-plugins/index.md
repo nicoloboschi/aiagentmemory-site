@@ -223,6 +223,8 @@ None of these projects publishes a head-to-head benchmark inside Hermes, and the
 
 Of the providers above, Hindsight and Mem0 are the two with published head-to-head numbers. On Mem0's own comparison page (checked October 2026), Hindsight and Mem0 tie on LongMemEval (94.6 vs 94.4) and LoCoMo (92 vs 92.5). On the same page, Hindsight scores 73.9 vs Mem0's 64.1 on the BEAM 1M long-history test. On the same page, Hindsight scores 64.1 vs Mem0's 48.6 on BEAM 10M. All of these are vendor-run results, not independent audits.
 
+For a side-by-side with Hermes's built-in memory, including when the built-in files are enough, see [Hermes built-in memory vs Hindsight](/articles/hermes-memory-vs-hindsight/).
+
 What that means for a Hermes agent:
 
 - **Long-running agents.** A Hermes agent on Telegram or Discord can run for months. The BEAM 1M and 10M gaps are the data most relevant to that.

@@ -105,7 +105,7 @@ This is the cleanest way to keep, say, a work project from coloring personal cha
 
 ## ChatGPT memory vs memory you build yourself
 
-ChatGPT's memory is a feature of the ChatGPT app. If you build on OpenAI's developer tools, you design memory yourself; [memory in the OpenAI Agents SDK](/articles/openai-agents-sdk-memory/) covers that side. Open-source memory servers such as [Hindsight](https://github.com/vectorize-io/hindsight) give your own agent a store you can inspect and delete from, with an OpenAI Agents SDK integration; each write calls an LLM, so it costs more than a plain database. For why every chatbot still forgets things, even with memory on, see [why AI memory is so bad](/articles/why-is-ai-memory-so-bad/), and for Anthropic's version, [Claude's long-term memory](/articles/claude-ai-long-term-memory/).
+ChatGPT's memory is a feature of the ChatGPT app. For a side-by-side of ChatGPT memory and a memory server you run, see [ChatGPT memory vs Hindsight](/articles/chatgpt-memory-vs-hindsight/). If you build on OpenAI's developer tools, you design memory yourself; [memory in the OpenAI Agents SDK](/articles/openai-agents-sdk-memory/) covers that side. Open-source memory servers such as [Hindsight](https://github.com/vectorize-io/hindsight) give your own agent a store you can inspect and delete from, with an OpenAI Agents SDK integration; each write calls an LLM, so it costs more than a plain database. For why every chatbot still forgets things, even with memory on, see [why AI memory is so bad](/articles/why-is-ai-memory-so-bad/), and for Anthropic's version, [Claude's long-term memory](/articles/claude-ai-long-term-memory/).
 
 
 ## FAQ
