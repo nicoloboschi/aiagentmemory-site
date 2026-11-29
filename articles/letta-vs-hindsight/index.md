@@ -79,7 +79,7 @@ The full tables, with other systems, are in the [agent memory leaderboard](/arti
 
 **Can I use Letta's agents with Hindsight as the memory?** Nothing in the sources we read says so. Letta's memory is part of its own runtime.
 
-**Where do Mem0 and Zep fit?** Both are other memory options teams compare with Hindsight. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/), [Zep vs Hindsight](/articles/zep-vs-hindsight/) and [Letta alternatives](/articles/letta-alternatives/).
+**Where do Mem0 and Zep fit?** Both are other memory options teams compare with Hindsight. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/), [Zep vs Hindsight](/articles/zep-vs-hindsight/), [Zep vs Letta](/articles/zep-vs-letta/) and [Letta alternatives](/articles/letta-alternatives/).
 
 
 ## FAQ

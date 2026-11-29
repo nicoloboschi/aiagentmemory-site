@@ -85,7 +85,7 @@ Zep's token figures are its own measurement. Mem0's Hindsight figures are Mem0's
 
 **Can I use Zep and Hindsight together?** Nothing in the sources we read connects them. Each is a separate memory store with its own API.
 
-**Where does Mem0 fit?** Mem0 is the other memory option most teams compare with Zep. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) and [Zep alternatives](/articles/zep-alternatives/).
+**Where does Mem0 fit?** Mem0 is the other memory option most teams compare with Zep. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/), [Zep alternatives](/articles/zep-alternatives/) and [Zep vs Letta](/articles/zep-vs-letta/).
 
 
 ## FAQ

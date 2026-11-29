@@ -2,7 +2,7 @@
 
 > Procedural memory in AI agents and LLMs: weights, code, prompts and skill files, how Voyager, AWM, Memp and Claude's memory folder learn rules, and LangMem prompt optimization.
 
-Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-11-17 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-11-29 · aiagentmemory.org
 
 
 **Procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
@@ -29,6 +29,16 @@ The CoALA framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)) sp
 CoALA makes two points that still hold. First, procedural memory can't start empty: "procedural memory must be initialized by the designer." Second, writing to it is "significantly riskier than writing to episodic or semantic memory, as it can easily introduce bugs or allow an agent to subvert its designers' intentions."
 
 LangGraph's docs add a practical note: agents rarely change their weights or code, but "it is more common for agents to modify their own prompts."
+
+## How skill files load
+
+The open Agent Skills format, a folder with a `SKILL.md` file, sets out three stages (per the [Agent Skills specification](https://agentskills.io/specification), read 2026-11-29):
+
+- **Metadata, about 100 tokens:** the `name` and `description` fields load at startup for every skill. This is how the agent knows which skill exists.
+- **Instructions, under 5,000 tokens recommended:** the full `SKILL.md` body loads only when the skill is activated.
+- **Resources, as needed:** files in `scripts/`, `references/` or `assets/` load only when a task needs them. The spec advises keeping the main `SKILL.md` under 500 lines and moving detail into separate files.
+
+So a long procedure costs little until the task needs it. The trade-off: a skill the agent never activates is never used, so the `description` decides whether a stored procedure helps at all.
 
 ## How research agents learn procedures
 
