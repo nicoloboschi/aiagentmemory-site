@@ -118,6 +118,8 @@ The same loop, as four widely used tools build it, per their own docs:
 
 Sources: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) ("Your app decides which returned memories to include in the prompt"), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [memory docs](https://docs.letta.com/), Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight) or the agent itself (Letta).
 
+Cloud platforms now ship the same parts as a managed service. [Azure AI Foundry memory](/articles/azure-ai-foundry-long-term-memory/) is in public preview; Microsoft says you pay for the chat and embedding models the store uses, and its pages list no separate memory meter (Microsoft Learn, read 2026-11-29).
+
 ## Memory inside the model vs memory around it
 
 There are really two kinds of memory in an AI system, and only one of them is about you.
