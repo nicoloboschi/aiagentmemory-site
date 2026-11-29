@@ -48,7 +48,7 @@ LangMem's README has no benchmark numbers. So there is no published accuracy com
 
 ## Where Hindsight fits
 
-[Hindsight](https://github.com/vectorize-io/hindsight) is MIT-licensed, with the full server in the open-source release. It has an integration for LangGraph, and it works with 60+ other tools (see the [LangMem vs Hindsight](/articles/langmem-vs-hindsight/) page for the head-to-head). The published BEAM numbers are Hindsight's own: 73.9 at 1M and 64.1 at 10M, against Mem0's 64.1 and 48.6 on Mem0's comparison page. Those are vendor-run, so check them on your own data.
+[Hindsight](https://github.com/vectorize-io/hindsight) is MIT-licensed, with the full server in the open-source release. It has an integration for LangGraph, and it works with 60+ other tools (see the [LangMem vs Hindsight](/articles/langmem-vs-hindsight/) page for the head-to-head). Hindsight's BEAM figures are 73.9 at 1M tokens and 64.1 at 10M, as listed on Mem0's comparison page, which Mem0 wrote, so treat them as vendor-run. Mem0's own figures on the same test are 64.1 and 48.6. Check them on your own data before you rely on either.
 
 Hindsight's limits: it returns more context per retrieval by default, so set `max_tokens` lower; and it is a separate server to run or buy. If you want memory without a second service, LangMem's store-based approach is simpler.
 
