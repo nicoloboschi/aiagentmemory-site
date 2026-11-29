@@ -2,7 +2,7 @@
 
 > How to install Google's Gemini CLI with npm, Homebrew or npx, sign in, update it, and use GEMINI.md files for memory. Commands from the official README, read 2026-11-12, with the limits Hindsight has for Gemini CLI.
 
-Source: https://aiagentmemory.org/articles/gemini-cli-install/ · Updated 2026-11-12 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/gemini-cli-install/ · Updated 2026-11-29 · aiagentmemory.org
 
 
 **To install Gemini CLI, run one npm command.** Run `npm install -g @google/gemini-cli`, then run `gemini` in a project folder and sign in with Google. Gemini CLI is Google's open-source coding agent for the terminal.
@@ -59,9 +59,9 @@ Run `gemini --version` in a terminal. If the command is not found, open a new te
 2. **Workspace:** `GEMINI.md` files in your workspace folders and their parent folders.
 3. **Just in time:** when a tool touches a file, the `GEMINI.md` files in that folder and its parents, up to a trusted root.
 
-Use `/memory show` to print everything the CLI has loaded. Use `/memory reload` after you edit a file. The file name can be changed with the `context.fileName` key in `settings.json`, for example to read `AGENTS.md` too.
+Use `/memory show` to print everything the CLI has loaded. Use `/memory refresh` after you edit a file (the context page calls it reload; the commands reference says refresh). The file name can be changed with the `context.fileName` key in `settings.json`, for example to read `AGENTS.md` too.
 
-**Gemini CLI does not save notes from your chats on its own**, as far as these docs say. Anything it should remember next time goes into a GEMINI.md file that you edit.
+**Gemini CLI's memory tool can also write facts into these files.** The [memory tool docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/memory.md), read 2026-11-29, say it edits Markdown files when it finds a durable fact: project rules go in the repo's `GEMINI.md`, personal preferences in `~/.gemini/GEMINI.md`. You can also edit the files yourself. See [Gemini CLI memory](/articles/gemini-cli-memory/).
 
 ### Hindsight and Gemini CLI
 
@@ -88,5 +88,5 @@ Run gemini and sign in with Google (OAuth). You can also set GEMINI_API_KEY, or 
 
 ### How does Gemini CLI memory work?
 
-Gemini CLI reads GEMINI.md files that you write. It loads ~/.gemini/GEMINI.md for every project, plus GEMINI.md files in your workspace folders and their parents. The GEMINI.md docs describe no automatic memory from your chats. Use /memory show to see what is loaded and /memory reload after you edit a file.
+Gemini CLI reads GEMINI.md files. It loads ~/.gemini/GEMINI.md for every project, plus GEMINI.md files in your workspace folders and their parents. Its memory tool can also write durable facts into those files. Use /memory show to see what is loaded and /memory refresh after you edit a file.
 

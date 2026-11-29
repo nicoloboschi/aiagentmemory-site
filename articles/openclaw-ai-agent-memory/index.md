@@ -2,7 +2,7 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-11-24 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-11-29 · aiagentmemory.org
 
 
 **OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
@@ -116,6 +116,8 @@ OpenViking's own May 2026 benchmark post reports OpenClaw going from 24.20% on L
 Mem0 (`@mem0/openclaw-mem0` on [ClawHub](https://clawhub.ai/mem0/plugins/openclaw-mem0)) and Hindsight (`@vectorize-io/hindsight-openclaw`) replace file search with an extraction-based store. Like OpenViking, they add LLM calls per turn, so they're worth it mainly when the agent has months of history that daily notes and `MEMORY.md` no longer cover.
 
 For that months-of-history case, [Hindsight](https://github.com/vectorize-io/hindsight) has the strongest published numbers: on the long-history BEAM benchmark it leads Mem0 73.9 to 64.1 at 1M tokens and 64.1 to 48.6 at 10M, per [Mem0's own comparison](https://mem0.ai/compare/mem0-vs-hindsight) (vendor-run). It also does what dreaming does, in the background: related facts merge into evidence-backed **observations** that get refined rather than overwritten. Its plugin's setup wizard (`openclaw plugins install @vectorize-io/hindsight-openclaw`) offers Hindsight Cloud, your own server, or an embedded local daemon, which can run on Ollama to keep everything on the machine. The cost is more LLM calls on every write and more context per recall than Mem0. Memory also moves out of Markdown files you can read and edit into a database.
+
+For a side-by-side of the built-in files and the plugin, including what the plugin takes over from `memory_search`, see [OpenClaw built-in memory vs Hindsight](/articles/openclaw-memory-vs-hindsight/).
 
 **What changed in the OpenClaw plugin (Hindsight v1.2.0, 3 November 2026).** The plugin now gives OpenClaw the same three tools as the Hermes plugin, `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`, with the same names and parameters ([#5965](https://github.com/vectorize-io/hindsight/pull/5965)). A `memoryMode` setting picks `hybrid` (the default: automatic recall plus tools), `context` (automatic recall only) or `tools` (tools only). Seven knowledge-base tools were added, and deleting needs `allowKnowledgeDelete: true` ([#6004](https://github.com/vectorize-io/hindsight/pull/6004)). Cron, heartbeat and sub-agent sessions stay out of memory unless you set `skipOperationalSessions: false` ([#5963](https://github.com/vectorize-io/hindsight/pull/5963)). Source: the [Hindsight v1.2.0 release notes](https://github.com/vectorize-io/hindsight/releases/tag/v1.2.0), read 2026-11-05. The same release's retry change (failed saves re-sent up to 5 times, held in memory only) is in the Hermes plugin's notes; the OpenClaw plugin's retry behavior is not in them, so check it before you rely on it.
 
