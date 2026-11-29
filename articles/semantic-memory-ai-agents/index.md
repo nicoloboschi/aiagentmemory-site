@@ -2,7 +2,7 @@
 
 > What semantic memory is in AI agents: profiles vs collections, triples and graphs, extracting facts with LangMem, how Mem0, CrewAI, Graphiti and Hindsight handle a changed fact, and LongMemEval knowledge-update scores by system.
 
-Source: https://aiagentmemory.org/articles/semantic-memory-ai-agents/ · Updated 2026-11-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/semantic-memory-ai-agents/ · Updated 2026-11-29 · aiagentmemory.org
 
 
 **Semantic memory in AI agents** stores facts: who the user is, what they prefer, what's true about the domain, and how entities relate. Unlike episodic memory, a semantic fact isn't tied to the moment it was learned. The agent saves these facts outside the model and pulls the relevant ones into the prompt to ground and personalize its answers.
@@ -145,7 +145,7 @@ What the table shows:
 - **Updates are where systems differ most at the top.** Hindsight with Gemini-3 answered 94.9% of knowledge-update questions and Supermemory with Gemini-3 89.7%. On preferences, Hindsight's best was 86.7% with the open OSS-120B model.
 - **The answer model matters as much as the memory.** Hindsight goes from 84.6 to 94.9 on updates just by changing the model that reads the memories.
 
-Read it with three limits. The paper is by Hindsight's authors at Vectorize, so this is a vendor-run comparison, not an independent one. The question counts are small: on preferences one question is 3.3 points. And LongMemEval's judge counts an answer as correct if it gives the new value, even when it also repeats the old one, so the test doesn't punish a system for keeping stale facts around. Hindsight's [benchmarks site](https://benchmarks.hindsight.vectorize.io/) now reports 94.6 overall on LongMemEval S, newer than this table. The [LLM memory comparison](/articles/llm-memory-comparison/) collects other published results.
+Read it with these limits. The paper is by Hindsight's authors at Vectorize, so this is a vendor-run comparison, not an independent one. The paper says the Zep and Supermemory rows, and the GPT-4o full-context row, are copied from Supermemory's technical report and judged with its GPT-4o setup, while Hindsight's rows are judged with GPT-OSS-120B. So the columns are not a strict like-for-like comparison. The question counts are small: on preferences one question is 3.3 points. And LongMemEval's judge counts an answer as correct if it gives the new value, even when it also repeats the old one, so the test doesn't punish a system for keeping stale facts around. Hindsight's [benchmarks site](https://benchmarks.hindsight.vectorize.io/) now reports 94.6 overall on LongMemEval S, newer than this table. The [LLM memory comparison](/articles/llm-memory-comparison/) collects other published results.
 
 ## Retrieving semantic memory
 
