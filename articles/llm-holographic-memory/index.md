@@ -131,7 +131,7 @@ The other actions are `add`, `search`, `update`, `remove` and `list`. A second t
 
 Install it with `hermes plugins install holographic`, then enable it with `hermes memory setup` and pick "holographic", or `hermes config set memory.provider holographic`. Settings sit under `plugins.hermes-memory-store` in `config.yaml`: `db_path`, `auto_extract` (off by default), `default_trust` and `hrr_dim` (1,024 by default).
 
-Holographic no longer ships inside Hermes. As of October 15, 2026 the Hermes docs say it is maintained by itpartypattaya ([hermes-plugin-holographic](https://github.com/itpartypattaya/hermes-plugin-holographic)) and installed from the plugin catalog, with the same provider name, settings and database. Nous Research's interim copy (`NousResearch/hermes-plugin-holographic`) is archived. RetainDB and ByteRover, which also used to ship inside Hermes, are Hermes Labs plugins that the docs call not supported and likely not maintained.
+Holographic no longer ships inside Hermes. The Hermes docs (read 2026-11-29) say it is maintained by itpartypattaya ([hermes-plugin-holographic](https://github.com/itpartypattaya/hermes-plugin-holographic)) and installed from the plugin catalog, with the same provider name, settings and database. Nous Research's interim copy (`NousResearch/hermes-plugin-holographic`) is archived. RetainDB and ByteRover, which also used to ship inside Hermes, are Hermes Labs plugins that the docs call not supported and likely not maintained.
 
 ## Holographic memory vs vector and graph memory
 
