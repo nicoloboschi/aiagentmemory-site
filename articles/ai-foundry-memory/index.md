@@ -2,7 +2,7 @@
 
 > Is Azure AI Foundry memory free? It is in public preview (Oct 2026), billed through the chat and embedding models it uses. Memory store limits, scopes, TTL, regions and Python code.
 
-Source: https://aiagentmemory.org/articles/azure-ai-foundry-long-term-memory/ · Updated 2026-11-29 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/azure-ai-foundry-long-term-memory/ · Updated 2026-11-30 · aiagentmemory.org
 
 
 **Azure AI Foundry long-term memory** is a managed feature of Foundry Agent Service that lets an agent remember users across sessions. You create a **memory store**, attach the **memory search tool** to an agent, and the service extracts facts, preferences and summaries from conversations, merges duplicates, and retrieves the relevant ones in later chats. As of October 2026 it is in **public preview**.
@@ -150,7 +150,7 @@ From the how-to's troubleshooting table:
 
 ## Limits, regions and pricing
 
-**Quotas ([Microsoft Learn, agent memory](https://learn.microsoft.com/azure/ai-foundry/agents/concepts/agent-memory), October 2026):**
+**Quotas ([Microsoft Learn, agent memory](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory), read 2026-11-30):**
 
 - 100 scopes per memory store
 - 10,000 memories per scope
@@ -161,7 +161,7 @@ From the how-to's troubleshooting table:
 
 **Latest preview additions** (Microsoft Learn, agent memory overview, read 2026-11-29): create, read, update, list and delete for single memory items; store-level default TTL for new stores; and direct remember-or-forget commands. The same page says consolidation behaviour can change during the preview.
 
-**Regions:** 19 at the time of writing, including East US 2, West US, West US 2, West US 3, North Central US, Canada East, Brazil South, UK South, France Central, Sweden Central, Switzerland North, Norway East, Italy North, Japan East, Korea Central, Australia East, South India, South Africa North and UAE North.
+**Regions:** 15 on Microsoft's list read 2026-11-30: Australia East, Brazil South, Canada East, East US 2, France Central, Italy North, Japan East, Korea Central, North Central US, Norway East, South Africa North, South India, Sweden Central, Switzerland North and UAE North. The list changes during preview, so check it before you deploy.
 
 **Pricing:** Microsoft says memory pricing "can change during preview" and that you're billed for the chat and embedding model usage the store consumes. There's no separate memory meter listed. Check the [Foundry Agent Service pricing page](https://azure.microsoft.com/pricing/details/foundry-agent-service/) before you plan costs.
 
