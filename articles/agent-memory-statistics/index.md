@@ -216,7 +216,7 @@ Hindsight's README says research collaborators at Virginia Tech and The Washingt
 
 ## Research projects
 
-Nine memory projects that come from papers or research labs, with stars, license and last push, are in the [agent memory research statistics](/articles/agent-memory-research-statistics/) page (collected 2026-11-28).
+Nine memory projects that come from papers or research labs, with stars, license and last push, are in the [agent memory research statistics](/articles/agent-memory-research-statistics/) page (collected 2026-11-28). The libraries that turn memories into vectors, such as sentence-transformers and FastEmbed, are in the [embedding library statistics](/articles/embedding-library-statistics/) page (collected 2026-11-30).
 
 ## Methodology
 

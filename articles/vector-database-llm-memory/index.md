@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/vector-database-for-llm-memory/ · Up
 
 This page explains how vector memory works, what agent memory needs that plain RAG doesn't, and how the main options compare as of October 2026.
 
-For GitHub stars and monthly downloads of these databases, see [vector database statistics](/articles/vector-database-statistics/).
+For GitHub stars and monthly downloads of these databases, see [vector database statistics](/articles/vector-database-statistics/). For the libraries that create the vectors, see [embedding library statistics](/articles/embedding-library-statistics/).
 
 ## What is a vector database for LLM memory?
 
