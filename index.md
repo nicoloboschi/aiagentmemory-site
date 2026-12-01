@@ -21,6 +21,8 @@ Numbers we collected on a stated date, with the source for each:
 - [AI Agent Workflow Builder Statistics (November 2026)](/articles/agent-workflow-builder-statistics/)
 - [Agent Memory Leaderboard: Benchmarks and Scores](/articles/agent-memory-leaderboard/)
 
+Hindsight v1.3.0 (24 November 2026) added [knowledge banks](/articles/hindsight-knowledge-banks/) for documents, next to its memory banks.
+
 ## Which agent memory system should I use?
 
 **Short answer:** for agents with long histories, or if you want every feature open source and self-hosted, start with [Hindsight](https://github.com/vectorize-io/hindsight). If the lowest token cost per lookup or a compliance certificate matters most, look at Mem0. For one project's notes, plain files or a simple vector store are often enough.
@@ -133,6 +135,7 @@ All benchmark numbers on this site are vendor-reported, and each page says who r
 - [Hermes Agent 记忆：2,200 字符上限、记忆插件与故障排查](https://aiagentmemory.org/articles/hermes-agent-memory-zh/): Hermes Agent 用 MEMORY.md（2,200 字符）和 USER.md（1,375 字符）记住内容，每次会话开始时加载一次，并用 SQLite 搜索历史会话。说明它的 9 个外部记忆插件怎么选，以及 Hermes 为什么会忘事。
 - [Hermes Built-in Memory vs Hindsight (November 2026): When Built-in Is Enough](https://aiagentmemory.org/articles/hermes-memory-vs-hindsight/): Hermes built-in memory (MEMORY.md and USER.md, 2,200 and 1,375 characters) vs adding Hindsight as a Hermes plugin. Hermes docs and Hindsight docs read 2026-11-29, DolphinBench numbers from its paper, when the built-in files are enough.
 - [Hindsight AI Memory: How It Works and When to Use It](https://aiagentmemory.org/articles/ai-memory-hindsight/): Hindsight is an MIT-licensed agent memory server with retain, recall and reflect. How it works, its BEAM benchmark lead, its limits, and when to pick another tool.
+- [Hindsight Knowledge Banks: Documents Next to Agent Memory](https://aiagentmemory.org/articles/hindsight-knowledge-banks/): Hindsight knowledge banks store PDFs, files and media as written, with no LLM at ingest. Vectorize-run search and support-agent results, costs, and the limit.
 - [Hindsight Memlake vs Postgres, turbopuffer and LanceDB](https://aiagentmemory.org/articles/hindsight-memlake/): Hindsight Memlake vs pgvector, turbopuffer, LanceDB and Pinecone for agent memory: architecture, writes, cold start, licensing, Vectorize-run numbers, limits.
 - [Hindsight vs Supermemory: Agent Memory Compared (November 2026)](https://aiagentmemory.org/articles/hindsight-vs-supermemory/): Hindsight vs Supermemory compared (Nov 2026): open source and self-hosting, hosted prices, memory model, document RAG, benchmarks with their sources, limits, and which one fits your agent.
 - [Holographic Memory for AI Agents: HRR Explained](https://aiagentmemory.org/articles/holographic-memory-ai-agent/): What holographic memory means for AI agents: holographic reduced representations (HRR), how bind and unbind work, and the Hermes Agent holographic provider.

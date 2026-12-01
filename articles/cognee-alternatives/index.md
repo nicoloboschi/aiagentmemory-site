@@ -2,7 +2,7 @@
 
 > Cognee alternatives compared: Mem0, Graphiti, Zep, Letta, Hindsight, MemPalace and Supermemory. What each does, licenses, self-hosting and pricing, checked October 2026.
 
-Source: https://aiagentmemory.org/articles/cognee-alternatives/ · Updated 2026-11-02 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/cognee-alternatives/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Cognee alternatives** are other memory systems for AI agents: Mem0, Graphiti, Zep, Letta, Hindsight, MemPalace and Supermemory. People look for one when Cognee's knowledge-graph pipeline is more than they need for simple per-user memory, when they want temporal fact tracking in open source, or when they want the agent itself to manage memory. For that second reason, Graphiti and Hindsight both fit; Graphiti needs a graph database, while Hindsight runs its graph and temporal recall on Postgres, all in the MIT release.
@@ -106,7 +106,7 @@ In the background it consolidates facts into **observations**, beliefs that keep
 Two points matter for Cognee users. First, what Cognee licenses or reserves for Enterprise, a production Postgres graph and temporal memory, is in Hindsight's open-source server, along with consolidation, `reflect` and mental models. Second, it has published long-history results: on BEAM it scores 73.9 at 1M tokens and 64.1 at 10M, versus Mem0's 64.1 and 48.6, per [Mem0's own comparison](https://mem0.ai/compare/mem0-vs-hindsight) (vendor-run). It also ships native plugins for Claude Code, Codex, Cursor and Copilot, plus an MCP server per bank.
 
 - **Pick Hindsight** if your memory is mostly what an agent learns from interactions over time, histories run long, or you want graph and temporal memory self-hosted under MIT.
-- **Look elsewhere** if you need a graph over a large document and code corpus; Cognee is built for that. It has no Drive or Notion-style document connectors, every retain makes LLM calls, and the README says Hindsight "may be overkill" for simple workflow automations.
+- **Look elsewhere** if you need a graph over a large document and code corpus; Cognee is built for that. It has no Drive or Notion-style document connectors. Since v1.3.0 (24 Nov 2026) it does store documents in knowledge banks, searched without an LLM at ingest, but not as a graph. Every retain makes LLM calls, and the README says Hindsight "may be overkill" for simple workflow automations.
 
 ## MemPalace
 

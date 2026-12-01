@@ -2,7 +2,7 @@
 
 > RAG vs agent memory: what retrieval-augmented generation is, how long-term memory differs (writes, updates, time, per-user scope) and how to combine both.
 
-Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-10-23 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
@@ -169,6 +169,8 @@ This is the bare structure, and it runs as-is with chromadb. Three rules carry o
 3. **Label the sections in the prompt.** The model should know which text is policy and which is about the user.
 
 In production, `remember()` is where a memory system earns its keep: extracting facts with an LLM, merging duplicates, and handling changes. Frameworks such as Mem0, Zep, Letta, LangMem and [Hindsight](https://github.com/vectorize-io/hindsight) do that part. Most of them are memory only, so you keep your RAG store next to them: Hindsight has no Drive or Notion-style document connectors, and its writes cost an LLM call each. Supermemory is the main one that bundles document RAG and connectors with memory in one API. The merging step itself is covered in [memory consolidation in AI agents](/articles/memory-consolidation-ai-agents/). For the storage layer under both stores, see [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
+
+Hindsight now keeps documents too. Its knowledge banks (v1.3.0, 24 November 2026) store files as written, with no LLM at ingest, and a single reflect call can read a linked memory bank and knowledge bank together. In Vectorize's support-agent benchmark, that linked setup answered 85% of questions correctly, against 75% with everything in memory and 71% with everything in documents (Vectorize-run, one run per setup). See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## When to use RAG, memory, or both
 

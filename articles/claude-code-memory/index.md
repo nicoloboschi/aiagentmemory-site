@@ -2,7 +2,7 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-11-29 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Claude Code memory** is two built-in systems. **CLAUDE.md files** hold instructions you write, and Claude Code loads them at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight.
@@ -182,6 +182,8 @@ Where it leads, by the numbers:
 - **Everything open source.** Graph and temporal recall, observations, mental models and `reflect` are all in the MIT server, with no paid tier needed.
 - **No extra API key.** It works with 25+ LLM providers, local Ollama included, or your existing Claude subscription.
 - **Shared memory.** It runs as a server (Docker, pip or Hindsight Cloud), so several machines and agents can use the same memory bank, which built-in auto memory can't do.
+
+- **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Claude Code compacts a long session, the hooks bring the relevant memories back. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks stay fast when the server is slow or down. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 
 The limits: it returns more context per retrieval than Mem0 by default (about 4x, by Mem0's measurement), so set a lower `max_tokens` to keep each prompt small. Each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 

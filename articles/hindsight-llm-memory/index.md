@@ -2,7 +2,7 @@
 
 > Hindsight is an MIT-licensed agent memory server with retain, recall and reflect. How it works, its BEAM benchmark lead, its limits, and when to pick another tool.
 
-Source: https://aiagentmemory.org/articles/ai-memory-hindsight/ · Updated 2026-11-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Hindsight** is an open-source agent memory server from Vectorize, released under the MIT license with the full server included. It gives an AI agent three operations: **retain** (store and extract facts), **recall** (search memories) and **reflect** (reason over them to answer a question). It runs on PostgreSQL with pgvector, self-hosted or as the managed Hindsight Cloud.
@@ -135,6 +135,10 @@ Clients also exist for Node.js/TypeScript (`@vectorize-io/hindsight-client`) and
 | A coding session that moves to another repo | The new repo's bank got a copy of the whole conversation | Each turn is saved once, into the bank of the folder it happened in ([#6052](https://github.com/vectorize-io/hindsight/pull/6052)) |
 
 Two costs come with this. Reflect can now read up to 16,000 tokens of pages per search instead of at most one page under 4,000, so it may use more input tokens. And one chunk that can't be split now fails the whole document instead of saving part of it. The Hermes and OpenClaw plugin changes in the same release are covered on [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/#same-tools-in-both-agents-hindsight-v120).
+
+### What changed in v1.3.0 (November 2026)
+
+Hindsight v1.3.0 (24 November 2026) adds **knowledge banks**: a separate store for documents such as PDFs, Office files, spreadsheets, images and short audio or video clips. Documents are kept as written, and no LLM reads them when they are added, only an embedding model. A reflect call can read a linked memory bank and knowledge bank together. Vectorize's support-agent benchmark scored 85% with both linked, against 75% with everything in memory (Vectorize-run). A knowledge bank does not learn about people, so chats and user facts still belong in a memory bank. Details and limits are in [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Benchmarks: what the numbers say
 

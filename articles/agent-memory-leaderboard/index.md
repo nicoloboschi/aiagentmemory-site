@@ -2,7 +2,7 @@
 
 > Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
 
-Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-11-26 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 There is no official **agent memory leaderboard**. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
@@ -177,6 +177,16 @@ Both are covered in [LLM memory evaluation](/articles/llm-memory-evaluation/).
 - **The agent should reason over memory.** `reflect` answers questions that need thinking across many memories, not only lookup.
 
 Its limits on the same data: it returns more tokens per retrieval than Mem0 or Zep, writes cost more because retain and consolidation both call an LLM, and its README says it "may be overkill" for simple workflows. It also has no published compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. On LongMemEval and LoCoMo its self-reported lead over Mem0 and Zep is within a point or two, or behind. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) and the [Hindsight explainer](/articles/ai-memory-hindsight/); for every system's license and storage model, see the [LLM memory comparison](/articles/llm-memory-comparison/).
+
+## Document search: Hindsight knowledge banks (Vectorize-run)
+
+This is not a memory leaderboard. Vectorize reports these document-search results for its knowledge banks (v1.3.0, 24 November 2026), run in its own Agent Memory Benchmark harness. Other systems' scores are the ones they published.
+
+- LegalBench-RAG mini (776 questions over 714 contracts): Hindsight **87.2**, ranked first.
+- ATM-Bench (one person's photos, videos and emails): **93.1%** of the evidence in the top 10 results, which Vectorize says is above every entry on that leaderboard. Hindsight has not submitted there, so there is no official rank.
+- ViDoRe V3 (enterprise PDFs): Hindsight **second**, 1.5 points behind Mixedbread with its reranker.
+
+Full numbers and limits: [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## How to use a memory leaderboard to choose
 

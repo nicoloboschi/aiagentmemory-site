@@ -2,7 +2,7 @@
 
 > How OpenAI Codex memory works (0.167.0): AGENTS.md load order and 32 KiB limit, Codex memories (v2 by default for new users), default limits and models (gpt-6-luna extraction, gpt-6.1-terra consolidation), config keys, importing Claude Code memory, and adding Hindsight.
 
-Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-11-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Codex memory** is two built-in layers. **AGENTS.md files** hold instructions you write, and Codex loads them at the start of every run. **Codex memories**, off by default, turn useful context from past chats into local files under `~/.codex/memories_v2/` (older setups: `memories/`). For memory that is searchable, shared across agents or kept on a server, add a hook-based plugin such as Hindsight.
@@ -152,6 +152,7 @@ What it adds over Codex memories:
 - **Reasoned answers.** Before each prompt it runs a low-budget `reflect` by default, and the agent can call `hindsight_reflect` to answer "why did we drop Redis?" from many memories.
 - **Long-history data.** It reports LongMemEval 94.6 and BEAM 10M 64.1; Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. All of these are vendor-run numbers.
 - **Model freedom.** 25+ LLM providers, including local ones (Ollama, LM Studio, llama.cpp).
+- **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Codex compacts a long chat, the hooks bring the relevant memories back, so the agent does not lose them. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks also stay fast when the server is slow or down, with lower hook time limits. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 
 The limits: each retain calls an LLM, so writes cost more than Codex's built-in pass, and the local daemon needs `uv` and an LLM key. Recall injects context on every prompt; the default caps it at 2,000 tokens of observations, which you can lower. For a solo developer whose AGENTS.md already holds what matters, it's more than you need. Comparisons with Mem0 are in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 

@@ -2,7 +2,7 @@
 
 > Cognee vs Hindsight compared (Nov 2026): Apache 2.0 vs MIT, cloud prices, self-hosting limits, BEAM scores with who ran them, document connectors, and which one fits your agent.
 
-Source: https://aiagentmemory.org/articles/cognee-vs-hindsight/ · Updated 2026-11-27 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/cognee-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Short answer:** pick **Hindsight** if you want the whole memory server under MIT, a reasoning call (`reflect`) and a published BEAM 1M score. Pick **Cognee** if your agent needs to remember documents, code and business tools such as Slack, Notion, Linear and Google Drive, and you want a knowledge graph built from them.
@@ -18,7 +18,7 @@ The two solve different parts of the problem. Cognee starts from content and tur
 | Main calls | `retain`, `recall`, `reflect` | `remember`, `recall`, `improve`, `forget` |
 | Hosted price | Retain $10.00 per 1M tokens, recall $0.75 per 1M tokens, storage $0.25 per 1M tokens a month (first 30 days free) | Standard: $0 a month, with 100M tokens included, then $0.10 per 1M tokens. One workspace included, more at $5 each a month. Premium: $99 a month plus token usage. Enterprise is a fixed-scope BYOC engagement |
 | Self-hosting | Free, with no usage limits. One `docker run` with a built-in Postgres | Free. Docker image, Docker Compose, or source. Postgres-as-graph-store is a demo feature in its README |
-| Document and business connectors | None on its integration list | Slack, Notion, Linear and Google Drive on Cloud Standard (pricing page) |
+| Document and business connectors | No connectors on its integration list. Since v1.3.0 (24 Nov 2026) it stores files in knowledge banks, searched without an LLM at ingest | Slack, Notion, Linear and Google Drive on Cloud Standard (pricing page) |
 | Coding agents | One Coding Agents package for 22 CLI agents | Claude Code plugin, Codex setup guide, and an MCP server for Cursor, Cline and other MCP clients |
 
 The prices use different units. Cognee charges a flat rate per token its memory processes, and Hindsight charges per token for each operation. Price a test run with your own data before you choose.
@@ -71,7 +71,7 @@ Cognee's README and BEAM report give no context-size figure per retrieval. Hinds
 
 - It returns more context per retrieval by default. Set `max_tokens` lower to cut cost.
 - Writes cost more. Retain and consolidation both call an LLM.
-- It has no document connectors and is not a document platform.
+- It has no document connectors. Since v1.3.0 it stores PDFs and other files in knowledge banks, which Vectorize reports as strong on document search (Vectorize-run, not independent). Cognee still builds the deeper graph over a large document and code corpus. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 - It publishes no compliance certifications.
 
 **Cognee:**

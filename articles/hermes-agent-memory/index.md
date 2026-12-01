@@ -2,7 +2,7 @@
 
 > Hermes Agent remembers with MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its 9 memory providers and why Hermes forgets.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-11-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Hermes Agent memory** is two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
@@ -151,6 +151,8 @@ For a side-by-side of the built-in files alone against Hindsight, with the Dolph
 | In the Hermes Docker image the plugin couldn't find `uvx` | Found | [#6000](https://github.com/vectorize-io/hindsight/pull/6000) |
 
 The same release gives Hindsight's OpenClaw plugin the same three tools, so one bank works from both agents; see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/#same-tools-in-both-agents-hindsight-v120).
+
+Hindsight's Hermes plugin 2.0.0 (26 November 2026) adds per-chat settings keyed by platform, chat and thread, page tools, a date on every recalled memory, a mental model or page in the system prompt, a save before Hermes compresses the context, and a separate reflect budget. Three defaults changed: cron runs no longer auto-recall, kanban workers no longer write, and cloud mode needs an API key. Source: [Hermes plugin 2.0.0](https://hindsight.vectorize.io/blog/2026/11/26/hermes-plugin-2-0-0), Vectorize blog.
 
 ## What changed for memory in Hermes v0.23.0
 
