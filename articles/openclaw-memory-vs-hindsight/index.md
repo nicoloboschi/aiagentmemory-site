@@ -40,6 +40,8 @@ The built-in side is easy to inspect. The plugin side keeps history in a bank th
 - **Cloud data leaves your machine.** In cloud mode the memories live on Hindsight's service.
 - **No independent test in OpenClaw.** Hindsight's benchmarks are run by Vectorize, and the head-to-head numbers come from Mem0's comparison page. None of them test OpenClaw, so this page gives no scores.
 
+**Documents.** OpenClaw's built-in side keeps notes as Markdown files that the agent reads and searches. Since Hindsight v1.3.0 (24 November 2026), Hindsight can also keep PDFs and Office files in knowledge banks, stored as written and searched by meaning and keyword. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2). We did not check whether the OpenClaw plugin exposes knowledge banks yet; check its docs before you rely on it. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+
 ## When built-in is enough
 
 Use the built-in files alone when:

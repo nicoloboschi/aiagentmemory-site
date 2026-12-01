@@ -2,7 +2,7 @@
 
 > AI agent memory comes in four types: working, episodic, semantic and procedural (the CoALA split). The page also covers parametric vs external memory and how LangGraph, Letta and Mastra name them.
 
-Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-11-21 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 The **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it.
@@ -138,6 +138,8 @@ Every framework uses its own words. Checked against each project's docs on 8 Oct
 In CoALA terms, it's a working-memory compression scheme that produces something between episodic notes and semantic facts. The idea is close to Generative Agents' reflection step and to the background ("subconscious") memory formation that LangMem describes.
 
 Hindsight's **observations** solve a related problem differently. Instead of replacing the message log, it keeps the raw facts and consolidates them in the background into beliefs with supporting quotes and a proof count, refined as new evidence arrives. It costs an LLM call per write, but the original evidence stays searchable. Details in [Hindsight AI memory](/articles/ai-memory-hindsight/).
+
+Hindsight also has **knowledge banks** (v1.3.0, 24 November 2026). They hold documents such as PDFs as written and search them by meaning and keyword, with no LLM reading them at ingest. They are not a memory type: a knowledge bank does not learn about people, so the agent's own memories stay in a memory bank. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## How to choose which memory types your agent needs
 

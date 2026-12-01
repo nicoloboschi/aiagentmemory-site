@@ -15,6 +15,8 @@ So every ranking has an owner, and every score depends on the answer model, judg
 
 The difference matters. A **same-harness leaderboard** runs every system with the same answer model, judge and prompts, so rows can be compared, but the harness owner chose how to configure each competitor. A **collected leaderboard** copies published numbers, so each row was run under different settings and rows can't be compared directly. Most pages mix both. For how the benchmarks work and how to run one yourself, see the [LLM memory evaluation guide](/articles/llm-memory-evaluation/).
 
+For how popular each benchmark's repository is (stars, last push, license), see [memory benchmark statistics](/articles/memory-benchmark-statistics/).
+
 ## Where to find agent memory leaderboards
 
 | Leaderboard | Run by | How the numbers are made | What it covers |
