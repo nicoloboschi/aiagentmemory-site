@@ -2,12 +2,12 @@
 
 > Is Azure AI Foundry memory free? It is in public preview (Oct 2026), billed through the chat and embedding models it uses. Memory store limits, scopes, TTL, regions and Python code.
 
-Source: https://aiagentmemory.org/articles/azure-ai-foundry-long-term-memory/ · Updated 2026-11-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/azure-ai-foundry-long-term-memory/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Azure AI Foundry long-term memory** is a managed feature of Foundry Agent Service that lets an agent remember users across sessions. You create a **memory store**, attach the **memory search tool** to an agent, and the service extracts facts, preferences and summaries from conversations, merges duplicates, and retrieves the relevant ones in later chats. As of October 2026 it is in **public preview**.
 
-Microsoft has since renamed the product family to **Microsoft Foundry**, so current docs say "Memory in Foundry Agent Service." Older posts call it Azure AI Foundry memory or Azure AI Agent Service memory. They mean the same feature. Everything below comes from the [Microsoft Learn memory overview](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory) and the [how-to guide](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/memory-usage) (updated 21 October 2026), checked on 30 October 2026.
+Microsoft has since renamed the product family to **Microsoft Foundry**, so current docs say "Memory in Foundry Agent Service." Older posts call it Azure AI Foundry memory or Azure AI Agent Service memory. They mean the same feature. Everything below comes from the [Microsoft Learn memory overview](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory) and the [how-to guide](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/memory-usage) (its page date is 6 October 2026, and Microsoft's last change stamp on it is 24 November 2026), and the overview (page date 2 June 2026, last change stamp 30 November 2026). Checked on 1 December 2026.
 
 **Quick answers:** memory works from Python, C#, JavaScript, Java and REST; it's still a preview with no separate price; one store holds 100 scopes (usually one per user) of up to 10,000 memories each; new memories show up after about five minutes of silence unless you force an update.
 
@@ -121,7 +121,7 @@ When a user says "remember that my seat is aisle" or "forget my seat," the memor
 
 ## SDK support by language
 
-The how-to (last updated 6 October 2026) adds a table of which operations it shows for each SDK. A dash means the guide has no example for that language yet; Microsoft says it "doesn't indicate whether the SDK supports the operation."
+The how-to (page date 6 October 2026) adds a table of which operations it shows for each SDK. A dash means the guide has no example for that language yet; Microsoft says it "doesn't indicate whether the SDK supports the operation."
 
 | Operation | Python | C# | JavaScript | Java | REST |
 |---|---|---|---|---|---|
@@ -157,7 +157,7 @@ From the how-to's troubleshooting table:
 - 1,000 search requests per minute
 - 1,000 update requests per minute
 
-**Other limits:** memory needs compatible Azure OpenAI chat and embedding deployments. Virtual network integration isn't supported for memory stores. Procedural memory and default TTL are set at creation; changing them later may need a new store, depending on API version. A TTL of `0` means memories never expire.
+**Other limits:** the how-to's REST examples use API version `2025-11-15-preview`. Memory needs compatible Azure OpenAI chat and embedding deployments. Virtual network integration isn't supported for memory stores. Procedural memory and default TTL are set at creation; changing them later may need a new store, depending on API version. A TTL of `0` means memories never expire.
 
 **Latest preview additions** (Microsoft Learn, agent memory overview, read 2026-11-29): create, read, update, list and delete for single memory items; store-level default TTL for new stores; and direct remember-or-forget commands. The same page says consolidation behaviour can change during the preview.
 
@@ -203,5 +203,5 @@ Per Microsoft Learn, a memory store holds up to 100 scopes, each scope up to 10,
 
 ### Which languages can use Foundry Agent Service memory?
 
-Microsoft's how-to (last updated 6 October 2026) shows memory with the Python, C#, JavaScript and Java SDKs and the REST API. All five can create stores, attach memory to a prompt agent, and update and search memories; the guide has no C# example yet for remember-or-forget commands or single-item operations.
+Microsoft's how-to (page date 6 October 2026) shows memory with the Python, C#, JavaScript and Java SDKs and the REST API. All five can create stores, attach memory to a prompt agent, and update and search memories; the guide has no C# example yet for remember-or-forget commands or single-item operations.
 

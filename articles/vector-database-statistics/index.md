@@ -1,13 +1,13 @@
-# Vector Database Statistics (November 2026)
+# Vector Database Statistics (December 2026)
 
-> GitHub stars, forks, licenses and monthly npm and PyPI downloads for 8 vector databases: Milvus, FAISS, Qdrant, Chroma, pgvector, Weaviate, LanceDB and Pinecone. Collected 2026-11-21.
+> GitHub stars, forks, licenses and monthly npm and PyPI downloads for 8 vector databases: Milvus, FAISS, Qdrant, Chroma, pgvector, Weaviate, LanceDB and Pinecone. Collected 2026-12-01.
 
-Source: https://aiagentmemory.org/articles/vector-database-statistics/ · Updated 2026-11-21 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/vector-database-statistics/ · Updated 2026-12-01 · aiagentmemory.org
 
 
-On 2026-11-21, Milvus had the most GitHub stars of the 8 vector databases we checked: 46,711. The pgvector Python package had the most PyPI downloads: 43,629,382 in the last month. Pinecone's npm package had the most npm downloads: 4,830,781. Downloads count installs of a client package, not servers running in production.
+On 2026-12-01, Milvus had the most GitHub stars of the 8 vector databases we checked: 46,771. The pgvector Python package had the most PyPI downloads: 43,018,675 in the last month. Pinecone's npm package had the most npm downloads: 4,491,091. Downloads count installs of a client package, not servers running in production.
 
-These numbers were pulled by aiagentmemory.org on 2026-11-21 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. For how these databases fit into agent memory, read [best in-memory vector databases](/articles/best-in-memory-vector-database/) and [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
+These numbers were pulled by aiagentmemory.org on 2026-12-01 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. For how these databases fit into agent memory, read [best in-memory vector databases](/articles/best-in-memory-vector-database/) and [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
 
 ## What is a vector database?
 
@@ -15,18 +15,18 @@ A vector database stores numbers that stand for the meaning of text, called embe
 
 ## Vector database GitHub and package statistics
 
-Collected 2026-11-21 07:33 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month).
+Collected 2026-12-01 04:27 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month).
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Milvus | milvus-io/milvus | 46,711 | 4,342 | 2019-09-16 | 2026-11-21 | Apache-2.0 | 3,609,687 | 973,839 |
-| 2 | FAISS | facebookresearch/faiss | 41,840 | 4,658 | 2017-02-07 | 2026-11-20 | MIT | 12,819,715 | - |
-| 3 | Qdrant | qdrant/qdrant | 35,652 | 2,833 | 2020-05-30 | 2026-11-20 | Apache-2.0 | 16,124,922 | 4,124,925 |
-| 4 | Chroma | chroma-core/chroma | 29,721 | 2,612 | 2022-10-05 | 2026-11-20 | Apache-2.0 | 8,584,496 | 1,277,244 |
-| 5 | pgvector | pgvector/pgvector | 23,758 | 1,402 | 2021-04-20 | 2026-11-20 | NOASSERTION | 43,629,382 | 4,516,155 |
-| 6 | Weaviate | weaviate/weaviate | 16,959 | 1,440 | 2016-03-30 | 2026-11-20 | NOASSERTION | 5,120,088 | 2,144,213 |
-| 7 | LanceDB | lancedb/lancedb | 11,957 | 1,174 | 2023-02-28 | 2026-11-21 | Apache-2.0 | 6,930,155 | 2,589,651 |
-| 8 | Pinecone | pinecone-io/python-sdk | 456 | 140 | 2021-09-16 | 2026-11-03 | Apache-2.0 | 4,580,641 | 4,830,781 |
+| 1 | Milvus | milvus-io/milvus | 46,771 | 4,351 | 2019-09-16 | 2026-12-01 | Apache-2.0 | 3,350,559 | 1,006,414 |
+| 2 | FAISS | facebookresearch/faiss | 41,989 | 4,689 | 2017-02-07 | 2026-12-01 | MIT | 12,834,488 | - |
+| 3 | Qdrant | qdrant/qdrant | 35,809 | 2,861 | 2020-05-30 | 2026-12-01 | Apache-2.0 | 16,723,447 | 3,896,936 |
+| 4 | Chroma | chroma-core/chroma | 29,810 | 2,635 | 2022-10-05 | 2026-11-28 | Apache-2.0 | 7,886,014 | 1,207,585 |
+| 5 | pgvector | pgvector/pgvector | 23,885 | 1,421 | 2021-04-20 | 2026-11-30 | NOASSERTION | 43,018,675 | 4,311,515 |
+| 6 | Weaviate | weaviate/weaviate | 16,973 | 1,442 | 2016-03-30 | 2026-12-01 | NOASSERTION | 5,286,868 | 1,881,299 |
+| 7 | LanceDB | lancedb/lancedb | 12,008 | 1,202 | 2023-02-28 | 2026-12-01 | Apache-2.0 | 5,982,358 | 2,141,418 |
+| 8 | Pinecone | pinecone-io/python-sdk | 457 | 143 | 2021-09-16 | 2026-11-03 | Apache-2.0 | 4,516,312 | 4,491,091 |
 
 "NOASSERTION" means GitHub did not detect a license, so check the LICENSE file. Pinecone's row is its open-source Python SDK repository, and its download counts are for the SDK packages. They do not measure the Pinecone service.
 
@@ -35,7 +35,7 @@ Collected 2026-11-21 07:33 UTC from the GitHub REST API, pypistats.org (last mon
 - **Stars:** Milvus leads, then FAISS and Qdrant. FAISS is a search library with no server, so its stars do not mean a database. Chroma has 29,721.
 - **Client downloads:** pgvector's Python package had 43,629,382, and Qdrant's Python client had 16,124,922. Pinecone's npm package had 4,830,781, the most npm downloads in the table.
 - **Smallest:** LanceDB has 11,957 stars. Pinecone's SDK repository has 456 stars.
-- **Recent activity:** Milvus and LanceDB were last pushed on 2026-11-21. Pinecone's SDK was last pushed on 2026-11-03, the oldest push in the table.
+- **Recent activity:** Milvus, LanceDB and FAISS were last pushed on 2026-12-01. Pinecone's SDK was last pushed on 2026-11-03, the oldest push in the table.
 
 ## Where Hindsight fits
 
@@ -49,7 +49,7 @@ Limits to know:
 
 ## Frequently asked questions
 
-**What is the most popular vector database?** By GitHub stars on 2026-11-21, Milvus had 46,711, FAISS had 41,840 and Qdrant had 35,652. Stars show interest, not production use.
+**What is the most popular vector database?** By GitHub stars on 2026-12-01, Milvus had 46,771, FAISS had 41,989 and Qdrant had 35,809. Stars show interest, not production use.
 
 **Which vector database has the most downloads?** The pgvector Python package had 43,629,382 PyPI downloads in the last month, the most in the table. Qdrant's Python client had 16,124,922. These are client packages, so they count installs.
 
@@ -57,7 +57,7 @@ Limits to know:
 
 ## Methodology
 
-**When.** Collected on 2026-11-21 at 07:33 UTC by aiagentmemory.org. The table is the output of `repo_stats.py`, a script in the site's repository that calls the APIs below and prints a Markdown table. No number was typed by hand.
+**When.** Collected on 2026-12-01 at 04:27 UTC by aiagentmemory.org. The table is the output of `repo_stats.py`, a script in the site's repository that calls the APIs below and prints a Markdown table. No number was typed by hand.
 
 **Which APIs.**
 
@@ -80,14 +80,18 @@ Limits to know:
 
 **Not counted.** Downloads from other tools that depend on these packages, and stars gained in the last 30 days.
 
-**Next refresh.** 2026-12-01, with the same script and table. The change since today will be added as a dated section.
+**Next refresh.** 2026-12-15, with the same script and table.
+
+## December 2026 update
+
+Compared with the 2026-11-21 collection, the order by stars did not change. Milvus gained about 60 stars, FAISS about 150, Qdrant about 160 and Chroma about 90. The pgvector Python package's monthly downloads fell from 43.6 million to 43.0 million (about 1%). Download counts move with CI runs, so treat that as flat. The 2026-11-21 numbers are in the git history of this page.
 
 
 ## FAQ
 
 ### What is the most popular vector database?
 
-By GitHub stars on 2026-11-21, Milvus had the most at 46,711, then FAISS at 41,840 and Qdrant at 35,652. Stars show interest, not production use. Milvus is the largest by stars, but FAISS is a library, not a server.
+By GitHub stars on 2026-12-01, Milvus had the most at 46,771, then FAISS at 41,989 and Qdrant at 35,809. Stars show interest, not production use. Milvus is the largest by stars, but FAISS is a library, not a server.
 
 ### Which vector database has the most downloads?
 

@@ -1,13 +1,13 @@
-# AI Agent Framework Statistics (November 2026)
+# AI Agent Framework Statistics (December 2026)
 
-> GitHub stars, forks and monthly PyPI and npm downloads for 15 AI agent framework repositories, including LangChain, LangGraph, CrewAI, LlamaIndex, Pydantic AI and the Claude and OpenAI agent SDKs. Collected 2026-11-21.
+> GitHub stars, forks and monthly PyPI and npm downloads for 15 AI agent framework repositories, including LangChain, LangGraph, CrewAI, LlamaIndex, Pydantic AI and the Claude and OpenAI agent SDKs. Collected 2026-12-01.
 
-Source: https://aiagentmemory.org/articles/ai-agent-framework-statistics/ · Updated 2026-11-21 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-framework-statistics/ · Updated 2026-12-01 · aiagentmemory.org
 
 
-On 2026-11-21, LangChain's Python repository had the most GitHub stars of the 15 repositories we checked: 149,999. Its Python package also had the most PyPI downloads: 156,992,126 in the last month. The Claude Agent SDK's TypeScript package had the most npm downloads: 80,627,825. Download counts show installs, not how many agents run in production.
+On 2026-12-01, LangChain's Python repository had the most GitHub stars of the 15 repositories we checked: 150,213. Its Python package also had the most PyPI downloads: 155,913,074 in the last month. The Claude Agent SDK's TypeScript package had the most npm downloads: 80,523,238. Download counts show installs, not how many agents run in production.
 
-These numbers were pulled by aiagentmemory.org on 2026-11-21 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. For how each framework handles memory, read [AI agent framework comparison](/articles/ai-agent-framework-comparison/).
+These numbers were pulled by aiagentmemory.org on 2026-12-01 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. For how each framework handles memory, read [AI agent framework comparison](/articles/ai-agent-framework-comparison/).
 
 ## What is an agent framework?
 
@@ -15,25 +15,25 @@ An agent framework is a library that helps you build an AI agent. It gives you a
 
 ## AI agent framework GitHub and package statistics
 
-Collected 2026-11-21 14:03 UTC. Sorted by stars. "Last push" is the last commit date on the default branch. Python and JavaScript versions of the same project are separate rows, because they are separate repositories with separate packages.
+Collected 2026-12-01 04:27 UTC. Sorted by stars. "Last push" is the last commit date on the default branch. Python and JavaScript versions of the same project are separate rows, because they are separate repositories with separate packages.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | LangChain (Python) | langchain-ai/langchain | 149,999 | 25,150 | 2022-10-17 | 2026-11-21 | MIT | 156,992,126 | - |
-| 2 | AutoGen (AgentChat) | microsoft/autogen | 61,956 | 9,407 | 2023-08-18 | 2026-11-12 | CC-BY-4.0 | 434,849 | - |
-| 3 | CrewAI | crewAIInc/crewAI | 61,144 | 9,232 | 2023-10-27 | 2026-11-21 | MIT | 2,559,771 | - |
-| 4 | LlamaIndex (Python) | run-llama/llama_index | 52,973 | 8,607 | 2022-11-02 | 2026-11-20 | MIT | 1,775,914 | - |
-| 5 | LangGraph (Python) | langchain-ai/langgraph | 45,225 | 7,807 | 2023-08-09 | 2026-11-20 | MIT | 61,332,797 | - |
-| 6 | Agno | agno-agi/agno | 43,253 | 6,318 | 2022-05-04 | 2026-11-20 | Apache-2.0 | 2,404,437 | - |
-| 7 | OpenAI Agents SDK (Python) | openai/openai-agents-python | 30,796 | 5,088 | 2025-03-11 | 2026-11-21 | MIT | 20,389,356 | - |
-| 8 | Mastra | mastra-ai/mastra | 29,720 | 3,127 | 2024-08-06 | 2026-11-21 | NOASSERTION | - | 5,474,927 |
-| 9 | Pydantic AI | pydantic/pydantic-ai | 21,326 | 3,230 | 2024-06-21 | 2026-11-21 | MIT | 6,953,309 | - |
-| 10 | LangChain.js | langchain-ai/langchainjs | 18,354 | 3,491 | 2023-02-06 | 2026-11-20 | MIT | - | 17,888,196 |
-| 11 | Claude Agent SDK (Python) | anthropics/claude-agent-sdk-python | 8,608 | 1,450 | 2025-06-11 | 2026-11-20 | MIT | 38,467,022 | - |
-| 12 | OpenAI Agents SDK (JS) | openai/openai-agents-js | 4,031 | 1,024 | 2025-05-31 | 2026-11-20 | MIT | - | 10,463,927 |
-| 13 | LangGraph.js | langchain-ai/langgraphjs | 3,422 | 645 | 2024-01-09 | 2026-11-20 | MIT | - | 21,655,950 |
-| 14 | LlamaIndex.TS | run-llama/LlamaIndexTS | 3,079 | 521 | 2023-06-13 | 2026-03-11 | MIT | - | 790,361 |
-| 15 | Claude Agent SDK (TypeScript) | anthropics/claude-agent-sdk-typescript | 1,894 | 253 | 2025-09-27 | 2026-11-20 | none | - | 80,627,825 |
+| 1 | LangChain (Python) | langchain-ai/langchain | 150,213 | 25,215 | 2022-10-17 | 2026-12-01 | MIT | 155,913,074 | - |
+| 2 | AutoGen (AgentChat) | microsoft/autogen | 61,962 | 9,434 | 2023-08-18 | 2026-11-12 | CC-BY-4.0 | 422,578 | - |
+| 3 | CrewAI | crewAIInc/crewAI | 61,396 | 9,341 | 2023-10-27 | 2026-12-01 | MIT | 2,487,015 | - |
+| 4 | LlamaIndex (Python) | run-llama/llama_index | 53,086 | 8,682 | 2022-11-02 | 2026-12-01 | MIT | 1,709,200 | - |
+| 5 | LangGraph (Python) | langchain-ai/langgraph | 45,631 | 7,905 | 2023-08-09 | 2026-11-30 | MIT | 60,407,101 | - |
+| 6 | Agno | agno-agi/agno | 43,347 | 6,366 | 2022-05-04 | 2026-12-01 | Apache-2.0 | 2,565,480 | - |
+| 7 | OpenAI Agents SDK (Python) | openai/openai-agents-python | 30,960 | 5,150 | 2025-03-11 | 2026-12-01 | MIT | 19,744,637 | - |
+| 8 | Mastra | mastra-ai/mastra | 29,929 | 3,164 | 2024-08-06 | 2026-12-01 | NOASSERTION | - | 5,148,148 |
+| 9 | Pydantic AI | pydantic/pydantic-ai | 21,476 | 3,334 | 2024-06-21 | 2026-12-01 | MIT | 6,679,690 | - |
+| 10 | LangChain.js | langchain-ai/langchainjs | 18,379 | 3,507 | 2023-02-06 | 2026-12-01 | MIT | - | 16,474,166 |
+| 11 | Claude Agent SDK (Python) | anthropics/claude-agent-sdk-python | 8,677 | 1,476 | 2025-06-11 | 2026-11-30 | MIT | 39,899,843 | - |
+| 12 | OpenAI Agents SDK (JS) | openai/openai-agents-js | 4,049 | 1,031 | 2025-05-31 | 2026-12-01 | MIT | - | 9,714,221 |
+| 13 | LangGraph.js | langchain-ai/langgraphjs | 3,436 | 654 | 2024-01-09 | 2026-11-30 | MIT | - | 20,329,709 |
+| 14 | LlamaIndex.TS | run-llama/LlamaIndexTS | 3,080 | 521 | 2023-06-13 | 2026-03-11 | MIT | - | 751,593 |
+| 15 | Claude Agent SDK (TypeScript) | anthropics/claude-agent-sdk-typescript | 1,915 | 259 | 2025-09-27 | 2026-11-30 | none | - | 80,523,238 |
 
 "NOASSERTION" means GitHub did not detect a license. "none" means GitHub found no license file. Check the license file in the repository before you use the code.
 
@@ -58,7 +58,7 @@ Limits to know:
 
 **Which AI agent framework has the most downloads?** Of the 15 repositories here, LangChain (Python) had the most PyPI downloads: 156,992,126 in the last month. The Claude Agent SDK (TypeScript) had the most npm downloads: 80,627,825. Downloads count installs, and many projects install these packages as dependencies, so they do not show how many agents run in production.
 
-**Which AI agent framework has the most GitHub stars?** LangChain's Python repository had 149,999 stars on 2026-11-21. CrewAI had 61,144, AutoGen 61,956 and LlamaIndex 52,973. Stars show interest, not quality or production use.
+**Which AI agent framework has the most GitHub stars?** LangChain's Python repository had 150,213 stars on 2026-12-01. CrewAI had 61,396, AutoGen 61,962 and LlamaIndex 53,086. Stars show interest, not quality or production use.
 
 **Is AutoGen still maintained?** Its README says AutoGen is in maintenance mode and is moving to archived. It accepts only bug fixes, security patches and documentation, and the authors advise against production use. The README points contributors to Microsoft Agent Framework instead. The AutoGen row above shows the numbers, not a recommendation.
 
@@ -66,7 +66,7 @@ Limits to know:
 
 ## Methodology
 
-**When.** Collected on 2026-11-21 at 14:03 UTC by aiagentmemory.org. The table is the output of `repo_stats.py`, a script in the site's repository that calls the APIs below and prints a Markdown table. No number was typed by hand. The project list is in the site's repository as `stats-lists/ai-agent-frameworks.tsv`.
+**When.** Collected on 2026-12-01 at 04:27 UTC by aiagentmemory.org. The table is the output of `repo_stats.py`, a script in the site's repository that calls the APIs below and prints a Markdown table. No number was typed by hand. The project list is in the site's repository as `stats-lists/ai-agent-frameworks.tsv`.
 
 **Which APIs.**
 
@@ -84,7 +84,11 @@ Limits to know:
 
 **Not counted.** Stars gained in the last 30 days. Downloads from other tools that depend on a package, which are most of the installs. Packages that are not the main one for a project.
 
-**Next refresh.** 2026-12-01, with the same script and table. The change since today will be added as a dated section.
+**Next refresh.** 2026-12-15, with the same script and table.
+
+## December 2026 update
+
+Compared with the 2026-11-21 collection, the order by stars did not change. LangChain's Python repository gained about 210 stars, CrewAI about 250 and LlamaIndex about 110. LangChain's Python package had about 0.7% fewer monthly PyPI downloads (155.9 million, down from 157.0 million). Download counts move with CI runs, so treat that as flat. The 2026-11-21 numbers are in the git history of this page.
 
 
 ## FAQ
@@ -95,7 +99,7 @@ Of the 15 repositories on this page, LangChain (Python) had the most PyPI downlo
 
 ### Which AI agent framework has the most GitHub stars?
 
-LangChain's Python repository had the most GitHub stars on 2026-11-21: 149,999. CrewAI had 61,144, AutoGen 61,956 and LlamaIndex 52,973. Stars show interest, not quality or production use.
+LangChain's Python repository had the most GitHub stars on 2026-12-01: 150,213. CrewAI had 61,396, AutoGen 61,962 and LlamaIndex 53,086. Stars show interest, not quality or production use.
 
 ### Is AutoGen still maintained?
 
