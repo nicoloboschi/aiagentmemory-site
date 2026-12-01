@@ -2,7 +2,7 @@
 
 > MemOS vs Hindsight compared (Nov 2026): Apache-2.0 memory OS vs MIT memory server, self-hosting needs (Neo4j, Qdrant or Postgres), agent plugins, benchmarks with who ran them, limits, and which one fits.
 
-Source: https://aiagentmemory.org/articles/memos-vs-hindsight/ · Updated 2026-11-28 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memos-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Short answer:** pick **MemOS** if you want an Apache 2.0 memory system with a graph and a local SQLite plugin for Hermes Agent or OpenClaw, and you are fine running Neo4j and Qdrant for the server. Pick **Hindsight** if you want one MIT server that you can run on Postgres alone, or use as a hosted API, and you want the published BEAM 1M and 10M scores.
@@ -54,6 +54,8 @@ The full tables are in the [agent memory leaderboard](/articles/agent-memory-lea
 - You want one memory shared across coding agents: one bank per repo, shared by every agent.
 - You want the `reflect` operation, observations and mental models.
 - You care most about BEAM at long histories. Hindsight publishes 64.1 at 10M, and MemOS publishes 56.75 in its own README.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Limits to check first
 

@@ -2,7 +2,7 @@
 
 > Graphiti vs Hindsight compared (Nov 2026): Apache 2.0 framework vs MIT memory server, the graph database and LLM you must supply, the reference MCP server limits, benchmarks with who ran them, and which one fits your agent.
 
-Source: https://aiagentmemory.org/articles/graphiti-vs-hindsight/ · Updated 2026-11-27 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/graphiti-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Short answer:** pick **Hindsight** if you want a finished memory server under MIT that you can run with one Docker command, with no graph database to run beside it. Pick **Graphiti** if you are building a temporal knowledge graph into your own system and you want to control the graph database, the prompts and the service yourself.
@@ -49,6 +49,8 @@ Read these with care:
 - **You want no graph database to run.** Hindsight keeps everything on Postgres. Graphiti's ingestion and search both depend on the graph database you choose.
 - **You want open source all the way.** The full Hindsight server is MIT. Graphiti is Apache 2.0 and open, but its managed product, Zep Cloud, is not open source.
 - **You need coding-agent or framework integrations.** Hindsight lists one Coding Agents package for 22 CLI agents (Claude Code, Codex CLI, Cursor, Copilot and more), 60+ integrations and an MCP server. Graphiti's reference MCP server is shown running with Neo4j, and it has no authentication.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Limits to know
 

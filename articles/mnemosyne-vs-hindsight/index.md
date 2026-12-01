@@ -2,7 +2,7 @@
 
 > Mnemosyne vs Hindsight (Oct 2026): what Mnemosyne AI memory is, SQLite vs Postgres, recall, Hermes and MCP setup, BEAM scores from Mnemosyne's own README, and which fits.
 
-Source: https://aiagentmemory.org/articles/mnemosyne-vs-hindsight/ · Updated 2026-10-20 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mnemosyne-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Mnemosyne vs Hindsight** is a choice between a small local library and a full memory server. Mnemosyne is one `pip install` and one SQLite file, built first for Hermes Agent, and runs on a Raspberry Pi. Hindsight runs as a server on PostgreSQL, searches four ways at once, and consolidates facts into observations it can reason over with `reflect`.
@@ -87,6 +87,8 @@ Both are Hermes Agent memory providers, and Hermes runs only one external provid
 - **Hindsight** installs from the Hermes plugin catalog with `hermes plugins install hindsight` (the old `hindsight-hermes` pip plugin is deprecated).
 
 For a Hermes user on a small VPS who wants nothing extra running, Mnemosyne is the lighter fit. For a Hermes agent that should build up beliefs over months and answer "why" questions with `reflect`, Hindsight is the stronger one by the published data.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Which should you choose?
 

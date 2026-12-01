@@ -2,7 +2,7 @@
 
 > What Letta (formerly MemGPT) does now, why teams look for Letta alternatives, and how Mem0, Zep, Graphiti, Cognee, LangMem, Hindsight and Supermemory compare.
 
-Source: https://aiagentmemory.org/articles/letta-alternatives/ · Updated 2026-11-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-alternatives/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Letta alternatives** are memory systems you can use instead of Letta (formerly MemGPT) to give agents long-term memory. The main ones are Mem0, Zep, Graphiti, Cognee, LangMem, Hindsight and Supermemory. Most teams switch because they want a memory layer for their own agent, while Letta is now a full agent runtime that owns the loop.
@@ -96,6 +96,8 @@ It runs on Postgres with pgvector (or an embedded Postgres) via Docker, pip or H
 ### Supermemory
 
 **Supermemory** is a memory and context API that extracts facts from conversations, keeps user profiles, handles updates and contradictions, and combines memory with document RAG and connectors (Google Drive, Notion, Gmail and others). It's available as a hosted API, with a local server for self-hosting and plugins for coding agents. Its self-hosting docs explain what the local version includes compared with Enterprise.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## How to choose a Letta alternative
 

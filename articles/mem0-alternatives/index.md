@@ -2,7 +2,7 @@
 
 > Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Oct 2026).
 
-Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-10-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Mem0 alternatives** are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing.
@@ -115,6 +115,8 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 
 - **Pick LangMem** if you're already on LangGraph and want memory without a new service.
 - **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was in October 2025, so check activity before you depend on it.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## How to choose a Mem0 alternative
 

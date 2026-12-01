@@ -2,7 +2,7 @@
 
 > MemOS alternatives compared (Nov 2026): Mem0, Cognee, Graphiti and Hindsight. Licenses, what each needs to run (Neo4j, Qdrant, Postgres), install, benchmarks with who ran them, and limits.
 
-Source: https://aiagentmemory.org/articles/memos-alternatives/ · Updated 2026-11-28 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memos-alternatives/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **MemOS alternatives** are other memory systems that give an AI agent facts to remember across sessions. Four strong picks are **Mem0**, **Cognee**, **Graphiti** and **Hindsight**. MemOS is a "Memory Operating System" that stores memory as a graph, supports knowledge-base "cubes," and runs as a Docker stack with Neo4j and Qdrant. The usual reasons to look for an alternative are that the Docker stack is more than you want to run, or that you want a memory service that is easier to call from any framework.
@@ -66,6 +66,8 @@ Limits to check first:
 - You run a server, or pay for Hindsight Cloud.
 - Every `retain` calls an LLM, so writes cost model calls.
 - Recall returns more context by default. Set `max_tokens` lower if the prompt must stay small.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Which one to pick
 

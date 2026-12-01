@@ -2,7 +2,7 @@
 
 > Letta vs Hindsight compared (Nov 2026): an agent runtime vs a memory server, open source licenses, prices, how each stores memory, benchmarks with their sources, limits, and which one fits.
 
-Source: https://aiagentmemory.org/articles/letta-vs-hindsight/ · Updated 2026-11-26 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Short answer:** pick **Letta** if you want a complete agent to run: its own memory, tools, terminal and chat channels, ready to use. Pick **Hindsight** if you already have an agent, framework or coding tool, and you want a memory server to plug into it.
@@ -58,6 +58,8 @@ The full tables, with other systems, are in the [agent memory leaderboard](/arti
 - You want the memory server open source and under your control, with no usage limits when self-hosted.
 - Your histories are long. Hindsight has a published lead over Mem0 on BEAM 1M and 10M. We found no BEAM score for Letta.
 - You want `reflect` to answer questions that need reasoning across many memories.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Limits to weigh
 

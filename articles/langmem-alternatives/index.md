@@ -2,7 +2,7 @@
 
 > LangMem alternatives compared (Nov 2026): Mem0, Graphiti, Cognee and Hindsight. Licenses, storage, install, benchmark sources with who ran them, and limits for each.
 
-Source: https://aiagentmemory.org/articles/langmem-alternatives/ · Updated 2026-11-28 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/langmem-alternatives/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **LangMem alternatives** are other memory tools that give an AI agent facts to remember across chats. Four strong picks are **Mem0**, **Graphiti**, **Cognee** and **Hindsight**. LangMem is a Python library that runs inside a LangGraph app and saves to a LangGraph store. Most of the alternatives run as their own service or library, so they do not depend on LangGraph's store.
@@ -72,6 +72,8 @@ Limits to check first:
 - You run a server, or pay for Hindsight Cloud. Its pricing page lists usage fees for retain, recall and reflect.
 - Every `retain` calls an LLM, so writes cost model calls.
 - Recall returns more context by default. Set `max_tokens` lower if the prompt must stay small.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Which one to pick
 

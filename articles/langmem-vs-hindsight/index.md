@@ -2,7 +2,7 @@
 
 > LangMem vs Hindsight compared (Nov 2026): LangGraph store vs standalone memory server, licenses, how memory is written and recalled, published benchmarks with their sources, limits, and which one fits your agent.
 
-Source: https://aiagentmemory.org/articles/langmem-vs-hindsight/ · Updated 2026-11-28 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/langmem-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Short answer:** pick **LangMem** if your agent already runs on LangGraph and you want memory tools inside that graph, saved to a LangGraph store you run. Pick **Hindsight** if you want memory as its own server, shared by several agents or frameworks, with published benchmark scores and a `reflect` operation.
@@ -56,6 +56,8 @@ The full tables are in the [agent memory leaderboard](/articles/agent-memory-lea
 - You want memory kept outside the agent code, with its own API and an audit history.
 - You want the `reflect` operation or mental models, which LangMem's README does not describe.
 - You want published benchmark scores, even though they are vendor-run.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Limits to check first
 

@@ -2,7 +2,7 @@
 
 > Honcho vs Hindsight compared (Nov 2026): AGPL vs MIT, self-hosting, prices, DolphinBench cost and latency, vendor benchmarks with their sources, and the limits of each.
 
-Source: https://aiagentmemory.org/articles/honcho-vs-hindsight/ · Updated 2026-11-27 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/honcho-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Short answer:** pick **Hindsight** if you want the whole memory server under MIT, or if your histories are long and you want its published BEAM results. Pick **Honcho** if you want memory that models each user, agent or group as a peer, or if median answer speed matters more to you than cost. In the one head-to-head run we found, the two were close on accuracy, Hindsight was cheaper, and Honcho was faster than Hindsight.
@@ -74,6 +74,8 @@ What this shows: Hindsight is 1.0 point ahead of Honcho on accuracy and about 41
 - You want to ask about a whole group or project, not only one user's memory. Honcho's model covers users, agents, groups, projects and ideas.
 - Your agent is on Hermes, OpenClaw, Pi or Cursor, where Honcho has a plugin.
 - Answer speed matters more than cost. Honcho was faster than Hindsight at the median in DolphinBench, and Mem0 was faster than both.
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Limits to weigh
 

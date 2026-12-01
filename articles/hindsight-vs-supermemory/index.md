@@ -2,7 +2,7 @@
 
 > Hindsight vs Supermemory compared (Nov 2026): open source and self-hosting, hosted prices, memory model, document RAG, benchmarks with their sources, limits, and which one fits your agent.
 
-Source: https://aiagentmemory.org/articles/hindsight-vs-supermemory/ · Updated 2026-11-26 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hindsight-vs-supermemory/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Short answer:** pick **Hindsight** if you want the whole memory server open source and self-hosted, or long histories with a published lead on BEAM. Pick **Supermemory** if you want memory, document search and Google Drive or Gmail connectors behind one hosted API, and you do not want to run infrastructure.
@@ -62,6 +62,8 @@ These numbers are not like for like. Supermemory's 720 is a retrieval figure, an
 - You want a hosted service and no infrastructure to run.
 - You are building a small local prototype. Its free binary is limited to 10,000 stored documents.
 - You need SOC 2, HIPAA or GDPR terms. Supermemory's pricing page lists them, and Hindsight publishes none.
+
+**Documents.** Supermemory bundles document RAG and connectors with memory. Since v1.3.0 (24 November 2026) Hindsight also keeps documents, in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2). It still has no Drive, Notion or Slack connectors. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## Limits to weigh
 

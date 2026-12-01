@@ -2,7 +2,7 @@
 
 > Supermemory alternatives compared (Oct 2026): Hindsight, Mem0, Zep, Graphiti, Letta, Cognee, Honcho. Licenses, self-hosting, memory models, benchmarks, pricing.
 
-Source: https://aiagentmemory.org/articles/supermemory-alternatives/ · Updated 2026-10-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/supermemory-alternatives/ · Updated 2026-12-01 · aiagentmemory.org
 
 
 **Supermemory alternatives** are other memory layers for AI agents: Hindsight, Mem0, Zep, Graphiti, Letta, Cognee and Honcho. People usually look for one when they need **fully open-source, self-run infrastructure** (Supermemory's local server is a closed-source binary), want memory without bundled RAG and connectors, or need a different memory model such as a temporal graph or an agent that manages its own memory.
@@ -108,6 +108,8 @@ See Cognee alternatives.
 - **Look elsewhere** if AGPL is a problem for your distribution model, or you need document RAG.
 
 More in [Honcho LLM memory](/articles/honcho-llm-memory/).
+
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. It still has no document connectors, so keep Supermemory if you need Drive or Notion. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## How to choose a Supermemory alternative
 
