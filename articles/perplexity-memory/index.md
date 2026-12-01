@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/perplexity-memory/ · Updated 2026-11
 
 **Perplexity Memory is a store of details that Perplexity keeps between your chats and uses to shape future answers.** You can view, delete and switch it off in Settings → Memory. Perplexity's help center says it may keep a log of cleared memories for up to 30 days.
 
-The facts below come from Perplexity's help center article "Memory" (read November 30, 2026, via the copy at [perplexity-help-center.pages.dev/en/articles/10968016-memory](https://perplexity-help-center.pages.dev/en/articles/10968016-memory)). Perplexity changes its settings menus often, so check the screen in your own account.
+The facts below come from Perplexity's help center article "Memory" ([perplexity.ai/help-center/en/articles/10968016-memory](https://www.perplexity.ai/help-center/en/articles/10968016-memory), read December 1, 2026). Perplexity changes its settings menus often, so check the screen in your own account.
 
 ## What is Perplexity Memory?
 
