@@ -2,7 +2,7 @@
 
 > Procedural memory in AI agents and LLMs: weights, code, prompts and skill files, how Voyager, AWM, Memp and Claude's memory folder learn rules, and LangMem prompt optimization.
 
-Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-11-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-02 · aiagentmemory.org
 
 
 **Procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
@@ -82,6 +82,8 @@ Most shipped agents store procedural memory as plain text files that people and 
 - **Agent Skills.** The [Agent Skills](https://agentskills.io/) format, first developed by Anthropic and released as an open standard, packages "procedural knowledge" as folders with a `SKILL.md` file. Agents load skills by **progressive disclosure**: only each skill's name and description at startup, the full instructions when a task matches, and bundled files only when needed. Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot and Letta are among the listed clients.
 - **Self-editing agents.** Letta's docs describe agents that "learn skills, rewrite their own system prompts," with background "dreaming" subagents that consolidate lessons into memory.
 - **Memory servers with standing answers.** [Hindsight](https://github.com/vectorize-io/hindsight) keeps **mental models**: answers to questions you define (for example "how does this team want PRs reviewed?") that it keeps up to date from new memories in the background. Reading one is a database read, with no retrieval or LLM call. The difference from a skill file is that nobody edits it by hand, so review what it says before you let it steer the agent.
+
+- **Memory banks mounted as folders.** On 1 December 2026, Strands Stash added Hindsight as a plugin source. It mounts a memory bank as a folder: `pages/` holds knowledge pages that Hindsight keeps current, and `memories/` holds observations grouped by topic. Claude Code, Codex or Kiro can read them with `ls`, `cat` and `grep` ([Hindsight blog, 1 December 2026](https://hindsight.vectorize.io/blog/2026/12/01/strands-stash)). Hindsight writes these files itself, so the review rule above applies.
 
 Progressive disclosure matters for scale. A system prompt holds every rule on every call. A skill library can hold hundreds of procedures while spending only a line of context on each one until it's needed.
 

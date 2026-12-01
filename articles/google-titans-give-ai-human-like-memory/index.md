@@ -15,7 +15,7 @@ This page covers how facts end up in weights, how much a model can hold, how to 
 
 The term was popularized by the RAG paper ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)). It described models that "combine pre-trained parametric and non-parametric memory": a seq2seq model as the parametric part and a dense vector index of Wikipedia as the non-parametric part. The paper's motivation still applies. Models store facts in their parameters, but "providing provenance for their decisions and updating their world knowledge remain open research problems."
 
-In the CoALA agent framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)), LLM weights are the agent's **implicit procedural memory**: the stochastic "production system" that does the reasoning. Everything else an agent remembers lives outside.
+In the CoALA agent framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)), LLM weights are the agent's **implicit procedural memory**: the stochastic "production system" that does the reasoning. Everything else an agent remembers lives outside. The explicit kind, such as skills, workflows and rule files, is covered in [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
 
 ## How LLMs store knowledge in weights
 

@@ -1,8 +1,8 @@
 # Claude Code Release Notes: Memory and Context Changes (2026)
 
-> Claude Code releases 2.1.311 to 2.1.333 (Oct 26 to Nov 30, 2026) and the changes to CLAUDE.md, MEMORY.md, compaction, transcripts and /context. Updated with each release.
+> Claude Code releases 2.1.311 to 2.1.334 (Oct 26 to Dec 1, 2026) and the changes to CLAUDE.md, MEMORY.md, compaction, transcripts and /context. Updated with each release.
 
-Source: https://aiagentmemory.org/articles/claude-code-release-notes-memory/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-release-notes-memory/ · Updated 2026-12-02 · aiagentmemory.org
 
 
 ## What are the Claude Code release notes for memory?
@@ -10,12 +10,13 @@ Source: https://aiagentmemory.org/articles/claude-code-release-notes-memory/ · 
 Claude Code's memory is made of files (CLAUDE.md, MEMORY.md, rules) plus compaction, which shortens a long
 conversation when it nears the context limit. This page tracks the release notes that change how those parts
 behave. It covers the 11 newest GitHub releases, read on 2026-11-13, and skips releases that touch no memory
-or context behavior. Read again on 2026-12-01 for v2.1.333.
+or context behavior. Read again on 2026-12-02 for v2.1.334.
 
 ## Memory-related changes by version
 
 | Version | Date | Change that matters for memory |
 |---|---|---|
+| 2.1.334 | 2026-12-01 | Fixed `/compact` and auto-compact sometimes keeping the model's draft notes in front of the conversation summary. Fixed `/context` counting the compact buffer as used space when auto-compact is off. Fixed `/memory` naming `~/.claude/CLAUDE.md` when `CLAUDE_CONFIG_DIR` points elsewhere. Fixed needless auto-compaction after a response hit the output limit. Changed auto-compact's automatic setting to about 400K on most current 1M models; it is rolling out and is on now only for third-party providers or with telemetry off. |
 | 2.1.333 | 2026-11-30 | No memory change in the notes. Added REVIEW.md support to `/code-review`: local reviews follow the root REVIEW.md on the default branch. Other items are about plugins (mods), the PowerShell parser, gateway errors and self-hosted runners. |
 | 2.1.332 | 2026-11-25 | Fixed CLAUDE.md and rules files being sent to the model a second time, in most cases, after a session moves into a worktree under `.claude/worktrees` or is resumed there. Fixed compaction failing when a summary ran past the output limit: after three cut-off replies, the last try asks for a shorter summary. Fixed turns ending in "Prompt is too long" after repeated auto-compaction failures. |
 | 2.1.331 | 2026-11-23 | Fixed `/compact` and auto-compact sometimes losing part of the summary when it quoted certain XML tags. Fixed Stop hooks that read the transcript missing the last reply in Claude Desktop; SubagentStop hooks now wait for it too. |
