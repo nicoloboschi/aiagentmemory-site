@@ -2,7 +2,7 @@
 
 > GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 29 Nov 2026, with what the Hermes docs say about each.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-11-29 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-02 · aiagentmemory.org
 
 
 **Short answer:** on 29 November 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best.
@@ -84,7 +84,7 @@ Mem0 has the most GitHub stars (69,610) and the most PyPI downloads (2.26 millio
 
 ### Which Hermes memory providers did we leave out of the table, and why?
 
-RetainDB and ByteRover. Both are Hermes Labs plugins, and the repository that holds them (NousResearch/hermes-labs-plugins) also holds other plugins, so its star count does not belong to either provider. Mnemosyne is a catalog provider that Hermes does not ship, so we did not measure it either.
+RetainDB and ByteRover. Both are Hermes Labs plugins, and the repository that holds them (NousResearch/hermes-labs-plugins) also holds other plugins, so its star count does not belong to either provider. Hermes v0.23.6 (2 December 2026) removed the byterover and retaindb folders from its repo, and its release notes say both providers are removed; the Hermes docs read the same day still list them as catalog plugins. Mnemosyne is a catalog provider that Hermes does not ship, so we did not measure it either.
 
 ### Does the Hermes documentation recommend a memory provider?
 
