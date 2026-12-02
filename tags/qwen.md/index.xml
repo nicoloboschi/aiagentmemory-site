@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>QWEN.md on Agent Memory: AI Memory Systems Explained</title><link>https://aiagentmemory.org/tags/qwen.md/</link><description>Recent content in QWEN.md on Agent Memory: AI Memory Systems Explained</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://aiagentmemory.org/tags/qwen.md/index.xml" rel="self" type="application/rss+xml"/><item><title>Qwen Code Memory: QWEN.md, Auto-Memory and Hindsight</title><link>https://aiagentmemory.org/articles/qwen-code-memory/</link><pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/qwen-code-memory/</guid><description>&lt;h2 id="what-is-qwen-code-memory"&gt;What is Qwen Code memory?&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Qwen Code keeps knowledge across sessions in three places: instruction files you write, notes it writes
+itself, and an optional search tool for outside memory.&lt;/strong&gt; Each session starts with an empty context window,
+so these files are how facts reach the next session. The Qwen Code memory docs
+(qwenlm.github.io/qwen-code-docs, read 2 December 2026) describe all three.&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Layer&lt;/th&gt;
+ &lt;th&gt;Who writes it&lt;/th&gt;
+ &lt;th&gt;Loaded&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;QWEN.md&lt;/td&gt;
+ &lt;td&gt;You or your team&lt;/td&gt;
+ &lt;td&gt;Every session&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Auto-memory&lt;/td&gt;
+ &lt;td&gt;Qwen, from what you tell it&lt;/td&gt;
+ &lt;td&gt;Every session, as a MEMORY.md index by default&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;context_search&lt;/code&gt; tool&lt;/td&gt;
+ &lt;td&gt;Mem0 or a local index&lt;/td&gt;
+ &lt;td&gt;Only when the model calls it&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="where-qwenmd-goes"&gt;Where QWEN.md goes&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;File&lt;/th&gt;
+ &lt;th&gt;Applies to&lt;/th&gt;
+ &lt;th&gt;Shared?&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;~/.qwen/QWEN.md&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;You, in all your projects&lt;/td&gt;
+ &lt;td&gt;No&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;QWEN.md&lt;/code&gt; in the project root&lt;/td&gt;
+ &lt;td&gt;The whole team&lt;/td&gt;
+ &lt;td&gt;Yes, commit it&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;.qwen/QWEN.local.md&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;You, in this project only&lt;/td&gt;
+ &lt;td&gt;No, keep it out of git&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Qwen loads all of them that exist. It loads &lt;code&gt;.qwen/QWEN.local.md&lt;/code&gt; after the shared project file, so
+your local rules can add to the team&amp;rsquo;s. If the repo already has an &lt;code&gt;AGENTS.md&lt;/code&gt; for other AI tools, Qwen
+reads that too, so you do not need to copy the rules.&lt;/p&gt;</description></item></channel></rss>

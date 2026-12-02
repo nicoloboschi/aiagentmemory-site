@@ -1,4 +1,69 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Coding Agents on Agent Memory: AI Memory Systems Explained</title><link>https://aiagentmemory.org/tags/coding-agents/</link><description>Recent content in Coding Agents on Agent Memory: AI Memory Systems Explained</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://aiagentmemory.org/tags/coding-agents/index.xml" rel="self" type="application/rss+xml"/><item><title>Gemini CLI Memory: GEMINI.md, /memory and the Memory Tool (2026)</title><link>https://aiagentmemory.org/articles/gemini-cli-memory/</link><pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/gemini-cli-memory/</guid><description>&lt;p&gt;&lt;strong&gt;Short answer:&lt;/strong&gt; Gemini CLI remembers in plain Markdown. You write standing rules into &lt;code&gt;GEMINI.md&lt;/code&gt; files, and the agent can save facts to them itself. Everything in those files is sent with each prompt. Use it for instructions and short facts. The docs we read describe no store for search across past sessions, and &lt;a href="https://github.com/vectorize-io/hindsight"&gt;Hindsight&lt;/a&gt; is not an installer target for it, so any link is a manual MCP setup we have not tested.&lt;/p&gt;</description></item><item><title>Coding Agent Memory Statistics (November 2026)</title><link>https://aiagentmemory.org/articles/coding-agent-memory-statistics/</link><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/coding-agent-memory-statistics/</guid><description>&lt;p&gt;On 2026-11-27, Everything Claude Code had the most GitHub stars of the 10 tools we checked (311,306). It is a wider agent setup, so its stars are not only for memory. Among the memory tools, claude-mem had the most stars (119,992), then Mem0 (69,514) and Hindsight (63,702). These coding agent memory statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-11-27 at 00:36 UTC. We did not run any of these tools ourselves.&lt;/p&gt;</description></item><item><title>AI Coding Agent Pricing: Claude Code, Codex, GitHub Copilot Plans and Prices (November 2026)</title><link>https://aiagentmemory.org/articles/ai-coding-agent-pricing/</link><pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/ai-coding-agent-pricing/</guid><description>&lt;h1 id="ai-coding-agent-pricing-claude-code-codex-and-github-copilot-november-2026"&gt;AI Coding Agent Pricing: Claude Code, Codex and GitHub Copilot (November 2026)&lt;/h1&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Coding Agents on Agent Memory: AI Memory Systems Explained</title><link>https://aiagentmemory.org/tags/coding-agents/</link><description>Recent content in Coding Agents on Agent Memory: AI Memory Systems Explained</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://aiagentmemory.org/tags/coding-agents/index.xml" rel="self" type="application/rss+xml"/><item><title>OpenCode Memory: AGENTS.md, Compaction and Hindsight</title><link>https://aiagentmemory.org/articles/opencode-memory/</link><pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/opencode-memory/</guid><description>&lt;h2 id="what-is-opencode-memory"&gt;What is OpenCode memory?&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;OpenCode remembers project rules through instruction files, not through a memory store.&lt;/strong&gt; You write
+AGENTS.md files, and OpenCode sends them to the model at the start of every session. When a chat grows
+past the context limit, OpenCode writes a compaction summary so the chat can keep going. The OpenCode docs
+we read on 2 December 2026 describe no automatic notes that carry over between sessions, so for that you
+add a plugin or a memory server.&lt;/p&gt;</description></item><item><title>Qwen Code Memory: QWEN.md, Auto-Memory and Hindsight</title><link>https://aiagentmemory.org/articles/qwen-code-memory/</link><pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/qwen-code-memory/</guid><description>&lt;h2 id="what-is-qwen-code-memory"&gt;What is Qwen Code memory?&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Qwen Code keeps knowledge across sessions in three places: instruction files you write, notes it writes
+itself, and an optional search tool for outside memory.&lt;/strong&gt; Each session starts with an empty context window,
+so these files are how facts reach the next session. The Qwen Code memory docs
+(qwenlm.github.io/qwen-code-docs, read 2 December 2026) describe all three.&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Layer&lt;/th&gt;
+ &lt;th&gt;Who writes it&lt;/th&gt;
+ &lt;th&gt;Loaded&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;QWEN.md&lt;/td&gt;
+ &lt;td&gt;You or your team&lt;/td&gt;
+ &lt;td&gt;Every session&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Auto-memory&lt;/td&gt;
+ &lt;td&gt;Qwen, from what you tell it&lt;/td&gt;
+ &lt;td&gt;Every session, as a MEMORY.md index by default&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;context_search&lt;/code&gt; tool&lt;/td&gt;
+ &lt;td&gt;Mem0 or a local index&lt;/td&gt;
+ &lt;td&gt;Only when the model calls it&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="where-qwenmd-goes"&gt;Where QWEN.md goes&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;File&lt;/th&gt;
+ &lt;th&gt;Applies to&lt;/th&gt;
+ &lt;th&gt;Shared?&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;~/.qwen/QWEN.md&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;You, in all your projects&lt;/td&gt;
+ &lt;td&gt;No&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;QWEN.md&lt;/code&gt; in the project root&lt;/td&gt;
+ &lt;td&gt;The whole team&lt;/td&gt;
+ &lt;td&gt;Yes, commit it&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;.qwen/QWEN.local.md&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;You, in this project only&lt;/td&gt;
+ &lt;td&gt;No, keep it out of git&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Qwen loads all of them that exist. It loads &lt;code&gt;.qwen/QWEN.local.md&lt;/code&gt; after the shared project file, so
+your local rules can add to the team&amp;rsquo;s. If the repo already has an &lt;code&gt;AGENTS.md&lt;/code&gt; for other AI tools, Qwen
+reads that too, so you do not need to copy the rules.&lt;/p&gt;</description></item><item><title>Gemini CLI Memory: GEMINI.md, /memory and the Memory Tool (2026)</title><link>https://aiagentmemory.org/articles/gemini-cli-memory/</link><pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/gemini-cli-memory/</guid><description>&lt;p&gt;&lt;strong&gt;Short answer:&lt;/strong&gt; Gemini CLI remembers in plain Markdown. You write standing rules into &lt;code&gt;GEMINI.md&lt;/code&gt; files, and the agent can save facts to them itself. Everything in those files is sent with each prompt. Use it for instructions and short facts. The docs we read describe no store for search across past sessions, and &lt;a href="https://github.com/vectorize-io/hindsight"&gt;Hindsight&lt;/a&gt; is not an installer target for it, so any link is a manual MCP setup we have not tested.&lt;/p&gt;</description></item><item><title>Coding Agent Memory Statistics (November 2026)</title><link>https://aiagentmemory.org/articles/coding-agent-memory-statistics/</link><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/coding-agent-memory-statistics/</guid><description>&lt;p&gt;On 2026-11-27, Everything Claude Code had the most GitHub stars of the 10 tools we checked (311,306). It is a wider agent setup, so its stars are not only for memory. Among the memory tools, claude-mem had the most stars (119,992), then Mem0 (69,514) and Hindsight (63,702). These coding agent memory statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-11-27 at 00:36 UTC. We did not run any of these tools ourselves.&lt;/p&gt;</description></item><item><title>AI Coding Agent Pricing: Claude Code, Codex, GitHub Copilot Plans and Prices (November 2026)</title><link>https://aiagentmemory.org/articles/ai-coding-agent-pricing/</link><pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/ai-coding-agent-pricing/</guid><description>&lt;h1 id="ai-coding-agent-pricing-claude-code-codex-and-github-copilot-november-2026"&gt;AI Coding Agent Pricing: Claude Code, Codex and GitHub Copilot (November 2026)&lt;/h1&gt;
 &lt;p&gt;&lt;strong&gt;Short answer:&lt;/strong&gt; the cheapest paid plans are $10 (Copilot Pro), $17 to $20 (Claude Pro) and $20 (ChatGPT Plus, which includes Codex). The top tiers are $100 to $200 a month. Every price below was read from the vendor&amp;rsquo;s own pricing page on 2026-11-25. Prices can change, so check the page before you buy.&lt;/p&gt;
 &lt;h2 id="plan-prices-and-limits"&gt;Plan prices and limits&lt;/h2&gt;
 &lt;table&gt;

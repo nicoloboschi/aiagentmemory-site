@@ -2,7 +2,7 @@
 
 > How Hermes Agent plugins work: plugin types, hermes plugins install, the SHA-pinned catalog, memory provider plugins, and what v0.23.0 changed (Nov 2026).
 
-Source: https://aiagentmemory.org/articles/hermes-agent-plugins/ · Updated 2026-11-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-plugins/ · Updated 2026-12-02 · aiagentmemory.org
 
 
 **Hermes Agent plugins** are folders of Python code with a `plugin.yaml` manifest that add tools, hooks, slash commands, memory backends and other features without changing Hermes's core. You install them with `hermes plugins install <name>` from a human-reviewed, commit-pinned catalog, or from any Git repo. Memory provider plugins are a special kind: only one runs at a time.
@@ -146,7 +146,7 @@ The Hermes docs document nine external providers. Six install from the catalog, 
 | **ByteRover** | `brv` CLI, then `hermes memory setup` | Local, optional cloud sync | Knowledge tree with tiered retrieval; 3 tools |
 | **Memori** | external `hermes-memori` CLI | Memori Cloud | Structured recall; 5 tools |
 
-Honcho, Mem0, Supermemory, OpenViking, Hindsight and Holographic all used to ship inside Hermes. If `memory.provider` already names one, `hermes update` installs its catalog plugin and keeps the same settings and data. The docs (read 29 November 2026) say RetainDB and ByteRover, which used to ship inside Hermes, now install from the plugin catalog as Hermes Labs plugins: not supported, and likely not maintained going forward. Their folders were still in the repo's `plugins/memory/` on October 21. **Mnemosyne** (`hermes plugins install mnemosyne`) is another local option, SQLite with vector + FTS5 hybrid recall, that declares 41 tools in its catalog entry; see [Mnemosyne vs Hindsight](/articles/mnemosyne-vs-hindsight/). Holographic's design is explained in [holographic memory for AI agents](/articles/holographic-memory-ai-agent/), and Honcho in [Honcho LLM memory](/articles/honcho-llm-memory/).
+Honcho, Mem0, Supermemory, OpenViking, Hindsight and Holographic all used to ship inside Hermes. If `memory.provider` already names one, `hermes update` installs its catalog plugin and keeps the same settings and data. The docs (read 29 November 2026) say RetainDB and ByteRover, which used to ship inside Hermes, now install from the plugin catalog as Hermes Labs plugins: not supported, and likely not maintained going forward. Their folders were still in the repo's `plugins/memory/` on October 21. Hermes v0.23.6 (2 December 2026) removed both folders from that directory (present at the v0.23.5 tag, absent at v0.23.6), and its release notes say the providers are removed; the docs page read the same day still lists them as catalog plugins. **Mnemosyne** (`hermes plugins install mnemosyne`) is another local option, SQLite with vector + FTS5 hybrid recall, that declares 41 tools in its catalog entry; see [Mnemosyne vs Hindsight](/articles/mnemosyne-vs-hindsight/). Holographic's design is explained in [holographic memory for AI agents](/articles/holographic-memory-ai-agent/), and Honcho in [Honcho LLM memory](/articles/honcho-llm-memory/).
 
 ### Other Memory-shelf entries
 
