@@ -2,7 +2,7 @@
 
 > Open-source agent memory on GitHub, compared by license, stars and free self-hosting: Hindsight (MIT, full server), Mem0, MemPalace, Graphiti, Cognee.
 
-Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-03 · aiagentmemory.org
 
 
 The leading **open-source AI agent memory systems** on GitHub are Mem0, MemPalace, Hindsight, Graphiti, Cognee, Letta, LangMem, MemOS, Memori, Honcho, Basic Memory and Memobase. Most are Apache-2.0 or MIT, written in Python, and self-hostable with Docker. They differ in storage (vectors, graphs, files), in how much is truly open versus paid, and in what they're built for.
@@ -42,7 +42,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Leviathan | [elstongun/leviathan](https://github.com/elstongun/leviathan) | Apache-2.0 | 888 | +27 | Rust | Searching big record sets (logs, exports, tables) from an agent, in one binary |
 | OKF Agent Memory | [okf-memory/okf-agent-memory](https://github.com/okf-memory/okf-agent-memory) | MIT | 879 | +40 | Go | Git-versioned project memory for coding agents, as files in the repo |
 
-Stars are from the GitHub REST API, collected 1 December 2026 at about 04:58 UTC. The change column runs from the 26 October count to 1 December (36 days). TencentDB Agent Memory's change runs from its 29 October count. Letta's row shows the `letta` repo and `letta-code`, as before.
+Stars are from the GitHub REST API, collected 1 December 2026 at about 04:58 UTC. For the same projects with PyPI and npm download counts, see [agent memory statistics](/articles/agent-memory-statistics/). The change column runs from the 26 October count to 1 December (36 days). TencentDB Agent Memory's change runs from its 29 October count. Letta's row shows the `letta` repo and `letta-code`, as before.
 
 **Growth since 26 October (36 days):** Hindsight added 10,355 stars (+19%), more than the next five projects together (Mem0, TencentDB Agent Memory, MemPalace, Cognee and Graphiti, about 6,200). The fastest-growing small project by percentage is Basic Memory (+431, +9.9%). tigerless-labs' agent-memory lost 761 stars (-16%), and Memori gained 689.
 
@@ -169,6 +169,10 @@ As of 1 December 2026, Mem0 (mem0ai/mem0) has the most GitHub stars of the dedic
 ### Which open-source memory system is growing fastest on GitHub?
 
 Between 26 October and 1 December 2026 (GitHub API), Hindsight gained 10,355 stars (+19%), Mem0 1,961, TencentDB Agent Memory 1,203 (since 29 October), MemPalace 1,023 and Cognee 992. tigerless-labs/agent-memory lost 761 stars in that time; we did not check why.
+
+### Which GitHub agent memory tools run fully local on one machine?
+
+Mnemosyne ships as one SQLite file and one pip install, with no server. Basic Memory keeps a local Markdown knowledge base. MemPalace is a local archive that needs no LLM. Hindsight runs in Docker with a built-in Postgres and can use local models through Ollama, LM Studio or llama.cpp. Sources: the table below and Hindsight's README.
 
 ### Which open-source memory systems are fully open, with no paid-only core?
 

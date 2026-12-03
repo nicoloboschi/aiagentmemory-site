@@ -2,7 +2,7 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-11-29 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-03 · aiagentmemory.org
 
 
 **OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
@@ -195,6 +195,14 @@ Check the index and provider with openclaw memory status, confirm the memory fil
 ### Why did OpenClaw memory search results change after updating to 2026.10.10?
 
 OpenClaw 2026.10.10 (3 November 2026) changed hybrid search so weak keyword overlap counts less than a closer match in meaning, so results reorder and rare IDs can move down. If you set a minimum search score, lower it. Session transcripts are also now indexed after a quiet period, so text from the current turn may not be searchable yet.
+
+### Which embedding provider is free for OpenClaw memory?
+
+The OpenClaw memory docs do not name a free hosted provider. The local options are a local GGUF model, Ollama and LM Studio, which run on your own machine. Or set memory.search.provider to none for keyword-only search, which needs no embedding model. Checked on the docs page on 3 December 2026.
+
+### Where do I set the OpenClaw memory search provider?
+
+Set it with the memory.search.provider key in your OpenClaw config, for example to Ollama, a local GGUF model, or none. The memory docs use the same key name in their examples. The page above covers rebuilding the index with openclaw memory index --force.
 
 ### Which memory plugins work with OpenClaw?
 

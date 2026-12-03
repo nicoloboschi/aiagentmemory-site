@@ -2,4 +2,4 @@
 &lt;p&gt;Claude Code&amp;rsquo;s memory is made of files (CLAUDE.md, MEMORY.md, rules) plus compaction, which shortens a long
 conversation when it nears the context limit. This page tracks the release notes that change how those parts
 behave. It covers the 11 newest GitHub releases, read on 2026-11-13, and skips releases that touch no memory
-or context behavior. Read again on 2026-12-03 for v2.1.335.&lt;/p&gt;</description></item></channel></rss>
+or context behavior. Read again on 2026-12-03 for v2.1.335 and v2.1.336.&lt;/p&gt;</description></item></channel></rss>
