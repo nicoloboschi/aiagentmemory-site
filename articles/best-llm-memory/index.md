@@ -9,6 +9,8 @@ This **LLM memory comparison** puts eleven memory systems for LLM agents side by
 
 This page is the fact sheet. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
+For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
+
 ## What is an LLM memory system?
 
 **An LLM memory system stores information from an agent's conversations and work outside the model, then retrieves the relevant parts into the prompt on later calls.** It usually extracts facts or events with an LLM, keeps them in a vector, graph or relational store, and searches them per user or agent. It's what gives a stateless model long-term memory.

@@ -9,6 +9,8 @@ There is no official **agent memory leaderboard**. The benchmark authors (LongMe
 
 So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Everything was checked on the source pages on 12 October 2026, except DolphinBench, which was read from its paper on 26 November 2026. On 3 December 2026 we re-read Mem0's comparison page with Hindsight: its figures (LongMemEval 94.4 vs 94.6, LoCoMo 92.5 vs 92, BEAM 64.1 / 48.6 and 73.9 / 64.1) are unchanged. That page is written by Mem0, so it is a competitor's source, not a neutral one. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
 
+For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
+
 ## What is an agent memory leaderboard?
 
 **An agent memory leaderboard is a table that ranks memory systems (Mem0, Zep, Hindsight, MemOS and others) by their scores on long-conversation benchmarks such as LongMemEval, LoCoMo and BEAM. It either runs every system through one test harness with fixed settings, or collects scores that each vendor or paper published.**

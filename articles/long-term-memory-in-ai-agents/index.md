@@ -1,8 +1,8 @@
 # AI Agent Long-Term Memory: How It Works, How to Build It
 
-> Long-term memory keeps an AI agent's facts across sessions. Tested Python with LangMem, Mem0 and Pydantic AI, and LongMemEval results.
+> AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 3 Dec 2026.
 
-Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-11-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-03 · aiagentmemory.org
 
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
@@ -277,7 +277,19 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 | [AWS AgentCore Memory](/articles/building-smarter-ai-agents-agentcore-long-term-memory-deep-dive/) | Records extracted from events by semantic, preference, summary or episodic strategies; `IngestData` writes to long-term memory directly | Managed AWS service, priced per stored record |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | Facts and experiences on Postgres, consolidated into observations and mental models; 4-way recall (semantic, BM25, graph, temporal) | MIT, every feature self-hostable; `reflect` reasons over memories; BEAM 1M 73.9 and 10M 64.1 (vendor-run) |
 
-History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval against under 7K, so cap `max_tokens` if prompt cost matters. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+
+Checked numbers for long-term memory, read 3 December 2026 from Mem0's comparison page, which lists both systems. All of them are vendor-run:
+
+| Test | Hindsight | Mem0 Platform |
+|---|---|---|
+| LongMemEval (long chat histories) | 94.6 | 94.4 |
+| LoCoMo (long conversations) | 92 | 92.5 |
+| BEAM 1M tokens | 73.9 | 64.1 |
+| BEAM 10M tokens | 64.1 | 48.6 |
+| Tokens per retrieval, BEAM 10M | about 27K | under 7K |
+
+Cognee's README reports 0.79 at BEAM 100K and 0.67 at BEAM 10M on a 0-1 scale, with its own settings. That is not on the same scale, so it is not in the table. For every system side by side, see [best AI agent memory](/articles/best-ai-memory-framework/).
 
 Picking between them depends on your data and stack; the decision guide is in [how to pick the best AI memory framework](/articles/best-ai-memory-framework/). If it's down to Letta or LangMem, [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/) compares the two. And measure a plain baseline first: in an October 2026 paper, RAG over the raw chat history beat 12 memory systems on LoCoMo and LongMemEval ([details and limits](/articles/rag-vs-agent-memory/#does-plain-rag-lose-to-memory-systems-on-benchmarks)).
 
@@ -313,6 +325,14 @@ In three stages. Indexing turns past sessions into stored items (raw turns, extr
 ### Why does my agent answer badly even when it retrieved the right memories?
 
 Because relevance is not sufficiency. Retrieval ranks each memory on its own, so a top-k list can look right and still be missing the piece that links the others, especially when an answer spans several sessions. QEMem (arXiv 2610.22668, October 2026) builds a query-specific evidence set instead and checks whether it is sufficient before answering, reporting 91.43% on LoCoMo, 7.6 points above the strongest baseline it tested. LongMemEval found the same thing from the reading side: structuring the retrieved memories and having the model take notes first gained up to 10 points even with perfect retrieval.
+
+### What is agent long-term memory?
+
+Information an agent keeps across sessions: facts about users, past events and lessons from earlier tasks. The model can't hold it, so the agent's code writes memories to an external store and retrieves the relevant ones into each new prompt. Scope it per user, per agent or per team.
+
+### How should I design long-term memory for a conversational AI?
+
+Make seven choices: scope (per user, agent or team, and refuse a call with no ID); what to keep (durable facts and preferences, not every message); when to write (during the turn or after it); indexing for meaning, keywords and time; retrieval before each model call with a fixed token budget; handling updates and deletes; and testing with 20 to 50 real questions on your own data. Checked 3 December 2026.
 
 ### Is there a limit to long-term memory in AI?
 

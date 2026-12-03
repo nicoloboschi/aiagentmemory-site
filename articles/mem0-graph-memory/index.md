@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-11-0
 
 This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change.
 
+For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
+
 ## What is Mem0?
 
 **Mem0 is a memory layer that sits between your app and your model. You call `add` after an interaction so an LLM can extract facts worth keeping, and you call `search` before the next model call to fetch the memories that matter.** Your app decides which results go into the prompt. Memories are scoped by `user_id`, `agent_id` and `run_id`.

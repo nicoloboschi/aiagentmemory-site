@@ -11,6 +11,8 @@ For long histories, Hindsight has the strongest published numbers. Mem0's own [c
 
 Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page, checked in October 2026.
 
+For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
+
 ## What Mem0 does, and why people look for Mem0 alternatives
 
 **Mem0 is an Apache 2.0 memory layer for AI agents. It extracts facts from conversations with an LLM, stores them with embeddings, and returns the relevant ones on search.** It runs as a Python or Node library, a self-hosted Docker server, or the managed Mem0 Platform. Memories are scoped to users, sessions and agents.

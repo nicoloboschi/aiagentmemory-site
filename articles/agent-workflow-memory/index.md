@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 202
 
 On web navigation with GPT-4, the paper reports WebArena task success of 35.5% against 23.5% for the BrowserGym agent, and Mind2Web step success of 45.1% against 36.2% for MindAct. Later work found the gain shrinks or disappears with newer models. This page explains how AWM builds workflows, the difference between its online and offline modes, the full results, the limits found by the authors and by later work, and how to build workflow memory into an agent today. Sources: the [arXiv paper](https://arxiv.org/abs/2409.07429), the ICML 2025 proceedings version, and the [official repo](https://github.com/zorazrw/agent-workflow-memory), checked on 12 October 2026.
 
+For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-term-memory/), with tested Python.
+
 ## Agent Workflow Memory at a glance
 
 | | Agent Workflow Memory (AWM) |

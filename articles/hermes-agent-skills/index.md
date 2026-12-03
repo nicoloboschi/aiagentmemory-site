@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/hermes-agent-skills/ · Updated 2026-
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is the MIT-licensed agent from Nous Research, with about 256,000 GitHub stars on 21 October 2026. This page covers how its skills are made, stored, loaded, shared and cleaned up. Facts come from the official [Skills System docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills), the [Curator docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/curator) and the v0.22 release notes, checked 21 October 2026. For the fact files and session search, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
+New to Hermes? Start with the [hermes agent](/articles/hermes-agent/) install guide.
+
 ## What are Hermes Agent skills?
 
 **A Hermes skill is a folder with a `SKILL.md` file: YAML front matter (name, description, version, tags) and a body with when to use it, the steps, the pitfalls and how to check the result. The agent sees every skill's name and description, and reads the full file only when a task matches.**

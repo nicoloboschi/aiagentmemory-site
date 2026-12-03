@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/hermes-agent-plugins/ · Updated 2026
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is Nous Research's open-source (MIT) agent, with about 256,000 GitHub stars on October 21, 2026. This page covers the plugin system: plugin types, install commands, the catalog, how memory providers hook in, and which ones exist. For how Hermes's built-in memory works (MEMORY.md, USER.md, session search), see [Hermes Agent memory](/articles/hermes-agent-memory/). Facts come from the [Hermes plugin docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins) and the repo's `plugin-catalog/` folder, checked October 21, 2026.
 
+New to Hermes? Start with the [hermes agent](/articles/hermes-agent/) install guide.
+
 ## What is a Hermes Agent plugin?
 
 **A Hermes plugin is a directory with a `plugin.yaml` manifest and an `__init__.py` that defines `register(ctx)`. Hermes calls that function at startup, and the plugin uses `ctx` to register tools the model can call, lifecycle hooks, slash commands, CLI subcommands, bundled skills or backends such as a memory store.**

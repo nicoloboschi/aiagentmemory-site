@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-11-07
 
 That's a big change from the Letta most tutorials describe. The old Python API server is retired, and a lot of guides online now point at code paths Letta no longer supports. This page sticks to what the current [Letta Code repository](https://github.com/letta-ai/letta-code) and [docs](https://docs.letta.com) say as of October 2026.
 
+For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
+
 ## What is Letta AI?
 
 **Letta is a harness for stateful AI agents: the runtime that connects an LLM to persisted context, manages turns, and runs tools.** Each agent has long-lived memory stored as files it can read and edit, a searchable message history, and background "dreaming" that consolidates lessons. It grew out of the 2023 MemGPT research paper.

@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/hermes-agent-desktop/ · Updated 2026
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is MIT-licensed and had about 256,500 GitHub stars on October 24, 2026. Everything below comes from the official [Hermes Desktop docs](https://hermes-agent.nousresearch.com/docs/user-guide/desktop) and [installation guide](https://hermes-agent.nousresearch.com/docs/getting-started/installation), checked October 2026, with Hermes at v0.22.5.
 
+New to Hermes? Start with the [hermes agent](/articles/hermes-agent/) install guide.
+
 ## What is Hermes Agent Desktop?
 
 **Hermes Agent Desktop is an Electron app that puts a chat-first window on top of the normal Hermes Agent runtime. In Nous Research's words it uses "same config, same API keys, same sessions, same skills, same memory" as the CLI, and it is "not a separate product or a lightweight clone".**

@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updat
 
 Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, via its text copy), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
 
+For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
+
 ## What each one is
 
 | | ChatGPT memory | Hindsight |

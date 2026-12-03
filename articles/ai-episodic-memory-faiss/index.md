@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Upda
 
 The term comes from psychology. Endel Tulving coined "episodic memory" in 1972 to separate remembering an event from knowing a fact ([Wikipedia](https://en.wikipedia.org/wiki/Episodic_memory)). Agent designers kept the split. This page covers what goes into an episode, how agents retrieve and learn from episodes, and a working FAISS example. For how episodic memory fits next to the other types, see the [AI agent memory explained](/articles/ai-agent-memory-explained/) guide.
 
+For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-term-memory/), with tested Python.
+
 ## What is episodic memory in AI agents?
 
 **Episodic memory in an AI agent is a collection of records of past experiences, such as conversations, task attempts and tool results, each stored with its time, its context and often its outcome. The agent retrieves relevant episodes into its working context to guide what it does next.**

@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-age
 
 The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own.
 
+For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
+
 ## What does the Mem0 paper propose?
 
 **The Mem0 paper proposes a memory pipeline for LLM agents with two phases: an extraction phase that turns each new message pair into candidate facts, and an update phase where an LLM compares each fact with similar stored memories and decides whether to add, update, delete or ignore it.** Mem0g adds a knowledge graph of entities and relationships on top.

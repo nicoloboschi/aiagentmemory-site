@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Update
 
 It's the memory type agents use on every single step, and the one developers change most carefully. This page covers what counts as procedural memory, how research agents learn new procedures, and how to optimize prompts from feedback. For the full set of memory types, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
+For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-term-memory/), with tested Python.
+
 ## What is procedural memory in AI agents?
 
 **Procedural memory in an AI agent is stored knowledge of how to perform tasks: implicit skill in the LLM's weights, plus explicit instructions in the agent's code, system prompt, tool definitions and skill files. Unlike episodic or semantic memory, it shapes how the agent acts rather than what it knows.**
