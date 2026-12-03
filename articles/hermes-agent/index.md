@@ -34,7 +34,7 @@ This guide covers the install, first run, gateway, and memory. The official docs
 Run one command. The installer sets up Python, Node.js and the other tools Hermes needs.
 
 1. **Linux, macOS or WSL2:** `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`
-2. **Native Windows:** run the PowerShell one-liner from the installation page. Files go under `%LOCALAPPDATA%\hermes`. WSL2 installs use `~/.hermes`, as on Linux.
+2. **Native Windows:** run this in PowerShell: `iex (irm https://hermes-agent.nousresearch.com/install.ps1)`. It is the same script as `irm ... | iex`. Files go under `%LOCALAPPDATA%\hermes`. WSL2 installs use `~/.hermes`, as on Linux.
 3. **Android (Termux):** use the Termux guide and the APT package, not the desktop script.
 4. **Run the setup wizard:** `hermes setup` configures everything at once. To change only the model, run `hermes model`.
 5. **Start chatting:** run `hermes`. To use a chat app, run `hermes gateway setup`, then `hermes gateway start`, and message the bot.
@@ -116,7 +116,7 @@ FAQ, for quick reference:
 
 ### How do I install Hermes Agent?
 
-On Linux, macOS or WSL2, run curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash. On native Windows, run the PowerShell one-liner from the Hermes docs. Then run hermes setup for the full setup wizard, or hermes model to pick a provider.
+On Linux, macOS or WSL2, run curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash. On native Windows, run `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` in PowerShell. Then run hermes setup for the full setup wizard, or hermes model to pick a provider.
 
 ### Where does Hermes Agent store its memory?
 
