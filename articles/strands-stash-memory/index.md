@@ -5,6 +5,8 @@
 Source: https://aiagentmemory.org/articles/strands-stash-memory/ · Updated 2026-12-02 · aiagentmemory.org
 
 
+Kiro has its own memory too: see [Kiro memory](/articles/kiro-memory/) for its folders, access levels and sync.
+
 ## What is Strands Stash?
 
 **Strands Stash gives a coding agent its context as plain files.** It mounts each context source as a folder.

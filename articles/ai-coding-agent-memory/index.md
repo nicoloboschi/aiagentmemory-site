@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 20
 
 Every session starts with an empty context window, so anything the agent should know about your build, conventions or past mistakes has to be written down somewhere and loaded back. This page compares how the major coding agents do it, from their official docs, checked October 2026.
 
+Kiro has its own memory too: see [Kiro memory](/articles/kiro-memory/) for its folders, access levels and sync.
+
 ## What is AI coding agent memory?
 
 **AI coding agent memory is any information that persists outside the model and gets put back into a coding agent's context in a later session: instruction files you write, notes the agent writes for itself, indexed past sessions, and facts stored in an external memory service. Without it, the agent rediscovers your repo from scratch every time.**
