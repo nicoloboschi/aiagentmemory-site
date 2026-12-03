@@ -27,7 +27,7 @@ Different groups use different names for the same few ideas:
 | Long-term or external memory | Agent builders | A database the app reads and writes across sessions |
 | Episodic, semantic, procedural memory | Agent builders, from cognitive science | Past events, facts, and skills or rules |
 
-The last row comes from the [CoALA paper](https://arxiv.org/abs/2309.02427) (Sumers et al., 2023), which mapped human memory types onto LLM agents. Our [AI agent memory guide](/articles/ai-agent-memory-explained/) covers each type in depth. For the skills and rules part, see [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
+The last row comes from the [CoALA paper](https://arxiv.org/abs/2309.02427) (Sumers et al., 2023), which mapped human memory types onto LLM agents. Our [AI agent memory](/articles/ai-agent-memory-explained/) covers each type in depth. For the skills and rules part, see [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
 
 ## How AI memory works: the four steps
 

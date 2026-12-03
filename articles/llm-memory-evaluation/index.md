@@ -2,7 +2,7 @@
 
 > How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
 
-Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-10-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-03 · aiagentmemory.org
 
 
 **LLM memory evaluation** means testing whether a model or agent can recall, update and reason over information from earlier sessions. The standard benchmarks are **LoCoMo** and **LongMemEval**, with **MemoryAgentBench** and **BEAM** as harder, newer tests. Each feeds a long chat history to the system, then asks questions only that history can answer.
@@ -171,7 +171,7 @@ see which step failed.
 
 ## How to read published memory benchmark scores
 
-Nearly every memory vendor publishes LoCoMo or LongMemEval numbers. **Treat them as self-reported.** The [LLM memory comparison](/articles/llm-memory-comparison/) collects the published scores for Mem0, Zep, Hindsight, Supermemory, MemOS, Cognee and others, with who ran each one.
+Nearly every memory vendor publishes LoCoMo or LongMemEval numbers. **Treat them as self-reported.** The [LLM memory comparison](/articles/llm-memory-comparison/) collects the published scores for Mem0, Zep, Hindsight, Supermemory, MemOS, Cognee and others, with who ran each one. For the vendor leaderboards and who runs each, see the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
 
 Before comparing two numbers, check:
 

@@ -2,12 +2,12 @@
 
 > Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
 
-Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-03 · aiagentmemory.org
 
 
 There is no official **agent memory leaderboard**. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
 
-So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Everything was checked on the source pages on 12 October 2026, except DolphinBench, which was read from its paper on 26 November 2026. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
+So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Everything was checked on the source pages on 12 October 2026, except DolphinBench, which was read from its paper on 26 November 2026. On 3 December 2026 we re-read Mem0's comparison page with Hindsight: its figures (LongMemEval 94.4 vs 94.6, LoCoMo 92.5 vs 92, BEAM 64.1 / 48.6 and 73.9 / 64.1) are unchanged. That page is written by Mem0, so it is a competitor's source, not a neutral one. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
 
 ## What is an agent memory leaderboard?
 
@@ -214,6 +214,10 @@ It depends on who ran the test. On self-reported scores, Hindsight, Mem0, Zep an
 ### Which memory system is best at temporal reasoning and multi-session questions on LongMemEval?
 
 The only per-type comparison we found is Table 3 of the Hindsight paper (arXiv 2512.12818, vendor-run). With Gemini 3 answering, Hindsight scored 91.0 on temporal reasoning and 87.2 on multi-session questions, against 82.0 and 76.7 for Supermemory and 62.4 and 57.9 for Zep with GPT-4o. The competitor scores come from Supermemory's report with a GPT-4o judge, while Hindsight's used a GPT-OSS-120B judge, so it is not a strict like-for-like.
+
+### Is there a LoCoMo leaderboard?
+
+No official one. The LoCoMo authors publish the dataset, not a ranking. The LoCoMo scores on this page are either self-reported by each vendor or come from one harness run by the company that owns it. The section on who reported what, further down this page, names who reported each number.
 
 ### Why do memory benchmark scores differ so much between sources?
 

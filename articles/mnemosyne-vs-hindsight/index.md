@@ -2,7 +2,7 @@
 
 > Mnemosyne vs Hindsight (Oct 2026): what Mnemosyne AI memory is, SQLite vs Postgres, recall, Hermes and MCP setup, BEAM scores from Mnemosyne's own README, and which fits.
 
-Source: https://aiagentmemory.org/articles/mnemosyne-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mnemosyne-vs-hindsight/ · Updated 2026-12-03 · aiagentmemory.org
 
 
 **Mnemosyne vs Hindsight** is a choice between a small local library and a full memory server. Mnemosyne is one `pip install` and one SQLite file, built first for Hermes Agent, and runs on a Raspberry Pi. Hindsight runs as a server on PostgreSQL, searches four ways at once, and consolidates facts into observations it can reason over with `reflect`.
@@ -83,7 +83,7 @@ The README says it directly: "Hindsight leads on this benchmark as published." I
 
 Both are Hermes Agent memory providers, and Hermes runs only one external provider at a time next to its built-in `MEMORY.md` and `USER.md` ([Hermes Agent memory](/articles/hermes-agent-memory/) covers those layers).
 
-- **Mnemosyne** calls itself "Hermes-first". You install `mnemosyne-hermes` into the Hermes venv and run `hermes config set memory.provider mnemosyne`, then check with `hermes memory status`. Hermes's [memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers) name it as a catalog provider that never shipped with Hermes, so a profile won't install it on agent start; use `hermes plugins install mnemosyne` per profile. Its default data directory is `~/.hermes/mnemosyne/data`.
+- **Mnemosyne** calls itself "Hermes-first". You install `mnemosyne-hermes` into the Hermes venv and run `hermes config set memory.provider mnemosyne`, then check with `hermes memory status`. Hermes's [memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), re-read on 3 December 2026, do not list Mnemosyne. The PyPI package `mnemosyne-hermes` (version 0.7.7) describes itself as a memory provider for Hermes Agent, so follow its own install steps. Its default data directory is `~/.hermes/mnemosyne/data`.
 - **Hindsight** installs from the Hermes plugin catalog with `hermes plugins install hindsight` (the old `hindsight-hermes` pip plugin is deprecated).
 
 For a Hermes user on a small VPS who wants nothing extra running, Mnemosyne is the lighter fit. For a Hermes agent that should build up beliefs over months and answer "why" questions with `reflect`, Hindsight is the stronger one by the published data.
@@ -123,5 +123,5 @@ Not on the numbers Mnemosyne publishes. Its README lists BEAM 100K as Mnemosyne 
 
 ### Does Mnemosyne work with Hermes Agent?
 
-Yes. Mnemosyne calls itself Hermes-first and ships a mnemosyne-hermes plugin; you set it with hermes config set memory.provider mnemosyne. Hermes's docs list it as a catalog provider that never shipped with Hermes, so it must be installed for each profile. Hindsight also has a Hermes plugin, installed with hermes plugins install hindsight. Only one external provider can be active at a time.
+Yes. Mnemosyne calls itself Hermes-first and ships a mnemosyne-hermes plugin; you set it with hermes config set memory.provider mnemosyne. Hermes's own memory provider docs (checked 3 December 2026) do not list Mnemosyne, so its install steps come from Mnemosyne, not Hermes. Hindsight is in Hermes's plugin catalog and installs with hermes plugins install hindsight. Only one external provider can be active at a time.
 
