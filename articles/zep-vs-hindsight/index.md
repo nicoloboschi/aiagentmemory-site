@@ -2,7 +2,7 @@
 
 > Zep vs Hindsight compared (Nov 2026): open source vs hosted, Graphiti and Zep Cloud, prices, memory model, benchmarks with their sources, context size, limits, and which one fits your agent.
 
-Source: https://aiagentmemory.org/articles/zep-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-vs-hindsight/ · Updated 2026-12-03 · aiagentmemory.org
 
 
 **Short answer:** pick **Hindsight** if you want the whole memory server open source and running on your own machine or cloud, or if your histories are long and you want the published BEAM lead. Pick **Zep** if you want a managed context platform with connectors to business apps, and you are happy to pay for it.
@@ -66,6 +66,8 @@ Zep's token figures are its own measurement. Mem0's Hindsight figures are Mem0's
 - You are building on Graphiti already, or want its Apache 2.0 framework and will supply the database and LLM.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+
+Already on Zep and thinking about switching? The [Zep to Hindsight migration steps](/articles/migrate-zep-to-hindsight/) cover the export code, the field map and what does not carry over.
 
 ## Limits to weigh
 
