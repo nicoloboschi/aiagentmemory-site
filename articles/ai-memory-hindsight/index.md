@@ -2,7 +2,7 @@
 
 > Hindsight is an MIT-licensed agent memory server with retain, recall and reflect. How it works, its BEAM benchmark lead, its limits, and when to pick another tool.
 
-Source: https://aiagentmemory.org/articles/ai-memory-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-hindsight/ · Updated 2026-12-03 · aiagentmemory.org
 
 
 **Hindsight** is an open-source agent memory server from Vectorize, released under the MIT license with the full server included. It gives an AI agent three operations: **retain** (store and extract facts), **recall** (search memories) and **reflect** (reason over them to answer a question). It runs on PostgreSQL with pgvector, self-hosted or as the managed Hindsight Cloud.
@@ -139,6 +139,8 @@ Two costs come with this. Reflect can now read up to 16,000 tokens of pages per 
 ### What changed in v1.3.0 (November 2026)
 
 Hindsight v1.3.0 (24 November 2026) adds **knowledge banks**: a separate store for documents such as PDFs, Office files, spreadsheets, images and short audio or video clips. Documents are kept as written, and no LLM reads them when they are added, only an embedding model. A reflect call can read a linked memory bank and knowledge bank together. Vectorize's support-agent benchmark scored 85% with both linked, against 75% with everything in memory (Vectorize-run). A knowledge bank does not learn about people, so chats and user facts still belong in a memory bank. Details and limits are in [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+
+Hindsight v1.3.1 (2 December 2026) made text2date the default for dates in queries, so phrases like "last Tuesday" are read in 16 languages, and recall now returns a `proof_count` for each observation: how many facts back it. Source: the [Hindsight 1.3.1 post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1).
 
 ## Benchmarks: what the numbers say
 
