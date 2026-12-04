@@ -2,12 +2,12 @@
 
 > What claude-mem is, how its hooks and local worker store and search your coding sessions, how to install it on Claude Code and other agents, what it costs, and when to pick something else.
 
-Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-11-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **claude-mem** is an Apache 2.0 plugin that gives a coding agent memory of its own past sessions. Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context.
 
-It is one of the most starred agent memory projects on GitHub: **114,617 stars** on 8 November 2026 (103,771 on 28 October), from a repo created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
+It is one of the most starred agent memory projects on GitHub: **121,717 stars** on 4 December 2026 (114,617 on 8 November, 103,771 on 28 October), from a repo created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -108,6 +108,20 @@ claude-mem ships several releases a week (24 tagged releases in these three week
 | 15.12.0 (7 Nov) | **Screenshots and images the agent reads or makes are kept by default**, linked to that turn's observations and converted locally to WebP; they are not sent to a model (image inference stays off). A **Keep images** switch in the viewer's Settings stops new ones; kept images stay. cmem.ai stores up to 25 GiB of images per owner. `PreToolUse` memory lookups are scoped to the current platform, so one harness no longer gets another's observations. `CLAUDE_MEM_DATA_DIR` and `CLAUDE_MEM_WORKER_HOST` can no longer be changed through `POST /api/settings`. The README now says the observer trial goes through a checkout that asks for a payment method | A new kind of data lands on disk by default: screen captures. Turn Keep images off if your screens show secrets. The cross-harness context leak is closed |
 
 The direction is clear: claude-mem is growing from a session log into a work tracker with a cloud tier, and the privacy defaults have moved twice in two weeks. The local core, hooks plus SQLite plus search, still works without an account.
+
+## What changed in claude-mem 15.17 to 17.1 (11 November to 4 December 2026)
+
+Releases after 7 November, from the [release notes](https://github.com/thedotmack/claude-mem/releases) (the latest tag on 4 December is v17.2.2). Only the memory-relevant ones are listed.
+
+| Version (date) | Change | What it means for memory |
+|---|---|---|
+| 15.17.0 (11 Nov) | New `claude-mem/eve` export: a memory provider for eve, Vercel's agent framework. One search runs before every turn | A second way to plug the memory in, for eve agents |
+| 15.18.4 (15 Nov) | Claude Code gets claude-mem's rules and tools from one path. Before, the same guidance came from up to three places | Fewer duplicate instructions in `CLAUDE.md` |
+| 15.21.0 (17 Nov) | Code Mode starts with claude-mem enabled. Auto-clear stays off unless `CLAUDE_MEM_AUTO_CLEAR_ENABLED` is set to `true` | Auto-clear is opt-in |
+| 16.1.1 (23 Nov) | Cloud Sync is $12 a month, or $99 upfront for the year, per the 16.1.1 notes. Later 16.1 releases changed the trial terms, so check the checkout page. Local setup stays free | The paid tier is for syncing across devices |
+| 17.1.3 (1 Dec) | `CLAUDE_MEM_SEARCH_MAX_DISTANCE` drops semantic matches above a set distance before they reach the per-prompt context. Exact keyword matches are always kept | Less unrelated memory in each prompt, if you set the cutoff |
+
+Stars: 121,717 on 4 December 2026, up from 114,617 on 8 November.
 
 ## claude-mem vs built-in memory vs Hindsight
 

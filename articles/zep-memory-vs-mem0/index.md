@@ -2,7 +2,7 @@
 
 > Zep vs Mem0 compared (Oct 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
 
-Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-10-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Zep vs Mem0** is a choice between two ways of storing what an agent learns. **Zep** keeps a temporal knowledge graph where every fact has a validity window, so old facts are invalidated rather than lost. **Mem0** extracts short facts into a vector store with entity linking, and ranks them by semantic, keyword and entity match. Mem0 is open source; Zep is a managed service with Graphiti as its open-source core.
@@ -92,6 +92,8 @@ This is where the two diverge most.
 **Zep** you can't, unless you buy Enterprise. Zep stopped maintaining **Community Edition** in April 2025; the code sits unsupported in the `legacy/` folder of getzep/zep. Bring Your Own Cloud deployment is an Enterprise feature on the [Zep pricing page](https://www.getzep.com/pricing). The open-source path is **Graphiti**: the same temporal graph engine, but you run Neo4j, FalkorDB or Neptune and build users, threads and context assembly yourself. Our [Zep Docker guide](/articles/zep-memory-docker/) covers what self-hosting looks like now.
 
 ## Pricing
+
+Zep's prices below were re-read on getzep.com/pricing on 4 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom).
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
