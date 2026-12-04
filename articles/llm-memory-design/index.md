@@ -37,7 +37,7 @@ These three get confused because they all put text into the prompt.
 | Handles changed facts | Both old and new versions are in the prompt | Not its job | Core requirement |
 | Cost per call | Grows with history | Fixed retrieval budget | Fixed retrieval budget, plus write cost |
 
-Long context alone isn't a substitute. The [LongMemEval paper](https://arxiv.org/abs/2410.10813) (Wu et al., ICLR 2025) found that commercial chat assistants and long-context LLMs showed "a 30% accuracy drop on memorizing information across sustained interactions." Memory and RAG often run together: the agent searches documents and its own memories in the same step. The full comparison is in [RAG vs agent memory](/articles/rag-vs-agent-memory/).
+Long context alone isn't a substitute. The [LongMemEval paper](https://arxiv.org/abs/2410.10813) (Wu et al., ICLR 2025) found that commercial chat assistants and long-context LLMs showed "a 30% accuracy drop on memorizing information across sustained interactions" (quote checked on the arXiv abstract, 4 December 2026). Memory and RAG often run together: the agent searches documents and its own memories in the same step. The full comparison is in [RAG vs agent memory](/articles/rag-vs-agent-memory/).
 
 ## The four types of agent memory
 

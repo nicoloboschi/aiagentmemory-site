@@ -2,7 +2,7 @@
 
 > Honcho memory is Plastic Labs' AGPL memory service that models each user as a peer. What it is, $2 per 1M tokens on the managed service, self-hosting, and 3.5.0 (30 Oct 2026).
 
-Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.
@@ -164,12 +164,12 @@ Citations bring Honcho closer to what [Hindsight](https://github.com/vectorize-i
 
 ## Honcho pricing
 
-From [honcho.dev](https://honcho.dev/) in October 2026:
+From the [honcho.dev home page](https://honcho.dev/), checked 4 December 2026. Its old `/pricing` address now returns 404, so the table follows the home page's own price list:
 
 | Item | Price |
 |---|---|
 | Ingestion (storage plus reasoning) | $2.00 per 1M tokens |
-| `context()` retrieval | No limit listed |
+| `context()` retrieval | Free, unlimited reads (home page) |
 | Dreaming | Included |
 | Chat (reasoning) queries | $0.001 (minimal), $0.01 (low), $0.05 (medium), $0.10 (high), $0.50 (max) per query |
 | Startups under $5M raised | $1,000 credits and 12 months of subsidized pricing |

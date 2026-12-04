@@ -2,12 +2,12 @@
 
 > How to install OpenClaw, finish onboarding, open the Control UI and connect a chat app, plus where its memory lives and how the Hindsight plugin works. Sourced from the OpenClaw README and docs.
 
-Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-11-23 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
-This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 9 November 2026, with the latest release at v2026.11.2 (8 November 2026).
+This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 4 December 2026, with the latest release at v2026.12.2 (3 December 2026), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
 
 ## What is OpenClaw?
 
@@ -87,7 +87,7 @@ For OpenClaw's stars and npm downloads next to eight other open-source personal 
 2. Pair only the chat senders you trust.
 3. Look at the files in `~/.openclaw/workspace` now and then. They are plain Markdown, so you can fix a wrong note by hand.
 4. Add Hindsight only when the file memory stops being enough. Test it on a copy of your notes first.
-5. Update OpenClaw and the Hindsight plugin on their own schedules. Check the release notes, since memory behavior changed in the 2026.10 and 2026.11 releases.
+5. Update OpenClaw and the Hindsight plugin on their own schedules. Check the release notes: the 2026.12.2 changelog (3 December 2026) changed how long chats are compacted, and memory behavior also changed in the 2026.10 and 2026.11 releases.
 
 FAQ, for quick reference:
 
@@ -101,6 +101,10 @@ FAQ, for quick reference:
 ### How do I install OpenClaw?
 
 On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. On Windows, run the PowerShell installer from openclaw.ai. The installer starts onboarding. If you already manage Node.js, run npm install -g openclaw@latest and then openclaw onboard --install-daemon.
+
+### What changed in the latest OpenClaw release for memory?
+
+OpenClaw v2026.12.2 (3 December 2026) lets a long chat keep going on a model with a small context window. When the history goes over the limit, it summarizes more of the older conversation and keeps the pending message. The changelog says recovery can still fail if the fixed prompt leaves too little room. Source: the v2026.12.2 changelog in the openclaw/openclaw repository.
 
 ### Where does OpenClaw keep its memory?
 

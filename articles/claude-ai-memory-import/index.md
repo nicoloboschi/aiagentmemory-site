@@ -2,12 +2,12 @@
 
 > Yes, Claude remembers in two ways: Memory keeps topics you can edit, and chat search looks up past chats. Plans, settings, ChatGPT import and the API.
 
-Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-11-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Claude AI long-term memory** is a feature of the Claude apps that saves what you tell it as **individual memory topics** and uses them in later chats. Paid plans can also **search past chats** on demand. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Memory is on by default for Free, Pro, Max and Ultra, on web, desktop and mobile.
 
-That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs, checked on 8 October 2026; memory settings and project rules re-checked on 1 November 2026.
+That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs, checked on 8 October 2026 and re-read on 4 December 2026 (the chat search and memory help article matches the plan rules below); memory settings and project rules re-checked on 1 November 2026.
 
 ## Does Claude have long-term memory?
 

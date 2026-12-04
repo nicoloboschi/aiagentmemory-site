@@ -2,12 +2,12 @@
 
 > How GitHub Copilot Memory works after its October 2026 GA: repository facts, user preferences, voting and the 90-day expiry, the eight surfaces including VS Code, Copilot dreaming, bulk import, and how to manage or replace it.
 
-Source: https://aiagentmemory.org/articles/github-copilot-memory/ · Updated 2026-11-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/github-copilot-memory/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Copilot Memory** is GitHub's automatic memory for Copilot's agentic features. It saves two things as Copilot works: **repository facts** (conventions, architecture decisions, build commands) and **user preferences**. Each fact stores citations to the code that supports it, Copilot revalidates those citations before using the fact, votes on whether it still holds, and anything that goes 90 days without an upvote expires.
 
-It became **generally available on paid Copilot plans on 28 October 2026**, per GitHub's [changelog](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/), which also added VS Code, the Copilot app, GitHub Mobile, Slack and Teams as surfaces and introduced [Copilot dreaming](#copilot-dreaming-memory-curation-in-the-background) in public preview. Every fact below comes from GitHub's [Copilot Memory docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory), its how-to pages and that changelog, read on 9 November 2026. Two numbers changed since this page was first written in October: the expiry went from 28 days to 90, and the surface list went from four to eight. For how other agents handle the same problem, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
+It became **generally available on paid Copilot plans on 28 October 2026**, per GitHub's [changelog](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/), which also added VS Code, the Copilot app, GitHub Mobile, Slack and Teams as surfaces and introduced [Copilot dreaming](#copilot-dreaming-memory-curation-in-the-background) in public preview. Every fact below comes from GitHub's [Copilot Memory docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory), its how-to pages and that changelog, read on 9 November 2026. Re-checked on 4 December 2026: the docs still give a 90-day default and a 7 to 180 day setting for repository facts, and user preferences are not configurable. Two numbers changed since this page was first written in October: the expiry went from 28 days to 90, and the surface list went from four to eight. For how other agents handle the same problem, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
 ## What is Copilot Memory?
 

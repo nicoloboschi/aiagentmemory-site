@@ -2,12 +2,12 @@
 
 > Agent workflow memory is an LLM agent reusing routines from its past runs. The AWM paper reports 35.5% vs 23.5% on WebArena with GPT-4 (authors' numbers), plus how it works, limits and code.
 
-Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. The best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt.
 
-On web navigation with GPT-4, the paper reports WebArena task success of 35.5% against 23.5% for the BrowserGym agent, and Mind2Web step success of 45.1% against 36.2% for MindAct. Later work found the gain shrinks or disappears with newer models. This page explains how AWM builds workflows, the difference between its online and offline modes, the full results, the limits found by the authors and by later work, and how to build workflow memory into an agent today. Sources: the [arXiv paper](https://arxiv.org/abs/2409.07429), the ICML 2025 proceedings version, and the [official repo](https://github.com/zorazrw/agent-workflow-memory), checked on 12 October 2026.
+On web navigation with GPT-4, the paper reports WebArena task success of 35.5% against 23.5% for the BrowserGym agent, and Mind2Web step success of 45.1% against 36.2% for MindAct. Later work found the gain shrinks or disappears with newer models. This page explains how AWM builds workflows, the difference between its online and offline modes, the full results, the limits found by the authors and by later work, and how to build workflow memory into an agent today. Sources: the [arXiv paper](https://arxiv.org/abs/2409.07429), the ICML 2025 proceedings version, and the [official repo](https://github.com/zorazrw/agent-workflow-memory). The arXiv abstract was checked on 4 December 2026: it still gives 24.6% and 51.1% relative success rate on Mind2Web and WebArena.
 
 For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-term-memory/), with tested Python.
 

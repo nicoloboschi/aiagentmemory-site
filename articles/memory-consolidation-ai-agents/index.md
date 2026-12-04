@@ -2,7 +2,7 @@
 
 > Memory consolidation in AI agents merges duplicate memories, fixes conflicts and writes summaries, usually in the background. REM (arXiv 2610.27377) resolved 27.6% of coding tasks vs 24.9%, at 17% lower cost.
 
-Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session.
@@ -217,6 +217,10 @@ It's the process that turns raw records of what an agent saw into fewer, cleaner
 ### How is consolidation different from summarization?
 
 Summarization shortens one piece of text, such as a conversation. Consolidation works across the whole memory store: it compares new information with what is already stored, then merges, updates, invalidates or abstracts it. Summaries are one possible output of consolidation.
+
+### Is reflection a form of memory consolidation?
+
+It is the closest published pattern. Generative Agents (Park et al., 2023, arXiv 2304.03442) stores every experience in natural language, synthesizes those memories over time into higher-level reflections, and retrieves them to plan behavior. A reflection is a new, summarized memory written from many raw ones, which is what consolidation does. The paper's evaluation is a 25-agent sandbox, so it shows believable behavior, not a measured gain in task success. Checked on the arXiv abstract, 4 December 2026.
 
 ### When should an agent consolidate its memory?
 

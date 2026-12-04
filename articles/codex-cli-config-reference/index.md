@@ -2,7 +2,7 @@
 
 > Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, November 2026.
 
-Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-11-12 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
@@ -60,7 +60,12 @@ Codex memories are on a separate switch. `features.memories` must be true first.
 - `memories.max_rollout_age_days`: 30, clamped to 0 to 90.
 - `memories.min_rollout_idle_hours`: 6, clamped to 1 to 48.
 - `memories.min_rate_limit_remaining_percent`: 25.
-- `memories.disable_on_external_context`: false. When true, threads with MCP calls or web search stay out of memory.
+- `memories.max_rollouts_per_startup`: 16 candidates per startup pass, capped at 128.
+- `memories.consolidation_service_tier`: default (Standard).
+- `memories.disable_on_external_context`: false. When true, threads with MCP calls or web search stay out of memory. The older name `memories.no_memories_if_mcp_or_web_search` still works as an alias.
+- `memories.dual_write`: only matters with v1 selected. Set it to true to write both stores while still reading v1. With v2 selected, Codex writes only v2.
+
+Checked against OpenAI's config reference on 4 December 2026.
 
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
 

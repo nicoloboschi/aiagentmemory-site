@@ -2,7 +2,7 @@
 
 > Episodic memory in AI agents stores past events with their time and context. Covers what an episode holds, Reflexion and Generative Agents, and a FAISS build.
 
-Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-11-15 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Episodic memory in AI agents** is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in. The agent's code saves episodes outside the model and retrieves the relevant ones into the prompt.
@@ -155,7 +155,7 @@ Semantic memory is often derived from episodic memory: many episodes about a use
 
 ### What is episodic memory in an LLM?
 
-An LLM has no episodic memory of its own. Its weights hold general knowledge, and it forgets each conversation when the call ends. Episodic memory for LLMs is added by the application: it saves records of specific past events, with time and context, and retrieves the relevant ones into the prompt later.
+An LLM has no episodic memory of its own. Its weights hold general knowledge, and it forgets each conversation when the call ends. Episodic memory for LLMs is added by the application: it saves records of specific past events, with time and context, and retrieves the relevant ones into the prompt later. The published example is Generative Agents (Park et al., 2023, arXiv 2304.03442): it keeps a complete record of each agent's experiences in natural language and retrieves them to plan the next day. Checked on the arXiv abstract, 4 December 2026.
 
 ### What is the difference between episodic and semantic memory in AI agents?
 

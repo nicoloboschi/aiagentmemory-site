@@ -1,31 +1,31 @@
-# Hermes Agent Memory Provider Statistics (November 2026)
+# Hermes Agent Memory Provider Statistics (December 2026)
 
-> GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 29 Nov 2026, with what the Hermes docs say about each.
+> GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 4 Dec 2026, with what the Hermes docs say about each.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-02 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-04 · aiagentmemory.org
 
 
-**Short answer:** on 29 November 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best.
+**Short answer:** on 4 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best.
 
 Hermes Agent runs one external memory provider at a time, next to its built-in `MEMORY.md` and `USER.md` files. The providers and their install commands come from the [Hermes memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), read 29 November 2026. For the setup and the built-in files, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
 ## Providers, with stars and downloads
 
-Collected 2026-11-29 09:03 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider.
+Collected 2026-12-04 14:43 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Mem0 | mem0ai/mem0 | 69,610 | 8,296 | 2023-06-20 | 2026-11-27 | Apache-2.0 | 2,261,648 | 1,000,742 |
-| 2 | Hindsight | vectorize-io/hindsight | 64,076 | 7,418 | 2025-10-30 | 2026-11-28 | MIT | 1,003,579 | 284,746 |
-| 3 | OpenViking | volcengine/OpenViking | 42,994 | 3,589 | 2026-01-05 | 2026-11-29 | AGPL-3.0 | 422,183 | - |
-| 4 | Supermemory | supermemoryai/supermemory | 31,886 | 2,787 | 2024-02-27 | 2026-11-29 | MIT | 180,798 | 920,796 |
-| 5 | Memori | MemoriLabs/Memori | 17,669 | 4,045 | 2025-07-24 | 2026-10-03 | NOASSERTION | 16,538 | - |
-| 6 | Honcho | plastic-labs/honcho | 8,326 | 1,010 | 2023-09-10 | 2026-11-25 | AGPL-3.0 | 266,393 | 133,898 |
-| 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 49 | 20 | 2026-10-10 | 2026-11-28 | MIT | - | - |
+| 1 | Mem0 | mem0ai/mem0 | 70,051 | 8,354 | 2023-06-20 | 2026-11-27 | Apache-2.0 | 2,270,813 | 1,012,141 |
+| 2 | Hindsight | hindsightai/hindsight | 64,942 | 7,464 | 2025-10-30 | 2026-12-04 | MIT | 1,047,756 | 296,089 |
+| 3 | OpenViking | volcengine/OpenViking | 43,209 | 3,628 | 2026-01-05 | 2026-12-04 | AGPL-3.0 | 421,825 | - |
+| 4 | Supermemory | supermemoryai/supermemory | 32,058 | 2,807 | 2024-02-27 | 2026-12-03 | MIT | 197,347 | 975,850 |
+| 5 | Memori | MemoriLabs/Memori | 17,987 | 4,217 | 2025-07-24 | 2026-10-03 | NOASSERTION | 18,778 | - |
+| 6 | Honcho | plastic-labs/honcho | 8,390 | 1,021 | 2023-09-10 | 2026-12-03 | AGPL-3.0 | 264,121 | 129,504 |
+| 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 52 | 20 | 2026-10-10 | 2026-12-03 | MIT | - | - |
 
 Notes on the rows:
 
-- **Holographic** has only its plugin repository, not a memory library, so its 49 stars measure the plugin alone. It has no PyPI or npm package to count.
+- **Holographic** has only its plugin repository, not a memory library, so its 52 stars measure the plugin alone. It has no PyPI or npm package to count.
 - **Memori** has no license GitHub can detect (shown as NOASSERTION). Its last push was on 3 October 2026, the oldest in the table.
 - **OpenViking** and **Honcho** are AGPL-3.0, which matters if you plan to modify and host them. Hermes installs OpenViking from the plugin catalog, and its repository holds the Hermes plugin under `examples/hermes-plugin`.
 - The PyPI and npm names are the client packages: `mem0ai` (Python and npm), `hindsight-client` and `@vectorize-io/hindsight-client`, `supermemory`, `memori`, `honcho-ai` and `@honcho-ai/sdk`, `openviking`.
@@ -80,7 +80,7 @@ Limits to weigh:
 
 ### Which memory provider has the most adoption for Hermes Agent?
 
-Mem0 has the most GitHub stars (69,610) and the most PyPI downloads (2.26 million last month) of the seven providers we measured, collected 29 November 2026. Hindsight is second on stars (64,076) and has about 1.0 million PyPI and 285,000 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
+Mem0 has the most GitHub stars (70,051) and the most PyPI downloads (2.27 million last month) of the seven providers we measured, collected 4 December 2026. Hindsight is second on stars (64,942) and has about 1.05 million PyPI and 296,000 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
 
 ### Which Hermes memory providers did we leave out of the table, and why?
 
