@@ -297,7 +297,7 @@ Picking between them depends on your data and stack; the decision guide is in [h
 
 Storage isn't the limit. A database holds millions of items. The real limits are elsewhere:
 
-- **Retrieval quality.** LongMemEval found commercial chat assistants and long-context LLMs showed "a 30% accuracy drop" on information across sustained interactions, and that long-context LLMs lose 30% to 60% of their accuracy on its LongMemEval_S setting compared with being handed only the relevant sessions.
+- **Retrieval quality.** LongMemEval found commercial chat assistants and long-context LLMs showed "a 30% accuracy drop" on information across sustained interactions (abstract re-read 4 December 2026), and that long-context LLMs lose 30% to 60% of their accuracy on its LongMemEval_S setting compared with being handed only the relevant sessions.
 - **Changing facts.** When a user's situation changes, systems that can't tell old from new facts return either one.
 - **Extraction errors.** An LLM decides what to save. It can drop details or record things that were never said, and every bad memory gets reused.
 - **Token budget.** Only a few hundred to a few thousand tokens of memory fit usefully in each prompt. More memories mean more ranking, not more context.

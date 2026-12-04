@@ -74,6 +74,8 @@ What each model wrote is a progression from episodic notes to procedural rules:
 | Claude Opus 5 | Closed the loop: most entries held a rule, how it knew the rule was true, earlier answers, and warnings about traps |
 | Claude Opus 5.5 and Sonnet 5.5 | Same validated rules; with memory they scored about as Opus 5 did, from a slightly higher no-memory baseline |
 
+The same post checks the other side too. In a Pokémon game run, Claude Sonnet 3.7 wrote 413 memory files, one for each battle, item and character it met. Claude Fable 5 kept a much smaller folder, built around a current-goal file and a strategy folder, and progressed much further in the game (post re-read 4 December 2026). Writing less, but the right things, is the lesson.
+
 Two findings matter for anyone designing writable procedural memory. First, Anthropic found it works best to tell Claude what memory is for, not how to use it: a fixed rule to "record only failures" cost Opus 5 and Opus 4.7 much of the gain memory gave them. Second, steering helped weaker models most: prompting Sonnet 4.6 to read its memory files before answering and to test its theories nearly doubled its score, while Sonnet 5 read its memory unprompted 9 times out of 10. Anthropic's offline "dreaming" pass, which checks such rules against the original transcripts and rewrites the wrong ones, is covered in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
 ## Procedural memory in production agents

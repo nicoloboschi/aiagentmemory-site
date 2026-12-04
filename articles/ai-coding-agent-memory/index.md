@@ -155,7 +155,7 @@ Of the extraction-based servers, Hindsight has the most coding-agent coverage. O
 
 The limit: it returns more context per retrieval than Mem0 by default, so set a lower `max_tokens` to keep each session's prompt small.
 
-Each adds a dependency and, for extraction-based tools, LLM calls per write. Instruction files cost tokens too: Claude Code loads CLAUDE.md at the start of every session. Anthropic's cost page puts the enterprise average at about $13 per developer per active day (code.claude.com/docs/en/costs, read 2026-11-16); see [Claude Code cost](/articles/claude-code-cost/) for what each memory layer adds. Start with instruction files; add a server when the same lesson keeps getting lost across people or machines. The options are compared on [AI memory MCP servers](/articles/ai-memory-mcp-server/).
+Each adds a dependency and, for extraction-based tools, LLM calls per write. Instruction files cost tokens too: Claude Code loads CLAUDE.md at the start of every session. Anthropic's cost page puts the enterprise average at about $13 per developer per active day (code.claude.com/docs/en/costs, read 2026-11-16 and again 4 December 2026, still "around $13 per developer per active day"); see [Claude Code cost](/articles/claude-code-cost/) for what each memory layer adds. Start with instruction files; add a server when the same lesson keeps getting lost across people or machines. The options are compared on [AI memory MCP servers](/articles/ai-memory-mcp-server/).
 
 ## Can a coding agent's memory be poisoned?
 

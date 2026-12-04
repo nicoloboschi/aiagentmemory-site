@@ -126,7 +126,7 @@ Every framework uses its own words. Checked against each project's docs on 8 Oct
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
 | [LangGraph / LangMem](https://langchain-ai.github.io/langmem/concepts/conceptual_guide/) | Short-term (thread state); long-term semantic, episodic, procedural | Direct mapping |
-| [Letta](https://docs.letta.com/agent-sdk/memory) | Memory files in a git-backed MemFS; files under `system/` are in the prompt every turn, others are read on demand; background "dreaming" consolidates lessons | `system/` files act as working plus semantic memory; agents can also rewrite their own system prompt (procedural) |
+| [Letta](https://docs.letta.com/agent-sdk/memory) (checked 4 December 2026) | Memory files in a git-backed MemFS; files under `system/` are in the prompt every turn, others are read on demand; background "dreaming" consolidates lessons | `system/` files act as working plus semantic memory; agents can also rewrite their own system prompt (procedural) |
 | [Mastra](https://mastra.ai/docs/memory/observational-memory) | Message history, "working memory" (persistent structured user data like names and goals), semantic recall, Observational Memory | Mastra's working memory is closer to CoALA semantic memory; Observational Memory compresses history into an observation log |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
 | Mem0 | "Multi-level memory": user, session and agent state | A scope split; contents are mostly extracted facts |

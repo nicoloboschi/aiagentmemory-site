@@ -237,7 +237,7 @@ To test a memory system, replace `render_history` with your system's ingest and 
 
 ### What is the best benchmark for LLM memory?
 
-LongMemEval (ICLR 2025) and LoCoMo (ACL 2024) are the most reported. LongMemEval has 500 questions over five memory abilities; LoCoMo tests very long multi-session chats. For harder tests, MemoryAgentBench adds test-time learning and selective forgetting, and BEAM scales conversations up to 10M tokens.
+LongMemEval (ICLR 2025) and LoCoMo (ACL 2024) are the most reported. LongMemEval has 500 questions over five memory abilities (arXiv abstract re-read 4 December 2026); LoCoMo tests very long multi-session chats. For harder tests, MemoryAgentBench adds test-time learning and selective forgetting, and BEAM scales conversations up to 10M tokens.
 
 ### How is LongMemEval scored?
 

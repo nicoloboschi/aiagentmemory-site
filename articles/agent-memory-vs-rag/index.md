@@ -110,7 +110,7 @@ There's a third option people weigh: skip retrieval and put everything in a larg
 | Works across sessions | Only if you resend everything | Yes, for shared knowledge | Yes, for per-user knowledge |
 | Quality at scale | Drops as prompts grow | Depends on retrieval | Depends on extraction and retrieval |
 
-Long context degrades as it grows. Chroma's [Context Rot report](https://www.trychroma.com/research/context-rot) (July 2025) tested 18 models and found that "model performance varies significantly as input length changes, even on simple tasks." On LongMemEval, all models did better with a focused prompt than with the full history. That's the case for retrieval, whether from documents or memories.
+Long context degrades as it grows. Chroma's [Context Rot report](https://www.trychroma.com/research/context-rot) (July 2025) tested 18 models (report re-read 4 December 2026) and found that "model performance varies significantly as input length changes, even on simple tasks." On LongMemEval, all models did better with a focused prompt than with the full history. That's the case for retrieval, whether from documents or memories.
 
 ## What is a memory bank?
 

@@ -21,7 +21,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 ## LLM memory comparison table: license, storage and hosting
 
-| System | License | Storage model | Retrieval | Self-host | Hosted option |
+| System | License (Mem0, Graphiti and LangMem checked on GitHub 4 December 2026) | Storage model | Retrieval | Self-host | Hosted option |
 |---|---|---|---|---|---|
 | [Mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | Extracted facts in a vector store (local Qdrant by default; Postgres + pgvector for the server), plus an entity collection | Semantic + BM25 + entity matching, fused | Library or Docker server | Mem0 Platform |
 | [Graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | Temporal knowledge graph: entities, facts with validity windows, episodes | Semantic + BM25 + graph traversal | Yes (Neo4j, FalkorDB or Neptune) | No (that's Zep) |

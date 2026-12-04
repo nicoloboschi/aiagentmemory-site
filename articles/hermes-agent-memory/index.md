@@ -111,7 +111,7 @@ OpenViking has published a test against Hermes's own built-in memory. In its May
 
 How these provider plugins install, update and hook into each turn, plus the 79 Memory-shelf entries in the catalog at v0.23.0, is covered in [Hermes Agent plugins](/articles/hermes-agent-plugins/). Stars and PyPI/npm downloads for the providers are in [Hermes Agent memory provider statistics](/articles/hermes-memory-provider-statistics/).
 
-Setup is the same for each. Update Hermes first. The latest release is v0.23.6 (2 December 2026). Per the v0.23.1 release notes, v0.23.0 and older clients read a plugin catalog capped at 2 MiB, so `hermes plugins install` could quietly install an old pinned copy of a plugin added after your last update. v0.23.1 raised the cap to 16 MiB (PR #151860), so anything from v0.23.1 on is enough.
+Setup is the same for each. Update Hermes first. The latest release is v0.23.6 (2 December 2026), still the newest stable release when GitHub's releases list was checked on 4 December 2026. Per the v0.23.1 release notes, v0.23.0 and older clients read a plugin catalog capped at 2 MiB, so `hermes plugins install` could quietly install an old pinned copy of a plugin added after your last update. v0.23.1 raised the cap to 16 MiB (PR #151860), so anything from v0.23.1 on is enough.
 
 ```bash
 hermes plugins install honcho   # or mem0, hindsight, supermemory, openviking
