@@ -44,7 +44,7 @@ Fine-tuning can add knowledge, but it's a weak way to teach new facts. [Ovadia e
 
 ## Memory in the context window
 
-The **context window** is the token budget for one request: system prompt, conversation so far, retrieved documents, tool results, and the model's own output. It's the closest thing an LLM has to working memory. Everything the model "knows" about your situation has to be in there. The system prompt also holds the agent's rules and skills, which is the procedural memory covered in [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
+The **context window** is the token budget for one request: system prompt, conversation so far, retrieved documents, tool results, and the model's own output. It's the closest thing an LLM has to working memory. How far a long prompt can be trusted is covered in [context window limitations](/articles/context-window-limitations-solutions/). Everything the model "knows" about your situation has to be in there. The system prompt also holds the agent's rules and skills, which is the procedural memory covered in [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
 
 The mechanism that reads it is **self-attention**. For each new token, every layer compares that token's query vector with the key vectors of all earlier tokens, and mixes their value vectors by how well they match. That's how the model connects "it" in turn 12 with "the invoice" in turn 3.
 

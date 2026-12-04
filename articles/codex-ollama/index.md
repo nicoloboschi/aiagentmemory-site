@@ -1,15 +1,15 @@
 # Ollama Launch Codex (2026): Local Models Setup and Memory
 
-> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama docs read 2026-11-18.
+> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama docs read 2026-12-04.
 
-Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-11-18 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
 
 ## Quick setup
 
-Ollama's Codex integration page (docs.ollama.com/integrations/codex, read 2026-11-18) gives two ways in.
+Ollama's Codex integration page (docs.ollama.com/integrations/codex, read 2026-12-04) gives two ways in.
 
 The launch command sets up Codex for you:
 
@@ -76,18 +76,30 @@ The limits: each memory write calls an LLM, so a local model makes every save sl
 3. Keep AGENTS.md for rules you always want followed.
 4. Add a memory store only when sessions need to remember each other. [Hindsight](/articles/ai-memory-hindsight/) is the one this site covers in depth.
 
-Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) (read 2026-11-18); [Hindsight README](https://github.com/vectorize-io/hindsight); [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) (read 2026-11-12); [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight).
+Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) (read 2026-12-04); [Hindsight README](https://github.com/vectorize-io/hindsight); [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) (read 2026-11-12); [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight).
 
 
 ## FAQ
 
 ### How do I run Codex CLI with Ollama?
 
-Run ollama launch codex to start Codex against Ollama's models, or run codex --oss to use the local Ollama provider directly. Pick a model with -m, for example codex --oss -m gpt-oss:120b. Ollama's Codex page, read 2026-11-18, gives these commands.
+Run ollama launch codex to start Codex against Ollama's models, or run codex --oss to use the local Ollama provider directly. Pick a model with -m, for example codex --oss -m gpt-oss:120b. Ollama's Codex page, read 2026-12-04, gives these commands.
 
 ### What context window does Codex need with Ollama?
 
 Ollama's Codex page says to use a context window of at least 64k tokens for Codex. Set it on the local model before you judge the results.
+
+### How do I switch models inside Codex with Ollama?
+
+Type /model inside Codex. It lists your installed, tool-capable Ollama models and switches without a restart. The starting model stays selected, and each model keeps its own context window, vision and thinking settings. Ollama's Codex page, read 4 December 2026, describes this.
+
+### How do I undo ollama launch codex?
+
+Run ollama launch codex --restore. It removes the Ollama launch profile and the model catalog Ollama generated for Codex. To set the profile up again without starting Codex, run ollama launch codex --config.
+
+### Does Codex web search work with Ollama?
+
+Yes. Web-search requests sent through the Ollama profile are run by Ollama, for both local and cloud models. Sign in with ollama signin first. To turn web search off for one session, run codex --profile ollama-launch -c 'web_search="disabled"'. Source: Ollama's Codex page, read 4 December 2026.
 
 ### Does Codex memory work with Ollama models?
 

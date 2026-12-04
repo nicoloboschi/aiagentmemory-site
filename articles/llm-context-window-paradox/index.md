@@ -2,7 +2,7 @@
 
 > Yes, it is a real limit: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test on GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
 
-Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-11-20 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
@@ -133,6 +133,20 @@ What this means for the context window problem:
 
 More on these benchmarks is in [how to evaluate LLM memory](/articles/llm-memory-evaluation/) and [RAG vs agent memory](/articles/rag-vs-agent-memory/).
 
+## How the real systems handle a long prompt
+
+Each row is from that system's own page, opened on 4 December 2026. Pages change, so check them before you build on a row.
+
+| System | What it does when the prompt gets long | Its own page |
+|---|---|---|
+| Hindsight | Recall returns only the memories that fit a token budget you set (`max_tokens`), so each call sends a bounded amount of memory | [Hindsight README](https://github.com/vectorize-io/hindsight) |
+| Mem0 | At query time it returns only the most relevant memories; its own comparison page puts a retrieval at under 7K tokens on BEAM 10M | [Mem0 platform overview](https://docs.mem0.ai/overview) |
+| Letta | Core memory blocks are injected into the context window; messages stay in a database, so they are not lost when they leave the window | [Letta memory guide](https://docs.letta.com/guides/agents/memory) |
+| ChatGPT | Saved memories are stored separately from chat history; OpenAI states no separate storage limit for what ChatGPT can reference from chat history, and gives no number | [ChatGPT Memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq) |
+| Claude (chat app) | Saves memory as separate topics while you chat, and loads past chats by search (RAG), not by summary | [Claude chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) |
+
+In all five, the full history is kept outside the prompt and only a part of it is pulled back per call. A bigger window does not change that design.
+
 ## How to measure your effective context window
 
 Published benchmarks won't match your task. A quick in-house test:
@@ -164,4 +178,12 @@ Keep the window small and relevant instead of full. Retrieve only the passages a
 ### Is a memory system better than just using the full context window?
 
 Not always. In the October 2026 MemoryTax study (one LoCoMo conversation), Mem0 beat full context only with the weak GPT-4o-mini model; with GPT-6 Luna full context scored 92% against 80%, and with Claude Opus 5.5 both scored 95%. Another October 2026 paper found plain retrieval over the raw history ranked first in six of seven benchmark settings. Memory still matters when the history is too big for the window or cost per call matters, so test both on your own data.
+
+### Is the context window still a limit with a 1M-token model?
+
+Yes. A 1M-token window is large, but accuracy still drops well before the advertised size, facts in the middle of a long prompt still get missed, and every token is paid for again on each call. A bigger window moves the limit; it does not remove it.
+
+### How do you keep context from getting lost in a long conversation?
+
+Two ways: summarize or compact old turns, and keep long-lived facts outside the prompt so only what matters for this call goes back in. The table above shows how Letta, Mem0, ChatGPT and Claude do the second.
 

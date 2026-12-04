@@ -2,12 +2,12 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **Claude Code memory** is two built-in systems. **CLAUDE.md files** hold instructions you write, and Claude Code loads them at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight.
 
-Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. All facts were checked on 12 October 2026. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
+Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 4 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
 ## What is Claude Code memory?
 
@@ -238,4 +238,16 @@ Open /memory in a session and use the auto memory toggle, which saves autoMemory
 ### Is claude-mem better than Claude Code's built-in memory?
 
 They do different jobs. Built-in auto memory saves a few short notes about your preferences and project. claude-mem records what Claude did in every session, compresses it with an LLM and lets Claude search that history. Many people run both.
+
+### Does Claude Code remember things between sessions?
+
+Not by itself. Each session starts with an empty context window. Claude Code loads your CLAUDE.md files in full every session, and loads the first 200 lines or 25 KB of the auto memory index (MEMORY.md) when auto memory is on. Anything you said only in chat is gone when the session ends. Checked 4 December 2026 on Anthropic's memory docs.
+
+### Why do Claude Code instructions disappear after /compact?
+
+They were probably given only in chat. Anthropic's docs say the project-root CLAUDE.md survives /compact: Claude re-reads it from disk and puts it back into the session. Nested CLAUDE.md files and path-scoped rules load again when needed. Move any instruction you need every time into CLAUDE.md.
+
+### Does Hindsight bring Claude Code memory back after compaction?
+
+Yes, since the Hindsight Coding Agents package 0.9.0 (30 November 2026). When Claude Code compacts a long session, the package's hooks bring the relevant memories back. The package is separate from Claude Code's own CLAUDE.md and auto memory, and it needs a Hindsight server, which can be self-hosted (MIT) or Hindsight Cloud.
 

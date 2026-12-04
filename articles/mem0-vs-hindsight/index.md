@@ -106,9 +106,12 @@ Both vendors publish scores, and both are self-run. Mem0's own [Mem0 vs Hindsigh
 | LoCoMo | 92.5 | 92 |
 | BEAM 1M | 64.1 | 73.9 |
 | BEAM 10M | 48.6 | 64.1 |
+| Tokens per retrieval, LongMemEval | 6.7K | 23.9K |
+| Tokens per retrieval, LoCoMo | 6.9K | 36.2K |
+| Tokens per retrieval, BEAM 1M | 6.7K | 43.6K |
 | Tokens per retrieval, BEAM 10M | under 7K | about 27K |
 
-Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), checked 4 December 2026, gives the token count for BEAM 10M only. The other token counts we used earlier are not on that page now, so we have dropped them.
+Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), checked 4 December 2026, shows the top table with BEAM 10M tokens only. Its benchmark cards further down the same page show all four token counts, and the table above uses those.
 
 Hindsight's [benchmark site](https://benchmarks.hindsight.vectorize.io/) reports the same Hindsight scores (94.6 LongMemEval, 92 LoCoMo, 73.9 BEAM 1M, 64.1 BEAM 10M) but no token counts. The token columns are Mem0's measurements. Hindsight's README says research collaborators at Virginia Tech and The Washington Post reproduced its results.
 

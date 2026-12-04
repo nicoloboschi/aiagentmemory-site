@@ -11,7 +11,7 @@ Source: https://aiagentmemory.org/articles/llm-agent-memory-management/ · Updat
 
 **LLM agent memory management is the ongoing control of an agent's memory over its whole life: how many tokens memory may use per call, which events get saved, how history is compressed, how stored facts are merged and corrected, and when they're removed.** Building a memory store is a one-time job. Managing it is what keeps recall accurate after thousands of sessions.
 
-The need comes from two hard limits. The context window is finite and every token costs money and attention. The store keeps growing, and stale or duplicate memories get retrieved next to current ones. For the underlying types of memory, see [AI agent memory explained](/articles/ai-agent-memory-explained/). This page is about running it.
+The need comes from two hard limits. The context window is finite and every token costs money and attention; see [context window limitations](/articles/context-window-limitations-solutions/) for the numbers. The store keeps growing, and stale or duplicate memories get retrieved next to current ones. For the underlying types of memory, see [AI agent memory explained](/articles/ai-agent-memory-explained/). This page is about running it.
 
 ## The memory management lifecycle
 
