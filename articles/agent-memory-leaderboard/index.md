@@ -2,7 +2,7 @@
 
 > Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
 
-Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 There is no official **agent memory leaderboard**. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
@@ -102,7 +102,7 @@ OmniMemEval is the largest published run where every system used the same answer
 | Viking | 69.33 | 61.07 | **70.76** | 58.14 | 5,964 |
 | Zep / Graphiti | 63.83 | 79.80 | 68.70 | 56.11 | 1,862 |
 
-Source: [OmniMemEval results snapshot](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md), checked 12 October 2026. Selected rows; the page lists 14 backends plus PersonaMem v2 and HaluMem.
+Source: [OmniMemEval results snapshot](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md), re-read 4 December 2026: all nine rows match the snapshot, and the context-token column matches the snapshot's LoCoMo results page. Selected rows: bold marks the best of these nine, not of the whole snapshot. The full snapshot has higher BEAM 10M scores for some backends, such as Maasv (65.09) and LCM-X (63.32), and the page lists 14 backends plus PersonaMem v2 and HaluMem.
 
 What this table shows:
 

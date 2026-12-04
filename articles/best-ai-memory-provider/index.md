@@ -13,7 +13,7 @@ This page is the advice. For the raw facts on each system (license, storage, ret
 
 **An AI memory framework is a library or service that stores what an agent learns from interactions and returns the relevant parts on later calls.** It's also called a **memory layer**, **memory API** or **memory provider**. The terms overlap: a "layer" sits between your app and the LLM, an "API" or "provider" is usually the hosted version of the same thing.
 
-Here's the short answer by situation. All facts were checked against each project's README and docs on 8 October 2026.
+Here's the short answer by situation. This use-case table has no numbers. The prices, licenses and benchmarks are in the systems table below, checked on 3 and 4 December 2026.
 
 | If you need... | Start with | Also consider |
 |---|---|---|
@@ -31,11 +31,11 @@ Here's the short answer by situation. All facts were checked against each projec
 
 ## Main systems compared (checked 3 December 2026)
 
-One row per system. License and stars come from each GitHub repo's API on 3 Dec 2026; prices from each vendor's pricing page that day (Hindsight's from its pricing page, checked 16 Nov). "None checked" means we did not find a benchmark on the vendor's own pages this run.
+One row per system. License and stars come from each GitHub repo's API on 3 Dec 2026; prices from each vendor's pricing page that day (Hindsight's from its pricing page, checked 4 Dec). "None checked" means we did not find a benchmark on the vendor's own pages this run.
 
 | System | License | Self-hosting | Hosted price | Benchmark scores, and who ran them |
 |---|---|---|---|---|
-| Hindsight (repo `hindsightai/hindsight`) | MIT | Yes, free. The full server is open: graph, temporal recall, reflect, mental models | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call | LongMemEval 94.6, LoCoMo 92, BEAM 1M 73.9, BEAM 10M 64.1. Run by Hindsight; Mem0's comparison page shows the same figures. DolphinBench (Mem0's team): 69.50 |
+| Hindsight (repo `hindsightai/hindsight`) | MIT | Yes, free. The full server is open: graph, temporal recall, reflect, mental models | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories are free to store for 30 days, then $0.25 per 1M tokens a month | LongMemEval 94.6, LoCoMo 92, BEAM 1M 73.9, BEAM 10M 64.1. Run by Hindsight; Mem0's comparison page shows the same figures. DolphinBench (Mem0's team): 69.50 |
 | Mem0 | Apache-2.0 | Yes. Graph memory, Dream and user profiles are Custom-plan features on its platform | Free: 10,000 adds and 1,000 retrievals for 30 days, then 50,000 and 10,000 with your own LLM key. Custom for more | LongMemEval 94.4, LoCoMo 92.5, BEAM 1M 64.1, BEAM 10M 48.6. Run by Mem0 on its comparison page. DolphinBench (Mem0's team): 70.67, first |
 | Zep | Zep Cloud is closed; its open core Graphiti is Apache-2.0 | Graphiti only. Zep's self-hosted edition is deprecated | Free: 10,000 credits a month. Flex $125 a month for 50,000 credits | None checked |
 | Letta | Apache-2.0 (`letta-ai/letta-code` is the active repo) | Yes | Free: 3 stateful agents, bring your own keys. Pro $20 a month with $20 of credits | None checked |
@@ -133,7 +133,7 @@ Prices from each vendor's pricing page on 8 October 2026. They change often.
 | [Zep Cloud](https://www.getzep.com/pricing) | 10,000 credits/month | Flex $125/mo (50,000 credits) | Credits (1 credit per 350-byte episode) |
 | [Supermemory](https://supermemory.ai/pricing) | $5 monthly credits | Pro $19/mo ($20 credits) | Credit balance |
 | [Letta](https://docs.letta.com/letta-code/pricing) | Up to 3 stateful agents, bring your own keys | Pro $20/mo with $20 of credits; Teams Pro $20 per seat/mo | Plan + credits |
-| [Hindsight Cloud](https://vectorize.io/pricing) | Free starting credits | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call | Token usage |
+| [Hindsight Cloud](https://vectorize.io/pricing) | Free starting credits | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories are free to store for 30 days, then $0.25 per 1M tokens a month | Token usage |
 
 All of these except Zep's platform also have a free self-hosted route (Graphiti covers Zep's open-source side; Supermemory's local binary is free but not open source). Hindsight's self-hosted version includes every memory feature its cloud has, while Mem0 keeps graph memory, temporal reasoning and Dream consolidation on its hosted Platform. Since 26 October 2026 Mem0's free plan also needs your own LLM key after 30 days, and graph memory and Dream are only on custom plans; [what is Mem0](/articles/what-is-mem0-ai/) has the new limits and what a key costs per 1,000 adds.
 
