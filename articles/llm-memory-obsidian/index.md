@@ -1,13 +1,13 @@
-# LLM Memory With Obsidian (2026): Karpathy's LLM Wiki Pattern
+# Obsidian Memory for AI Agents (2026): Karpathy's LLM Wiki
 
-> Yes, Obsidian can be LLM memory: an agent keeps a Markdown wiki built from your sources, after Karpathy's LLM Wiki gist (April 2026).
+> Yes, Obsidian can be AI agent memory (checked Dec 2026): an agent keeps a Markdown wiki built from your sources, after Karpathy's LLM Wiki gist (April 2026).
 
-Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-11-16 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-04 · aiagentmemory.org
 
 
-**Using Obsidian as LLM memory** means letting an AI agent write and maintain a folder of linked Markdown notes that you browse in Obsidian. The best-known version is **Andrej Karpathy's LLM Wiki**, published as a gist in April 2026. You drop sources into a folder, the agent compiles them into wiki pages, and both of you read the wiki instead of re-searching raw documents.
+**Yes, Obsidian can be an AI agent's memory.** Using Obsidian as LLM memory means letting an AI agent write and maintain a folder of linked Markdown notes that you browse in Obsidian. The best-known version is **Andrej Karpathy's LLM Wiki**, published as a gist in April 2026. You drop sources into a folder, the agent compiles them into wiki pages, and both of you read the wiki instead of re-searching raw documents.
 
-This page explains what Karpathy actually proposed, how to set it up with Obsidian, the tools that help it scale, and when a memory server fits better. The main source is Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), dated April 4, 2026.
+This page explains what Karpathy actually proposed, how to set it up with Obsidian, the tools that help it scale, and when a memory server fits better. The main source is Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), created April 4, 2026. We re-read it on 4 December 2026, along with Basic Memory's latest release (v1.0.0, 29 October 2026) and the Hindsight Obsidian plugin's README (Hindsight's latest release is v1.3.1, 2 December 2026).
 
 ## What is Karpathy's LLM Wiki?
 
@@ -86,7 +86,7 @@ An index file stops working once the wiki has thousands of pages. Options:
 - **Obsidian CLI.** Obsidian has an official command-line interface (it needs the 1.12 installer) that talks to the running app: `obsidian search query="..."`, `obsidian read`, `obsidian create`. An agent can call it from a shell.
 - **Basic Memory.** An AGPL-3.0 MCP server that stores notes as Markdown with an SQLite index. Point Obsidian at its folder and both see the same files. Version 1.0 (29 October 2026) renamed its MCP tools to `bm_write`, `bm_read`, `bm_search` and so on, so older prompts that call `write_note` need updating; the full list is in [AI memory MCP servers](/articles/ai-memory-mcp-server/#other-memory-mcp-servers-compared).
 - **OpenClaw Memory Wiki.** [OpenClaw's](/articles/openclaw-ai-agent-memory/) `memory-wiki` plugin compiles agent knowledge into a vault with structured claims and evidence, and can write Obsidian-friendly Markdown.
-- **A memory server over the vault.** Hindsight's [Obsidian plugin](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) (beta, installed through BRAT) syncs a vault one way into a Hindsight bank, tags notes by vault, folder and date, and answers questions with citations to the source notes; the vault stays the source of truth.
+- **A memory server over the vault.** Hindsight's [Obsidian plugin](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) (beta, installed through BRAT) syncs a vault one way into a Hindsight bank, tags notes by vault, folder and date, and answers questions with citations to the source notes; the vault stays the source of truth. Limits from its README: it is in beta, chat conversations are not stored by default, and each note goes through an LLM extraction step when it is retained, so syncing a large vault costs LLM calls.
 
 ### Dating notes by last edit (Hindsight v1.2.0)
 
@@ -135,6 +135,10 @@ Make the vault the agent's working folder, put source documents in a raw folder 
 ### Is an LLM wiki better than RAG?
 
 It's different. RAG re-finds fragments on every question. A wiki compiles knowledge once and keeps it updated, so cross-references and contradictions are already worked out. Karpathy notes an index file works at moderate scale; past that you add a search tool such as qmd.
+
+### Can Obsidian sync with a memory server?
+
+Yes, through Hindsight's Obsidian plugin. It is in beta and is installed with BRAT. It syncs your vault one way into a Hindsight bank, and chat answers cite the notes they came from. The vault stays the source of truth, and each note costs an LLM call when it is retained.
 
 ### How does a memory server date notes I keep editing?
 

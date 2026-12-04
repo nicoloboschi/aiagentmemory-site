@@ -2,7 +2,7 @@
 
 > Local LLMs don't remember between chats. How to add persistent memory offline: chat apps, MCP, and tested Python with Ollama, SQLite, Mem0 and the Agno agent framework.
 
-Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-10-23 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 A **local LLM has no memory of its own**. Ollama, LM Studio and llama.cpp process each request and keep nothing. To give a local LLM memory, use a chat app with a memory feature (Open WebUI, AnythingLLM), connect a local MCP memory server, or build it: save facts to SQLite or a local vector store, embed them with a local model, and add the relevant ones to each prompt. For a lightweight open-source agent in Python with SQLite memory on Ollama, use [Agno](#lightweight-open-source-agents-with-sqlite-memory) (Apache-2.0) or the [short script below](#example-1-local-memory-from-scratch-with-ollama-and-sqlite). Every tool here is free to run locally, with no usage limits beyond your hardware ([licenses](#licenses-and-cost-of-local-memory-tools)). To run the Claude Code coding agent on a local Ollama model, see [Claude Code with Ollama](/articles/claude-code-ollama/).
@@ -13,7 +13,7 @@ A **local LLM has no memory of its own**. Ollama, LM Studio and llama.cpp proces
 
 You can see the statelessness in [Ollama's chat API](https://docs.ollama.com/api/chat): the `messages` field is the "chat history as an array of message objects," and there's no session ID. The client sends the whole conversation every time.
 
-Even within one chat, the history is cut at the context length. Per [Ollama's context length docs](https://docs.ollama.com/context-length), the default depends on VRAM: 4k tokens under 24 GiB, 32k for 24-48 GiB, and 256k at 48 GiB or more. On a typical laptop, that means a long chat silently drops its early turns. You can raise it with `OLLAMA_CONTEXT_LENGTH=64000 ollama serve` or the app's slider, at the cost of more memory. The trade-offs of bigger windows on local models are in [largest context window open-source LLMs](/articles/largest-context-window-llm-open-source/), and [context window limitations](/articles/context-window-limitations-solutions/) covers why accuracy drops as the window fills, and when plain retrieval or full context beats a memory system.
+Even within one chat, the history is cut at the context length. Per [Ollama's context length docs](https://docs.ollama.com/context-length), checked 4 December 2026, the default depends on VRAM: 4k tokens under 24 GiB, 32k for 24-48 GiB, and 256k at 48 GiB or more. On a typical laptop, that means a long chat silently drops its early turns. You can raise it with `OLLAMA_CONTEXT_LENGTH=64000 ollama serve` or the app's slider, at the cost of more memory. The trade-offs of bigger windows on local models are in [largest context window open-source LLMs](/articles/largest-context-window-llm-open-source/), and [context window limitations](/articles/context-window-limitations-solutions/) covers why accuracy drops as the window fills, and when plain retrieval or full context beats a memory system.
 
 A bigger window still empties when the chat ends. Long-term memory needs storage outside the model.
 
@@ -159,7 +159,7 @@ In our run, `gemma4:e2b` stored two facts ("User is allergic to peanuts.", "User
 
 Several agent memory servers accept a local model as their LLM, so you can self-host the whole stack:
 
-- **[Hindsight](https://github.com/vectorize-io/hindsight)** lists `ollama`, `lmstudio` and `llamacpp` as fully local LLM providers. It runs under Docker, pip or embedded in Python, and can use an embedded Postgres (`pg0`), so you don't need a database server. Clients are Python, TypeScript and Go, and its MCP server works with MCP hosts like LM Studio and Jan. It's MIT-licensed with every feature in the open-source release: graph and time-aware search, consolidation of facts into observations, and `reflect`. The local catch: each write and each consolidation pass calls your LLM, so a small model on a laptop does a lot more work than with a plain SQLite store. It also returns more text per lookup than Mem0 by default (about 4x, by Mem0's own measurements), which matters with Ollama's 4k default window: set `max_tokens` on recall lower.
+- **[Hindsight](https://github.com/vectorize-io/hindsight)** lists `ollama`, `lmstudio` and `llamacpp` as fully local LLM providers. It runs under Docker, pip or embedded in Python, and can use an embedded Postgres (`pg0`), so you don't need a database server. Clients are Python, TypeScript and Go, and its MCP server works with MCP hosts like LM Studio and Jan. It's MIT-licensed with every feature in the open-source release: graph and time-aware search, consolidation of facts into observations, and `reflect`. The local catch: each write and each consolidation pass calls your LLM, so a small model on a laptop does a lot more work than with a plain SQLite store. It also returns more text per lookup than Mem0 by default (about 4x, by Mem0's own measurements), which matters with Ollama's 4k default window: set `max_tokens` on recall lower. Its README (checked 4 December 2026) lists `ollama`, `lmstudio` and `llamacpp` as fully local providers. Limit: every retain runs an LLM extraction, so a small local model pulls out fewer facts. We have not tested Hindsight on a local model.
 - **Mem0's self-hosted server** wraps the library above in a FastAPI service with Postgres and pgvector.
 - **Letta** (see [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/)) and **Cognee** can also be self-hosted; check each project's docs for current local-model support before you commit.
 
@@ -208,6 +208,10 @@ If you use a chat app, turn on its memory feature: Open WebUI and AnythingLLM bo
 ### Is there a lightweight open-source AI agent with SQLite memory that runs on Ollama in Python?
 
 Yes. Agno (Apache-2.0) is a Python agent framework: pass SqliteDb(db_file=...) and update_memory_on_run=True with an Ollama model, and it saves sessions and extracted user memories in one SQLite file. Hermes Agent (MIT) is a full agent that keeps sessions in SQLite and can use Ollama. Both are free to run locally with no usage limits.
+
+### Can Hindsight run fully on your own machine?
+
+Yes. Its README (checked 4 December 2026) lists Ollama, LM Studio and llama.cpp as fully local LLM providers, and it can run its database embedded (pg0) so no separate database server is needed. Every retain still runs an LLM extraction, so a small local model extracts less than a large one.
 
 ### Does Jan have long-term memory?
 

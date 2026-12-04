@@ -2,12 +2,12 @@
 
 > How Grok Bot memory works: what each Bot remembers, what all Bots share, what xAI hasn't documented, and the Hindsight, Supermemory and claude-mem plugins.
 
-Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-11-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-04 · aiagentmemory.org
 
 
-**Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem.
+**Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 4 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.x.ai/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on November 30, 2026, and updated to match it. Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.x.ai/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 4 December 2026 and matches what is written here. Star counts are from the GitHub API on 4 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -62,7 +62,7 @@ Three memory tools document a Grok Bot integration. All three work around the sa
 | Shared memory across Bots | Yes, shared bank and Bot-to-Bot handoffs | Same account, scoping not documented | One local store, tagged by Bot |
 | Reads other tools' memory | Yes: Claude Code, ChatGPT, Hermes, OpenClaw banks (read only) | Not documented | Same worker as its other installs, if you run them |
 | Where data lives | Hindsight Cloud, or self-hosted (needs public HTTPS MCP with OAuth 2.1) | Supermemory cloud | Your machine (`127.0.0.1`), or a remote worker |
-| Open source | Yes, MIT (~53,200 GitHub stars, Oct 24, 2026) | Server source not public | Yes (~102,600 GitHub stars, Oct 24, 2026) |
+| Open source | Yes, MIT (64,677 GitHub stars, 4 Dec 2026) | Server source not public | Yes (121,640 GitHub stars, 4 Dec 2026) |
 
 Sources: [Hindsight Grok Bot docs](https://hindsight.vectorize.io/sdks/integrations/grok-bot) and [launch post](https://hindsight.vectorize.io/blog/2026/10/09/grok-bot-agent-memory) (October 9, 2026); [Supermemory Grok Bot docs](https://supermemory.ai/docs/integrations/grok-bot); [claude-mem Grok Bot docs](https://docs.claude-mem.ai/grok-bot). Star counts from the GitHub API. We found no Grok Bot plugin from Mem0.
 
@@ -76,7 +76,7 @@ Hindsight is the plugin built most directly for running several Bots. Each Bot w
 
 It's also the only one of the three that reads memory other tools wrote. If Claude Code, ChatGPT, Hermes or OpenClaw already write to Hindsight banks, a Bot can read them. It finds them with `list_banks` and judges which are relevant; nothing maps them in a config file. For how that works in Hermes, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
-Bots that run for months build long histories, and long histories are where Hindsight's numbers lead. On BEAM at 10M tokens, Hindsight scored 64.1 against Mem0 Platform's 48.6, on Mem0's own comparison page (vendor-reported benchmarks, October 2026). On LongMemEval, Hindsight reports 94.6 and Supermemory 85.2, both vendor-reported. These are benchmark runs, not Grok Bot tests; no one has published a Grok Bot memory benchmark. Hindsight's server is MIT-licensed, with graph, temporal recall and consolidation all in the open-source version ([GitHub](https://github.com/vectorize-io/hindsight)).
+Bots that run for months build long histories, and long histories are where Hindsight's numbers lead. On BEAM at 10M tokens, Hindsight scored 64.1 against Mem0 Platform's 48.6, on Mem0's own comparison page (vendor-reported benchmarks, October 2026). On LongMemEval, Hindsight reports 94.6. Supermemory's own number is 85.2 with a Gemini-3 setup (81.6 with GPT-4o), as copied in Hindsight's paper. All of these are vendor-reported. These are benchmark runs, not Grok Bot tests; no one has published a Grok Bot memory benchmark. Hindsight's server is MIT-licensed, with graph, temporal recall and consolidation all in the open-source version ([GitHub](https://github.com/vectorize-io/hindsight)).
 
 The limits, from Hindsight's own docs:
 
@@ -107,6 +107,10 @@ For the same question in another agent app, see [Codex memory](/articles/codex-m
 ### Does Grok Bot have memory?
 
 Yes. xAI's docs say a Bot can retain stable preferences, important facts and summaries from its work. That memory belongs to one Bot: Bots keep separate conversations and learned memory. A few facts about you, such as your name and time zone, are shared by all your Bots. Other context passes between Bots through direct messages, group chats and files on the shared computer.
+
+### Can I copy a Grok Bot's memory to a new Bot?
+
+No. Duplicating a Bot copies its profile, settings, enabled skills, routines and avatar, but not its conversation history, learned memory or attachments (xAI's Bots page, re-read 4 December 2026). To carry facts over, save them in a shared place: a file in the shared computer's workspace, or a plugin's shared bank.
 
 ### Do Grok Bots share memory with each other?
 

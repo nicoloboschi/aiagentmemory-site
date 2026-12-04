@@ -79,7 +79,7 @@ Anthropic now gives frontier models simple guidance: write a note when asked or 
 Four jobs a dream can do, each with an example in the post:
 
 - **Correct.** A note placed the Mt. Moon PokéCenter on the wrong side, so Claude kept walking off a one-way ledge. A dream checked the note against the transcript, rewrote it, and the next run reached Cerulean City.
-- **Build representations.** The wiki pattern, popularized by [Andrej Karpathy's LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) and covered in [LLM memory with Obsidian](/articles/llm-memory-obsidian/), is pages Claude writes and links so it can navigate what it knows. Over 128 dreaming sessions on the 420M-token corpus, wiki-only accuracy rose from 13% to 48% of graded criteria, and search plus wiki reached 61%.
+- **Build representations.** The wiki pattern, popularized by [Andrej Karpathy's LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) and covered in [Obsidian memory](/articles/llm-memory-obsidian/), is pages Claude writes and links so it can navigate what it knows. Over 128 dreaming sessions on the 420M-token corpus, wiki-only accuracy rose from 13% to 48% of graded criteria, and search plus wiki reached 61%.
 - **Promote.** Dreaming can float a few notes to the top of the hierarchy for preemptive loading at session start, and keep that layer small by pushing detail down and leaving links. The post cites Claude Code's warning that longer instruction files reduce adherence.
 - **Fill gaps.** A second dreaming pass over one LAB wiki found nine links to a page that did not exist, repointed them to the right page, and added three pages including an index.
 

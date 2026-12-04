@@ -54,7 +54,7 @@ On cost, the trade-off is clear:
 
 - **Writes cost more.** Hindsight calls an LLM to extract facts on every retain. Hindsight Cloud bills retain and recall per token. Self-hosting is free, but the LLM calls are yours.
 - **Reads return more context by default.** Mem0's own measurement, on its comparison page, puts Hindsight at about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0. Hindsight lets you set a lower token budget.
-- **Long histories are its strength.** On BEAM 10M, Hindsight scored 64.1 and Mem0 scored 48.6. Both figures come from Mem0's comparison page (mem0.ai/compare/mem0-vs-hindsight). They are vendor numbers, not an independent test.
+- **Long histories are its strength.** On BEAM 10M, Hindsight scored 64.1 and Mem0 scored 48.6. Both figures come from Mem0's comparison page (mem0.ai/compare/mem0-vs-hindsight); our side-by-side is [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). They are vendor numbers, not an independent test.
 - **The old Claude Code plugin is retired.** Switch to the Coding Agents package. It does not carry over the old plugin's recall and retain settings.
 
 For a small project, a short CLAUDE.md is the cheaper option. A memory server makes more sense when many sessions need the same facts back. Measure both on your own repo with `/usage` before you choose.

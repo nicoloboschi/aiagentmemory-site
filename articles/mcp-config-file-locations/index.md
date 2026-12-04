@@ -93,7 +93,7 @@ VS Code's workspace file uses the key `servers`, not `mcpServers`. OpenClaw's se
 
 ## Where memory fits
 
-An MCP server is a way to give an agent memory tools. Hindsight has an MCP endpoint: the Grok Bot integration README lists `https://api.hindsight.vectorize.io/mcp` (OAuth, no API key) as its server. For Hermes Agent and OpenClaw, the Hindsight plugin is the usual route and does not need an MCP entry; see [the Hermes Agent config reference](/articles/hermes-agent-config-reference/) and [the OpenClaw config reference](/articles/openclaw-config-reference/). Limit: if you run your own Hindsight server and want an MCP client to reach it, the MCP endpoint must be public HTTPS with OAuth 2.1, according to Hindsight's integration notes.
+An MCP server is a way to give an agent memory tools. Hindsight has an MCP endpoint: the [Grok Bot memory](/articles/grok-bot-memory/) integration README lists `https://api.hindsight.vectorize.io/mcp` (OAuth, no API key) as its server. For Hermes Agent and OpenClaw, the Hindsight plugin is the usual route and does not need an MCP entry; see [the Hermes Agent config reference](/articles/hermes-agent-config-reference/) and [the OpenClaw config reference](/articles/openclaw-config-reference/). Limit: if you run your own Hindsight server and want an MCP client to reach it, the MCP endpoint must be public HTTPS with OAuth 2.1, according to Hindsight's integration notes.
 
 ## Scope
 

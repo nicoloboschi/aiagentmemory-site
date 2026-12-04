@@ -1,13 +1,15 @@
-# Mem0 vs Hindsight: Agent Memory Layers Compared
+# Mem0 vs Hindsight: Which Agent Memory to Pick (2026)
 
-> Mem0 vs Hindsight compared (Oct 2026): how each stores and retrieves memory, open-source vs hosted features, benchmarks and token cost, pricing, and which fits.
+> Mem0 vs Hindsight compared (Dec 2026): how each stores and retrieves memory, open-source vs hosted features, benchmarks and token cost, pricing, and which fits.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-04 · aiagentmemory.org
 
+
+**Short answer (4 December 2026): pick Hindsight for long histories and for a full feature set you can self-host for free. Pick Mem0 for the smallest prompt per call, the cheapest writes and hosted SOC 2 / HIPAA.** Mem0's own comparison page shows Hindsight ahead on the two BEAM long-history tests, and Mem0 returning about 4x fewer tokens per retrieval. Every score is vendor-run.
 
 **Mem0 vs Hindsight** is a choice between two memory layers that sit beside your agent, not inside it. Hindsight does more work per memory: it links entities and time, merges facts into observations in the background, and can reason over them with `reflect`. Mem0 keeps memory lean: one LLM pass extracts facts, and search returns a small set of them cheaply.
 
-The data splits along that line. On Mem0's own comparison page, Hindsight leads by 9.8 points on BEAM 1M and 15.5 points on BEAM 10M, the long-history tests, and ships graph, temporal recall and consolidation in its MIT release, where Mem0 keeps them on its paid Platform. Mem0 returns about 4x fewer tokens per retrieval and lists SOC 2 and HIPAA for its Platform. This page compares them on memory model, retrieval, what's free versus paid, benchmarks and cost, using each project's README, docs and pricing pages, checked on 12 October 2026. For Supermemory, the third option most teams compare, see [Hindsight vs Supermemory](/articles/hindsight-vs-supermemory/).
+The data splits along that line. On Mem0's own comparison page, Hindsight leads by 9.8 points on BEAM 1M and 15.5 points on BEAM 10M, the long-history tests, and ships graph, temporal recall and consolidation in its MIT release, where Mem0 keeps them on its paid Platform. Mem0 returns about 4x fewer tokens per retrieval and lists SOC 2 and HIPAA for its Platform. This page compares them on memory model, retrieval, what's free versus paid, benchmarks and cost, using each project's README, docs and pricing pages, checked 12 October 2026, with Mem0's comparison and pricing pages and both GitHub star counts re-checked on 4 December 2026. For Supermemory, the third option most teams compare, see [Hindsight vs Supermemory](/articles/hindsight-vs-supermemory/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -15,9 +17,9 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Mem0 is an Apache 2.0 memory layer that uses an LLM to pull durable facts from conversations, stores them per user, agent or session, and returns the relevant ones on search. Hindsight is an MIT-licensed memory server from Vectorize that extracts facts, entities and time data into memory banks, searches them four ways in parallel, and reasons over them with a reflect operation.**
 
-**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It had about 67,000 GitHub stars in October 2026, the most of any agent memory project. Our page on [what Mem0 is](/articles/what-is-mem0-ai/) covers it in depth.
+**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It had 70,030 GitHub stars on 4 December 2026 (GitHub API). Our page on [what Mem0 is](/articles/what-is-mem0-ai/) covers it in depth.
 
-**[Hindsight](https://github.com/vectorize-io/hindsight)** runs as a Docker container, a pip-installed server, a Helm chart, an embedded Python server, or the managed Hindsight Cloud. It had about 48,600 stars. The [Hindsight overview](/articles/ai-memory-hindsight/) covers its design and limits.
+**[Hindsight](https://github.com/vectorize-io/hindsight)** runs as a Docker container, a pip-installed server, a Helm chart, an embedded Python server, or the managed Hindsight Cloud. It had 64,677 stars on 4 December 2026 (GitHub API; the repo moved to `hindsightai/hindsight`). The [Hindsight overview](/articles/ai-memory-hindsight/) covers its design and limits.
 
 Neither runs your agent. Your code (or a framework integration) calls them before and after model turns.
 
@@ -36,7 +38,7 @@ Neither runs your agent. Your code (or a framework integration) calls them befor
 | SDKs | Python, TypeScript, REST, CLI | Python, TypeScript, Go, REST, CLI |
 | MCP | Hosted MCP server (Platform key) | MCP endpoint per bank, self-hosted or cloud |
 | Storage | Vector store of your choice; server uses Postgres + pgvector | PostgreSQL + pgvector, Oracle 23ai, or embedded pg0 |
-| Hosted pricing | Free (own LLM key after 30 days); Custom plans | Usage-based, free credits to start |
+| Hosted pricing | Free plan: 10,000 adds for 30 days, then 50,000 with your own LLM key; Custom plans | Usage-based, free credits to start |
 | Compliance (hosted) | SOC 2 Type 1, HIPAA | None listed |
 
 Sources: the two READMEs, Mem0's [Mem0 vs Hindsight page](https://mem0.ai/compare/mem0-vs-hindsight) (compliance row), [Platform vs Open Source](https://docs.mem0.ai/platform/platform-vs-oss) page and [pricing page](https://mem0.ai/pricing).
@@ -98,12 +100,15 @@ The shape is the same: write after a turn, read before the next. The difference 
 
 Both vendors publish scores, and both are self-run. Mem0's own [Mem0 vs Hindsight page](https://mem0.ai/compare/mem0-vs-hindsight) lists them side by side:
 
-| Benchmark | Mem0 | Hindsight | Mem0 tokens / retrieval | Hindsight tokens / retrieval |
-|---|---|---|---|---|
-| LongMemEval | 94.4 | 94.6 | 6.7K | 23.9K |
-| LoCoMo | 92.5 | 92 | 6.9K | 36.2K |
-| BEAM 1M | 64.1 | 73.9 | 6.7K | 43.6K |
-| BEAM 10M | 48.6 | 64.1 | under 7K | about 27K |
+| Benchmark | Mem0 | Hindsight |
+|---|---|---|
+| LongMemEval | 94.4 | 94.6 |
+| LoCoMo | 92.5 | 92 |
+| BEAM 1M | 64.1 | 73.9 |
+| BEAM 10M | 48.6 | 64.1 |
+| Tokens per retrieval, BEAM 10M | under 7K | about 27K |
+
+Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), checked 4 December 2026, gives the token count for BEAM 10M only. The other token counts we used earlier are not on that page now, so we have dropped them.
 
 Hindsight's [benchmark site](https://benchmarks.hindsight.vectorize.io/) reports the same Hindsight scores (94.6 LongMemEval, 92 LoCoMo, 73.9 BEAM 1M, 64.1 BEAM 10M) but no token counts. The token columns are Mem0's measurements. Hindsight's README says research collaborators at Virginia Tech and The Washington Post reproduced its results.
 
@@ -128,12 +133,14 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 
 **Mem0 is the stronger pick when:**
 
-- **Prompt size matters.** It returns under 7K tokens per retrieval against Hindsight's 24K-44K on Mem0's measurements. Hindsight's `max_tokens` budget is yours to set lower, but the benchmark scores above come with the larger counts.
+- **Prompt size matters.** It returns under 7K tokens per retrieval against Hindsight's about 27K at BEAM 10M, on Mem0's page. Hindsight's `max_tokens` budget is yours to set lower, but the benchmark scores above come with the larger count.
 - **Writes must be cheap.** One LLM pass per `add`; Hindsight's retain and consolidation both call an LLM.
 - **You need compliance on a hosted service.** Mem0 lists SOC 2 Type 1 and HIPAA for its Platform.
-- **You want the biggest community.** About 67,000 stars against Hindsight's 48,600.
+- **You want the bigger community.** About 70,000 GitHub stars against Hindsight's 64,677 (4 December 2026).
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+
+**Which is free to run at home?** Both are free to self-host. Hindsight's MIT release has the full feature set (graph links, temporal recall, observations, `reflect`), so you pay only for your LLM calls and PostgreSQL. Mem0's open-source SDK dropped graph memory in April 2026, and temporal reasoning, decay and Dream are on its paid Platform. Both need an LLM key for writes.
 
 ## Mem0 or Hindsight: how to choose
 
@@ -162,6 +169,10 @@ Both are memory layers your agent calls to store and fetch memories. Mem0 extrac
 ### Is Hindsight more accurate than Mem0?
 
 On long histories, yes, by Mem0's own comparison page: Hindsight leads on BEAM 1M (73.9 vs 64.1) and BEAM 10M (64.1 vs 48.6). On the shorter tests they're close: Hindsight 94.6 vs 94.4 on LongMemEval, Mem0 92.5 vs 92 on LoCoMo. Mem0 returns about 4x fewer tokens per retrieval. All scores are vendor-run.
+
+### Which is free to run at home, Mem0 or Hindsight?
+
+Both are free to self-host, and you pay only for your LLM calls and database. Hindsight's MIT release includes graph links, temporal recall, observations and reflect. Mem0's open-source SDK dropped graph memory in April 2026; temporal reasoning, decay and Dream are on its paid Platform (checked 4 December 2026).
 
 ### Which is better for self-hosting, Mem0 or Hindsight?
 

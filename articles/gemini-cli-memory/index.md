@@ -57,7 +57,7 @@ The [context page](https://github.com/google-gemini/gemini-cli/blob/main/docs/cl
 A memory server such as Hindsight keeps history outside the files and returns what matches a question. For Gemini CLI, check three things first:
 
 - **No installer.** Hindsight's [Coding Agents package](https://hindsight.vectorize.io/sdks/integrations/coding-agents) installs into 22 CLI agents, and Gemini CLI is not one of them (read 2026-11-12). Do not expect `npx @vectorize-io/hindsight-coding-agents install gemini-cli` to work.
-- **An MCP server.** Hindsight has an MCP server, and the Grok Bot integration uses its cloud endpoint, `https://api.hindsight.vectorize.io/mcp`, with OAuth. Gemini CLI connects to MCP servers through the `mcpServers` object in `settings.json`. We found no Gemini CLI setup in Hindsight's docs, so we have not tested this connection and cannot say what it does in practice.
+- **An MCP server.** Hindsight has an MCP server, and the [Grok Bot memory](/articles/grok-bot-memory/) integration uses its cloud endpoint, `https://api.hindsight.vectorize.io/mcp`, with OAuth. Gemini CLI connects to MCP servers through the `mcpServers` object in `settings.json`. We found no Gemini CLI setup in Hindsight's docs, so we have not tested this connection and cannot say what it does in practice.
 - **Model cost.** Hindsight calls an LLM when it stores facts, and its reflect step calls one too. Gemini CLI's file memory makes no extra model call.
 
 Gemini CLI's file memory is free and needs nothing extra. Keep it for rules and a few stable facts. A separate server only makes sense when you need search across many past sessions, and you should test it on your own work first.

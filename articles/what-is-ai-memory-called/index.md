@@ -2,7 +2,7 @@
 
 > How does memory work in AI? The model forgets, so the app saves notes, searches them and adds them to the prompt. ChatGPT, Claude, Gemini, Mem0, Letta and Hindsight compared step by step.
 
-Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-11-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop.
@@ -102,7 +102,7 @@ The search step. It might load everything (fine for a short list of notes), run 
 
 Facts change. "Lives in Berlin" should replace "lives in Paris," not sit next to it. Systems handle this by overwriting, by marking old facts as outdated, or by letting the user edit the list. Deletion also has to work end to end for privacy.
 
-Developers who build their own agent pick a tool for these parts or write them. Open-source memory servers bundle all four. **[Hindsight](https://github.com/vectorize-io/hindsight)** (MIT), for example, uses an LLM to extract facts, entities and dates on write, stores them in PostgreSQL with pgvector, and searches by meaning, keywords, entity links and time in parallel. For update logic, it merges related facts into **observations** that are refined as new evidence arrives, not overwritten. The tradeoff: every write calls an LLM, so writes cost more than a plain vector store. See [how Hindsight works](/articles/ai-memory-hindsight/).
+Developers who build their own agent pick a tool for these parts or write them. Open-source memory servers bundle all four. **[Hindsight](https://github.com/vectorize-io/hindsight)** (MIT), for example, uses an LLM to extract facts, entities and dates on write, stores them in PostgreSQL with pgvector, and searches by meaning, keywords, entity links and time in parallel. For update logic, it merges related facts into **observations** that are refined as new evidence arrives, not overwritten. The tradeoff: every write calls an LLM, so writes cost more than a plain vector store. Hindsight's own result is the long-history one: 64.1 at 10M tokens against Mem0's 48.6 on Mem0's comparison page, checked 4 December 2026 (vendor-run). Its cost: by Mem0's measurement it returns about 27K tokens per retrieval at that size, against under 7K for Mem0, so set its token budget lower if prompt size matters. See [how Hindsight works](/articles/ai-memory-hindsight/).
 
 ### How popular memory tools run the four steps
 
@@ -164,6 +164,10 @@ The language model itself forgets everything after each reply. Memory is a featu
 ### What is AI memory called?
 
 It goes by several names. Apps call it memory, saved memories, personal context or chat history reference. Researchers split it into parametric memory (knowledge in the model's weights), working or short-term memory (the context window), and long-term or external memory (stored outside the model). Agent builders often use episodic, semantic and procedural memory.
+
+### How does AI agent memory work?
+
+An agent memory layer runs in four steps around the model: it extracts facts from each exchange, stores them with their dates and links, searches them before the next model call, and puts the results in the prompt. Hindsight exposes these as retain, recall and reflect; Mem0 exposes add, search, update and delete. The model itself keeps nothing between calls.
 
 ### Does ChatGPT remember everything I say?
 

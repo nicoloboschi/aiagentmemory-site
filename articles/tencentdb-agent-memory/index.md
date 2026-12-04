@@ -17,7 +17,7 @@ The README frames the goal as cutting repeated work: "Any information that helps
 
 - **Chat Memory:** preferences, facts, decisions and history, refined from raw conversation into layers.
 - **Skill:** a reusable procedure pulled from finished work, with versions, resource files, trigger boundaries, steps and validation rules. Part of this code comes from Nous Research's Hermes Agent, which the README credits.
-- **Wiki:** documents turned into structured pages with a link graph, based on Andrej Karpathy's "LLM Wiki" idea.
+- **Wiki:** documents turned into structured pages with a link graph, based on Andrej Karpathy's "LLM Wiki" idea. For the Obsidian version of that pattern, see [Obsidian memory](/articles/llm-memory-obsidian/).
 - **CodeGraph:** an index of symbols, files, call relationships and impact paths for a repository, built on the open-source `colbymchenry/codegraph` project.
 
 **Timeline.** The project started as an OpenClaw memory plugin: the npm package `@tencentdb-agent-memory/memory-tencentdb` was first published on 31 March 2026, and Tencent's press release says the project was open-sourced in May 2026. The [releases list](https://github.com/TencentCloud/TencentDB-Agent-Memory/releases) shows `2.0.0-beta.1` (22 July 2026) as the first public release of the team version and `2.0.0` stable on 3 August 2026. Tencent Cloud announced **Team Memory** in a PR Newswire release on 13 August 2026. The latest stable version is **`2.0.3` (26 October 2026)**; see [what 2.0.3 changes](#whats-new-in-203-26-october-2026) below.

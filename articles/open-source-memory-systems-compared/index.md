@@ -22,7 +22,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Project | Repo | License | Stars (1 Dec 2026) | Change since 26 Oct | Main language | Good at |
 |---|---|---|---|---|---|---|
 | Mem0 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | 69,800 | +1,961 | Python | Drop-in user, session and agent memory for chat apps; lowest tokens per retrieval |
-| Hindsight | [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight) | MIT | 64,322 | +10,355 | Python | Agents that learn over time; long histories; every feature open source, `reflect` |
+| Hindsight | [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight) | MIT | 64,321 | +10,355 | Python | Agents that learn over time; long histories; every feature open source, `reflect` |
 | MemPalace | [MemPalace/mempalace](https://github.com/MemPalace/mempalace) | MIT | 60,767 | +1,023 | Python | Verbatim local archive of coding-agent sessions and files; no LLM needed |
 | Cognee | [topoteretes/cognee](https://github.com/topoteretes/cognee) | Apache-2.0 | 33,760 | +992 | Python | Knowledge graphs from docs, code and conversations; runs without an LLM key |
 | Graphiti | [getzep/graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | 33,207 | +977 | Python | Temporal knowledge graphs where facts have validity windows |
@@ -164,7 +164,7 @@ For a decision guide by use case, see [the best AI memory framework for your age
 
 ### What is the most popular open-source AI memory system on GitHub?
 
-As of 1 December 2026, Mem0 (mem0ai/mem0) has the most GitHub stars of the dedicated memory projects at 69,800, followed by Hindsight (64,322), MemPalace (60,767), Cognee (33,760), Graphiti (33,207) and Supermemory (31,914). Hindsight is growing fastest: 10,355 new stars since 26 October, more than the next five projects combined (about 6,200). Stars measure attention, not quality or fit.
+As of 1 December 2026, Mem0 (mem0ai/mem0) has the most GitHub stars of the dedicated memory projects at 69,800, followed by Hindsight (64,321), MemPalace (60,767), Cognee (33,760), Graphiti (33,207) and Supermemory (31,914). Hindsight is growing fastest: 10,355 new stars since 26 October, more than the next five projects combined (about 6,200). Stars measure attention, not quality or fit.
 
 ### Which open-source memory system is growing fastest on GitHub?
 

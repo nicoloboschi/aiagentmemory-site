@@ -161,7 +161,7 @@ The table below lists the most used memory systems, checked against each project
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** is the most starred project (69,980 GitHub stars on 3 Dec 2026, up from 66.8k on 8 Oct) and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature.
+- **Mem0** has 70,030 GitHub stars (4 Dec 2026, up from 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature.
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`; the older Letta V1 API server is archived.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key.
