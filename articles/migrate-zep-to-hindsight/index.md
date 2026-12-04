@@ -13,7 +13,7 @@ Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 
 
 ## Step 1: Export the episodes from Zep
 
-In Zep v4, each user has a graph, and the user's uuid works as the graph uuid. The list episodes endpoint is `POST https://api.getzep.com/api/v4/graphs/{graph_uuid}/episodes/list`. It returns `items`, each with `content`, `created_at`, `reference_time`, `metadata`, and for chat messages `role` and `role_name`. It pages with `next_cursor`, and the request takes `page_size` as a query parameter.
+In Zep v4, each user has a graph, and the user's uuid works as the graph uuid. The list episodes endpoint is `POST https://api.getzep.com/api/v4/graphs/{graph_uuid}/episodes/list`. It returns `items`, each with `content`, `created_at`, `reference_time`, `metadata`, and for chat messages `role` and `role_name`. It pages with `next_cursor`, and the request takes `page_size` as a query parameter. Source: Zep's v4 API reference, https://help.getzep.com/v4/sdk-reference/graph/episode/list (checked 4 December 2026): the path, `page_size` as a query parameter, `items` and `next_cursor` all match.
 
 ```python
 import requests

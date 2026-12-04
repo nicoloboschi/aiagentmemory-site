@@ -2,7 +2,7 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
@@ -140,6 +140,16 @@ OpenClaw 2026.10.10 shipped on 3 November 2026. Its [changelog](https://github.c
 | Memory Wiki keeps handwritten text inside the marked Notes section when regenerating concept pages | Hand edits outside that section on older generated pages are not protected | Move hand edits into the Notes section | [#175707](https://github.com/openclaw/openclaw/pull/175707) |
 
 The changelog is careful to say the ranking change is "not a guarantee that every exact match comes first". The [report on exact recall](https://github.com/openclaw/openclaw/issues/162764) is still open. If your agent looks up exact tokens such as ticket numbers or env var names, test those queries after upgrading.
+
+### OpenClaw 2026.12.2 (3 December 2026)
+
+The latest stable release is [2026.12.2](https://github.com/openclaw/openclaw/releases/tag/v2026.12.2). Its changelog has a Memory section, with three changes to long chats. Checked 4 December 2026 against [CHANGELOG/2026.12.2.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.2.md).
+
+| Change | What you notice | Source |
+|---|---|---|
+| A long chat on a model with a small context window keeps going when the history goes over the limit: more of the older conversation is summarized, and the pending message is kept | Long chats can resume on small-context models instead of stopping; recovery can still fail if the fixed prompt leaves too little room | [CHANGELOG/2026.12.2.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.2.md) |
+| No false context-overflow errors or extra compaction at the start of a turn when the model and pinned prompt stay the same | Fewer unneeded summaries | [CHANGELOG/2026.12.2.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.2.md) |
+| Manual compaction works in CLI and harness-backed sessions, using the configured compaction model | Manual compaction no longer fails in those sessions | [#210168](https://github.com/openclaw/openclaw/issues/210168) |
 
 ### OpenClaw 2026.11.1 (5 November 2026)
 
