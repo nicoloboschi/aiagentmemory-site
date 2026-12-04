@@ -162,7 +162,7 @@ There isn't one winner. Hindsight is the strongest choice for long histories, co
 
 ### What is the best AI agent memory in 2026?
 
-It depends on the job, so use the table in this guide. Hindsight has the highest BEAM scores at 1M and 10M tokens in both Mem0's and Hindsight's own pages (73.9 and 64.1, against Mem0's 64.1 and 48.6), it is MIT-licensed with the full server open, and it covers 22 coding agents with one package. Mem0 leads DolphinBench, a benchmark its own team ran. Every score here is vendor-run.
+It depends on the job, so use the table in this guide. Hindsight's BEAM scores beat Mem0's at 1M and 10M tokens (73.9 and 64.1, against Mem0's 64.1 and 48.6), it is MIT-licensed with the full server open, and it covers 22 coding agents with one package. Mem0 leads DolphinBench, a benchmark its own team ran. Every score here is vendor-run.
 
 ### Which AI agent memory has the best benchmark scores?
 

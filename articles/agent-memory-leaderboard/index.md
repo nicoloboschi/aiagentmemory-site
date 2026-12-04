@@ -176,7 +176,7 @@ Both are covered in [LLM memory evaluation](/articles/llm-memory-evaluation/).
 
 **[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed agent memory server from Vectorize. On the published data it's a strong choice when:
 
-- **Histories are long.** It reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, 9.8 and 15.5 points over Mem0 by Mem0's own page, and it has the top BEAM 10M score in MemTensor's OmniMemEval run, where a competitor set up every system.
+- **Histories are long.** It reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, 9.8 and 15.5 points over Mem0 by Mem0's own page, and in MemTensor's OmniMemEval run it scores 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32), where a competitor set up every system.
 - **You want every feature open source.** Graph and temporal recall, consolidation into observations, mental models and `reflect` are all in the MIT release. Mem0 keeps graph memory and temporal reasoning on its hosted Platform (graph memory only on custom paid plans).
 - **The agent should reason over memory.** `reflect` answers questions that need thinking across many memories, not only lookup.
 

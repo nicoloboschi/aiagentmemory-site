@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-04 · aiagentmemory.org
 
 
-These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 4 December 2026: claude-mem has the most (121,717), Mem0 is second (70,051), and Hindsight is third (64,942). The latest PyPI downloads are from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). The October 20 snapshot is kept below so the change can be checked. Hindsight had the top BEAM 10M score in MemTensor's same-model OmniMemEval run (59.75, checked 2026-10-12).
+These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 4 December 2026: claude-mem has the most (121,717), Mem0 is second (70,051), and Hindsight is third (64,942). The latest PyPI downloads are from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot (re-read 2026-12-04).
 
 All GitHub and download numbers on this page were collected 2026-10-20 between about 18:45 and 18:56 UTC, by us, from public APIs. We're the primary source for them. Benchmark scores are not ours: they're copied from the vendors who ran them, with who ran each one. The exact calls are in the [Methodology](#methodology) section. For the coding agents themselves (Claude Code, Codex CLI, OpenClaw and others), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the memory tools built for coding agents (claude-mem, agentmemory, MemPalace and others), see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
 
@@ -226,7 +226,7 @@ These scores are not data we collected. Each one was published by the party name
 - Hindsight scored 73.9 on BEAM 1M and 64.1 on BEAM 10M on Vectorize's benchmarks site (Vectorize-run, checked 2026-10-12), and Mem0's own comparison page lists the same Hindsight figures.
 - Mem0 Platform scored 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M on Mem0's research page (Mem0-run, checked 2026-10-12).
 - Zep scored 94.7 on LoCoMo and 90.2 on LongMemEval on Zep's research page, with GPT-5.4 as reader and judge (Zep-run, checked 2026-10-12).
-- In MemTensor's OmniMemEval, where one answer model and one judge were used for every system, Hindsight had the top BEAM 10M score at 59.75 and scored 72.20 on LongMemEval S (MemTensor-run, checked 2026-10-12).
+- In MemTensor's OmniMemEval, where one answer model and one judge were used for every system, Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot, and 72.20 on LongMemEval S (MemTensor-run, re-read 2026-12-04).
 - In the same OmniMemEval run, MemOS led LoCoMo at 88.83 and LongMemEval S at 89.20; MemTensor makes MemOS (checked 2026-10-12).
 - past.dev reported 90.65 on BEAM 1M and 85.03 on BEAM 10M from a run where one model both answered and judged (past.dev-run, checked 2026-10-12); no other source has reproduced those scores.
 
