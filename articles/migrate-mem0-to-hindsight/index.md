@@ -2,7 +2,7 @@
 
 > Move Mem0 memories to Hindsight: export with get_all, load with batch retain, the field map, what does not carry over, and the LLM cost of the import.
 
-Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-04 · aiagentmemory.org
 
 
 **There is no official migration tool from Mem0 to Hindsight.** You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. Each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. This page shows the steps, the field mapping, and what does not carry over.
@@ -33,7 +33,7 @@ def export_user(user_id):
 
 Mem0's response sample has `id`, `memory`, `created_at` and `updated_at` for each memory. The export cookbook filters on metadata that you set when you added the memory, but the response sample does not show metadata. Print one record and check before you rely on it.
 
-Mem0's Platform UI also has a "Memory Exports" screen. Its exported files expire after 7 days, so save them if you use that route.
+Mem0's Platform UI also has a "Memory Exports" screen. Mem0's memory export docs, checked 4 December 2026, do not say how long an export file stays available, so save the file as soon as it is ready if you use that route.
 
 ## Step 2: Map the fields
 
