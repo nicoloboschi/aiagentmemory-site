@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-11-0
 
 **Mem0** ("mem-zero") is an open-source memory layer for AI agents. It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
 
-This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change.
+This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change, and again on 4 December 2026 (Free and Custom plans, limits as stated; no change). The latest `mem0ai` package on PyPI is 2.2.1 (checked 4 December 2026); its GitHub release is dated 25 September 2026.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
