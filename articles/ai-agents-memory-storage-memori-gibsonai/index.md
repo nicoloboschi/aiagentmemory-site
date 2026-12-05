@@ -2,7 +2,7 @@
 
 > LLM memory comparison table: Mem0, Zep/Graphiti, Letta, Cognee, LangMem, Supermemory, Hindsight, Honcho: license, storage, retrieval, hosting, benchmarks.
 
-Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-11-13 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 or 5 December 2026 (licenses for Mem0, Graphiti, LangMem, Letta and Honcho; Honcho's benchmarks). Where a number is self-reported, the table says so.
@@ -157,6 +157,10 @@ Letta is built around that: each agent keeps its persona and user notes as Markd
 ### Can an LLM memory system run locally on SQLite?
 
 Some can. Cognee runs locally with small models and no LLM key, and its default stores are SQLite, LanceDB and LadybugDB, per the table above. Mnemosyne is an MIT-licensed memory layer on SQLite. Hindsight can run with an embedded Postgres (pg0) and no separate server, but its stores are PostgreSQL with pgvector, not SQLite. Check the current docs before you choose.
+
+### What do Letta and Zep cost to start with?
+
+Letta's free plan is $0 and covers 3 stateful agents. Pro is $20 a month, with $20 of credits and up to 20 agents (Letta pricing page, read 6 December 2026). Zep's free plan gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits (Zep pricing page, read 6 December 2026). Both have hosted plans, and Letta can also run on your own machine.
 
 ### What is the best long-term memory for an LLM?
 

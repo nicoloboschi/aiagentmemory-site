@@ -2,7 +2,7 @@
 
 > Best AI agent memory in 2026 by use case: Hindsight, Mem0, Zep, Letta, Cognee, Supermemory and LangMem compared on license, self-hosting, price and benchmarks.
 
-Source: https://aiagentmemory.org/articles/best-ai-memory-framework/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/best-ai-memory-framework/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 The **best AI agent memory** in 2026 depends on what your agent must remember and where it has to run. For long histories, coding agents and a memory server you can run yourself under MIT, Hindsight is the strongest pick. Its BEAM scores at 1M and 10M tokens (73.9 and 64.1) are ahead of Mem0's (64.1 and 48.6) on Mem0's own comparison page, though every score here is vendor-run. For chat personalization, Mem0 or Supermemory are the quickest to add, and Mem0 leads DolphinBench, a benchmark its own team ran. For facts that change over time, Zep or Graphiti. For LangGraph apps, LangMem. Test two on your own data before you commit. Checked 5 December 2026.
@@ -176,6 +176,10 @@ Mem0, Graphiti, Letta Code, Cognee and MemOS are Apache-2.0, though Mem0 keeps g
 ### How much does AI agent memory cost?
 
 Hosted free tiers on 5 December 2026: Mem0 gives 10,000 adds and 1,000 retrievals a month for 30 days, then you bring your own LLM key; Zep gives 10,000 credits a month; Letta gives 3 stateful agents; Supermemory gives $5 of credits a month; Cognee's Standard plan is $0 with 100M tokens. Paid entries start at $19 a month (Supermemory Pro) or $20 (Letta Pro), and Hindsight Cloud is pay as you go with free starting credits. The open-source systems are free to run yourself, but each write calls a model you pay for. Prices change, so check the vendor page.
+
+### Which AI memory should a coding agent use?
+
+For coding agents, the first choice is where the memory lives: your own machine or a cloud account. Hindsight's Coding Agents package (npm @vectorize-io/hindsight-coding-agents, version 0.9.0) covers 22 CLI agents, keeps one bank per repo built from git history and past sessions, and brings memory back after a compaction. Memory can live in Hindsight Cloud or on a self-hosted server. It is Hindsight's own package, so test it on your repo first. Supermemory, Cognee, Honcho and Mem0 also offer coding-agent plugins or skills; see AI coding agent memory for the options.
 
 ### Do I need a memory framework, or is chat history enough?
 

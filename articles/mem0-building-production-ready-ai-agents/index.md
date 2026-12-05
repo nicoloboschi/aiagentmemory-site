@@ -2,7 +2,7 @@
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
-Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **"Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory"** is the 2025 paper from the Mem0 team that describes how Mem0 extracts, updates and retrieves memories from conversations. It introduces two systems, Mem0 and a graph-based variant called **Mem0g**, and reports that both beat other memory systems on the LoCoMo benchmark while using far fewer tokens than full-context prompting.
@@ -174,6 +174,10 @@ For how this approach compares with other memory designs, see the [LLM memory co
 ### What is the Mem0 paper?
 
 It is 'Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory' by Chhikara, Khant, Aryan, Singh and Yadav, posted to arXiv (2504.19413) on 28 April 2025. It describes Mem0's extract-then-update memory pipeline and a graph variant, Mem0g, and evaluates both on the LoCoMo benchmark.
+
+### Was the Mem0 paper peer reviewed?
+
+Not as far as arXiv shows. The arXiv page for 2504.19413, read on 6 December 2026, lists one version (v1, submitted 28 April 2025) and no journal reference. We found no journal or conference listing for it, so treat it as a preprint whose results are the authors' own.
 
 ### What did the Mem0 paper find?
 

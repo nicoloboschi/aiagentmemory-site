@@ -2,7 +2,7 @@
 
 > What claude-mem is, how its hooks and local worker store and search your coding sessions, how to install it on Claude Code and other agents, what it costs, and when to pick something else.
 
-Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 5 December 2026 the latest release is v17.2.4 and the repo has **121,841 stars** (121,717 on 4 December, 114,617 on 8 November, 103,771 on 28 October).
@@ -188,6 +188,10 @@ No. The README documents installers for OpenCode, Codex through T3 Code, Grok Bo
 ### How do I use claude-mem day to day?
 
 You mostly don't. The hooks record and inject context on their own. To find something, ask the agent, and it uses the mem-search skill: a search for an index, a timeline around a hit, then full details for the IDs it picks. To look at the history yourself, open the worker URL printed when the worker starts (My Work), or /viewer for memory, sessions and settings (README, checked 5 December 2026). To pause new capture without losing old memories, set CLAUDE_MEM_OBSERVER_ENABLED to false (since 15.10.0).
+
+### Which agents does claude-mem record, and which only search?
+
+The README says Copilot CLI, Goose, Roo Code, Warp and Zed get memory search only, so their sessions do not add to the memory. Other supported agents record their sessions. To set up one agent directly, pass its name to --ide, for example npx claude-mem install --ide opencode. Claude-mem README, read 6 December 2026.
 
 ### How many tokens does claude-mem use?
 

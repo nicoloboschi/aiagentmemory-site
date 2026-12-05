@@ -2,7 +2,7 @@
 
 > Zep alternatives compared, including open-source options after Zep Community Edition: Graphiti, Mem0, Letta, Cognee, Hindsight and Supermemory (Oct 2026).
 
-Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is the most complete open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release.
@@ -137,6 +137,10 @@ Zep's memory service is not. In April 2025 Zep announced it would stop maintaini
 ### What is the best open-source alternative to Zep?
 
 Graphiti is the closest, since it is the graph framework inside Zep, but you run the graph database and build user and thread management yourself. For a complete self-hosted memory server, Hindsight (MIT) includes graph and time-range recall on PostgreSQL with every feature open source, and Mem0 and Cognee (Apache 2.0) are other full options with different memory models.
+
+### Do unused Zep credits roll over?
+
+Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for 60 days. Free plan credits do not roll over. Both paid plans top up automatically when the balance drops below 20%. Zep's pricing page, read 6 December 2026.
 
 ### How much does Zep cost?
 

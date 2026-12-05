@@ -2,7 +2,7 @@
 
 > ChatGPT memory (saved memories, chat history, memory summary) vs Hindsight, an open-source memory server for your own agent. What OpenAI's Memory FAQ says (read 2026-11-29), what Hindsight stores, the limits of each, and which one fits.
 
-Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Short answer:** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
@@ -84,6 +84,10 @@ OpenAI's Memory help page describes memory inside ChatGPT only. It does not desc
 ### What are the limits of ChatGPT memory?
 
 Memory does not keep every detail from every chat, and ChatGPT decides what is relevant. Temporary chats do not create memories. Deleting a chat does not delete the saved memory made from it, so you must delete both. In ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default.
+
+### Can ChatGPT keep memory separate for each project?
+
+Yes, if you choose improved memory. Project-only memory limits what a project's chats can reference: they can use other chats in the same project, but not chats outside it, and chats outside cannot reference it. Setup and availability depend on your plan, as OpenAI's Projects help page explains. OpenAI's memory FAQ, read 6 December 2026.
 
 ### How do I see what ChatGPT remembers about me?
 

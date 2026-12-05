@@ -2,7 +2,7 @@
 
 > What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), how to use it from Python, and its pricing.
 
-Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Letta** is the open-source platform for stateful agents built by the team behind **MemGPT**. A Letta agent keeps its memory, identity and conversation history across sessions, and rewrites its own memory as it learns. In 2026 the main product is **Letta Code**, an agent harness with a CLI, desktop app and TypeScript SDK, backed by optional Letta Cloud hosting.
@@ -198,6 +198,14 @@ Install Letta Code with npm install -g @letta-ai/letta-code, or uv tool install 
 ### When does Letta's dreaming run?
 
 Dreaming runs background subagents that review recent conversations and update memory. You choose the trigger in /sleeptime: after a set number of completed agent steps, or when the context window is compacted. An optional second pass, Agent reviews before applying, uses more model tokens. Letta's docs do not publish latency or token figures for either trigger, so measure them on your own workload.
+
+### How do I set when dreaming runs in code?
+
+When you create an agent with the Letta SDK, pass a dreaming option. trigger is 'step-count' (after stepCount agent steps, for example 25), 'compaction-event' (when the context window is compacted) or 'off'. behavior is 'reminder' (the agent is asked to update its memory) or 'auto-launch' (a background dreaming subagent starts). behavior can only be set at creation. A session can override trigger and stepCount. Letta's memory docs, read 6 December 2026.
+
+### Does dreaming run automatically on Windows?
+
+Not by default on native Windows. The Letta Code README says automatic client-side dreaming is off there, even when saved /sleeptime settings enable it. Manual /dream and /reflect still work. Set LETTA_ENABLE_WINDOWS_AUTO_REFLECTION=1 to turn automatic dreaming on. macOS, Linux and WSL are not affected, and neither is server-side dreaming. Letta Code README, read 6 December 2026.
 
 ### What is the Memory tool in Letta Code?
 
