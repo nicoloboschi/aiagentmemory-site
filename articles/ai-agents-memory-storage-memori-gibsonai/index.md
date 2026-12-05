@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-11-13 · aiagentmemory.org
 
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Every fact was checked against the project's GitHub README or docs on 8 October 2026. Where a number is self-reported, the table says so.
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 or 5 December 2026 (licenses for Mem0, Graphiti, LangMem, Letta and Honcho; Honcho's benchmarks). Where a number is self-reported, the table says so.
 
 This page is the fact sheet. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -70,7 +70,7 @@ Most memory vendors report scores on [LoCoMo](https://arxiv.org/abs/2402.17753) 
 | MemOS | LoCoMo 88.83, LongMemEval 89.20, BEAM-10M 56.75 | [MemOS README](https://github.com/MemTensor/MemOS) | Self-reported, via its own OmniMemEval harness |
 | Memori | LoCoMo 87% with an average 721 tokens per query | [Memori README](https://github.com/MemoriLabs/Memori) | Self-reported |
 | Cognee | BEAM 100K: 0.79; BEAM 10M: 0.67 | [Cognee BEAM report](https://github.com/topoteretes/cognee/blob/main/cognee/eval_framework/beam/REPORT.md) | Self-reported; Cognee calls the 10M result "exploratory" because settings were tuned on the scored questions |
-| Honcho | Publishes LongMemEval and LoCoMo evals | [honcho.dev/evals](https://honcho.dev/evals/) | Self-reported |
+| Honcho | LongMemEval-S 90.4, LoCoMo 89.9, BEAM 100K 0.630, BEAM 500K 0.646, BEAM 1M 0.618, BEAM 10M 0.409 (Honcho's scale, 0 to 1) | [honcho.dev/evals](https://honcho.dev/evals/), checked 5 December 2026 | Self-reported; its own page says LoCoMo and LongMemEval are "no longer well suited" to test memory systems |
 | Letta, LangMem | No memory benchmark scores in their READMEs | | |
 
 ### A competitor's table that puts Hindsight first
@@ -111,13 +111,13 @@ Memory, RAG, user profiles, connectors and file processing behind one API. The G
 
 ### Hindsight
 
-Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Everything, including graph and temporal recall, is in the MIT release, with no paid-only features. It works with 25+ LLM providers, local ones included, and 60+ integrations, with native plugins for Claude Code, Codex, Cursor and Copilot plus an MCP endpoint per memory bank.
+Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Everything, including graph and temporal recall, is in the MIT release, with no paid-only features. It works with 25+ LLM providers, local ones included, and 60+ integrations, with one Coding Agents package that covers 22 CLI agents, including Claude Code, Codex and Cursor, plus an MCP endpoint per memory bank.
 
-Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 1M and 64.1 vs 48.6 on BEAM 10M, by Mem0's own comparison. The cost: Mem0 measured it returning 24K-44K tokens per retrieval against Mem0's under 7K, so set `max_tokens` lower if prompt size matters. Its README also notes it may be overkill for simple workflows. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Vectorize's own comparisons, such as [Hindsight vs Mem0](https://vectorize.io/articles/hindsight-vs-mem0), are vendor-written.
+Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 1M and 64.1 vs 48.6 on BEAM 10M, by Mem0's own comparison. The cost: Mem0 measured it returning 24K-44K tokens per retrieval against Mem0's under 7K, so set `max_tokens` lower if prompt size matters. Its README also notes it may be overkill for simple workflows. Every retain also calls an LLM, so writes cost more than in a plain store. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Vectorize's own comparisons, such as [Hindsight vs Mem0](https://vectorize.io/articles/hindsight-vs-mem0), are vendor-written.
 
 ### Honcho, MemOS and Memori
 
-**Honcho** (Plastic Labs) models users, agents and groups as peers and reasons about them in the background; see [Honcho LLM memory](/articles/honcho-llm-memory/). **MemOS** (MemTensor) frames memory as an operating system with composable memory cubes and plugins for OpenClaw and Hermes Agent. **Memori** (Memori Labs, formerly under GibsonAI) wraps your LLM client and stores structured state in your own database or its cloud. Three things to know, from its GitHub README, paper and docs (checked 2026-10-25):
+**Honcho** (Plastic Labs) models users, agents and groups as peers and reasons about them in the background; see [honcho memory](/articles/honcho-llm-memory/) for its pricing ($2 per 1M tokens ingested), self-hosting and the DolphinBench row where it trails Hindsight on cost. **MemOS** (MemTensor) frames memory as an operating system with composable memory cubes and plugins for OpenClaw and Hermes Agent. **Memori** (Memori Labs, formerly under GibsonAI) wraps your LLM client and stores structured state in your own database or its cloud. Three things to know, from its GitHub README, paper and docs (checked 2026-10-25):
 
 - **Extraction still goes to Memori's servers by default.** In BYODB mode, the Python SDK sends conversations to Memori's hosted augmentation API and writes the results to your database. Your own database keeps the stored memory, not the extraction step. Hindsight runs extraction on your own server, with any of 25+ LLM providers, including local ones.
 - **The LoCoMo numbers are Memori Labs' own runs.** The README and results page say 87.0% at 721 tokens per query. The paper says 81.95% at 1,294 tokens. Mem0's own comparison page lists Mem0's platform at 92.5, against the 62.47 Memori measured for Mem0. Hindsight's vendor-reported LoCoMo score is 92.
@@ -141,6 +141,22 @@ Mem0 extracts facts from conversations into a vector store with entity linking a
 ### What is an AI agent memory engine?
 
 It is the component that stores what an agent learns outside the model and retrieves the relevant parts into later prompts. 'Memory engine', 'memory layer' and 'memory system' are marketing words for the same thing: Cognee says memory engine, Mem0 and Memori say memory layer, Hindsight says memory server. What actually differs is how memories are written, where they are stored, how they are searched, and whether you can self-host, which is what the tables on this page compare.
+
+### Which LLM memory systems are fully open source?
+
+Hindsight (MIT, with the full server, graph and mental models included), Letta Code (Apache-2.0), Graphiti (Apache-2.0), Cognee (Apache-2.0), Mem0's open-source SDK (Apache-2.0, though its graph memory is a platform feature since v3), MemOS (Apache-2.0), Memori (Apache-2.0), and Honcho (AGPL-3.0, which asks you to publish changes if you run a modified copy as a network service). Zep is commercial. Supermemory's local server is a free binary whose source is not public.
+
+### Mem0 or Hindsight: which should I pick?
+
+Hindsight has the higher published scores on BEAM 1M (73.9 vs 64.1) and BEAM 10M (64.1 vs 48.6), both from Mem0's own comparison page. Mem0 led DolphinBench, a benchmark Mem0's team ran, at 70.67 against Hindsight's 69.50. Mem0 returns fewer tokens per retrieval (under 7K against 24K-44K by Mem0's measure), which matters for prompt size. Hindsight's full server is MIT. Choose by your data and your budget, and test both.
+
+### Which memory system gives an agent a persistent persona?
+
+Letta is built around that: each agent keeps its persona and user notes as Markdown memory files, such as persona.md and human.md, that it edits itself, with every change in git. Honcho models each user as a peer and reasons about them in the background, so its answers describe the person. Mem0 and Hindsight store facts and experiences per user or bank; you decide what the agent's persona text looks like.
+
+### Can an LLM memory system run locally on SQLite?
+
+Some can. Cognee runs locally with small models and no LLM key, and its default stores are SQLite, LanceDB and LadybugDB, per the table above. Mnemosyne is an MIT-licensed memory layer on SQLite. Hindsight can run with an embedded Postgres (pg0) and no separate server, but its stores are PostgreSQL with pgvector, not SQLite. Check the current docs before you choose.
 
 ### What is the best long-term memory for an LLM?
 

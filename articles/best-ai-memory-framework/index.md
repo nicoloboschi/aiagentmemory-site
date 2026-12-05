@@ -121,7 +121,7 @@ Most memory vendors now ship plugins for Claude Code, Codex and Cursor. **Hindsi
 
 ### Many users, agents and groups
 
-**Honcho** models everything as "peers" (users, agents, groups) and builds a representation of each one in the background. It can model what one peer knows about another. It's AGPL-3.0, with a managed option. See [Honcho LLM memory](/articles/honcho-llm-memory/).
+**Honcho** models everything as "peers" (users, agents, groups) and builds a representation of each one in the background. It can model what one peer knows about another. It's AGPL-3.0, with a managed option. See [honcho memory](/articles/honcho-llm-memory/).
 
 ## Hosted pricing at a glance
 

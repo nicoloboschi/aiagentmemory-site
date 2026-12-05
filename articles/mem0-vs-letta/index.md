@@ -15,7 +15,7 @@ The two are often listed side by side, but they sit at different levels of the s
 
 **[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or Node library, a self-hosted Docker server, or the hosted Mem0 Platform. It doesn't run your agent. It answers "what should this agent know about this user right now?"
 
-**[Letta](https://github.com/letta-ai/letta-code)** in 2026 means **Letta Code**: a CLI, desktop app, App Server and TypeScript Agent SDK, with optional Letta Cloud hosting. The old Python API server (`letta-ai/letta`) is retired; its README points to `letta-code` and keeps the V1 server on an archive branch. Our [Letta guide](/articles/letta-ai-guide/) covers that history.
+**[Letta](https://github.com/letta-ai/letta-code)** in 2026 means **Letta Code**: a CLI, desktop app, App Server and TypeScript Agent SDK, with optional Letta Cloud hosting. The old Python API server (`letta-ai/letta`) is retired; its README points to `letta-code` and keeps the V1 server on an archive branch. Our [letta ai guide](/articles/letta-ai-guide/) covers that history.
 
 ## Mem0 vs Letta at a glance
 
@@ -87,7 +87,7 @@ This is often the deciding factor.
 
 **Mem0 open source** costs nothing beyond your LLM, embedder and vector store. Every `add` makes one extraction LLM call, so cost scales with message volume. The self-hosted server bundles Postgres with pgvector, a dashboard and per-user API keys. Since 26 October 2026 the hosted Platform's Free plan allows 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 and 10,000 once you connect your own LLM key, which pays for extraction; higher limits are on sales-led Custom plans.
 
-**Letta Code** is free to run locally with your own model keys; your agent state and MemFS stay on disk, and you're responsible for backups. Hosted plans start at Free, then Pro at $20/month. The API plan is $20/month plus $0.10 per active agent per month and $0.00015 per second of tool execution.
+**Letta Code** is free to run locally with your own model keys; your agent state and MemFS stay on disk, and you're responsible for backups. Hosted plans start at Free (up to 3 stateful agents), then Pro at $20/month with $20 of credits. Teams Pro is $20 per seat a month (Letta's pricing page, checked 5 December 2026).
 
 The cost profiles differ. With Mem0 you pay per extraction and per search on top of your agent's own model calls. With Letta, memory work happens inside the agent's turns and dreaming runs, so it shows up as more agent tokens.
 

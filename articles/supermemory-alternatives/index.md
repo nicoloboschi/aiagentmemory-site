@@ -107,7 +107,7 @@ See Cognee alternatives.
 - **Pick Honcho** if you want deep per-user modeling ("what does this user respond to?"), including what one agent knows about another.
 - **Look elsewhere** if AGPL is a problem for your distribution model, or you need document RAG.
 
-More in [Honcho LLM memory](/articles/honcho-llm-memory/).
+More in [honcho memory](/articles/honcho-llm-memory/).
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. It still has no document connectors, so keep Supermemory if you need Drive or Notion. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 

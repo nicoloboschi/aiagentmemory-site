@@ -15,7 +15,7 @@ Both are open source and both have a managed service. They differ in license (Ap
 
 **[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It has about 68,000 GitHub stars, the most of any agent memory project. See [what Mem0 is](/articles/what-is-mem0-ai/).
 
-**[Honcho](https://github.com/plastic-labs/honcho)** is a FastAPI server (version 3.5.0, 30 October 2026) with Python (`honcho-ai`) and TypeScript SDKs, about 7,900 stars, and a managed service at api.honcho.dev. Our [Honcho guide](/articles/honcho-llm-memory/) covers its data model and setup in depth.
+**[Honcho](https://github.com/plastic-labs/honcho)** is a FastAPI server (version 3.8.0, 4 December 2026) with Python (`honcho-ai`) and TypeScript SDKs, 8,396 stars (GitHub API, 5 December 2026), and a managed service at api.honcho.dev. Our [honcho memory](/articles/honcho-llm-memory/) guide covers its data model, pricing and setup in depth.
 
 ## Mem0 vs Honcho at a glance
 
@@ -104,7 +104,7 @@ Both sets are vendor-run, with different answer models and LLM judges, so a 3 to
 
 **Mem0 open source** costs only your LLM, embedder and vector store. The hosted Platform has a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 and 10,000 with your own LLM key paying for extraction) and sales-led Custom plans, the only ones with graph memory, since 26 October 2026. Mem0 lists SOC 2 and HIPAA for the Platform.
 
-**Honcho managed** bills $2.00 per million tokens ingested (storage plus reasoning). Natural-language chat queries cost $0.001 at the `minimal` reasoning level up to $0.50 at `max`; `context()` retrieval and dreaming have no separate charge. Each organization gets a dedicated instance. Startups under $5M raised get $1,000 in credits.
+**Honcho managed** bills $2.00 per million tokens ingested (storage plus reasoning). Natural-language chat queries cost $0.001 at the `minimal` reasoning level up to $0.50 at `max`; `context()` retrieval and dreaming have no separate charge. Each organization gets a dedicated instance. New accounts get $5 of free credits, and startups under $5M raised get extra credits (honcho.dev home page, checked 5 December 2026).
 
 ## Self-hosting Mem0 vs Honcho
 

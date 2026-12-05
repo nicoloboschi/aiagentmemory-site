@@ -1,15 +1,15 @@
 # Honcho Memory: What It Is, Price and Self-Hosting (2026)
 
-> Honcho memory is Plastic Labs' AGPL memory service that models each user as a peer. What it is, $2 per 1M tokens on the managed service, self-hosting, and 3.5.0 (30 Oct 2026).
+> Honcho memory is Plastic Labs' AGPL memory service that models each user as a peer. What it is, $2 per 1M tokens on the managed service, self-hosting, the LLM it needs, and 3.8.0 (4 Dec 2026).
 
 Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.
 
-In short: Honcho memory is a peer model, not a fact list. It is AGPL-3.0, self-hostable on Postgres with pgvector, priced at $2 per million ingested tokens on the managed service, and built into Hermes Agent as a memory provider. The current server is **3.5.0** (30 October 2026).
+In short: Honcho memory is a peer model, not a fact list. It is AGPL-3.0, self-hostable on Postgres with pgvector, priced at $2 per million ingested tokens on the managed service, and built into Hermes Agent as a memory provider. The latest server is **3.8.0** (4 December 2026). It needs an LLM key to start; by default that is OpenAI's gpt-5.4-mini.
 
-This page covers Honcho's data model, how its reasoning pipeline works, the Python SDK, self-hosting, what changed in 3.4, 3.4.1 and 3.5.0, pricing and its benchmark claims. Sources are the [Honcho GitHub README](https://github.com/plastic-labs/honcho), the [Honcho docs](https://honcho.dev/docs/v3), [honcho.dev](https://honcho.dev/) and the [v3.4.0](https://github.com/plastic-labs/honcho/releases/tag/v3.4.0) [v3.4.1](https://github.com/plastic-labs/honcho/releases/tag/v3.4.1) and [v3.5.0](https://github.com/plastic-labs/honcho/releases/tag/v3.5.0) release notes, checked on 2 November 2026.
+This page covers Honcho's data model, how its reasoning pipeline works, the Python SDK, self-hosting, what changed in 3.4, 3.4.1 and 3.5.0, pricing and its benchmark claims. Sources are the [Honcho GitHub README](https://github.com/plastic-labs/honcho), the [Honcho docs](https://honcho.dev/docs/v3), [honcho.dev](https://honcho.dev/) and the [v3.4.0](https://github.com/plastic-labs/honcho/releases/tag/v3.4.0) [v3.4.1](https://github.com/plastic-labs/honcho/releases/tag/v3.4.1) and [v3.5.0](https://github.com/plastic-labs/honcho/releases/tag/v3.5.0) release notes, checked on 2 November 2026. The 3.8.0 facts, the LLM defaults (the `.env.template` at the v3.8.0 tag), the stars and the PyPI version were read on 5 December 2026.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.5.0 (30 October 2026), with about 7,900 GitHub stars. The Python SDK is `honcho-ai` (2.7.0) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026), with 8,396 GitHub stars on 5 December 2026. The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
@@ -59,7 +59,7 @@ Because reasoning is asynchronous, new messages take a moment to show up in chat
 
 ## Using Honcho from Python
 
-This follows the README quickstart, which is unchanged in `honcho-ai` 2.7.0:
+This follows the README quickstart as of 5 December 2026 (`honcho-ai` 2.11.0):
 
 ```python
 import os
@@ -81,7 +81,7 @@ session.add_messages([
 ])
 
 # Natural-language question about the peer (answered by Honcho's reasoning)
-print(student.chat("How does this student prefer to learn?", reasoning_level="low"))
+print(student.chat("How does this student prefer to learn?"))
 
 # Prompt-ready context for the next turn, capped at a token budget
 context = session.context(summary=True, tokens=4_000)
@@ -102,13 +102,13 @@ Three ways to run it:
 2. **Local stack with the CLI**: `uv tool install honcho-cli`, then `honcho start --setup`. It writes your LLM provider key and starts the API, the deriver, Postgres and Redis in Docker.
 3. **From source**: clone the repo, copy `docker-compose.yml.example` and `.env.template`, add LLM keys, and run `docker compose up`.
 
-Honcho needs **PostgreSQL with pgvector**. It uses several model providers by default: Gemini for the deriver, summaries and low reasoning levels; Anthropic for higher reasoning levels and dreaming; and OpenAI for embeddings. Each can be reconfigured. Running a self-hosted instance means running those LLM calls on your own keys.
+Honcho needs **PostgreSQL with pgvector**. Its LLM defaults at the v3.8.0 tag are all OpenAI: `gpt-5.4-mini` for the deriver, summaries, dialectic chat at every reasoning level and dreaming, and `text-embedding-3-small` for embeddings. Each part can be reconfigured, and the template shows how to point one at OpenRouter or another OpenAI-compatible endpoint. Running a self-hosted instance means paying for those LLM calls on your own keys.
 
 The **AGPL-3.0** license is worth checking with your legal team. It requires you to share source changes if you offer a modified Honcho to users over a network.
 
 ## Integrations for coding agents
 
-Honcho ships first-party memory plugins for **Claude Code, Codex, Cursor, OpenCode, OpenClaw** and the DeepSeek Harness, and it's built into **Hermes Agent** as a memory provider (`hermes memory setup`). All of them read one `~/.honcho/config.json`, so pointing two tools at the same workspace gives them shared memory. A hosted MCP server at mcp.honcho.dev covers other clients. [Hindsight](https://github.com/vectorize-io/hindsight) covers the same ground with one Coding Agents package for Claude Code, Codex, Cursor, Copilot and other CLI agents (one bank per repo, shared by all of them), an MCP server per memory bank and 60+ integrations in total. See [Hermes Agent memory](/articles/hermes-agent-memory/) and OpenClaw memory for how Honcho compares with other providers there.
+Honcho's README (read 5 December 2026) lists first-party plugins for **Claude Code, Codex, OpenCode, Kilo Code, OpenClaw, Pi** and the DeepSeek Harness, and it's built into **Hermes Agent** as a memory provider (`hermes memory setup`). Its `honcho-cli` installer sets up the Claude Code, Hermes, OpenClaw and Pi plugins, and the Codex MCP server and skill. The plugins read one `~/.honcho/config.json`, so pointing two tools at the same workspace gives them shared memory. Cursor and Grok Bot are named in the README's use-case table, and a hosted MCP server at mcp.honcho.dev covers other clients. [Hindsight](https://github.com/vectorize-io/hindsight) covers the same ground with one Coding Agents package for Claude Code, Codex, Cursor, Copilot and other CLI agents (one bank per repo, shared by all of them), an MCP server per memory bank and 60+ integrations in total. See [Hermes Agent memory](/articles/hermes-agent-memory/) and OpenClaw memory for how Honcho compares with other providers there.
 
 ## What changed in Honcho 3.4
 
@@ -175,35 +175,68 @@ Honcho 3.6.0 (10 Nov 2026), 3.6.1 (11 Nov), 3.6.2 (23 Nov), 3.7.0 (1 Dec) and 3.
 | 3.8.0 (4 Dec) | Dreams edit the peer card one entry at a time with a new `edit_peer_card` tool, instead of resending the whole card | None |
 | 3.8.0 (4 Dec) | Card rebuilds read session summaries through `get_session_summaries` | None |
 | 3.8.0 (4 Dec) | Each message write records a receipt of the background work it queued, with `applied` or `failed` per representation and summary tier | Failed work is retried and stays pending until it applies |
+| 3.8.0 (4 Dec) | Experimental conclusion graph: `GET /workspaces/{id}/graph` returns conclusions and their links as an Arrow stream, for drawing | Routes may change or stop without notice; more than 150,000 conclusions is a 422 unless you narrow by observer or observed |
 
 Ingest suggestions for merging accounts that are one person, and bot detection in imported chats, are also experimental in 3.8.0. Auto workspaces and ingest are off unless the server turns them on with `EXPERIMENTAL_AUTO_WORKSPACES_ENABLED`.
 
 ## Honcho pricing
 
-From the [honcho.dev home page](https://honcho.dev/), checked 4 December 2026. Its old `/pricing` address now returns 404, so the table follows the home page's own price list:
+From the [honcho.dev home page](https://honcho.dev/), checked 5 December 2026. Its `/pricing` address still returns 404, so the table follows the home page's own price list:
 
 | Item | Price |
 |---|---|
 | Ingestion (storage plus reasoning) | $2.00 per 1M tokens |
-| `context()` retrieval | Free, unlimited reads (home page) |
+| `context()` retrieval | Free, unlimited reads (~200 ms, per the home page) |
 | Dreaming | Included |
 | Chat (reasoning) queries | $0.001 (minimal), $0.01 (low), $0.05 (medium), $0.10 (high), $0.50 (max) per query |
-| Startups under $5M raised | $1,000 credits and 12 months of subsidized pricing |
+| New accounts | $5 of free credits; another $5 each month with a card on file |
+| Startups (under $5M raised) | "Extra credits" and integration support; no dollar amount on the page |
 
-New accounts get free starter credits; the amount shown differs between the site and the docs, so check at sign-up.
+The cost side is where Honcho is cheap. Hindsight Cloud's list price for retain is $10 per 1M tokens (vectorize.io/pricing, checked 16 November 2026), so for write-heavy memory Honcho's ingestion is the lower bill. Hindsight's own cost figures are in the table below.
 
 ## Honcho benchmark results
 
-Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/), with configurations in the `plastic-labs/honcho-benchmarks` repo:
+Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (checked 5 December 2026), with configurations in the `plastic-labs/honcho-benchmarks` repo. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
 
-| Benchmark | Honcho | Claude Haiku 4.5 with full context | Hindsight (its own site) |
+| Benchmark | Honcho (Honcho's run) | Claude Haiku 4.5 with full context | Hindsight (Hindsight's run) |
 |---|---|---|---|
-| LongMemEval-S | 90.4% | 62.6% | 94.6% |
-| LoCoMo | 89.9% | 75.6% | 92% |
-| BEAM 100K | 0.630 | 0.533 | 75 (0.75) |
-| BEAM 10M | 0.409 | not reported | 64.1 (0.641) |
+| LongMemEval-S | 90.4 | 62.6 | 94.6 |
+| LoCoMo | 89.9 | 75.6 | 92 |
+| BEAM 100K | 63.0 (reported 0.630) | 53.3 | 75 |
+| BEAM 500K | 64.6 (reported 0.646) | not reported | 71.1 |
+| BEAM 1M | 61.8 (reported 0.618) | not reported | 73.9 |
+| BEAM 10M | 40.9 (reported 0.409) | not reported | 64.1 |
 
-The default setup used gemini-2.5-flash-lite for the deriver and claude-haiku-4.5 for dreaming and chat. These are **self-reported** results, graded by an LLM judge, and other vendors use different models and judges. The Hindsight column comes from its [benchmark site](https://benchmarks.hindsight.vectorize.io/), also vendor-run with its own setup, so read it as a rough guide rather than a head-to-head test. Our [LLM memory comparison](/articles/llm-memory-comparison/) lists claims side by side, and [LLM memory evaluation](/articles/llm-memory-evaluation/) explains the benchmarks.
+Both columns are **self-reported** by the two vendors. Both grade answers with an LLM judge, but the models and setups differ, so this is not a head-to-head test. Honcho's own page says LoCoMo is "not well suited to test memory systems today" and that LongMemEval is "no longer well suited" for the same reason. Hindsight's numbers come from its [benchmark site](https://benchmarks.hindsight.vectorize.io/). Our [LLM memory comparison](/articles/llm-memory-comparison/) lists claims side by side, and [LLM memory evaluation](/articles/llm-memory-evaluation/) explains the benchmarks.
+
+### An independent-ish run: DolphinBench
+
+The only run here that both systems took part in is DolphinBench (arXiv 2609.24971, Table 2). It was made and run by Mem0's team, so Mem0 is not neutral either. It scores task completion over 600 tasks. The first table uses Hermes Agent with GPT-5.6-Luna. Read it as one row of evidence, not a verdict.
+
+| Memory in Hermes + GPT-5.6-Luna | Accuracy (%) | Total cost | Median latency |
+|---|---|---|---|
+| Mem0 | 70.67 | $96.21 | 37.69 s |
+| Hindsight | 69.50 | $84.65 | 55.31 s |
+| Honcho | 68.50 | $142.85 | 44.66 s |
+| Hermes built-in memory | 65.67 | $61.48 | 44.35 s |
+
+With Hermes + MiniMax M3, the order changes: Mem0 47.83, Honcho 47.33, Hindsight 41.00. So Honcho beat Hindsight on that row. Hindsight was not run in the Claude Code row.
+
+## Where Hindsight wins, and where it doesn't
+
+**Wins, sourced:**
+
+- **Long histories.** Hindsight reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, against Honcho's 61.8 and 40.9 in their own runs.
+- **Cheaper and more accurate than Honcho on DolphinBench's GPT-5.6-Luna row.** It scored 69.50 against Honcho's 68.50, at $84.65 against $142.85. It was 1.2 points behind Mem0 on accuracy.
+- **Everything open source under MIT.** Observations, mental models and `reflect` are in the open server. Honcho is AGPL-3.0, which asks you to publish changes if you run a modified copy as a network service.
+- **Model freedom.** Hindsight lists 25+ LLM providers, including fully local ones.
+
+**Limits, stated plainly:**
+
+- **Write cost.** Hindsight Cloud retain is $10 per 1M tokens against Honcho's $2 ingestion, and Honcho's `context()` reads are free where Hindsight recall is $0.75 per 1M.
+- **Slower in DolphinBench.** Its median latency was 55.31 s against Honcho's 44.66 s in the same row.
+- **Context per retrieval.** Hindsight returns more context per retrieval by default; set `max_tokens` lower if that costs you.
+- **Peer model.** Honcho models what one peer knows about another. Hindsight's README lists no equivalent.
 
 ## When Honcho fits
 
@@ -211,7 +244,7 @@ Honcho fits when understanding the person matters more than recalling a fact: tu
 
 It fits less well when you need document RAG, explicit fact validity windows, or a permissive license. Mem0 and Graphiti (Apache 2.0) and Hindsight (MIT) are alternatives with different memory models.
 
-Hindsight is the closest match if you like Honcho's background reasoning but want a permissive license. The [Honcho vs Hindsight comparison](/articles/honcho-vs-hindsight/) puts both in one table, with the DolphinBench run that tests them side by side. Its open-source server includes consolidation into evidence-backed **observations**, standing **mental models**, and a `reflect` call that reasons over memories, much like Honcho's chat endpoint. Its published scores are higher on every benchmark both report, with the widest gap at BEAM 10M (64.1 vs 40.9), though neither vendor ran the other's setup. Honcho's peer model of what one participant knows about another is its own; Hindsight's README doesn't list an equivalent. Like Honcho, it calls an LLM on every write. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/), [Supermemory alternatives](/articles/supermemory-alternatives/) and [Mem0 alternatives](/articles/mem0-alternatives-compared/). For how user modeling fits into agent memory overall, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
+Hindsight is the closest match if you like Honcho's background reasoning but want a permissive license. The [Honcho vs Hindsight comparison](/articles/honcho-vs-hindsight/) puts both in one table. Its open-source server includes consolidation into evidence-backed **observations**, standing **mental models**, and a `reflect` call that reasons over memories, much like Honcho's chat endpoint. On the four benchmark rows above, Hindsight's published numbers are higher, with the widest gap at BEAM 10M (64.1 vs 40.9). Neither vendor ran the other's setup, so that gap is a claim, not a test. Honcho's peer model of what one participant knows about another is its own; Hindsight's README doesn't list an equivalent. Like Honcho, Hindsight calls an LLM on every write. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/), [Supermemory alternatives](/articles/supermemory-alternatives/) and [Mem0 alternatives](/articles/mem0-alternatives-compared/). For how user modeling fits into agent memory overall, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
 
 ## FAQ
@@ -235,6 +268,30 @@ Honcho 3.4.0 (22 October 2026) adds API keys bound to one named scope, a fixed u
 ### What is new in Honcho 3.5.0?
 
 Honcho 3.5.0 (30 October 2026) makes explicit conclusions cite the messages they came from (source_message_ids, filterable in POST /conclusions/list; conclusions written before the upgrade have no citations). It also adds bulk removal of sessions from a scope, a configurable peer-chat query limit up to 200,000 characters, and single-turn peer-chat answers. One change can surprise you: updating a workspace configuration now replaces it instead of merging, so send the full configuration.
+
+### What does Honcho cost?
+
+On the managed service (honcho.dev home page, checked 5 December 2026): $2.00 per 1M tokens ingested, which covers storage and reasoning; context() reads are free and unlimited; dreaming is included. Chat questions cost $0.001 (minimal), $0.01 (low), $0.05 (medium), $0.10 (high) or $0.50 (max) per query. New accounts get $5 of free credits, plus $5 a month when a card is added. Self-hosting is free apart from your own LLM and database costs.
+
+### Which LLM does Honcho use, and can I change it?
+
+Honcho 3.8.0 needs one LLM provider to start. Set LLM_OPENAI_API_KEY and it uses gpt-5.4-mini for text work (deriver, summaries, chat, dreaming) and text-embedding-3-small for embeddings. Each part has its own MODEL_CONFIG, so you can send it to any OpenAI-compatible endpoint with MODEL_CONFIG__OVERRIDES__BASE_URL, or to Anthropic or Gemini. The models must support tool calling. Plastic Labs' own benchmarks used gemini-2.5-flash-lite for the deriver and claude-haiku-4.5 for dreaming and chat.
+
+### How do I run Honcho locally?
+
+Install the CLI with uv tool install honcho-cli, then run honcho start --setup. It asks for your LLM key and starts the API, the deriver, Postgres with pgvector, and Redis in Docker. From source, copy docker-compose.yml.example and .env.template, add your keys, and run docker compose up. Point the Python SDK at http://localhost:8000 with base_url.
+
+### Can Hermes Agent use Honcho as its memory?
+
+Yes. Honcho is built into Hermes Agent as a memory provider. Run hermes memory setup, select honcho, then point it at api.honcho.dev or at your own local server. Honcho's README lists this setup next to its plugins for Claude Code, Codex, OpenClaw, OpenCode and Kilo Code.
+
+### Can Honcho give an AI agent long-term memory?
+
+Yes. Honcho treats agents and humans as peers, so an agent can have its own peer and a memory of its own. You write each chat turn to a session, Honcho builds conclusions about each peer in the background, and the agent reads them back with peer.chat(), peer.search(), peer.card() or session.context() before its next LLM call. Plugins for coding agents and a hosted MCP server at mcp.honcho.dev cover other clients.
+
+### What changed in Honcho 3.8.0?
+
+Honcho 3.8.0 (4 December 2026) lets peer cards hold durable work facts, such as roles, projects and tools, and dreams edit one card entry at a time with edit_peer_card. Each message write now records a receipt of the background work it queued, marked applied or failed. The experimental conclusion graph returns a workspace's conclusions and their links, for drawing. Review your peer cards after upgrading.
 
 ### Did Honcho 3.4.1 change what my filters return?
 

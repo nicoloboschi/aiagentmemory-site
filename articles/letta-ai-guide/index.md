@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-05
 
 **Letta** is the open-source platform for stateful agents built by the team behind **MemGPT**. A Letta agent keeps its memory, identity and conversation history across sessions, and rewrites its own memory as it learns. In 2026 the main product is **Letta Code**, an agent harness with a CLI, desktop app and TypeScript SDK, backed by optional Letta Cloud hosting.
 
-That's a big change from the Letta most tutorials describe. The old Python API server is retired, and a lot of guides online now point at code paths Letta no longer supports. This page sticks to what the current [Letta Code repository](https://github.com/letta-ai/letta-code) and [docs](https://docs.letta.com) say as of October 2026.
+That's a big change from the Letta most tutorials describe. The old Python API server is retired, and a lot of guides online now point at code paths Letta no longer supports. This page sticks to what the current [Letta Code repository](https://github.com/letta-ai/letta-code) and [docs](https://docs.letta.com) say as of 5 December 2026. Letta Code was at version 0.34.90 that day.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -39,7 +39,7 @@ Letta Code keeps the idea but stores it differently. Memory lives in **MemFS**, 
 
 Every memory edit is a git commit. That gives you version history, and you can sync an agent's memory to your own GitHub repository with `/memory-repository set`.
 
-### What changed in Letta Code memory in October 2026
+### What changed in Letta Code memory, October to December 2026
 
 Letta Code ships several releases a week. These are the memory changes since early October, from the [release notes](https://github.com/letta-ai/letta-code/releases) and the linked pull requests:
 
@@ -50,8 +50,10 @@ Letta Code ships several releases a week. These are the memory changes since ear
 | 0.34.14 (Oct 14) | Local backend honors `memfs: false` | You can run a local agent without MemFS |
 | 0.34.18 (Oct 19) | `maintaining-core-memory` and `maintaining-deferred-memory` skills ([PR 5156](https://github.com/letta-ai/letta-code/pull/5156)) | A written procedure for "remember this": merge corrections into existing principles, keep names, dates and quotes in the git commit message, not the memory file |
 | 0.34.19 (Oct 20) | Subagents get a pointer to the parent's memory folder ([PR 5193](https://github.com/letta-ai/letta-code/pull/5193)) | Claude Code and Codex workers launched by Letta can read the user and project context the parent agent keeps |
+| 0.34.81 (Dec 2) | Memory sync and repair failures are shown to the user ([PR 5965](https://github.com/letta-ai/letta-code/pull/5965)) | Persistent memory sync and repair failures now reach the user |
+| 0.34.89 (Dec 4) | Memory sync failures are summarized in user notices ([PR 6115](https://github.com/letta-ai/letta-code/pull/6115)) | The notice about a failed sync is a summary now |
 
-The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. As of 25 October 2026 the `letta-code` repository has about 3,700 GitHub stars and the archived `letta` server repository about 25,300.
+The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. On 5 December 2026 the `letta-code` repository had 3,969 GitHub stars (GitHub API). The `letta` server repository had 25,656, and its last push was 18 October 2026; its README says the V1 server is retired.
 
 ### Archival memory and recall memory
 
@@ -121,15 +123,16 @@ The method names and parameters above match `letta-client` 1.12.1. Check the pac
 
 ## Letta pricing and hosting
 
-Letta Code itself is Apache 2.0 and free to run. You pay your model provider. Hosted plans, from the [Letta pricing page](https://docs.letta.com/letta-code/pricing) as of October 2026:
+Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/letta-code/pricing), checked 5 December 2026:
 
 | Plan | Price | What you get |
 |---|---|---|
-| Free | $0/month | Limited agents and Letta Auto usage; bring your own API keys |
-| Pro | $20/month | Letta Auto weekly and monthly quotas, pay-as-you-go overage, up to 20 stateful agents |
-| API | $20/month | Unlimited agents, $0.10 per active agent per month, $0.00015 per second of tool execution, API keys, pay-as-you-go LLM usage |
-| Teams Pro | $20/seat/month | Shared agents with access control |
-| Enterprise | Custom | RBAC, SAML/OIDC SSO, dedicated support |
+| Free | $0/month | Up to 3 stateful agents, 5 MiB per memory repository, bring your own API keys or an external coding plan; buy credits for Letta-hosted models and sandboxes |
+| Pro | $20/month | $20 of credits each month for any model, remote sandboxes, up to 20 stateful agents, 50 MiB per memory repository |
+| Teams Pro | $20/seat/month | Everything in Pro, plus shared agents, access control and team members |
+| Enterprise | Custom, volume-based | Role-based access control, SAML/OIDC SSO, dedicated support |
+
+Cloud sandboxes bill by running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge). Server-side tools on the Letta API cost $0.00015 per second of CPU time. Letta's page says heavy coding users often go past $20 of credits and suggests pairing Letta Code with an external coding plan.
 
 Hosting choices:
 
@@ -137,7 +140,7 @@ Hosting choices:
 - **Letta Cloud**: agent state, memory and conversations live in Letta's cloud, while tools run on your laptop, a remote computer or a managed sandbox.
 - **Self-hosted App Server**: `letta server` runs the full runtime on your own machine.
 
-One thing to know if you're migrating: the open-source Docker image "is no longer supported as a backend for Letta Code" (Letta deprecated docs). AgentFile (`.af`) import and export were also removed.
+One thing to know if you're migrating: the open-source Docker image "is no longer supported as a backend for Letta Code" (Letta deprecated docs, read in October 2026). AgentFile (`.af`) import and export were also removed.
 
 ## When Letta fits, and when something else does
 
@@ -145,7 +148,19 @@ Letta fits when the agent itself is the product: a long-lived assistant or codin
 
 It fits less well when you want a memory layer to bolt onto an agent you already built in another framework, or a Python-first SDK. Tools like Mem0, Zep, Cognee and [Hindsight](https://github.com/vectorize-io/hindsight) are built as memory services that sit beside your agent rather than as the agent runtime.
 
-Hindsight is the closest match to Letta's "learns over time" idea for teams that want to keep their own agent loop. Like dreaming, it consolidates in the background: related facts merge into **observations** that keep their evidence, and **mental models** hold standing answers that stay up to date. It has a maintained Python client (plus TypeScript and Go), is MIT-licensed with every feature in the open-source server, and ships plugins for Claude Code, Codex, Cursor and Copilot, so existing coding agents get memory without switching harness. On the long-history BEAM benchmark it reports 73.9 at 1M tokens and 64.1 at 10M (vendor-reported); the [agent memory leaderboard](/articles/agent-memory-leaderboard/) puts these next to Letta's and other systems' published scores. What it doesn't do: run the agent, its tools or its schedule, which Letta does. Each write and consolidation pass also calls an LLM.
+Hindsight is the closest match to Letta's "learns over time" idea for teams that want to keep their own agent loop. Like dreaming, it consolidates in the background: related facts merge into **observations** that keep their evidence, and **mental models** hold standing answers that stay up to date. It has Python, Node/TypeScript, Go and CLI clients. Its server is MIT-licensed with every feature in the open-source version. Its Coding Agents package installs one memory setup into 22 CLI agents, including Claude Code, Codex and Cursor, so existing coding agents get memory without switching harness. On the long-history BEAM benchmark it reports 73.9 at 1M tokens and 64.1 at 10M. Those are Vectorize's own runs, not independent ones; the [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists them next to other published scores.
+
+| | Letta (Letta's docs) | Hindsight (its README and pricing page) |
+|---|---|---|
+| Runs the agent, its tools and its schedule | Yes: Letta Code, App Server | No. It is a memory layer you call from your own agent |
+| Where memory lives | MemFS: Markdown files in a git repository, one commit per edit | Facts, observations and mental models in PostgreSQL with pgvector, or in Hindsight Cloud |
+| Background learning | Dreaming: subagents review conversations after a set number of steps or at compaction, with an optional review pass | Consolidation into observations; mental models kept up to date in the background |
+| Search | Keyword by default; semantic and hybrid need the MemFS Search mod and QMD | Semantic, keyword, graph and time search run together, merged and reranked |
+| License | Letta Code: Apache 2.0 | MIT, full server |
+| Hosted price | Free up to 3 agents; Pro $20 a month with $20 of credits | Usage-based: retain $10 per 1M tokens, recall $0.75 per 1M (checked 16 November 2026) |
+| BEAM 1M and 10M | Not in the Letta pages we read for this update | 73.9 and 64.1 (Hindsight's runs) |
+
+Two limits of Hindsight to weigh: it does not run the agent or its schedule, which Letta does, and each write and consolidation pass calls an LLM, so its write costs are higher than a plain store.
 
 Those tradeoffs are covered in our guides to [Letta alternatives](/articles/letta-alternatives/), [Mem0 alternatives](/articles/mem0-alternatives-compared/), [Zep alternatives](/articles/zep-alternatives/) and [Cognee alternatives](/articles/cognee-alternatives/). If you're choosing between Letta and an agent framework's built-in memory, see [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/). For the idea Letta started from, see [MemoryOS explained](/articles/memory-os-ai-agent/), which compares MemGPT with the other tiered designs.
 
@@ -158,7 +173,31 @@ Yes. Letta is the company and project built by the MemGPT researchers, and the G
 
 ### Does Letta have a Python SDK?
 
-Not for new projects. Letta's FAQ says the Agent SDK is TypeScript only. The generated Python package, letta-client, still talks to the Letta REST API, but its docs page marks it as deprecated and unmaintained. For Python, Letta suggests running the App Server and talking to its WebSocket protocol.
+No, not for a new project. Letta's FAQ (checked 5 December 2026) says the Letta Agent SDK is TypeScript only, and that application developers should not build directly on the generated clients. The generated Python package, letta-client (1.12.1, still the latest on PyPI), talks to the REST API. For Python, Letta's FAQ says to run the App Server and connect to its WebSocket protocol, or use the App Server's OpenAI-compatible API.
+
+### What are core memory, archival memory and recall memory in Letta?
+
+In the classic Letta API, core memory was a set of memory blocks, each with a label and a size limit, pinned into the prompt on every turn. Archival memory is a vector-indexed store of passages the agent or your code inserts and searches (agents.passages.create and search). Recall memory is the full message history, searchable by the agent. Letta Code replaces the blocks with MemFS files, and its docs use the same idea: root files load every turn, subfolders load on demand.
+
+### Which database does Letta store agents in?
+
+The Letta Code docs we read do not name a database engine. Local agents keep their memory as a git repository on your disk, and message search on a local backend is full-text only. Letta Cloud holds agent state, memory and conversations in its hosted service. For the self-hosted App Server, check its quickstart before you pick storage.
+
+### What is MemFS?
+
+MemFS is the git-backed memory filesystem every Letta agent uses. Letta's MemFS page also calls it a context repository. Each memory is a Markdown file, and its label is its path: persona.md, human.md. Every edit is a git commit, and Letta Cloud agents push those commits to a hosted repository.
+
+### Does Letta have semantic or vector search over memory?
+
+Not by default. The MemFS page says it has no semantic or vector index: agents read the Markdown files with normal file tools. Keyword search works out of the box. Semantic and hybrid modes need the MemFS Search mod (letta install npm:@letta-ai/memfs-search) and QMD indexed over the memory folder. Message search is separate: on Letta Cloud, letta messages search supports vector and hybrid search, but local backends use full-text matching only.
+
+### How do I set up memory in Letta?
+
+Install Letta Code with npm install -g @letta-ai/letta-code, or uv tool install letta. Run letta in your project folder and choose Letta Cloud or local mode. Run /connect to add your model keys, then /init so the agent inspects the repository and writes its first memory. Teach it durable facts with /remember, and review what it saved with /memory.
+
+### When does Letta's dreaming run?
+
+Dreaming runs background subagents that review recent conversations and update memory. You choose the trigger in /sleeptime: after a set number of completed agent steps, or when the context window is compacted. An optional second pass, Agent reviews before applying, uses more model tokens. Letta's docs do not publish latency or token figures for either trigger, so measure them on your own workload.
 
 ### What is the Memory tool in Letta Code?
 
@@ -166,7 +205,7 @@ A built-in tool added in Letta Code 0.34.7 (October 2026) for MemFS v2 agents. R
 
 ### How much does Letta cost?
 
-Letta Code is open source (Apache 2.0) and free to run locally with your own model keys. Letta's hosted plans, as of October 2026, are Free ($0), Pro ($20/month), an API plan ($20/month plus $0.10 per active agent per month and tool execution time), Teams Pro ($20 per seat per month) and custom Enterprise pricing.
+Letta Code is open source (Apache 2.0, letta-ai/letta-code) and free to run locally with your own model keys. Letta's pricing page (checked 5 December 2026) lists Free ($0, up to 3 stateful agents, 5 MiB per memory repository, bring your own keys), Pro ($20 a month, with $20 of monthly credits, up to 20 agents and 50 MiB per memory repository), Teams Pro ($20 per seat a month, with shared agents) and custom Enterprise pricing. Sandboxes bill per running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge).
 
 ### Can I self-host Letta?
 

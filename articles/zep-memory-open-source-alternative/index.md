@@ -82,7 +82,7 @@ More in our [Mem0 alternatives comparison](/articles/mem0-alternatives-compared/
 - **Pick Letta** if you're building the agent itself and want it to own and edit its memory.
 - **Look elsewhere** if you need memory for an agent built in another framework, or a Python SDK. Letta's own README describes its Agent SDK as one for TypeScript applications.
 
-See the [Letta guide](/articles/letta-ai-guide/) for how its memory works and what it costs.
+See the [letta ai guide](/articles/letta-ai-guide/) for how its memory works and what it costs.
 
 ## Cognee
 

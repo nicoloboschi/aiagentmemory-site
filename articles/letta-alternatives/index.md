@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/letta-alternatives/ · Updated 2026-1
 
 **Letta alternatives** are memory systems you can use instead of Letta (formerly MemGPT) to give agents long-term memory. The main ones are Mem0, Zep, Graphiti, Cognee, LangMem, Hindsight and Supermemory. Most teams switch because they want a memory layer for their own agent, while Letta is now a full agent runtime that owns the loop.
 
-This page covers what Letta does today, the common reasons to look elsewhere, a comparison table, a short section per option, and how to choose. For a deeper look at Letta itself, see the [Letta guide](/articles/letta-ai-guide/).
+This page covers what Letta does today, the common reasons to look elsewhere, a comparison table, a short section per option, and how to choose. For a deeper look at Letta itself, see the [letta ai guide](/articles/letta-ai-guide/).
 
 ## What is Letta, and what do Letta alternatives replace?
 
@@ -21,7 +21,7 @@ The product has changed a lot since. According to the [letta-ai/letta README](ht
 - **Dreaming.** Background subagents review recent conversations and consolidate lessons into memory. You configure when it triggers (every N steps, on context compaction, or off).
 - **Agent SDK.** The Letta Agent SDK targets JavaScript and TypeScript projects. A Python client, `letta-client`, still exists for the Letta API.
 - **Self-hosting.** The CLI and App Server can run fully locally with no Letta account. Self-hosted agents aren't reachable through chat.letta.com and aren't backed up automatically.
-- **Pricing.** Free personal plan (limited agents), Pro at $20/month for up to 20 stateful agents, and an API plan at $20/month plus $0.10 per active agent per month and $0.00015 per second of tool execution, with LLM usage billed on top.
+- **Pricing.** Free plan (up to 3 stateful agents), Pro at $20/month with $20 of credits and up to 20 stateful agents, and Teams Pro at $20 per seat a month (Letta's pricing page, checked 5 December 2026). Server-side tools cost $0.00015 per second of CPU time; your model usage is billed on top unless you bring your own keys.
 
 ## Why teams look for Letta alternatives
 
