@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated
 
 **AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
 
-This guide covers what agent memory is, the four memory types, how memory systems write and retrieve data, how they're evaluated, and the main tools you can use today.
+This guide covers what agent memory is, the four memory types, how memory systems write and retrieve data, how they're evaluated, and the main tools you can use today. Sources in it were re-read on 5 December 2026, and each dated number says where it came from.
 
 ## What is AI agent memory?
 

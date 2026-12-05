@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-05 · aiagentmemory.org
 
 
-**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop.
+**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor pages quoted below were re-read on 5 December 2026.
 
 ## What is AI memory?
 

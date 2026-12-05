@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Up
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session.
 
-The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it.
+The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. Sources were re-read on 5 December 2026.
 
 ## What is memory consolidation in AI agents?
 
@@ -47,7 +47,7 @@ Published systems use six main patterns. Most production systems combine two or 
 
 ### Reflection
 
-Generative Agents introduced **reflection**: periodically asking the model what it can conclude from recent memories. The paper's recipe is specific (re-read in the paper's HTML on 5 December 2026; the paper says the 150 is "in our implementation"):
+Generative Agents introduced **reflection**: periodically asking the model what it can conclude from recent memories. The paper's recipe is specific (its HTML version, read 5 December 2026; 150 is the authors' own implementation value):
 
 1. Trigger when the sum of importance scores of recent events passes **150**. Its agents reflected "roughly two or three times a day."
 2. Feed the **100 most recent** memories and ask for the "3 most salient high-level questions."
@@ -91,7 +91,7 @@ Hindsight v1.2.2 (19 November 2026) added an experimental **Observation Tree**: 
 
 | Claim | Value | Where it was read |
 |---|---|---|
-| Generative Agents reflection trigger | importance sum passes 150 ("in our implementation") | [arXiv 2304.03442, HTML](https://arxiv.org/html/2304.03442) |
+| Generative Agents reflection trigger | importance sum passes 150 (the authors' implementation value) | [arXiv 2304.03442, HTML](https://arxiv.org/html/2304.03442) |
 | Sleep-time compute | about 5x less test-time compute for the same accuracy (authors' abstract) | [arXiv 2504.13171](https://arxiv.org/abs/2504.13171) |
 | REM, SWE-ContextBench Lite | 27.6% vs 24.9% resolved, at 17% lower cost | [arXiv 2610.27377](https://arxiv.org/abs/2610.27377) |
 | MemoryBank forgetting | R = e^(-t/S); strength S goes up by 1 on each recall, t resets to 0 | [arXiv 2305.10250, section 2.3](https://arxiv.org/html/2305.10250v3) |
