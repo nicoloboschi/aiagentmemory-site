@@ -2,7 +2,7 @@
 
 > Yes, Obsidian can be AI agent memory (checked Dec 2026): an agent keeps a Markdown wiki built from your sources, after Karpathy's LLM Wiki gist (April 2026).
 
-Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Yes, Obsidian can be an AI agent's memory.** Using Obsidian as LLM memory means letting an AI agent write and maintain a folder of linked Markdown notes that you browse in Obsidian. The best-known version is **Andrej Karpathy's LLM Wiki**, published as a gist in April 2026. You drop sources into a folder, the agent compiles them into wiki pages, and both of you read the wiki instead of re-searching raw documents.
@@ -80,7 +80,7 @@ if __name__ == "__main__":
 
 ## Scaling past index.md
 
-An index file stops working once the wiki has thousands of pages. Options:
+Karpathy's gist says the index "works surprisingly well at moderate scale (~100 sources, ~hundreds of pages)" without embeddings. Past that, a search tool helps. Options:
 
 - **qmd.** Karpathy mentions [qmd](https://github.com/tobi/qmd), a local Markdown search engine with BM25, vector search and LLM reranking, all on-device. It has a CLI and an MCP server (`qmd mcp`) with tools like `query` and `get`.
 - **Obsidian CLI.** Obsidian has an official command-line interface (it needs the 1.12 installer) that talks to the running app: `obsidian search query="..."`, `obsidian read`, `obsidian create`. An agent can call it from a shell.
@@ -115,6 +115,19 @@ The wiki pattern shines for one person or a small team building up understanding
 
 Anthropic tested the same pattern at scale in November 2026: a wiki that Claude built over 128 offline "dreaming" sessions on a 420M-token corpus took its answers from 13% to 48% of graded criteria on its own, and search plus wiki reached 61% against 53% for search alone, while on a single-document task the wiki gave no gain and grew larger than the sources. The numbers and the limits are in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
+## What the sources say, checked 5 December 2026
+
+| Claim | Where it comes from | Checked |
+|---|---|---|
+| The pattern is an "idea file" with no code; the agent builds your version | Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (created 4 April 2026) | 5 Dec 2026 |
+| The schema file is `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex | The same gist | 5 Dec 2026 |
+| One source may touch 10 to 15 wiki pages on ingest | The same gist | 5 Dec 2026 |
+| The index works at moderate scale, about 100 sources and hundreds of pages | The same gist | 5 Dec 2026 |
+| The latest Basic Memory release is v1.0.0 | Its GitHub releases page (the `latest` link points to tag v1.0.0) | 5 Dec 2026 |
+| Hindsight's latest release is 1.3.1 (2 December 2026) | [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1) | 5 Dec 2026 |
+
+The gist is an idea, not a tool, so none of these rows is a benchmark. The Claude wiki test in the section above is the only measured result on this page.
+
 ## Risks to watch
 
 - **Compounding errors.** If the LLM misreads a source, the mistake spreads to every page it touches. Keep `raw/` immutable so you can always check, and lint often.
@@ -135,6 +148,10 @@ Make the vault the agent's working folder, put source documents in a raw folder 
 ### Is an LLM wiki better than RAG?
 
 It's different. RAG re-finds fragments on every question. A wiki compiles knowledge once and keeps it updated, so cross-references and contradictions are already worked out. Karpathy notes an index file works at moderate scale; past that you add a search tool such as qmd.
+
+### How do I set up Karpathy's LLM wiki in Obsidian?
+
+Create a vault with a raw/ folder for sources the agent never edits and a wiki/ folder it writes. Add a schema file, CLAUDE.md or AGENTS.md, with the page conventions and the ingest, query and lint steps. Then run Claude Code or Codex in the vault folder and browse the results in Obsidian. The gist is an idea file with no code, so you adapt it to your own domain.
 
 ### Can Obsidian sync with a memory server?
 

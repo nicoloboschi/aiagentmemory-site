@@ -2,7 +2,7 @@
 
 > Move Mem0 memories to Hindsight: export with get_all, load with batch retain, the field map, what does not carry over, and the LLM cost of the import.
 
-Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **There is no official migration tool from Mem0 to Hindsight.** You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. Each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. This page shows the steps, the field mapping, and what does not carry over.
@@ -23,7 +23,7 @@ mem0 = MemoryClient(api_key="YOUR_MEM0_API_KEY")
 def export_user(user_id):
     page = 1
     while True:
-        resp = mem0.get_all(filters={"user_id": user_id}, page=page, page_size=50)
+        resp = mem0.get_all(filters={"user_id": user_id}, show_expired=True, page=page, page_size=50)
         for memory in resp["results"]:
             yield memory
         if not resp.get("next"):
@@ -31,9 +31,9 @@ def export_user(user_id):
         page += 1
 ```
 
-Mem0's response sample has `id`, `memory`, `created_at` and `updated_at` for each memory. The export cookbook filters on metadata that you set when you added the memory, but the response sample does not show metadata. Print one record and check before you rely on it.
+Mem0's get-memories reference, checked 5 December 2026, shows each memory with `id`, `memory`, `expiration_date`, `created_at` and `updated_at`, inside an envelope with `count`, `next`, `previous` and `results`. Two rules from that reference matter here. Entity ids such as `user_id` must sit inside `filters`, which the code does. Expired memories are hidden unless you pass `show_expired=True`, which the code does, so the export keeps them. `page_size` can go up to 200; the 50 above is our choice. The response sample does not show metadata, so print one record and check before you rely on it.
 
-Mem0's Platform UI also has a "Memory Exports" screen. Mem0's memory export docs, checked 4 December 2026, do not say how long an export file stays available, so save the file as soon as it is ready if you use that route.
+Do not use Mem0's Memory Export for this. Its docs (checked 5 December 2026) describe a schema-shaped export: you define a Pydantic-style schema, and Mem0 builds structured data from the memories. That is a generated profile, not a copy of each memory, so `get_all` is the route for the raw list.
 
 ## Step 2: Map the fields
 
@@ -81,7 +81,8 @@ Check the result with `recall` on a few known facts before you switch your agent
 - **The stored text.** Retain extracts facts, dates and entities with an LLM. Your memory "Alex prefers vegetarian restaurants" may become a different fact, a linked entity, or part of an observation. Check a sample.
 - **Mem0's search scores and ranking.** Hindsight ranks results with its own recall, which runs four strategies in parallel and reranks them. The scores do not match.
 - **Mem0's filters.** Mem0 filters by `user_id`, `agent_id`, `run_id` and metadata. In this layout, the bank is the scope. Filter on metadata in recall, or rebuild the filter.
-- **Expiry dates.** Mem0 returns `expiration_date` on each memory. The retain item fields in Hindsight's docs have no expiry field, so keep the date in your own code or in metadata.
+- **Expiry dates.** Mem0 returns `expiration_date` on each memory and hides expired ones unless you pass `show_expired=True` (the code above does). The retain item fields in Hindsight's docs have no expiry field, so keep the date in metadata or in your own code.
+- **Graph links.** The `get_all` reference shows memory text, dates and expiry only, with no relations field. Mem0's graph relations are not in this export. Hindsight's retain extracts entities and relationships from the text it loads, so it builds its own links.
 
 ## What it costs
 
@@ -103,6 +104,10 @@ No. Neither Mem0 nor Hindsight has an official import tool or migration guide be
 ### Are my Mem0 memories copied into Hindsight as they are?
 
 No. Hindsight's retain step splits each item into chunks, has an LLM extract facts, and stores those facts. Your old memories are read again, so the import costs LLM calls and the stored facts can differ from the original text.
+
+### Does a Mem0 export include expired memories?
+
+Not by default. Mem0's get-memories API hides memories whose expiration_date has passed. Pass show_expired=True to include them, as the export code on this page does. Keep the expiration_date in metadata, because Hindsight has no expiry field.
 
 ### Can I re-run a Mem0 to Hindsight import without duplicates?
 
