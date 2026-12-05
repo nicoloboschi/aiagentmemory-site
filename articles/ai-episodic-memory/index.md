@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**Episodic memory in AI agents** is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in. The agent's code saves episodes outside the model and retrieves the relevant ones into the prompt.
+**Episodic memory in AI agents** is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in. The agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The system comparison below was checked against each vendor's docs on 6 December 2026.
 
 The term comes from psychology. Endel Tulving coined "episodic memory" in 1972 to separate remembering an event from knowing a fact ([Wikipedia](https://en.wikipedia.org/wiki/Episodic_memory)). Agent designers kept the split. This page covers what goes into an episode, how agents retrieve and learn from episodes, and a working FAISS example. For how episodic memory fits next to the other types, see the [AI agent memory explained](/articles/ai-agent-memory-explained/) guide.
 
@@ -70,7 +70,7 @@ The agent retrieves similar past tasks and includes them as examples in the prom
 
 ### Reflection on failures
 
-[Reflexion](https://arxiv.org/abs/2303.11366) (Shinn et al., 2023) has the agent write a verbal reflection after a failed attempt and keep it in an "episodic memory buffer" for the next try. With this loop it reported 91% pass@1 on HumanEval, against 80% for GPT-4 at the time. CoALA classifies those reflections as semantic knowledge, since they're lessons rather than event records. The line between the two types is blurry by design.
+[Reflexion](https://arxiv.org/abs/2303.11366) (Shinn et al., 2023) has the agent write a verbal reflection after a failed attempt and keep it in an "episodic memory buffer" for the next try. With this loop it reported 91% pass@1 on HumanEval, against 80% for GPT-4 at the time (paper abstract, checked 6 December 2026). CoALA classifies those reflections as semantic knowledge, since they're lessons rather than event records. The line between the two types is blurry by design.
 
 ### Consolidation into facts
 
@@ -129,6 +129,17 @@ for ep in memory.recall("Why did the last deploy break?"):
 ```
 
 Two simplifications to know about. Generative Agents decays from the time a memory was last *accessed*, not created, and it normalizes all three scores before summing. `IndexFlatIP` does exact search, scanning every vector per query; for large stores FAISS also offers approximate indexes such as HNSW.
+
+## How the real systems store episodes (checked 6 December 2026)
+
+Two shipped memory systems, read from their own docs on 6 December 2026. The ChatGPT and Claude rows are in the section above.
+
+| System | What it keeps from an event | Time and outcome | Source |
+|---|---|---|---|
+| [Hindsight](https://hindsight.ai/oss/developer/retain) | Retained text becomes facts, with a timestamp each. The retain mode sets how much original text stays: `concise` (default) keeps extracted facts; `verbose` adds richer facts with context; `verbatim` keeps the original chunk text plus extracted entities and dates; `chunks` stores the text as-is with no LLM call | Time-range search over the timestamps; since 1.3.1, hs-date-1 reads dates in questions | Hindsight retain docs, 6 Dec 2026 |
+| [Zep](https://help.getzep.com/concepts) | Raw "episodes" are the input: chat messages or business data. Facts and relationships are derived from them in a temporal graph, and each fact links back to the episodes it came from | When new data contradicts a fact, Zep stores the time the fact became invalid | Zep concepts page, 6 Dec 2026 |
+
+Both docs describe the keep-the-source idea this page recommends: a record of what happened, plus a way to get back to the original text. Neither is an independent test. The question to ask any system: does it keep the event's own text, and does each event carry a time?
 
 ## Episodic vs semantic memory
 

@@ -91,8 +91,17 @@ Each row comes from the vendor's own docs, opened 5 December 2026 (Hindsight's r
 | [Claude Code skills](https://code.claude.com/docs/en/skills) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always; the full file when the task matches the description, or when the user types `/<name>` |
 | [Codex skills](https://developers.openai.com/codex/skills) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window; the full file when Codex uses the skill |
 | [Hindsight mental models](https://github.com/hindsightai/hindsight) | Stored in the memory bank | Hindsight, in the background, from retained memories | Read as a database lookup, with no retrieval or LLM call at read time |
+| [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 6 December 2026) | The agent's system prompt, kept in the store | The agent, or the developer; the docs say it is "more common for agents to modify their own prompts" | Read as the current prompt on each run |
+| [Claude Code memory](https://code.claude.com/docs/en/memory) (read 6 December 2026) | CLAUDE.md files you write, plus auto memory, where Claude saves what it learns | You write CLAUDE.md; Claude writes auto memory | CLAUDE.md is read "at the start of every session" |
 
-The first two are files people version and review, the same guardrails as code. The third is written by the memory system, so it needs the review step in the guardrails below.
+The first two are files people version and review, the same guardrails as code. The Hindsight row is written by the memory system, so it needs the review step in the guardrails below.
+
+## Where Hindsight fits for procedures, and where it doesn't
+
+- **Win: standing answers are cheap to read.** A mental model is kept up to date in the background, and reading it is a database read with no retrieval or LLM call. A skill file has to be found and loaded first.
+- **Win: one package covers many coding agents.** Hindsight's Coding Agents package works with 22 CLI agents, including Claude Code, Codex and Cursor, so the same memory can reach more than one tool.
+- **Limit: writes cost more.** Retain and consolidation both call an LLM. Its docs say consolidation runs "in the background" and don't say when, so you can't schedule when a procedure changes.
+- **Limit: review what the system wrote.** People don't edit mental models by hand the way they edit a SKILL.md. Check them before they steer the agent, and delete any that are wrong.
 
 ## Procedural memory in production agents
 

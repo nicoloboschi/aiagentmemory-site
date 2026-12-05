@@ -2,10 +2,10 @@
 
 > AI agent memory comes in four types: working, episodic, semantic and procedural (the CoALA split). The page also covers parametric vs external memory and how LangGraph, Letta and Mastra name them.
 
-Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-The **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it. LangGraph's memory overview, re-read on 5 December 2026, still splits long-term memory into semantic, episodic and procedural.
+The **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it. LangGraph's memory overview, re-read on 6 December 2026, still splits long-term memory into semantic, episodic and procedural.
 
 That four-way split is not the only useful one. You can also sort memory by where it lives (model weights, the prompt, or an external store) and by scope (one thread or many). This page covers all three views and shows how real frameworks name their memory types. For the bigger picture of how memory systems store and retrieve data, see the pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -121,7 +121,7 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Dates in the table: LangGraph and Mastra re-read 5 December 2026, Letta 4 December 2026, Hindsight's README and Mem0's docs 5 December 2026:
+Every framework uses its own words. Dates in the table: LangGraph, Google ADK and Claude Code re-read 6 December 2026, Mastra 5 December 2026, Letta 4 December 2026, Hindsight's README and Mem0's docs 5 December 2026:
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
@@ -130,6 +130,8 @@ Every framework uses its own words. Dates in the table: LangGraph and Mastra re-
 | [Mastra](https://mastra.ai/docs/memory/observational-memory) | Message history, "working memory" (persistent structured user data like names and goals), semantic recall, Observational Memory | Mastra's working memory is closer to CoALA semantic memory; Observational Memory compresses history into an observation log |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models (plus pages: mental models written as wiki-style documents) | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
 | [Mem0](https://docs.mem0.ai/core-concepts/memory-types) | Scopes memory by `user_id`, `agent_id` and `run_id` filters, so users, agents and sessions don't mix; contents are mostly extracted facts | A scope split; contents are mostly extracted facts |
+| [Google ADK](https://google.github.io/adk-docs/sessions/memory/) (checked 6 December 2026) | A session (the events and state of one chat) for short-term; a MemoryService for long-term, a searchable archive of past chats | Short-term = session; long-term = MemoryService. Its docs use no episodic, semantic or procedural labels |
+| [Claude Code memory](https://code.claude.com/docs/en/memory) (read 6 December 2026) | CLAUDE.md files you write, read at the start of every session; auto memory, where Claude saves what it learns | Our reading, not the docs' wording: CLAUDE.md is mostly procedural (rules); auto memory mixes episodic and semantic notes |
 
 ### What is observational memory?
 
