@@ -2,7 +2,7 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Claude Code memory** is two built-in systems. **CLAUDE.md files** hold instructions you write, and Claude Code loads them at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight.
@@ -140,6 +140,8 @@ The toggle can turn memory off, but not back on, in background sessions or in a 
 - opens the auto memory folder so you can read, edit or delete what Claude saved
 
 If you say "remember that the API tests need a local Redis," Claude saves it to auto memory. To put it in CLAUDE.md instead, say "add this to CLAUDE.md," or edit the file through `/memory`. To check what loaded at launch, use `/context`. For the other commands that affect memory and context, such as `/compact` and `/clear`, see [Claude Code commands](/articles/claude-code-commands/).
+
+Recent memory fixes, from the release notes (checked 5 Dec 2026): in Claude Code 2.1.335 (3 Dec) the VS Code `/memory` dialog got an Instructions row that opens CLAUDE.md files, and 2.1.336 (3 Dec) fixed CLAUDE.md edits being missed by the next message after a `/btw` in VS Code or Desktop. Version 2.1.337 (4 Dec) fixed read-only side chats in the desktop app telling Claude that CLAUDE.md and rules files were gone. The full version-by-version table is in [Claude Code release notes: memory and context changes](/articles/claude-code-release-notes-memory/).
 
 ## Add-on memory for Claude Code
 

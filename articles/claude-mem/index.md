@@ -2,7 +2,7 @@
 
 > What claude-mem is, how its hooks and local worker store and search your coding sessions, how to install it on Claude Code and other agents, what it costs, and when to pick something else.
 
-Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **claude-mem** is an Apache 2.0 plugin that gives a coding agent memory of its own past sessions. Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context.
@@ -109,9 +109,9 @@ claude-mem ships several releases a week (24 tagged releases in these three week
 
 The direction is clear: claude-mem is growing from a session log into a work tracker with a cloud tier, and the privacy defaults have moved twice in two weeks. The local core, hooks plus SQLite plus search, still works without an account.
 
-## What changed in claude-mem 15.17 to 17.1 (11 November to 4 December 2026)
+## What changed in claude-mem 15.17 to 17.2.4 (11 November to 4 December 2026)
 
-Releases after 7 November, from the [release notes](https://github.com/thedotmack/claude-mem/releases) (the latest tag on 4 December is v17.2.2). Only the memory-relevant ones are listed.
+Releases after 7 November, from the [release notes](https://github.com/thedotmack/claude-mem/releases) (the latest tag on 4 December is v17.2.4; v17.2.4 only restores onboarding screens). Only the memory-relevant ones are listed.
 
 | Version (date) | Change | What it means for memory |
 |---|---|---|
@@ -120,6 +120,8 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 15.21.0 (17 Nov) | Code Mode starts with claude-mem enabled. Auto-clear stays off unless `CLAUDE_MEM_AUTO_CLEAR_ENABLED` is set to `true` | Auto-clear is opt-in |
 | 16.1.1 (23 Nov) | Cloud Sync is $12 a month, or $99 upfront for the year, per the 16.1.1 notes. Later 16.1 releases changed the trial terms, so check the checkout page. Local setup stays free | The paid tier is for syncing across devices |
 | 17.1.3 (1 Dec) | `CLAUDE_MEM_SEARCH_MAX_DISTANCE` drops semantic matches above a set distance before they reach the per-prompt context. Exact keyword matches are always kept | Less unrelated memory in each prompt, if you set the cutoff |
+| 17.2.2 (4 Dec) | Uninstall keeps a `CLAUDE_CODE_DISABLE_AUTO_MEMORY` value you set yourself. Screenshot uploads to the cloud pause when the server refuses the account (402, 403 or 409), instead of retrying about once an hour | Your own auto-memory setting survives an uninstall |
+| 17.2.3 (4 Dec) | With `CLAUDE_MEM_DEDUP_ENABLED=true`, observations about opposite conditions (`retries > 0` and `retries < 0`) are no longer merged into one row. `CLAUDE_MEM_SKIP_BASH_PATTERNS` now also applies in the server runtime | Fewer wrongly merged notes; skip patterns work in both runtimes |
 
 Stars: 121,717 on 4 December 2026, up from 114,617 on 8 November.
 

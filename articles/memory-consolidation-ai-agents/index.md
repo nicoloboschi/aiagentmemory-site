@@ -2,7 +2,7 @@
 
 > Memory consolidation in AI agents merges duplicate memories, fixes conflicts and writes summaries, usually in the background. REM (arXiv 2610.27377) resolved 27.6% of coding tasks vs 24.9%, at 17% lower cost.
 
-Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session.
@@ -101,6 +101,12 @@ Four arXiv papers from October 2026 test consolidation directly. The numbers bel
 REM's abstract also reports a retrieval result: its authors say it finds the related past trajectory more often than the state-of-the-art memory systems they tested (68.7% vs 55.6% match@1). That is their own number, on one benchmark, and the end-task gain above is much smaller.
 
 Two lessons line up with the rest of this page. First, PreCoMem's PROFILE stage is a waiting room: a single odd message shouldn't overwrite a stable fact, which is the same worry behind invalidating instead of deleting. Second, REM and the driving audit show that the *form* of a consolidated memory matters more than how well you retrieve it, and that a gain only counts if it survives a fair baseline. Test your consolidation step against "no memory" and against a short fixed instruction before you trust it.
+
+## Newest preprint: E2Mem (3 December 2026)
+
+[E2Mem](https://arxiv.org/abs/2612.05645) (Zhang, Liu and Zhao, submitted 3 Dec 2026) builds memory in chunks cut at semantic boundaries, not at fixed lengths or single sentences, and uses reinforcement learning to refine what the agent writes. Its authors report a 2.7x context compression ratio on LongMemEval, with accuracy 4.1% to 47.0% above their baselines. These are the authors' own numbers from the abstract, not reproduced here, and the paper is one week old. Read it as a direction, not a result to plan around.
+
+A second preprint from 2 December 2026 tackles a gap the table above does not cover: when you update one fact, the conclusions built on it go stale too. [DUNE](https://arxiv.org/abs/2612.03740) (Ma, Zhang and Chen) maps evidence and the conclusions derived from it into a graph and propagates each source update through it. Its authors built DRM-bench, 3,200 two-session scenarios, and report 84.8% on source updates and 73.6% on derived updates, the best of the methods they tested. Again, these are the authors' own figures from the abstract.
 
 ## When to run consolidation
 

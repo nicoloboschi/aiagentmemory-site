@@ -2,7 +2,7 @@
 
 > Honcho memory is Plastic Labs' AGPL memory service that models each user as a peer. What it is, $2 per 1M tokens on the managed service, self-hosting, and 3.5.0 (30 Oct 2026).
 
-Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.
@@ -161,6 +161,22 @@ Honcho 3.5.0 shipped on 30 October 2026. Per the [release notes](https://github.
 Two fixes close silent memory loss. Removing a session from a scope and adding it back no longer lets a late cleanup task delete the scope's conclusions and dream notes for that session. And when a message is both a short and a long summary boundary, both summaries are now kept; before, one save could overwrite the other, and a failed summary could be dropped with no log line. The release also makes Claude 5.x models work as configured models instead of falling back.
 
 Citations bring Honcho closer to what [Hindsight](https://github.com/vectorize-io/hindsight) does with its observations, which are consolidated, evidence-backed beliefs. If you need to show a user *why* the agent believes something, both now give you a path back to the source. With Honcho, that path exists only for conclusions derived after the upgrade.
+
+## Honcho 3.6 to 3.8: dream history, peer cards and imports
+
+Honcho 3.6.0 (10 Nov 2026), 3.6.1 (11 Nov), 3.6.2 (23 Nov), 3.7.0 (1 Dec) and 3.8.0 (4 Dec) shipped in this window. The memory changes, from the [3.6.0](https://github.com/plastic-labs/honcho/releases/tag/v3.6.0), [3.7.0](https://github.com/plastic-labs/honcho/releases/tag/v3.7.0) and [3.8.0](https://github.com/plastic-labs/honcho/releases/tag/v3.8.0) release notes (read 5 Dec 2026):
+
+| Release | Change | Watch out for |
+|---|---|---|
+| 3.6.0 (10 Nov) | Each dream is recorded as a run. `POST /dreams/list` and `GET /dreams/{run_id}` show the conclusions a dream created | Multi-tenancy is off by default (`MULTI_TENANT`) |
+| 3.7.0 (1 Dec) | Representation History is kept indefinitely by default. `DREAM_HISTORY_RETENTION_DAYS` now defaults to unset, not 30 | If you relied on the 30-day cleanup, set the value yourself |
+| 3.7.0 (1 Dec) | Auto workspaces and the ingest API import history from another system, such as a chat server or a repository | Experimental |
+| 3.8.0 (4 Dec) | Peer card entries may cover durable work facts: roles, projects, what a peer owns, the tools it works in. The old rule kept anything likely to change within six months off the card | Cards can now hold more work detail; review them after upgrading |
+| 3.8.0 (4 Dec) | Dreams edit the peer card one entry at a time with a new `edit_peer_card` tool, instead of resending the whole card | None |
+| 3.8.0 (4 Dec) | Card rebuilds read session summaries through `get_session_summaries` | None |
+| 3.8.0 (4 Dec) | Each message write records a receipt of the background work it queued, with `applied` or `failed` per representation and summary tier | Failed work is retried and stays pending until it applies |
+
+Ingest suggestions for merging accounts that are one person, and bot detection in imported chats, are also experimental in 3.8.0. Auto workspaces and ingest are off unless the server turns them on with `EXPERIMENTAL_AUTO_WORKSPACES_ENABLED`.
 
 ## Honcho pricing
 

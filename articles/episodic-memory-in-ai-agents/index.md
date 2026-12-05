@@ -2,7 +2,7 @@
 
 > Episodic memory in AI agents stores past events with their time and context. Covers what an episode holds, Reflexion and Generative Agents, and a FAISS build.
 
-Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Episodic memory in AI agents** is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in. The agent's code saves episodes outside the model and retrieves the relevant ones into the prompt.
@@ -141,6 +141,10 @@ Two simplifications to know about. Generative Agents decays from the time a memo
 | Typical use | Recall past conversations, reuse successful runs | Personalize, ground answers |
 
 Semantic memory is often derived from episodic memory: many episodes about a user ordering vegetarian meals become one fact. The [semantic memory in AI agents](/articles/semantic-memory-ai-agents/) page covers the fact side.
+
+## Newest research: episodic state inside the model (3 December 2026)
+
+Mem-∞ ([arXiv 2612.05129](https://arxiv.org/abs/2612.05129), submitted 3 Dec 2026) keeps an "evolving episodic state" in a learned model instead of in a database of episode records. Its authors report 95.0% on LoCoMo with plain RAG over that model, and 77.0% on BEAM-1M with a simple agentic loop, which they say is above Hindsight, Zep and Mem0. These are the authors' own numbers, from a preprint a few days old. For the BEAM 1M score, Hindsight's own figure is 73.9 (see [the leaderboard](/articles/agent-memory-leaderboard/)); the two may not use the same setup, so compare them with care. For now, the episode record you can inspect and delete is still the practical choice.
 
 ## Common problems with episodic memory
 

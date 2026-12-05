@@ -2,7 +2,7 @@
 
 > AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 3 Dec 2026.
 
-Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
@@ -332,7 +332,7 @@ Information an agent keeps across sessions: facts about users, past events and l
 
 ### How should I design long-term memory for a conversational AI?
 
-Make seven choices: scope (per user, agent or team, and refuse a call with no ID); what to keep (durable facts and preferences, not every message); when to write (during the turn or after it); indexing for meaning, keywords and time; retrieval before each model call with a fixed token budget; handling updates and deletes; and testing with 20 to 50 real questions on your own data. Checked 3 December 2026.
+Make seven choices: scope (per user, agent or team, and refuse a call with no ID); what to keep (durable facts and preferences, not every message); when to write (during the turn or after it); indexing for meaning, keywords and time; retrieval before each model call with a fixed token budget; handling updates and deletes; and testing with 20 to 50 real questions on your own data. For a public test of very long chats, LoCoMo (arXiv 2402.17753, February 2024) has conversations of about 9K tokens on average over up to 35 sessions; its authors found that long-context models and RAG help but still trail human performance. Checked 5 December 2026.
 
 ### Is there a limit to long-term memory in AI?
 

@@ -2,7 +2,7 @@
 
 > Procedural memory in AI agents and LLMs: weights, code, prompts and skill files, how Voyager, AWM, Memp and Claude's memory folder learn rules, and LangMem prompt optimization.
 
-Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-02 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
@@ -77,6 +77,10 @@ What each model wrote is a progression from episodic notes to procedural rules:
 The same post checks the other side too. In a Pokémon game run, Claude Sonnet 3.7 wrote 413 memory files, one for each battle, item and character it met. Claude Fable 5 kept a much smaller folder, built around a current-goal file and a strategy folder, and progressed much further in the game (post re-read 4 December 2026). Writing less, but the right things, is the lesson.
 
 Two findings matter for anyone designing writable procedural memory. First, Anthropic found it works best to tell Claude what memory is for, not how to use it: a fixed rule to "record only failures" cost Opus 5 and Opus 4.7 much of the gain memory gave them. Second, steering helped weaker models most: prompting Sonnet 4.6 to read its memory files before answering and to test its theories nearly doubled its score, while Sonnet 5 read its memory unprompted 9 times out of 10. Anthropic's offline "dreaming" pass, which checks such rules against the original transcripts and rewrites the wrong ones, is covered in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
+
+## Does a learned procedure beat no memory? A December 2026 test
+
+MOV-Evol ([arXiv 2612.01258](https://arxiv.org/abs/2612.01258), single author, submitted 1 Dec 2026) stores procedures the agent writes from its own runs, then checks how often each one helps or hurts later. On 134 unseen ALFWorld household games, its authors report 130 solved with GLM-5.3 and 123 with Qwen3.8. With Qwen3.8 and no memory, the same model solved 101. The authors say half of that 22-game gap comes from two-object tasks. They also say that only the comparison with no memory passes their significance threshold after correction, and that their memory-removal and fixed-role ablations are inconclusive. So the honest reading: a learned procedure helped in this test, and the parts that made it work are not yet pinned down.
 
 ## Procedural memory in production agents
 

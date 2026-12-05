@@ -2,7 +2,7 @@
 
 > Agent workflow memory is an LLM agent reusing routines from its past runs. The AWM paper reports 35.5% vs 23.5% on WebArena with GPT-4 (authors' numbers), plus how it works, limits and code.
 
-Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. The best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt.
@@ -210,6 +210,8 @@ Workflow memory is one way to store procedural memory. Agents learn from past ru
 | Hindsight | Experiences, consolidated observations, mental models | Yes (outcomes are stored like any experience) | Recall or `reflect` before acting |
 
 Workflows answer "what steps worked for this kind of task?" Reasoning notes answer "what should I keep in mind?" Plans answer "what's the order of work for this task?", covered in [planning memory for AI agents](/articles/ai-agent-planning-memory/). Raw run logs are episodic memory; see [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/).
+
+A later step in this direction is MOV-Evol ([arXiv 2612.01258](https://arxiv.org/abs/2612.01258), 1 Dec 2026, one author). It keeps learned procedures with the task records they came from and scores each one by how often it later helps or hurts. Its authors report that a learned memory beat no memory on 134 ALFWorld games (123 solved against 101 for Qwen3.8 with no memory), a self-reported result on a benchmark outside AWM's web tasks. Use it to see where the field is going, not as a number to compare with AWM's WebArena results.
 
 ## Where Hindsight fits
 

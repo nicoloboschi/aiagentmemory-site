@@ -2,7 +2,7 @@
 
 > How does memory work in AI? The model forgets, so the app saves notes, searches them and adds them to the prompt. ChatGPT, Claude, Gemini, Mem0, Letta and Hindsight compared step by step.
 
-Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop.
@@ -84,6 +84,8 @@ An **AI memory system** is the set of parts that run those four steps. Whether i
 ### The extractor
 
 A model call that reads the conversation and decides what to save. It turns "ugh, I moved to Berlin last week, still unpacking" into "User lives in Berlin (moved recently)." Extraction makes later search far more precise, but it can also drop details or record things that weren't meant.
+
+Some newer designs skip the model call at save time. LongMemOS ([arXiv 2612.04831](https://arxiv.org/abs/2612.04831), one author, submitted 3 Dec 2026) saves each turn with no LLM and no learned embedding on the write path, and tracks conflicts with "supersedes" links. Its author reports 95.40% on LongMemEval-S; these are self-reported, from one preprint, and not reproduced here.
 
 ### The store
 
