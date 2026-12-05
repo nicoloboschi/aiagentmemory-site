@@ -124,7 +124,7 @@ People searching "Google long-term memory AI" often mean Google Research's **Tit
 
 ## How Gemini's memory compares with other chatbots
 
-Gemini's memory is tied to your account activity rather than a separate memory store. That makes it simple to wipe (delete chats) but, for most users, hard to inspect. The Memory summary is the fix, on web and mobile outside the EEA, Nigeria, Switzerland and the UK. ChatGPT and Claude both show what they've saved and let you edit single items on every plan; see [Claude AI long-term memory](/articles/claude-ai-long-term-memory/) and the [best chatbot for memory](/articles/best-chatbot-for-memory/) comparison.
+Gemini's memory is tied to your account activity rather than a separate memory store. That makes it simple to wipe (delete chats) but, for most users, hard to inspect. The Memory summary is the fix, on web and mobile outside the EEA, Nigeria, Switzerland and the UK. ChatGPT and Claude both show what they've saved and let you edit single items on every plan; see [Claude AI long-term memory](/articles/claude-ai-long-term-memory/) and the [best chatbot for memory](/articles/best-chatbot-for-memory/) comparison. For Microsoft's assistant, see [Microsoft Copilot memory](/articles/microsoft-copilot-memory/).
 
 
 ## FAQ
