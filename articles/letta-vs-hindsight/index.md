@@ -83,6 +83,8 @@ The full tables, with other systems, are in the [agent memory leaderboard](/arti
 
 **Where do Mem0 and Zep fit?** Both are other memory options teams compare with Hindsight. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/), [Zep vs Hindsight](/articles/zep-vs-hindsight/), [Zep vs Letta](/articles/zep-vs-letta/) and [Letta alternatives](/articles/letta-alternatives/).
 
+**How do I move Letta's archival memory to Hindsight?** Export the passages with Letta's API, then load them with batch retain. See [Letta to Hindsight migration](/articles/migrate-letta-to-hindsight/). There is no official import tool.
+
 
 ## FAQ
 
