@@ -2,7 +2,7 @@
 
 > GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 4 Dec 2026, with what the Hermes docs say about each.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Short answer:** on 4 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best.
@@ -89,6 +89,10 @@ RetainDB and ByteRover. Both are Hermes Labs plugins, and the repository that ho
 ### Does the Hermes documentation recommend a memory provider?
 
 No. The Hermes memory provider docs list the providers and say what each does, but they do not name a best one. Only one external provider can be active at a time, next to the built-in MEMORY.md and USER.md files.
+
+### How do I switch or turn off the Hermes memory provider?
+
+Run hermes memory setup for the interactive picker, or set it directly with hermes config set memory.provider followed by the name, for example mem0. hermes memory status shows which provider is active, and hermes memory off turns the external one off. The built-in MEMORY.md and USER.md files keep working either way (Hermes memory provider docs, read 6 December 2026).
 
 ### Is Hindsight the best memory provider for Hermes?
 

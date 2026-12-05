@@ -2,7 +2,7 @@
 
 > Memory library statistics for 9 agent memory projects: Mem0, Hindsight, Graphiti, Cognee, Supermemory, Letta, Honcho, Zep and LangMem. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-04.
 
-Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 On 2026-12-04, Mem0 had the most GitHub stars of the 9 agent memory projects we checked (70,030). Hindsight was second (64,677). Mem0's `mem0ai` package also had the most downloads, 2,270,813 on PyPI and 1,017,564 on npm last month. These memory library statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-04 at 03:49 UTC. We did not run any of these projects ourselves.
@@ -73,4 +73,8 @@ On 2026-12-04, Mem0's `mem0ai` package had the most downloads on PyPI (2,270,813
 ### Are these download counts like for like?
 
 Not fully. Each row counts the main developer package the project publishes. Mem0's `mem0ai` and Cognee's `cognee` are full libraries, while Hindsight, Letta, Honcho and Zep count client or SDK packages. Read the PyPI and npm columns as a rough sign of use, not a ranking of server or library quality.
+
+### Can I run Hindsight for free on my own machine?
+
+Yes. Self-hosting is free under the MIT license, with no usage limits and no telemetry, according to Hindsight's pricing page (re-checked 16 November 2026). One docker run starts the server with a built-in Postgres saved to a volume; the API listens on port 8888 and the web UI on 9999. Each write still calls an LLM to extract facts, so the server is free but the model calls on each write are not.
 

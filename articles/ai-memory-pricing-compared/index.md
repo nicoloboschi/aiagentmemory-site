@@ -2,7 +2,7 @@
 
 > What agent memory products cost as of 11 November 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
 
-Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-11-23 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 ## Which memory products cost what?
@@ -40,6 +40,7 @@ Mem0's page shows a date of 10 November 2026. Our fact sheet notes that since 26
 
 - **Letta.** Its pricing link redirects to a page for Letta Code, a coding agent, with plans from $0 to $20 a month. That page does not list the memory server price, so Letta is not in the table. See [Letta: memory, setup and pricing](/articles/letta-ai-guide/).
 - **Honcho.** Its pricing page returned a 404 on 11 November 2026, so there is no current price to report. See [Honcho memory](/articles/honcho-llm-memory/).
+- **Cognee.** Its pricing page, read on 5 December 2026, starts at $0 with 100M tokens a month, then $0.10 per 1M tokens, with $99 and $499 a month plans above that. Its open-source server is Apache 2.0 and can be self-hosted with pip or Docker. It is not in the table above yet. See [Cognee alternatives](/articles/cognee-alternatives/).
 - **Azure AI Foundry and Vertex AI Agent Engine.** Both bill per use through the cloud account. See [Azure AI Foundry memory](/articles/azure-ai-foundry-long-term-memory/) and [Vertex AI Agent Engine Memory Bank](/articles/vertex-ai-agent-engine-memory-bank/).
 
 For how these products compare on accuracy and not price, see [open-source memory systems compared](/articles/open-source-memory-systems-compared/) and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Hindsight's code and docs are at [github.com/vectorize-io/hindsight](https://github.com/vectorize-io/hindsight).

@@ -2,7 +2,7 @@
 
 > AI agent memory statistics: GitHub stars, forks and licenses for 23 projects, PyPI and npm downloads, and headline benchmark scores. Collected 2026-10-20, updated 2026-11-17 and 2026-12-01 with the change between them.
 
-Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 4 December 2026: claude-mem has the most (121,717), Mem0 is second (70,051), and Hindsight is third (64,942). The latest PyPI downloads are from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot (re-read 2026-12-04).
@@ -229,6 +229,7 @@ These scores are not data we collected. Each one was published by the party name
 - In MemTensor's OmniMemEval, where one answer model and one judge were used for every system, Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot, and 72.20 on LongMemEval S (MemTensor-run, re-read 2026-12-04).
 - In the same OmniMemEval run, MemOS led LoCoMo at 88.83 and LongMemEval S at 89.20; MemTensor makes MemOS (checked 2026-10-12).
 - past.dev reported 90.65 on BEAM 1M and 85.03 on BEAM 10M from a run where one model both answered and judged (past.dev-run, checked 2026-10-12); no other source has reproduced those scores.
+- Hindsight's own paper, "Hindsight is 20/20" (arXiv 2512.12818, December 2025), reports 83.6% with an open 20B model, up from 39% for a full-context baseline on the same model. Scaled up, it reports 91.4% on LongMemEval and up to 89.61% on LoCoMo, against 75.78% for the strongest earlier open system on LoCoMo. These are Vectorize-run numbers from the authors, older than the table below.
 
 **Table 4. Headline self-reported benchmark scores, as published by each vendor and checked 2026-10-12.** Not collected by us; "Ran it" names who produced the number.
 

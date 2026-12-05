@@ -2,7 +2,7 @@
 
 > GitHub stars, forks, licenses and monthly npm and PyPI downloads for 12 AI coding agents, including Claude Code, Codex CLI and OpenClaw. Collected 2026-12-04.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,638 on 2026-12-04. Codex CLI has the most npm downloads: 117,338,781 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
@@ -46,7 +46,7 @@ Downloads can rise from CI runs, not only from people using the tool. Treat a ga
 
 ## Where Hindsight fits
 
-Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, covers 22 CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its docs read on 2026-11-12. It keeps one memory bank per repo, shared by every agent that runs in it.
+Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, covers 22 CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its docs read on 2026-11-12. Its docs then described one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (30 November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in Claude Code, Codex and Cursor, among others. These are Hindsight's own release claims.
 
 Limits to know:
 

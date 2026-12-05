@@ -2,7 +2,7 @@
 
 > Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of October 2026, with long-context pricing.
 
-Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Which LLM has the largest context window?** As of October 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x, DeepSeek V4 and Grok 4.3 models list 1M. Max output ranges from 64K to 384K.
@@ -153,4 +153,8 @@ None of the official model pages we checked in October 2026 lists a 2M-token win
 ### Does a bigger context window mean a better model?
 
 No. Benchmarks such as RULER and NoLiMa show accuracy dropping well before models reach their advertised limits. Some providers also charge more per token once a prompt passes a threshold such as 200K or 272K tokens.
+
+### What does an open-weight 1M-token model cost through an API?
+
+DeepSeek's API model deepseek-flash has a 1M window. Its pricing page (read 6 December 2026) lists $0.15 per 1M input tokens on a cache miss off-peak and $0.30 at peak, and $0.60 and $1.20 per 1M output tokens. Off-peak rates are half the peak rates. The page names the model version as DeepSeek-V4.1-Flash-1017, the same family as the MIT-licensed open weights in the table above.
 
