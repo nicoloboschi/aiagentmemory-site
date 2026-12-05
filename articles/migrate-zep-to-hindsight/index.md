@@ -45,6 +45,8 @@ def export_graph(graph_uuid):
 
 The script reads one graph at a time. Keep the list of user uuids you want to move in your own app and pass each one in.
 
+If your chats went into Zep threads, check that the graph export has them. Episodes added to a thread carry a `thread_uuid` field (Zep's v4 reference, checked 5 December 2026). We did not test whether the graph list returns every thread message, so count them on one user first. To read the raw messages with their `role` and `name`, use Zep's List thread messages endpoint, `GET https://api.getzep.com/api/v4/threads/{thread_uuid}/messages`, which pages the same way.
+
 Expired episodes need a decision. Zep's field reference says an episode that waited more than 7 days gets an `expired_at` time, and an expired episode is not in the graph. Zep says you must add it again to process it. The list call still returns these episodes with `expired_at` set, and the script above loads them too. Zep never processed them, so filter on `expired_at` if you only want what Zep kept.
 
 ## Step 2: Map the fields
