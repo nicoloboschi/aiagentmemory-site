@@ -176,3 +176,7 @@ Mem0's library and self-hosted server are Apache 2.0. Zep's managed service is n
 
 It depends on who ran the test. Mem0's 2025 paper scored Zep at 65.99% and Mem0's graph variant at 68.44%. Zep said the setup was wrong and reported 75.14% for itself. Both are vendor-run numbers with different setups, so test on your own data.
 
+### Is there a free, open-source version of Zep's graph?
+
+Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,324 stars on 5 December 2026.
+

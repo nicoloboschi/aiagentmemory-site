@@ -214,3 +214,7 @@ On today's benchmarks, often. An October 2026 arXiv paper (Bao et al.) found pla
 
 No. Most memory tools store the user's own facts and leave shared knowledge to RAG. Hindsight is a memory system without Drive, Gmail or Notion connectors, so keep your document store beside it. Its knowledge banks (v1.3.0) now hold files too: in Vectorize's own support-agent test, a linked memory bank and knowledge bank answered 85% of questions, against 75% with everything in memory and 71% with everything in documents (Vectorize-run, one run per setup).
 
+### What does a knowledge bank cost compared with agent memory?
+
+Less to fill, in Hindsight's own test. In its support-agent benchmark (run by Vectorize, one run per setup), filling the agent with the manuals in a knowledge bank cost $0.34 in LLM calls, against $0.95 for putting everything in memory. Hindsight Cloud search lists at $4.50 per 1,000 searches, reranking included. The limit: a knowledge bank does not learn about people, so chats and user facts stay in a memory bank. Source: Hindsight v1.3.0 knowledge banks, 24 November 2026.
+

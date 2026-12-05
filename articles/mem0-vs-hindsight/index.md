@@ -192,3 +192,7 @@ Mem0 never overwrites. Since April 2026 a new fact is stored next to the old one
 
 Cognee is a different shape. Its repo, read 5 December 2026, is Apache 2.0 and calls itself 'the open-source AI memory platform for agents'; it builds a knowledge graph and vector index from documents, code and conversations. Mem0 is a per-user fact store and Hindsight a memory server with recall and reflect. Cognee's pricing page starts at $0 with 100M tokens a month. See Mem0 vs Cognee and Cognee vs Hindsight for head-to-heads.
 
+### Where does Honcho fit next to Mem0 and Hindsight?
+
+Honcho is AGPL-3.0 with 8,395 GitHub stars (5 December 2026). It is built to model users, agents and groups, which it calls peers, over time. The Honcho vs Hindsight page compares the two on license, self-hosting, prices and the limits of each.
+

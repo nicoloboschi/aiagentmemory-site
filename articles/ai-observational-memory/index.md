@@ -188,3 +188,7 @@ Yes. In Generative Agents (Park et al., 2023) the agent stores raw events as epi
 
 Three common ways: by kind (CoALA: working, episodic, semantic, procedural), by where it lives (model weights, the prompt or an external store), and by scope (short-term per thread, long-term across threads). One memory can fall in all three: a user's diet is semantic memory, and once it is saved outside the thread it counts as long-term.
 
+### Does Google use the four memory types (session, semantic, procedural, episodic)?
+
+Not in its agent framework docs. Google's Agent Development Kit (ADK) splits memory in two: a session (its events and state) is the short-term memory of one chat, and long-term knowledge through a MemoryService is a searchable archive that can hold many past chats. The ADK docs do not name episodic, semantic or procedural memory. Checked 6 December 2026 at google.github.io/adk-docs/sessions/memory/.
+

@@ -219,3 +219,7 @@ Yes. Your code calls Mem0: add after a turn, search before the next model call. 
 
 Install mem0ai, call memory.add with the messages and a user_id after each turn, and call memory.search with filters={'user_id': ...} before the next model call. Put the hits in your prompt. The defaults use OpenAI models, so you need an OpenAI key unless you change the config; the code example on this page runs fully local with Ollama and Qdrant.
 
+### Is Mem0 the same as the mem0ai package?
+
+Mem0 is the project and the company. mem0ai is the Python package on PyPI: version 2.2.1, described as 'Long-term memory for AI Agents' (PyPI, read 6 December 2026). Install it with pip install mem0ai.
+

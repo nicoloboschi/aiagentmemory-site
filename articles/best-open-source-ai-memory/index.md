@@ -198,3 +198,7 @@ Yes. The mem0ai/mem0 repo is Apache-2.0 (GitHub API, checked 5 December 2026). I
 
 Its server is MIT-licensed (README, checked 5 December 2026) and includes graph and temporal recall, consolidation, reflect and mental models, with no open-core split. Self-hosting is free with no usage limits, per its pricing page (re-checked 16 November 2026). The paid parts are Hindsight Cloud and Memlake, the storage engine that runs on Enterprise only and is not in the open-source version. Two limits: it returns more context per retrieval than Mem0 by default, and each write calls an LLM.
 
+### Which GitHub memory tool should I try first?
+
+It depends on the job. For user memory in a chat app, Mem0 (Apache-2.0, 70,091 stars). For agents that learn over long histories, Hindsight (MIT, full server, 65,092 stars). For a local, verbatim archive of coding-agent sessions with no LLM needed, MemPalace (MIT, 60,829 stars). Stars were collected from the GitHub API on 5 December 2026. They show attention, not quality.
+
