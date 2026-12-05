@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-05 · aiagentmemory.org
 
 
-**claude-mem** is an Apache 2.0 plugin that gives a coding agent memory of its own past sessions. Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context.
+**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 5 December 2026 the latest release is v17.2.4 and the repo has **121,841 stars** (121,717 on 4 December, 114,617 on 8 November, 103,771 on 28 October).
 
-It is one of the most starred agent memory projects on GitHub: **121,717 stars** on 4 December 2026 (114,617 on 8 November, 103,771 on 28 October), from a repo created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
+Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.4 from the same page on 5 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -74,7 +74,7 @@ claude-mem exposes its memory to the agent through MCP tools in a deliberate thr
 2. **`timeline`** shows what was happening chronologically around an interesting result.
 3. **`get_observations`** fetches full detail, roughly 500 to 1,000 tokens per result, only for the IDs you picked.
 
-The README puts the saving at about **10x** versus fetching details first. Since v15.0.0 this "Smart" three-step flow is the default, and the agent is told to reason about relevance between steps. The old guided one-call `mem_search` and `flash_search` were removed; the fast replacement is `dumb_search`, which only matches titles and is described in its own tool text as "Fast, but shallow." In practice the agent searches an index, decides what is relevant, then pulls two or three full records. The [search tools guide](https://docs.claude-mem.ai/usage/search-tools) has worked examples.
+The README says an index row is about a tenth the size of a full record (roughly 50 to 100 tokens against 500 to 1,000), and it adds that this ratio is **not a measured recall or end-to-end saving**. Since v15.0.0 this "Smart" three-step flow is the default, and the agent is told to reason about relevance between steps. The old guided one-call `mem_search` and `flash_search` were removed; the fast replacement is `dumb_search`, which only matches titles and is described in its own tool text as "Fast, but shallow." In practice the agent searches an index, decides what is relevant, then pulls two or three full records. The [search tools guide](https://docs.claude-mem.ai/usage/search-tools) has worked examples.
 
 ## What claude-mem costs
 
@@ -123,7 +123,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.2 (4 Dec) | Uninstall keeps a `CLAUDE_CODE_DISABLE_AUTO_MEMORY` value you set yourself. Screenshot uploads to the cloud pause when the server refuses the account (402, 403 or 409), instead of retrying about once an hour | Your own auto-memory setting survives an uninstall |
 | 17.2.3 (4 Dec) | With `CLAUDE_MEM_DEDUP_ENABLED=true`, observations about opposite conditions (`retries > 0` and `retries < 0`) are no longer merged into one row. `CLAUDE_MEM_SKIP_BASH_PATTERNS` now also applies in the server runtime | Fewer wrongly merged notes; skip patterns work in both runtimes |
 
-Stars: 121,717 on 4 December 2026, up from 114,617 on 8 November.
+Stars: 121,841 on 5 December 2026, up from 114,617 on 8 November.
 
 ## claude-mem vs built-in memory vs Hindsight
 
@@ -151,7 +151,7 @@ Its limits are real too. It returns about 4x more context per retrieval than Mem
 
 ## When claude-mem is the right choice, and when it isn't
 
-Pick claude-mem if you work mostly on one machine, want zero configuration, and the question you keep asking is "what did I do last week on this repo". The hook capture is thorough, the install is one command per agent, and the token-aware search design means a lookup costs a few hundred tokens rather than thousands.
+Pick claude-mem if you work mostly on one machine, want zero configuration, and the question you keep asking is "what did I do last week on this repo". The hook capture is thorough, the install is one command per agent, and the search sends compact index rows first, so you pay for full records only when you open them.
 
 Look further if any of these apply:
 
@@ -184,4 +184,16 @@ Capture and storage stay local by default. From 15.2.0 to 15.8.2 the fresh-insta
 ### Does claude-mem only work with Claude Code?
 
 No. The README documents installers for OpenCode, Codex through T3 Code, Grok Bot, Antigravity CLI, OMP, Pi, DeepSeek Harness and OpenClaw gateways, alongside the Claude Code plugin. Claude Code is the primary target and gets the most complete hook coverage.
+
+### How do I use claude-mem day to day?
+
+You mostly don't. The hooks record and inject context on their own. To find something, ask the agent, and it uses the mem-search skill: a search for an index, a timeline around a hit, then full details for the IDs it picks. To look at the history yourself, open the worker URL printed when the worker starts (My Work), or /viewer for memory, sessions and settings (README, checked 5 December 2026). To pause new capture without losing old memories, set CLAUDE_MEM_OBSERVER_ENABLED to false (since 15.10.0).
+
+### How many tokens does claude-mem use?
+
+The README gives sizes per search result: about 50 to 100 tokens for an index row and 500 to 1,000 for full details. It does not publish a total per session. The real cost is the compression step, where a model reads your session and writes observations, so the bill depends on your provider and how much you work. The README says the session header can show what each layer costs in tokens, so you can check it on your own sessions.
+
+### Does claude-mem fill up my agent's context or slow it down?
+
+Recording does not use the agent's own turn. The worker takes the hook events, so new notes do not enter the agent's context. Context comes back in two places: the start-of-session index, which obeys an observation count limit, and, in server mode, matches for each prompt (since 15.1.0). Two settings cut the noise: CLAUDE_MEM_SEARCH_MAX_DISTANCE drops weak semantic matches (since 17.1.3), and CLAUDE_MEM_SKIP_BASH_PATTERNS skips the commands you name. Measured effects on speed are not published.
 

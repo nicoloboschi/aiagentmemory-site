@@ -2,12 +2,12 @@
 
 > ChatGPT memory (saved memories, chat history, memory summary) vs Hindsight, an open-source memory server for your own agent. What OpenAI's Memory FAQ says (read 2026-11-29), what Hindsight stores, the limits of each, and which one fits.
 
-Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-11-29 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Short answer:** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
 
-Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29 and again 4 December 2026, via its text copy; the controls and deletion rules still match), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
+Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29 and again 5 December 2026, via its text copy; the controls and deletion rules still match), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -31,7 +31,8 @@ The Memory help page is clear on the points that matter for comparison:
 - **Scope.** ChatGPT decides which available information is relevant to each reply. Memory does not keep every detail from every conversation.
 - **Sources.** Memory can draw on past chats, saved memories, custom instructions, files in Library or Space, and connected apps.
 - **Control.** You can correct or delete a saved memory, mark a source as relevant or not, and turn off Reference chat history or Reference saved memories. Turning off Reference chat history schedules the information remembered from past chats for deletion from OpenAI's systems within 30 days; the chats themselves stay in your history.
-- **Deletion.** Deleting a chat does not automatically delete the separate saved memory made from it. You have to delete the memory and the chat, and remove the information from other sources too. OpenAI may keep logs of deleted saved memories for up to 30 days.
+- **Two memory styles.** The page describes Improved Memory, which keeps a broader summary of relevant context, and legacy saved memories, which are a list of single items. Where the option exists you can switch between them.
+- **Deletion.** Deleting a chat does not automatically delete the separate saved memory made from it. You have to delete the memory and the chat, and remove the information from other sources too. "Delete and turn off memory" removes what the summary shows and turns Memory off, but it does not delete past chats. OpenAI may keep logs of deleted saved memories for up to 30 days.
 - **Temporary chats.** They do not create or update memories.
 - **Workspaces.** In ChatGPT for Healthcare and in ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default and is not covered by the BAA.
 
@@ -83,6 +84,10 @@ OpenAI's Memory help page describes memory inside ChatGPT only. It does not desc
 ### What are the limits of ChatGPT memory?
 
 Memory does not keep every detail from every chat, and ChatGPT decides what is relevant. Temporary chats do not create memories. Deleting a chat does not delete the saved memory made from it, so you must delete both. In ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default.
+
+### How do I see what ChatGPT remembers about me?
+
+Open Settings, then Personalization, then Memory. Depending on your version you will see a memory summary, saved memories and the Reference toggles. You can also ask ChatGPT what it remembers. The summary is a high-level view and may leave out details, so check the saved memories too. Where each control is and how to delete an item is on the How to find ChatGPT memory page. Read 5 December 2026 from OpenAI's help page.
 
 ### When should I use Hindsight instead of ChatGPT memory?
 
