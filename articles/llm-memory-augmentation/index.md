@@ -64,7 +64,7 @@ The common split comes from cognitive psychology. The [CoALA paper](https://arxi
 
 ### Procedural memory
 
-**Procedural memory** stores how to act. For most agents this is the system prompt and a set of skills or rules. Some systems let the agent rewrite its own instructions after feedback; LangMem, for example, includes prompt optimization for this. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
+**Procedural memory** stores how to act. For most agents this is the system prompt and a set of skills or rules. Some systems let the agent rewrite its own instructions after feedback; LangMem, for example, includes prompt optimization for this. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). One research form of it, learned routines from past web runs, is [agent workflow memory](/articles/agent-workflow-memory/).
 
 These categories overlap in practice. One stored item can be both an episode and a source of facts. The full taxonomy, with more examples, is in [types of AI agent memory](/articles/ai-agents-memory-types/), and the cross-session side is covered in [AI agent long-term memory](/articles/ai-agent-long-term-memory/).
 

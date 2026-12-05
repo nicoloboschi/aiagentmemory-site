@@ -52,7 +52,7 @@ Three lines of work show agents building procedural memory from experience, with
 
 ### Agent Workflow Memory: reusable routines
 
-[Agent Workflow Memory](https://arxiv.org/abs/2409.07429) (AWM, Wang et al., 2024) induces "commonly reused routines, i.e., workflows" from past web-navigation runs and gives the relevant ones to the agent on new tasks. It reports relative success-rate gains of 24.6% on Mind2Web and 51.1% on WebArena, with fewer steps per solved task. It works offline (from training examples) or online (from test queries as they come).
+[Agent Workflow Memory](https://arxiv.org/abs/2409.07429) (AWM, Wang et al., 2024) induces "commonly reused routines, i.e., workflows" from past web-navigation runs and gives the relevant ones to the agent on new tasks. It reports relative success-rate gains of 24.6% on Mind2Web and 51.1% on WebArena, with fewer steps per solved task. It works offline (from training examples) or online (from test queries as they come). Our [agent workflow memory](/articles/agent-workflow-memory/) page has the full WebArena and Mind2Web tables, the limits and a build sketch.
 
 ### Memp: build, retrieve and update procedures
 
@@ -81,6 +81,18 @@ Two findings matter for anyone designing writable procedural memory. First, Anth
 ## Does a learned procedure beat no memory? A December 2026 test
 
 MOV-Evol ([arXiv 2612.01258](https://arxiv.org/abs/2612.01258), single author, submitted 1 Dec 2026) stores procedures the agent writes from its own runs, then checks how often each one helps or hurts later. On 134 unseen ALFWorld household games, its authors report 130 solved with GLM-5.3 and 123 with Qwen3.8. With Qwen3.8 and no memory, the same model solved 101. The authors say half of that 22-game gap comes from two-object tasks. They also say that only the comparison with no memory passes their significance threshold after correction, and that their memory-removal and fixed-role ablations are inconclusive. So the honest reading: a learned procedure helped in this test, and the parts that made it work are not yet pinned down.
+
+## How shipped tools store procedures
+
+Each row comes from the vendor's own docs, opened 5 December 2026 (Hindsight's row from its README).
+
+| System | Where the procedure lives | Who writes it | When it reaches the model |
+|---|---|---|---|
+| [Claude Code skills](https://code.claude.com/docs/en/skills) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always; the full file when the task matches the description, or when the user types `/<name>` |
+| [Codex skills](https://developers.openai.com/codex/skills) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window; the full file when Codex uses the skill |
+| [Hindsight mental models](https://github.com/hindsightai/hindsight) | Stored in the memory bank | Hindsight, in the background, from retained memories | Read as a database lookup, with no retrieval or LLM call at read time |
+
+The first two are files people version and review, the same guardrails as code. The third is written by the memory system, so it needs the review step in the guardrails below.
 
 ## Procedural memory in production agents
 
@@ -160,6 +172,18 @@ Procedural memory is the agent's knowledge of how to do things. In the CoALA fra
 ### How do LLM agents learn procedural memory?
 
 Mostly by editing text, not weights. Agents rewrite their own instructions from feedback (LangMem's prompt optimizer), save working code as reusable skills (Voyager), or distill past trajectories into reusable workflows (Agent Workflow Memory, Memp). Anthropic's November 2026 tests show frontier Claude models doing this on their own: given a memory folder and the correct answer after each task, Opus 5 and later wrote validated rules with the evidence for each. Fine-tuning the model is the costly alternative.
+
+### Who defined procedural memory for AI agents?
+
+The CoALA paper, 'Cognitive Architectures for Language Agents' by Theodore Sumers, Shunyu Yao, Karthik Narasimhan and Thomas Griffiths (arXiv 2309.02427, 2023). It applied the psychology split of memory types to LLM agents and made procedural memory one of the long-term stores. The word itself comes from psychology.
+
+### Do Claude Code and Codex load all their skills at startup?
+
+No. Both use progressive disclosure. Claude Code loads each skill's name and description, and the full SKILL.md only when the task matches its description (Claude Code skills docs, read 5 December 2026). Codex lists each skill's name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown), and reads the full SKILL.md when it uses the skill (OpenAI Codex skills docs, read 5 December 2026).
+
+### Where do Claude Code and Codex keep skill files?
+
+Claude Code reads personal skills from ~/.claude/skills/ and project skills from .claude/skills/, each as a folder with a SKILL.md file; if the same name exists in both, the personal one runs. Codex scans .agents/skills in each folder from the working directory up to the repository root, plus $HOME/.agents/skills and /etc/codex/skills for admin skills. Both docs were read 5 December 2026.
 
 ### Why is writing procedural memory risky?
 

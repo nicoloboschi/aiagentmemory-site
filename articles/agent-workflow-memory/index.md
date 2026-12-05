@@ -24,7 +24,7 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 | Extra compute | 10.8% on top of action generation (ICML version) |
 | With newer models | ReasoningBank's re-run: +3.6 points on Gemini 2.5 Flash, -0.9 on Claude 3.7 Sonnet |
 | Learns from failures | No, failed runs are discarded |
-| Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 480 GitHub stars (31 October 2026), research scripts, last pushed December 2025 |
+| Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 489 GitHub stars (5 December 2026, GitHub API), research scripts, last pushed 22 December 2025 |
 
 All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Details and sources are in the sections below.
 
@@ -141,7 +141,7 @@ AWM is a strong idea with clear limits. Some come from the paper, some from late
 
 ## How to implement workflow memory today
 
-The [official repo](https://github.com/zorazrw/agent-workflow-memory) (Apache 2.0, 480 stars on 31 October 2026, last pushed December 2025) is research code: `pipeline.py` scripts for WebArena and Mind2Web, not a library. For your own agent, the pattern is small enough to build yourself:
+The [official repo](https://github.com/zorazrw/agent-workflow-memory) (Apache 2.0, 489 stars on 5 December 2026, last pushed 22 December 2025) is research code: `pipeline.py` scripts for WebArena and Mind2Web, not a library. For your own agent, the pattern is small enough to build yourself:
 
 1. **Log every run** as instruction plus steps (state, reasoning, action).
 2. **Judge the outcome.** Use real signals first (tests passed, API returned 200, user confirmed). Fall back to an LLM judge only when you have nothing better.
@@ -207,6 +207,8 @@ Workflow memory is one way to store procedural memory. Agents learn from past ru
 | ReasoningBank | Short strategy notes (title, description, content) | Yes | Prompt |
 | Plan caching | Plan templates from finished runs | No | Adapted by a small model |
 | [REM](https://arxiv.org/abs/2610.27377) | A small phase-structured summary per finished coding run, plus a detailed record | Not stated | Summary at task start; detailed record only when the agent struggles, then dropped |
+| Claude Code skills | A `SKILL.md` folder that people write; loaded when its `description` matches the task | No by default (people write the file); `/verify` can record a recipe and edit it after a wrong run | Name and description always in context; full file on use ([Claude Code docs](https://code.claude.com/docs/en/skills), read 5 Dec 2026) |
+| Codex skills | A `SKILL.md` folder in `.agents/skills` (repo, user or admin) | No; written by people | Name, description and file path listed up to a budget of 2% of the context window; full file on use ([Codex docs](https://developers.openai.com/codex/skills), read 5 Dec 2026) |
 | Hindsight | Experiences, consolidated observations, mental models | Yes (outcomes are stored like any experience) | Recall or `reflect` before acting |
 
 Workflows answer "what steps worked for this kind of task?" Reasoning notes answer "what should I keep in mind?" Plans answer "what's the order of work for this task?", covered in [planning memory for AI agents](/articles/ai-agent-planning-memory/). Raw run logs are episodic memory; see [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/).
@@ -254,6 +256,14 @@ Agent Workflow Memory (AWM) is a method from CMU and MIT (Wang, Mao, Fried and N
 ### What is the difference between online and offline AWM?
 
 Offline AWM induces workflows from annotated training examples before the agent runs, then uses the same fixed set for every test task. Online AWM needs no training data: after each test task, an LLM evaluator judges whether the run succeeded, and successful runs become new workflows for the next task.
+
+### How does AWM turn past runs into workflows?
+
+An LLM reads one or more past runs, finds the steps that repeat across them, and writes each repeated routine as a workflow of at least two steps, with variables such as {search-term} in place of specific values. The prompt forbids overlapping workflows. The output is split on blank lines, one workflow per block. Online AWM does this after each test task that an LLM judge marks as successful.
+
+### Is Agent Workflow Memory an ICML 2025 paper, and where is the code?
+
+Yes. Agent Workflow Memory by Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried and Graham Neubig is in the ICML 2025 proceedings (PMLR volume 267). The official code is github.com/zorazrw/agent-workflow-memory: Apache-2.0, research scripts for WebArena and Mind2Web, 489 GitHub stars on 5 December 2026 (GitHub API), last push 22 December 2025. It is research code, not a library.
 
 ### How much does Agent Workflow Memory improve agents?
 

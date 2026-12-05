@@ -17,7 +17,7 @@ Kiro has its own memory too: see [Kiro memory](/articles/kiro-memory/) for its f
 
 It splits into two kinds, which map to the memory types in [AI agent memory explained](/articles/ai-agent-memory-explained/):
 
-- **Instructions** (procedural memory): rules and commands you want followed every time, like "use pnpm" or "run `make lint` before committing."
+- **Instructions** (procedural memory, see [procedural memory in AI agents](/articles/ai-agent-procedural-memory/)): rules and commands you want followed every time, like "use pnpm" or "run `make lint` before committing."
 - **Learnings** (episodic and semantic memory): things discovered while working, like "the API tests need a local Redis," or a fix that worked last week.
 
 Instructions belong in version control. Learnings are often machine-local and generated.

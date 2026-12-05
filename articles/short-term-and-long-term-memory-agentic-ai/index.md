@@ -40,7 +40,7 @@ CoALA borrows its modules from older cognitive architectures like Soar, which al
 
 ### Procedural memory
 
-**Procedural memory** stores how to act. CoALA splits it into **implicit** knowledge in the LLM weights and **explicit** knowledge in the agent's code and prompts. Unlike the other types, procedural memory can't start empty: the developer has to write it. CoALA also warns that writing to it is "significantly riskier" than writing to episodic or semantic memory, since a bad update can break the agent or subvert its designer's intent. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
+**Procedural memory** stores how to act. CoALA splits it into **implicit** knowledge in the LLM weights and **explicit** knowledge in the agent's code and prompts. Unlike the other types, procedural memory can't start empty: the developer has to write it. A research form that learns routines from past runs is [agent workflow memory](/articles/agent-workflow-memory/); the shipped skill formats are compared in [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). CoALA also warns that writing to it is "significantly riskier" than writing to episodic or semantic memory, since a bad update can break the agent or subvert its designer's intent. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
 
 ## Types of long-term memory in agentic AI
 

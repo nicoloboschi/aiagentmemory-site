@@ -58,7 +58,7 @@ Similarity alone is a weak signal for episodes. A memory from five minutes ago u
 
 Each score is min-max normalized to [0, 1], and the three are summed with equal weights. The top memories that fit in the context window go into the prompt. Generative Agents also triggers **reflection** when the summed importance of recent events passes 150, which in practice happened two or three times per simulated day. Reflections are higher-level conclusions written back into the same memory stream.
 
-Current memory servers add an explicit time signal. [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) stores a timestamp with each extracted fact and runs a time-range search next to semantic, keyword and entity-graph search, then fuses and reranks the results. That's what lets "what did we discuss two weeks ago?" hit the right episodes instead of the most similar ones. The price is an LLM call on every write to pull out the time and entities.
+Current memory servers add an explicit time signal. [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) stores a timestamp with each extracted fact and runs a time-range search next to semantic, keyword and entity-graph search, then fuses and reranks the results. That's what lets "what did we discuss two weeks ago?" hit the right episodes instead of the most similar ones. The price is an LLM call on every write to pull out the time and entities. Hindsight's strongest sourced result for this use is its long-history score: 94.6 on LongMemEval S and 92 on LoCoMo, both reported on its own benchmark site (vendor-run). The main limit for episodes: retain does not store the text as written. It splits the text into chunks, an LLM extracts facts from them, and those facts are what gets stored (Hindsight's retain docs, read 3 December 2026). The exact wording of an event is therefore not kept unless you also keep the source yourself.
 
 ## How agents learn from episodes
 
@@ -146,6 +146,19 @@ Semantic memory is often derived from episodic memory: many episodes about a use
 
 Mem-∞ ([arXiv 2612.05129](https://arxiv.org/abs/2612.05129), submitted 3 Dec 2026) keeps an "evolving episodic state" in a learned model instead of in a database of episode records. Its authors report 95.0% on LoCoMo with plain RAG over that model, and 77.0% on BEAM-1M with a simple agentic loop, which they say is above Hindsight, Zep and Mem0. These are the authors' own numbers, from a preprint a few days old. For the BEAM 1M score, Hindsight's own figure is 73.9 (see [the leaderboard](/articles/agent-memory-leaderboard/)); the two may not use the same setup, so compare them with care. For now, the episode record you can inspect and delete is still the practical choice.
 
+## How ChatGPT and Claude keep past episodes
+
+Both products are consumer apps, not agent frameworks, but their help pages show how a shipped system handles episodes. Read 5 December 2026:
+
+| | ChatGPT ([OpenAI Help: Memory in ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt)) | Claude ([Anthropic Help: chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)) |
+|---|---|---|
+| What is kept | Saved memories, past chats, custom instructions, files and connected apps, depending on plan | Memory as separate topics, saved as you chat; past chats are searchable |
+| How it is used | ChatGPT decides which information is relevant; memory "does not retain every detail from every conversation" | Search of past chats runs as a tool call on paid plans; memory context is carried into new conversations |
+| Time and outcome per event | Not described on the help page | Not described; the page says memory is saved as topics, not as a summary at the end of each chat |
+| User control | Review, correct or delete a memory; "Delete and turn off memory"; a Sources panel shows what was used | Switch off chat search in settings; incognito chats are not searched |
+
+Neither page describes the episode record this page recommends (time, context, outcome). So for an event with a date, the time field is one you add yourself, or a memory system has to store it.
+
 ## Common problems with episodic memory
 
 - **Unbounded growth.** Every turn adds episodes. Without importance filtering, consolidation or expiry, retrieval gets noisy and slow.
@@ -164,6 +177,14 @@ An LLM has no episodic memory of its own. Its weights hold general knowledge, an
 ### What is the difference between episodic and semantic memory in AI agents?
 
 Episodic memory stores specific events tied to a time and context, such as 'on 3 May the deploy failed after the migration'. Semantic memory stores general facts with no time attached, such as 'migrations must run before deploys'. Agents often turn many episodes into one semantic fact through reflection.
+
+### Does ChatGPT or Claude have episodic memory?
+
+Not inside the model. Both products add it around the model. OpenAI's ChatGPT Memory help page (read 5 December 2026) says memory can draw on past chats and saved memories, and that it 'does not retain every detail from every conversation.' Anthropic's Claude help page (read 5 December 2026) says Claude searches past chats on paid plans, as a tool call, and saves memory as separate topics while you chat. Neither help page describes a time and outcome field for each event, which is what this page recommends.
+
+### Which benchmarks test episodic memory in agents?
+
+The usual ones test recall of past conversations: LongMemEval (Wu et al., arXiv 2410.10813, 'Benchmarking Chat Assistants on Long-Term Interactive Memory') and LoCoMo (Maharana et al., arXiv 2402.17753, 'Evaluating Very Long-Term Conversational Memory of LLM Agents'). Hindsight's own site reports 94.6 on LongMemEval S and 92 on LoCoMo; these are vendor-run numbers. The leaderboard page lists other systems' scores and who ran each.
 
 ### How do you implement episodic memory with FAISS?
 
