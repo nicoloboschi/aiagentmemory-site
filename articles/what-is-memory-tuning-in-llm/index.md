@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/llm-parametric-memory/ · Updated 202
 
 **LLM parametric memory** is the knowledge a language model stores in its weights during training. It's why a model knows Paris is in France without being told. It's free to use at query time, but it's frozen after training, can't be updated per user, and is hard to inspect or correct. That's why agents put user and task memory somewhere else.
 
-This page covers how facts end up in weights, how much a model can hold, how to change it, and the "latent memory" research that sits between weights and text. For how parametric memory fits next to the memory types agents actually manage, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
+This page covers how facts end up in weights, how much a model can hold, how to change it, and the "latent memory" research that sits between weights and text. For how parametric memory fits next to the memory types agents actually manage, see [AI agent memory explained](/articles/ai-agent-memory-explained/). The facts an agent stores outside the model, and why they are not the same as weights, are in [semantic memory in AI agents](/articles/semantic-memory-ai-agents/).
 
 ## What is parametric memory in an LLM?
 

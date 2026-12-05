@@ -70,6 +70,8 @@ When a request doesn't fit, APIs fail loudly. On Anthropic's API, input over the
 
 Chat apps fail quietly. Anthropic notes that interfaces like claude.ai can manage the window "first in, first out," so the oldest turns drop off. Local runtimes do something similar: Ollama allocates a context size based on your VRAM (as low as 4K tokens), and anything beyond it doesn't fit. Many "the AI forgot what I said" complaints are overflow, not a model bug.
 
+Coding agents fill the window faster. Claude Code's context window page (read 5 December 2026) lists what loads before you type anything: the system prompt, CLAUDE.md, auto memory (MEMORY.md), MCP tool names and skill descriptions. Its example session adds about 7,850 tokens of that before the first prompt; the page says the counts are illustrative and depend on your files. Each file read, command output and rule adds more. `/compact` replaces the history with a summary and reloads CLAUDE.md, auto memory and skill descriptions from disk, and a subagent can do large reads in its own window so they stay out of yours. We found no equivalent page for other coding agents, so check their own docs.
+
 ## How to fix context window limitations
 
 Every fix follows the same idea: send the model less, but better. In rough order of effort:
@@ -186,6 +188,10 @@ Yes. A 1M-token window is large, but accuracy still drops well before the advert
 ### How do you keep context from getting lost in a long conversation?
 
 Two ways: summarize or compact old turns, and keep long-lived facts outside the prompt so only what matters for this call goes back in. The table above shows how Letta, Mem0, ChatGPT and Claude do the second.
+
+### Why does my coding agent say the context window is full after a few prompts?
+
+Because much of the window is used before you type. In Claude Code, the system prompt, CLAUDE.md, auto memory, MCP tool names and skill descriptions load first, and each file read or command output adds more. Run /compact to replace the history with a summary, or start a new session for a new task. To see what fills your window, use /context (Claude Code's docs, read 5 December 2026); the docs' token counts are examples.
 
 ### What are the trade-offs between a long context window and retrieval?
 

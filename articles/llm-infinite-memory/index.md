@@ -340,3 +340,7 @@ Make seven choices: scope (per user, agent or team, and refuse a call with no ID
 
 Storage is rarely the limit; a database can hold millions of memories. The practical limits are retrieval quality, how well the system handles changed or conflicting facts, extraction errors, and the token budget for memories in each prompt. Accuracy on long-term memory benchmarks still falls well short of perfect.
 
+### How should teams manage an AI agent's long-term memory and rule files over time?
+
+Keep the memory short and check it on a schedule. Claude Code's docs (read 5 Dec 2026) give a concrete size rule: a CLAUDE.md file over 200 lines uses more context and may be followed less, and its auto memory file (MEMORY.md) loads only its first 200 lines or 25 KB. Their advice when a file gets near the limit: one line per entry, detail in topic files, and merge or drop stale entries. Their /doctor prompt-audit command looks for outdated instructions, missing files and conflicting files, and proposes edits without changing anything until you approve. The docs do not measure how much instruction bloat hurts quality, so test a rule by removing it and checking the answers.
+
