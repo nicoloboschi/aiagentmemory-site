@@ -2,7 +2,7 @@
 
 > What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), how to use it from Python, and its pricing.
 
-Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-11-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Letta** is the open-source platform for stateful agents built by the team behind **MemGPT**. A Letta agent keeps its memory, identity and conversation history across sessions, and rewrites its own memory as it learns. In 2026 the main product is **Letta Code**, an agent harness with a CLI, desktop app and TypeScript SDK, backed by optional Letta Cloud hosting.
@@ -167,4 +167,8 @@ A built-in tool added in Letta Code 0.34.7 (October 2026) for MemFS v2 agents. R
 ### How much does Letta cost?
 
 Letta Code is open source (Apache 2.0) and free to run locally with your own model keys. Letta's hosted plans, as of October 2026, are Free ($0), Pro ($20/month), an API plan ($20/month plus $0.10 per active agent per month and tool execution time), Teams Pro ($20 per seat per month) and custom Enterprise pricing.
+
+### Can I self-host Letta?
+
+Yes. Running letta server starts the full runtime on your own machine. If you are coming from an older setup, note that Letta's deprecation notes say the open-source Docker image is no longer supported as a backend for Letta Code, and AgentFile (.af) import and export were removed.
 

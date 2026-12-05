@@ -2,7 +2,7 @@
 
 > Open-source agent memory on GitHub, compared by license, stars and free self-hosting: Hindsight (MIT, full server), Mem0, MemPalace, Graphiti, Cognee.
 
-Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 The leading **open-source AI agent memory systems** on GitHub are Mem0, MemPalace, Hindsight, Graphiti, Cognee, Letta, LangMem, MemOS, Memori, Honcho, Basic Memory and Memobase. Most are Apache-2.0 or MIT, written in Python, and self-hostable with Docker. They differ in storage (vectors, graphs, files), in how much is truly open versus paid, and in what they're built for.
@@ -181,4 +181,8 @@ Hindsight, Graphiti, LangMem, MemPalace, Letta Code and Cognee's core can all be
 ### What is an LLM memory bank?
 
 A memory bank is an isolated store of memories for one user, agent or project. The term comes from the MemoryBank paper (Zhong et al., 2023) and is used by Hindsight (memory banks), Google's Vertex AI Agent Engine (Memory Bank) and several coding-agent setups that keep project notes in markdown files.
+
+### Can I self-host Honcho, and is its license a problem?
+
+Yes. Honcho is free to self-host under AGPL-3.0. If you change it and offer it as a network service, the license requires you to publish your changes, which some legal teams treat differently from MIT or Apache. Its stack is Postgres with pgvector, and it ships with auth off, so put it behind your own access control.
 

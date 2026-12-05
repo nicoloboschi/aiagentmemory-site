@@ -198,6 +198,8 @@ If you need a complete self-hosted memory server, Hindsight is the most complete
 
 For other options, see [Zep alternatives](/articles/zep-alternatives/) and the head-to-head [Zep vs Mem0 comparison](/articles/zep-memory-vs-mem0/). For Zep's GitHub stars and package downloads next to eight other memory libraries, see [Memory Library Statistics](/articles/memory-library-statistics/) (collected 2026-11-23).
 
+**See also:** [Zep vs Mem0](/articles/zep-memory-vs-mem0/), a side-by-side on LoCoMo, licences and the graph difference.
+
 
 ## FAQ
 

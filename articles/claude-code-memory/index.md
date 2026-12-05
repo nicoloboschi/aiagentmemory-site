@@ -226,6 +226,8 @@ Per OpenAI's [Codex memories docs](https://learn.chatgpt.com/docs/customization/
 
 If your team uses both tools, keep one `AGENTS.md` and let Claude Code read it, or import it with `@AGENTS.md`. The two tools' auto memories, by contrast, can't read each other: there is [no standard format for agent memory](/articles/open-agent-memory-format/) yet, so notes both must see belong in a shared file or a shared memory server. Memory files are also an attack surface: a bad instruction committed to a shared CLAUDE.md loads into every session. See [AI memory injection](/articles/ai-memory-injection/).
 
+**See also:** [GitHub Copilot memory](/articles/github-copilot-memory/), for how Copilot keeps repository and personal memories.
+
 
 ## FAQ
 

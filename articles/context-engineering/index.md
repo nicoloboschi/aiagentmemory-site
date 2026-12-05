@@ -111,6 +111,8 @@ The limit that matters here: Hindsight puts more into the context than Mem0 by d
 7. **Move durable facts to memory.** Store decisions, preferences and results outside the window and recall them by query, with a token budget.
 8. **Review what's stored.** Check memories and skills for conflicts as they pile up, or use a system that consolidates them.
 
+**See also:** [RAG vs agent memory](/articles/rag-vs-agent-memory/), for when retrieval is enough and when a memory system is needed.
+
 
 ## FAQ
 

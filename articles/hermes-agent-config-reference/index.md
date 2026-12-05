@@ -192,6 +192,8 @@ Sources: [Hermes configuration docs](https://hermes-agent.nousresearch.com/docs/
 - [Hermes Agent plugins](/articles/hermes-agent-plugins/): the plugin catalog and install commands
 - [Hermes Agent guide](/articles/hermes-agent/)
 
+**See also:** [Hermes Agent memory](/articles/hermes-agent-memory/), for how MEMORY.md, USER.md and external providers work.
+
 
 ## FAQ
 

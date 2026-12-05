@@ -169,6 +169,8 @@ For how the built-in memory works, see [OpenClaw memory: how it works and which 
 
 **See also:** [OpenClaw guide](/articles/openclaw-guide/) for install and first run.
 
+**See also:** [OpenClaw memory: how it works and how to set search](/articles/openclaw-ai-agent-memory/).
+
 
 ## FAQ
 

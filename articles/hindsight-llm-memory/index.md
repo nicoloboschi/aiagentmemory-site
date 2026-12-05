@@ -191,6 +191,8 @@ Hindsight is a heavier system than a vector store or a markdown file. Its real c
 
 Hindsight is a reasonable choice when an agent runs long-lived, open-ended work and should change behavior from feedback: support agents, AI employees, coding agents that share lessons across a team. It's less compelling when a static profile or a document search would do. The [LLM memory comparison](/articles/llm-memory-comparison/) puts it side by side with ten other systems, and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it head to head with the most-used memory layer, including token cost per retrieval.
 
+**See also:** [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/), with the token and benchmark figures from both vendors.
+
 
 ## FAQ
 

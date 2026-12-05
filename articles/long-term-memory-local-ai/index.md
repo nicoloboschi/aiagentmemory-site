@@ -2,7 +2,7 @@
 
 > Local LLMs don't remember between chats. How to add persistent memory offline: chat apps, MCP, and tested Python with Ollama, SQLite, Mem0 and the Agno agent framework.
 
-Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 A **local LLM has no memory of its own**. Ollama, LM Studio and llama.cpp process each request and keep nothing. To give a local LLM memory, use a chat app with a memory feature (Open WebUI, AnythingLLM), connect a local MCP memory server, or build it: save facts to SQLite or a local vector store, embed them with a local model, and add the relevant ones to each prompt. For a lightweight open-source agent in Python with SQLite memory on Ollama, use [Agno](#lightweight-open-source-agents-with-sqlite-memory) (Apache-2.0) or the [short script below](#example-1-local-memory-from-scratch-with-ollama-and-sqlite). Every tool here is free to run locally, with no usage limits beyond your hardware ([licenses](#licenses-and-cost-of-local-memory-tools)). To run the Claude Code coding agent on a local Ollama model, see [Claude Code with Ollama](/articles/claude-code-ollama/).
@@ -216,4 +216,8 @@ Yes. Its README (checked 4 December 2026) lists Ollama, LM Studio and llama.cpp 
 ### Does Jan have long-term memory?
 
 Not as a finished feature as of October 2026. Jan's homepage lists Memory as Coming Soon. Jan supports MCP servers, so you can connect a local memory server in the meantime.
+
+### Does llama.cpp have persistent memory?
+
+No. llama.cpp keeps nothing between requests, the same as Ollama and LM Studio. Your app has to resend the conversation or call a memory layer each time. Hindsight's README, checked 4 December 2026, lists llama.cpp as a fully local LLM provider, so a memory server can run on it.
 

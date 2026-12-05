@@ -100,6 +100,8 @@ Limits to know:
 - [Codex CLI config reference](/articles/codex-cli-config-reference/): every config key, including the two above.
 - [Claude Code vs Codex](/articles/claude-code-vs-codex/): how each tool loads its instruction file.
 
+**See also:** [Codex CLI config reference](/articles/codex-cli-config-reference/).
+
 
 ## FAQ
 

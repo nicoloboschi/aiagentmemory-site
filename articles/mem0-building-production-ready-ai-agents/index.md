@@ -2,7 +2,7 @@
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
-Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **"Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory"** is the 2025 paper from the Mem0 team that describes how Mem0 extracts, updates and retrieves memories from conversations. It introduces two systems, Mem0 and a graph-based variant called **Mem0g**, and reports that both beat other memory systems on the LoCoMo benchmark while using far fewer tokens than full-context prompting.
@@ -173,4 +173,8 @@ Not exactly. The paper's update phase let an LLM choose ADD, UPDATE, DELETE or N
 ### Has anyone tested Mem0 independently?
 
 Yes, twice in October 2026. MemoryTax (Shanghai Jiao Tong University) ran Mem0 OSS 2.1.0 on one LoCoMo conversation: 78%, 80% and 95% with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5, against 74%, 92% and 95% for full context, but building the memory cost more than the whole full-context run. Stanford's Memorilla paper used Mem0 0.1.118 (the paper-era ADD/UPDATE/DELETE loop) as a baseline on eight document and personalization QA benchmarks with Qwen3 models: it averaged 38.02 against 49.68 for Memorilla and scored below plain top-50 RAG on seven of the eight.
+
+### How does Mem0 decide which memories to add, update or delete?
+
+In the 2025 paper's update phase, the system first retrieves the 10 most similar existing memories for each new candidate fact, using embeddings. It then gives the fact and those memories to the LLM, which picks one of four operations: ADD, UPDATE, DELETE or NOOP. Mem0's April 2026 release changed this flow, so check the FAQ above before you rely on the paper's version.
 

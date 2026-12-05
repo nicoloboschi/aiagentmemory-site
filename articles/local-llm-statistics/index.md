@@ -63,6 +63,8 @@ Hindsight is not a local runner. It is an open-source memory server (MIT license
 
 **Not yet tracked.** The GitHub numbers are one snapshot. We will re-run the list in two weeks and add the change.
 
+**See also:** [AI coding agent statistics](/articles/ai-coding-agent-statistics/).
+
 
 ## FAQ
 
