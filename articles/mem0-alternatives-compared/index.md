@@ -116,7 +116,7 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 **LangMem** from LangChain gives LangGraph agents tools to manage memory in the hot path (`create_manage_memory_tool`, `create_search_memory_tool`) and a background manager that extracts and consolidates memories. It stores data in LangGraph's long-term memory store.
 
 - **Pick LangMem** if you're already on LangGraph and want memory without a new service.
-- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was in October 2025, so check activity before you depend on it.
+- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025; the GitHub repo (MIT, 1,808 stars) was last pushed on 16 November 2026 (both GitHub and PyPI read 5 December 2026). Check activity before you depend on it.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
