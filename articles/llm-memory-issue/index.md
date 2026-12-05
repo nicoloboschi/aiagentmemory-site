@@ -23,7 +23,7 @@ That's why memory is a separate product feature. OpenAI describes ChatGPT's memo
 
 The context window has a fixed size. In a long chat, the app eventually has to drop or shorten older messages to make room for new ones. Character.AI's help center says it directly: "There is a limited amount of conversation context that the character can consider, so it will appear to forget things if they were not mentioned recently" ([Character.AI FAQ](https://support.character.ai/hc/en-us/articles/15063870278171-Why-do-Characters-forget-things)).
 
-Everything competes for that space. For why a bigger window does not solve this, see [context window limitations](/articles/context-window-limitations-solutions/). A long character Definition, custom instructions, uploaded files and retrieved memories all take room from the actual conversation. This is the most common cause of "it forgot what I said an hour ago." AI Dungeon's free tier, for example, gets up to 4K tokens of context, and even its Memory Bank drops least-used memories when full ([why AI Dungeon forgets](/articles/best-chatbot-for-memory/#ai-dungeon-summaries-and-a-memory-bank)). How the window works is covered in [the context window of an LLM](/articles/context-window-of-an-llm/).
+Everything competes for that space. For why a bigger window does not solve this, see [context window limitations](/articles/context-window-limitations-solutions/). A long character Definition, custom instructions, uploaded files and retrieved memories all take room from the actual conversation. This is the most common cause of "it forgot what I said an hour ago." Janitor AI's free model shows the same pattern: about 8K to 9K tokens, and the oldest messages drop first with no warning ([janitor llm memory](/articles/janitor-llm-memory/)). AI Dungeon's free tier, for example, gets up to 4K tokens of context, and even its Memory Bank drops least-used memories when full ([why AI Dungeon forgets](/articles/best-chatbot-for-memory/#ai-dungeon-summaries-and-a-memory-bank)). How the window works is covered in [the context window of an LLM](/articles/context-window-of-an-llm/).
 
 ## Reason 3: Models use long inputs unevenly
 
@@ -55,7 +55,7 @@ Some forgetting is on purpose. Claude doesn't save sensitive topics like health,
 
 ## How to get better memory from a chatbot
 
-1. **Check memory is on.** In ChatGPT it's under Settings > Personalization > Memory; see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/). Gemini's setting needs Keep Activity on; see [Gemini long-term memory](/articles/gemini-ai-long-term-memory/).
+1. **Check memory is on.** In ChatGPT it's under Settings > Personalization > Memory; see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/). Gemini's setting needs Keep Activity on; see [gemini ai long term memory](/articles/gemini-ai-long-term-memory/).
 2. **Say "remember this" for key facts.** ChatGPT, Claude, Gemini and Copilot all document saving facts on request.
 3. **Put always-needed rules in custom instructions.** They're applied every time; memory is applied when the app thinks it's relevant.
 4. **Keep long work in one project.** Project memory narrows what the model has to search.

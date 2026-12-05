@@ -43,8 +43,8 @@ Hindsight is not a Microsoft Copilot feature, and you cannot plug it into Copilo
 ## Related pages
 
 - [ChatGPT memory vs Hindsight](/articles/chatgpt-memory-vs-hindsight/)
-- [Gemini long-term memory](/articles/gemini-ai-long-term-memory/)
-- [Claude long-term memory](/articles/claude-ai-long-term-memory/)
+- [gemini ai long term memory](/articles/gemini-ai-long-term-memory/)
+- [claude ai long-term memory](/articles/claude-ai-long-term-memory/)
 - [github copilot memory](/articles/github-copilot-memory/): GitHub's coding assistant has its own memory, a separate product from Microsoft's consumer Copilot
 
 ## Sources

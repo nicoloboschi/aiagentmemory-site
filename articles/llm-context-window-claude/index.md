@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Update
 
 **Claude AI long-term memory** is a feature of the Claude apps that saves what you tell it as **individual memory topics** and uses them in later chats. Paid plans can also **search past chats** on demand. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Memory is on by default for Free, Pro, Max and Ultra, on web, desktop and mobile.
 
-That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs, checked on 8 October 2026 and re-read on 4 December 2026 (the chat search and memory help article matches the plan rules below); memory settings and project rules re-checked on 1 November 2026.
+That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs, checked on 8 October 2026 and re-read on 4 and 5 December 2026 (the chat search and memory help article matches the plan rules below; the import article is dated 2 November 2026); memory settings and project rules re-checked on 1 November 2026.
 
 ## Does Claude have long-term memory?
 
@@ -54,7 +54,7 @@ Claude's memory leans toward work. Anthropic's import guide says Claude "may not
 
 ## How to turn Claude memory on, off or reset it
 
-Steps for the current memory experience on web and desktop:
+Steps for the current memory experience on web and desktop (Anthropic's help article, read 5 December 2026):
 
 1. Open **Settings > Your Claude** (or **Settings > Memory** in the older Settings layout).
 2. Toggle **Memory from chats** (older layout: **Generate memory from chats**) to turn memory on or off.
@@ -72,7 +72,7 @@ A few Team and Enterprise organizations still use legacy memory, which lives und
 
 ## How to import memory into Claude from ChatGPT or Gemini
 
-Anthropic's [import and export guide](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude) lists four steps, available on Free, Pro, Max and Team plans on the web and Claude Desktop:
+Anthropic's [import and export guide](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude) (dated 2 November 2026, read 5 December 2026) lists four steps. Imports are open on Free, Pro, Max, Ultra, Team and Enterprise plans, on the web and Claude Desktop:
 
 1. **Export from the other assistant.** Use Anthropic's suggested prompt, which starts "I'm moving to another service and need to export my data" and asks for one code block of dated entries. Edit it to leave out anything sensitive.
 2. **Start the import.** In Claude, open Settings > Memory and select **Start import**.
@@ -87,11 +87,11 @@ If you're coming from ChatGPT, the guide on [how to find ChatGPT memory](/articl
 
 Memory and the context window are different things. The **context window** is how much text Claude can read in one conversation; memory is what carries across conversations. The [context window guide](/articles/context-window-of-an-llm/) explains the difference.
 
-Anthropic's [context window article](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans) for paid plans (Pro, Max, Ultra, Team, Enterprise; updated 30 October 2026, chat sizes unchanged) lists sizes by model in chat:
+Anthropic's [context window article](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans) for paid plans (Pro, Max, Ultra, Team, Enterprise; read 5 December 2026) lists sizes by model in chat:
 
-| Context window | Models (Claude chat, October 2026) |
+| Context window | Models (Claude chat, read 5 Dec 2026) |
 |---|---|
-| 1M tokens | Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5 |
+| 1M tokens | Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5 |
 | 500K tokens | Fable 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6 |
 | 200K tokens | Other models |
 
@@ -103,7 +103,7 @@ The app memory above isn't exposed through the API. Developers have two separate
 
 ### The memory tool in the Claude API
 
-The [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) lets Claude create, read, edit and delete files in a `/memories` directory across conversations. It runs **client-side**: Claude asks for an operation (`view`, `create`, `str_replace`, `insert`, `delete`, `rename`) and your code executes it against storage you control. It's available on Claude 4 and later models, with tool type `memory_20250818`. The Python SDK ships a local-filesystem implementation:
+The [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) (read 5 December 2026) lets Claude create, read, edit and delete files in a `/memories` directory across conversations. It runs **client-side**: Claude asks for an operation and your code executes it against storage you control. It's available on all Claude 4 and later models; the tools entry is `{"type": "memory_20250818", "name": "memory"}`. The Python SDK ships a local-filesystem implementation:
 
 ```python
 import anthropic
@@ -126,13 +126,19 @@ If you write your own handler, Anthropic's docs require rejecting any path outsi
 
 ### Claude Code memory
 
-[Claude Code](https://code.claude.com/docs/en/memory) uses **CLAUDE.md** files that you write (project, user or organization rules) and **auto memory**, notes Claude writes itself about your preferences, corrections, project context and references. Auto memory lives per repository in `~/.claude/projects/<project>/memory/`, and the first 200 lines or 25KB load at the start of each session. For memory that searches past sessions instead of a capped file, plugins such as [Hindsight](https://github.com/vectorize-io/hindsight)'s build a per-repo memory bank from git history and earlier sessions and inject the relevant parts as Claude Code starts work; see [AI coding agent memory](/articles/ai-coding-agent-memory/). Code-graph tools such as [CodeGraph](/articles/codegraph-memory/) are a different layer: they index the repo's structure so Claude Code finds code without grepping, but they don't remember past sessions. Workflow bundles add their own layer too: [Everything Claude Code (ECC)](/articles/everything-claude-code-memory/) saves session summaries with hooks and can learn small habits ("instincts") from your tool use, though that learning is off by default.
+[Claude Code](https://code.claude.com/docs/en/memory) uses **CLAUDE.md** files that you write (project, user or organization rules) and **auto memory**, notes Claude writes itself about your preferences, corrections, project context and references. Auto memory lives per repository in `~/.claude/projects/<project>/memory/`, and the first 200 lines or 25KB load at the start of each session. For memory that searches past sessions instead of a capped file, [Hindsight](https://github.com/vectorize-io/hindsight)'s Coding Agents package keeps one memory bank per repo, shared by 22 CLI agents including Claude Code. Since version 0.9.0 (30 November 2026, Vectorize-run), memory comes back after a compaction. Its limits: the older Claude Code-only plugin is retired, and memory lives in Hindsight Cloud, a server you run, or a local daemon. See [AI coding agent memory](/articles/ai-coding-agent-memory/). Code-graph tools such as [CodeGraph](/articles/codegraph-memory/) are a different layer: they index the repo's structure so Claude Code finds code without grepping, but they don't remember past sessions. Workflow bundles add their own layer too: [Everything Claude Code (ECC)](/articles/everything-claude-code-memory/) saves session summaries with hooks and can learn small habits ("instincts") from your tool use, though that learning is off by default.
 
 ## How Claude's memory compares
 
 Against other chatbots, Claude's strengths are editable topics, per-project memory you can isolate, and clear per-chat controls. ChatGPT pulls from more sources, and Gemini's saved-facts feature is narrower; see [best chatbot for memory](/articles/best-chatbot-for-memory/) for the side-by-side and [Gemini AI long-term memory](/articles/gemini-ai-long-term-memory/) for Google's version.
 
-If you're building your own assistant on Claude and need memory per end user, the memory tool gives you files, not search or fact extraction. Teams often add a memory layer such as Mem0, Zep, Letta or Hindsight for that. Hindsight's `wrap_anthropic()` wraps the Anthropic SDK client so memories are recalled before each call and retained after, though each write makes an extra LLM call; the [AI agent memory guide](/articles/ai-agent-memory-explained/) explains the options.
+If you're building your own assistant on Claude and need memory per end user, the memory tool gives you files, not search or fact extraction. Teams often add a memory layer such as Mem0, Zep, Letta or Hindsight for that. Hindsight's strengths for this:
+
+- `wrap_anthropic()` (the `hindsight-litellm` package) wraps the Anthropic SDK client, so memories are recalled before each call and retained after.
+- A Claude Agent SDK package, `hindsight-claude-agent-sdk`, gives retain, recall and reflect as in-process MCP tools.
+- Its observations keep the quotes behind them and a count of supporting facts.
+
+Its limits: every write calls an LLM, so each retained turn costs more than the memory tool's plain files; and by default it returns more context per retrieval than Mem0. The [AI agent memory guide](/articles/ai-agent-memory-explained/) explains the options.
 
 
 ## FAQ
@@ -143,7 +149,7 @@ Yes. Claude can save memory as individual topics while you chat and use them in 
 
 ### How do I import my ChatGPT memory into Claude?
 
-Ask your old assistant to list everything it remembers about you (Anthropic provides a prompt), then in Claude go to Settings > Memory, select Start import, paste the text and click Add to memory. It works on Free, Pro, Max and Team plans on web and desktop. Only memory transfers, not chat history, and Anthropic calls the feature experimental.
+Ask your old assistant to list everything it remembers about you (Anthropic provides a prompt), then in Claude go to Settings > Your Claude, choose Manage next to Your memory, select Start import, paste the text and click Add to memory (older layout: Settings > Memory). Anthropic's import article (2 November 2026) says imports work on Free, Pro, Max, Ultra, Team and Enterprise, on the web and Claude Desktop. Only memory transfers, not chat history, and Anthropic calls the feature experimental.
 
 ### Is Claude's project memory separate from my other chats?
 
@@ -151,5 +157,5 @@ Not fully, by default. Per Anthropic's help center (November 2026), each project
 
 ### How large is Claude's context window?
 
-In the Claude apps on paid plans it depends on the model: per Anthropic's help center (October 2026), the newest models such as Opus 5.5, Sonnet 5.5 and Haiku 5.5 have 1M tokens, several earlier models have 500K, and other models have 200K. With code execution on, Claude summarizes older messages in long chats so they can continue.
+In the Claude apps on paid plans it depends on the model. Per Anthropic's context window article (read 5 December 2026), Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5 and Haiku 5.5 have 1M tokens; Fable 5, Opus 4.8, 4.7 and 4.6 and Sonnet 4.6 have 500K; other models have 200K. With code execution on, Claude summarizes older messages in long chats so they can continue.
 

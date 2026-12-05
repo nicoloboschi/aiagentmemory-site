@@ -73,7 +73,7 @@ Claude saves memory as "a set of individual topics as you chat, rather than summ
 
 ### Gemini
 
-Gemini's memory lives under **Personal context**. It needs a personal Google Account, age 18+, and Keep Activity switched on. To make Gemini forget, you delete the chats in Gemini Apps Activity; Google's [help page](https://support.google.com/gemini/answer/16598469?hl=en) warns there "might be a short delay" before it stops using a deleted chat. More on its settings and imports from other AI apps in [Gemini long-term memory](/articles/gemini-ai-long-term-memory/).
+Gemini's memory lives under **Personal context**. It needs a personal Google Account, age 18+, and Keep Activity switched on. To make Gemini forget, you delete the chats in Gemini Apps Activity; Google's [help page](https://support.google.com/gemini/answer/16598469?hl=en) warns there "might be a short delay" before it stops using a deleted chat. More on its settings and imports from other AI apps in [gemini ai long term memory](/articles/gemini-ai-long-term-memory/).
 
 For a ranking of which app remembers best, see [best chatbot for memory](/articles/best-chatbot-for-memory/).
 

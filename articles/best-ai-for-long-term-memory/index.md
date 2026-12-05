@@ -26,7 +26,7 @@ This table reflects each vendor's help pages as of October 2026. Features roll o
 |---|---|---|---|---|---|
 | **ChatGPT** | Yes (memory summary or saved memories) | Yes ("Reference chat history") | Memory summary, Sources under answers, Manage | Yes | Temporary Chat |
 | **Claude** | Yes (topics) | Yes (chat search) | Settings > Memory > Topics | Yes, since March 2026 | Incognito chat, or Memory off in "+" menu |
-| **Gemini** | Yes (paid Google AI plan, US) | Yes (18+, Keep Activity on) | Memory summary (US, paid plan); otherwise ask Gemini, delete chats in Activity | Past chats: yes | Delete the chat afterward |
+| **Gemini** | Yes, for "Remember that" facts (paid Google AI plan, US only) | Yes (18+, Keep Activity on) | Memory summary on the web and mobile apps (18+, Memory and History on); otherwise delete chats in Activity | Past chats: yes | Delete the chat afterward |
 | **Microsoft Copilot** | Yes | Recent conversations | Ask "What do you know about me?", Delete all Memory | Yes | Not documented |
 | **Character.AI** | Pins and a 400-char chat memory | Within the chat's context only | Per chat | Yes (15 pins) | n/a |
 
@@ -53,11 +53,11 @@ Two details stand out in [Anthropic's help article](https://support.claude.com/e
 - By default Claude doesn't store sensitive topics like health, religion or politics. You opt in if you want them kept.
 - You can turn memory off for a single chat from the "+" menu, and that chat still stays in your history. Incognito chats skip both memory and history.
 
-Anthropic brought memory to the free plan on March 2, 2026, [Engadget reported](https://engadget.com/ai/anthropic-brings-memory-to-claudes-free-plan-220729070.html). Claude also supports importing memory from other assistants, which helps if you're switching from ChatGPT. More on how it works in [Claude's long-term memory](/articles/claude-ai-long-term-memory/).
+Anthropic brought memory to the free plan on March 2, 2026, [Engadget reported](https://engadget.com/ai/anthropic-brings-memory-to-claudes-free-plan-220729070.html). Claude also supports importing memory from other assistants, which helps if you're switching from ChatGPT. More on how it works in [claude ai long-term memory](/articles/claude-ai-long-term-memory/).
 
 ## Gemini and Copilot: memory with fewer knobs
 
-**Gemini** can personalize answers from your past chats if you're 18 or over, signed in with a personal Google Account, and have Keep Activity on. You switch it under Settings & help > Personal Intelligence. Asking Gemini to remember a specific fact ("Remember that I am vegetarian") needs a paid Google AI plan and is US-only for now, per [Google's help page](https://support.google.com/gemini/answer/16598625?hl=en). That page also says saved items are removed after at most 18 months. To make Gemini forget something, you delete the chats that contain it in Gemini Apps Activity. US users on a paid plan now also get a **Memory summary** page (Settings > Personal Intelligence) that shows what Gemini has learned, edited by prompting, with a change history; see [Gemini's Memory summary](/articles/gemini-ai-long-term-memory/#geminis-memory-summary-see-edit-and-delete-what-it-knows). Everyone else still has no list of saved facts to prune. Switching from ChatGPT or Claude? Gemini can import your memories and chat history; see [how Gemini's memory and import work](/articles/gemini-ai-long-term-memory/). Gemini's new skills (September 2026) are saved task instructions, not memory; the difference is explained in [Gemini memory vs skills](/articles/gemini-ai-long-term-memory/#gemini-memory-vs-skills-vs-instructions).
+**Gemini** can personalize answers from your past chats if you're 18 or over, signed in with a personal Google Account, and have Keep Activity on. You switch it under Settings & help > Personal Intelligence. Asking Gemini to remember a specific fact ("Remember that I am vegetarian") needs a paid Google AI plan and is US-only for now, per [Google's help page](https://support.google.com/gemini/answer/16598625?hl=en). That page also says saved items are removed after at most 18 months. To make Gemini forget something, you delete the chats that contain it in Gemini Apps Activity. A **Memory summary** page (Settings > Personal Intelligence, web and mobile app) shows what Gemini has learned, edited by prompting, with a change history. Google's page (read 5 December 2026) names no paid-plan or country limit for it; see [Gemini's Memory summary](/articles/gemini-ai-long-term-memory/#geminis-memory-summary-see-edit-and-delete-what-it-knows). Switching from ChatGPT or Claude? Gemini can import your memories and chat history; see [how Gemini's memory and import work](/articles/gemini-ai-long-term-memory/). Gemini's new skills (September 2026) are saved task instructions, not memory; the difference is explained in [Gemini memory vs skills](/articles/gemini-ai-long-term-memory/#gemini-memory-vs-skills-vs-instructions).
 
 **Microsoft Copilot**, signed in with a personal Microsoft account, remembers details you share. You see them by asking "What do you know about me?" and remove one by asking it to forget. Profile > Memory > Delete all Memory wipes everything without deleting your chat history, per [Microsoft's privacy controls page](https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls). Microsoft keeps conversation history for 18 months unless you delete it.
 
@@ -65,7 +65,7 @@ Anthropic brought memory to the free plan on March 2, 2026, [Engadget reported](
 
 Character.AI is built for long character chats, but its memory tools are manual. Free users get **15 pinned messages** per chat and a **400-character Chat Memories box**. The paid lite plan raises pins to 30, and c.ai+ adds auto-memories and private Lorebooks, according to the [Character.AI help center](https://support.character.ai/hc/en-us/articles/56173313531675-About-c-ai-lite).
 
-Anything not pinned, saved or recent can drop out of what the character "sees." The full breakdown is in [Character.AI's memory limit explained](/articles/what-is-character-ai-memory-limit/). For story games, AI Dungeon does more on its own: it summarizes every six actions and searches up to 100 stored memories on the free tier (800 on Ultimate). The details are in [AI Dungeon: summaries and a memory bank](#ai-dungeon-summaries-and-a-memory-bank) below. For Janitor AI's fixed 8K-9K token window and when to start a new chat, see [Janitor AI memory](/articles/janitor-llm-memory/).
+Anything not pinned, saved or recent can drop out of what the character "sees." The full breakdown is in [Character.AI's memory limit explained](/articles/what-is-character-ai-memory-limit/). For story games, AI Dungeon does more on its own: it summarizes every six actions and searches up to 100 stored memories on the free tier (800 on Ultimate). The details are in [AI Dungeon: summaries and a memory bank](#ai-dungeon-summaries-and-a-memory-bank) below. For Janitor AI's fixed 8K-9K token window and when to start a new chat, see [janitor llm memory](/articles/janitor-llm-memory/).
 
 ## AI Dungeon: summaries and a memory bank
 
@@ -82,8 +82,8 @@ Limits to know:
 ## How to pick the right chatbot for memory
 
 1. **Decide what you need remembered.** Personal preferences need saved facts. Long projects need chat search or project memory.
-2. **Check your plan and country.** Gemini's fact memory is US and paid only; ChatGPT's newest memory reached Plus and Pro first.
-3. **Look for a visible memory list.** Claude's topics and ChatGPT's summary let you audit what's stored. Gemini's Memory summary does the same but only in the US on a paid plan; Copilot mostly relies on asking the bot.
+2. **Check your plan and country.** Gemini's "Remember that" facts are US and paid only; ChatGPT's newest memory reached Plus and Pro first.
+3. **Look for a visible memory list.** Claude's topics and ChatGPT's summary let you audit what's stored. Gemini's Memory summary does the same on the web and mobile apps; Copilot mostly relies on asking the bot.
 4. **Check the per-chat off switch.** Temporary or incognito chats matter if you sometimes ask things you don't want stored.
 5. **Use projects for long work.** ChatGPT's project-only memory keeps a project sealed off; in Claude, switch off Use account memory on the project to get the same.
 6. **Put critical facts in instructions.** Custom instructions are always applied; memory is applied when the app thinks it's relevant.
