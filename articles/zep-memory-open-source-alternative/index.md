@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is the most complete open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release.
 
-This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page, checked in October 2026. Zep's pricing page was re-read on 4 December 2026: the free tier (10,000 credits), Flex at $125 a month (50,000 credits), Flex Plus at $375 (200,000) and custom Enterprise plans all match.
+This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. Zep, Graphiti, Letta, Cognee and Supermemory were re-read on 5 December 2026, and the table uses those figures. Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -19,7 +19,7 @@ Zep's homepage describes it as a "unified context layer for enterprise data" and
 
 Three changes drive most searches for alternatives:
 
-1. **Community Edition is gone.** In an April 2025 post, Zep said "we've decided to stop maintaining and releasing Zep Community Edition." The [getzep/zep README](https://github.com/getzep/zep) now says it is "not Zep's product" and holds examples, integrations and an unsupported `legacy/` folder. Old guides to [running Zep with Docker](/articles/what-is-zep-memory/#can-you-self-host-zep) describe that deprecated edition.
+1. **Community Edition is gone.** Zep's [announcement](https://blog.getzep.com/announcing-a-new-direction-for-zeps-open-source-strategy/) says "we've decided to stop maintaining and releasing Zep Community Edition"; its [deprecation notice](https://help.getzep.com/ce-deprecation-notice) points users to Zep Cloud or Graphiti. The [getzep/zep README](https://github.com/getzep/zep) says the repo is "not Zep's product or service" and holds examples and integrations. Old guides to [running Zep with Docker](/articles/what-is-zep-memory/#can-you-self-host-zep) describe that deprecated edition.
 2. **Self-hosting means Enterprise.** Zep's [pricing page](https://www.getzep.com/pricing) lists "Bring Your Own Cloud" (deployment in your VPC) as Enterprise only.
 3. **Pricing is credit-based.** Free gives 10,000 credits a month. Flex costs $125/month for 50,000 credits; Flex Plus is $375/month for 200,000. Each data object you send costs 1 credit per 350 bytes. Retrieval, storage and users are unmetered, so cost tracks how much you ingest.
 
@@ -29,12 +29,12 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 
 | Tool | What it is | License | Self-host | Temporal facts | Hosted pricing (Oct 2026) |
 |---|---|---|---|---|---|
-| **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune | Yes, bi-temporal with validity windows | None (library) |
+| **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune, or embedded Relate | Yes, bi-temporal with validity windows | None (library) |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, free credits |
-| **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (own LLM key after 30 days); Custom plans |
-| **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free; Pro $20/mo |
-| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Bi-temporal memory listed for Enterprise | Free 1M tokens; $1 per 1M tokens |
-| **Supermemory** | Memory, RAG and user-profile API | MIT (repo) | Local server; self-hosting listed on Scale plan | Handles temporal changes and expiry | Free $5 credits; Pro $19/mo |
+| **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free for 30 days on Mem0's models, then your own LLM key (50,000 adds, 10,000 retrievals); Custom plans |
+| **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 agents); Pro $20/mo in credits |
+| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Bi-temporal memory listed for Enterprise | Standard $0 with 100M tokens, then $0.10 per 1M; Premium $99/mo |
+| **Supermemory** | Memory, RAG and user-profile API | SDKs Apache 2.0; server closed source | Free local binary (up to 10,000 documents); own cloud on Scale plan | Handles temporal changes and expiry | Free $5 credits; Pro $19/mo; Scale $399/mo |
 
 Prices are published list prices and change often. Check each vendor's page before deciding.
 
@@ -42,7 +42,7 @@ On benchmarks, Zep's paper reports 94.8% on DMR and up to 18.5% higher accuracy 
 
 ## Graphiti: the open-source core of Zep
 
-**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep."
+**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store.
 
 It builds a **context graph**: entities as nodes, facts as edges, and **episodes** (the raw ingested data) as provenance. Each fact has a validity window. When something changes, the old fact is invalidated, not deleted, so you can query what's true now or what was true last March. Retrieval is hybrid: embeddings, BM25 and graph traversal. You can define custom entity and edge types with Pydantic models.
 
@@ -80,7 +80,7 @@ More in our [Mem0 alternatives comparison](/articles/mem0-alternatives-compared/
 **Letta** (formerly MemGPT) is an agent runtime, not a memory service. Letta Code agents store memory as Markdown files in a git-backed store (MemFS), search their own conversation history, and consolidate lessons in the background ("dreaming"). It's Apache 2.0 and runs locally, on a self-hosted App Server, or on Letta Cloud.
 
 - **Pick Letta** if you're building the agent itself and want it to own and edit its memory.
-- **Look elsewhere** if you need memory for an agent built in another framework, or a Python SDK. Letta's Agent SDK is TypeScript only.
+- **Look elsewhere** if you need memory for an agent built in another framework, or a Python SDK. Letta's own README describes its Agent SDK as one for TypeScript applications.
 
 See the [Letta guide](/articles/letta-ai-guide/) for how its memory works and what it costs.
 
@@ -100,7 +100,7 @@ Compare it further on our [Cognee alternatives page](/articles/cognee-alternativ
 **Supermemory** is a hosted memory and context API with fact extraction, auto-maintained user profiles, hybrid RAG plus memory search, and connectors for Google Drive, Gmail, Notion, OneDrive and GitHub. Its README says it handles temporal changes, contradictions and forgetting of expired information.
 
 - **Pick Supermemory** if you want memory and RAG behind one API with little setup.
-- **Look elsewhere** if open, self-run infrastructure is the whole point of leaving Zep. A local server exists, but self-hosting is listed under the $399/month Scale plan.
+- **Look elsewhere** if open, self-run infrastructure is the whole point of leaving Zep. A free local binary exists (up to 10,000 stored documents, not open source). Running it in your own cloud or on a dedicated instance is on the $399/month Scale plan.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
@@ -140,5 +140,5 @@ Graphiti is the closest, since it is the graph framework inside Zep, but you run
 
 ### How much does Zep cost?
 
-As of October 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits) and Flex Plus at $375/month (200,000 credits), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered.
+As of 5 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered.
 

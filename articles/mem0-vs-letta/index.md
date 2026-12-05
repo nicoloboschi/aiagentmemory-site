@@ -95,7 +95,7 @@ The cost profiles differ. With Mem0 you pay per extraction and per search on top
 
 There's no clean head-to-head. Mem0 reports 92.5 on LoCoMo and 94.4 on LongMemEval for its April 2026 algorithm, run on its managed platform. Letta publishes no memory benchmark scores in its README.
 
-The one direct comparison is Letta's August 2025 [filesystem experiment](https://www.letta.com/blog/benchmarking-ai-agent-memory): an agent with plain file tools reached 74.0% on LoCoMo with GPT-4o-mini, above the 68.5% that Mem0's 2025 paper reported for its best graph variant. That compared against Mem0's older algorithm and was run by Letta. See the [Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/) for the full context.
+The one direct comparison is Letta's August 2025 [filesystem experiment](https://www.letta.com/blog/benchmarking-ai-agent-memory): an agent with plain file tools reached 74.0% on LoCoMo with GPT-4o-mini, above the 68.5% that Mem0's 2025 paper reported for its best graph variant. That compared against Mem0's older algorithm and was run by Letta. See [mem0 building production-ready ai agents](/articles/mem0-building-production-ready-ai-agents/) for the full context.
 
 Hindsight reports 94.6 on LongMemEval and 92 on LoCoMo, and on the long-history BEAM test leads Mem0 73.9 to 64.1 at 1M tokens and 64.1 to 48.6 at 10M. Mem0's own [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight) lists the same scores, and notes that Mem0 returns about 4x fewer tokens per retrieval. All of these are vendor-run.
 

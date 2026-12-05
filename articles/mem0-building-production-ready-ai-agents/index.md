@@ -1,4 +1,4 @@
-# Mem0 Paper (2026): Production-Ready Agents, Scalable Memory
+# Mem0: Building Production-Ready AI Agents, Scalable Memory
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-age
 
 **"Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory"** is the 2025 paper from the Mem0 team that describes how Mem0 extracts, updates and retrieves memories from conversations. It introduces two systems, Mem0 and a graph-based variant called **Mem0g**, and reports that both beat other memory systems on the LoCoMo benchmark while using far fewer tokens than full-context prompting.
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own.
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 5 December 2026 against the paper's Table 2, the Mem0 README and its migration guide.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -98,11 +98,18 @@ The fair reading: every number in this debate comes from a vendor running its ow
 
 ## How Mem0 has changed since the paper
 
-The production Mem0 of October 2026 differs from the paper in three ways, per the [Mem0 README](https://github.com/mem0ai/mem0) and its v2-to-v3 migration guide:
+The open-source Mem0 SDK, as of 5 December 2026, differs from the paper in the ways below. Sources: the [Mem0 README](https://github.com/mem0ai/mem0) and its [v2-to-v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3).
 
-1. **No more UPDATE and DELETE during extraction.** The April 2026 algorithm is single-pass and ADD-only. New facts sit next to old ones, and time-aware retrieval is meant to rank the current one first. Corrections are explicit API calls.
-2. **Graph memory left the open-source SDK.** The Neo4j-style graph from Mem0g is gone from OSS. The hosted Platform has a built-in graph that links memories through shared entities and feeds ranking.
-3. **Retrieval is multi-signal.** Semantic, BM25 keyword and entity scores are fused, not semantic search alone.
+| | 2025 paper | Open-source SDK (April 2026 algorithm) |
+|---|---|---|
+| Extraction | An LLM picks ADD, UPDATE, DELETE or NOOP for each fact | Single pass, ADD only: "nothing is overwritten"; corrections are explicit API calls |
+| Graph | Mem0g: Neo4j graph; a conflicting relationship is marked invalid | Removed from the SDK ("no OSS equivalent"); a Platform feature on Custom plans |
+| Retrieval | Top 10 similar memories by embedding (s = 10) | Semantic + BM25 + entity, fused; BM25 only boosts semantic hits |
+| LoCoMo | 66.88% (Mem0), 68.44% (Mem0g), judged by an LLM | 92.5 in the README, 91.6 in the migration guide |
+| LongMemEval | Not in the paper | 94.4 in the README, 93.4 in the migration guide |
+| Who ran it | The Mem0 team, with GPT-4o-mini for every LLM call | Mem0, on its managed platform |
+
+The two Mem0 sources disagree by about a point on the new algorithm's scores. The README's "old" algorithm scored 71.4 on LoCoMo, which is a different measure from the paper's 66.88. Treat every row above as Mem0's own figures.
 
 Mem0 now reports 92.5 on LoCoMo and 94.4 on LongMemEval for the new algorithm, measured on its managed platform. Those figures aren't comparable with the paper's 66.88, since the judge setup, retrieval budget and models differ. On the same comparison pages, Mem0 lists [Hindsight](https://github.com/vectorize-io/hindsight), an MIT-licensed memory server, level on LongMemEval and LoCoMo but ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens), while returning several times more tokens per retrieval. Our [what is Mem0 guide](/articles/what-is-mem0-ai/) covers the current system.
 
@@ -145,6 +152,12 @@ Source: Table 11 of the paper (v3). Across all benchmarks the paper reports aver
 
 Read it with three caveats. The version is **0.1.118**, the paper's original algorithm, not the April 2026 single-pass extractor or the managed Platform. The benchmarks are document QA and personalization over text collections, not multi-session chat like LoCoMo, which is what Mem0 was built for. And the memory writer was a 4B model; MemoryTax above found the writer sets Mem0's ceiling. Memorilla itself needs training per benchmark and isn't something you can install today. Still, it is the second academic group in a month to find that Mem0's extraction step, run on a cheap model, does not beat straightforward retrieval. It echoes the paper's own finding that full context beat Mem0 on accuracy: the case for fact extraction is tokens and latency, and only holds if the extractor is good enough. Memory servers that keep more than one layer, like [Hindsight](https://github.com/vectorize-io/hindsight), which stores world facts and experiences alongside the consolidated observations built from them and lets recall return either, hedge against a single extraction pass losing the detail an answer needs.
 
+## Where Hindsight fits
+
+[Hindsight](https://github.com/vectorize-io/hindsight) is an MIT-licensed memory server. Its clearest lead over Mem0 is long history: on Mem0's own comparison page it scores 73.9 on BEAM at 1M tokens against Mem0's 64.1, and 64.1 against 48.6 at 10M. Its open-source release keeps the graph, temporal recall and consolidation that Mem0's SDK no longer has.
+
+The limits are real. On Mem0's measurement, Hindsight returns 23.9K to 43.6K tokens per retrieval, against under 7K for Mem0, and every write calls an LLM. In DolphinBench, a task benchmark made by Mem0's team, Mem0 leads with 70.67% accuracy against Hindsight's 69.50%, and Hindsight's median latency is slower. Neither the MemoryTax nor the Memorilla study tested Hindsight. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+
 ## What the paper still teaches
 
 Three ideas from the paper hold up regardless of the benchmark fight:
@@ -177,4 +190,16 @@ Yes, twice in October 2026. MemoryTax (Shanghai Jiao Tong University) ran Mem0 O
 ### How does Mem0 decide which memories to add, update or delete?
 
 In the 2025 paper's update phase, the system first retrieves the 10 most similar existing memories for each new candidate fact, using embeddings. It then gives the fact and those memories to the LLM, which picks one of four operations: ADD, UPDATE, DELETE or NOOP. Mem0's April 2026 release changed this flow, so check the FAQ above before you rely on the paper's version.
+
+### What is Mem0g?
+
+Mem0g is the graph variant in the 2025 Mem0 paper. It stores entities and relationships in a Neo4j graph and, when a new fact conflicts with an old one, marks the old relationship invalid instead of deleting it. On LoCoMo it scored 68.44% against 66.88% for plain Mem0, at about 3,600 memory tokens per query against 1,800.
+
+### What is the LoCoMo benchmark?
+
+LoCoMo is a set of 10 long conversations, each about 600 dialogue turns and 26,000 tokens, with about 200 questions per conversation (arXiv 2402.17753). The Mem0 paper dropped its adversarial category and judged answers with an LLM. In the paper's own run, passing the full conversation scored 72.90%, the highest of any method.
+
+### How does Mem0 retrieve memories?
+
+In the 2025 paper, the update step retrieves the 10 most similar stored memories for each new fact, by embedding search. The April 2026 SDK fuses semantic search, BM25 keyword and entity matching, but its migration guide says BM25 only boosts results that semantic search already found.
 

@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-1
 
 **Zep vs Mem0** is a choice between two ways of storing what an agent learns. **Zep** keeps a temporal knowledge graph where every fact has a validity window, so old facts are invalidated rather than lost. **Mem0** extracts short facts into a vector store with entity linking, and ranks them by semantic, keyword and entity match. Mem0 is open source; Zep is a managed service with Graphiti as its open-source core.
 
-Many teams weighing the two also look at **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT-licensed memory server that does time-aware graph recall like Zep but runs fully self-hosted like Mem0. On Mem0's own comparison page it leads Mem0 by 9.8 and 15.5 points on the long-history BEAM 1M and 10M tests. This page compares all three on memory model, open-source status, APIs, pricing and benchmarks, based on their docs, READMEs and pricing pages, checked on 12 October 2026.
+Many teams weighing the two also look at **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT-licensed memory server that does time-aware graph recall like Zep but runs fully self-hosted like Mem0. On Mem0's own comparison page it leads Mem0 by 9.8 and 15.5 points on the long-history BEAM 1M and 10M tests. This page compares all three on memory model, open-source status, APIs, pricing and benchmarks, based on their docs, READMEs and pricing pages, re-read on 5 December 2026.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -29,7 +29,7 @@ Mem0's design is described in [arXiv 2504.19413](https://arxiv.org/abs/2504.1941
 | Changed facts | Old fact gets an invalid date; history kept | New fact stored next to old one (ADD-only); retrieval ranks the current one | Observations are refined with new evidence, not overwritten |
 | Retrieval | Context Block, or graph search with RRF, MMR or cross-encoder reranking | Semantic + BM25 + entity, fused | Semantic + BM25 + graph + time range, fused, cross-encoder rerank |
 | Reasoning over memory | No | No | `reflect` returns a reasoned answer |
-| Graph in open source | Yes, via Graphiti (bring Neo4j, FalkorDB or Neptune) | No; removed in April 2026, now Platform-only | Yes, on PostgreSQL + pgvector; no graph DB to run |
+| Graph in open source | Yes, via Graphiti (bring Neo4j, FalkorDB or Neptune; or embedded Relate) | No; removed in April 2026, now Platform-only | Yes, on PostgreSQL + pgvector; no graph DB to run |
 | SDKs | Python, TypeScript, Go | Python, TypeScript, REST, CLI | Python, TypeScript, Go, REST, CLI |
 | Self-host the full product | Enterprise BYOC only | Yes, Docker server | Yes: Docker, pip, Helm or embedded |
 | Hosted pricing | Free 10,000 credits/mo; Flex $125/mo | Free (own LLM key after 30 days); Custom plans | Usage-based, free credits, no seat fee |
@@ -89,16 +89,16 @@ This is where the two diverge most.
 
 **Mem0** you can run yourself completely: the library, or the Docker server with Postgres and pgvector, a dashboard and API keys. You supply the LLM and embedder.
 
-**Zep** you can't, unless you buy Enterprise. Zep stopped maintaining **Community Edition** in April 2025; the code sits unsupported in the `legacy/` folder of getzep/zep. Bring Your Own Cloud deployment is an Enterprise feature on the [Zep pricing page](https://www.getzep.com/pricing). The open-source path is **Graphiti**: the same temporal graph engine, but you run Neo4j, FalkorDB or Neptune and build users, threads and context assembly yourself. Our [Zep Docker guide](/articles/zep-memory-docker/) covers what self-hosting looks like now.
+**Zep** you can't, unless you buy Enterprise. Zep has deprecated **Community Edition**; its [deprecation notice](https://help.getzep.com/ce-deprecation-notice) says to use Zep Cloud or Graphiti, and the getzep/zep README says the repo is "not Zep's product or service". The [Zep pricing page](https://www.getzep.com/pricing) lists Bring Your Own Cloud (deploy in your VPC) under Enterprise, with contact sales. The open-source path is **Graphiti**: the same temporal graph engine, but you run Neo4j, FalkorDB, Neptune or embedded Relate and build users, threads and context assembly yourself. Our [Zep Docker guide](/articles/zep-memory-docker/) covers what self-hosting looks like now.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 4 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom).
+Zep's prices below were re-read on getzep.com/pricing on 5 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page is dated 1 December 2026.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
-| Free | 10,000 credits/month | 10,000 adds and 1,000 retrievals/month | Open source free to self-host; Cloud starts with free credits |
-| Entry paid | Flex: $125/month, 50,000 credits | Free with your own LLM key: 50,000 adds and 10,000 retrievals; usage-based past that | Cloud: usage-based, no seat fee |
+| Free | 10,000 credits/month | First 30 days: 10,000 adds and 1,000 retrievals a month; then free with your own LLM key | Open source free to self-host; Cloud starts with free credits |
+| Entry paid | Flex: $125/month, 50,000 credits, then $25 per 10,000 | With your own LLM key: 50,000 adds and 10,000 retrievals a month; usage-based past that, with a monthly cap you set | Cloud: usage-based, no seat fee |
 | Next tier | Flex Plus: $375/month, 200,000 credits | Custom plans (sales-led), graph memory and Dream | No feature tiers; graph and temporal recall are in the MIT release |
 | Billing unit | 1 credit per 350 bytes ingested; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
 | Enterprise | Custom; BYOC, BYOK, SLA | Custom; on-prem, SSO, SLA | Self-host anywhere (Docker, Helm) |
@@ -111,9 +111,20 @@ The two companies have argued publicly over numbers.
 
 - Mem0's 2025 paper scored **Zep at 65.99%** on LoCoMo (LLM-as-judge), below **Mem0 at 66.88%** and **Mem0g at 68.44%**. It also measured Zep's graph at over 600,000 tokens per conversation.
 - Zep replied in May 2025 that Mem0 had set Zep up wrong: both speakers mapped to one user, timestamps pasted into message text instead of `created_at`, and searches run sequentially. Zep reported **75.14%** for itself in [its rebuttal](https://www.getzep.com/blog/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/).
-- Zep's own paper reports **94.8% on DMR** and up to **18.5% higher accuracy on LongMemEval** than baselines.
-- Mem0 now reports **92.5 on LoCoMo** and **94.4 on LongMemEval** for its April 2026 algorithm, measured on its managed platform.
+- Zep's own paper (arXiv 2501.13956) reports **94.8% on DMR** against 93.4% for MemGPT, and accuracy up to **18.5% higher on LongMemEval** than baselines.
+- Mem0 now reports **92.5 on LoCoMo** and **94.4 on LongMemEval** for its April 2026 algorithm, measured on its managed platform (its README; its migration guide gives 91.6 and 93.4).
 - Mem0's own [Mem0 vs Hindsight page](https://mem0.ai/compare/mem0-vs-hindsight) lists **Hindsight at 94.6 on LongMemEval** and 92 on LoCoMo, and ahead of Mem0 on BEAM: **73.9 vs 64.1 at 1M tokens** and **64.1 vs 48.6 at 10M**. The same page measures Hindsight returning 24K-44K tokens per retrieval against Mem0's under 7K. Hindsight's [benchmark site](https://benchmarks.hindsight.vectorize.io/) reports the same scores.
+
+Who ran each LoCoMo figure, as checked on 5 December 2026:
+
+| Figure | System | Who ran it | Source |
+|---|---|---|---|
+| 65.99% | Zep | Mem0's team, 2025 paper (LLM judge) | arXiv 2504.19413, Table 2 |
+| 75.14% ± 0.17 | Zep | Zep, after the dispute (May 2025, revised June 2026) | Zep blog post |
+| 68.44% | Mem0g | Mem0's team, 2025 paper | arXiv 2504.19413, Table 2 |
+| 92.5 | Mem0 | Mem0, on its managed platform, April 2026 algorithm | Mem0 README |
+| 92 | Hindsight | Stated on Mem0's comparison page, which does not say who ran it | mem0.ai/compare/mem0-vs-hindsight |
+| 74.0% | Letta (plain file tools) | Letta, GPT-4o-mini, 12 August 2025 | Letta blog |
 
 Every figure here is vendor-run, with different models, judges and settings. The [Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/) and LLM memory evaluation explain why these numbers don't line up.
 
@@ -128,7 +139,7 @@ It's the strongest pick when:
 - **The agent should learn, not just recall.** **Observations** merge related facts into evidence-backed beliefs that get refined as facts change, and **mental models** keep standing answers up to date in the background.
 - **You build coding agents or use a framework.** It ships plugins for Claude Code, Codex, Cursor and Copilot, an MCP server, and integrations for LangGraph, CrewAI and the OpenAI Agents SDK.
 
-The limits: it returns about 4x more context per retrieval than Mem0 by Mem0's measurement, so set `max_tokens` lower if prompt size matters. It doesn't store Zep-style validity windows on each fact. And its README says it "may be overkill" for simple n8n-style flows. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits: it returns about 4x more context per retrieval than Mem0 by Mem0's measurement, so set `max_tokens` lower if prompt size matters. It doesn't store Zep-style validity windows on each fact. In DolphinBench, a task benchmark made by Mem0's team, Mem0 scores 70.67% against Hindsight's 69.50%, and Hindsight's median latency is slower. And its README says it "may be overkill" for simple n8n-style flows. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 For GitHub stars and package downloads of Zep, Mem0 and seven other memory libraries, collected on the same day, see [Memory Library Statistics](/articles/memory-library-statistics/).
 

@@ -115,7 +115,7 @@ The five strategies above map onto real systems like this. "Decides" is who sett
 |---|---|---|---|---|
 | Profile (LangMem profile, Mastra working memory) | Every write | The extraction LLM rewrites the document | Overwritten, no history | [LangMem guide](https://langchain-ai.github.io/langmem/concepts/conceptual_guide/) |
 | LangMem collection, `enable_deletes=True` | Each extraction, against the `existing` memories you pass in | LLM emits `RemoveDoc` | Removed, if your code acts on the `RemoveDoc` | [LangMem extraction guide](https://langchain-ai.github.io/langmem/guides/extract_semantic_memories/) |
-| Mem0, as in the 2025 paper | Each new fact against its 10 most similar memories | LLM picks ADD, UPDATE, DELETE or NOOP | Extended or deleted | [Mem0 paper](/articles/mem0-building-production-ready-ai-agents/) |
+| Mem0, as in the 2025 paper | Each new fact against its 10 most similar memories | LLM picks ADD, UPDATE, DELETE or NOOP | Extended or deleted | [mem0 building production-ready ai agents](/articles/mem0-building-production-ready-ai-agents/) |
 | Mem0, since April 2026 | Never during extraction | Nobody: single-pass, ADD-only | Kept next to the new one; time-aware retrieval is meant to rank the current one; you call `update` or `delete` | [Mem0 README](https://github.com/mem0ai/mem0) |
 | CrewAI `Memory` (1.10+) | On save, when similarity is at or above 0.85, against up to 5 records | LLM picks keep, update, delete or insert_new | Merged or deleted | [CrewAI docs](https://docs.crewai.com/en/concepts/memory) |
 | Graphiti / Zep | On ingest, when a new edge contradicts an existing one | LLM-based resolver | Invalidated with a validity window, not deleted | [Graphiti README](https://github.com/getzep/graphiti) |
