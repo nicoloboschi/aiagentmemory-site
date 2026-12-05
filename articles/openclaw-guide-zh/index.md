@@ -2,7 +2,7 @@
 
 > 如何安装 OpenClaw、完成入门引导、打开控制界面并连接聊天应用，以及它的记忆存在哪里、Hindsight 插件如何工作。内容来自 OpenClaw README 和官方文档。
 
-Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-11-24 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **OpenClaw** 是一个开源 AI 助手，运行在你自己的电脑上，通过 Telegram、Discord、Slack、WhatsApp 等聊天应用和你交流。一个叫 Gateway 的进程负责运行会话、工具和聊天连接。它的记忆是 agent 工作区里的纯 Markdown 文件。如果需要几个月的历史记录，可以再接入 [Hindsight](https://github.com/vectorize-io/hindsight) 这样的外部记忆插件。
@@ -26,7 +26,7 @@ Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-11
 
 1. **macOS、Linux 或 WSL2：** `curl -fsSL https://openclaw.ai/install.sh | bash`
 2. **Windows PowerShell：** `iwr -useb https://openclaw.ai/install.ps1 | iex`
-3. **如果你自己管理 Node.js：** `npm install -g openclaw@latest`。README 要求 24.x 系列使用 Node 24.16.0 或更新版本，或者 26.1.0 或更新版本；为了安全修复，它推荐 24.22.1+ 或 26.12.1+。如果 npm 是 11.15 或更旧的版本，去掉较新 npm 版本使用的 `--allow-scripts=openclaw` 参数。
+3. **如果你自己管理 Node.js：** `npm install -g openclaw@latest --allow-scripts=openclaw`。README 要求 24.x 系列使用 Node 24.16.0 或更新版本，或者 26.1.0 或更新版本；为了安全修复，它推荐 24.22.1+ 或 26.12.1+。这个参数适用于 npm 12 或 npm 11.16 及更新版本；如果是 npm 11.15 或更旧的版本，请不要加它。
 4. **完成入门引导：** 安装脚本会自动启动它。通过包管理器安装后，运行 `openclaw onboard --install-daemon`。入门引导会检查模型访问、创建工作区并设置 Gateway。
 5. **检查并打开界面：** 运行 `openclaw gateway status`，然后运行 `openclaw dashboard`。在控制界面发一条消息，确认助手会回复。
 
@@ -42,7 +42,7 @@ Docker、Nix 和其他安装方式，请看[安装指南](https://docs.openclaw.
 
 ## OpenClaw 会通过网络发送什么？
 
-你的提示词会发送给你配置的模型提供商和聊天平台。默认情况下，OpenClaw 还会每天检查一次新版本。匿名使用统计默认关闭，需要你主动开启。设置 `update.checkOnStart: false` 可以同时关闭每日检查和统计。README 中有一个页面，列出了具体会发送的内容。
+你的提示词会发送给你配置的模型提供商和聊天平台。每日更新检查默认开启；更新服务会记录版本和平台信息，并根据请求推算大致位置。匿名功能统计需要你主动开启。没有标识符的安装数量和更新结果，在接收方表示支持时，可以在未开启统计的情况下发送。设置 `update.checkOnStart: false` 会停止 Gateway 的更新遥测和自动更新。以上是 README 的说法（2026 年 12 月 5 日核对）。
 
 ## OpenClaw 的记忆如何工作？
 
@@ -69,7 +69,7 @@ OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考�
 4. Agent 会获得 `hindsight_retain`、`hindsight_recall` 和 `hindsight_reflect`。从 v1.2.0（2026 年 11 月 3 日）起，它们的名称和参数与 Hermes 插件相同，所以同一个 bank 可以在两个 agent 之间迁移。
 5. 默认会跳过定时任务、心跳和子 agent 会话。如果你希望它们也使用记忆，请设置 `skipOperationalSessions: false`。
 
-**Hindsight 适合哪里：** OpenClaw 的文件记忆容易阅读，但搜索效果取决于嵌入设置。当 agent 运行几个月、笔记装不下时，Hindsight 会保存一个更大的存储，agent 需要时再去搜索。在长历史基准 BEAM 上，Hindsight 在 10M token 时得分 64.1，Mem0 为 48.6。这个对比是 Mem0 在它自己的网站上做的，所以请把它当作厂商自己跑出的结果。
+**Hindsight 适合哪里：** OpenClaw 的文件记忆容易阅读，但搜索效果取决于嵌入设置。当 agent 运行几个月、笔记装不下时，Hindsight 会保存一个更大的存储，agent 需要时再去搜索。在长历史基准 BEAM 上，Hindsight 报告的分数是：1M token 时 73.9（Mem0 为 64.1），10M token 时 64.1（Mem0 为 48.6）。这些对比来自 Mem0 自己的网站，所以请把它当作厂商自己跑出的结果。其他厂商在各自的设置下报告了更高的 BEAM 分数（Cognee 的 README，以及 past.dev 的 1M 测试），因此这并不表示 Hindsight 在 BEAM 的每个规模上都第一。
 
 **需要注意的限制：**
 - 每次保存都会调用一次 LLM，所以写入比文件笔记更贵。

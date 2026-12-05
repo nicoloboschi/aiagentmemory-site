@@ -1,15 +1,15 @@
 # Hermes Agent Install Guide (2026): Setup, Memory, Plugins
 
-> Install Hermes Agent with one curl command on Linux, macOS or WSL2, run hermes setup, then set up its built-in memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-03.
+> Install Hermes Agent with one curl command on Linux, macOS or WSL2, run hermes setup, connect a chat app, update it, and set up its built-in memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-05.
 
-Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Hermes Agent** is an open-source AI agent from Nous Research that runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
-This guide covers the install, first run, gateway, and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 3 December 2026. The latest release is v0.23.6 (2 December 2026). It removed the ByteRover and RetainDB memory providers.
+This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 5 December 2026. The latest stable release is v0.23.6 (2 December 2026). It removed the ByteRover and RetainDB memory providers. Canary builds from 4 December are test builds, not releases.
 
-**Hermes agent in short:** install it with the one-line script below, run `hermes setup`, and keep its built-in memory on. Add the Hindsight plugin only when you need a store the agent can search across many sessions.
+**Hermes agent in short:** install it with the one-line script below, run `hermes setup` (or `hermes setup --portal` for a single Nous Portal sign-in that covers a model and four tools), and keep its built-in memory on. Add the Hindsight plugin only when you need a store the agent can search across many sessions.
 
 | Fact | Value | Date | Source |
 |---|---|---|---|
@@ -36,10 +36,25 @@ Run one command. The installer sets up Python, Node.js and the other tools Herme
 1. **Linux, macOS or WSL2:** `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`
 2. **Native Windows:** run this in PowerShell: `iex (irm https://hermes-agent.nousresearch.com/install.ps1)`. It is the same script as `irm ... | iex`. Files go under `%LOCALAPPDATA%\hermes`. WSL2 installs use `~/.hermes`, as on Linux.
 3. **Android (Termux):** use the Termux guide and the APT package, not the desktop script.
-4. **Run the setup wizard:** `hermes setup` configures everything at once. To change only the model, run `hermes model`.
-5. **Start chatting:** run `hermes`. To use a chat app, run `hermes gateway setup`, then `hermes gateway start`, and message the bot.
+4. **Run the setup wizard:** `hermes setup` configures everything at once. To change only the model, run `hermes model`. The docs' faster path is `hermes setup --portal`, which uses one Nous Portal sign-in.
+5. **Start chatting:** run `hermes`. To use a chat app, see the next section.
 
 Useful commands after install: `hermes tools` (turn tools on and off), `hermes config set` and `hermes config get` (read and write single settings), and `hermes gateway` (start the messaging gateway).
+
+## How do you connect a chat app?
+
+The messaging gateway is one process that serves your chat apps. The steps below are from the Hermes messaging docs, read 5 December 2026:
+
+1. Run `hermes gateway setup` and choose the platforms (Telegram, Discord, Slack, WhatsApp and others).
+2. Run `hermes gateway install`. On Linux it installs a user service (add `--system` for a boot-time service on a server); on macOS it installs a launchd agent.
+3. Run `hermes gateway start`, then `hermes gateway status` to check it.
+4. Message the bot. An unknown sender gets a one-time pairing code. Approve it with `hermes pairing approve telegram <CODE>`. Without an approval, the gateway denies the user.
+
+Hermes Desktop can also drive a gateway on another machine. The docs say that needs the URL of a `hermes serve` backend you run on that machine.
+
+## How do you update Hermes Agent?
+
+In a source install, run `hermes update`. It moves to the latest release by default, and `hermes update --check` says whether a newer one exists. After an update, run `hermes gateway restart` once, so the running service picks up the new service file. Desktop and Store installs update through their own update control.
 
 ## Where does Hermes keep its state?
 
@@ -60,6 +75,8 @@ Hermes has two layers of built-in memory and one optional external layer.
 
 The character limits are real. When a write would go over the limit, the memory tool returns an error and the agent has to shorten an entry first. Memory does not compact itself. Hermes writes these files automatically, and the agent curates them as it works.
 
+The files load into the system prompt once, at the start of a session. A save made during a session is on disk at once, but it reaches the prompt only in the next session. The memory docs (5 December 2026) call this a frozen snapshot, kept so the model's prompt cache stays valid. With `memory.write_approval: true`, saves from outside the interactive CLI wait for `/memory approve all`.
+
 The docs also warn about one setup mistake: do not point two agent processes at the same Hermes home folder. Their memory writes will mix. Give a second agent its own profile, or use an external memory provider.
 
 For the details of the built-in files and how to tune them, see [Hermes Agent memory](/articles/hermes-agent-memory/).
@@ -79,6 +96,16 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
 6. Update the plugin later with `hermes plugins update hindsight`. Running the install command again does not update it.
 
 **Where Hindsight fits:** the built-in memory is small and always loaded, so it suits a few key facts. Hindsight keeps a larger store that the agent searches on demand, which suits long histories across many projects. The plugin's `recall_max_tokens` default is 4,096 tokens, so each recall adds prompt cost. Set a lower limit if you care about token use.
+
+**A test with Hermes as the agent (DolphinBench, arXiv 2609.24971, Table 2; Mem0's team ran it, so it is not independent).** Task completion over 600 tasks, Hermes with GPT-5.6-Luna:
+
+| Memory | Accuracy | Total cost | Median latency |
+|---|---|---|---|
+| Mem0 | 70.67% | $96.21 | 37.69 s |
+| Hindsight | 69.50% | $84.65 | 55.31 s |
+| Hermes built-in memory | 65.67% | $61.48 | 44.35 s |
+
+Hindsight beats Hermes's built-in memory and costs less than Mem0 in this test. It is also the slowest of the three. Mem0 leads on accuracy. With MiniMax M3 instead, Hindsight scored 41.00% against Mem0's 47.83% and the built-in memory's 26.50%.
 
 **Limits to know:**
 - Plugin 2.0.0 (26 November 2026) changed some defaults: cron runs no longer recall memory automatically, kanban workers no longer write to memory, and cloud mode needs an API key.
@@ -131,4 +158,16 @@ v0.23.6, released 2 December 2026. It removed the ByteRover and RetainDB memory 
 ### Does Hermes Agent work with Hindsight?
 
 Yes. Hermes has a Hindsight plugin, installed with hermes plugins install hindsight. It adds hindsight_retain, hindsight_recall and hindsight_reflect tools and can save and recall memories automatically. It needs a Hindsight cloud account or a Hindsight server you run yourself.
+
+### How do I connect Hermes Agent to Telegram or Discord?
+
+Run hermes gateway setup, then hermes gateway install (a user service on Linux, a launchd agent on macOS) and hermes gateway start. Unknown senders get a one-time pairing code, and you approve one with hermes pairing approve telegram <CODE>. Checked on the Hermes messaging docs, 5 December 2026.
+
+### How do I update Hermes Agent?
+
+In a source install, run hermes update. To follow the main branch instead of releases, use hermes update --set-channel main. After an update, run hermes gateway restart once so the running gateway picks up the new service file. Desktop and Store installs update through their own update control. Checked on the Hermes updating docs, 5 December 2026.
+
+### Why did Hermes Agent forget what I just told it?
+
+Its built-in memory is a frozen snapshot. A save is written to disk at once, but it appears in the system prompt only in a new session. If memory.write_approval is on, saves wait until you run /memory approve all. Checked on the Hermes memory docs, 5 December 2026.
 

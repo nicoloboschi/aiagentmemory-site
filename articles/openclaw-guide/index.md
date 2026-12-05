@@ -2,12 +2,12 @@
 
 > How to install OpenClaw, finish onboarding, open the Control UI and connect a chat app, plus where its memory lives and how the Hindsight plugin works. Sourced from the OpenClaw README and docs.
 
-Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
-This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 4 December 2026, with the latest release at v2026.12.2 (3 December 2026), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
+This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 5 December 2026, with the latest stable release at v2026.12.3 (5 December 2026), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
 
 ## What is OpenClaw?
 
@@ -26,7 +26,7 @@ The installer supports macOS, Linux, WSL2 and Windows. It sets up a supported No
 
 1. **macOS, Linux or WSL2:** `curl -fsSL https://openclaw.ai/install.sh | bash`
 2. **Windows PowerShell:** `iwr -useb https://openclaw.ai/install.ps1 | iex`
-3. **If you already manage Node.js:** `npm install -g openclaw@latest`. The README asks for Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer, and recommends 24.22.1+ or 26.12.1+ for security fixes. On npm 11.15 and older, leave out the `--allow-scripts=openclaw` flag that newer npm versions use.
+3. **If you already manage Node.js:** `npm install -g openclaw@latest --allow-scripts=openclaw`. The README asks for Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer, and recommends 24.22.1+ or 26.12.1+ for security fixes. The flag is for npm 12 or npm 11.16 and newer. On npm 11.15 and older, leave it out.
 4. **Finish onboarding:** the installer starts it. After a package install, run `openclaw onboard --install-daemon`. Onboarding checks model access, creates the workspace and sets up the Gateway.
 5. **Check and open the UI:** run `openclaw gateway status`, then `openclaw dashboard`. Send a message in the Control UI to confirm the assistant answers.
 
@@ -42,7 +42,7 @@ Tools run on the host machine for the main session unless you turn on sandboxing
 
 ## What does OpenClaw send over the network?
 
-Your prompts go to the model provider and chat platforms you configure. By default, OpenClaw also checks for a new version once a day. Anonymous usage statistics are opt-in. Setting `update.checkOnStart: false` turns off both the daily check and the statistics. The README links to a page that lists exactly what is sent. The main settings and their defaults are in the [OpenClaw config file reference](/articles/openclaw-config-reference/).
+Your prompts go to the model provider and chat platforms you configure. The daily update check is on by default. The update service records version and platform details, and it derives an approximate location from the request. Anonymous feature statistics are opt-in. Installation counts and update outcomes with no identifier can be sent without that opt-in, but only when the receiver says it accepts them. Setting `update.checkOnStart: false` stops the Gateway's update telemetry and its automatic updates. This is the README's wording, read 5 December 2026. The telemetry page lists exactly what is sent. The main settings and their defaults are in the [OpenClaw config file reference](/articles/openclaw-config-reference/).
 
 ## How does OpenClaw memory work?
 
@@ -69,11 +69,11 @@ Memory in these files is guidance for the model, not a hard rule. OpenClaw's doc
 4. The agent gets `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`. Since v1.2.0 (3 November 2026) these have the same names and parameters as the Hermes plugin, so one bank can move between the two agents.
 5. Cron, heartbeat and sub-agent sessions are skipped by default. Set `skipOperationalSessions: false` if you want them to use memory.
 
-**Where Hindsight fits:** OpenClaw's file memory is easy to read but search depends on the embedding setup. When an agent runs for months and the notes stop fitting, Hindsight keeps a larger store that the agent searches on demand. On the long-history BEAM benchmark, Hindsight scored 64.1 at 10M tokens against 48.6 for Mem0. Mem0 ran that comparison on its own site, so treat it as vendor-run.
+**Where Hindsight fits:** OpenClaw's file memory is easy to read but search depends on the embedding setup. When an agent runs for months and the notes stop fitting, Hindsight keeps a larger store that the agent searches on demand. On the long-history BEAM benchmark, Hindsight reports 73.9 at 1M tokens against 64.1 for Mem0, and 64.1 at 10M against 48.6. Those figures are from Mem0's own comparison page, and Hindsight's site gives the same numbers, so treat them as vendor-run. Other vendors report higher BEAM scores under their own settings (Cognee's README, and past.dev's 1M run), so this is not a claim that Hindsight leads BEAM.
 
 **Limits to know:**
 - Each save calls an LLM, so writes cost more than file notes.
-- Each recall adds context. Hindsight returns more per recall than Mem0 does by default, so set `max_tokens` lower if prompt cost matters.
+- Each recall adds context. Hindsight returns more per recall than Mem0 does by default: Mem0's comparison page measures 43.6K tokens at BEAM 1M against 6.7K for Mem0, so set `max_tokens` lower if prompt cost matters.
 - Saves that fail are held in memory, so a crash while the server is down loses them.
 - The OpenClaw plugin's delete tools only work with `allowKnowledgeDelete: true`.
 
@@ -87,7 +87,7 @@ For OpenClaw's stars and npm downloads next to eight other open-source personal 
 2. Pair only the chat senders you trust.
 3. Look at the files in `~/.openclaw/workspace` now and then. They are plain Markdown, so you can fix a wrong note by hand.
 4. Add Hindsight only when the file memory stops being enough. Test it on a copy of your notes first.
-5. Update OpenClaw and the Hindsight plugin on their own schedules. Check the release notes: the 2026.12.2 changelog (3 December 2026) changed how long chats are compacted, and memory behavior also changed in the 2026.10 and 2026.11 releases.
+5. Update OpenClaw and the Hindsight plugin on their own schedules. Check the release notes: the 2026.12.3 changelog (5 December 2026) changed memory search timing, the 2026.12.2 changelog (3 December 2026) changed how long chats are compacted, and memory behavior also changed in the 2026.10 and 2026.11 releases.
 
 FAQ, for quick reference:
 
@@ -104,7 +104,15 @@ On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. O
 
 ### What changed in the latest OpenClaw release for memory?
 
-OpenClaw v2026.12.2 (3 December 2026) lets a long chat keep going on a model with a small context window. When the history goes over the limit, it summarizes more of the older conversation and keeps the pending message. The changelog says recovery can still fail if the fixed prompt leaves too little room. Source: the v2026.12.2 changelog in the openclaw/openclaw repository.
+OpenClaw v2026.12.3 (5 December 2026) is the newest stable release. Its memory changes are small: searches over memory return what is already indexed instead of waiting on the indexing backlog, embedding requests honor their deadline, and plugin reloads no longer time out during memory maintenance. The release before it, v2026.12.2 (3 December), let a long chat keep going on a small-context model by summarizing more of the older conversation. Source: the changelogs in the openclaw/openclaw repository, read 5 December 2026.
+
+### Is OpenClaw safe to run?
+
+It ships with conservative defaults. On a regular host install the Gateway listens on loopback only. Most chat channels answer an unknown direct-message sender with a pairing code, and group access is allowlisted behind a mention. Container images bind to the network by default, so add auth first. Run openclaw security audit to check for drift. The security docs say one Gateway should serve one trust boundary: a single operator or a team that trusts each other, not strangers. Checked 5 December 2026.
+
+### Is OpenClaw free?
+
+The code is MIT-licensed. The README says OpenClaw has no paid tier, hosted service or token, and that state, memory and credentials stay on your hardware. Your prompts still go to the model provider and chat platforms you configure. Checked 5 December 2026.
 
 ### Where does OpenClaw keep its memory?
 
