@@ -2,7 +2,7 @@
 
 > How does memory work in AI? The model forgets, so the app saves notes, searches them and adds them to the prompt. ChatGPT, Claude, Gemini, Mem0, Letta and Hindsight compared step by step.
 
-Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor pages quoted below were re-read on 5 December 2026.
@@ -182,6 +182,10 @@ Not always. In an October 2026 paper (Bao et al.), plain search over the raw cha
 ### What apps keep long-term memory for AI?
 
 The consumer apps keep it as a setting. ChatGPT saves memories and can draw on past chats, Claude builds memory topics as you chat and searches past chats, and Gemini uses past chats under Personal context. If you build your own agent, you add a memory layer such as Mem0, Zep/Graphiti, Letta or Hindsight; the tools table in AI agent memory explained lists them with their licenses.
+
+### What are the parts of an AI memory system?
+
+The four steps of write, store, retrieve and inject each need a part. The extractor is a model call that decides what to save from a conversation, and it can drop details or record things never said. The store holds the memories, often a database with a vector or keyword index. The retriever searches the store for what matters to the current message. The injector puts those memories into the prompt. Some newer designs skip the model call at save time; LongMemOS (arXiv 2612.04831, one preprint, self-reported) is one.
 
 ### Does AI load things into memory on its own?
 

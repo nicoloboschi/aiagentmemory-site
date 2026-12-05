@@ -2,7 +2,7 @@
 
 > Yes, it is a real limit: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test on GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
 
-Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
@@ -192,6 +192,10 @@ Two ways: summarize or compact old turns, and keep long-lived facts outside the 
 ### Why does my coding agent say the context window is full after a few prompts?
 
 Because much of the window is used before you type. In Claude Code, the system prompt, CLAUDE.md, auto memory, MCP tool names and skill descriptions load first, and each file read or command output adds more. Run /compact to replace the history with a summary, or start a new session for a new task. To see what fills your window, use /context (Claude Code's docs, read 5 December 2026); the docs' token counts are examples.
+
+### How does a context window limit affect prompt design?
+
+Put the stable rules first, the key facts near the start or end of the prompt, and the question last. Keep each prompt short enough that the facts you need are not buried in the middle, where models miss them most. Test at a few lengths, for example 8K, 32K and 128K tokens, with the same question, and measure answer quality, not only whether the call fits. If a short prompt with retrieved passages matches the long one, keep the short one: it costs less on every call.
 
 ### What are the trade-offs between a long context window and retrieval?
 

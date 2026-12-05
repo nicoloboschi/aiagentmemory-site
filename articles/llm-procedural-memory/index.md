@@ -2,7 +2,7 @@
 
 > Procedural memory in AI agents and LLMs: weights, code, prompts and skill files, how Voyager, AWM, Memp and Claude's memory folder learn rules, and LangMem prompt optimization.
 
-Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
@@ -184,6 +184,10 @@ No. Both use progressive disclosure. Claude Code loads each skill's name and des
 ### Where do Claude Code and Codex keep skill files?
 
 Claude Code reads personal skills from ~/.claude/skills/ and project skills from .claude/skills/, each as a folder with a SKILL.md file; if the same name exists in both, the personal one runs. Codex scans .agents/skills in each folder from the working directory up to the repository root, plus $HOME/.agents/skills and /etc/codex/skills for admin skills. Both docs were read 5 December 2026.
+
+### What do the Wang et al. papers say about procedural memory?
+
+Two papers named after first author Wang are the best-known procedural memory systems for agents. Voyager (Wang et al., 2023, arXiv 2305.16291) keeps a growing library of working code as skills for its Minecraft agent. Agent Workflow Memory (Wang et al., ICML 2025, arXiv 2409.07429) turns past web-navigation runs into reusable workflows and puts them in the prompt. Both store how to act, not facts about the user. Sources: the arXiv links above.
 
 ### Why is writing procedural memory risky?
 

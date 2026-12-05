@@ -2,7 +2,7 @@
 
 > Agent workflow memory is an LLM agent reusing routines from its past runs. The AWM paper reports 35.5% vs 23.5% on WebArena with GPT-4 (authors' numbers), plus how it works, limits and code.
 
-Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. The best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt.
@@ -264,6 +264,10 @@ An LLM reads one or more past runs, finds the steps that repeat across them, and
 ### Is Agent Workflow Memory an ICML 2025 paper, and where is the code?
 
 Yes. Agent Workflow Memory by Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried and Graham Neubig is in the ICML 2025 proceedings (PMLR volume 267). The official code is github.com/zorazrw/agent-workflow-memory: Apache-2.0, research scripts for WebArena and Mind2Web, 489 GitHub stars on 5 December 2026 (GitHub API), last push 22 December 2025. It is research code, not a library.
+
+### Is the Agent Workflow Memory code still maintained?
+
+The official repo (zorazrw/agent-workflow-memory, Apache 2.0) is not archived, but its last push was 22 December 2025, so no push in almost a year. On 6 December 2026 the GitHub API showed 489 stars. It holds research scripts for WebArena and Mind2Web, not a package you install, so you would copy the pattern rather than depend on the code.
 
 ### How much does Agent Workflow Memory improve agents?
 

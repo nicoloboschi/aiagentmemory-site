@@ -2,7 +2,7 @@
 
 > AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 3 Dec 2026.
 
-Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
@@ -339,6 +339,10 @@ Make seven choices: scope (per user, agent or team, and refuse a call with no ID
 ### Is there a limit to long-term memory in AI?
 
 Storage is rarely the limit; a database can hold millions of memories. The practical limits are retrieval quality, how well the system handles changed or conflicting facts, extraction errors, and the token budget for memories in each prompt. Accuracy on long-term memory benchmarks still falls well short of perfect.
+
+### How do coding agents keep long-term memory across sessions?
+
+Mostly with files the agent reads at the start of each session, such as CLAUDE.md and Claude Code's auto memory (Claude Code memory docs, read 5 December 2026). Those files hold project rules, not every past session, and a long file costs context on every call. For session history, a memory server can keep what happened in past sessions and bring it back. Hindsight's Coding Agents package (version 0.9.0, 30 November 2026) does this for 22 CLI agents and brings memory back after a compaction. Its limit: storing facts takes LLM calls, so cost grows with how much you store.
 
 ### How should teams manage an AI agent's long-term memory and rule files over time?
 

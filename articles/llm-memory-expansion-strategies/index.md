@@ -2,7 +2,7 @@
 
 > Agents forget between calls by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
 
-Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
@@ -287,6 +287,10 @@ Agentic memory is another name for AI agent memory: a store outside the language
 ### What is the role of memory in an agentic AI system?
 
 Memory lets an agent carry facts, preferences and lessons across turns and sessions, so it doesn't restart from zero each time. It also keeps prompts small: instead of resending the full history, the agent retrieves only the few memories that matter for the current step.
+
+### What kinds of memory design can an AI agent use?
+
+Six families, and real systems often mix them. In-weights memory lives in the model's parameters but is costly to update. In-context memory is the prompt itself, which gets costlier and less accurate as it grows. External retrieval searches a vector or keyword index and puts matches back in the prompt (RAG, Mem0). OS-style tiered memory lets the model page data in and out with tools (MemGPT, Letta), at the cost of more model calls. Graph and temporal memory stores entities, relations and validity times (Graphiti, Zep, Hindsight), which answers 'what was true in March?'. Self-organizing memory keeps linked notes the model structures itself (A-MEM), a young approach with few production uses.
 
 ### What is the difference between agent memory and artifact storage?
 

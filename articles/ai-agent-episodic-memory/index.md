@@ -2,7 +2,7 @@
 
 > Episodic memory in AI agents stores past events with their time and context. Covers what an episode holds, Reflexion and Generative Agents, and a FAISS build.
 
-Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Episodic memory in AI agents** is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in. The agent's code saves episodes outside the model and retrieves the relevant ones into the prompt.
@@ -181,6 +181,10 @@ Episodic memory stores specific events tied to a time and context, such as 'on 3
 ### Does ChatGPT or Claude have episodic memory?
 
 Not inside the model. Both products add it around the model. OpenAI's ChatGPT Memory help page (read 5 December 2026) says memory can draw on past chats and saved memories, and that it 'does not retain every detail from every conversation.' Anthropic's Claude help page (read 5 December 2026) says Claude searches past chats on paid plans, as a tool call, and saves memory as separate topics while you chat. Neither help page describes a time and outcome field for each event, which is what this page recommends.
+
+### Is episodic memory just the chat history?
+
+Not quite. Chat history is the raw log of every message, in order, and it grows until it fills the context window. Episodic memory is a set of records of specific events, each with a time and context, that the agent can search and bring back. You can build episodic memory from chat history: write one record per event (what happened, when, and the outcome), and keep the raw log behind it for checks. Storing the raw log alone is not episodic memory, because the agent has to find the right event later.
 
 ### Which benchmarks test episodic memory in agents?
 

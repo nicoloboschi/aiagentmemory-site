@@ -2,7 +2,7 @@
 
 > Memory consolidation in AI agents merges duplicate memories, fixes conflicts and writes summaries, usually in the background. REM (arXiv 2610.27377) resolved 27.6% of coding tasks vs 24.9%, at 17% lower cost.
 
-Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session.
@@ -264,6 +264,10 @@ Pick one policy and write it down. Overwrite: the newest fact replaces the old o
 ### What is sleep-time compute?
 
 Sleep-time compute is work an agent does between user turns instead of while the user waits. Letta's paper (Lin et al., 2025, arXiv 2504.13171) uses it to process memory in the background. Its abstract reports about 5x less test-time compute for the same accuracy; checked 5 December 2026 on the arXiv abstract. Letta now calls this pass dreaming in Letta Code.
+
+### Is hierarchical memory consolidation used for LLM agents?
+
+Yes, and it is a tree, not a single summary. RAPTOR (Sarthi et al., arXiv 2401.18059) recursively embeds, clusters and summarizes chunks of text, building a tree with more abstract summaries at each level up. Retrieval then searches the whole tree, so a question can match a detail or a theme. The trade-off is the one in this page's table: each level is a summary, so detail is lost as you go up. Abstract checked 6 December 2026.
 
 ### Is there an exercise to practise memory consolidation?
 
