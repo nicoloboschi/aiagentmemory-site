@@ -1,6 +1,6 @@
 # AI Agent Long-Term Memory: How It Works, How to Build It
 
-> AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 3 Dec 2026.
+> AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 5 Dec 2026.
 
 Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
@@ -249,7 +249,7 @@ Writing your own store is a good way to learn, but extraction, conflict handling
 | LangMem | Tools or background manager | Works inside LangGraph's store | Best if you already use LangGraph |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | `retain`, `recall`, `reflect` | Extracted facts, entities and time data; semantic, keyword, graph and time search in parallel; observations that consolidate facts; `reflect` reasons over memories | MIT server (Docker, pip, Helm or embedded Postgres) or Hindsight Cloud; Python, TypeScript and Go clients; 25+ LLM providers including Ollama and LM Studio |
 
-Which one to pick depends on the agent. Mem0 is the lightest: one LLM pass per write and, by its own measurement, under 7K tokens per retrieval. Hindsight is the stronger pick for agents with long histories or agents that should learn from past runs: on the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0 (vendor-reported, from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight)), and every feature is in the open-source release. It also ships plugins for Claude Code, Codex, Cursor and Copilot. Its costs are more LLM calls on write and more tokens per retrieval, so set `max_tokens`. Details in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Which one to pick depends on the agent. Mem0 is the lightest: one LLM pass per write and, by its own measurement, under 7K tokens per retrieval. Hindsight is the stronger pick for agents with long histories or agents that should learn from past runs: on the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0 (vendor-reported, from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight)), and every feature is in the open-source release. Its Coding Agents package covers Claude Code, Codex, Cursor, Copilot and 18 other CLI agents, with one install command (the old per-agent Claude Code plugin is retired). Its costs are more LLM calls on write and more tokens per retrieval, so set `max_tokens`. Details in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 A Mem0 version of the automatic-injection loop is in the [pillar guide](/articles/ai-agent-memory-explained/).
 

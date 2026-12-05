@@ -114,7 +114,7 @@ The same loop, as four widely used tools build it, per their own docs:
 |---|---|---|---|---|
 | Write | `add`: an LLM extracts facts and entities, skips duplicates | Episodes become graph nodes and edges, added incrementally | The agent edits its own memory files with file tools | `retain`: an LLM extracts facts, time, entities and links |
 | Store | SQL (facts), vector store, entity store | Knowledge graph with a valid time on each fact | Git-backed memory files (MemFS) | PostgreSQL + pgvector |
-| Retrieve | `search`: semantic, keyword, entity and time signals | Hybrid search over graph edges | Files at the memory root load every turn; the agent searches the rest with file tools | Meaning, keyword, graph and time search in parallel, then rerank |
+| Retrieve | `search`: semantic, keyword (BM25) and entity signals, scored together | Hybrid search over graph edges | Files at the memory root load every turn; the agent searches the rest with file tools | Meaning, keyword, graph and time search in parallel, then rerank |
 | Inject | Your app decides which returned memories go in the prompt | Your app (or Zep's context block) | Root memory files go into the system prompt every turn | Your app, or Hindsight's plugins and LLM wrapper |
 | Update | Each add runs a context lookup, then ADD-only: the new fact sits beside the old one, and retrieval ranks current facts first | Old fact is invalidated, not deleted, so history stays queryable | The agent edits its files | Related facts merge into observations that get refined |
 
@@ -186,6 +186,10 @@ The consumer apps keep it as a setting. ChatGPT saves memories and can draw on p
 ### What are the parts of an AI memory system?
 
 The four steps of write, store, retrieve and inject each need a part. The extractor is a model call that decides what to save from a conversation, and it can drop details or record things never said. The store holds the memories, often a database with a vector or keyword index. The retriever searches the store for what matters to the current message. The injector puts those memories into the prompt. Some newer designs skip the model call at save time; LongMemOS (arXiv 2612.04831, one preprint, self-reported) is one.
+
+### Who decides what gets saved, the model or the app?
+
+Either. In Mem0 and Hindsight an extractor model reads each exchange and picks the facts to keep; Mem0's add call makes one LLM call per write, and Hindsight's retain uses an LLM to pull out facts, dates and entities. In Letta the agent itself decides: it edits its memory files with file tools, and its MemFS docs describe the memory as a git repo the agent edits. The extractor route costs a model call per write; the agent-edits route depends on the agent making good choices about what to keep.
 
 ### Does AI load things into memory on its own?
 

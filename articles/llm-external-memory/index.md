@@ -66,6 +66,14 @@ The common split comes from cognitive psychology. The [CoALA paper](https://arxi
 
 **Procedural memory** stores how to act. For most agents this is the system prompt and a set of skills or rules. Some systems let the agent rewrite its own instructions after feedback; LangMem, for example, includes prompt optimization for this. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). One research form of it, learned routines from past web runs, is [agent workflow memory](/articles/agent-workflow-memory/).
 
+The real systems use their own names for these parts. The table maps three of them, using only what each system's docs say (opened 6 December 2026). The mapping to our four types is ours.
+
+| System | Working memory | Past events | Facts | How to act |
+|---|---|---|---|---|
+| [LangGraph](https://docs.langchain.com/oss/python/langgraph/memory) | Short-term memory: message history within one session | "Experiences": past agent actions | "Facts about a user", saved under a namespace | "Agent system prompt", which the agent can refine with reflection |
+| [Letta](https://docs.letta.com/concepts/memfs) | The context window; files at the memory root load into the system prompt every turn | Not named; folders with their own index stay out of context until needed | `human.md` and `persona.md`, loaded every turn | A `skills/` folder, one `SKILL.md` per skill |
+| [Mem0](https://docs.mem0.ai/core-concepts/how-it-works) | Not a session buffer: by default it stores extracted memories, not a transcript | Not named as a type; memories are scoped by `user_id`, `agent_id` or `run_id` | Extracted facts, scoped by user | Not named |
+
 These categories overlap in practice. One stored item can be both an episode and a source of facts. The full taxonomy, with more examples, is in [types of AI agent memory](/articles/ai-agents-memory-types/), and the cross-session side is covered in [AI agent long-term memory](/articles/ai-agent-long-term-memory/).
 
 ## How agent memory systems store information
@@ -110,13 +118,13 @@ Many systems mix both. Letta Code's "dreaming" uses background subagents to revi
 | Relational / profile | Structured fields or tables per user | Fast lookups of known attributes | Open-ended questions | Memobase, Supermemory profiles, Memori |
 | Files | Markdown or text files the agent reads and edits | Human-readable, versionable | Search at scale | Letta Code MemFS (git-backed), Basic Memory |
 
-Most production systems are hybrids. Hindsight stores memories as entities, relationships and time series with sparse and dense vectors, on PostgreSQL with pgvector. Cognee keeps relational, vector and graph stores side by side (SQLite, LanceDB and LadybugDB by default). For the trade-offs of each store, see [vector databases for LLM memory](/articles/vector-database-for-llm-memory/) and [knowledge graphs for AI memory](/articles/ai-memory-knowledge-graph/).
+Most production systems are hybrids. Hindsight stores facts, entities, relationships and time data on PostgreSQL with pgvector (or an embedded Postgres, `pg0`, with no separate server). Cognee keeps relational, vector and graph stores side by side (SQLite, LanceDB and LadybugDB by default). For the trade-offs of each store, see [vector databases for LLM memory](/articles/vector-database-for-llm-memory/) and [knowledge graphs for AI memory](/articles/ai-memory-knowledge-graph/).
 
 ### Consolidation and forgetting
 
 A memory store that only grows gets noisy. Systems handle this in different ways:
 
-- **Update in place:** older Mem0 versions used an LLM to choose ADD, UPDATE or DELETE for each fact. Mem0's April 2026 algorithm switched to "ADD-only extraction" where "nothing is overwritten."
+- **Update in place:** older Mem0 versions used an LLM to choose ADD, UPDATE or DELETE for each fact. Mem0's new algorithm is "single-pass ADD-only (one LLM call, no UPDATE/DELETE)"; when information changes, "the new fact is stored alongside the old one" and retrieval ranks the current facts first (Mem0 v3 migration guide, read 6 Dec 2026).
 - **Invalidate, don't delete:** Graphiti marks old facts as superseded with a validity window, so you can still query past states.
 - **Consolidate into beliefs:** Hindsight merges related facts into observations that keep their supporting evidence and are refined when new evidence arrives.
 - **Expire:** Supermemory says it forgets temporary facts ("I have an exam tomorrow") once the date passes.
@@ -146,7 +154,7 @@ Hindsight runs all four in parallel, merges results with reciprocal rank fusion,
 
 ## The main agent memory tools in 2026
 
-The table below lists the most used memory systems, checked against each project's GitHub README and docs on 8 October 2026. The licenses were checked again through the GitHub API on 3 December 2026 and matched. Features change often, so check the repo before you commit.
+The table below lists the most used memory systems. Licenses and star counts were checked through the GitHub API on 6 December 2026. The other columns come from each project's README as read on 8 October 2026, so they may lag. Features change often, so check the repo before you commit.
 
 | Tool | What it is | License | Storage approach | Self-host | Hosted |
 |---|---|---|---|---|---|
@@ -161,13 +169,13 @@ The table below lists the most used memory systems, checked against each project
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,091 GitHub stars (GitHub API, 5 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature.
+- **Mem0** has 70,098 GitHub stars (GitHub API, 6 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature.
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
-- **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`; the older Letta V1 API server is archived.
+- **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`. The older `letta-ai/letta` repo is not archived (GitHub API, 6 Dec 2026), but its last push was 18 Oct 2026.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key.
 - **LangMem** is the natural choice if you already run LangGraph.
 - **Supermemory** bundles memory with RAG, file processing and connectors (Google Drive, Notion, Gmail).
-- **Hindsight** (built by Vectorize) is aimed at agents that should learn from experience: it consolidates facts into observations and mental models, and its `reflect` operation reasons over stored memories. On the long-history BEAM tests it reports 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6 (vendor-run), ships every feature in the MIT server, and has native plugins for Claude Code, Codex, Cursor and Copilot among 60+ integrations. The costs: each write calls an LLM, it returns more context per retrieval than Mem0 unless you lower `max_tokens`, and its README says it "may be overkill" for simple n8n-style workflows.
+- **Hindsight** (built by Vectorize) is aimed at agents that should learn from experience: it consolidates facts into observations and mental models, and its `reflect` operation reasons over stored memories. On the long-history BEAM tests it reports 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6 (vendor-run), ships every feature in the MIT server, and one Coding Agents package covers 22 CLI agents, Claude Code, Codex, Cursor and Copilot among them, on top of 60+ integrations. Other vendors self-report higher BEAM scores under their own settings, so the BEAM figures are not a ranking. The costs: each write calls an LLM, it returns more context per retrieval than Mem0 unless you lower `max_tokens`, and its README says it "may be overkill" for simple n8n-style workflows.
 
 Numbers and quotes re-read on 5 December 2026:
 
@@ -295,6 +303,10 @@ Six families, and real systems often mix them. In-weights memory lives in the mo
 ### What is the difference between agent memory and artifact storage?
 
 Agent memory keeps what the agent learned about the user and its past work, in pieces it searches and updates before later model calls. Artifact storage keeps the files an agent produces, such as reports, code and PDFs, as they were made. Memory is searched and rewritten; artifacts are kept whole. Hindsight's knowledge banks (v1.3.0, 24 November 2026) store documents exactly as written, with no LLM reading them at ingest, and one reflect call can read a knowledge bank and a memory bank together. The limit: a knowledge bank does not learn about people or connect chats; that is the memory bank's job.
+
+### Which AI agent memory tool should I start with?
+
+It depends on the job, so no single tool wins. If you already build with LangGraph, LangMem is the natural fit. Mem0's open-source library (Apache-2.0) is the lightest option, with one LLM call per write. For long histories and agents that should learn from past runs, Hindsight (MIT server) reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, against Mem0's 64.1 and 48.6 on Mem0's own comparison page (vendor-run). Its costs: an LLM call on each write, and more tokens per retrieval. Test the shortlist on your own questions first; the verdict by use case is in best AI agent memory.
 
 ### How do you compare ways of adding memory to a support agent?
 
