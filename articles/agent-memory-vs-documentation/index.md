@@ -23,7 +23,7 @@ Its answer is [Operator Memory](https://github.com/aerovato/operator-memory) (BS
 
 ## What is agent memory?
 
-**Agent memory** is a store that an agent writes to and reads from automatically across sessions. It captures episodes (what happened, when, in what order), facts extracted from those episodes, and in some systems consolidated beliefs built from repeated evidence. The agent decides what to keep; retrieval happens at query time, not by a human opening a file. See [how AI memory works](/articles/how-ai-memory-works/) for the mechanics.
+**Agent memory** is a store that an agent writes to and reads from automatically across sessions. It captures episodes (what happened, when, in what order), facts extracted from those episodes, and in some systems consolidated beliefs built from repeated evidence. The agent decides what to keep; retrieval happens at query time, not by a human opening a file. See [how does memory work in AI](/articles/how-ai-memory-works/) for the mechanics.
 
 Documentation, by contrast, is written once and read deliberately. A human owns it, a human reviews it in a pull request, and it is only as current as the last person who touched it.
 

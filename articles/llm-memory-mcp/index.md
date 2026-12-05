@@ -13,7 +13,7 @@ This page explains how memory over MCP works, walks through the official server,
 
 **An MCP memory server is a process that speaks the Model Context Protocol and exposes memory as tools: write a fact, search memories, delete an entry. The model decides when to call them. Because MCP is a shared standard, one memory server can serve every MCP-capable assistant on a machine or team.**
 
-MCP tools are "model-controlled," per the [spec](https://modelcontextprotocol.io/specification/2026-07-28/server/tools): the model discovers and calls them based on the conversation. That's the key behavior difference from memory that an app injects automatically. With MCP, memory works only if the model chooses to save and search, which is why most memory servers ship a suggested system prompt. The two patterns are compared in [how AI memory works](/articles/how-ai-memory-works/).
+MCP tools are "model-controlled," per the [spec](https://modelcontextprotocol.io/specification/2026-07-28/server/tools): the model discovers and calls them based on the conversation. That's the key behavior difference from memory that an app injects automatically. With MCP, memory works only if the model chooses to save and search, which is why most memory servers ship a suggested system prompt. The two patterns are compared in [how does memory work in AI](/articles/how-ai-memory-works/).
 
 For GitHub stars and monthly downloads of MCP servers and SDKs, see [MCP server statistics](/articles/mcp-server-statistics/).
 

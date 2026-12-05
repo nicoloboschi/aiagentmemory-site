@@ -112,7 +112,7 @@ So with defaults, a busy week of chats can take several passes to show up in mem
 - **14-day retention** for memory extension resources, up from 7 days, before pruning ([PR #54033](https://github.com/openai/codex/pull/54033)).
 - **Parallel memory reads.** Since 0.163.0, memory listing, reading and searching run in parallel with other read-only tools such as skill reads and conversation-history search ([PR #52245](https://github.com/openai/codex/pull/52245)).
 
-The extract-then-consolidate design is the same pattern described in [memory consolidation for AI agents](/articles/memory-consolidation-ai-agents/), run locally on your own rate limit.
+The extract-then-consolidate design is the same pattern described in [memory consolidation AI agents](/articles/memory-consolidation-ai-agents/), run locally on your own rate limit.
 
 ## Limits of Codex's built-in memory
 

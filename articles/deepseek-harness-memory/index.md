@@ -26,7 +26,7 @@ The [architecture doc](https://github.com/deepseek-ai/deepseek-harness/blob/mast
 
 When the conversation grows, the built-in `dsh-compaction-basic` plugin steps in. Per DeepSeek's design notes, it runs automatically once the context passes 80% of the window, replaces older history with a summary and keeps the most recent part verbatim. If the model still rejects a request as too long, it tries one more compaction before giving up.
 
-That keeps a long session running, but it is lossy. A decision made early in a long task survives only as a line in a summary, and it's gone entirely when you open a new session. The trade-offs are the same ones covered in [memory consolidation for AI agents](/articles/memory-consolidation-ai-agents/).
+That keeps a long session running, but it is lossy. A decision made early in a long task survives only as a line in a summary, and it's gone entirely when you open a new session. The trade-offs are the same ones covered in [memory consolidation AI agents](/articles/memory-consolidation-ai-agents/).
 
 DeepSeek's docs don't describe a project instructions file that dsh loads for you, the way Codex loads AGENTS.md or Claude Code loads CLAUDE.md. The `AGENTS.md` in the dsh repo is for people building dsh itself. If you need standing rules, put them in your model instructions or use a memory plugin that injects them.
 

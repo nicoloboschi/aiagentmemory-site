@@ -54,22 +54,22 @@ If step three fails, the answer might include peanuts. Nothing in the model "for
 
 ## How ChatGPT, Claude and Gemini do it
 
-The three biggest consumer apps all use the write, store, retrieve, inject loop, with different choices at each step. This reflects each vendor's help pages as of October 2026.
+The three biggest consumer apps all use the write, store, retrieve, inject loop, with different choices at each step. Settings paths reflect each vendor's help pages as of October 2026. The quoted sentences in the sections below were re-read on 5 December 2026.
 
 | | ChatGPT | Claude | Gemini |
 |---|---|---|---|
 | What gets written | Saved memories, plus past chats | Individual memory topics, saved as you chat | Past chats (with Keep Activity on) |
-| How it's retrieved | Saved memories applied every response; chat history drawn on when relevant | Memory topics; past chats searched with RAG, shown as tool calls | Past chats used to personalize replies |
+| How it's retrieved | Saved memories, kept apart from chats; past chats drawn on, but not every detail is kept | Memory topics; past chats searched with RAG, shown as tool calls | Past chats used to personalize replies |
 | Where you see it | Settings > Personalization | Settings > Memory > Topics | Gemini Apps Activity |
 | Skip for one chat | Temporary Chat | Incognito chat, or memory off in the "+" menu | Delete the chat afterward |
 
 ### ChatGPT
 
-ChatGPT has two settings. **Reference saved memories** covers details you asked it to remember; these apply to every response until you remove them. **Reference chat history** lets it draw on past conversations, but OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) says it doesn't keep every detail, and suggests saved memories for anything that must always be used. Saved memories are stored apart from chats, so deleting a chat doesn't delete a memory made from it. To see and clean up what it holds, see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
+ChatGPT has two settings. **Reference saved memories** covers details it stores as memories. **Reference chat history** lets it draw on past conversations. OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) says: "Memory does not retain every detail from every conversation." It also says "Saved memories are stored separately from chat history" and "Deleting the original chat does not automatically delete a separate saved memory" (re-read 5 December 2026). To see and clean up what it holds, see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
 
 ### Claude
 
-Claude saves memory as "a set of individual topics as you chat, rather than summarizing conversations after they end," per [Anthropic's help article](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context). Its chat search uses retrieval-augmented generation, and those searches "will appear as tool calls during your conversations." Each project has its own memory space. By default Claude skips sensitive topics like health and politics, and never saves items such as government ID numbers.
+Claude saves memory as "a set of individual topics as you chat, rather than summarizing conversations after they end," per [Anthropic's help article](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context). Its chat search uses retrieval-augmented generation, and those searches "will appear as tool calls during your conversations." Each project has its own memory space. By default Claude does not store topics related to personal or sensitive subject matter. Some things are never saved even if you ask, including government ID numbers, criminal history, financial account numbers and immigration status (re-read 5 December 2026).
 
 ### Gemini
 
@@ -112,13 +112,13 @@ The same loop, as four widely used tools build it, per their own docs:
 
 | Step | [Mem0](/articles/what-is-mem0-ai/) | [Zep / Graphiti](/articles/what-is-zep-memory/) | [Letta](/articles/letta-ai-guide/) | [Hindsight](/articles/ai-memory-hindsight/) |
 |---|---|---|---|---|
-| Write | `add`: an LLM extracts facts and entities, skips duplicates | Episodes become graph nodes and edges, added incrementally | The agent edits its own memory with built-in tools | `retain`: an LLM extracts facts, time, entities and links |
-| Store | SQL (facts), vector store, entity store | Knowledge graph with a valid time on each fact | Memory blocks/files, message history, vector archive | PostgreSQL + pgvector |
-| Retrieve | `search`: meaning, keyword, entity and time signals | Hybrid search over graph edges | Pinned blocks always loaded; history and archive searched by the agent | Meaning, keyword, graph and time search in parallel, then rerank |
-| Inject | Your app picks which results go in the prompt | Your app (or Zep's context block) | Letta builds the prompt itself | Your app, or Hindsight's plugins and LLM wrapper |
-| Update | Context lookup before each write | Old fact gets an "invalid at" time, not deleted | The agent rewrites the block | Related facts merge into observations that get refined |
+| Write | `add`: an LLM extracts facts and entities, skips duplicates | Episodes become graph nodes and edges, added incrementally | The agent edits its own memory files with file tools | `retain`: an LLM extracts facts, time, entities and links |
+| Store | SQL (facts), vector store, entity store | Knowledge graph with a valid time on each fact | Git-backed memory files (MemFS) | PostgreSQL + pgvector |
+| Retrieve | `search`: semantic, keyword, entity and time signals | Hybrid search over graph edges | Files at the memory root load every turn; the agent searches the rest with file tools | Meaning, keyword, graph and time search in parallel, then rerank |
+| Inject | Your app decides which returned memories go in the prompt | Your app (or Zep's context block) | Root memory files go into the system prompt every turn | Your app, or Hindsight's plugins and LLM wrapper |
+| Update | Each add runs a context lookup, then ADD-only: the new fact sits beside the old one, and retrieval ranks current facts first | Old fact is invalidated, not deleted, so history stays queryable | The agent edits its files | Related facts merge into observations that get refined |
 
-Sources: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) ("Your app decides which returned memories to include in the prompt"), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [memory docs](https://docs.letta.com/), Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight) or the agent itself (Letta).
+Sources, re-read 5 December 2026: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) and its [v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [MemFS docs](https://docs.letta.com/concepts/memfs), and Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight) or the agent itself (Letta).
 
 Cloud platforms now ship the same parts as a managed service. [Azure AI Foundry memory](/articles/azure-ai-foundry-long-term-memory/) is in public preview; Microsoft says you pay for the chat and embedding models the store uses, and its pages list no separate memory meter (Microsoft Learn, read 2026-11-29).
 
@@ -143,7 +143,7 @@ The model-level side (weights, context window, the KV cache) is explained in [ho
 | Mem0 | 64.20 | 66.40 |
 | Whole history in the prompt | 80.60 | 65.60 |
 
-Accuracy %, from the paper's main table. The reason, per the authors: extraction throws away some of the evidence a question needs. Two limits: these test histories are short enough to fit in a large context window, and scores don't carry across papers (Mem0 reports 94.4 on LongMemEval with its current platform). Where extraction and smarter retrieval pay off is long histories: on BEAM 10M (10 million tokens), Mem0's own comparison page shows Hindsight at 64.1 and Mem0 at 48.6, both vendor-run numbers. The practical rule: keep the raw messages next to whatever you extract. More in [RAG vs agent memory](/articles/rag-vs-agent-memory/).
+Accuracy %, from the paper's main table (numbers re-read in the paper's HTML on 5 December 2026). The reason, per the authors: extraction throws away some of the evidence a question needs. Two limits: these test histories are short enough to fit in a large context window, and scores don't carry across papers (Mem0 reports 94.4 on LongMemEval with its current platform). Where extraction and smarter retrieval pay off is long histories: on BEAM 10M (10 million tokens), Mem0's own comparison page shows Hindsight at 64.1 and Mem0 at 48.6, both vendor-run numbers. The practical rule: keep the raw messages next to whatever you extract. More in [RAG vs agent memory](/articles/rag-vs-agent-memory/).
 
 ## Why AI memory still fails
 
@@ -178,4 +178,12 @@ No. ChatGPT keeps saved memories you or it chose to store, and it can draw on pa
 ### Is a memory system better than searching old chats?
 
 Not always. In an October 2026 paper (Bao et al.), plain search over the raw chat history beat 12 memory systems on LoCoMo and LongMemEval, by 0.13 to 5.53 points, because extracting facts drops some evidence. Those histories are short; memory systems make their case on much longer ones. Keep the raw messages next to whatever you extract.
+
+### What apps keep long-term memory for AI?
+
+The consumer apps keep it as a setting. ChatGPT saves memories and can draw on past chats, Claude builds memory topics as you chat and searches past chats, and Gemini uses past chats under Personal context. If you build your own agent, you add a memory layer such as Mem0, Zep/Graphiti, Letta or Hindsight; the tools table in AI agent memory explained lists them with their licenses.
+
+### Does AI load things into memory on its own?
+
+No. The model reads only the text it is sent for one request. The app saves notes outside the model and chooses which ones go into that text, so the app does the loading, not the model.
 

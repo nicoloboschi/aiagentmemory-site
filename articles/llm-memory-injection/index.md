@@ -13,7 +13,7 @@ This page explains how memory injection works, the main published attacks, and t
 
 **AI memory injection is the act of writing attacker-controlled content into the memory an agent reads back later: a vector store, a memory file, a user profile or a knowledge graph. The agent then treats that content as its own trusted knowledge and acts on it in future tasks, often long after the original attack.**
 
-The danger comes from how memory works. An agent saves facts outside the model and puts them back into the prompt on later turns, as described in [AI agent memory explained](/articles/ai-agent-memory-explained/). Anything that gets written there gets replayed. If the write path accepts content from a web page, an email, a tool result or another user, an attacker can use it.
+The danger comes from how memory works. An agent saves facts outside the model and puts them back into the prompt on later turns, as described in [AI agent memory](/articles/ai-agent-memory-explained/). Anything that gets written there gets replayed. If the write path accepts content from a web page, an email, a tool result or another user, an attacker can use it.
 
 ## How memory poisoning attacks work
 

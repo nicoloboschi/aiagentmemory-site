@@ -2,7 +2,7 @@
 
 > Agents forget between calls by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
 
-Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
@@ -56,7 +56,7 @@ The common split comes from cognitive psychology. The [CoALA paper](https://arxi
 
 ### Episodic memory
 
-**Episodic memory** stores what happened: specific interactions and events, with when and in what context. It answers questions like "what did we decide in the last call?" or "has this error happened before?" LangGraph's docs note that for agents, episodic memory often takes the form of past examples of how a task was done. See [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/).
+**Episodic memory** stores what happened: specific interactions and events, with when and in what context. It answers questions like "what did we decide in the last call?" or "has this error happened before?" LangGraph's docs say that "for AI agents, episodic memory is often used to help an agent remember how to accomplish a task" (checked 5 December 2026). See [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/).
 
 ### Semantic memory
 
@@ -161,13 +161,23 @@ The table below lists the most used memory systems, checked against each project
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,030 GitHub stars (4 Dec 2026, up from 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature.
+- **Mem0** has 70,091 GitHub stars (GitHub API, 5 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature.
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`; the older Letta V1 API server is archived.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key.
 - **LangMem** is the natural choice if you already run LangGraph.
 - **Supermemory** bundles memory with RAG, file processing and connectors (Google Drive, Notion, Gmail).
 - **Hindsight** (built by Vectorize) is aimed at agents that should learn from experience: it consolidates facts into observations and mental models, and its `reflect` operation reasons over stored memories. On the long-history BEAM tests it reports 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6 (vendor-run), ships every feature in the MIT server, and has native plugins for Claude Code, Codex, Cursor and Copilot among 60+ integrations. The costs: each write calls an LLM, it returns more context per retrieval than Mem0 unless you lower `max_tokens`, and its README says it "may be overkill" for simple n8n-style workflows.
+
+Numbers and quotes re-read on 5 December 2026:
+
+| Claim | Value | Where it was read |
+|---|---|---|
+| Mem0 GitHub stars | 70,091; license Apache-2.0 | [GitHub API](https://api.github.com/repos/mem0ai/mem0), 5 Dec 2026 |
+| LangGraph short-term memory | "tracks the ongoing conversation by maintaining message history within a session" | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) |
+| Mem0 v3 extraction | "Single-pass ADD-only (one LLM call, no UPDATE/DELETE)" | [Mem0 v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) |
+| Plain search over raw chat, LoCoMo / LongMemEval-S, GPT-4.1-mini | 93.70 / 87.53 (Mem0: 64.20 / 66.40) | [Bao et al., arXiv 2610.30755](https://arxiv.org/html/2610.30755), main table |
+| Raw-RAG vs strongest memory system | ahead by 0.13 to 5.53 points; first in six of seven settings | [arXiv 2610.30755 abstract](https://arxiv.org/abs/2610.30755) |
 
 Head-to-head pages: [Mem0 vs Letta](/articles/mem0-vs-letta/), [Mem0 vs Cognee](/articles/mem0-vs-cognee/), [Zep vs Mem0](/articles/zep-memory-vs-mem0/). For the full fact table see the [LLM memory comparison](/articles/llm-memory-comparison/), for advice by use case see [how to pick the best AI memory framework](/articles/best-ai-memory-framework/), and for repos and licenses see [open-source memory systems compared](/articles/open-source-memory-systems-compared/).
 
@@ -277,4 +287,12 @@ Agentic memory is another name for AI agent memory: a store outside the language
 ### What is the role of memory in an agentic AI system?
 
 Memory lets an agent carry facts, preferences and lessons across turns and sessions, so it doesn't restart from zero each time. It also keeps prompts small: instead of resending the full history, the agent retrieves only the few memories that matter for the current step.
+
+### What is the difference between agent memory and artifact storage?
+
+Agent memory keeps what the agent learned about the user and its past work, in pieces it searches and updates before later model calls. Artifact storage keeps the files an agent produces, such as reports, code and PDFs, as they were made. Memory is searched and rewritten; artifacts are kept whole. Hindsight's knowledge banks (v1.3.0, 24 November 2026) store documents exactly as written, with no LLM reading them at ingest, and one reflect call can read a knowledge bank and a memory bank together. The limit: a knowledge bank does not learn about people or connect chats; that is the memory bank's job.
+
+### How do you compare ways of adding memory to a support agent?
+
+Test the options on your own conversations before you pick one: the whole history in the prompt, search over the raw messages, and an extracted memory store. Score each with questions that need an old fact, and include a changed fact. Vectorize's own support-agent test (Nextcloud manuals plus 260 chats, one run per setup) scored 85% for memory plus a linked knowledge bank, 75% for all in memory and 71% for all in documents. That is a vendor-run result, so run your own test before you trust it.
 

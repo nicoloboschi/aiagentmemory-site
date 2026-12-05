@@ -18,7 +18,7 @@ Compare two ways of storing "Dana moved from Acme to Globex in May":
 - **Vector memory** stores the sentence as an embedding. A later search for "where does Dana work" may return it, or may return an older "Dana works at Acme" message that's just as similar.
 - **Graph memory** stores `Dana -WORKS_AT-> Globex` (valid from May) and marks `Dana -WORKS_AT-> Acme` as ended. The answer is a lookup, and the history is kept.
 
-That's the core appeal. Graphs give memory structure: who is related to what, and since when. For where this fits among other memory types, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
+That's the core appeal. Graphs give memory structure: who is related to what, and since when. For where this fits among other memory types, see [AI agent memory](/articles/ai-agent-memory-explained/).
 
 ## How knowledge graph memory is built
 

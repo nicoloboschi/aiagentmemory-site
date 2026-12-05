@@ -17,7 +17,7 @@ The README frames the goal as agents that "learn over time," not only agents tha
 
 The design is described in the paper [Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects](https://arxiv.org/abs/2512.12818) (Latimer et al., December 2025). The paper names two parts: **TEMPR** (Temporal Entity Memory Priming Retrieval), which handles retain and recall, and **CARA** (Coherent Adaptive Reasoning Agents), which handles reflect.
 
-For where this fits among memory types in general, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
+For where this fits among memory types in general, see [AI agent memory](/articles/ai-agent-memory-explained/).
 
 ## Where Hindsight is the strongest choice
 

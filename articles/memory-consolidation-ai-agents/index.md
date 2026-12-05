@@ -47,7 +47,7 @@ Published systems use six main patterns. Most production systems combine two or 
 
 ### Reflection
 
-Generative Agents introduced **reflection**: periodically asking the model what it can conclude from recent memories. The paper's recipe is specific:
+Generative Agents introduced **reflection**: periodically asking the model what it can conclude from recent memories. The paper's recipe is specific (re-read in the paper's HTML on 5 December 2026; the paper says the 150 is "in our implementation"):
 
 1. Trigger when the sum of importance scores of recent events passes **150**. Its agents reflected "roughly two or three times a day."
 2. Feed the **100 most recent** memories and ask for the "3 most salient high-level questions."
@@ -80,12 +80,25 @@ Graphiti, the engine inside Zep, keeps every fact with two timelines: when it wa
 Running consolidation inside a user's turn adds latency. Most current systems move it to the background:
 
 - **Letta** calls this **sleep-time compute** ([Lin et al., 2025](https://arxiv.org/abs/2504.13171)), now branded "dreaming" in Letta Code. Background subagents "review recent conversations, consolidate useful lessons, and update memory." The paper reports about 5x less test-time compute for the same accuracy on its stateful math benchmarks. Details are in the [Letta guide](/articles/letta-ai-guide/).
-- **LangMem** ships a "background memory manager that automatically extracts, consolidates, and updates agent knowledge." The default prompt of its `create_memory_store_manager` tells the model to "Consolidate and compress redundant memories." Deletes are off by default (`enable_deletes=False`).
-- **Hindsight** ([GitHub](https://github.com/vectorize-io/hindsight), [paper](https://arxiv.org/abs/2512.12818)) runs background consolidation as facts are retained, turning related facts into **observations**, which its README calls "deduplicated beliefs the bank has built up over time." Each observation keeps its supporting quotes and a proof count, and is "refined rather than overwritten" when new evidence arrives. On top of that, **mental models** are standing answers you define, kept up to date in the background, so reading one is a database read with no retrieval or LLM call. Raw facts stay, and recall searches them alongside observations. All of it ships in the MIT open-source server. The cost is on the write side: both retain and consolidation call an LLM.
+- **LangMem** ships a "background memory manager that automatically extracts, consolidates, and updates agent knowledge." The default prompt of its `create_memory_store_manager` tells the model to "Consolidate and compress redundant memories." Deletes are off by default (`enable_deletes=False`). Both are in the LangMem source file (`src/langmem/knowledge/extraction.py`, checked 5 December 2026); the README shows neither.
+- **Hindsight** ([GitHub](https://github.com/vectorize-io/hindsight), [paper](https://arxiv.org/abs/2512.12818)) runs background consolidation as facts are retained, turning related facts into **observations**, which its README calls "deduplicated beliefs the bank has built up over time." Each observation keeps its supporting quotes and a proof count, and is "refined rather than overwritten" when new evidence arrives. On top of that, **mental models** are standing answers you define, kept up to date in the background, so reading one is a database read with no retrieval or LLM call. Raw facts stay, and recall searches them alongside observations. All of it ships in the MIT open-source server. The cost is on the write side: both retain and consolidation call an LLM. Its docs say no more about timing than "in the background," so don't plan around a schedule it doesn't document.
 
 Hindsight v1.2.2 (19 November 2026) added an experimental **Observation Tree**: the bank's observations written out as a folder of markdown files, one file per topic with an `index.md` in each folder. Topics are grouped by the entities they mention, with no LLM call, and the same bank always gives the same paths, so an agent can `ls` and `grep` what the bank knows. The endpoint and file layout may still change ([Hindsight v1.2.2](https://hindsight.vectorize.io/blog/2026/11/19/version-1-2-2), Vectorize blog).
 - **MemoryOS** promotes mid-term memory segments into long-term persona memory when a "heat" score passes 5. The MemoryOS paper covers the details.
 - **Anthropic** calls its offline pass **dreaming**. In Claude Managed Agents, a *dream* is an asynchronous job that reads a memory store plus 1 to 100 past session transcripts and writes a reorganized copy to a new store, with duplicates merged and contradicted entries replaced by the latest value; the input store is never modified ([Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview, November 2026). Anthropic's [research post](https://www.anthropic.com/research/components-of-agent-memory) of November 6, 2026 reports that a wiki built by dreaming over 128 sessions on a 420M-token corpus took Claude from 13% to 48% of graded criteria, and that a dream caught a wrong map note that had made Claude fall off the same ledge three times in Pokémon Red. Details and limits in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
+
+## Numbers re-read on 5 December 2026
+
+| Claim | Value | Where it was read |
+|---|---|---|
+| Generative Agents reflection trigger | importance sum passes 150 ("in our implementation") | [arXiv 2304.03442, HTML](https://arxiv.org/html/2304.03442) |
+| Sleep-time compute | about 5x less test-time compute for the same accuracy (authors' abstract) | [arXiv 2504.13171](https://arxiv.org/abs/2504.13171) |
+| REM, SWE-ContextBench Lite | 27.6% vs 24.9% resolved, at 17% lower cost | [arXiv 2610.27377](https://arxiv.org/abs/2610.27377) |
+| MemoryBank forgetting | R = e^(-t/S); strength S goes up by 1 on each recall, t resets to 0 | [arXiv 2305.10250, section 2.3](https://arxiv.org/html/2305.10250v3) |
+| MemGPT memory pressure | warning at about 70% of the window, flush at 100% | [arXiv 2310.08560, section 2.2](https://arxiv.org/html/2310.08560v2) |
+| Mem0 v3 extraction | "Single-pass ADD-only (one LLM call, no UPDATE/DELETE)" | [Mem0 v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) |
+| Claude dreams | input store never modified; output goes to a new store; research preview | [Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams) |
+| LangMem | default prompt says "Consolidate and compress redundant memories"; `enable_deletes=False` | [LangMem source](https://github.com/langchain-ai/langmem/blob/main/src/langmem/knowledge/extraction.py) |
 
 ## New consolidation research (October 2026)
 
@@ -239,4 +252,20 @@ Consolidation merges many records into fewer, better memories; forgetting lowers
 ### Does memory consolidation actually improve agents?
 
 Often, but test it. REM (arXiv 2610.27377) reports 27.6% vs 24.9% resolved coding tasks at 17% lower cost when runs are consolidated into small structured documents. A controlled study of driving agents (arXiv 2610.27714) found a consolidated rulebook's lead disappeared on fresh data and was matched by a 15-token caution instruction. Compare against no memory and a short fixed prompt.
+
+### What are the self-reflection patterns for autonomous agents?
+
+Four patterns come up most. Reflection writes higher-level memories from recent raw ones and links each to the records behind it (Generative Agents, 2023). Hierarchical summaries roll conversations into daily and then global summaries (MemoryBank, 2023). Extract and reconcile compares each new fact with stored ones and adds, updates or deletes (the Mem0 paper's ADD, UPDATE, DELETE and NOOP). Sleep-time passes run the same work between user turns (Letta). Pick the pattern that fits your data: events, facts, or lessons from tasks.
+
+### How should an agent handle conflicting memories?
+
+Pick one policy and write it down. Overwrite: the newest fact replaces the old one, as Mem0's pre-v3 UPDATE and DELETE did. Keep both and rank the current one first: Mem0 v3 stores each new fact beside the old one, and retrieval ranks current information first. Invalidate: Graphiti marks the old fact as no longer valid and deletes nothing, so you can still ask what was true in March. Test a changed fact before you ship.
+
+### What is sleep-time compute?
+
+Sleep-time compute is work an agent does between user turns instead of while the user waits. Letta's paper (Lin et al., 2025, arXiv 2504.13171) uses it to process memory in the background. Its abstract reports about 5x less test-time compute for the same accuracy; checked 5 December 2026 on the arXiv abstract. Letta now calls this pass dreaming in Letta Code.
+
+### Is there an exercise to practise memory consolidation?
+
+This page has no graded exercises and no answer key. A simple self-check: write 10 facts about a made-up user, change 3 of them in a later session, then ask the agent 10 questions that need the newest version of each fact, and score the answers by hand. The knowledge-update questions in LongMemEval (Wu et al., ICLR 2025) follow the same idea.
 
