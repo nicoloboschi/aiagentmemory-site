@@ -2,10 +2,10 @@
 
 > AI agent memory comes in four types: working, episodic, semantic and procedural (the CoALA split). The page also covers parametric vs external memory and how LangGraph, Letta and Mastra name them.
 
-Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-05 · aiagentmemory.org
 
 
-The **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it.
+The **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it. LangGraph's memory overview, re-read on 5 December 2026, still splits long-term memory into semantic, episodic and procedural.
 
 That four-way split is not the only useful one. You can also sort memory by where it lives (model weights, the prompt, or an external store) and by scope (one thread or many). This page covers all three views and shows how real frameworks name their memory types. For the bigger picture of how memory systems store and retrieve data, see the pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -121,7 +121,7 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Checked against each project's docs on 8 October 2026:
+Every framework uses its own words. Dates in the table: LangGraph re-read 5 December 2026, Letta 4 December 2026; Mastra, Hindsight and Mem0 were last read on 8 October 2026 and not re-read since:
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
@@ -140,6 +140,8 @@ In CoALA terms, it's a working-memory compression scheme that produces something
 Hindsight's **observations** solve a related problem differently. Instead of replacing the message log, it keeps the raw facts and consolidates them in the background into beliefs with supporting quotes and a proof count, refined as new evidence arrives. It costs an LLM call per write, but the original evidence stays searchable. Details in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
 Hindsight also has **knowledge banks** (v1.3.0, 24 November 2026). They hold documents such as PDFs as written and search them by meaning and keyword, with no LLM reading them at ingest. They are not a memory type: a knowledge bank does not learn about people, so the agent's own memories stay in a memory bank. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+
+**Where Hindsight fits.** Hindsight keeps the kinds apart: world facts (semantic), experiences (episodic), and observations and mental models (consolidated semantic knowledge). Its sourced strength on long histories is BEAM 10M: 64.1 against Mem0's 48.6, on Mem0's own comparison page (vendor-run numbers, not independent). The limit: retain and consolidation both call an LLM, so storing a memory costs more than appending it to a list.
 
 ## How to choose which memory types your agent needs
 
@@ -169,4 +171,20 @@ Episodic, semantic and procedural. Episodic memory stores what happened, semanti
 ### What is observational memory in AI?
 
 Observational Memory is a feature of the Mastra framework. Two background agents, an Observer and a Reflector, watch the conversation and keep a dense log of observations that replaces raw message history as it grows. In CoALA terms it is a way of compressing working memory into episodic and semantic notes.
+
+### What is working memory in an AI agent?
+
+Working memory is what the agent holds for the current decision: the current messages, the plan and the latest tool outputs. It is the only memory the model reads directly on each call. CoALA defines it as information kept for the current decision cycle. LangGraph calls its thread-level version short-term memory.
+
+### How do you store each type of agent memory?
+
+Working memory lives in agent state and the prompt. Episodic memory is a log of events, searched by similarity. Semantic memory is facts, kept as a profile document, small records or a graph. Procedural memory is the system prompt, tool code and skill files, kept under version control. LangGraph stores long-term memories in a store, grouped by namespace, for example one per user.
+
+### Can episodic memory turn into semantic memory?
+
+Yes. In Generative Agents (Park et al., 2023) the agent stores raw events as episodic memories, periodically reflects on them, and saves the conclusions as higher-level memories that work like semantic facts. CoALA describes the same loop: experience (episodic) leads to new facts (semantic).
+
+### How do you categorize AI agent memory?
+
+Three common ways: by kind (CoALA: working, episodic, semantic, procedural), by where it lives (model weights, the prompt or an external store), and by scope (short-term per thread, long-term across threads). One memory can fall in all three: a user's diet is semantic memory, and once it is saved outside the thread it counts as long-term.
 

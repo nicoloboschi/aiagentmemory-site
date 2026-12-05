@@ -15,7 +15,7 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 
 **Semantic memory in an AI agent is a long-term store of facts and concepts, detached from when they were learned: user attributes and preferences, domain knowledge, and relationships between entities. The agent writes facts into it from conversations or documents and retrieves them to ground its responses.**
 
-In psychology, semantic memory is general knowledge, distinct from episodic memory of specific events. The CoALA framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)) carries the term over to agents: semantic memory "stores an agent's knowledge about the world and itself." For the full set of memory types and how they differ, see [AI agent memory types](/articles/ai-agents-memory-types/).
+In psychology, semantic memory is general knowledge, distinct from episodic memory of specific events. The CoALA framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)) carries the term over to agents: semantic memory "stores an agent's knowledge about the world and itself." For the full set of memory types and how they differ, see [types of AI agent memory](/articles/ai-agents-memory-types/).
 
 ### Semantic memory is not semantic search
 

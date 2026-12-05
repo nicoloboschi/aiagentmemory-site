@@ -106,7 +106,7 @@ The limits matter too. Hindsight returns more context per retrieval than Mem0 by
 - **Pick Hindsight** for long conversation histories, reasoning over memory, coding-agent plugins, or a fully open server on PostgreSQL. It still runs on Oracle AI Database if that's your standard.
 - **Pick Mem0** for a lean per-user memory API with low tokens per retrieval and published SOC 2 and HIPAA.
 
-For the wider field, see [open-source memory systems compared](/articles/open-source-memory-systems-compared/) and [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
+For the wider field, see [open source agent memory on GitHub](/articles/open-source-memory-systems-compared/) and [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
 
 
 ## FAQ
