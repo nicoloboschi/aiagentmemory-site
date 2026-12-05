@@ -2,7 +2,7 @@
 
 > Install Hermes Agent with one curl command on Linux, macOS or WSL2, run hermes setup, connect a chat app, update it, and set up its built-in memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-05.
 
-Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Hermes Agent** is an open-source AI agent from Nous Research that runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight).
@@ -146,6 +146,10 @@ FAQ, for quick reference:
 ### How do I install Hermes Agent?
 
 On Linux, macOS or WSL2, run curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash. On native Windows, run `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` in PowerShell. Then run hermes setup for the full setup wizard, or hermes model to pick a provider.
+
+### Which Windows install should I use for Hermes Agent?
+
+On Windows 11 22H2 or later, the Windows Desktop Bundle (Microsoft Store or an appinstaller MSIX package) is an option. On Windows 10, or Windows 11 before 22H2, use the install.ps1 source script or WSL2. The script puts files under %LOCALAPPDATA%\hermes, and it takes -HermesHome and -InstallDir if you want other paths. Source: Hermes Agent installation docs, read 6 December 2026.
 
 ### Where does Hermes Agent store its memory?
 
