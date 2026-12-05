@@ -179,8 +179,7 @@ ECC (Everything Claude Code, 294,084 GitHub stars on 1 November 2026) is a bigge
 
 Where it leads, by the numbers:
 
-- **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform. Those figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and all are vendor-run. Months of coding sessions are this kind of history.
-- **Fewer corrections, measured on Claude Code.** On sdebench (61 real repository tasks, 3 runs each, from the Hindsight Coding Agents page, read 2026-11-29), Claude Code's corrections per task fell from 0.85 to 0.36, and cost per task from $0.445 to $0.338. The solve rate did not move: 60 to 61 of 61 tasks either way. Vectorize published this on its own page, so it is not independent, and the tasks are ones a good agent can already do.
+- **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform. Those figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and all are vendor-run. Other vendors report higher BEAM scores under their own settings (Cognee's README self-reports 0.79 at 100K on a 0-1 scale, so it is not comparable to the 0-100 figures), so this is not a ranking. Months of coding sessions are this kind of history.
 - **Everything open source.** Graph and temporal recall, observations, mental models and `reflect` are all in the MIT server, with no paid tier needed.
 - **No extra API key.** It works with 25+ LLM providers, local Ollama included, or your existing Claude subscription.
 - **Shared memory.** It runs as a server (Docker, pip or Hindsight Cloud), so several machines and agents can use the same memory bank, which built-in auto memory can't do.

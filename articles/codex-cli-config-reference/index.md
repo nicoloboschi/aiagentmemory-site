@@ -2,7 +2,7 @@
 
 > Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, November 2026.
 
-Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
@@ -43,6 +43,11 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `web_search` | `disabled`, `cached`, `indexed`, `live` | Default `cached`. Full-access sandboxes default to `live`. |
 | `model_reasoning_effort` | `low` to `ultra`, depending on model | Levels depend on the model and client. |
 | `project_doc_max_bytes` | number | Largest `AGENTS.md` read into project instructions. |
+| `model_auto_compact_token_limit` | number | Token count that triggers automatic history compaction. Unset uses the model's own default. |
+| `sandbox_workspace_write.writable_roots` | array of strings | Extra folders the agent may write to when `sandbox_mode` is `workspace-write`. |
+| `oss_provider` | `lmstudio` or `ollama` | Local provider used by `--oss`. Unset, Codex asks. |
+| `analytics.enabled` | true or false | `false` turns off the built-in metrics exporter for this machine or profile. |
+| `check_for_update_on_startup` | true or false | Checks for updates at start. Set `false` only when updates are managed centrally. |
 | `notify` | array of strings | Command run for notifications; it gets a JSON payload. |
 | `features.memories` | true or false | Turns on Codex memories. Off by default. |
 | `memories.use_memories` | true or false | When false, old memories are not injected into new sessions. Default true. |
@@ -65,7 +70,7 @@ Codex memories are on a separate switch. `features.memories` must be true first.
 - `memories.disable_on_external_context`: false. When true, threads with MCP calls or web search stay out of memory. The older name `memories.no_memories_if_mcp_or_web_search` still works as an alias.
 - `memories.dual_write`: only matters with v1 selected. Set it to true to write both stores while still reading v1. With v2 selected, Codex writes only v2.
 
-Checked against OpenAI's config reference on 4 December 2026.
+Checked against OpenAI's config reference on 4 December 2026, and again on 5 December: the defaults above still match.
 
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
 
