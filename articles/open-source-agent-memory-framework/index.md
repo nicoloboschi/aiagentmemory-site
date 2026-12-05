@@ -186,6 +186,10 @@ A memory bank is an isolated store of memories for one user, agent or project. T
 
 Yes. Honcho is free to self-host under AGPL-3.0. If you change it and offer it as a network service, the license requires you to publish your changes, which some legal teams treat differently from MIT or Apache. Its stack is Postgres with pgvector, and it ships with auth off, so put it behind your own access control.
 
+### Mem0 or Honcho: which is easier to self-host?
+
+Both run on Postgres with pgvector. Mem0 is Apache-2.0 and its open-source server defaults to Postgres with pgvector storage. Honcho is AGPL-3.0, its stack is Postgres with pgvector, and it ships with auth off, so you add your own access control before exposing it. For a plain per-user memory API with a permissive license, Mem0 needs less work; for peer-centric modelling, Honcho is the one to run behind a gateway.
+
 ### Is Mem0 open source, and can I self-host it?
 
 Yes. The mem0ai/mem0 repo is Apache-2.0 (GitHub API, checked 5 December 2026). Its default vector store is Postgres with pgvector, and its default embedding model is OpenAI's text-embedding-3-small (Mem0 open-source overview, checked 5 December 2026). Mem0 says graph memory was removed from the open-source SDK in v3, so graph features need its paid platform.
