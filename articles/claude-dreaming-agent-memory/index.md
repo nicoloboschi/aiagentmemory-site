@@ -56,7 +56,7 @@ The research post reports six experiments. The table collects the numbers; the s
 | Learning loop, CL-Bench 1.0 | Fresh session per question, shared memory directory; after each answer the model is told the correct one | Sonnet 4.6 left scattered untested guesses; Opus 5 was the first to write validated rules with their evidence and trap warnings; Opus 5.5 and Sonnet 5.5 did the same |
 | Salience, Pokémon Red (~10,000 steps) | Memory folder the model reads and writes while playing | Sonnet 3.7: 413 files in 225 folders, 1 badge. Fable 5: nine files in two folders plus `global.md`, 4 badges. Opus 5.5 beat the game with a small folder |
 | Steering rules, CL-Bench | One fixed rule per run vs plain "a memory folder is available" | "Record only failures" cost Opus 5 and Opus 4.7 much of memory's boost; telling Sonnet 4.6 to read memory and test its theories nearly doubled its score |
-| Dream correction, Pokémon Red | Dream run on a folder holding a wrong PokéCenter location | The dream caught and rewrote the note; the uncorrected run fell off the same ledge three times and never reached Cerulean City |
+| Dream correction, Pokémon Red | Dream run on a folder holding a wrong PokéCenter location | The dream caught and rewrote the note; the uncorrected run dropped back onto an earlier route three times and never reached Cerulean City |
 | Wiki, internal corpus | ~350,000 files, ~420M tokens; 25 questions; 2 to 128 dreaming sessions | Wiki alone: 13% to 48% of graded criteria. Search plus wiki: 54% to 61%, vs 53% for search alone, saving ~20,000 tokens per question |
 | Wiki, Harvey LAB merger questions | 24 questions, more than half needing several documents | 87% with the wiki vs 73% with search alone on the cross-document items; on one other LAB task the wiki grew larger than the documents and gave no gain |
 
@@ -133,5 +133,5 @@ You create a dream with an input memory store and up to 100 past sessions, optio
 
 ### Does dreaming actually improve agent memory?
 
-In Anthropic's own tests, yes, with limits. A wiki built by dreaming over 128 sessions on a 420M-token corpus took Claude from 13% to 48% of graded criteria with the wiki alone, and search plus wiki reached 61% against 53% for search alone. A dream also caught a wrong map note that had made Claude fall off the same ledge three times. But on one legal-brief task the wiki grew larger than the source documents and gave no gain over search.
+In Anthropic's own tests, yes, with limits. A wiki built by dreaming over 128 sessions on a 420M-token corpus took Claude from 13% to 48% of graded criteria with the wiki alone, and search plus wiki reached 61% against 53% for search alone. A dream also caught a wrong map note; in the run with the uncorrected note, Claude dropped back onto an earlier route three times. But on one legal-brief task the wiki grew larger than the source documents and gave no gain over search.
 

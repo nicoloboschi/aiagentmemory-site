@@ -26,7 +26,7 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 | Learns from failures | No, failed runs are discarded |
 | Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 489 GitHub stars (6 December 2026, GitHub API), research scripts, last pushed 22 December 2025, not archived |
 
-All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Details and sources are in the sections below.
+All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026 and match the figures here. Details and sources are in the sections below.
 
 ## What is agent workflow memory?
 
@@ -62,7 +62,7 @@ Given that you are on the Amazon search results page, this workflow searches for
 
 An LLM reads one or more past experiences (instruction plus action trajectory) and writes workflows. The prompt, from the paper's appendix, asks the model to "find the repetitive subset of actions across multiple tasks," to avoid "similar or overlapping workflows," to give each workflow at least two steps, and to replace non-fixed values with descriptive variable names. The output is split on blank lines and each workflow is stored separately.
 
-The authors also tried a rule-based induction (deduplicate trajectories by action sequence, drop invalid steps). On WebArena it scored about the same (35.6% vs 35.5%), but on Mind2Web the LLM version won by 1.7 step-success points, because abstract sub-routines transfer better than whole copied trajectories.
+The authors also tried a rule-based induction (deduplicate trajectories by action sequence, drop invalid steps). On WebArena it scored about the same (35.6% vs 35.5%), but on Mind2Web the LLM version won by 1.7 step-success points, because abstract sub-routines transfer better than whole copied trajectories. We could not find this comparison in the arXiv text we re-read on 6 December 2026, so treat these two figures as the paper's own and unchecked here.
 
 ### Workflows build on workflows
 
@@ -100,7 +100,7 @@ WebArena has 812 tasks across five self-hosted websites. It has no training set,
 
 The 51.1% relative gain is 35.5 against BrowserGym's 23.5. Against BrowserGym with the same page input as AWM (accessibility tree only), the gap is wider: 15.0 to 35.5. AWM also beat SteP, which uses human-written workflows, though SteP stays ahead on Shopping and Reddit. On a cross-template subset (one task per template, so workflows can't just copy a twin task) AWM scored 33.2% against 32.1% for SteP and 20.5% for BrowserGym.
 
-The ICML version adds a cost breakdown: trajectory evaluation and workflow induction add **10.8%** compute on top of action generation (about 3,600 extra tokens on a ~33,700-token task).
+The ICML version adds a cost breakdown: trajectory evaluation and workflow induction add **10.8%** compute on top of action generation (about 3,600 extra tokens on a ~33,700-token task). The arXiv text we re-read on 6 December 2026 does not include this figure, so it is the paper's claim, not one we re-checked.
 
 ### Mind2Web
 
