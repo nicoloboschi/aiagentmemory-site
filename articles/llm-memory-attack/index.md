@@ -174,7 +174,7 @@ Some agents and memory systems now ship controls for this, per their docs:
 | **Hermes Agent** | Scans memory entries for injection, credential exfiltration, SSH backdoors and invisible Unicode; optional write approval |
 | **OpenClaw** | Excludes untrusted candidates from promotion into `MEMORY.md`; dreaming output goes to a review file |
 | **Codex** | `memories.disable_on_external_context` keeps chats that used MCP or web search out of memory |
-| **GitHub Copilot Memory** | Repository facts cite code and are checked against the current branch before use; memories containing secrets or recognized model-control tokens are rejected at write time; anything not upvoted for 90 days expires |
+| **[github copilot memory](/articles/github-copilot-memory/)** | Repository facts cite code and are checked against the current branch before use; memories containing secrets or recognized model-control tokens are rejected at write time; anything not upvoted for 90 days expires |
 | **Claude Code** | Asks for approval before loading CLAUDE.md imports from outside the repo |
 | **Hindsight** | Opt-in, per-bank Memory Defense scans every retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage (aimed at data leaks, not injected instructions); banks are strictly isolated |
 

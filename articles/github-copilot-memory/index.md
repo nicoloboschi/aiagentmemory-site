@@ -2,12 +2,12 @@
 
 > How GitHub Copilot Memory works after its October 2026 GA: repository facts, user preferences, voting and the 90-day expiry, the eight surfaces including VS Code, Copilot dreaming, bulk import, and how to manage or replace it.
 
-Source: https://aiagentmemory.org/articles/github-copilot-memory/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/github-copilot-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Copilot Memory** is GitHub's automatic memory for Copilot's agentic features. It saves two things as Copilot works: **repository facts** (conventions, architecture decisions, build commands) and **user preferences**. Each fact stores citations to the code that supports it, Copilot revalidates those citations before using the fact, votes on whether it still holds, and anything that goes 90 days without an upvote expires.
 
-It became **generally available on paid Copilot plans on 28 October 2026**, per GitHub's [changelog](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/), which also added VS Code, the Copilot app, GitHub Mobile, Slack and Teams as surfaces and introduced [Copilot dreaming](#copilot-dreaming-memory-curation-in-the-background) in public preview. Every fact below comes from GitHub's [Copilot Memory docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory), its how-to pages and that changelog, read on 9 November 2026. Re-checked on 4 December 2026: the docs still give a 90-day default and a 7 to 180 day setting for repository facts, and user preferences are not configurable. Two numbers changed since this page was first written in October: the expiry went from 28 days to 90, and the surface list went from four to eight. For how other agents handle the same problem, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
+It became **generally available on paid Copilot plans on 28 October 2026**, per GitHub's [changelog](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/), which also added VS Code, the Copilot app, GitHub Mobile, Slack and Teams as surfaces and introduced [Copilot dreaming](#copilot-dreaming-memory-curation-in-the-background) in public preview. Every fact below comes from GitHub's [Copilot Memory docs](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory), its how-to pages and that changelog, read on 9 November 2026. Re-checked on 5 December 2026: the docs still give a 90-day default and a 7 to 180 day setting for repository facts, and user preferences are not configurable. The how-to pages on creating and managing memories were read that day as well, and the examples and the "where to see memories" steps below come from them. Two numbers changed since this page was first written in October: the expiry went from 28 days to 90, and the surface list went from four to eight. For how other agents handle the same problem, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
 ## What is Copilot Memory?
 
@@ -126,10 +126,10 @@ Copilot is the only one of the four whose automatic memory is **shared across a 
 
 Copilot Memory covers the "what is true about this repo right now" layer. Teams usually reach for something else for two other jobs: **long history** (why a decision was made eight months ago) and **memory shared across tools**, when some developers use Copilot, others Claude Code or Codex.
 
-[Hindsight](https://github.com/vectorize-io/hindsight) is one option, and it fits this reader for a specific reason: it ships a native Copilot plugin alongside Claude Code, Codex and Cursor plugins plus an MCP endpoint per memory bank, so one store serves every agent on the team. Three things separate it here:
+[Hindsight](https://github.com/vectorize-io/hindsight) is one option, and it fits this reader for a specific reason: one package, `@vectorize-io/hindsight-coding-agents`, installs for GitHub Copilot CLI (`install copilot-cli`) and 21 other command-line agents, including Claude Code, Codex and Cursor. It keeps one memory bank per repository, shared by every agent on the team (Hindsight Coding Agents docs, read 5 December 2026). Three things separate it here:
 
-- **It consolidates instead of appending.** Related lessons merge into **observations**: beliefs that keep their supporting quotes and a proof count, refined as new sessions add evidence. `reflect` reasons over many memories to answer a question like "why did we drop the Redis cache?" Mental models are standing answers kept current in the background, so reading one is a database read. That background upkeep is the closest thing to Copilot dreaming on the self-hosted side, with the difference that Hindsight never edits your instruction files and bills no credits for a run that changes nothing.
-- **Long histories are its strongest result.** On the BEAM benchmark it scores **73.9 at 1M tokens and 64.1 at 10M**, against 64.1 and 48.6 for Mem0's Platform. Those figures come from Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), so they are not Hindsight's marketing, but both are vendor-run, not an independent audit.
+- **It consolidates instead of appending.** Related lessons merge into **observations**: beliefs that keep their supporting quotes and a proof count, refined as new sessions add evidence. `reflect` reasons over many memories to answer a question like "why did we drop the Redis cache?" Mental models are standing answers kept current in the background, so reading one is a database read. Hindsight's docs say consolidation runs "in the background" and give no schedule beyond that, so you can't tell when a merge happens.
+- **Long histories are its strongest result.** On the BEAM benchmark it scores **73.9 at 1M tokens and 64.1 at 10M**, against 64.1 and 48.6 for Mem0's Platform. Those figures come from Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), so they are not Hindsight's marketing, but both are vendor-run, not an independent audit. Other vendors report higher BEAM scores under their own settings: Cognee's README lists 0.79 at 100K and 0.67 at 10M on a 0-1 scale, so Hindsight does not lead BEAM at every size.
 - **It can run on your Copilot subscription.** The MIT-licensed server includes every feature, including graph and temporal recall, and works with 25+ LLM providers, local Ollama included, or an existing Copilot, Claude or ChatGPT subscription instead of an API key.
 
 Two honest limits before you add it. It returns more context per retrieval than Mem0 by default, roughly 4x by Mem0's measurement, so set a lower `max_tokens` if session prompts matter to you. And it publishes **no compliance certifications**, which is a real gap next to a GitHub-managed feature if your code is covered by an audit. More in [Hindsight AI memory](/articles/ai-memory-hindsight/).
@@ -152,4 +152,24 @@ Your own preferences are at github.com/settings/copilot/memory. Repository facts
 ### What is Copilot dreaming?
 
 A public-preview background job, announced 28 October 2026, that reviews your synced Copilot sessions and pull request feedback, then adds, updates and deletes memories on its own and proposes changes to checked-in instruction and skill files as pull requests. It is off by default, needs GPT-6.1 Sol allowed by policy, is not available on Copilot Pro, and every run spends AI credits, even runs that change nothing.
+
+### How do I use GitHub Copilot Memory?
+
+You don't need a command. Copilot saves memories on its own while it works, and you can ask it to remember something or state a preference. GitHub's docs say a request to remember does not guarantee that it will be stored. In Copilot CLI, /memory show, /memory on and /memory off control the local switch.
+
+### What does the message 'Copilot refers to memory created' mean?
+
+GitHub's Copilot Memory docs do not describe that message, so we can't say what it means. The nearest documented prompt is the approval request: in the Copilot app and in interactive CLI sessions, Copilot can ask you to approve storing a memory before it is saved.
+
+### Where are Copilot memories stored, and where can I see them?
+
+Shared memories are kept in GitHub's managed store, not as files in your repository. Your personal preferences are listed at github.com/settings/copilot/memory. Repository facts are under the repository's Copilot > Memory settings, for people with write access. The Copilot app has no screen for shared memories, and in the CLI /memory show links to the list on GitHub.
+
+### What do Copilot memories look like?
+
+GitHub's docs give these examples. A repository fact: 'this repository uses Vitest for unit tests', or 'api/openapi.gen.go is generated here. Edit openapi.yaml instead.' A user preference: 'Explain your changes before you apply them.'
+
+### What changed in Copilot Memory in 2026?
+
+The default expiry is now 90 days; the public-preview docs said 28. GitHub's 26 May 2026 changelog added better deletion, a repository-level off switch, more Copilot CLI controls, and an approval prompt that says whether an entry is personal or shared. On 28 October 2026 it became generally available on paid plans, with eight surfaces and public-preview dreaming.
 

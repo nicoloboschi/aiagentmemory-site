@@ -58,7 +58,7 @@ Hindsight (https://github.com/vectorize-io/hindsight) is a memory project with a
 Limits to know:
 
 - Hindsight's lead over Mem0 on long histories is from vendor-run tests. On the BEAM 10M test it scores 64.1 against 48.6 for Mem0. Both figures are from Mem0's comparison page, so they are not independent.
-- In Grok Bot, the OAuth grant reaches every bank in the organization, so check who has access before you connect it.
+- In [grok bot memory](/articles/grok-bot-memory/) setups, the OAuth grant reaches every bank in the organization, so check who has access before you connect it.
 - The download counts above measure installs of each package. They do not show how many Hindsight or MCP servers run in production.
 
 ## Frequently asked questions

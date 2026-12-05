@@ -72,7 +72,7 @@ Codex is included in ChatGPT Plus at $20 a month and in ChatGPT Pro from $100 a 
 
 ### How much does GitHub Copilot cost per month?
 
-Copilot Pro is $10 a month, Copilot Pro+ is $39, and Copilot Max is $100. Copilot Business is $19 per user and Copilot Enterprise is $39 per user. Source: GitHub Docs plan table, read 2026-11-25.
+Copilot Pro is $10 a month, Copilot Pro+ is $39, and Copilot Max is $100. Copilot Business is $19 per user and Copilot Enterprise is $39 per user. Source: GitHub Docs plan table, read 2026-11-25. What Copilot remembers, and at what cost in AI credits, is in [github copilot memory](/articles/github-copilot-memory/).
 
 ### Is there a memory option for coding agents?
 
