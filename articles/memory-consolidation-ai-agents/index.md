@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Up
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session.
 
-The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. The numbers in the dated tables were re-read on 5 December 2026.
+The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. The numbers in the dated tables were re-read on 6 December 2026, from each paper's abstract or the vendor page named in the row.
 
 ## What is memory consolidation in AI agents?
 
@@ -80,14 +80,15 @@ Graphiti, the engine inside Zep, keeps every fact with two timelines: when it wa
 Running consolidation inside a user's turn adds latency. Most current systems move it to the background:
 
 - **Letta** calls this **sleep-time compute** ([Lin et al., 2025](https://arxiv.org/abs/2504.13171)), now branded "dreaming" in Letta Code. Background subagents "review recent conversations, consolidate useful lessons, and update memory." The paper reports about 5x less test-time compute for the same accuracy on its stateful math benchmarks. Details are in the [Letta guide](/articles/letta-ai-guide/).
-- **LangMem** ships a "background memory manager that automatically extracts, consolidates, and updates agent knowledge." The default prompt of its `create_memory_store_manager` tells the model to "Consolidate and compress redundant memories." Deletes are off by default (`enable_deletes=False`). Both are in the LangMem source file (`src/langmem/knowledge/extraction.py`, checked 5 December 2026); the README shows neither.
+- **LangMem** ships a "background memory manager that automatically extracts, consolidates, and updates agent knowledge." Its extraction prompt tells the model to "Consolidate and compress redundant memories to maintain information-density." Deletes are off by default in `create_memory_manager` (`enable_deletes=False`), but the `MemoryStoreManager` class defaults to `enable_deletes=True`, so check which one you call. Both are in the LangMem source file (`src/langmem/knowledge/extraction.py`, checked 6 December 2026); the README shows neither.
+- **Hindsight** also retries consolidation through provider outages: since 1.3.1, up to `HINDSIGHT_API_CONSOLIDATION_MAX_OUTAGE_RETRIES` times per fact (default 5), per its release notes (2 December 2026).
 - **Hindsight** ([GitHub](https://github.com/vectorize-io/hindsight), [paper](https://arxiv.org/abs/2512.12818)) runs background consolidation as facts are retained, turning related facts into **observations**, which its README calls "deduplicated beliefs the bank has built up over time." Each observation keeps its supporting quotes and a proof count, and is "refined rather than overwritten" when new evidence arrives. On top of that, **mental models** are standing answers you define, kept up to date in the background, so reading one is a database read with no retrieval or LLM call. Raw facts stay, and recall searches them alongside observations. All of it ships in the MIT open-source server. The cost is on the write side: both retain and consolidation call an LLM. Its docs say no more about timing than "in the background," so don't plan around a schedule it doesn't document.
 
 Hindsight v1.2.2 (19 November 2026) added an experimental **Observation Tree**: the bank's observations written out as a folder of markdown files, one file per topic with an `index.md` in each folder. Topics are grouped by the entities they mention, with no LLM call, and the same bank always gives the same paths, so an agent can `ls` and `grep` what the bank knows. The endpoint and file layout may still change ([Hindsight v1.2.2](https://hindsight.vectorize.io/blog/2026/11/19/version-1-2-2), Vectorize blog).
 - **MemoryOS** promotes mid-term memory segments into long-term persona memory when a "heat" score passes 5. The MemoryOS paper covers the details.
 - **Anthropic** calls its offline pass **dreaming**. In Claude Managed Agents, a *dream* is an asynchronous job that reads a memory store plus 1 to 100 past session transcripts and writes a reorganized copy to a new store, with duplicates merged and contradicted entries replaced by the latest value; the input store is never modified ([Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview, November 2026). Anthropic's [research post](https://www.anthropic.com/research/components-of-agent-memory) of November 6, 2026 reports that a wiki built by dreaming over 128 sessions on a 420M-token corpus took Claude from 13% to 48% of graded criteria on 25 questions (the 48% used the wiki alone; search plus wiki reached 61%, against 53% for search alone, per the post, read 5 December 2026), and that a dream caught a wrong map note that had made Claude fall off the same ledge three times in Pokémon Red. Details and limits in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
-## Numbers re-read on 5 December 2026
+## Numbers re-read on 6 December 2026
 
 | Claim | Value | Where it was read |
 |---|---|---|
@@ -98,7 +99,7 @@ Hindsight v1.2.2 (19 November 2026) added an experimental **Observation Tree**: 
 | MemGPT memory pressure | warning at about 70% of the window, flush at 100% | [arXiv 2310.08560, section 2.2](https://arxiv.org/html/2310.08560v2) |
 | Mem0 v3 extraction | "Single-pass ADD-only (one LLM call, no UPDATE/DELETE)" | [Mem0 v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) |
 | Claude dreams | input store never modified; output goes to a new store; research preview | [Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams) |
-| LangMem | default prompt says "Consolidate and compress redundant memories"; `enable_deletes=False` | [LangMem source](https://github.com/langchain-ai/langmem/blob/main/src/langmem/knowledge/extraction.py) |
+| LangMem | extraction prompt says "Consolidate and compress redundant memories"; `enable_deletes=False` in `create_memory_manager` (the `MemoryStoreManager` class defaults to True) | [LangMem source](https://github.com/langchain-ai/langmem/blob/main/src/langmem/knowledge/extraction.py) |
 
 ## New consolidation research (October 2026)
 
@@ -108,7 +109,7 @@ Four arXiv papers from October 2026 test consolidation directly. The numbers bel
 |---|---|---|---|
 | [PreCoMem](https://arxiv.org/abs/2610.29467) (Zhong et al., 2026-10-21) | User beliefs in long dialogues | A "surprisal" score sends each turn to one of three updates: MAINTAIN (reinforce), PROFILE (hold as a low-confidence guess), CORRECT (softly decay a contradicted fact) | "Consistent state-of-the-art accuracy" on LoCoMo, LongMemEval-S and PersonaMem-v2; adapts to real change without over-reacting to noise |
 | [Curation and Consolidation](https://arxiv.org/abs/2610.39790) (Gupta et al., 2026-10-29) | Episodic plus structured relational memories | Hybrid store with a consolidation step built to stay efficient | 90.2% on LoCoMo, 85.5% on LongMemEval-S; the two memory types help each other |
-| [REM](https://arxiv.org/abs/2610.27377) (Chen et al., 2026-10-19) | Coding-agent runs | Each finished trajectory becomes a phase-structured document about 100x smaller; the detailed record is shown once, then evicted | 27.6% vs 24.9% resolved on SWE-ContextBench Lite at 17% lower cost; the same experience as a plain summary or raw trajectory did not help |
+| [REM](https://arxiv.org/abs/2610.27377) (Chen et al., 2026-10-19) | Coding-agent runs | Each finished trajectory becomes a phase-structured document two orders of magnitude smaller (the abstract's words); the detailed record is shown once, then evicted | 27.6% vs 24.9% resolved on SWE-ContextBench Lite at 17% lower cost; the same experience as a plain summary or raw trajectory did not help |
 | [Driving-agent memory audit](https://arxiv.org/abs/2610.27714) (Jia and Li, 2026-10-20) | Past driving episodes into a "consolidated rulebook" | Compared with retrieval memories and token-matched filler text | The rulebook's lead vanished on fresh warmup pools and once caution was priced in; one 15-token caution instruction matched the best merge |
 
 REM's abstract also reports a retrieval result: its authors say it finds the related past trajectory more often than the state-of-the-art memory systems they tested (68.7% vs 55.6% match@1). That is their own number, on one benchmark, and the end-task gain above is much smaller.
@@ -268,6 +269,14 @@ Sleep-time compute is work an agent does between user turns instead of while the
 ### Is hierarchical memory consolidation used for LLM agents?
 
 Yes, and it is a tree, not a single summary. RAPTOR (Sarthi et al., arXiv 2401.18059) recursively embeds, clusters and summarizes chunks of text, building a tree with more abstract summaries at each level up. Retrieval then searches the whole tree, so a question can match a detail or a theme. The trade-off is the one in this page's table: each level is a summary, so detail is lost as you go up. Abstract checked 6 December 2026.
+
+### How should an agent weigh recency and importance when memories conflict?
+
+Generative Agents scores each memory by relevance, recency and importance, and retrieval uses a weighted sum of the three; the authors set all weights to 1 in their implementation (arXiv 2304.03442, HTML version, read 6 December 2026). That scoring decides what is retrieved, not which fact is true. The paper does not handle contradictions, so for conflicts pick a write-time policy from the conflicting-memories answer above and test it with changed facts.
+
+### Where does memory consolidation sit in an agent's memory architecture?
+
+On the write path. Capture stores raw records with their timestamps, consolidation merges and updates them later, and retrieval searches both the consolidated memories and the recent raw ones. Keeping the raw records is what lets you rerun a merge if it turns out wrong. The general layout is in AI agent memory explained.
 
 ### Is there an exercise to practise memory consolidation?
 

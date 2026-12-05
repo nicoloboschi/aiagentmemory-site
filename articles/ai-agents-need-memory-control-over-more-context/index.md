@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
 
-A 1M-token window, now standard on frontier APIs as of October 2026, doesn't remove these problems. It moves them. This page covers what the research shows and which fixes work for which problem.
+A 1M-token window, now standard on frontier APIs as of October 2026, doesn't remove these problems. It moves them. Anthropic's docs (read 6 December 2026) list a 1M-token window for its current Opus, Sonnet and Haiku 5.x models; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
 
 ## What are context window limitations?
 
@@ -23,7 +23,7 @@ Their result: "performance is often highest when relevant information occurs at 
 
 What this means in practice:
 
-- **Order your prompt.** Put instructions and the question at the end, with key material near the start or end. Google's long-context guide also says placing the query at the end of the prompt generally helps.
+- **Order your prompt.** Put instructions and the question at the end, with key material near the start or end. Google's long-context guide says to put the query at the end of the prompt, after all the other context.
 - **Don't trust a single needle test.** A model that finds one fact anywhere may still miss facts that need combining across the middle.
 
 ## Effective vs advertised context window
@@ -53,14 +53,13 @@ A long context costs money and time on every call, not once.
 
 **The model is stateless.** The whole conversation is resent on each turn, so an agent with a 300K-token history pays for 300K input tokens per step. Prompt caching lowers the price of repeated prefixes, but cached tokens still take up window space.
 
-**Some providers charge more past a threshold.** As of October 2026:
+**Some providers charge more past a threshold.** Checked on the vendor pricing pages on 6 December 2026:
 
-- OpenAI GPT-6.1 Sol: prompts over 272K input tokens cost 2× on input and 1.5× on output, for the whole request.
-- Google Gemini 3.1 Pro (preview): $2 / $12 per million tokens up to 200K, then $4 / $18.
-- xAI grok-4.3: prices double at or above 200K tokens.
-- Anthropic: standard pricing across the 1M window on current models, except Claude Haiku 5.5 above 100K tokens.
+- Google Gemini 3.1 Pro (preview, paid tier): $2 input and $12 output per million tokens for prompts up to 200K; $4 and $18 above 200K.
+- xAI grok-4.3: $1.25 input and $2.50 output per million tokens under 200K prompt tokens; $2.50 and $5.00 at 200K and above, billed at the higher rate for every token in the request.
+- OpenAI: we could not confirm a long-context tier on its pricing page this pass, so none is listed. Check the model's own pricing before you budget.
 
-A 500K-token prompt to GPT-6.1 Sol costs $2.00 in input alone at the long-context rate ($4 per million). Twenty agent steps at that size is $40 of input. Current figures for every provider are in the [LLM context window comparison](/articles/context-window-llm-ranking/).
+A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-context rate ($4 per million). Twenty agent steps at that size is $40 of input. Current figures for every provider are in the [LLM context window comparison](/articles/context-window-llm-ranking/).
 
 **Latency rises too.** Self-attention compares tokens with each other, so its cost grows with the square of sequence length ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)). Google's guide notes that "longer queries will have higher latency (time to first token)."
 
@@ -70,7 +69,7 @@ When a request doesn't fit, APIs fail loudly. On Anthropic's API, input over the
 
 Chat apps fail quietly. Anthropic notes that interfaces like claude.ai can manage the window "first in, first out," so the oldest turns drop off. Local runtimes do something similar: Ollama allocates a context size based on your VRAM (as low as 4K tokens), and anything beyond it doesn't fit. Many "the AI forgot what I said" complaints are overflow, not a model bug.
 
-Coding agents fill the window faster. Claude Code's context window page (read 5 December 2026) lists what loads before you type anything: the system prompt, CLAUDE.md, auto memory (MEMORY.md), MCP tool names and skill descriptions. Its example session adds about 7,850 tokens of that before the first prompt; the page says the counts are illustrative and depend on your files. Each file read, command output and rule adds more. `/compact` replaces the history with a summary and reloads CLAUDE.md, auto memory and skill descriptions from disk, and a subagent can do large reads in its own window so they stay out of yours. We found no equivalent page for other coding agents, so check their own docs.
+Coding agents fill the window faster. Claude Code's context window page (read 6 December 2026) lists what loads before you type anything: the system prompt, CLAUDE.md, auto memory (MEMORY.md), MCP tool names and skill descriptions. Its example session adds about 7,850 tokens of that before the first prompt; the page says the counts are illustrative and depend on your files. Each file read, command output and rule adds more. `/compact` replaces the history with a summary and reloads CLAUDE.md, auto memory and skill descriptions from disk, and a subagent can do large reads in its own window so they stay out of yours. We found no equivalent page for other coding agents, so check their own docs.
 
 ## How to fix context window limitations
 
@@ -114,7 +113,7 @@ Open-source options take different approaches:
 - **Zep** builds on [Graphiti](https://github.com/getzep/graphiti), a temporal knowledge graph that tracks how facts change over time.
 - **[Hindsight](https://github.com/vectorize-io/hindsight)** (MIT license) extracts facts, entities and timestamps when you retain information, then recalls with semantic, keyword, graph and time-based search in parallel, reranked and trimmed to a token budget you set (`max_tokens`).
 
-For histories far bigger than any window, the data favors Hindsight. On the BEAM benchmark at 1M and 10M tokens of history, Mem0's own comparison page lists Hindsight at 73.9 and 64.1 against Mem0's 64.1 and 48.6 (all vendor-run). The catch for a context-window reader: by Mem0's measurement Hindsight returns 24K-44K tokens per retrieval against Mem0's under 7K, so lower `max_tokens` if prompt size is the reason you added memory. [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) has the full numbers.
+For histories far bigger than any window, Hindsight leads Mem0 on BEAM at 1M and 10M tokens in Mem0's own comparison page: 73.9 and 64.1 against Mem0's 64.1 and 48.6 (vendor-run). Other vendors report higher BEAM scores under their own settings; Cognee's README, for one, reports 0.67 at 10M on a 0-1 scale and calls it exploratory, so this is not a clean lead over every system. The catch for a context-window reader: Hindsight returns more text per call. On Mem0's comparison page, its retrievals are 23.9K to 43.6K tokens on the LongMemEval, LoCoMo and BEAM 1M tests (about 27K on BEAM 10M), while Mem0's is under 7K on BEAM 10M. Hindsight caps each recall with a `max_tokens` budget you set, so lower it if prompt size is the reason you added memory. [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) has the full numbers.
 
 Which fits depends on your data and stack; our [comparison of open-source memory systems](/articles/open-source-memory-systems-compared/) goes through the differences.
 
@@ -149,6 +148,24 @@ Each row is from that system's own page, opened on 4 December 2026. Pages change
 
 In all five, the full history is kept outside the prompt and only a part of it is pulled back per call. A bigger window does not change that design.
 
+## Numbers checked 6 December 2026
+
+Each number was read from the source named in its row on 6 December 2026. The pricing rows are list prices for the paid tier, per million tokens.
+
+| Claim | Value | Source |
+|---|---|---|
+| Context rot | Anthropic: "As token count grows, accuracy and recall degrade" | [Claude context windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows) |
+| Over-limit error | HTTP 400 "prompt is too long" on input; `model_context_window_exceeded` stop reason on output | same page |
+| Claude Code before the first prompt | Example rows sum to about 7,850 tokens (system prompt 4,200, project CLAUDE.md 1,800, auto memory 680, skill descriptions 450, MCP tool names 120, environment 280, user CLAUDE.md 320); counts are illustrative | [Claude Code context window docs](https://code.claude.com/docs/en/context-window) |
+| Mem0 vs full context | 91% lower p95 latency; more than 90% token cost saved (authors' claim) | [arXiv 2504.19413](https://arxiv.org/abs/2504.19413) abstract |
+| RULER | 17 models, 13 tasks; "only half of them can maintain satisfactory performance at the length of 32K" | [arXiv 2404.06654](https://arxiv.org/abs/2404.06654) abstract |
+| NoLiMa | 13 models; 11 fall below 50% of their short-context baseline at 32K; GPT-4o 99.3% to 69.7% | [arXiv 2502.05167](https://arxiv.org/abs/2502.05167) abstract |
+| MemoryTax (one LoCoMo conversation) | Full context vs Mem0: GPT-4o-mini 74% vs 78%; GPT-6 Luna 92% vs 80%; Claude Opus 5.5 95% vs 95% | [arXiv 2610.29823](https://arxiv.org/html/2610.29823v1) Table 2 |
+| Raw-RAG vs strongest agentic memory | First in six of seven benchmark-model settings; 0.13 to 5.53 points ahead | [arXiv 2610.30755](https://arxiv.org/abs/2610.30755) abstract |
+| Gemini 3.1 Pro (paid, preview) | $2 input and $12 output up to 200K prompt tokens; $4 and $18 above | [Google AI Studio pricing](https://aistudio.google.com/docs/pricing) |
+| grok-4.3 | $1.25 input and $2.50 output under 200K prompt tokens; $2.50 and $5.00 at 200K and above | [xAI pricing docs](https://docs.grok.com/developers/pricing.md) |
+| OpenAI long-context tier | Not confirmed on the pricing page this pass; left out | n/a |
+
 ## How to measure your effective context window
 
 Published benchmarks won't match your task. A quick in-house test:
@@ -181,7 +198,7 @@ Keep the window small and relevant instead of full. Retrieve only the passages a
 
 Not always. In the October 2026 MemoryTax study (one LoCoMo conversation), Mem0 beat full context only with the weak GPT-4o-mini model; with GPT-6 Luna full context scored 92% against 80%, and with Claude Opus 5.5 both scored 95%. Another October 2026 paper found plain retrieval over the raw history ranked first in six of seven benchmark settings. Memory still matters when the history is too big for the window or cost per call matters, so test both on your own data.
 
-### Is the context window still a limit with a 1M-token model?
+### Is the context window still a limitation for LLMs today?
 
 Yes. A 1M-token window is large, but accuracy still drops well before the advertised size, facts in the middle of a long prompt still get missed, and every token is paid for again on each call. A bigger window moves the limit; it does not remove it.
 
@@ -191,7 +208,7 @@ Two ways: summarize or compact old turns, and keep long-lived facts outside the 
 
 ### Why does my coding agent say the context window is full after a few prompts?
 
-Because much of the window is used before you type. In Claude Code, the system prompt, CLAUDE.md, auto memory, MCP tool names and skill descriptions load first, and each file read or command output adds more. Run /compact to replace the history with a summary, or start a new session for a new task. To see what fills your window, use /context (Claude Code's docs, read 5 December 2026); the docs' token counts are examples.
+Because much of the window is used before you type. In Claude Code, the system prompt, CLAUDE.md, auto memory, MCP tool names and skill descriptions load first, and each file read or command output adds more. Run /compact to replace the history with a summary, or start a new session for a new task. To see what fills your window, use /context (Claude Code's docs, read 6 December 2026); the docs' token counts are examples.
 
 ### How does a context window limit affect prompt design?
 
@@ -200,4 +217,16 @@ Put the stable rules first, the key facts near the start or end of the prompt, a
 ### What are the trade-offs between a long context window and retrieval?
 
 A long window keeps the whole text in view, but it costs more on every call and accuracy drops as the prompt grows, well before the advertised size. Retrieval sends only the passages that match, so it is cheaper and faster, but if retrieval misses the right passage, the model never sees the fact. The fix table above lists the trade-off for each option.
+
+### Why are LLM context windows still around 1 million tokens?
+
+We found no vendor that explains its window size in one place, so this is our reading, not a stated reason. A bigger window costs more on every call, accuracy drops well before the advertised size, and attention cost grows with the square of the length. A larger window moves the limit; it does not remove it.
+
+### How does a context window limit affect long-document processing? Give an example.
+
+Take 500K tokens of contracts. Sent whole to Gemini 3.1 Pro, the input alone costs $2.00 per call at the above-200K rate of $4 per million (Google's pricing page, read 6 December 2026). Accuracy can also drop for a clause in the middle. Retrieval sends only the matching passages, which is cheaper, but a passage retrieval misses is never seen by the model.
+
+### Why do deep research agents miss sources?
+
+Usually retrieval. If the search step does not return the passage that holds the fact, the model never sees it, however large its window. Each search adds more tool output, so the window fills and the agent has to compact or summarize old steps, which loses details. Keep sub-agent results short, store findings outside the prompt, and check that the search returns the right passage before tuning the model.
 

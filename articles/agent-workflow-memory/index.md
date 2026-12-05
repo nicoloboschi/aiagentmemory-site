@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 202
 
 **Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. The best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt.
 
-On web navigation with GPT-4, the paper reports WebArena task success of 35.5% against 23.5% for the BrowserGym agent, and Mind2Web step success of 45.1% against 36.2% for MindAct. Later work found the gain shrinks or disappears with newer models. This page explains how AWM builds workflows, the difference between its online and offline modes, the full results, the limits found by the authors and by later work, and how to build workflow memory into an agent today. Sources: the [arXiv paper](https://arxiv.org/abs/2409.07429), the ICML 2025 proceedings version, and the [official repo](https://github.com/zorazrw/agent-workflow-memory). The arXiv abstract was checked on 4 December 2026: it still gives 24.6% and 51.1% relative success rate on Mind2Web and WebArena.
+On web navigation with GPT-4, the paper reports WebArena task success of 35.5% against 23.5% for the BrowserGym agent, and Mind2Web step success of 45.1% against 36.2% for MindAct. Later work found the gain shrinks or disappears with newer models. This page explains how AWM builds workflows, the difference between its online and offline modes, the full results, the limits found by the authors and by later work, and how to build workflow memory into an agent today. Sources: the [arXiv paper](https://arxiv.org/abs/2409.07429), the ICML 2025 proceedings version, and the [official repo](https://github.com/zorazrw/agent-workflow-memory). The arXiv abstract was checked on 6 December 2026: it still gives 24.6% and 51.1% relative success rate on Mind2Web and WebArena. The ICML venue and volume (PMLR 267, 2025) were read on the PMLR page the same day.
 
 For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-term-memory/), with tested Python.
 
@@ -24,7 +24,7 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 | Extra compute | 10.8% on top of action generation (ICML version) |
 | With newer models | ReasoningBank's re-run: +3.6 points on Gemini 2.5 Flash, -0.9 on Claude 3.7 Sonnet |
 | Learns from failures | No, failed runs are discarded |
-| Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 489 GitHub stars (5 December 2026, GitHub API), research scripts, last pushed 22 December 2025 |
+| Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 489 GitHub stars (6 December 2026, GitHub API), research scripts, last pushed 22 December 2025, not archived |
 
 All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Details and sources are in the sections below.
 
@@ -207,9 +207,9 @@ Workflow memory is one way to store procedural memory. Agents learn from past ru
 | ReasoningBank | Short strategy notes (title, description, content) | Yes | Prompt |
 | Plan caching | Plan templates from finished runs | No | Adapted by a small model |
 | [REM](https://arxiv.org/abs/2610.27377) | A small phase-structured summary per finished coding run, plus a detailed record | Not stated | Summary at task start; detailed record only when the agent struggles, then dropped |
-| Claude Code skills | A `SKILL.md` folder that people write; loaded when its `description` matches the task | No by default (people write the file); `/verify` can record a recipe and edit it after a wrong run | Name and description always in context; full file on use ([Claude Code docs](https://code.claude.com/docs/en/skills), read 5 Dec 2026) |
-| Codex skills | A `SKILL.md` folder in `.agents/skills` (repo, user or admin) | No; written by people | Name, description and file path listed up to a budget of 2% of the context window; full file on use ([Codex docs](https://developers.openai.com/codex/skills), read 5 Dec 2026) |
-| Hindsight | Experiences, consolidated observations, mental models | Yes (outcomes are stored like any experience) | Recall or `reflect` before acting |
+| Claude Code skills | A `SKILL.md` folder that people write; loaded when its `description` matches the task | No by default (people write the file); `/verify` can record a recipe and edit it after a wrong run | Name and description listed in context; full file loads on use ([Claude Code docs](https://code.claude.com/docs/en/skills), read 6 Dec 2026) |
+| Codex skills | A `SKILL.md` folder in `.agents/skills` (repo, user or admin) | No; written by people | Name, description and file path listed up to a budget of 2% of the context window; full file on use ([Codex docs](https://developers.openai.com/codex/skills), read 6 Dec 2026) |
+| Hindsight | Experiences, consolidated observations, mental models | Only if you retain failed runs too; `reflect` can then reason over them (its docs give "what went wrong" as an example query, not a benchmark) | Recall or `reflect` before acting |
 
 Workflows answer "what steps worked for this kind of task?" Reasoning notes answer "what should I keep in mind?" Plans answer "what's the order of work for this task?", covered in [planning memory for AI agents](/articles/ai-agent-planning-memory/). Raw run logs are episodic memory; see [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/).
 
@@ -263,7 +263,7 @@ An LLM reads one or more past runs, finds the steps that repeat across them, and
 
 ### Is Agent Workflow Memory an ICML 2025 paper, and where is the code?
 
-Yes. Agent Workflow Memory by Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried and Graham Neubig is in the ICML 2025 proceedings (PMLR volume 267). The official code is github.com/zorazrw/agent-workflow-memory: Apache-2.0, research scripts for WebArena and Mind2Web, 489 GitHub stars on 5 December 2026 (GitHub API), last push 22 December 2025. It is research code, not a library.
+Yes. Agent Workflow Memory by Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried and Graham Neubig is in the ICML 2025 proceedings (PMLR volume 267). The official code is github.com/zorazrw/agent-workflow-memory: Apache-2.0, research scripts for WebArena and Mind2Web, 489 GitHub stars on 6 December 2026 (GitHub API), last push 22 December 2025. It is research code, not a library.
 
 ### Is the Agent Workflow Memory code still maintained?
 
@@ -271,5 +271,5 @@ The official repo (zorazrw/agent-workflow-memory, Apache 2.0) is not archived, b
 
 ### How much does Agent Workflow Memory improve agents?
 
-With GPT-4, the paper reports WebArena success of 35.5% versus 23.5% for BrowserGym (51.1% relative) and Mind2Web step success of 45.1% versus 36.2% for MindAct (24.6% relative), with about 2 fewer steps per WebArena task. These are the authors' own numbers. Later work (ReasoningBank) found smaller or negative gains with newer models.
+With GPT-4, the paper reports WebArena success of 35.5% versus 23.5% for BrowserGym (51.1% relative) and Mind2Web step success of 45.1% versus 36.2% for MindAct (24.6% relative), and about 2 fewer steps per task than BrowserGym with the same page input (5.9 against 7.9 in the paper's Table 1). These are the authors' own numbers. Later work (ReasoningBank) found smaller or negative gains with newer models.
 
