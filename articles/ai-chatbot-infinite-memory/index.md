@@ -132,7 +132,7 @@ Yang et al. ([arXiv 2611.03930](https://arxiv.org/abs/2611.03930), November 2026
 
 ### A missing user key must fail, not match
 
-**The most common leak isn't a missing filter. It's a filter that passes when the key is empty.** CrewAI's memory had this bug until version 1.15.29 (23 October 2026). A record saved with `private=True` but no `source` was returned to every caller, because `None == None` was true in the filter. [PR #8400](https://github.com/crewAIInc/crewAI/pull/8400) fixed it. The details are on [AI agent framework comparison](/articles/ai-agent-framework-comparison/#crewai-one-unified-memory-class).
+**The most common leak isn't a missing filter. It's a filter that passes when the key is empty.** CrewAI's memory had this bug until a fix was merged on 23 October 2026 (GitHub PR #8400, checked 6 Dec 2026). A record saved with `private=True` but no `source` was returned to every caller, because `None == None` was true in the filter. [PR #8400](https://github.com/crewAIInc/crewAI/pull/8400) fixed it. The details are on [AI agent framework comparison](/articles/ai-agent-framework-comparison/#crewai-one-unified-memory-class).
 
 The same thing happens in a from-scratch store. A `WHERE user_id = ?` with an empty string matches every row saved with an empty string. Three rules prevent it: refuse reads and writes with no scope key; never use "no key" as a shared bucket (give shared memory its own explicit key, such as `"shared:team-a"`); and test across users. Save a fact as user A, then search as user B and as an empty key, and check that both get nothing. Run this test in CI. It is the cheapest check here and catches the bug that does the most harm.
 
@@ -291,7 +291,7 @@ Checked numbers for long-term memory, read 5 December 2026 from Mem0's compariso
 
 Cognee's README reports 0.79 at BEAM 100K and 0.67 at BEAM 10M on a 0-1 scale, with its own settings. That is not on the same scale, so it is not in the table. For every system side by side, see [best AI agent memory](/articles/best-ai-memory-framework/).
 
-Picking between them depends on your data and stack; the decision guide is in [how to pick the best AI memory framework](/articles/best-ai-memory-framework/). If it's down to Letta or LangMem, [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/) compares the two. And measure a plain baseline first: in an October 2026 paper, RAG over the raw chat history beat 12 memory systems on LoCoMo and LongMemEval ([details and limits](/articles/rag-vs-agent-memory/#does-plain-rag-lose-to-memory-systems-on-benchmarks)).
+Picking between them depends on your data and stack; the decision guide is in [how to pick the best AI memory framework](/articles/best-ai-memory-framework/). If it's down to Letta or LangMem, [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/) compares the two. And measure a plain baseline first: in an October 2026 paper, RAG over the raw chat history ranked first against the memory systems it tested on LoCoMo and LongMemEval ([details and limits](/articles/rag-vs-agent-memory/#does-plain-rag-lose-to-memory-systems-on-benchmarks)).
 
 ## Is there a limit to long-term memory in AI?
 

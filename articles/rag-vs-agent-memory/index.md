@@ -71,7 +71,7 @@ Dedicated memory systems handle these four problems at write time, not query tim
 
 ## Does plain RAG lose to memory systems on benchmarks?
 
-**Not always. An October 2026 paper found that plain RAG over raw chat history beat 12 memory systems on LoCoMo and LongMemEval. Its edge was small, and the histories in those tests are short. The case for memory systems rests on histories far longer than these tests, which the paper didn't cover.**
+**Not always. An October 2026 paper found that plain RAG over raw chat history ranked first against the memory systems it tested on LoCoMo and LongMemEval. Its edge was small, and the histories in those tests are short. The case for memory systems rests on histories far longer than these tests, which the paper didn't cover.**
 
 The paper is [Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought](https://arxiv.org/abs/2610.30755) (Bao et al., arXiv, October 22, 2026). Its baseline, Raw-RAG, does no extraction: it embeds the raw conversation, retrieves with dense search, reranks, and hands the evidence to the reader LLM. Overall accuracy (%) from its main table:
 
@@ -208,7 +208,7 @@ Use RAG when answers come from a fixed knowledge base like docs or policies. Add
 
 ### Is naive RAG better than agent memory systems?
 
-On today's benchmarks, often. An October 2026 arXiv paper (Bao et al.) found plain RAG over raw chat history ranked first against 12 memory systems, including Mem0, EverMemOS and MemMachine, in six of seven LoCoMo, LongMemEval, MEME and MemoryAgentBench settings, by 0.13 to 5.53 points. The authors limit the claim to offline conversation benchmarks and leave longer histories to future work, so treat it as the baseline to beat.
+On today's benchmarks, often. An October 2026 arXiv paper (Bao et al.) found plain RAG over raw chat history ranked first against the memory systems it tested, including Mem0, EverMemOS and MemMachine, in six of seven LoCoMo, LongMemEval, MEME and MemoryAgentBench settings, by 0.13 to 5.53 points. The authors limit the claim to offline conversation benchmarks and leave longer histories to future work, so treat it as the baseline to beat.
 
 ### Does agent memory replace RAG?
 

@@ -134,7 +134,7 @@ The model-level side (weights, context window, the KV cache) is explained in [ho
 
 ## Does a memory system beat just searching old chats?
 
-**On short histories, often not.** An October 2026 paper, [Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought](https://arxiv.org/abs/2610.30755) (Bao et al.), skipped the write step's extraction: it stored the raw chat, searched it by meaning and reranked. That simple setup beat 12 memory systems in six of seven tests, by 0.13 to 5.53 points.
+**On short histories, often not.** An October 2026 paper, [Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought](https://arxiv.org/abs/2610.30755) (Bao et al.), skipped the write step's extraction: it stored the raw chat, searched it by meaning and reranked. That simple setup ranked first against the memory systems it tested in six of seven settings, 0.13 to 5.53 points ahead of the strongest one.
 
 | System | LoCoMo, GPT-4.1-mini | LongMemEval, GPT-4.1-mini |
 |---|---|---|
@@ -177,7 +177,7 @@ No. ChatGPT keeps saved memories you or it chose to store, and it can draw on pa
 
 ### Is a memory system better than searching old chats?
 
-Not always. In an October 2026 paper (Bao et al.), plain search over the raw chat history beat 12 memory systems on LoCoMo and LongMemEval, by 0.13 to 5.53 points, because extracting facts drops some evidence. Those histories are short; memory systems make their case on much longer ones. Keep the raw messages next to whatever you extract.
+Not always. In an October 2026 paper (Bao et al.), plain search over the raw chat history ranked first against the memory systems it tested on LoCoMo and LongMemEval, 0.13 to 5.53 points ahead of the strongest, because extracting facts drops some evidence. Those histories are short; memory systems make their case on much longer ones. Keep the raw messages next to whatever you extract.
 
 ### What apps keep long-term memory for AI?
 
