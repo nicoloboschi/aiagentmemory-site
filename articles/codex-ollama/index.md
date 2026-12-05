@@ -55,6 +55,22 @@ Codex's own config options are in [the Codex CLI config reference](/articles/cod
 
 Ollama is the most-starred and most-downloaded local runner we checked, as of 22 November 2026: see [local LLM statistics](/articles/local-llm-statistics/) for the numbers and the other runners.
 
+## Ollama or LM Studio for Codex
+
+Codex works with either runner through its `--oss` flag. The two vendors' own Codex pages, both read 5 December 2026, set different defaults:
+
+| | Ollama | LM Studio |
+|---|---|---|
+| Start | `ollama launch codex`, or `codex --oss -m <model>` | `lms server start --port 1234`, then `codex --oss` |
+| Default port | 11434 (the base URL in Ollama's profile example) | 1234 |
+| Default model | None named; Ollama's examples use `gpt-oss:120b` | `openai/gpt-oss-20b`, which Codex downloads by default |
+| Context guidance | At least 64k tokens | More than about 25k tokens |
+| Switch model | `ollama pull`, then `/model` inside Codex | `codex --oss -m <model>`, for example `ibm/granite-4-micro` |
+| Run Codex on another machine | Not covered on the page | LM Link: Codex on a laptop, the model on a rig |
+| Web search | Run by Ollama, after `ollama signin` | Not covered on the page |
+
+Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) and [LM Studio, Codex integration](https://lmstudio.ai/docs/integrations/codex). The two context figures differ, so test the model you pick with your own repo.
+
 ## Local or cloud: which to pick
 
 | | Local model (Ollama on your machine) | Cloud model (`-cloud` suffix) |
