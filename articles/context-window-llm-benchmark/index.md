@@ -41,7 +41,7 @@ The advertised window is the most tokens the API accepts. The **effective contex
 
 Nearly every model aced the classic needle-in-a-haystack test in RULER, then dropped sharply on harder tasks such as multi-hop tracing and aggregation. NoLiMa showed why: when the question and the answer share words, attention finds the match easily. Remove the literal overlap and the model has to reason, which gets much harder as the context grows.
 
-Chroma's report adds two details. A single distractor lowered accuracy, and four lowered it further. And on the LongMemEval benchmark, models scored significantly higher with a focused prompt of about 300 tokens than with the full prompt of about 113K tokens.
+Chroma's report adds two details. A single distractor lowered accuracy, and four lowered it further. The report also runs LongMemEval with a focused prompt of about 300 tokens and with the full input of about 113K tokens. Its scores are in charts, which we did not read, so we give no numbers for that comparison.
 
 ### What changed since these studies
 
