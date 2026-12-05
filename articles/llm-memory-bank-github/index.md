@@ -188,7 +188,7 @@ Yes. Honcho is free to self-host under AGPL-3.0. If you change it and offer it a
 
 ### Mem0 or Honcho: which is easier to self-host?
 
-Both run on Postgres with pgvector. Mem0 is Apache-2.0 and its open-source server defaults to Postgres with pgvector storage. Honcho is AGPL-3.0, its stack is Postgres with pgvector, and it ships with auth off, so you add your own access control before exposing it. For a plain per-user memory API with a permissive license, Mem0 needs less work; for peer-centric modelling, Honcho is the one to run behind a gateway.
+Both run on Postgres with pgvector. Mem0 is Apache-2.0 and its open-source server defaults to Postgres with pgvector storage. Honcho is AGPL-3.0, its stack is Postgres with pgvector, and it ships with auth off, so you add your own access control before exposing it. Mem0 is the more permissive license; Honcho is the one for peer-centric modelling.
 
 ### Is Mem0 open source, and can I self-host it?
 
