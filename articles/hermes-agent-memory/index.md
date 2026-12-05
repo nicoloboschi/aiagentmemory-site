@@ -241,9 +241,9 @@ Yes, in two ways. MEMORY.md and USER.md load into every new session. Older conve
 
 Hermes's two memory files have hard caps: MEMORY.md at 2,200 characters and USER.md at 1,375. A write over the cap is refused with an error, and per the docs Hermes never compacts memory on its own. Consolidate once usage passes 80%, which the memory header shows. Keep entries short, run one external provider at most, and turn on sessions.auto_prune only if you accept deleting ended sessions past retention_days (default 90).
 
-### Does Hermes Agent memory cause RAM leaks?
+### Does Hermes Agent memory use a lot of RAM or leak?
 
-The two memory files stay under their caps, so they are not the source of growth. The growth the Hermes docs describe is on disk: state.db can reach multiple GB on gateway and cron installs when pruning is off. We found no Hermes doc on heap snapshots or reachable-memory leaks, so check the Hermes issue tracker for a RAM problem.
+The two memory files stay under their caps, so they are not the source of growth. The growth the Hermes docs describe is on disk: state.db can reach multiple GB on gateway and cron installs when pruning is off. For RAM, the closest report we found is open Hermes issue 150518 (opened 7 November 2026, on v0.22.5, macOS): the gateway froze for minutes while a full garbage-collection pass ran on a large, partly swapped-out heap. It is a bug report with thread samples, not a documented fix. We found no Hermes doc on heap snapshots or reachable-memory leaks.
 
 ### Why does Hermes save things about me I never said?
 
