@@ -2,12 +2,12 @@
 
 > What Mem0 is in 2026: how it extracts and stores memories, open source vs Platform, graph memory, setup, delete, and the new Free + bring-your-own-key pricing (Oct 26).
 
-Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-11-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-05 · aiagentmemory.org
 
 
-**Mem0** ("mem-zero") is an open-source memory layer for AI agents. It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
+**Mem0** ("mem-zero") is an open-source memory layer for AI agents (Apache 2.0 library, as of 5 December 2026). It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
 
-This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change, and again on 4 December 2026 (Free and Custom plans, limits as stated; no change). The latest `mem0ai` package on PyPI is 2.2.1 (checked 4 December 2026); its GitHub release is dated 25 September 2026.
+This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change, and again on 5 December 2026 (Free and Custom plans, limits as stated; no change). The latest `mem0ai` package on PyPI is 2.2.1 (checked 5 December 2026); its GitHub release is dated 25 September 2026.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 The company behind it was founded by **Taranjeet Singh** and **Deshraj Yadav** and went through Y Combinator's S24 batch. Singh previously built Embedchain, an open-source RAG framework. In October 2025 Mem0 announced $24 million in combined seed and Series A funding led by Basis Set Ventures, according to [Inc42](https://inc42.com/buzz/mem0-raises-24-mn-to-scale-its-ai-memory-infrastructure).
 
-The GitHub repository had about 68,000 stars at the end of October 2026, the most of any agent memory project. The current Python package is `mem0ai` 2.2.1.
+The GitHub repository had 70,091 stars on 5 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
 
 ## How Mem0 stores and retrieves memory
 
@@ -151,7 +151,7 @@ Mem0 changed its Platform pricing on 26 October 2026. The [pricing page](https:/
 | Retrievals per month | 1,000 | 10,000 | Set to your volume |
 | Who pays for model calls | Mem0 | You (OpenAI, Anthropic, Azure OpenAI or OpenRouter key) | Set in the agreement |
 | Past the limit | Calls return an error | Optional usage-based billing with a monthly cap you set | Set in the agreement |
-| Graph memory, Dream, SSO, on-prem | No | No | Yes |
+| Graph memory, Dream, user profiles, advanced analytics, SSO, on-prem | No | No | Yes (Custom, per Mem0's pricing page, 5 Dec 2026) |
 
 After 30 days without a key, stored memories stay and search keeps working up to 1,000 calls a month, but new adds return an error. Users who signed up before 26 October have until 25 November 2026. If your key fails, Mem0 doesn't fall back to its own: the add fails, and you resend it after fixing the key.
 
@@ -210,4 +210,12 @@ Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds an
 ### Which LLM and embedding model does Mem0 use by default?
 
 The open-source library defaults to OpenAI: gpt-5-mini for extraction and text-embedding-3-small for embeddings, with a local Qdrant store. You can swap in Anthropic, Gemini, Groq, Ollama, Bedrock and others through the config, and the README suggests a stronger embedding model for hybrid search.
+
+### Is Mem0 a memory service?
+
+Yes. Your code calls Mem0: add after a turn, search before the next model call. You can run it as a Python library (pip install mem0ai), as a self-hosted server with Docker, or as the hosted Mem0 Platform with an API key. It doesn't run your agent or your model.
+
+### How do I implement Mem0 in my app?
+
+Install mem0ai, call memory.add with the messages and a user_id after each turn, and call memory.search with filters={'user_id': ...} before the next model call. Put the hits in your prompt. The defaults use OpenAI models, so you need an OpenAI key unless you change the config; the code example on this page runs fully local with Ollama and Qdrant.
 

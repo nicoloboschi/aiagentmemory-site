@@ -1,15 +1,15 @@
 # Mem0 Alternatives: 7 Agent Memory Tools Compared
 
-> Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Oct 2026).
+> Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-05 · aiagentmemory.org
 
 
-**Mem0 alternatives** are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing.
+**Mem0 alternatives** (as of 5 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing.
 
 For long histories, Hindsight has the strongest published numbers. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval.
 
-Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page, checked in October 2026. Mem0's pricing and comparison figures were re-checked on 4 December 2026.
+Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Mem0's pricing and comparison figures were re-checked on 5 December 2026, and every price in the table was re-read from its vendor's pricing page that day. Cognee's price changed after October; the table has the new one.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -35,17 +35,17 @@ Mem0 is still a solid default for user-preference memory in chat apps. The commo
 
 ## Mem0 alternatives at a glance
 
-| Tool | What it is | License | Self-host | Memory model | Hosted pricing (Oct 2026) |
+| Tool | What it is | License | Self-host | Memory model | Hosted pricing (5 Dec 2026) |
 |---|---|---|---|---|---|
-| **Zep** | Managed context graph service | Proprietary service | Enterprise BYOC only | Temporal context graph per user or account | Free 10,000 credits/mo; Flex $125/mo |
+| **Zep** | Managed context graph service | Proprietary service | Enterprise BYOC only | Temporal context graph per user or account | Free 10,000 credits/mo; Flex $125/mo (50,000 credits, then $25 per 10,000) |
 | **Graphiti** | Zep's open-source graph framework | Apache 2.0 | Yes, with Neo4j, FalkorDB or Neptune | Bi-temporal knowledge graph with episodes | None (library) |
-| **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | Agent-edited memory files (MemFS), message search, dreaming | Free; Pro $20/mo |
-| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Graph + vector + relational stores | Free 1M tokens; $1 per 1M tokens |
+| **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | Agent-edited memory files (MemFS), message search, dreaming | Free (3 stateful agents); Pro $20/mo with $20 of credits |
+| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Graph + vector + relational stores | $0 plan with 100M tokens/mo, then $0.10 per 1M tokens; $99/mo and $499/mo plans |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, full server included | Yes, Docker, pip, Helm or embedded; every feature included | Facts, experiences, observations, mental models | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, free credits |
-| **Supermemory** | Memory, RAG and user-profile API | MIT (repo) | Local server; self-hosting listed on Scale plan | Extracted facts, user profiles, hybrid search | Free $5 credits; Pro $19/mo |
+| **Supermemory** | Memory, RAG and user-profile API | MIT (repo) | Local server; self-hosting listed on Scale plan | Extracted facts, user profiles, hybrid search | Free ($5 usage); Pro $19/mo ($20 usage); Scale $399/mo |
 | **LangMem** | Memory library for LangGraph | MIT | Yes (library) | Extracted memories in LangGraph's store | None (library) |
 
-Prices are the vendors' published list prices and change often. Check the linked pricing pages before you commit.
+Sources for the prices: each vendor's pricing page, read on 5 December 2026 (Zep, Letta, Cognee, Supermemory). Prices change often, so check the linked pricing page before you commit.
 
 ## Zep and Graphiti
 
@@ -72,7 +72,7 @@ Details, setup and pricing are in our [Letta guide](/articles/letta-ai-guide/); 
 
 ## Cognee
 
-**Cognee** turns documents, code and conversations into a self-hosted knowledge graph plus vector index. Its API is four verbs: `remember`, `recall`, `improve` and `forget`. Since v1.6 (September 2026) it can build and search text memory with local models and no LLM key, per the [Cognee README](https://github.com/topoteretes/cognee).
+**Cognee** turns documents, code and conversations into a self-hosted knowledge graph plus vector index. Its API is four verbs: `remember`, `recall`, `improve` and `forget`. Since v1.6 (September 2026) it can build and search text memory with local models and no LLM key, per the [Cognee README](https://github.com/topoteretes/cognee). Its pricing page, read on 5 December 2026, starts at $0 with 100M tokens a month, then $0.10 per 1M tokens, so a test costs nothing.
 
 - **Pick Cognee** if your memory is mostly documents and code, you want graph retrieval, and you want it open source and self-hosted. It can also import memory from Mem0, Letta, Zep and Graphiti.
 - **Look elsewhere** if you only need per-user chat facts. A graph pipeline is more machinery than that job needs.
@@ -107,7 +107,7 @@ More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 **Supermemory** is a hosted memory and context API. It extracts facts, keeps auto-maintained user profiles, and combines RAG over your files with personal memory in one query. It ships connectors (Google Drive, Gmail, Notion, OneDrive, GitHub) and plugins for Claude Code, Cursor, Codex and others.
 
 - **Pick Supermemory** if you want memory, RAG and connectors from one API with little setup.
-- **Look elsewhere** if fully open, self-run infrastructure is a hard requirement. A local server exists, but the pricing page lists self-hosting under the $399/month Scale plan.
+- **Look elsewhere** if fully open, self-run infrastructure is a hard requirement. A local server exists, but the pricing page (read 5 December 2026) lists a "self-hosted option" on the $399/month Scale plan, and air-gapped self-hosting only under Custom.
 
 See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its own comparison.
 
