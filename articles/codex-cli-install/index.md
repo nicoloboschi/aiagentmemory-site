@@ -66,6 +66,7 @@ Hindsight is open source at [github.com/vectorize-io/hindsight](https://github.c
 - [How to install Claude Code](/articles/install-claude-code/): the same steps for the other terminal coding agent.
 - [How to install Gemini CLI](/articles/gemini-cli-install/): Google's terminal agent, with its GEMINI.md memory files.
 - [Codex memory](/articles/codex-memory/): AGENTS.md, memories and how to add Hindsight.
+- [codex ollama](/articles/codex-ollama/): run Codex on a local or cloud model through Ollama, after this install.
 - [Codex CLI config reference](/articles/codex-cli-config-reference/): the keys in `config.toml`.
 - [Codex skills](/articles/codex-skills/): where skill folders live, how to install one, and how to turn one off.
 - [Codex MCP](/articles/codex-mcp/): how to add, check and remove MCP servers, and which ones give Codex memory.

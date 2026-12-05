@@ -142,7 +142,7 @@ Not the current product, unless you're on Enterprise. Your options:
 - **Docker Compose, from the Graphiti README (read 2026-11-14).** The repo ships Compose files for Neo4j, and a FalkorDB one started with `docker compose --profile falkordb up`. Its MCP server can run in Docker with Neo4j. The examples use default database credentials, so change them before you expose a port.
 - **Local models.** Graphiti can use local servers (Ollama, vLLM, llama.cpp, LM Studio) through their OpenAI-compatible endpoints. The README warns that Graphiti "works best with LLM services that support Structured Output", so a small local model may fail to produce valid entity and edge JSON. Test extraction before you commit.
 - **BYOC** on the Enterprise plan deploys Zep inside your own cloud.
-- **Another open-source memory server.** If you want a whole service rather than an engine, [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) runs in one Docker container with embedded PostgreSQL, with graph and time-range recall, consolidation and `reflect` all in the open-source release. It doesn't keep Zep-style validity windows per fact; it refines consolidated observations instead.
+- **Another open-source memory server.** If you want a whole service rather than an engine, [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) runs in one Docker container with embedded PostgreSQL, with graph and time-range recall, consolidation and `reflect` all in the open-source release. It doesn't keep Zep-style validity windows per fact; it refines consolidated observations instead. If you are moving a Zep graph, see [migrate Zep to Hindsight](/articles/migrate-zep-to-hindsight/) for the export and load steps.
 
 ### What changed in Graphiti 0.31 (October 2026)
 

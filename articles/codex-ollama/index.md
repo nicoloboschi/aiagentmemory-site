@@ -1,6 +1,6 @@
 # Ollama Launch Codex (2026): Local Models Setup and Memory
 
-> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama docs read 2026-12-04.
+> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama docs read 2026-12-05.
 
 Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-05 · aiagentmemory.org
 
@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-05 �
 
 ## Quick setup
 
-Ollama's Codex integration page (docs.ollama.com/integrations/codex, read 2026-12-04) gives two ways in.
+Ollama's Codex integration page (docs.ollama.com/integrations/codex, read 2026-12-05) gives two ways in. Install the Codex CLI first; the page uses `npm install -g @openai/codex`.
 
 The launch command sets up Codex for you:
 
@@ -31,6 +31,18 @@ codex --oss -m gpt-oss:120b
 
 For a cloud model, Ollama's page uses the `-cloud` suffix in the model name, for example `gpt-oss:120b-cloud`. Codex web-search requests that go through the Ollama profile are run by Ollama, for both local and cloud models, according to the same page.
 
+**Every Ollama step for Codex, from Ollama's Codex page (read 5 December 2026):**
+
+| Step | What it does |
+|---|---|
+| `ollama launch codex` | Refreshes the model catalog and starts Codex on a dedicated Ollama profile |
+| `ollama launch codex --config` | Sets up the profile without starting Codex |
+| `ollama launch codex --restore` | Removes the launch profile and the generated model catalog |
+| `codex --oss -m <model>` | Starts Codex on Ollama with the model you name; add `-cloud` for a cloud model |
+| `ollama pull <model>` | Adds a model to the `/model` picker; run it before you launch |
+| `/model` (inside Codex) | Switches between installed, tool-capable Ollama models without a restart |
+| `codex --profile ollama-launch` | Starts Codex on the saved profile in `~/.codex/ollama-launch.config.toml` |
+
 ## Keep the setup in a profile
 
 If you want the setup to stick, Ollama's page says to create `~/.codex/ollama-launch.config.toml`. It sets the model, the provider and the base URL. The page's example uses `http://localhost:11434/v1/` with `wire_api = "responses"`, and then you start Codex with:
@@ -41,7 +53,7 @@ codex --profile ollama-launch
 
 Codex's own config options are in [the Codex CLI config reference](/articles/codex-cli-config-reference/). Install steps are in [the Codex CLI install guide](/articles/codex-cli-install/).
 
-Ollama is the most-starred and most-downloaded local runner we checked: see [local LLM statistics](/articles/local-llm-statistics/) for the numbers and the other runners.
+Ollama is the most-starred and most-downloaded local runner we checked, as of 22 November 2026: see [local LLM statistics](/articles/local-llm-statistics/) for the numbers and the other runners.
 
 ## Local or cloud: which to pick
 
@@ -60,7 +72,7 @@ Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS
 
 If you want facts to carry across sessions and tools, a separate memory store is the usual route. [Hindsight](https://github.com/vectorize-io/hindsight) is one option. Its Coding Agents package covers Codex CLI, along with 21 other CLI agents. Install it from your repo folder with `npx @vectorize-io/hindsight-coding-agents install all`, or name one agent, per the [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents), read 2026-11-12. Each repo gets its own memory bank, and every agent in that package shares it.
 
-Hindsight's README lists Ollama among its 25+ LLM providers. So if you host the Hindsight server yourself, its memory writes can run on a local Ollama model. This page did not test how well a small local model extracts facts, so check the result on your own sessions.
+Hindsight's README lists Ollama among its 25+ LLM providers. So if you host the Hindsight server yourself, its memory writes can run on a local Ollama model. Hindsight 1.3.1 (2 December 2026) also fixed consolidation stalls with Ollama, per Vectorize's release notes. This page did not test how well a small local model extracts facts, so check the result on your own sessions.
 
 Where Hindsight fits, with its sourced strengths:
 
@@ -71,19 +83,27 @@ The limits: each memory write calls an LLM, so a local model makes every save sl
 
 ## Which setup to start with
 
-1. Run `ollama launch codex` and check that Codex reads your repo.
+1. Install the Codex CLI, then run `ollama launch codex` and check that Codex reads your repo.
 2. Set the context window to at least 64k tokens before you judge quality.
 3. Keep AGENTS.md for rules you always want followed.
 4. Add a memory store only when sessions need to remember each other. [Hindsight](/articles/ai-memory-hindsight/) is the one this site covers in depth.
 
-Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) (read 2026-12-04); [Hindsight README](https://github.com/vectorize-io/hindsight); [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) (read 2026-11-12); [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight).
+Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) (read 2026-12-05); [Ollama, ChatGPT Desktop](https://docs.ollama.com/integrations/chatgpt) (read 2026-12-05); [OpenAI, Codex CLI install](https://developers.openai.com/codex/cli) (read 2026-12-05); [Hindsight README](https://github.com/vectorize-io/hindsight); [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) (read 2026-11-12); [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight).
 
 
 ## FAQ
 
 ### How do I run Codex CLI with Ollama?
 
-Run ollama launch codex to start Codex against Ollama's models, or run codex --oss to use the local Ollama provider directly. Pick a model with -m, for example codex --oss -m gpt-oss:120b. Ollama's Codex page, read 2026-12-04, gives these commands.
+Run ollama launch codex to start Codex against Ollama's models, or run codex --oss to use the local Ollama provider directly. Pick a model with -m, for example codex --oss -m gpt-oss:120b. Ollama's Codex page, read 2026-12-05, gives these commands.
+
+### How do I install Codex CLI before ollama launch codex?
+
+Install it first. OpenAI's Codex CLI docs give the standalone installer, curl -fsSL https://chatgpt.com/codex/install.sh | sh, and also npm and Homebrew. Ollama's Codex page uses npm install -g @openai/codex. Both were read on 5 December 2026.
+
+### Can I run a model I pulled into Ollama with Codex?
+
+Yes, if the model supports tool calls. Run ollama pull <model> before you launch Codex. Then /model inside Codex lists your installed, tool-capable Ollama models. Ollama's Codex page, read 5 December 2026, describes this.
 
 ### What context window does Codex need with Ollama?
 
@@ -91,7 +111,7 @@ Ollama's Codex page says to use a context window of at least 64k tokens for Code
 
 ### How do I switch models inside Codex with Ollama?
 
-Type /model inside Codex. It lists your installed, tool-capable Ollama models and switches without a restart. The starting model stays selected, and each model keeps its own context window, vision and thinking settings. Ollama's Codex page, read 4 December 2026, describes this.
+Type /model inside Codex. It lists your installed, tool-capable Ollama models and switches without a restart. The starting model stays selected, and each model keeps its own context window, vision and thinking settings. Ollama's Codex page, read 5 December 2026, describes this.
 
 ### How do I undo ollama launch codex?
 
@@ -99,7 +119,7 @@ Run ollama launch codex --restore. It removes the Ollama launch profile and the 
 
 ### Does Codex web search work with Ollama?
 
-Yes. Web-search requests sent through the Ollama profile are run by Ollama, for both local and cloud models. Sign in with ollama signin first. To turn web search off for one session, run codex --profile ollama-launch -c 'web_search="disabled"'. Source: Ollama's Codex page, read 4 December 2026.
+Yes. Web-search requests sent through the Ollama profile are run by Ollama, for both local and cloud models. Sign in with ollama signin first. To turn web search off for one session, run codex --profile ollama-launch -c 'web_search="disabled"'. Source: Ollama's Codex page, read 5 December 2026.
 
 ### Does Codex memory work with Ollama models?
 
@@ -107,5 +127,5 @@ Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS
 
 ### Can I use Ollama models in the Codex app or ChatGPT desktop?
 
-Yes, from Ollama v0.34.0 or newer. In the Ollama desktop app, open Apps and turn ChatGPT (Desktop) on, then in Ollama Settings pick up to five local or cloud models. They appear in ChatGPT's Codex mode. Only Codex mode sends requests to Ollama; regular chat and voice keep ChatGPT's usual connection. Source: Ollama's ChatGPT Desktop page, read 5 December 2026.
+Yes, from Ollama v0.34.0 or newer. In the Ollama desktop app, open Apps and turn ChatGPT (Desktop) on, then in Ollama Settings pick up to five local or cloud models. They appear in ChatGPT's Codex mode. Only requests made with an Ollama model go to Ollama; regular chat and voice keep ChatGPT's usual connection. Source: Ollama's ChatGPT Desktop page (docs.ollama.com/integrations/chatgpt), read 5 December 2026.
 

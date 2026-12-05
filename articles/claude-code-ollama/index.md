@@ -64,6 +64,8 @@ Where Hindsight fits, with its sourced strengths:
 
 The limits: each write calls an LLM, so a local model adds time to every save. Hindsight also returns more context per recall than Mem0 by default, so set a lower `max_tokens` if local context is tight. For a single short project, the built-in CLAUDE.md files may be enough.
 
+If you want Codex on the same local models instead, see [codex ollama](/articles/codex-ollama/): the `ollama launch codex` steps and Ollama's `/model` picker for Codex.
+
 ## Which memory to start with
 
 1. Get Claude Code running on Ollama with the launch command. Confirm it reads your repo.
