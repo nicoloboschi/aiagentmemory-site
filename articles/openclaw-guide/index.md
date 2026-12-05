@@ -81,6 +81,21 @@ To add skills (install from ClawHub, write a SKILL.md, check before you install)
 
 For OpenClaw's stars and npm downloads next to eight other open-source personal agents, see [open-source personal AI agent statistics](/articles/personal-ai-agent-statistics/).
 
+## Commands you will use
+
+The commands below are from the OpenClaw README, the security docs, the memory docs and the 2026.12.3 changelog, all read 5 December 2026.
+
+| Command | What it does | Source |
+|---|---|---|
+| `openclaw onboard --install-daemon` | Runs onboarding after a package install and installs the Gateway as a service | README |
+| `openclaw gateway status` | Shows whether the Gateway is running | README |
+| `openclaw dashboard` | Opens the Control UI | README |
+| `openclaw security audit` | Checks the install against the security defaults and lists findings | Security docs |
+| `openclaw doctor` | Lists excluded memory files and repairs config | Memory docs, changelog |
+| `openclaw memory status` | Shows the memory index and its embedding provider | Memory docs |
+| `openclaw memory index --force` | Rebuilds the memory index | Memory docs |
+| `openclaw update` | Updates OpenClaw. The 2026.12.3 changelog says it uses npm, not Git, for a global npm install inside a Homebrew checkout | 2026.12.3 changelog |
+
 ## What to check first
 
 1. Run `openclaw gateway status` and send one message in the Control UI.
