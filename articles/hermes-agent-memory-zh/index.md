@@ -2,7 +2,7 @@
 
 > Hermes Agent 用 MEMORY.md（2,200 字符）和 USER.md（1,375 字符）记住内容，每次会话开始时加载一次，并用 SQLite 搜索历史会话。说明它的 9 个外部记忆插件怎么选，以及 Hermes 为什么会忘事。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-11-13 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Hermes Agent 的记忆由两个小文件加一份可搜索的历史组成。** 这两个文件都由 agent 自己管理：`MEMORY.md`（2,200 字符）存 agent 的笔记，`USER.md`（1,375 字符）存你的资料。两者在会话开始时加载进系统提示词。较早的对话存在 SQLite 里，需要时再搜索。还可以再加一个外部插件。
@@ -96,7 +96,7 @@ Hermes 可以在内置文件之外同时运行**一个外部插件**。启用后
 | **Mem0** | LLM 事实抽取，语义搜索和去重 | 云端、自托管或进程内 | 4 |
 | **Hindsight**（Vectorize） | 带知识图谱和实体解析的长期记忆 | 云端、嵌入式 Postgres 或本地服务器 | 3 |
 | **Holographic** | 本地 SQLite 事实库，带 FTS5、信任评分和 HRR 代数 | 仅本地 | 2 |
-| **RetainDB** | 带混合搜索的云记忆 API | 云端（标价每月 20 美元） | 10 |
+| **RetainDB** | 带混合搜索的云记忆 API，覆盖七种记忆类型 | 付费账户；也可指向自建实例 | 文档未统计 |
 | **ByteRover** | 本地优先的记忆，通过 `brv` 命令行工具 | 本地，可选云同步 | 3 |
 | **Supermemory** | 带用户画像召回的语义长期记忆 | 云端或自托管 | 4 |
 | **Memori**（Memori Labs） | 结构化长期记忆 | Memori Cloud | 5 |
@@ -138,6 +138,18 @@ hermes memory off               # disable the external provider
 
 九个插件中，Hindsight 和 Mem0 是仅有公开正面对比数字的两个。在 Mem0 自己的对比页上，两者在 LongMemEval（94.6 对 94.4）和 LoCoMo（92 对 92.5）上基本持平；在长历史的 BEAM 测试中，Hindsight 领先：1M token 时 73.9 对 64.1，10M token 时 64.1 对 48.6（均为厂商自测）。对于运行数月的 Hermes agent，这一点很重要。Hermes 文档还说，Hindsight 的 `hindsight_reflect` 工具"提供其他插件都没有的跨记忆综合"。[Hindsight](https://github.com/vectorize-io/hindsight) 是 MIT 许可，自托管服务器包含全部功能，并且可以通过 Ollama、LM Studio 或 llama.cpp 使用本地模型，所以在数据不能离开机器时也能用。代价是：Hindsight 服务器在默认设置下，每次检索返回的上下文比 Mem0 多（按 Mem0 的测量，24K 到 44K 对比 7K 以下的 token）。Hermes 插件把这个值限制在每轮 4,096 个 token（`recall_max_tokens`），并且按 Hindsight 的 Hermes 集成文档，默认只召回已整理的观察；由于 Hermes 每轮都会预取召回，如果你在意提示词成本，请调低这个上限。每次写入还要调用 LLM，所以写入比本地 FTS 存储更贵。详见 [Mem0 与 Hindsight 对比](/articles/mem0-vs-hindsight/)。
 
+**最直接的一次 Hermes 实测：DolphinBench。** 这项测试由 Mem0 团队完成（arXiv 2609.24971，表 2，2026 年 12 月 5 日核对）。它用 Hermes 配合 GPT-5.6-Luna，在 600 个需要早先历史的任务上评估每个记忆系统。Mem0 的准确率最高。Hindsight 第二，成本比 Mem0 低，但中位延迟最慢。这项测试不是 Vectorize 做的。
+
+| Hermes 中的记忆（GPT-5.6-Luna） | 准确率（%） | 总成本（美元） | 中位延迟（秒） |
+|---|---|---|---|
+| Mem0 | 70.67 | 96.21 | 37.69 |
+| Hindsight | 69.50 | 84.65 | 55.31 |
+| Honcho | 68.50 | 142.85 | 44.66 |
+| 仅内置文件 | 65.67 | 61.48 | 44.35 |
+| Supermemory | 59.17 | 345.64 | 52.68 |
+
+同一次测试中，只用内置文件的成本最低，而 Hindsight 的准确率比它高 3.8 个百分点。换成 MiniMax M3 作为 agent 时，Hindsight 得 41.00，Mem0 得 47.83，内置文件得 26.50。DolphinBench 没有在 Claude Code 上跑过 Hindsight。
+
 [Hindsight v1.2.0](https://github.com/vectorize-io/hindsight/releases/tag/v1.2.0)（2026 年 11 月 3 日）根据其 PR 修复了 Hermes 插件的主要缺口：
 
 | v1.2.0 之前的问题 | 现在 | PR |
@@ -149,6 +161,8 @@ hermes memory off               # disable the external provider
 | Hermes Docker 镜像中插件找不到 `uvx` | 可以找到 | [#6000](https://github.com/vectorize-io/hindsight/pull/6000) |
 
 同一版本给 Hindsight 的 OpenClaw 插件提供了相同的三个工具，所以同一个记忆库可以同时被两个 agent 使用，见 [OpenClaw 与 Hermes Agent 记忆对比](/articles/openclaw-vs-hermes-agent-memory/#same-tools-in-both-agents-hindsight-v120)。
+
+Hindsight 1.3.1（2026 年 12 月 2 日）是最新的 Hindsight 服务器版本。与 Hermes 记忆关系最大的改动是：回忆时，问题里的日期（如“上周二”）由一个小型本地模型读取，支持 16 种语言。这些测试由 Vectorize 自己完成，其文章也列出了限制，例如暂不支持印度历法的日子。
 
 ## Hermes v0.23.0 的记忆变化
 
@@ -213,7 +227,15 @@ Hermes 在 ~/.hermes/memories/ 里保存两个小文件：MEMORY.md 存 agent �
 
 ### Hermes Agent 最好的记忆插件是哪个？
 
-取决于你的需求，Hermes 的文档没有指定一个。需要几个月的历史时选 Hindsight，因为它的 hindsight_reflect 工具提供跨记忆综合，文档称其他插件都没有这个功能。需要建模用户时选 Honcho，想要托管的自动抽取时选 Mem0，想要完全本地且不依赖额外服务时选 Holographic。如果两个内置文件已经够用，就不用装插件。
+取决于你的需求，Hermes 的文档没有指定一个。需要几个月的历史时选 Hindsight，因为它的 hindsight_reflect 工具提供跨记忆综合，文档称其他插件都没有这个功能。需要建模用户时选 Honcho，想要托管的自动抽取时选 Mem0，想要完全本地且不依赖额外服务时选 Holographic。在 DolphinBench（由 Mem0 团队运行的 600 项任务基准）中，Hermes 配合 GPT-5.6-Luna 时，Mem0 得分 70.67%，Hindsight 得分 69.50%。如果两个内置文件已经够用，就不用装插件。
+
+### Hermes 提示记忆已满，怎么优化？
+
+Hermes 的两个记忆文件有硬性上限：MEMORY.md 为 2,200 字符，USER.md 为 1,375 字符。超过上限的写入会被拒绝并返回错误，按文档，Hermes 从不自动压缩记忆。用量超过 80% 时就该整理一次，用量显示在记忆标题里。条目要短，外部插件最多只开一个；只有在你接受删除超过 retention_days（默认 90 天）的已结束会话时，才打开 sessions.auto_prune。
+
+### Hermes Agent 记忆会导致内存（RAM）泄漏吗？
+
+两个记忆文件都保持在上限之内，所以它们不是增长的来源。Hermes 文档描述的增长发生在磁盘上：在网关和定时任务的安装中，如果不开启清理，state.db 可以达到几个 GB。我们没有找到 Hermes 关于堆快照或可达内存泄漏的文档，遇到 RAM 问题请到 Hermes 的 issue 页面查询。
 
 ### 为什么 Hermes 会保存一些我从没说过的事？
 
