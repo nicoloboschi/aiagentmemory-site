@@ -167,6 +167,8 @@ For how the built-in memory works, see [OpenClaw memory: how it works and which 
 - Hindsight plugin: [Hindsight v1.2.0 release notes](https://github.com/vectorize-io/hindsight/releases/tag/v1.2.0), read 2026-11-05.
 - BEAM figures: [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight), vendor-run.
 
+**See also:** [OpenClaw guide](/articles/openclaw-guide/) for install and first run.
+
 
 ## FAQ
 

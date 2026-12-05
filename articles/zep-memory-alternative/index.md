@@ -125,6 +125,8 @@ Two checks before you migrate:
 1. **Do you rely on fact history?** If your agent answers "what was true before?", you need explicit time handling. Graphiti does it with validity windows; Hindsight with time-aware recall and evidence-backed observations. Read more on [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/).
 2. **Who pays for extraction?** Self-hosting removes Zep's credits but not the LLM calls. Graphiti, Mem0 and Hindsight all call an LLM on writes, so estimate tokens per message before you compare bills.
 
+**See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, and [how to move from Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
+
 
 ## FAQ
 

@@ -2,7 +2,7 @@
 
 > Janitor AI memory is a fixed window of about 8K to 9K tokens on free JLLM, and the oldest messages drop first. A new chat starts empty, so it does not remember other chats. Covers permanent vs temporary tokens, Chat Memory and the August 2026 changes.
 
-Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-11-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
@@ -119,4 +119,8 @@ A test where saved memory replaced the old messages it covered reached all users
 ### Does Janitor AI remember other chats with the same bot?
 
 No. Chat Memory belongs to one chat, not to the character, so a new chat with the same bot starts with an empty memory. Branching a chat copies its memory into the branch. To carry facts into a new chat, paste a short recap into its Chat Memory box.
+
+### When should I start a new Janitor AI chat?
+
+Start a new chat when the bot repeats itself, loses the plot or forgets key facts, as Janitor's help center suggests. Before you switch, use the summarize option or an out-of-character recap so the essentials are in Chat Memory. The new chat starts with an empty memory, so only what you paste into its Chat Memory box carries over.
 

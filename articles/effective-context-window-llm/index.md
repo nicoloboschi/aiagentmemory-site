@@ -2,7 +2,7 @@
 
 > Yes, it is a real limit: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test on GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
 
-Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
@@ -186,4 +186,8 @@ Yes. A 1M-token window is large, but accuracy still drops well before the advert
 ### How do you keep context from getting lost in a long conversation?
 
 Two ways: summarize or compact old turns, and keep long-lived facts outside the prompt so only what matters for this call goes back in. The table above shows how Letta, Mem0, ChatGPT and Claude do the second.
+
+### What are the trade-offs between a long context window and retrieval?
+
+A long window keeps the whole text in view, but it costs more on every call and accuracy drops as the prompt grows, well before the advertised size. Retrieval sends only the passages that match, so it is cheaper and faster, but if retrieval misses the right passage, the model never sees the fact. The fix table above lists the trade-off for each option.
 

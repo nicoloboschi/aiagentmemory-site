@@ -178,6 +178,8 @@ What helps in practice:
 
 More attacks and defenses are on [AI memory injection](/articles/ai-memory-injection/).
 
+**See also:** [coding agent memory statistics](/articles/coding-agent-memory-statistics/), with GitHub stars and package downloads collected on a stated date.
+
 
 ## FAQ
 

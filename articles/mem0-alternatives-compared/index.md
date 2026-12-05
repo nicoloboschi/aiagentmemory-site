@@ -143,6 +143,8 @@ Two practical checks before you switch:
 1. **Who runs it?** A library (LangMem, Mem0 OSS), a server you deploy (Hindsight, Cognee, Graphiti plus a graph DB), or a hosted API (Zep, Supermemory, Mem0 Platform).
 2. **What does a write cost?** Mem0 v3 makes one LLM call per add. Graphiti and Hindsight's retain also use an LLM to extract facts, and Hindsight's consolidation adds more LLM calls. Cognee can extract with a small local model when no LLM key is set. At high message volume, extraction is usually the biggest bill.
 
+**See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, and [how to move from Mem0 to Hindsight](/articles/migrate-mem0-to-hindsight/).
+
 
 ## FAQ
 

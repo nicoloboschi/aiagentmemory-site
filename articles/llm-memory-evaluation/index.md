@@ -2,7 +2,7 @@
 
 > How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
 
-Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **LLM memory evaluation** means testing whether a model or agent can recall, update and reason over information from earlier sessions. The standard benchmarks are **LoCoMo** and **LongMemEval**, with **MemoryAgentBench** and **BEAM** as harder, newer tests. Each feeds a long chat history to the system, then asks questions only that history can answer.
@@ -254,4 +254,8 @@ In late October 2026, three arXiv papers added domain tests: SciValidityBench (w
 ### Can I trust memory benchmark scores published by vendors?
 
 Treat them as self-reported claims. Each vendor picks its own answer model, judge model, prompts and retrieval budget, so scores from different vendors aren't directly comparable. Rerun the benchmark yourself with fixed settings before choosing a system.
+
+### How do I test my own agent memory with a minimal setup?
+
+Use LongMemEval, since its data and judge script are public. Clone the repo, load the Hugging Face data, ingest each question's sessions in date order into your memory system, ask each question with the current date, and save one JSON line per answer. Then score it with the evaluation script, which needs an OpenAI API key. Score retrieval, the decision made from it and the final answer as separate numbers, so you can see where a failure starts. The step-by-step list is in the section below.
 

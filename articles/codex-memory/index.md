@@ -2,7 +2,7 @@
 
 > How OpenAI Codex memory works (0.167.0): AGENTS.md load order and 32 KiB limit, Codex memories (v2 by default for new users), default limits and models (gpt-6-luna extraction, gpt-6.1-terra consolidation), config keys, importing Claude Code memory, and adding Hindsight.
 
-Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **Codex memory** is two built-in layers. **AGENTS.md files** hold instructions you write, and Codex loads them at the start of every run. **Codex memories**, off by default, turn useful context from past chats into local files under `~/.codex/memories_v2/` (older setups: `memories/`). For memory that is searchable, shared across agents or kept on a server, add a hook-based plugin such as Hindsight.
@@ -198,4 +198,8 @@ Since Codex 0.167.0 (6 November 2026) the defaults are gpt-6-luna for per-chat e
 ### Can I add long-term memory to Codex beyond its built-in memories?
 
 Yes. Hook-based memory servers plug into Codex CLI. Hindsight installs with npx @vectorize-io/hindsight-coding-agents install codex and keeps one memory bank per repository, shared with Claude Code and other agents. agentmemory (rohitg00) installs as a Codex plugin and runs locally.
+
+### Do Codex memories use extra tokens?
+
+Codex builds memories in the background after a chat has been idle, so the memory step does not hold up the end of a chat. This page gives no token count for memory use, so measure it on your own sessions. What does cost tokens on every run is your AGENTS.md: Codex loads it each time, and it is cut at 32 KiB unless you raise the limit.
 

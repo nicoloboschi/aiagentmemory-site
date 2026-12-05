@@ -2,7 +2,7 @@
 
 > ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama docs read 2026-12-04.
 
-Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-05 · aiagentmemory.org
 
 
 **`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
@@ -104,4 +104,8 @@ Yes. Web-search requests sent through the Ollama profile are run by Ollama, for 
 ### Does Codex memory work with Ollama models?
 
 Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS.md files, but a store that keeps facts across sessions and tools needs a separate tool. Hindsight's Coding Agents package covers Codex CLI and can run its LLM through Ollama if you host the server yourself.
+
+### Can I use Ollama models in the Codex app or ChatGPT desktop?
+
+Yes, from Ollama v0.34.0 or newer. In the Ollama desktop app, open Apps and turn ChatGPT (Desktop) on, then in Ollama Settings pick up to five local or cloud models. They appear in ChatGPT's Codex mode. Only Codex mode sends requests to Ollama; regular chat and voice keep ChatGPT's usual connection. Source: Ollama's ChatGPT Desktop page, read 5 December 2026.
 
