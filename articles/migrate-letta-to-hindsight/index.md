@@ -90,7 +90,7 @@ We did not run this against a live Letta server or Hindsight server. Check the f
 - **Embeddings and search scores.** Letta searches its passages with its own embedding model. Hindsight ranks results with its own recall (four strategies in parallel, then a rerank). Scores do not match.
 - **Tag filters.** Letta's search can filter by tag. This import keeps the tags on each item, but check in a test that your tag queries return the same results.
 - **Agent state and the conversation.** Messages, tool history and the agent's own edits are not in the archive. Only the passages move.
-- **Facts are re-extracted.** Hindsight builds its own facts from each passage, so the imported wording is not kept 1:1. Check important facts with `recall`.
+- **Facts are re-extracted.** In its default `concise` mode, Hindsight builds its own facts from each passage, so the imported wording is not kept 1:1. `verbatim` mode keeps the original chunk text (Hindsight's [retain docs](https://hindsight.ai/oss/developer/retain), read 5 December 2026). Check important facts with `recall`.
 
 ## What it costs
 

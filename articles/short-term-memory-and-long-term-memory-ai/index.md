@@ -121,15 +121,15 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Dates in the table: LangGraph re-read 5 December 2026, Letta 4 December 2026; Mastra, Hindsight and Mem0 were last read on 8 October 2026 and not re-read since:
+Every framework uses its own words. Dates in the table: LangGraph and Mastra re-read 5 December 2026, Letta 4 December 2026, Hindsight's README and Mem0's docs 5 December 2026:
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
 | [LangGraph / LangMem](https://langchain-ai.github.io/langmem/concepts/conceptual_guide/) | Short-term (thread state); long-term semantic, episodic, procedural | Direct mapping |
 | [Letta](https://docs.letta.com/agent-sdk/memory) (checked 4 December 2026) | Memory files in a git-backed MemFS; files under `system/` are in the prompt every turn, others are read on demand; background "dreaming" consolidates lessons | `system/` files act as working plus semantic memory; agents can also rewrite their own system prompt (procedural) |
 | [Mastra](https://mastra.ai/docs/memory/observational-memory) | Message history, "working memory" (persistent structured user data like names and goals), semantic recall, Observational Memory | Mastra's working memory is closer to CoALA semantic memory; Observational Memory compresses history into an observation log |
-| [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
-| Mem0 | "Multi-level memory": user, session and agent state | A scope split; contents are mostly extracted facts |
+| [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models (plus pages: mental models written as wiki-style documents) | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
+| [Mem0](https://docs.mem0.ai/core-concepts/memory-types) | Scopes memory by `user_id`, `agent_id` and `run_id` filters, so users, agents and sessions don't mix; contents are mostly extracted facts | A scope split; contents are mostly extracted facts |
 
 ### What is observational memory?
 

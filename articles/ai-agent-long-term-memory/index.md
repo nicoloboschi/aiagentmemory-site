@@ -279,7 +279,7 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 
 History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
-Checked numbers for long-term memory, read 3 December 2026 from Mem0's comparison page, which lists both systems. All of them are vendor-run:
+Checked numbers for long-term memory, read 5 December 2026 from Mem0's comparison page, which lists both systems (every figure matches the page that day). All of them are vendor-run:
 
 | Test | Hindsight | Mem0 Platform |
 |---|---|---|
