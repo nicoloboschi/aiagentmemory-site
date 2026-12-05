@@ -121,7 +121,7 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Dates in the table: LangGraph, Google ADK and Claude Code re-read 6 December 2026, Mastra 5 December 2026, Letta 4 December 2026, Hindsight's README and Mem0's docs 5 December 2026:
+Every framework uses its own words. Dates in the table: LangGraph, Google ADK and Claude Code re-read 6 December 2026, Mastra 6 December 2026, Letta 4 December 2026, Hindsight's README and Mem0's docs 5 December 2026:
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
@@ -135,7 +135,7 @@ Every framework uses its own words. Dates in the table: LangGraph, Google ADK an
 
 ### What is observational memory?
 
-**Observational Memory** is Mastra's name for a long-context memory feature added in `@mastra/memory` 1.1.0. Two background agents, an **Observer** and a **Reflector**, watch the agent's conversations and maintain "a dense observation log that replaces raw message history as it grows." The Observer writes observations; the Reflector merges related ones and condenses the log.
+**Observational Memory** is Mastra's name for a long-context memory feature added in `@mastra/memory` 1.1.0. Two background agents, an **Observer** and a **Reflector**, watch the agent's conversations and maintain a "dense observation log." Mastra's docs say raw messages and tool results "compress into a dense observation log, which lowers the cost and latency of every call" (checked 6 December 2026). The Observer writes observations; the Reflector merges related ones and condenses the log.
 
 In CoALA terms, it's a working-memory compression scheme that produces something between episodic notes and semantic facts. The idea is close to Generative Agents' reflection step and to the background ("subconscious") memory formation that LangMem describes.
 

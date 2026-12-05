@@ -50,7 +50,7 @@ LangMem's [episodic memory guide](https://langchain-ai.github.io/langmem/guides/
 
 ## How agents retrieve episodes
 
-Similarity alone is a weak signal for episodes. A memory from five minutes ago usually matters more than an equally similar one from last year. [Generative Agents](https://arxiv.org/abs/2304.03442) (Park et al., 2023), the best-known episodic design, scores every memory on three signals:
+Similarity alone is a weak signal for episodes. A memory from five minutes ago usually matters more than an equally similar one from last year. [Generative Agents](https://arxiv.org/abs/2304.03442) (Park et al., 2023), the best-known episodic design, scores every memory on three signals (figures checked against the paper's text on 6 December 2026):
 
 - **Recency:** exponential decay over game hours since the memory was last retrieved, with a decay factor of 0.995.
 - **Importance:** the LLM rates each memory from 1 (mundane) to 10 (poignant) when it's created. Cleaning a room scores about 2; asking a crush on a date scores about 8.
