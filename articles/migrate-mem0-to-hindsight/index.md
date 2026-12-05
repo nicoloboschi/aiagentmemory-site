@@ -35,6 +35,21 @@ Mem0's get-memories reference, checked 5 December 2026, shows each memory with `
 
 Do not use Mem0's Memory Export for this. Its docs (checked 5 December 2026) describe a schema-shaped export: you define a Pydantic-style schema, and Mem0 builds structured data from the memories. That is a generated profile, not a copy of each memory, so `get_all` is the route for the raw list.
 
+### If you run the open-source Mem0 library
+
+The code above calls Mem0's hosted API. If you run the open-source `mem0ai` library with your own vector store, `get_all` works differently. In the main branch of `mem0ai/mem0` (checked 5 December 2026), `Memory.get_all` takes `filters`, `top_k` and `show_expired`, and it has no `page` argument. `top_k` defaults to 20, so pass a number at least as large as your memory count, or you export only 20 memories per user. Expired memories are hidden there too, so pass `show_expired=True`.
+
+```python
+from mem0 import Memory
+
+memory = Memory.from_config(config)  # the same config your app uses
+resp = memory.get_all(filters={"user_id": user_id}, top_k=10000, show_expired=True)
+for item in resp["results"]:
+    print(item["id"], item["memory"])  # check the other keys on one record
+```
+
+We did not run this snippet against a live library. Compare the count you export with what your vector store holds before you load anything.
+
 ## Step 2: Map the fields
 
 | Mem0 field | Hindsight field | Note |
@@ -74,7 +89,7 @@ def load_user(user_id):
 load_user("alice")
 ```
 
-Check the result with `recall` on a few known facts before you switch your agent over. We did not run this script against a live Mem0 account or Hindsight server, so run it on one test user first.
+Check the result with `recall` on a few known facts before you switch your agent over. The import and the `Hindsight(base_url=...)` constructor match Hindsight's README, and `retain_batch(bank_id=..., items=[...])` with a `document_id` per item matches its retain docs (both checked 5 December 2026). We did not run this script against a live Mem0 account or Hindsight server, so run it on one test user first.
 
 ## What does not carry over
 
