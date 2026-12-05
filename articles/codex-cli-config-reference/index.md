@@ -2,7 +2,7 @@
 
 > Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, November 2026.
 
-Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
@@ -54,6 +54,26 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `memories.generate_memories` | true or false | When false, new threads are not used to make memories. Default true. |
 | `mcp_servers` | table | Allowlist of MCP servers that may run. A server not on the list is disabled. |
 | `hooks` | table | Lifecycle hooks inline in the file, for example `PreToolUse` and `Stop`. |
+
+## Feature flags under `[features]`
+
+The `[features]` table turns on or off parts of Codex. OpenAI's reference lists about 25 of them. These are the ones people ask about, as the reference states them on 6 December 2026:
+
+| Flag | Type | What it does |
+|---|---|---|
+| `features.multi_agent` | true or false | Multi-agent tools (`spawn_agent`, `send_input`, `resume_agent`, `wait_agent`, `close_agent`). Stable, on by default. |
+| `features.hooks` | true or false | Loads lifecycle hooks from `hooks.json` or inline `[hooks]`. `features.codex_hooks` is a deprecated alias. |
+| `features.goals` | true or false | Persisted goals and automatic continuation. Stable, on by default. |
+| `features.apps` | true or false | App (connector) integrations. Stable, on by default. Their traffic is not controlled by the sandboxed-command network proxy. |
+| `features.shell_tool` | true or false | Command execution tools. Stable, on by default. |
+| `features.unified_exec` | true or false | Resumable command execution. Stable on all platforms; user opt-outs are ignored. |
+| `features.fast_mode` | true or false | Fast mode controls that the active model advertises. Stable, on by default. |
+| `features.view_image` | true or false | Built-in `view_image` tool for opening local images. Defaults to true. |
+| `features.prevent_idle_sleep` | true or false | Keeps the machine awake while a turn runs. Experimental, off by default. |
+| `features.web_search` | true or false | Deprecated legacy toggle. Use the top-level `web_search` key. |
+| `features.personality` | true or false | Removed. Accepted for compatibility and ignored. |
+
+Memories have their own flag, `features.memories`, covered below.
 
 ## Memory keys
 

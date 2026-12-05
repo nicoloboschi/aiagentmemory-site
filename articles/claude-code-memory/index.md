@@ -2,7 +2,7 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Claude Code memory** is two built-in systems. **CLAUDE.md files** hold instructions you write, and Claude Code loads them at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight.
@@ -142,6 +142,14 @@ The toggle can turn memory off, but not back on, in background sessions or in a 
 If you say "remember that the API tests need a local Redis," Claude saves it to auto memory. To put it in CLAUDE.md instead, say "add this to CLAUDE.md," or edit the file through `/memory`. To check what loaded at launch, use `/context`. For the other commands that affect memory and context, such as `/compact` and `/clear`, see [Claude Code commands](/articles/claude-code-commands/).
 
 Recent memory fixes, from the release notes (checked 5 Dec 2026): in Claude Code 2.1.335 (3 Dec) the VS Code `/memory` dialog got an Instructions row that opens CLAUDE.md files, and 2.1.336 (3 Dec) fixed CLAUDE.md edits being missed by the next message after a `/btw` in VS Code or Desktop. Version 2.1.337 (4 Dec) fixed read-only side chats in the desktop app telling Claude that CLAUDE.md and rules files were gone. The full version-by-version table is in [Claude Code release notes: memory and context changes](/articles/claude-code-release-notes-memory/).
+
+## Memory from other folders, and checking what loaded
+
+Claude Code's docs (read 6 December 2026) add three things to the load rules:
+
+- **Folders added with `--add-dir` do not bring their CLAUDE.md along by default.** To load them too, set `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`, for example `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 claude --add-dir ../shared-config`.
+- **An `@path` import of a file outside your working folder** needs your approval the first time. Claude Code asks; the file loads only after you say yes.
+- **To see which files loaded and why,** run `/context` for the list at launch. For a log of each load, the `InstructionsLoaded` hook fires for each CLAUDE.md and rules file as it loads. It is the tool for debugging path-specific rules and files in subfolders, which load the first time Claude touches that folder.
 
 ## Add-on memory for Claude Code
 

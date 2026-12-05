@@ -2,7 +2,7 @@
 
 > How AI coding agents remember projects: Claude Code CLAUDE.md and auto memory, Codex AGENTS.md and memories, Cursor rules, Copilot Memory, and external memory tools.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **AI coding agent memory** is how tools like Claude Code, Codex, Cursor and GitHub Copilot carry project knowledge from one session to the next. The main mechanism is a plain **instruction file** (CLAUDE.md, AGENTS.md or Cursor rules) loaded into every session. Some agents add **automatic memory** that saves lessons as they work. For more, teams add an external memory server. For Claude Code specifically, see [Claude Code memory](/articles/claude-code-memory/). For how popular each agent is (GitHub stars, npm and PyPI downloads), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/).
@@ -208,4 +208,8 @@ No single best. Rules every session needs belong in AGENTS.md or CLAUDE.md, whic
 ### Does Cursor still have Memories?
 
 Cursor staff said on the official forum that the Memories feature was intentionally removed starting in version 2.1.x, and suggested running Export memories from the Command Palette and moving the content into Rules. Project rules in .cursor/rules and AGENTS.md are the supported way to persist instructions.
+
+### How can I see which memory files a coding agent loaded?
+
+In Claude Code, run /context in a session to see the memory files that loaded at launch. For a log of each load, the InstructionsLoaded hook fires for each CLAUDE.md and rules file, which helps when a path-specific rule does not seem to apply (Claude Code memory docs, read 6 December 2026). This page did not check Codex or Copilot for an equivalent; check their docs before you assume one exists.
 

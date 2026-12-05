@@ -2,7 +2,7 @@
 
 > Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
 
-Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 There is no official **agent memory leaderboard**. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
@@ -212,6 +212,10 @@ No. The LongMemEval, LoCoMo and BEAM authors don't run official leaderboards. Th
 ### Which memory system tops the agent memory leaderboards?
 
 It depends on who ran the test. On self-reported scores, Hindsight, Mem0, Zep and others all sit near 90-95% on LongMemEval and LoCoMo. On the longer BEAM test the spread is wider: Hindsight reports 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0, and Mem0's own comparison page lists the same figures.
+
+### Is Hindsight's 94.6 on LongMemEval independent?
+
+No. The 94.6 on LongMemEval S is Hindsight's own figure, from its [benchmarks site](https://benchmarks.hindsight.vectorize.io/). Its README says research collaborators at Virginia Tech (Sanghani Center) and The Washington Post reproduced its results. That is a reproduction by collaborators, not an independent audit. The Agent Memory Benchmark at agentmemorybenchmark.ai is also run by Vectorize, so it is not independent either. Source: the [Hindsight README](https://github.com/vectorize-io/hindsight).
 
 ### Which memory system is best at temporal reasoning and multi-session questions on LongMemEval?
 

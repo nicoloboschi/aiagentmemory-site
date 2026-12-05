@@ -2,7 +2,7 @@
 
 > 如何安装 OpenClaw、完成入门引导、打开控制界面并连接聊天应用，以及它的记忆存在哪里、Hindsight 插件如何工作。内容来自 OpenClaw README 和官方文档。
 
-Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **OpenClaw** 是一个开源 AI 助手，运行在你自己的电脑上，通过 Telegram、Discord、Slack、WhatsApp 等聊天应用和你交流。一个叫 Gateway 的进程负责运行会话、工具和聊天连接。它的记忆是 agent 工作区里的纯 Markdown 文件。如果需要几个月的历史记录，可以再接入 [Hindsight](https://github.com/vectorize-io/hindsight) 这样的外部记忆插件。
@@ -54,6 +54,8 @@ OpenClaw 把记忆保存为可以阅读和编辑的文件。默认工作区是 `
 | 偏好 | `USER.md` | 每次会话开始时加载 |
 | 每日笔记 | `memory/` 下按日期命名的文件 | 建立索引，通过 `memory_search` 工具查找 |
 | 记忆插件 | 插件的存储，例如 Hindsight | 通过插件自己的工具和设置回忆 |
+
+OpenClaw 还自带一个 Memory Wiki。它是放在记忆插件旁边的知识库，会为每条论断保存依据，并追踪相互矛盾的内容和信息是否过时；它不能替代记忆插件。2026.12.6 测试版（2026 年 12 月 5 日发布）根据其发行说明，新增了对 Memory Wiki 所学内容的搜索和浏览功能。这是测试版，依赖前请先查看发行说明。发行说明在 [GitHub](https://github.com/openclaw/openclaw/releases)（英文）。
 
 搜索每日笔记时可以使用嵌入模型。默认提供商是 OpenAI，你可以换成其他提供商或本地模型。如果提供商失败，OpenClaw 会退回到关键词搜索。详细内容请看 [OpenClaw 记忆：文件、搜索与嵌入模型](/articles/openclaw-ai-agent-memory/)（英文）。
 

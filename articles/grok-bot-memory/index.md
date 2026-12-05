@@ -2,7 +2,7 @@
 
 > How Grok Bot memory works: what each Bot remembers, what all Bots share, what xAI hasn't documented, and the Hindsight, Supermemory and claude-mem plugins.
 
-Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 5 December 2026.)
@@ -131,4 +131,8 @@ Personal Bots have no memory screen. xAI's docs say to ask the Bot in chat, for 
 ### Does a Grok Bot's memory use tokens or cost more over time?
 
 xAI's docs don't say how memory affects token use or cost. They do say the point of memory is to keep a role over time 'without replaying every prior message'. Keeping facts short and in the right place is still the safe habit, but no xAI page gives a size limit or a cost.
+
+### Can a Grok Team Bot remember things for the whole team?
+
+Yes, with limits. A Team Bot can learn things for the whole team, but the owner or a Manager approves what it learns from teammates. It does not save anything about you personally for the team, and what it remembers about working with you stays between you and the Bot. A teammate's Team Bot does not get the facts your own Bots share about you. In a group chat, each Bot keeps its own memory, and everyone in the group can read what your Bot says (xAI's Bots page, read 6 December 2026).
 

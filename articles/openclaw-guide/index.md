@@ -2,7 +2,7 @@
 
 > How to install OpenClaw, finish onboarding, open the Control UI and connect a chat app, plus where its memory lives and how the Hindsight plugin works. Sourced from the OpenClaw README and docs.
 
-Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
@@ -54,6 +54,8 @@ OpenClaw keeps memory as files you can read and edit. The default workspace is `
 | Preferences | `USER.md` | Loaded at the start of each session |
 | Daily notes | Dated files under `memory/` | Indexed and found with the `memory_search` tool |
 | Memory plugin | Plugin store, such as Hindsight | Recalled through the plugin's own tools and settings |
+
+OpenClaw also bundles a Memory Wiki. It is a vault next to the memory plugin that keeps claims with their evidence and tracks contradictions and freshness; it does not replace the plugin. The 2026.12.6 beta (released 5 December 2026) adds search and browsing for what the Memory Wiki has learned, according to its release notes. It is a beta, so check the release notes before you rely on it. The release notes are on [GitHub](https://github.com/openclaw/openclaw/releases).
 
 The search over daily notes can use an embedding model. OpenAI is the default provider, and you can switch it to another provider or to a local model. If the provider fails, OpenClaw falls back to keyword search. The details are in [OpenClaw memory: files, search and embedding models](/articles/openclaw-ai-agent-memory/).
 
