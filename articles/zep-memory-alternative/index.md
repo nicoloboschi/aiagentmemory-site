@@ -15,7 +15,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Zep is a managed memory and context service for AI agents. It builds a temporal context graph for each user, customer or account, where facts carry dates and get updated as data changes, and returns the relevant facts to your agent in one call.** It offers SDKs for Python, TypeScript and Go.
 
-Zep's homepage describes it as a "unified context layer for enterprise data" and claims retrieval "in under 200 milliseconds, regardless of graph size or count." The design is described in the paper [Zep: A Temporal Knowledge Graph Architecture for Agent Memory](https://arxiv.org/abs/2501.13956) (Rasmussen et al., 2025).
+Zep's README (read 6 December 2026) calls it "the enterprise context layer for reliable agents." We could not find the "under 200 milliseconds" latency claim on its homepage that day, so this page no longer repeats it. The design is described in the paper [Zep: A Temporal Knowledge Graph Architecture for Agent Memory](https://arxiv.org/abs/2501.13956) (Rasmussen et al., 2025).
 
 Three changes drive most searches for alternatives:
 

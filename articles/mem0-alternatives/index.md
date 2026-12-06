@@ -7,11 +7,11 @@ Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Update
 
 **Pick by job.** Pick Hindsight for long histories and for a full memory server you can self-host for free under MIT. Pick Graphiti or Cognee for self-hosted graph memory (both Apache 2.0). Pick Zep for managed temporal memory. Pick Letta if the agent should edit its own memory. Pick LangMem if you already run LangGraph. Stay with Mem0 for per-user memory in a chat app, where the prompt stays small.
 
-**Mem0 alternatives** (as of 5 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing.
+**Mem0 alternatives** (as of 6 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing.
 
 For long histories, Hindsight has the strongest published numbers. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval.
 
-Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Mem0's pricing and comparison figures were re-checked on 6 December 2026. Every price in the table was re-read from its vendor's pricing page on 5 December. Cognee's price changed after October; the table has the new one.
+Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Mem0's pricing and comparison figures, and every price in the table, were re-read from the vendors' own pricing pages on 6 December 2026. Cognee's price changed after October; the table has the new one.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -37,7 +37,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. The commo
 
 ## Mem0 alternatives at a glance
 
-| Tool | What it is | License | Self-host | Memory model | Hosted pricing (5 Dec 2026) |
+| Tool | What it is | License | Self-host | Memory model | Hosted pricing (6 Dec 2026) |
 |---|---|---|---|---|---|
 | **Zep** | Managed context graph service | Proprietary service | Enterprise BYOC only | Temporal context graph per user or account | Free 10,000 credits/mo; Flex $125/mo (50,000 credits, then $25 per 10,000) |
 | **Graphiti** | Zep's open-source graph framework | Apache 2.0 | Yes, with Neo4j, FalkorDB or Neptune | Bi-temporal knowledge graph with episodes | None (library) |
@@ -47,13 +47,13 @@ Mem0 is still a solid default for user-preference memory in chat apps. The commo
 | **Supermemory** | Memory, RAG and user-profile API | MIT (repo) | Local server; self-hosting listed on Scale plan | Extracted facts, user profiles, hybrid search | Free ($5 usage); Pro $19/mo ($20 usage); Scale $399/mo |
 | **LangMem** | Memory library for LangGraph | MIT | Yes (library) | Extracted memories in LangGraph's store | None (library) |
 
-Sources for the prices: each vendor's pricing page, read on 5 December 2026 (Zep, Letta, Cognee, Supermemory). Prices change often, so check the linked pricing page before you commit.
+Sources for the prices: each vendor's pricing page, read on 6 December 2026. Prices change often, so check the linked pricing page before you commit.
 
 ## Zep and Graphiti
 
-**Zep** is now a managed service. Its homepage calls it a "unified context layer for enterprise data" that builds a context graph per user, customer or account, with dated facts that update as data changes. Zep claims retrieval under 200 ms. SDKs exist for Python, TypeScript and Go.
+**Zep** is now a managed service. Its README (read 6 December 2026) calls it "the enterprise context layer for reliable agents". Context Lake unifies business data into governed context graphs, and Zep Agent Skills turns agent tasks into skills. Official SDKs exist for Python, TypeScript and Go.
 
-Zep stopped maintaining its open-source Community Edition in April 2025. Its open-source work now goes into **Graphiti**, the temporal knowledge graph framework inside Zep. In [Graphiti](https://github.com/getzep/graphiti), every fact has a validity window. When information changes, the old fact is invalidated rather than deleted, so you can ask what was true at any point. Every fact traces back to the raw "episode" that produced it.
+The getzep/zep repo no longer holds the server: it now has examples and integrations for Zep Cloud (README, 6 December 2026). Its open-source work goes into **Graphiti**, the temporal knowledge graph framework inside Zep. In [Graphiti](https://github.com/getzep/graphiti), every fact has a validity window. When information changes, the old fact is invalidated rather than deleted, so you can ask what was true at any point. Every fact traces back to the raw "episode" that produced it.
 
 - **Pick Zep** if you want managed temporal memory with SLAs and don't need to self-host. Credits are spent on ingestion (1 credit per 350 bytes); retrieval and storage are unmetered.
 - **Pick Graphiti** if you want the same graph model on your own infrastructure and can run a graph database.
@@ -68,13 +68,13 @@ See our [Zep alternatives guide](/articles/zep-alternatives/) for more on this s
 **Letta** (formerly MemGPT) is not a memory layer you call from your agent. It is the agent runtime. Letta Code agents keep memory as Markdown files in a git-backed store called MemFS, search their own message history, and run background "dreaming" to consolidate lessons. It's Apache 2.0.
 
 - **Pick Letta** if you're building a long-lived agent from scratch and want it to edit its own memory and skills.
-- **Look elsewhere** if you need memory inside an existing LangGraph, CrewAI (which has its own [built-in memory](/articles/ai-agent-framework-comparison/#crewai-one-unified-memory-class)) or custom Python agent. Letta's Agent SDK is TypeScript only, and its Python client is deprecated.
+- **Look elsewhere** if you need memory inside an existing LangGraph, CrewAI (which has its own [built-in memory](/articles/ai-agent-framework-comparison/#crewai-one-unified-memory-class)) or custom Python agent.
 
 Details, setup and pricing are in our [letta ai guide](/articles/letta-ai-guide/); if you're choosing between Letta and LangChain's memory, see [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/).
 
 ## Cognee
 
-**Cognee** turns documents, code and conversations into a self-hosted knowledge graph plus vector index. Its API is four verbs: `remember`, `recall`, `improve` and `forget`. Since v1.6 (September 2026) it can build and search text memory with local models and no LLM key, per the [Cognee README](https://github.com/topoteretes/cognee). Its pricing page, read on 5 December 2026, starts at $0 with 100M tokens a month, then $0.10 per 1M tokens, so a test costs nothing.
+**Cognee** turns documents, code and conversations into a self-hosted knowledge graph plus vector index. Its API is four verbs: `remember`, `recall`, `improve` and `forget`. Since v1.6 (September 2026) it can build and search text memory with local models and no LLM key, per the [Cognee README](https://github.com/topoteretes/cognee). Its pricing page, read on 6 December 2026, starts at $0 with 100M tokens a month, then $0.10 per 1M tokens, so a test costs nothing.
 
 - **Pick Cognee** if your memory is mostly documents and code, you want graph retrieval, and you want it open source and self-hosted. It can also import memory from Mem0, Letta, Zep and Graphiti.
 - **Look elsewhere** if you only need per-user chat facts. A graph pipeline is more machinery than that job needs.
@@ -109,7 +109,7 @@ More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 **Supermemory** is a hosted memory and context API. It extracts facts, keeps auto-maintained user profiles, and combines RAG over your files with personal memory in one query. It ships connectors (Google Drive, Gmail, Notion, OneDrive, GitHub) and plugins for Claude Code, Cursor, Codex and others.
 
 - **Pick Supermemory** if you want memory, RAG and connectors from one API with little setup.
-- **Look elsewhere** if fully open, self-run infrastructure is a hard requirement. A local server exists, but the pricing page (read 5 December 2026) lists a "self-hosted option" on the $399/month Scale plan, and air-gapped self-hosting only under Custom.
+- **Look elsewhere** if fully open, self-run infrastructure is a hard requirement. A free local binary runs up to 10,000 stored documents on your machine, but its source is not public. The pricing page (read 6 December 2026) lists a "self-hosted option" on the $399/month Scale plan, and air-gapped self-hosting only under Custom.
 
 See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its own comparison.
 
@@ -118,7 +118,7 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 **LangMem** from LangChain gives LangGraph agents tools to manage memory in the hot path (`create_manage_memory_tool`, `create_search_memory_tool`) and a background manager that extracts and consolidates memories. It stores data in LangGraph's long-term memory store.
 
 - **Pick LangMem** if you're already on LangGraph and want memory without a new service.
-- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025; the GitHub repo (MIT, 1,808 stars) was last pushed on 16 November 2026 (both GitHub and PyPI read 5 December 2026). Check activity before you depend on it.
+- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025; the GitHub repo (MIT, 1,810 stars) was last pushed on 16 November 2026 (GitHub read 6 December 2026; PyPI read 5 December 2026). Check activity before you depend on it.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
@@ -164,5 +164,5 @@ The Mem0 library and self-hosted server are Apache 2.0 and free to run. The host
 
 ### Which Mem0 alternative is cheapest?
 
-Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee has the largest free tier: $0 with 100M tokens a month, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 5 December 2026.
+Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee has the largest free tier: $0 with 100M tokens a month, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 6 December 2026.
 

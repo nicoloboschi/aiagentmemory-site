@@ -119,7 +119,7 @@ Hindsight is the strongest of the three when:
 - **Histories are long.** On BEAM it leads Mem0 by 9.8 points at 1M tokens and 15.5 points at 10M, the widest gaps in any benchmark the three publish.
 - **You want every feature without a paid plan.** Graph, temporal recall, consolidation into observations, mental models and `reflect` are all in the MIT release.
 - **The agent should learn, not just recall.** Observations merge related facts into evidence-backed beliefs that get refined as new facts arrive, and `reflect` answers questions that need reasoning over many memories.
-- **You build coding agents or use a framework.** It ships native plugins for Claude Code, Codex, Cursor and Copilot, plus integrations for LangGraph, CrewAI, the OpenAI Agents SDK and n8n.
+- **You build coding agents or use a framework.** It ships a Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, plus integrations for LangGraph, CrewAI, the OpenAI Agents SDK and n8n.
 
 Its costs: by Mem0's measurements it returns about 4x more context per retrieval, so set `max_tokens` lower if prompt size matters, and its README calls it possibly "overkill" for simple n8n-style flows. Supermemory remains the better fit if you want document RAG and Drive or Gmail connectors in the same API. More detail in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 

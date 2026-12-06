@@ -98,7 +98,7 @@ How Claude Code's own memory works, with its exact load order and limits, is in 
 - **It keeps beliefs current.** Retained sessions become facts, then **observations**: beliefs backed by quotes and refined as evidence arrives, close to what ECC's instincts aim for but built from everything said, not only tool calls. **Mental models** keep standing answers up to date, so reading one is a database read.
 - **It reasons.** `reflect` answers "why did we switch the auth library?" from many memories at once.
 - **It holds long histories.** Hindsight reports LongMemEval 94.6 and BEAM 10M 64.1 on its own benchmark site, and Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. These are vendor-run numbers, and ECC has no memory benchmark to set beside them.
-- **It works across coding agents.** Native plugins for Claude Code, Codex, Cursor and Copilot, plus an MCP server, and the full server, including graph, consolidation, reflect and mental models, is open source with 25+ LLM providers, local ones included.
+- **It works across coding agents.** A Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, plus an MCP server, and the full server, including graph, consolidation, reflect and mental models, is open source with 25+ LLM providers, local ones included.
 
 The limits: every retain calls an LLM, so writes cost money where ECC's session files and vault are free. Recall returns more context per call than Mem0 by default (about 4x by Mem0's measurement), so set `max_tokens` lower if ECC's start-of-session injection already takes room. And Hindsight is a server to run or a cloud service to pay for, where ECC is files in your home folder. More detail in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 

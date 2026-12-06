@@ -176,7 +176,7 @@ Hindsight is the stronger option when:
 
 - **Histories are long.** Hindsight publishes 73.9 on BEAM 1M and 64.1 on BEAM 10M, leading Mem0 by 9.8 and 15.5 points on Mem0's own comparison page. TencentDB Agent Memory publishes no long-history benchmark.
 - **The agent should reason over memory.** Observations merge related facts into evidence-backed beliefs, mental models keep standing answers up to date, and `reflect` answers questions that need thinking, not lookup.
-- **You don't want a proxy in the LLM path.** Hindsight has native plugins for Claude Code, Codex, Cursor and Copilot, an MCP server, and 60+ integrations, so your agent keeps talking to its LLM directly.
+- **You don't want a proxy in the LLM path.** Hindsight has a Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, an MCP server, and 60+ integrations, so your agent keeps talking to its LLM directly.
 - **You want model freedom or a managed service.** It supports 25+ LLM providers, including local ones, and Hindsight Cloud exists if you don't want to run it yourself.
 
 Its limits: it returns more context per retrieval than Mem0 by default (about 4x, by Mem0's numbers), writes cost LLM calls for extraction and consolidation, and it is a memory system only, with no built-in document wiki or code graph. Mem0 remains the leanest choice for a simple per-user memory API. For a wider view, see [open-source AI memory systems compared](/articles/open-source-memory-systems-compared/).

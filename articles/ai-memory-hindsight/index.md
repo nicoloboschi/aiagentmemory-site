@@ -26,7 +26,7 @@ Four wins hold up against competitors' own numbers and docs:
 - **Long histories.** It has the widest lead on the BEAM long-history tests: 73.9 vs 64.1 for Mem0 at 1M tokens, 64.1 vs 48.6 at 10M (from [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight)). On shorter tests the two are close.
 - **Everything open source.** Graph, temporal recall, consolidation, mental models and reflect are all in the MIT server. Mem0 keeps graph memory, temporal reasoning, decay and Dream on its hosted Platform (graph memory only on custom paid plans); Supermemory's server source isn't public; Zep's self-hosted edition is deprecated.
 - **Agents that learn.** Observations turn many facts into evidence-backed beliefs that get refined over time, mental models keep standing answers current, and reflect returns a reasoned answer instead of a list of hits.
-- **Coding agents and integrations.** Native plugins for Claude Code, Codex, Cursor and Copilot, an MCP server, and 60+ framework and tool integrations. It runs on 25+ LLM providers, fully local if you want.
+- **Coding agents and integrations.** A Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, an MCP server, and 60+ framework and tool integrations. It runs on 25+ LLM providers, fully local if you want.
 
 The main costs, covered in [Limits and tradeoffs](#limits-and-tradeoffs): more tokens per retrieval than Mem0, and an LLM call on every write.
 

@@ -57,7 +57,7 @@ Stars measure attention, not quality. LangMem has few stars because it ships as 
 Several projects are **open core**: the repo is open, but some features or the best-performing version are paid. Check these before you build on one.
 
 - **Mem0:** graph memory was removed from the open-source SDK in v3 and "is not being replaced by an OSS equivalent." Mem0 also says its April 2026 benchmark scores come from the managed platform with "proprietary optimizations not available in the open-source SDK."
-- **Zep:** Zep Community Edition is deprecated and moved to a `legacy/` folder. **Graphiti** is the open-source part; Zep itself is a managed service.
+- **Zep:** the getzep/zep repo now holds examples and integrations for Zep Cloud, not the server (README, 6 December 2026). **Graphiti** is the open-source part; Zep itself is a managed service.
 - **Supermemory:** the repo is MIT, but its self-hosting docs say the local server's "source is not in the public repository." It's a free binary under a "lite license," not code you can build.
 - **Cognee:** the core is Apache-2.0, but running the graph store on Postgres is a demo; "the production-ready version is available as a licensed product."
 - **Letta:** the Letta V1 API server is retired to an `archive` branch. Current development is the Letta Code harness, which defaults to Letta Cloud but has a local backend.
@@ -209,4 +209,8 @@ It depends on the job. For user memory in a chat app, Mem0 (Apache-2.0, 70,102 s
 ### Which open-source memory system has the best benchmark scores?
 
 No single system wins every test, and every score here is vendor-run. Mem0's team made and ran DolphinBench (arXiv 2609.24971). In its Hermes setup with GPT-5.6-Luna, Mem0 scores 70.67% task accuracy, 1.2 points ahead of Hindsight at 69.50%. On its own pages, Hindsight reports 94.6 on LongMemEval S and 73.9 on BEAM 1M, and Mem0's comparison page lists Mem0 at 94.4 and 64.1. Read the agent memory leaderboard before you trust one table.
+
+### Which open-source memory works with Ollama and SQLite?
+
+Mnemosyne is the simplest: one SQLite file and one pip install, with no server. Hindsight runs against local models through Ollama, LM Studio or llama.cpp; its self-hosted server needs PostgreSQL, and an embedded option runs without a separate server. Cognee uses file-based defaults (SQLite and LanceDB) and runs with local models and no API key. Basic Memory keeps Markdown files with a local SQLite index.
 

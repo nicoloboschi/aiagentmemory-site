@@ -157,7 +157,7 @@ From Anthropic's [Claude Code cost guide](https://code.claude.com/docs/en/costs)
 6. **Delegate verbose work.** Sub-agents run tests or read docs in their own window and return a summary, which Anthropic says is "often 1,000-2,000 tokens."
 7. **Check what's using space.** `/context` shows what's in the window.
 
-These ideas carry over to any coding agent. For memory that persists across sessions, Hindsight ships native plugins for Claude Code, Codex, Cursor and Copilot that recall relevant past work into the window instead of reloading it; see [AI coding agent memory](/articles/ai-coding-agent-memory/).
+These ideas carry over to any coding agent. For memory that persists across sessions, Hindsight ships a Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot that recall relevant past work into the window instead of reloading it; see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
 ### If you meant GPU memory
 

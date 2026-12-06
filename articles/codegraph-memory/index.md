@@ -92,7 +92,7 @@ The practical difference between CodeGraph and Graphify: CodeGraph is code-only 
 
 **[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed agent memory server from Vectorize. It covers the half CodeGraph leaves out: what the agent and you learned while working.
 
-- **Session memory for coding agents.** Native plugins for Claude Code, Codex, Cursor and Copilot, plus an MCP server, so it sits next to CodeGraph in the same agents.
+- **Session memory for coding agents.** A Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, plus an MCP server, so it sits next to CodeGraph in the same agents.
 - **Consolidated beliefs, not raw logs.** Retained sessions become facts with time and entities, then **observations**: beliefs backed by quotes and refined as new evidence arrives. **Mental models** keep standing answers up to date, so reading one is a database read.
 - **Reasoned answers.** `reflect` answers "why did we drop Redis?" by reasoning over many memories, which a code graph can't do.
 - **Long histories.** Hindsight reports LongMemEval 94.6 and BEAM 10M 64.1; Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. These are vendor-run memory benchmarks, a different kind of test from CodeGraph's table, so don't compare the two.

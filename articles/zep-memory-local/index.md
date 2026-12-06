@@ -13,7 +13,7 @@ This page covers what Zep is now, how Zep memory stores and retrieves data, the 
 
 **Zep is a context and memory platform for AI agents that turns conversations and business data into a temporal knowledge graph, called a Context Graph, and retrieves relevant facts for each model call.** Each fact carries a validity window, so Zep can tell what's true now from what used to be true. Zep runs as a managed cloud service with Python, TypeScript and Go SDKs.
 
-Zep's docs now describe the product as "the unified context layer for enterprise data." Agent memory is one of three use cases, next to enterprise context graphs and customer or account context. The memory part is what most developers mean by "Zep memory": per-user graphs built from chat messages and app events.
+Zep's README (read 6 December 2026) describes the product as "the enterprise context layer for reliable agents." It lists Context Lake, which unifies business data into governed context graphs, and Zep Agent Skills. The memory part is what most developers mean by "Zep memory": per-user graphs built from chat messages and app events.
 
 ### Zep vs Graphiti
 

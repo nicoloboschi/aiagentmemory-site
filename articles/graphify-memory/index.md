@@ -97,7 +97,7 @@ Graphicle's distinct idea is **memory tied to code symbols**: a reviewed memory 
 
 **[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed agent memory server from Vectorize. It covers the half Graphify leaves out: what the agent and you learned while working.
 
-- **Session memory for coding agents.** Native plugins for Claude Code, Codex, Cursor and Copilot, plus an MCP server. The coding-agent installer (for Codex: `npx @vectorize-io/hindsight-coding-agents install codex`) keeps one memory bank per repository, shared by every agent that works on it.
+- **Session memory for coding agents.** A Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, plus an MCP server. The coding-agent installer (for Codex: `npx @vectorize-io/hindsight-coding-agents install codex`) keeps one memory bank per repository, shared by every agent that works on it.
 - **Consolidated beliefs, not raw logs.** Retained sessions become facts with time and entities, then **observations**: beliefs backed by quotes and refined as new evidence arrives. **Mental models** keep standing answers up to date, so reading one is a database read.
 - **Reasoned answers.** `reflect` answers "why did we drop Redis?" by reasoning over many memories, which a code graph can't do unless someone wrote the reason down.
 - **Long histories.** Hindsight reports LongMemEval 94.6 and BEAM 10M 64.1; Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. These are vendor-run numbers on a different setup from Graphify's harness, so don't compare them with the table above.

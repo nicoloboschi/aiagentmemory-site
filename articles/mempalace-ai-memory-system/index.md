@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/mem0-vs-mempalace/ · Updated 2026-11
 
 **Mem0 vs MemPalace** is a choice between keeping facts and keeping everything. **Mem0** sends each conversation to an LLM, pulls out short facts like "prefers Go," and returns the matching ones on search. **MemPalace** saves conversations and files word for word on your machine and finds them later with local search, with no LLM and no API key.
 
-Both are open source and among the most-starred memory projects on GitHub. They solve different problems: Mem0 is a memory layer for apps with many users, MemPalace is a personal, local archive built mostly for coding agents. **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT memory server, covers ground from both: per-user banks for apps, native plugins for Claude Code, Codex and Cursor, a fully local mode, and the top answer-accuracy scores of the three on LongMemEval and BEAM. Facts below come from each project's README, docs and PyPI page, checked on 12 October 2026.
+Both are open source and among the most-starred memory projects on GitHub. They solve different problems: Mem0 is a memory layer for apps with many users, MemPalace is a personal, local archive built mostly for coding agents. **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT memory server, covers ground from both: per-user banks for apps, a Coding Agents package for 22 CLI agents, including Claude Code, Codex and Cursor, a fully local mode, and the top answer-accuracy scores of the three on LongMemEval and BEAM. Facts below come from each project's README, docs and PyPI page, checked on 12 October 2026.
 
 ## What are Mem0 and MemPalace?
 
@@ -28,7 +28,7 @@ Both are open source and among the most-starred memory projects on GitHub. They 
 | Default store | Qdrant on disk (library); Postgres + pgvector (server) | ChromaDB, local | PostgreSQL + pgvector, or embedded Postgres |
 | Scoping | `user_id`, `agent_id`, `run_id` | Wing (project or person), room (topic) | Memory bank (`bank_id`) |
 | Changed facts | New fact added next to old one; you call `update` or `delete` | Both versions kept; optional temporal knowledge graph with validity dates | Observations refined as new evidence arrives; temporal recall |
-| Coding agent support | Agent skills for Claude Code, Codex, Cursor and others; hosted MCP server | Auto-save hooks for Claude Code, Codex CLI, Cursor; 45 MCP tools | Native plugins for Claude Code, Codex, Cursor, Copilot; MCP server per bank |
+| Coding agent support | Agent skills for Claude Code, Codex, Cursor and others; hosted MCP server | Auto-save hooks for Claude Code, Codex CLI, Cursor; 45 MCP tools | A Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot; MCP server per bank |
 | Hosted service | Mem0 Platform: Free (own LLM key after 30 days) and Custom | None; self-hosted team server via Docker Compose | Hindsight Cloud: usage-based, free credits |
 | Typical user | An app serving many end users | One developer, or a small team | Apps with many users, or one developer's coding agents |
 
@@ -108,7 +108,7 @@ Mem0's numbers come from its [README](https://github.com/mem0ai/mem0) and measur
 Hindsight is an extraction-based system like Mem0, with the coding-agent focus and local option that draw people to MemPalace. It's the strongest of the three when:
 
 - **You want answers, not passages, over long histories.** It posts the best answer-accuracy scores here on LongMemEval (94.6) and BEAM (73.9 at 1M tokens, 64.1 at 10M, against Mem0's 64.1 and 48.6). MemPalace reports retrieval recall, a different and easier metric.
-- **Your coding agent should learn, not just search its past.** Native plugins for Claude Code, Codex, Cursor and Copilot retain sessions; background consolidation turns them into **observations** (evidence-backed beliefs refined over time), and `reflect` reasons over the bank.
+- **Your coding agent should learn, not just search its past.** A Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot retains sessions; background consolidation turns them into **observations** (evidence-backed beliefs refined over time), and `reflect` reasons over the bank.
 - **You want local but also multi-user.** It runs fully local with Ollama, LM Studio or llama.cpp, and keeps strict per-bank isolation for apps with many users.
 - **You want everything open.** Graph, temporal recall, consolidation and mental models are all in the MIT release; Mem0 keeps graph and temporal features on its paid Platform.
 
