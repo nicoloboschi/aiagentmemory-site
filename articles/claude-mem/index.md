@@ -5,11 +5,25 @@
 Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 5 December 2026 the latest release is v17.2.4 and the repo has **121,896 stars** (6 December 2026, GitHub API; 121,841 on 5 December, 121,717 on 4 December, 114,617 on 8 November, 103,771 on 28 October).
+**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 6 December 2026 the latest release is v17.2.4 (published 4 December) and the repo has **121,989 stars** (GitHub API, 6 December 2026, 18:36 UTC; 121,896 at an earlier pull that day, 114,617 on 8 November, 103,771 on 28 October).
 
 Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.4 from the same page on 5 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
+
+## The numbers, checked 6 December 2026
+
+| Fact | Value | Where it comes from |
+|---|---|---|
+| Stars | 121,989 (18:36 UTC) | GitHub API, `thedotmack/claude-mem` |
+| Open issues | 132 | GitHub API |
+| License | Apache-2.0 | GitHub API and README |
+| Latest release | v17.2.4, published 4 Dec 2026 | GitHub releases API |
+| Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
+| Requirements | Node.js 20.19+ or 22.12+; Bun and uv, installed if missing; SQLite 3 | README, System Requirements |
+| Where memory lives | `~/.claude-mem` on your machine; cloud sync is opt-in | README |
+| RAM or disk use | Not published in the README or the docs we read | README, docs.claude-mem.ai |
+| Cloud Sync price | Not in the docs we read on 6 Dec; the 16.1.1 release notes gave $12 a month or $99 a year | cloud-sync doc; release notes |
 
 ## What is claude-mem?
 
@@ -64,7 +78,7 @@ For other agents, pass `--ide`:
 
 Settings live in `~/.claude-mem/settings.json`, created with defaults on first run: model, worker port, data directory, log level and context injection. `CLAUDE_MEM_MODE` picks a workflow mode and the language of generated observations (`code`, `code--zh`, `code--ja`, following `code--<ISO 639-1>`). By default a session only sees observations from the current agent; set `CLAUDE_MEM_SESSION_START_INCLUDE_ALL_SOURCES` to `"true"` to pool them across harnesses. Since 15.10.0, `CLAUDE_MEM_OBSERVER_ENABLED=false` stops new observation and summary model calls while keeping existing memories, search and session-start context, and `CLAUDE_MEM_PROVIDER_BY_SOURCE` picks the observer model per agent (for example Codex sessions on Codex, Claude Code sessions on Claude).
 
-Requirements: Node 20+, Bun and uv (both auto-installed if missing), SQLite 3 (bundled).
+Requirements (README, checked 6 December 2026): Node.js 20.19 or later in the 20.x line, or 22.12 or later; Bun and uv (both auto-installed if missing); SQLite 3 (bundled). `npx claude-mem doctor` checks them.
 
 ## Searching your history without burning context
 
@@ -118,12 +132,12 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 15.17.0 (11 Nov) | New `claude-mem/eve` export: a memory provider for eve, Vercel's agent framework. One search runs before every turn | A second way to plug the memory in, for eve agents |
 | 15.18.4 (15 Nov) | Claude Code gets claude-mem's rules and tools from one path. Before, the same guidance came from up to three places | Fewer duplicate instructions in `CLAUDE.md` |
 | 15.21.0 (17 Nov) | Code Mode starts with claude-mem enabled. Auto-clear stays off unless `CLAUDE_MEM_AUTO_CLEAR_ENABLED` is set to `true` | Auto-clear is opt-in |
-| 16.1.1 (23 Nov) | Cloud Sync is $12 a month, or $99 upfront for the year, per the 16.1.1 notes. Later 16.1 releases changed the trial terms, so check the checkout page. Local setup stays free | The paid tier is for syncing across devices |
+| 16.1.1 (23 Nov) | Cloud Sync is $12 a month, or $99 upfront for the year, per the 16.1.1 notes. Later 16.1 releases changed the trial terms, so check the checkout page. Local setup stays free. The cloud-sync doc we read on 6 Dec names no price, so check the checkout page | The paid tier is for syncing across devices |
 | 17.1.3 (1 Dec) | `CLAUDE_MEM_SEARCH_MAX_DISTANCE` drops semantic matches above a set distance before they reach the per-prompt context. Exact keyword matches are always kept | Less unrelated memory in each prompt, if you set the cutoff |
 | 17.2.2 (4 Dec) | Uninstall keeps a `CLAUDE_CODE_DISABLE_AUTO_MEMORY` value you set yourself. Screenshot uploads to the cloud pause when the server refuses the account (402, 403 or 409), instead of retrying about once an hour | Your own auto-memory setting survives an uninstall |
 | 17.2.3 (4 Dec) | With `CLAUDE_MEM_DEDUP_ENABLED=true`, observations about opposite conditions (`retries > 0` and `retries < 0`) are no longer merged into one row. `CLAUDE_MEM_SKIP_BASH_PATTERNS` now also applies in the server runtime | Fewer wrongly merged notes; skip patterns work in both runtimes |
 
-Stars: 121,896 on 6 December 2026 (GitHub API), up from 114,617 on 8 November. Licence re-read the same day: Apache-2.0.
+Stars: 121,989 on 6 December 2026 (GitHub API, 18:36 UTC), up from 114,617 on 8 November. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
@@ -189,7 +203,7 @@ Capture and storage stay local by default. From 15.2.0 to 15.8.2 the fresh-insta
 
 ### Does claude-mem only work with Claude Code?
 
-No. The README documents installers for OpenCode, Codex through T3 Code, Grok Bot, Antigravity CLI, OMP, Pi, DeepSeek Harness and OpenClaw gateways, alongside the Claude Code plugin. Claude Code is the primary target and gets the most complete hook coverage.
+No. The README says it works with 15 agents, including Claude Code, Codex, Cursor and OpenCode. It documents installers for OpenCode, Codex through T3 Code, Grok Bot, Antigravity CLI, OMP, Pi, DeepSeek Harness and OpenClaw gateways, alongside the Claude Code plugin. Claude Code is the primary target and gets the most complete hook coverage.
 
 ### How do I use claude-mem day to day?
 
@@ -206,4 +220,8 @@ The README gives sizes per search result: about 50 to 100 tokens for an index ro
 ### Does claude-mem fill up my agent's context or slow it down?
 
 Recording does not use the agent's own turn. The worker takes the hook events, so new notes do not enter the agent's context. Context comes back in two places: the start-of-session index, which obeys an observation count limit, and, in server mode, matches for each prompt (since 15.1.0). Two settings cut the noise: CLAUDE_MEM_SEARCH_MAX_DISTANCE drops weak semantic matches (since 17.1.3), and CLAUDE_MEM_SKIP_BASH_PATTERNS skips the commands you name. Measured effects on speed are not published.
+
+### How much RAM and disk does claude-mem use?
+
+The README does not publish a RAM or disk figure for the worker, the viewer or the Chroma index, and the docs we read on 6 December 2026 do not either. It runs a local Bun worker and stores everything under ~/.claude-mem. Check the size of that folder and your process list on your own machine after a week of sessions. Cloud sync is opt-in, so nothing is uploaded unless you turn it on.
 

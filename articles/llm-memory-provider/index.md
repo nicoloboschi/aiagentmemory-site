@@ -31,11 +31,11 @@ Here's the short answer by situation. This use-case table has no numbers. The pr
 
 ## Main systems compared (checked 6 December 2026)
 
-One row per system. Stars and licenses come from each GitHub repo's API on 6 Dec 2026 (stars measure attention, not quality). Prices and benchmark claims come from each vendor's own pages that day. Hindsight's prices are from vectorize.io/pricing. "None found" means the vendor's own pages we read on 6 Dec have no benchmark number.
+One row per system. Stars and licenses come from each GitHub repo's API on 6 Dec 2026 (stars measure attention, not quality). Prices and benchmark claims come from each vendor's own pages that day. Hindsight's prices are from hindsight.ai/pricing (the old vectorize.io/pricing address now redirects there). "None found" means the vendor's own pages we read on 6 Dec have no benchmark number.
 
 | System | Stars (6 Dec) | License | Self-hosting | Hosted price | Benchmark scores, and who ran them |
 |---|---|---|---|---|---|
-| Hindsight (repo `hindsightai/hindsight`) | 65,155 | MIT | Yes, free. The full server is open: graph, temporal recall, reflect, mental models | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories free to store for 30 days, then $0.25 per 1M tokens a month. Free starting credit | LongMemEval 94.6, LoCoMo 92, BEAM 1M 73.9, BEAM 10M 64.1. Run by Hindsight; Mem0's comparison page shows the same figures. DolphinBench (Mem0's team): 69.50 |
+| Hindsight (repo `hindsightai/hindsight`) | 65,155 | MIT | Yes, free. The full server is open: graph, temporal recall, reflect, mental models | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories free to store for 30 days, then $0.25 per 1M tokens a month. $5 of free credit for new accounts; knowledge storage $0.10 per 1M tokens a month after 30 days | LongMemEval 94.6, LoCoMo 92, BEAM 1M 73.9, BEAM 10M 64.1. Run by Hindsight; Mem0's comparison page shows the same figures. DolphinBench (Mem0's team): 69.50 |
 | Mem0 | 70,103 | Apache-2.0 | Yes. Graph memory, Dream and user profiles are Custom-plan features on its platform | Free: 10,000 adds and 1,000 retrievals a month for 30 days, model calls on Mem0; then your own LLM key, 50,000 adds and 10,000 retrievals. Custom for more | LongMemEval 94.4, LoCoMo 92.5, BEAM 1M 64.1, BEAM 10M 48.6, on Mem0's comparison page (the page does not say who ran them). DolphinBench (Mem0's team): 70.67, first |
 | Zep (Graphiti repo: 33,331) | 5,038 | Zep Cloud is closed; Graphiti, its open-source engine, is Apache-2.0 | Graphiti is self-hosted. The Zep docs and README we read on 6 Dec describe no self-hosted Zep edition | Free: 10,000 credits a month. Flex $125 a month for 50,000 credits, then $25 per 10,000 | None found on Zep's own pages |
 | Letta (`letta-ai/letta-code`, the active repo) | 3,968 | Apache-2.0 | Yes | Free: 3 stateful agents, bring your own keys. Pro $20 a month with $20 of credits | None found in the letta-code README |
@@ -88,7 +88,7 @@ Also check what your agent framework already gives you. LangGraph has short-term
 
 **Mem0** is built for this. Its README targets assistants, customer support and personalization, with user, session and agent scopes. You can use it as a Python/npm library, a self-hosted server (Postgres + pgvector), or the hosted platform. One caveat: graph memory was removed from the open-source SDK in v3 and is now a platform feature, and Mem0 says its published benchmark scores reflect platform-only optimizations.
 
-For the head-to-head of these two, see [Mem0 vs Supermemory](/articles/mem0-vs-supermemory/) and [Hindsight vs Supermemory](/articles/hindsight-vs-supermemory/).
+For the head-to-head of these two, see [Mem0 vs Supermemory](/articles/mem0-vs-supermemory/) and [Hindsight vs Supermemory](/articles/hindsight-vs-supermemory/). For ChatGPT's own memory next to a memory server, see [ChatGPT memory vs Hindsight](/articles/chatgpt-memory-vs-hindsight/).
 
 **Supermemory** fits if you also want document search and connectors in the same API. Its `profile()` call returns a static and dynamic user profile, which you can drop into a system prompt. **Memobase** takes a profile-first approach too, with a user profile and event timeline kept per user. More on this setup in [how to add memory to a chatbot](/articles/how-to-add-memory-to-chatbot/).
 
@@ -135,9 +135,9 @@ Prices from each vendor's own pricing page, read on 6 December 2026 (Hindsight's
 | [Supermemory](https://supermemory.ai/pricing) | $5 of credits every month | Pro $19/mo ($20 of credits); Max $100/mo ($130); Scale $399/mo ($600) | Credit balance |
 | [Letta](https://docs.letta.com/letta-code/pricing) | Up to 3 stateful agents, bring your own keys | Pro $20/mo with $20 of credits per month, up to 20 agents; Teams Pro $20 per seat/mo | Plan + credits (free accounts can buy runtime credits, 1,000 = $1) |
 | [Cognee](https://www.cognee.ai/pricing) | Standard $0/mo with 100M tokens included, no card | Premium $99/mo and Business $499/mo, both with token usage at the Standard rate ($0.10 per 1M tokens over the included amount) | Tokens |
-| [Hindsight Cloud](https://vectorize.io/pricing) | Free starting credits | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories are free to store for 30 days, then $0.25 per 1M tokens a month | Token usage, plus per-call operations |
+| [Hindsight Cloud](https://hindsight.ai/pricing) | $5 of free credit for new accounts | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories are free to store for 30 days, then $0.25 per 1M tokens a month; knowledge storage $0.10 per 1M tokens a month after 30 days | Token usage, plus per-call operations |
 
-All of these except Zep's platform also have a free self-hosted route (Graphiti is the open-source side of Zep; Supermemory's local binary is free but not open source). Hindsight's self-hosted version includes every memory feature its cloud has, while Mem0 keeps graph memory, temporal reasoning and Dream consolidation on its hosted Platform. Since 26 October 2026 Mem0's free plan also needs your own LLM key after 30 days, and graph memory and Dream are only on custom plans; [what is Mem0](/articles/what-is-mem0-ai/) has the new limits and what a key costs per 1,000 adds.
+Supermemory, Cognee and Letta prices were re-read on 6 December 2026 and match the rows above (Supermemory Pro $19, Max $100, Scale $399; Cognee Premium $99, Business $499; Letta Pro $20). All of these except Zep's platform also have a free self-hosted route (Graphiti is the open-source side of Zep; Supermemory's local binary is free but not open source). Hindsight's self-hosted version includes every memory feature its cloud has, while Mem0 keeps graph memory, temporal reasoning and Dream consolidation on its hosted Platform. Since 26 October 2026 Mem0's free plan also needs your own LLM key after 30 days, and graph memory and Dream are only on custom plans; [what is Mem0](/articles/what-is-mem0-ai/) has the new limits and what a key costs per 1,000 adds.
 
 Microsoft's managed option is Azure AI Foundry memory. See [Azure AI Foundry Memory](/articles/azure-ai-foundry-long-term-memory/) for its limits and pricing.
 
@@ -176,7 +176,7 @@ Mem0, Graphiti, Letta Code, Cognee and MemOS are Apache-2.0, though Mem0 keeps g
 
 ### How much does AI agent memory cost?
 
-Hosted free tiers on 6 December 2026: Mem0 gives 10,000 adds and 1,000 retrievals a month for 30 days, then you bring your own LLM key; Zep gives 10,000 credits a month; Letta gives 3 stateful agents; Supermemory gives $5 of credits a month; Cognee's Standard plan is $0 with 100M tokens. Paid entries start at $19 a month (Supermemory Pro) or $20 (Letta Pro), and Hindsight Cloud is pay as you go with free starting credits. The open-source systems are free to run yourself, but each write calls a model you pay for. Prices change, so check the vendor page.
+Hosted free tiers on 6 December 2026: Mem0 gives 10,000 adds and 1,000 retrievals a month for 30 days, then you bring your own LLM key; Zep gives 10,000 credits a month; Letta gives 3 stateful agents; Supermemory gives $5 of credits a month; Cognee's Standard plan is $0 with 100M tokens. Paid entries start at $19 a month (Supermemory Pro) or $20 (Letta Pro), and Hindsight Cloud is pay as you go, with $5 of free credit for new accounts. The open-source systems are free to run yourself, but each write calls a model you pay for. Prices change, so check the vendor page.
 
 ### Is Hindsight better than Mem0?
 
@@ -189,4 +189,8 @@ For coding agents, the first choice is where the memory lives: your own machine 
 ### Do I need a memory framework, or is chat history enough?
 
 If sessions are short and you don't need anything to carry over between them, keeping recent messages in the prompt is enough. You need a memory framework once users return across sessions, conversations outgrow the context window, or the agent should apply facts and lessons from past work.
+
+### Is Hindsight free to self-host?
+
+Yes. Hindsight is MIT-licensed, and its pricing page says self-hosting has no usage limits, no telemetry and no restrictions (read 6 December 2026). Retain and consolidation still call a language model: use your own API key, or a local model through Ollama, LM Studio or llama.cpp, which needs no API key.
 

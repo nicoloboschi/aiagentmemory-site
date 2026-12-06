@@ -100,7 +100,7 @@ Three patterns work with the events above:
 2. **Save at the end.** A `Stop` or `SessionEnd` hook writes the session's key points to a file or a memory server.
 3. **Save before compaction.** A `PreCompact` hook writes what would be lost when Claude compacts the context. Its matcher says whether it was `manual` or `auto`.
 
-Existing tools already do this. [claude-mem](https://github.com/thedotmack/claude-mem) uses lifecycle hooks (SessionStart, UserPromptSubmit, PostToolUse, Stop and SessionEnd) to capture each session and inject context back later. Our [claude-mem](/articles/claude-mem/) page covers its install, cost and limits. [Everything Claude Code](/articles/everything-claude-code-memory/) uses hooks to save and reload session state.
+Existing tools already do this. [claude-mem](https://github.com/thedotmack/claude-mem) uses lifecycle hooks (SessionStart, UserPromptSubmit, PostToolUse, Stop and SessionEnd) to capture each session and inject context back later. Our [claude-mem install guide](/articles/claude-mem/) covers its install, cost and limits. [Everything Claude Code](/articles/everything-claude-code-memory/) uses hooks to save and reload session state.
 
 ## Where Hindsight fits
 

@@ -22,7 +22,22 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | **How it is read back** | ChatGPT chooses what is relevant to each reply | Your agent calls `recall` (semantic, keyword, graph and time search) or `reflect` (a reasoned answer) |
 | **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
 | **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
-| **Cost** | Part of ChatGPT; what you get depends on plan and region | Self-hosting is free; Cloud is usage-based; every retain and recall calls a model |
+| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 6 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 6 Dec 2026). Every retain and recall calls a model |
+
+## Checked numbers (6 December 2026)
+
+| Item | Value | Source, read 6 Dec 2026 |
+|---|---|---|
+| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing |
+| Hindsight retain | $10 per 1M tokens | hindsight.ai/pricing |
+| Hindsight recall | $0.75 per 1M tokens | hindsight.ai/pricing |
+| Hindsight reflect | $0.05 per call | hindsight.ai/pricing |
+| Hindsight storage | Memories free for 30 days, then $0.25 per 1M tokens a month | hindsight.ai/pricing |
+| Hindsight self-hosting | Free, MIT, no usage limits and no telemetry, per its pricing FAQ | hindsight.ai/pricing |
+| ChatGPT memory price | No separate price on the help page; features depend on plan and region | OpenAI Memory help page |
+| Deleted saved memories | OpenAI may keep logs for up to 30 days for safety and debugging | OpenAI Memory help page |
+| Turning off Reference chat history | Information from past chats is scheduled for deletion within 30 days; the chats stay | OpenAI Memory help page |
+| Training on your data | Personal accounts: only while "Improve the model for everyone" is on | OpenAI Memory help page |
 
 ## What OpenAI's help page says
 
@@ -34,6 +49,7 @@ The Memory help page is clear on the points that matter for comparison:
 - **Two memory styles.** The page describes Improved Memory, which keeps a broader summary of relevant context, and legacy saved memories, which are a list of single items. Where the option exists you can switch between them.
 - **Deletion.** Deleting a chat does not automatically delete the separate saved memory made from it. You have to delete the memory and the chat, and remove the information from other sources too. "Delete and turn off memory" removes what the summary shows and turns Memory off, but it does not delete past chats. OpenAI may keep logs of deleted saved memories for up to 30 days.
 - **Temporary chats.** They do not create or update memories.
+- **Training.** For personal accounts, OpenAI may use chats and remembered information to improve models while "Improve the model for everyone" is on. You can turn it off in Data controls.
 - **Workspaces.** In ChatGPT for Healthcare and in ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default and is not covered by the BAA.
 
 The page does not describe an API that lets your own program read or write ChatGPT's memory. We found none, so the comparison treats ChatGPT memory as closed to your own code.
@@ -97,4 +113,8 @@ Open Settings, then Personalization, then Memory. Depending on your version you 
 ### When should I use Hindsight instead of ChatGPT memory?
 
 When your own agent or app needs memory it controls: its own data store, its own model, and the option to self-host. Hindsight is MIT-licensed and the full server is in the open-source release. The cost is that you run it, or pay for Hindsight Cloud, and you pay for the model calls that retain and recall make.
+
+### Does ChatGPT memory train OpenAI's models?
+
+Only if you leave 'Improve the model for everyone' on. For personal accounts, OpenAI may use chats and remembered information to improve its models while that setting is on, and you can turn it off in Data controls. By default OpenAI does not use content from ChatGPT Business, Enterprise, Edu or ChatGPT for Healthcare workspaces for training. OpenAI's Memory help page, read 6 December 2026.
 
