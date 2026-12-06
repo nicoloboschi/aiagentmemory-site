@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-There is no official **agent memory leaderboard**. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
+There is no official **agent memory leaderboard**, as of 6 December 2026. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
 
-So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Everything was checked on the source pages on 12 October 2026, except DolphinBench, which was read from its paper on 26 November 2026. On 3 December 2026 we re-read Mem0's comparison page with Hindsight: its figures (LongMemEval 94.4 vs 94.6, LoCoMo 92.5 vs 92, BEAM 64.1 / 48.6 and 73.9 / 64.1) are unchanged. That page is written by Mem0, so it is a competitor's source, not a neutral one. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
+So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Everything was checked on the source pages on 12 October 2026, except DolphinBench, which was read from its paper on 26 November 2026. On 3 December 2026 we re-read Mem0's comparison page with Hindsight: its figures (LongMemEval 94.4 vs 94.6, LoCoMo 92.5 vs 92, BEAM 64.1 / 48.6 and 73.9 / 64.1) are unchanged. That page is written by Mem0, so it is a competitor's source, not a neutral one. On 6 December 2026 Mem0's research page still states 92.5 on LoCoMo and 94.4 on LongMemEval, and the OmniMemEval rows for Mem0, Zep, Supermemory and Letta match the table further down. The Hindsight benchmarks site and Zep's research page load their numbers with scripts, so a plain fetch on 6 December showed no figures for them. Those rows still carry the 12 October check. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -137,7 +137,7 @@ The paper also runs Hermes with MiniMax M3 and Claude Code with Claude Sonnet 5.
 Two scores for the same benchmark can differ by 30 points without either being false. Before you compare, check:
 
 1. **Answer model.** A stronger model reading the same retrieved memory scores higher. Supermemory's own report shows 85.2 with Gemini 3 Pro and 84.6 with GPT-5 for the same memory.
-2. **Judge model and prompt.** LongMemEval's script uses GPT-4o. Zep uses GPT-5.4, OmniMemEval uses GPT-4o-mini, and AMB uses Gemini models.
+2. **Judge model and prompt.** LongMemEval's script uses GPT-4o. Zep uses GPT-5.4 and OmniMemEval uses GPT-4o-mini.
 3. **Metric.** LoCoMo's paper uses F1; vendors use LLM-judged accuracy. Supermemory's 95% Recall@15 on LongMemEval measures retrieval, not answers.
 4. **Dataset variant.** LoCoMo10 with or without adversarial questions; LongMemEval S, M or oracle, original or the September 2025 cleaned release; BEAM tier.
 5. **Retrieval mode.** One search call per question, or an agent that searches several times. AMB publishes Hindsight results in more than one mode, and the scores differ.
@@ -228,4 +228,12 @@ No official one. The LoCoMo authors publish the dataset, not a ranking. The LoCo
 ### Why do memory benchmark scores differ so much between sources?
 
 Each run picks its own answer model, judge model, prompts, dataset version and retrieval budget. A stronger answer model or a larger context budget raises the score. Mem0 reports 94.4 on LongMemEval for its platform, while MemTensor's OmniMemEval measured Mem0 cloud at 56.0 under fixed GPT-4.1-mini settings.
+
+### What is OmniMemEval and how is it set up?
+
+OmniMemEval is an open harness from MemTensor, the company behind MemOS. Its results snapshot, read on 6 December 2026, runs 14 memory backends with one setup: GPT-4.1-mini answers and a GPT-4o-mini judge. It scores LoCoMo, LongMemEval S, BEAM at 100K and 10M, PersonaMem v2 and HaluMem. MemOS leads its LoCoMo and LongMemEval tables, so the harness is not independent of MemOS.
+
+### Are HippoRAG and A-MEM on any agent memory leaderboard?
+
+Neither appears in the OmniMemEval snapshot or the Mem0 research page, both read on 6 December 2026. DolphinBench's table has five systems and neither is one of them. The Agent Memory Benchmark and Hindsight benchmark sites load their results with scripts, so a plain fetch could not check them. Until a published run exists, this page has no score for either. A-MEM's repository has 1,219 GitHub stars (1 December 2026), listed on the agent memory statistics page.
 

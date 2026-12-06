@@ -1,6 +1,6 @@
 # AI Agent Memory Statistics (December 2026)
 
-> AI agent memory statistics: GitHub stars, forks and licenses for 23 projects, PyPI and npm downloads, and headline benchmark scores. Collected 2026-10-20, updated 2026-11-17 and 2026-12-01 with the change between them.
+> AI agent memory statistics for 23 projects: GitHub stars (pulled 4 Dec 2026), PyPI and npm downloads (17 Nov 2026), and benchmark scores with who ran each one.
 
 Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-06 · aiagentmemory.org
 
@@ -220,7 +220,7 @@ What the downloads show:
 
 ## Agent memory benchmark statistics
 
-These scores are not data we collected. Each one was published by the party named in the sentence, and we checked them on the source pages on 2026-10-12. Almost every score is vendor-run or competitor-run; none of the main ones comes from a neutral third party. Full tables, models and settings are on the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
+These scores are not data we collected. Each one was published by the party named in the sentence, and we checked them on the source pages on 2026-10-12. On 6 December 2026 Mem0's research page still states 92.5 on LoCoMo and 94.4 on LongMemEval. The Hindsight benchmarks site and Zep's research page load their numbers with scripts, so a plain fetch on 6 December showed no figures for them; their rows below keep the October check. Almost every score is vendor-run or competitor-run; none of the main ones comes from a neutral third party. Full tables, models and settings are on the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
 
 - Hindsight scored 94.6 on LongMemEval S and 92 on LoCoMo on Vectorize's own Hindsight benchmarks site (Vectorize-run, checked 2026-10-12).
 - Hindsight scored 73.9 on BEAM 1M and 64.1 on BEAM 10M on Vectorize's benchmarks site (Vectorize-run, checked 2026-10-12), and Mem0's own comparison page lists the same Hindsight figures.
@@ -297,4 +297,8 @@ Hindsight had 64,942 stars on 4 December 2026, third of the 23 agent memory repo
 ### Are agent memory benchmark scores independent?
 
 Mostly no. Nearly every published LongMemEval, LoCoMo and BEAM score for a memory system was run by the vendor itself or by a competitor. Hindsight's scores are Vectorize-run, Mem0's are Mem0-run, and the largest same-harness table, OmniMemEval, is run by MemTensor, the maker of MemOS.
+
+### How often are these agent memory statistics updated?
+
+Stars were pulled on 1 December and 4 December 2026, and PyPI and npm downloads on 17 November 2026. The next download pull is planned for 15 December 2026. Each pull uses the same GitHub, PyPI and npm endpoints listed in the methodology, so the numbers can be compared from one pull to the next.
 
