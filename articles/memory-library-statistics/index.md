@@ -35,6 +35,8 @@ The packages counted are: `mem0ai` (PyPI and npm), `graphiti-core` (PyPI), `cogn
 - **Letta's last push was 2026-10-18.** It is still listed as active on this table, but it has not pushed for about seven weeks as of this collection.
 - **Download counts are not like for like.** Mem0's `mem0ai` and Cognee's `cognee` are full libraries. Hindsight, Letta, Honcho and Zep count client or SDK packages. Compare the trend within a row more than the numbers across rows.
 
+- **Licences and the wider list.** The same projects, with licences and the other open-source memory repos, are in [open source memory systems](/articles/open-source-memory-systems-compared/).
+
 Download counts include CI runs, container builds and packages installed as dependencies, so they are not user counts. Monthly counts also swing from one month to the next. Read a change of a few tens of percent as a signal, not a trend.
 
 ## Memory: where Hindsight fits

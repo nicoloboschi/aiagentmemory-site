@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 The company behind it was founded by **Taranjeet Singh** and **Deshraj Yadav** and went through Y Combinator's S24 batch. Singh previously built Embedchain, an open-source RAG framework. In October 2025 Mem0 announced $24 million in combined seed and Series A funding led by Basis Set Ventures, according to [Inc42](https://inc42.com/buzz/mem0-raises-24-mn-to-scale-its-ai-memory-infrastructure).
 
-The GitHub repository had 70,091 stars on 5 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
+The GitHub repository had 70,102 stars on 6 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
 
 ## How Mem0 stores and retrieves memory
 

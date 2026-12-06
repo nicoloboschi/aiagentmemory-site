@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/best-ai-memory-framework/ · Updated 
 
 The **best AI agent memory** in 2026 depends on what your agent must remember and where it has to run. For long histories, coding agents and a memory server you can run yourself under MIT, Hindsight is the strongest pick. Its BEAM scores at 1M and 10M tokens (73.9 and 64.1) are ahead of Mem0's (64.1 and 48.6) on Mem0's own comparison page, though every score here is vendor-run. For chat personalization, Mem0 or Supermemory are the quickest to add, and Mem0 leads DolphinBench, a benchmark its own team ran. For facts that change over time, Zep or Graphiti. For LangGraph apps, LangMem. Test two on your own data before you commit. Checked 5 December 2026.
 
-This page is the advice. For the raw facts on each system (license, storage, retrieval, benchmarks) see the [LLM memory comparison table](/articles/llm-memory-comparison/). For background on memory types, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
+This page is the advice. For the raw facts on each system (license, storage, retrieval, benchmarks) see the [LLM memory comparison table](/articles/llm-memory-comparison/). For Mem0 next to the other options, see [Mem0 alternatives](/articles/mem0-alternatives-compared/). For background on memory types, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
 ## What is the best AI memory framework for your agent?
 

@@ -15,7 +15,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **An agent memory leaderboard is a table that ranks memory systems (Mem0, Zep, Hindsight, MemOS and others) by their scores on long-conversation benchmarks such as LongMemEval, LoCoMo and BEAM. It either runs every system through one test harness with fixed settings, or collects scores that each vendor or paper published.**
 
-The difference matters. A **same-harness leaderboard** runs every system with the same answer model, judge and prompts, so rows can be compared, but the harness owner chose how to configure each competitor. A **collected leaderboard** copies published numbers, so each row was run under different settings and rows can't be compared directly. Most pages mix both. For how the benchmarks work and how to run one yourself, see the [LLM memory evaluation guide](/articles/llm-memory-evaluation/).
+The difference matters. A **same-harness leaderboard** runs every system with the same answer model, judge and prompts, so rows can be compared, but the harness owner chose how to configure each competitor. A **collected leaderboard** copies published numbers, so each row was run under different settings and rows can't be compared directly. Most pages mix both. For how the benchmarks work and how to run one yourself, see the [LLM memory evaluation guide](/articles/llm-memory-evaluation/). For the open-source projects behind these rows, with licences and stars, see [open source memory systems](/articles/open-source-memory-systems-compared/).
 
 For how popular each benchmark's repository is (stars, last push, license), see [memory benchmark statistics](/articles/memory-benchmark-statistics/).
 

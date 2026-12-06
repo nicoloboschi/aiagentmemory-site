@@ -61,6 +61,7 @@ Hindsight's limits: it returns more context per retrieval by default, so set `ma
 ## Related
 
 - [LangMem alternatives](/articles/langmem-alternatives/): more options if neither fits.
+- [Mem0 alternatives](/articles/mem0-alternatives-compared/): seven memory tools compared on licence, self-hosting and price.
 - [LangMem vs Hindsight](/articles/langmem-vs-hindsight/): the head-to-head with Hindsight.
 - [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/): the same comparison for Mem0.
 - [Agent memory leaderboard](/articles/agent-memory-leaderboard/): every system's published numbers, with who ran each one.

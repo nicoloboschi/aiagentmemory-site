@@ -77,7 +77,7 @@ Limits to check first:
 
 ## Which one to pick
 
-LangMem against Mem0 in detail, with each one's published numbers: [Mem0 vs LangMem](/articles/mem0-vs-langmem/).
+LangMem against Mem0 in detail, with each one's published numbers: [Mem0 vs LangMem](/articles/mem0-vs-langmem/). For Mem0 next to the other options, see [Mem0 alternatives](/articles/mem0-alternatives-compared/).
 
 | If you need | Pick |
 |---|---|

@@ -128,7 +128,7 @@ See [MemPalace explained](/articles/mempalace-ai-memory-system/) and [Mem0 vs Me
 
 ## How to choose a Cognee alternative
 
-Match the tool to what your memory is made of.
+Match the tool to what your memory is made of. For the open-source projects by licence and stars, see [open source memory systems](/articles/open-source-memory-systems-compared/).
 
 | Your memory is mostly... | Look at |
 |---|---|
