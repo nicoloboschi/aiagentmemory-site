@@ -1,15 +1,28 @@
 # Mem0 to Hindsight Migration: Export, Load, What Changes
 
-> Move Mem0 memories to Hindsight: export with get_all, load with batch retain, the field map, what does not carry over, and the LLM cost of the import.
+> Move Mem0 memories to Hindsight (Dec 2026): export with get_all, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost of the import.
 
-Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **There is no official migration tool from Mem0 to Hindsight.** You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. Each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. This page shows the steps, the field mapping, and what does not carry over.
 
 ## What is Hindsight?
 
-**Hindsight is an open-source agent memory server from Vectorize, released under the MIT license.** It has three operations: retain (store), recall (search) and reflect (reason over memories). Each bank holds its own memories, so you can keep one bank per user, as Mem0's `user_id` scopes memories per user. Facts and API details here come from Hindsight's retain docs, read 3 December 2026, and the `hindsight-client` package 1.3.1 on PyPI.
+**Hindsight is an open-source agent memory server from Vectorize, released under the MIT license.** It has three operations: retain (store), recall (search) and reflect (reason over memories). Each bank holds its own memories, so you can keep one bank per user, as Mem0's `user_id` scopes memories per user. Facts and API details here come from Hindsight's retain docs, read 3 and 6 December 2026, and the `hindsight-client` package 1.3.1 on PyPI.
+
+## Mem0 and Hindsight, side by side
+
+Each row comes from the vendor's own docs, read 6 December 2026.
+
+| Step | Mem0 (its docs) | Hindsight (its docs) |
+|---|---|---|
+| Read raw memories out | `get_all`, paginated with `page` and `page_size` (1 to 200). Returns `count`, `next`, `previous` and `results`. | No export to other products. `transfer/export` moves a whole bank between two Hindsight servers. |
+| Expired memories | Hidden by default. `show_expired=True` includes them. | No expiry field on a retain item. Keep the date in `metadata`. |
+| Structured export | Memory Export builds data from a Pydantic schema. That is a generated view, not a copy of each memory. | Not offered. |
+| Write memories in | Not covered on this page. | `retain_batch(bank_id, items=[...])`, which Hindsight's docs call "the recommended approach". |
+| Same item twice | Not covered for import. | The same `document_id` replaces the document, so a re-run does not duplicate. |
+| Open-source `mem0ai` library | `get_all` takes `filters`, `top_k` (default 20) and `show_expired`. It has no `page` argument. | Not applicable. |
 
 ## Step 1: Export your memories from Mem0
 
@@ -31,13 +44,13 @@ def export_user(user_id):
         page += 1
 ```
 
-Mem0's get-memories reference, checked 5 December 2026, shows each memory with `id`, `memory`, `expiration_date`, `created_at` and `updated_at`, inside an envelope with `count`, `next`, `previous` and `results`. Two rules from that reference matter here. Entity ids such as `user_id` must sit inside `filters`, which the code does. Expired memories are hidden unless you pass `show_expired=True`, which the code does, so the export keeps them. `page_size` can go up to 200; the 50 above is our choice. The response sample does not show metadata, so print one record and check before you rely on it.
+Mem0's get-memories reference, read 6 December 2026, shows each memory with `id`, `memory`, `expiration_date`, `created_at` and `updated_at`, inside an envelope with `count`, `next`, `previous` and `results`. Two rules from that reference matter here. Entity ids such as `user_id` must sit inside `filters`, which the code does. Expired memories are hidden unless you pass `show_expired=True`, which the code does, so the export keeps them. `page_size` can go up to 200; the 50 above is our choice. The response sample does not show metadata, so print one record and check before you rely on it.
 
-Do not use Mem0's Memory Export for this. Its docs (checked 5 December 2026) describe a schema-shaped export: you define a Pydantic-style schema, and Mem0 builds structured data from the memories. That is a generated profile, not a copy of each memory, so `get_all` is the route for the raw list.
+Do not use Mem0's Memory Export for this. Its docs (read 6 December 2026) describe a schema-shaped export: you define a Pydantic schema, and Mem0 builds structured data from the memories. That is a generated profile, not a copy of each memory, so `get_all` is the route for the raw list.
 
 ### If you run the open-source Mem0 library
 
-The code above calls Mem0's hosted API. If you run the open-source `mem0ai` library with your own vector store, `get_all` works differently. In the main branch of `mem0ai/mem0` (checked 5 December 2026), `Memory.get_all` takes `filters`, `top_k` and `show_expired`, and it has no `page` argument. `top_k` defaults to 20, so pass a number at least as large as your memory count, or you export only 20 memories per user. Expired memories are hidden there too, so pass `show_expired=True`.
+The code above calls Mem0's hosted API. If you run the open-source `mem0ai` library with your own vector store, `get_all` works differently. In the main branch of `mem0ai/mem0` (read 6 December 2026), `Memory.get_all` takes `filters`, `top_k` and `show_expired`, and it has no `page` argument. `top_k` defaults to 20, so pass a number at least as large as your memory count, or you export only 20 memories per user. Expired memories are hidden there too, so pass `show_expired=True`.
 
 ```python
 from mem0 import Memory
@@ -89,7 +102,7 @@ def load_user(user_id):
 load_user("alice")
 ```
 
-Check the result with `recall` on a few known facts before you switch your agent over. The import and the `Hindsight(base_url=...)` constructor match Hindsight's README, and `retain_batch(bank_id=..., items=[...])` with a `document_id` per item matches its retain docs (both checked 5 December 2026). We did not run this script against a live Mem0 account or Hindsight server, so run it on one test user first.
+Check the result with `recall` on a few known facts before you switch your agent over. The import and the `Hindsight(base_url=...)` constructor match Hindsight's README, and `retain_batch(bank_id=..., items=[...])` with a `document_id` per item matches its retain docs (both read 6 December 2026). We did not run this script against a live Mem0 account or Hindsight server, so run it on one test user first.
 
 ## What does not carry over
 
@@ -98,23 +111,36 @@ Check the result with `recall` on a few known facts before you switch your agent
 - **Mem0's filters.** Mem0 filters by `user_id`, `agent_id`, `run_id` and metadata. In this layout, the bank is the scope. Filter on metadata in recall, or rebuild the filter.
 - **Expiry dates.** Mem0 returns `expiration_date` on each memory and hides expired ones unless you pass `show_expired=True` (the code above does). The retain item fields in Hindsight's docs have no expiry field, so keep the date in metadata or in your own code.
 - **Graph links.** The `get_all` reference shows memory text, dates and expiry only, with no relations field. Mem0's graph relations are not in this export. Hindsight's retain extracts entities and relationships from the text it loads, so it builds its own links.
+- **Compliance claims.** Mem0's comparison page lists SOC 2 Type 1 and HIPAA for Mem0. It lists Hindsight's compliance as "not publicly disclosed". If you need those certifications, check them before you move data.
 
 ## What it costs
 
-Retain calls an LLM for every item, so the import is paid work. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens (vectorize.io/pricing, checked 3 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider for the calls. Estimate the cost from your total memory text before you start.
+Retain calls an LLM for every item, so the import is paid work. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens (vectorize.io/pricing, read 6 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider for the calls. Estimate the cost from your total memory text before you start.
 
-## When Hindsight is the better home for migrated memory
+## Where Hindsight wins, and where Mem0 does
 
-Hindsight's best-supported lead over Mem0 is long histories. Its BEAM 10M score is 64.1, against 48.6 for Mem0. Both figures are from [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and Hindsight's numbers are Vectorize-run results, so treat them as vendor-reported. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server. Mem0 keeps graph memory on its paid plans.
+Both columns come from [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 6 December 2026. The Hindsight figures are Vectorize's own runs, and the Mem0 figures are Mem0's. Treat both as vendor-reported.
 
-Hindsight returns more context per retrieval by default than Mem0 does. Set `max_tokens` lower if your agent has a small context budget. For a side-by-side view, read [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For the Hindsight side in full, read [Hindsight AI memory](/articles/ai-memory-hindsight/).
+| | Hindsight | Mem0 (Platform) |
+|---|---|---|
+| LongMemEval | 94.6 | 94.4 |
+| LoCoMo | 92 | 92.5 |
+| BEAM 1M | **73.9** | 64.1 |
+| BEAM 10M | **64.1** | 48.6 |
+| Tokens per retrieval, BEAM 1M | 43.6K | 6.7K |
+| Tokens per retrieval, BEAM 10M | about 27K | under 7K |
+| Compliance | not publicly disclosed | SOC 2 Type 1, HIPAA |
+
+Hindsight's best lead is long histories. On BEAM 1M and 10M it scores higher than Mem0. Mem0's page calls its LongMemEval gap "marginal", which is fair. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server under MIT. Mem0 keeps graph memory on its Custom plan, per [Mem0's pricing page](https://mem0.ai/pricing), read 6 December 2026.
+
+The limit: Hindsight returns more context per retrieval by default. Mem0's own measurement shows 43.6K tokens against 6.7K on BEAM 1M. Set `max_tokens` lower if your agent has a small context budget. For a side-by-side view, read [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For the Hindsight side in full, read [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
 
 ## FAQ
 
 ### Is there an official tool to migrate from Mem0 to Hindsight?
 
-No. Neither Mem0 nor Hindsight has an official import tool or migration guide between them, as of 3 December 2026. You export your memories from Mem0 with its get_all call, then load them into Hindsight with batch retain.
+No. Neither Mem0 nor Hindsight has an official import tool or migration guide between them, as of 6 December 2026. You export your memories from Mem0 with its get_all call, then load them into Hindsight with batch retain.
 
 ### Are my Mem0 memories copied into Hindsight as they are?
 
@@ -122,9 +148,17 @@ No. Hindsight's retain step splits each item into chunks, has an LLM extract fac
 
 ### Does a Mem0 export include expired memories?
 
-Not by default. Mem0's get-memories API hides memories whose expiration_date has passed. Pass show_expired=True to include them, as the export code on this page does. Keep the expiration_date in metadata, because Hindsight has no expiry field.
+Not by default. Mem0's get-memories reference, read 6 December 2026, hides memories whose expiration_date has passed. Pass show_expired=True to include them, as the export code on this page does. Keep the expiration_date in metadata, because Hindsight has no expiry field.
 
 ### Can I re-run a Mem0 to Hindsight import without duplicates?
 
 Yes, if you pass the Mem0 memory id as document_id. Sending the same document_id again replaces that document, so a second run does not add copies.
+
+### Is Hindsight better than Mem0 for the memories I move?
+
+Hindsight leads on long histories in the numbers Mem0 publishes: BEAM 1M 73.9 against 64.1, and BEAM 10M 64.1 against 48.6, both on Mem0's comparison page. Mem0 leads on tokens per retrieval (6.7K against 43.6K on BEAM 1M, Mem0's measurement) and lists SOC 2 Type 1 and HIPAA, which Hindsight does not publish. Test both on your own memories before you switch.
+
+### Do Mem0 search scores carry over to Hindsight?
+
+No. Hindsight ranks results with its own recall, which runs four strategies in parallel and reranks them, so Mem0's scores do not match. After the import, run recall on a few facts you know are stored and check they come back.
 
