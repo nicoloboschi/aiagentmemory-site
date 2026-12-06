@@ -2,7 +2,7 @@
 
 > Mem0 vs Supermemory compared (Oct 2026): memory model, RAG and connectors, open source vs hosted, self-hosting, benchmarks, pricing, and which one fits your app.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-supermemory/ · Updated 2026-10-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-supermemory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Mem0 vs Supermemory** is a choice between a memory-only layer and a memory-plus-context API. Mem0 extracts short facts from conversations and returns them by hybrid search, and you can run all of it yourself. Supermemory does fact extraction too, but bundles it with user profiles, document RAG and data connectors behind one hosted API.
@@ -121,7 +121,7 @@ Hindsight is the strongest of the three when:
 - **The agent should learn, not just recall.** Observations merge related facts into evidence-backed beliefs that get refined as new facts arrive, and `reflect` answers questions that need reasoning over many memories.
 - **You build coding agents or use a framework.** It ships a Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, plus integrations for LangGraph, CrewAI, the OpenAI Agents SDK and n8n.
 
-Its costs: by Mem0's measurements it returns about 4x more context per retrieval, so set `max_tokens` lower if prompt size matters, and its README calls it possibly "overkill" for simple n8n-style flows. Supermemory remains the better fit if you want document RAG and Drive or Gmail connectors in the same API. More detail in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its costs: by Mem0's measurements it returns about 4x more context per retrieval, so set `max_tokens` lower if prompt size matters, and its README calls it possibly "overkill" for simple n8n-style flows. Supermemory remains the better fit if you want document RAG and Drive or Gmail connectors in the same API. More detail in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). If you already run Mem0 and want to move, see [migrate mem0 to hindsight](/articles/migrate-mem0-to-hindsight/).
 
 ## Mem0, Supermemory or Hindsight: how to choose
 

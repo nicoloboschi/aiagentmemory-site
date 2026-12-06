@@ -85,14 +85,16 @@ Each row comes from that project's own README, docs or release page, opened on 6
 | Option | Who writes the notes | How it finds notes | License, latest release, stars |
 |---|---|---|---|
 | Karpathy's LLM Wiki (the pattern) | The agent, from sources you put in `raw/` | `index.md` first; a search tool such as qmd past moderate scale | No code: an "idea file" in the gist |
-| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.0.0 (29 Oct 2026); 4,854 stars |
-| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,874 stars |
+| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.0.0 (29 Oct 2026); 4,859 stars (6 Dec 2026) |
+| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,887 stars (6 Dec 2026) |
 | [Obsidian CLI](https://obsidian.md/cli) | Any agent that can run a shell command | `obsidian search query="..."` on the running app | Obsidian's own; early access (see above) |
 | [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight-obsidian) | You. The vault stays the source; the plugin syncs one way into a Hindsight bank | A chat panel answers with `reflect` and cites the notes it used; beta | Hindsight; plugin release 0.4.1 (24 Nov 2026) |
 
 **Where Hindsight leads here:** its README lists Ollama, LM Studio and llama.cpp as fully local LLM providers, so the server and its LLM calls can stay on your own machine (README, checked 6 December 2026). Its chat answers cite the source notes.
 
 **Its limits for a vault:** the plugin is in beta; chat conversations are not stored by default, and turning that on creates memory outside your vault; each note goes through an LLM extraction step when it is retained, so a large vault costs LLM calls. We have not tested it on a local model.
+
+**A second option for reference notes.** If the vault is mostly finished reference text (manuals, specs, papers you clipped), a Hindsight knowledge bank can fit better than a memory bank. Hindsight's pricing page (hindsight.ai/pricing, read 6 December 2026) says knowledge banks take text, PDFs and other files as they are, with no LLM at ingest, and lists Knowledge Ingest at $0.25 per million tokens on Hindsight Cloud. Vectorize's own support-agent test (Vectorize-run, one run per setup) scored 85% with memory plus a linked knowledge bank, 75% with everything in memory and 71% with everything in documents. The limit, from the same Hindsight blog post on knowledge banks (24 November 2026): a knowledge bank does not learn about people or connect chats; that is the memory bank's job.
 
 ## Scaling past index.md
 
@@ -181,4 +183,8 @@ Pick by who should write the notes. If the agent should write and maintain a wik
 ### How does a memory server date notes I keep editing?
 
 By default Hindsight's Obsidian plugin dates every note by its creation time, so text added months later gets the old date. Since Hindsight v1.2.0 (3 November 2026) the 'Date facts by' setting can use the last-edit time instead: the note's frontmatter updated or modified field, else the file's modified time. Use it for journals and running logs.
+
+### Does Obsidian have AI memory built in?
+
+Not that an agent can use by itself, as far as we could confirm. Obsidian is a Markdown note app: the agent gets memory from your vault only through a folder it maintains (Karpathy's pattern), a search tool such as qmd or the Obsidian CLI, or a memory server that syncs the vault, such as Hindsight's beta plugin. On 6 December 2026 we could not open Obsidian's CLI help page to check for a built-in feature, so treat this answer as unconfirmed for that page.
 

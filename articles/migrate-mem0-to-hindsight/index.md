@@ -115,7 +115,7 @@ Check the result with `recall` on a few known facts before you switch your agent
 
 ## What it costs
 
-Retain calls an LLM for every item, so the import is paid work. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens (vectorize.io/pricing, read 6 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider for the calls. Estimate the cost from your total memory text before you start.
+Retain calls an LLM for every item, so the import is paid work. On Hindsight Cloud, retain is priced at $10.00 per million tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 6 December 2026; vectorize.io/pricing now redirects there). Self-hosted Hindsight is free under MIT, and you pay your LLM provider for the calls. Estimate the cost from your total memory text before you start. The pricing page does not say how retain tokens are counted, so run one test user first and read the usage in the Hindsight dashboard.
 
 ## Where Hindsight wins, and where Mem0 does
 
@@ -131,7 +131,7 @@ Both columns come from [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-
 | Tokens per retrieval, BEAM 10M | about 27K | under 7K |
 | Compliance | not publicly disclosed | SOC 2 Type 1, HIPAA |
 
-Hindsight's best lead is long histories. On BEAM 1M and 10M it scores higher than Mem0. Mem0's page calls its LongMemEval gap "marginal", which is fair. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server under MIT. Mem0 keeps graph memory on its Custom plan, per [Mem0's pricing page](https://mem0.ai/pricing), read 6 December 2026.
+Hindsight's best lead is long histories. On BEAM 1M and 10M it scores higher than Mem0. Mem0's page calls its LongMemEval gap "marginal", which is fair. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server under MIT. Mem0 keeps graph memory (entity linking) and Dream (memory consolidation) on its Custom plan, per [Mem0's pricing page](https://mem0.ai/pricing), read 6 December 2026; its Free plan has neither.
 
 The limit: Hindsight returns more context per retrieval by default. Mem0's own measurement shows 43.6K tokens against 6.7K on BEAM 1M. Set `max_tokens` lower if your agent has a small context budget. For a side-by-side view, read [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For the Hindsight side in full, read [Hindsight AI memory](/articles/ai-memory-hindsight/).
 

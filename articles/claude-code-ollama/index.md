@@ -51,7 +51,7 @@ Ollama's docs list what works in Claude Code through Ollama: chat, command line 
 
 ## Memory with a local model
 
-Claude Code has two built-in memory systems. CLAUDE.md files hold instructions you write, and auto memory holds notes Claude writes for itself in `~/.claude/projects/`. Both are plain files that Claude Code reads at the start of a session ([Claude Code memory guide](/articles/claude-code-memory/)). Ollama's docs do not describe memory at all, so do not assume anything about how a local model uses these files. Test it on your own repo.
+Claude Code has two built-in memory systems. CLAUDE.md files hold instructions you write, and auto memory holds notes Claude writes for itself in `~/.claude/projects/`. Both are plain files that Claude Code reads at the start of a session ([Claude Code memory guide](/articles/claude-code-memory/)). Ollama's docs do not describe memory at all, so do not assume anything about how a local model uses these files. Test it on your own repo. For a store that keeps facts across sessions with a local model, see [how to give local LLM memory](/articles/how-to-give-local-llm-memory/).
 
 If you want memory that lasts across sessions and machines, a separate memory store is the usual route. [Hindsight](https://github.com/vectorize-io/hindsight) is one option. It is MIT-licensed and has a Coding Agents package that covers Claude Code. Install it from your repo folder with `npx @vectorize-io/hindsight-coding-agents install claude-code`, per the [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents), read 2026-11-12. The package gives each repo its own memory bank.
 

@@ -84,7 +84,7 @@ Ollama's page says each model keeps its own context window, vision and thinking 
 
 ## Memory with a local model
 
-Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS.md files. For what those do, see [Codex memory](/articles/codex-memory/). Ollama's page says nothing about how a local model uses them, so test them on your own repo.
+Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS.md files. For what those do, see [Codex memory](/articles/codex-memory/). Ollama's page says nothing about how a local model uses them, so test them on your own repo. For a store that keeps facts across sessions with a local model, see [how to give local LLM memory](/articles/how-to-give-local-llm-memory/).
 
 If you want facts to carry across sessions and tools, a separate memory store is the usual route. [Hindsight](https://github.com/vectorize-io/hindsight) is one option. Its Coding Agents package covers Codex CLI, along with 21 other CLI agents. Install it from your repo folder with `npx @vectorize-io/hindsight-coding-agents install all`, or name one agent, per the [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents), read 2026-11-12. Each repo gets its own memory bank, and every agent in that package shares it.
 
