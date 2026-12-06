@@ -2,7 +2,7 @@
 
 > Memory consolidation merges duplicate agent memories and fixes conflicts. Compares reflection, sleep-time and invalidation methods, with dated numbers from each paper or vendor.
 
-Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 6 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
@@ -242,6 +242,10 @@ Summarization shortens one piece of text, such as a conversation. Consolidation 
 ### Is reflection a form of memory consolidation?
 
 It is the closest published pattern. Generative Agents (Park et al., 2023, arXiv 2304.03442) stores every experience in natural language, synthesizes those memories over time into higher-level reflections, and retrieves them to plan behavior. A reflection is a new, summarized memory written from many raw ones, which is what consolidation does. The paper's evaluation is a 25-agent sandbox, so it shows believable behavior, not a measured gain in task success. Checked on the arXiv abstract, 4 December 2026.
+
+### Does ChatGPT consolidate its memory in the background?
+
+Yes, since 2025, and more so in 2026. OpenAI calls the background process 'dreaming': in April 2025 it began curating memories from chat history in the background ('Dreaming V0'). Its 4 June 2026 post (read 7 December 2026) says the current memory is built on dreaming, with memories revised as time passes and a memory summary the user can review. OpenAI says compute to serve it to Free users fell about 5x and gives a 'substantial lift' on time-sensitive tests, but no scores in the post. Treat that as a vendor claim with no published numbers.
 
 ### When should an agent consolidate its memory?
 

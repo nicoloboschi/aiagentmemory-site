@@ -2,7 +2,7 @@
 
 > Procedural memory in AI agents and LLMs: weights, code, prompts and skill files, how Voyager, AWM, Memp and Claude's memory folder learn rules, and LangMem prompt optimization.
 
-Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
@@ -200,6 +200,10 @@ No. Both use progressive disclosure. Claude Code loads each skill's name and des
 ### Where do Claude Code and Codex keep skill files?
 
 Claude Code reads personal skills from ~/.claude/skills/ and project skills from .claude/skills/, each as a folder with a SKILL.md file; if the same name exists in both, the personal one runs. Codex scans .agents/skills in each folder from the working directory up to the repository root, plus $HOME/.agents/skills and /etc/codex/skills for admin skills. Both docs were read 5 December 2026.
+
+### What is progressive disclosure for AI agent skills?
+
+It is how an agent loads a skill in three steps, so a long library costs little. The name and description (about 100 tokens) load at startup for every skill. The full SKILL.md body (under 5,000 tokens recommended) loads only when the task matches. Bundled scripts and reference files load only when needed. The Agent Skills specification sets out these three levels (read 29 November 2026). The catch: a skill the agent never matches is never used, so its description decides whether the procedure helps.
 
 ### What do the Wang et al. papers say about procedural memory?
 

@@ -2,7 +2,7 @@
 
 > AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 5 Dec 2026.
 
-Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
@@ -318,7 +318,7 @@ CoALA makes a related point from the agent side. Storing task-relevant language 
 
 ### Does AI have long-term memory?
 
-Language models themselves don't: they keep general knowledge in their weights but forget each conversation when the call ends. AI products and agents get long-term memory from software around the model, which saves facts and events to a database and retrieves the relevant ones into later prompts.
+Language models themselves don't: they keep general knowledge in their weights but forget each conversation when the call ends. AI products and agents get long-term memory from software around the model, which saves facts and events to a database and retrieves the relevant ones into later prompts. Consumer products do this too: ChatGPT's memory, updated in June 2026, revises saved memories as events change and lets users review a memory summary (OpenAI, 4 June 2026, read 7 December 2026).
 
 ### How does long-term memory work in AI agents?
 

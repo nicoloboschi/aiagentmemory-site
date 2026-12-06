@@ -2,7 +2,7 @@
 
 > How does memory work in AI? The model forgets, so the app saves notes, searches them and adds them to the prompt. ChatGPT, Claude, Gemini, Mem0, Letta and Hindsight compared step by step.
 
-Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor pages quoted below were re-read on 5 December 2026.
@@ -192,6 +192,10 @@ The four steps of write, store, retrieve and inject each need a part. The extrac
 ### Who decides what gets saved, the model or the app?
 
 Either. In Mem0 and Hindsight an extractor model reads each exchange and picks the facts to keep; Mem0's add call makes one LLM call per write, and Hindsight's retain uses an LLM to pull out facts, dates and entities. In Letta the agent itself decides: it edits its memory files with file tools, and its MemFS docs describe the memory as a git repo the agent edits. The extractor route costs a model call per write; the agent-edits route depends on the agent making good choices about what to keep.
+
+### Can you see and change what ChatGPT remembers?
+
+Yes, since OpenAI's June 2026 memory update. The memory summary page shows the memories ChatGPT built from past chats; you can review them, add or correct what it knows about you, and set which topics it brings up. The update is on Plus and Pro in the US first; OpenAI said Free and Go users and more countries would follow over the coming weeks (OpenAI, 4 June 2026, read 7 December 2026). OpenAI's own post does not give accuracy figures.
 
 ### Does AI load things into memory on its own?
 

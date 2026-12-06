@@ -2,7 +2,7 @@
 
 > Episodic memory in AI agents stores past events with their time and context. Covers what an episode holds, Reflexion and Generative Agents, and a FAISS build.
 
-Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Episodic memory in AI agents** is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in. The agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The system comparison below was checked against each vendor's docs on 6 December 2026.
@@ -192,6 +192,10 @@ Episodic memory stores specific events tied to a time and context, such as 'on 3
 ### Does ChatGPT or Claude have episodic memory?
 
 Not inside the model. Both products add it around the model. OpenAI's ChatGPT Memory help page (read 5 December 2026) says memory can draw on past chats and saved memories, and that it 'does not retain every detail from every conversation.' Anthropic's Claude help page (read 5 December 2026) says Claude searches past chats on paid plans, as a tool call, and saves memory as separate topics while you chat. Neither help page describes a time and outcome field for each event, which is what this page recommends.
+
+### Does generative AI have episodic memory?
+
+Not in the model itself. The model keeps nothing between calls, so the episodic record is added around it: a saved event with its time, which the app fetches later. Generative Agents (arXiv 2304.03442) is the published example. In consumer products, OpenAI's ChatGPT memory post of 4 June 2026 (read 7 December 2026) says memories are updated as time passes: 'You're going to Singapore in July' becomes 'You went to Singapore in July 2026' after the trip. That is closer to a dated event than the help pages describe, but OpenAI does not describe an outcome field.
 
 ### Is episodic memory just the chat history?
 

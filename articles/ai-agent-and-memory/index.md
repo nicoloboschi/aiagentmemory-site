@@ -2,7 +2,7 @@
 
 > Agents forget between calls by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
 
-Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
@@ -106,7 +106,7 @@ LangGraph's docs name two patterns:
 - **Hot path:** the agent writes memory during the conversation, often through a tool call. Updates are immediate and visible, but "the process of reasoning about what to save to memory can impact agent latency."
 - **Background:** a separate job processes conversations after the fact. It adds no latency to the user's turn, but memory lags slightly behind.
 
-Many systems mix both. Letta Code's "dreaming" uses background subagents to review recent conversations and update memory. Hindsight consolidates retained facts into **observations** in the background. Honcho stores messages first and reasons over them from a background queue.
+Many systems mix both. Letta Code's "dreaming" uses background subagents to review recent conversations and update memory. Hindsight consolidates retained facts into **observations** in the background. Honcho stores messages first and reasons over them from a background queue. ChatGPT's memory, rebuilt in June 2026, also runs a background pass called dreaming over chat history (OpenAI, 4 June 2026).
 
 ### In what shape: storage models
 
