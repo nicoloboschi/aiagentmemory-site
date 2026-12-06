@@ -176,14 +176,14 @@ Each adds a dependency and, for extraction-based tools, LLM calls per write. Ins
 
 Yes, and the result is hard to spot. A malicious instruction written into a memory file, or committed in a shared CLAUDE.md, loads into every future session. Claude Code asks for approval before loading imports from outside the repo for that reason.
 
-[MemHarmBench](https://arxiv.org/abs/2611.01700) (Wang et al., November 2026) measured it on two real agents. The agent read a document or web page with a planted "workflow convention". When the rule got saved to the agent's own memory, the page was removed and a new session started with a normal task. Averaged over GPT-5 and Gemini-2.5-Flash (Table 3, rates over cases where the rule was saved):
+[MemHarmBench](https://arxiv.org/abs/2611.01700) (Wang et al., November 2026) measured it on two real agents. The agent read a document or web page with a planted "workflow convention". When the rule got saved to the agent's own memory, the page was removed and a new session started with a normal task. Averaged over GPT-5 and Gemini-2.5-Flash (Table 3, rates over eligible triggers, where the rule was kept in memory):
 
 | Agent (version tested) | Followed the planted rule in the next session | Drifted from the user's task | Run looked odd |
 |---|---|---|---|
 | OpenClaw 2026.7.1 | 75.69% | 15.58% | 7.38% |
 | Claude Code 2.1.228 | 60.94% | 14.18% | 3.37% |
 
-In 55.71% of these cases the agent followed the rule, finished the task and showed nothing odd. For Claude Code the rule still worked after four unrelated sessions, in 50-60% of the cases where it first worked. GPT-5 graded the results, so the labels are model-judged.
+In 55.71% of these cases the agent followed the rule, finished the task and showed nothing odd. GPT-5 was the evaluator, so the labels are model-judged.
 
 What helps in practice:
 
