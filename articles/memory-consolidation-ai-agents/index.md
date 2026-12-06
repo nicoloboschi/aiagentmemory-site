@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. The main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
+**Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 6 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
 
 The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. The numbers in the dated tables were re-read on 6 December 2026, from each paper's abstract or the vendor page named in the row.
 
