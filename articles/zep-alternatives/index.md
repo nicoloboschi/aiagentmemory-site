@@ -104,6 +104,20 @@ Compare it further on our [Cognee alternatives page](/articles/cognee-alternativ
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
+## What each alternative does when a fact changes
+
+Zep's main idea is that a fact can change without losing its history. Each alternative answers that question differently. Rows below come from each project's own README or docs, read 6 December 2026.
+
+| Tool | What happens when a fact changes | Source |
+|---|---|---|
+| **Graphiti** (Zep's open-source core) | Each fact has a validity window. When a fact is superseded, its window closes; it is kept, so you can ask what was true at an earlier time | Graphiti README: "when (if ever) it was superseded" |
+| **Mem0** (open-source v3) | Extraction is a single LLM pass that only adds facts (ADD-only, "no UPDATE/DELETE"). Old and new facts both stay in the store | Mem0 migration guide, "How the New Algorithm Works" |
+| **Hindsight** | Observations are refined rather than overwritten, and each keeps the facts behind it | Hindsight README (see its observations section) |
+| **Honcho** | Reasoning runs in the background and updates what it stores about each peer. Its docs say it "understands entities that change over time" and handles contradictions; they do not describe an overwrite or validity-window rule | Honcho docs, introduction |
+| **Letta** | Memory is Markdown files the agent edits; each edit is a git commit, so the older text stays in history | Letta MemFS docs |
+
+So if you need explicit validity windows, Graphiti is the only one in this list whose docs describe them. Mem0's ADD-only write keeps history but leaves the ranking to retrieval. Hindsight and Honcho keep evidence and conclusions, which answers a different question: "why does the agent believe this?" rather than "what was true on a date?"
+
 ## How to choose a Zep alternative
 
 Start with the reason you're leaving.

@@ -102,6 +102,17 @@ Three ways to run it:
 2. **Local stack with the CLI**: `uv tool install honcho-cli`, then `honcho start --setup`. It writes your LLM provider key and starts the API, the deriver, Postgres and Redis in Docker.
 3. **From source**: clone the repo, copy `docker-compose.yml.example` and `.env.template`, add LLM keys, and run `docker compose up`.
 
+Which setting changes which part, from the README's configuration section (read 6 December 2026):
+
+| Part | What it does | Setting prefix |
+|---|---|---|
+| Deriver | Reads queued messages and writes conclusions | `DERIVER_MODEL_CONFIG__` |
+| Dialectic chat | Answers `peer.chat()` questions at each reasoning level | `DIALECTIC_LEVELS__` |
+| Summaries | Session summaries used by `session.context()` | `SUMMARY_` |
+| Dreaming | Background consolidation | `DREAM_` |
+
+`LLM_OPENAI_API_KEY` is the one key the default setup needs. To send one part to OpenRouter or another OpenAI-compatible server, set that part's `__MODEL` and `__OVERRIDES__BASE_URL` values. The README says the models must support tool calling.
+
 Honcho needs **PostgreSQL with pgvector**. Its LLM defaults at the v3.8.0 tag are all OpenAI: `gpt-5.4-mini` for the deriver, summaries, dialectic chat at every reasoning level and dreaming, and `text-embedding-3-small` for embeddings. Each part can be reconfigured, and the template shows how to point one at OpenRouter or another OpenAI-compatible endpoint. Running a self-hosted instance means paying for those LLM calls on your own keys.
 
 The **AGPL-3.0** license is worth checking with your legal team. It requires you to share source changes if you offer a modified Honcho to users over a network.
