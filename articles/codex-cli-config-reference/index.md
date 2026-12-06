@@ -81,16 +81,20 @@ Memories have their own flag, `features.memories`, covered below.
 
 Codex memories are on a separate switch. `features.memories` must be true first. The `memories` table then sets how they work. The reference lists these defaults:
 
-- `memories.version`: `v2` for a new home; `v1` if `$CODEX_HOME/memories/` already exists.
-- `memories.max_raw_memories_for_consolidation`: 256, capped at 4096.
-- `memories.max_unused_days`: 30, clamped to 0 to 365.
-- `memories.max_rollout_age_days`: 30, clamped to 0 to 90.
-- `memories.min_rollout_idle_hours`: 6, clamped to 1 to 48.
-- `memories.min_rate_limit_remaining_percent`: 25.
-- `memories.max_rollouts_per_startup`: 16 candidates per startup pass, capped at 128.
-- `memories.consolidation_service_tier`: default (Standard).
-- `memories.disable_on_external_context`: false. When true, threads with MCP calls, web search or tool search stay out of memory. The older name `memories.no_memories_if_mcp_or_web_search` still works as an alias.
-- `memories.dual_write`: only matters with v1 selected. Set it to true to write both stores while still reading v1. With v2 selected, Codex writes only v2.
+| Key | Default in the reference (read 6 Dec 2026) | What it does |
+|---|---|---|
+| `memories.version` | `v2` for a new home; `v1` if `$CODEX_HOME/memories/` exists | Which local memory store runs |
+| `memories.generate_memories` | true | When false, new threads are not stored as memory inputs |
+| `memories.use_memories` | true | When false, existing memories are not injected |
+| `memories.min_rollout_idle_hours` | 6 (clamped 1 to 48) | Idle time before a thread can become a memory |
+| `memories.max_rollout_age_days` | 30 (clamped 0 to 90) | Oldest threads considered |
+| `memories.max_rollouts_per_startup` | 16 (capped at 128) | Candidates processed per startup pass |
+| `memories.max_unused_days` | 30 (clamped 0 to 365) | Memories unused this long drop out of consolidation |
+| `memories.max_raw_memories_for_consolidation` | 256 (capped at 4096) | Recent raw memories kept for the global pass |
+| `memories.min_rate_limit_remaining_percent` | 25 (clamped 0 to 100) | Generation waits until this much of the rate limit is left |
+| `memories.disable_on_external_context` | false | When true, threads that used MCP, web search or tool search stay out (old alias: `no_memories_if_mcp_or_web_search`) |
+| `memories.consolidation_service_tier` | default (Standard) | Service tier for the global pass |
+| `memories.dual_write` | not stated | With v1 selected, writes both stores; with v2 selected, only v2 is written |
 
 Checked against OpenAI's config reference on 4, 5 and 6 December 2026: the defaults above still match.
 
@@ -102,7 +106,7 @@ Use `[model_providers.<id>]` to point Codex at another API. The main fields are 
 
 ## Limits of this reference
 
-- The reference is long (about 290 KB of text, read 6 December 2026). This page covers only the keys above. Search the full page for anything else.
+- The reference is long (about 230,000 characters of text once its markup is removed, read 6 December 2026). This page covers only the keys above. Search the full page for anything else.
 - Some keys are for managed or enterprise setups (`requirements.toml`, Work Cloud). They are not part of a personal config.
 - Earlier third-party guides list keys that OpenAI's reference no longer names. Trust the reference.
 

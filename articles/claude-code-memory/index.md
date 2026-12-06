@@ -12,9 +12,10 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | Advised length of one CLAUDE.md | Under 200 lines | Claude Code memory docs |
 | Largest CLAUDE.md file read | Files over 4 MiB are skipped | Claude Code memory docs |
 | CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window | Claude Code memory docs, "Claude isn't following my CLAUDE.md" |
+| Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
 | Latest Claude Code release read | 2.1.337 (4 Dec 2026, UTC) | Claude Code GitHub releases |
-| claude-mem GitHub stars | 121,897 (6 Dec 2026); 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| claude-mem GitHub stars | 121,988 (6 Dec 2026); 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 4 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -177,7 +178,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman, with 121,897 GitHub stars on 6 December 2026 (101,326 on 17 October). Its README says it "captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions." It works through Claude Code lifecycle hooks (SessionStart, UserPromptSubmit, PostToolUse, Stop, SessionEnd), so capture is automatic.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman, with 121,988 GitHub stars on 6 December 2026 (101,326 on 17 October). Its README says it "captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions." It works through Claude Code lifecycle hooks (SessionStart, UserPromptSubmit, PostToolUse, Stop, SessionEnd), so capture is automatic.
 
 How it works, per the README:
 
