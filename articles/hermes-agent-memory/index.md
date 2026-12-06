@@ -7,13 +7,29 @@ Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-
 
 **Hermes Agent memory** is two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) is an open-source (MIT) agent from Nous Research that runs in a terminal, the [Hermes Agent desktop app](/articles/hermes-agent-desktop/) or messaging apps (all sharing the same memory) and creates reusable skills from its own experience. This page covers each layer of its memory, the external providers, and what to check when memory seems broken. Details come from the official [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), checked October 2026.
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) is an open-source (MIT) agent from Nous Research that runs in a terminal, the [Hermes Agent desktop app](/articles/hermes-agent-desktop/) or messaging apps (all sharing the same memory) and creates reusable skills from its own experience. This page covers each layer of its memory, the external providers, and what to check when memory seems broken. Details come from the official [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), re-read 6 December 2026: the two file caps, the 80% rule and the review budget all match the page as it stands today.
 
 ## What is Hermes Agent memory?
 
 **Hermes Agent memory is a bounded, curated store that persists across sessions. The agent decides what to save, writes short entries into MEMORY.md and USER.md through a memory tool, and Hermes injects both files into the system prompt as a frozen block when each session starts.**
 
 The design is small on purpose. Together the two files are about 1,300 tokens, always in context. Everything else (full transcripts, old tasks) stays out of the prompt until the agent searches for it. That split between always-loaded memory and on-demand recall is the same one described in [AI agent memory explained](/articles/ai-agent-memory-explained/). New to Hermes? The [Hermes Agent guide](/articles/hermes-agent/) covers install, setup and where each memory file lives.
+
+## Hermes memory numbers, checked 6 December 2026
+
+Each number below was read from its source on 6 December 2026. The memory docs are Hermes's own page for the memory feature.
+
+| Number | Value | Source |
+|---|---|---|
+| MEMORY.md cap | 2,200 characters (~800 tokens) | [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), config block and "Char Limit" table |
+| USER.md cap | 1,375 characters (~500 tokens) | same page |
+| Consolidate once a file is above | 80% of its cap, shown in the memory header | same page, "best practice" in the full-memory section |
+| Usage shown in the memory header (example) | 67%, 1,474 of 2,200 characters | same page, system prompt example |
+| Background review input budget | 75% of the model's context window, capped at 600,000 tokens | same page, review settings |
+| Latest stable Hermes release | v0.23.6, published 2 December 2026 (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 6 December 2026 |
+| Hindsight recall cap per turn in Hermes | 4,096 tokens (`recall_max_tokens`) | Hindsight's Hermes integration docs, last read 21 October 2026 (not re-read on 6 December) |
+
+The cap is the number that decides most "memory is full" reports. The 80% rule is a docs suggestion, not a hard limit: Hermes refuses a write that goes over the cap and never trims memory by itself.
 
 ## The layers of Hermes memory
 

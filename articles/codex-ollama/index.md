@@ -45,7 +45,7 @@ For a cloud model, Ollama's page uses the `-cloud` suffix in the model name, for
 
 ## Keep the setup in a profile
 
-If you want the setup to stick, Ollama's page says to create `~/.codex/ollama-launch.config.toml`. It sets the model, the provider and the base URL. The page's example uses `http://localhost:11434/v1/` with `wire_api = "responses"`, and then you start Codex with:
+If you want the setup to stick, Ollama's page says to create `~/.codex/ollama-launch.config.toml`. It sets the model, the provider, the model catalog file and the base URL. The page's example uses `http://localhost:11434/v1/` with `wire_api = "responses"`, and then you start Codex with:
 
 ```
 codex --profile ollama-launch
@@ -54,6 +54,22 @@ codex --profile ollama-launch
 Codex's own config options are in [the Codex CLI config reference](/articles/codex-cli-config-reference/). Install steps are in [the Codex CLI install guide](/articles/codex-cli-install/).
 
 Ollama is the most-starred and most-downloaded local runner we checked, as of 22 November 2026: see [local LLM statistics](/articles/local-llm-statistics/) for the numbers and the other runners.
+
+## Context length: the setting that decides local results
+
+Codex reads a lot of files and tool output, so a small context window cuts it short. Ollama's Codex page (a note, read 6 December 2026) says to use at least 64k tokens. Ollama's context-length page sets the default by GPU memory, and that default is far below 64k on most consumer cards. The numbers, all read 6 December 2026:
+
+| Setting | Value | Source |
+|---|---|---|
+| Codex with Ollama, minimum | At least 64k tokens | [Ollama, Codex CLI](https://docs.ollama.com/integrations/codex), note under "Usage with Ollama" |
+| Ollama default, GPU under 24 GiB VRAM | 4k tokens | [Ollama, context length](https://docs.ollama.com/context-length) |
+| Ollama default, 24 to 48 GiB VRAM | 32k tokens | same page |
+| Ollama default, 48 GiB VRAM or more | 256k tokens | same page |
+| Ollama's guidance for coding tools and agents | At least 64000 tokens | same page |
+| Cloud models in Ollama | Set to their maximum context length by default | same page |
+| How to change it | App settings slider, or `OLLAMA_CONTEXT_LENGTH=64000 ollama serve` | same page |
+
+Check the setting with `ollama ps`. Its `CONTEXT` column shows the length the loaded model really has. A larger context needs more memory, so raise it only as far as your VRAM allows.
 
 ## Ollama or LM Studio for Codex
 
@@ -77,7 +93,7 @@ Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex)
 |---|---|---|
 | Start with | `ollama launch codex` or `codex --oss -m <model>` | Same commands, with a cloud model name |
 | Model download | Yes, you pull it first | No |
-| Context | Set at least 64k tokens, per Ollama's page | Not covered on the page |
+| Context | Default is 4k under 24 GiB of VRAM, so set at least 64k tokens (Ollama's context-length page, read 6 Dec 2026) | Set to the model's maximum by default (same page) |
 | Main limit | Speed and quality depend on your hardware | Runs on Ollama's cloud, not your machine |
 
 Ollama's page says each model keeps its own context window, vision and thinking settings, and that you can switch between your installed, tool-capable Ollama models inside Codex with `/model`.
@@ -100,7 +116,7 @@ The limits: each memory write calls an LLM, so a local model makes every save sl
 ## Which setup to start with
 
 1. Install the Codex CLI, then run `ollama launch codex` and check that Codex reads your repo.
-2. Set the context window to at least 64k tokens before you judge quality.
+2. Set the context window to at least 64k tokens before you judge quality. The table above shows the defaults and how to change them.
 3. Keep AGENTS.md for rules you always want followed.
 4. Add a memory store only when sessions need to remember each other. [Hindsight](/articles/ai-memory-hindsight/) is the one this site covers in depth.
 
@@ -123,7 +139,7 @@ Yes, if the model supports tool calls. Run ollama pull <model> before you launch
 
 ### What context window does Codex need with Ollama?
 
-Ollama's Codex page says to use a context window of at least 64k tokens for Codex. Set it on the local model before you judge the results.
+Ollama's Codex page says to use a context window of at least 64k tokens for Codex. Ollama's context-length page, read 6 December 2026, says its default is 4k when the GPU has under 24 GiB of VRAM, so a local model is usually too small until you raise it. Set it in the Ollama app settings, or start the server with OLLAMA_CONTEXT_LENGTH=64000 ollama serve.
 
 ### How do I switch models inside Codex with Ollama?
 

@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**There is no official tool to migrate Zep to Hindsight.** You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
+**There is no official tool to migrate Zep to Hindsight (checked 6 December 2026).** You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
 
 ## What is Hindsight?
 
@@ -17,8 +17,8 @@ Each row comes from the vendor's own docs, read 6 December 2026.
 
 | Step | Zep (its docs) | Hindsight (its docs) |
 |---|---|---|
-| List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (1 to 100, default 50) and `cursor`. The response has `items` and `next_cursor`. Filters can match node ids, episode ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
-| Chat threads | Episodes added to a thread carry `thread_uuid`. Zep's guide uses one thread per conversation. | Not applicable. Put the speaker's name in the text. |
+| List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (default 50) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
+| Chat threads | Episodes added to a thread carry `thread_uuid` (Zep's episode reference, read 6 Dec 2026). | Not applicable. Put the speaker's name in the text. |
 | Expired items | `expired_at` is set when an episode waited more than 7 days. An expired episode is not in the graph until you add it again. | Not described in the retain docs we read. |
 | Bulk load | `zep-ingest` is Zep's recommended path for historical imports. It sits on the Batch API, which takes up to 50,000 items per batch and up to 350 per `batch.add_items` call. | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
 | Order | Items in a batch are processed in the order added. Zep's guide says to submit each graph in chronological order. | Not stated in the docs we read. Each item's `timestamp` sets the date its facts carry. |
@@ -61,7 +61,7 @@ The script reads one graph at a time. Keep the list of user uuids you want to mo
 
 If your chats went into Zep threads, check that the graph export has them. Episodes added to a thread carry a `thread_uuid` field (Zep's v4 reference, read 6 December 2026). We did not test whether the graph list returns every thread message, so count them on one user first. To read the raw messages with their `role` and `name`, use Zep's List thread messages endpoint, `GET https://api.getzep.com/api/v4/threads/{thread_uuid}/messages`, which pages the same way.
 
-Expired episodes need a decision. Zep's field reference says an episode that waited more than 7 days gets an `expired_at` time, and an expired episode is not in the graph. Zep says you must add it again to process it. The list call still returns these episodes with `expired_at` set, and the script above loads them too. Zep never processed them, so filter on `expired_at` if you only want what Zep kept.
+Expired episodes need a decision. Zep's episode reference says an episode that waited more than 7 days gets an `expired_at` time, and an expired episode is not in the graph. Zep says you must add it again to process it. Once an episode has waited more than 24 hours, the same reference says it carries a `wait_status` field. The list call still returns these episodes with `expired_at` set, and the script above loads them too. Zep never processed them, so filter on `expired_at` if you only want what Zep kept.
 
 ## Step 2: Map the fields
 
@@ -110,6 +110,8 @@ For a big history, `retain_async=True` returns an `operation_id` at once and the
 ### How the two systems load bulk history
 
 Zep's guide for moving data from Mem0 says to use its Batch API for imports, not the real-time add call. Zep also says to poll the batch with `batch.get`, then check each item with `batch.list_items`, and not to rely on the `ingest.batch.completed` webhook alone, because Zep does not send it when a batch fails. The limits below are from each vendor's docs, read 6 December 2026.
+
+Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/v4/mem0-to-zep) (the batch, order and polling steps), [Zep, batch ingestion](https://help.getzep.com/v4/adding-batch-data) (the 350 and 50,000 limits, and processing order), and [Zep, zep-ingest](https://help.getzep.com/v4/zep-ingest) (the timezone rule).
 
 | | Zep (v4 Batch API) | Hindsight (`retain_batch`) |
 |---|---|---|
