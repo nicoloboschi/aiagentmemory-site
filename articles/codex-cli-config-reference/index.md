@@ -1,11 +1,11 @@
-# Codex CLI Config Reference: config.toml Keys and Defaults (2026)
+# Codex CLI Config Reference: config.toml Keys (2026)
 
-> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, November 2026.
+> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 6 December 2026.
 
 Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
+**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 6 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
 
 ## What is the Codex CLI config file?
 
@@ -23,6 +23,7 @@ Codex resolves each value from the first place that sets it, highest first (from
 | 4 | User `~/.codex/config.toml` | Your defaults |
 | 5 | Cloud-managed defaults | Only when your workspace delivers them |
 | 6 | System `/etc/codex/config.toml` | Unix only, if present |
+| 7 | Built-in defaults | The value used when nothing above sets the key |
 
 An untrusted project skips its `.codex/` files, including project hooks and rules. User and system config still load.
 
@@ -68,6 +69,7 @@ The `[features]` table turns on or off parts of Codex. OpenAI's reference lists 
 | `features.shell_tool` | true or false | Command execution tools. Stable, on by default. |
 | `features.unified_exec` | true or false | Resumable command execution. Stable on all platforms; user opt-outs are ignored. |
 | `features.fast_mode` | true or false | Fast mode controls that the active model advertises. Stable, on by default. |
+| `features.ultrafast_mode` | true or false | Ultrafast mode controls that the active model advertises. Stable, on by default. Separate from `features.fast_mode`. |
 | `features.view_image` | true or false | Built-in `view_image` tool for opening local images. Defaults to true. |
 | `features.prevent_idle_sleep` | true or false | Keeps the machine awake while a turn runs. Experimental, off by default. |
 | `features.web_search` | true or false | Deprecated legacy toggle. Use the top-level `web_search` key. |
@@ -87,10 +89,10 @@ Codex memories are on a separate switch. `features.memories` must be true first.
 - `memories.min_rate_limit_remaining_percent`: 25.
 - `memories.max_rollouts_per_startup`: 16 candidates per startup pass, capped at 128.
 - `memories.consolidation_service_tier`: default (Standard).
-- `memories.disable_on_external_context`: false. When true, threads with MCP calls or web search stay out of memory. The older name `memories.no_memories_if_mcp_or_web_search` still works as an alias.
+- `memories.disable_on_external_context`: false. When true, threads with MCP calls, web search or tool search stay out of memory. The older name `memories.no_memories_if_mcp_or_web_search` still works as an alias.
 - `memories.dual_write`: only matters with v1 selected. Set it to true to write both stores while still reading v1. With v2 selected, Codex writes only v2.
 
-Checked against OpenAI's config reference on 4 December 2026, and again on 5 December: the defaults above still match.
+Checked against OpenAI's config reference on 4, 5 and 6 December 2026: the defaults above still match.
 
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
 
@@ -100,7 +102,7 @@ Use `[model_providers.<id>]` to point Codex at another API. The main fields are 
 
 ## Limits of this reference
 
-- The reference is long (about 150 KB of Markdown). This page covers only the keys above. Search the full page for anything else.
+- The reference is long (about 290 KB of text, read 6 December 2026). This page covers only the keys above. Search the full page for anything else.
 - Some keys are for managed or enterprise setups (`requirements.toml`, Work Cloud). They are not part of a personal config.
 - Earlier third-party guides list keys that OpenAI's reference no longer names. Trust the reference.
 
@@ -110,6 +112,7 @@ Codex's own memories keep short notes that the model writes from past threads. T
 
 - **Where it leads:** on the BEAM 10M benchmark, Hindsight scored 64.1 against 48.6 for Mem0. Mem0 published this comparison on its own site, so it is vendor-run, not independent. Hindsight's own site also reports LongMemEval S at 94.6.
 - **Open source:** the full server is MIT-licensed, including graph recall, consolidation and mental models. You can self-host it with Docker.
+- **Codex memory after a compaction:** Coding Agents 0.9.0 (30 November 2026) brings Codex memory back after the context is compacted, and `sessionContext` pins pages and mental models at session start (Hindsight's release notes; Vectorize-run, not independent).
 - **Limits:** Hindsight's writes call an LLM, so they cost more than Codex's built-in memories. Its recall returns more context per query by default: about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0 by Mem0's measurement. Set the token budget lower if that is too much.
 
 For a Codex-only setup with a small rule set, the built-in memories are enough. For long histories across tools, see [Hindsight's memory guide](/articles/ai-memory-hindsight/) and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
@@ -123,8 +126,9 @@ For a Codex-only setup with a small rule set, the built-in memories are enough. 
 ## Sources
 
 - OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10.
-- OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10 (precedence order).
-- Hindsight facts (benchmarks, token figures, plugin list): Hindsight README and Mem0's [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight), checked 2026-10-12 and 2026-11-08.
+- OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list re-read 2026-12-06.
+- OpenAI, [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), read 2026-12-06 (32 KiB default).
+- Hindsight: [Coding Agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) read 2026-11-12, and the Coding Agents 0.9.0 release (30 November 2026) from Hindsight's blog. BEAM and token figures from Mem0's [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight), re-read 2026-12-04.
 
 
 ## FAQ
@@ -144,4 +148,16 @@ Set features.memories = true under the [features] table in config.toml. It is of
 ### What are the safe Codex approval and sandbox settings?
 
 approval_policy accepts on-request or never, plus a granular table. sandbox_mode accepts read-only, workspace-write or danger-full-access. untrusted is no longer supported, and on-failure is deprecated.
+
+### What is the default web search setting in Codex?
+
+web_search defaults to cached: an OpenAI-maintained index with no live web access. live allows unrestricted retrieval, indexed allows outside access only when the search index gates it, and disabled removes the tool. A full-access sandbox such as --yolo defaults to live (OpenAI's configuration reference, read 6 December 2026).
+
+### How long can an AGENTS.md file be in Codex?
+
+All the AGENTS.md files Codex reads together are capped at project_doc_max_bytes, which is 32 KiB by default. Codex stops adding files once the total reaches the cap. Raise the limit in config.toml or split the guidance into nested folders (OpenAI's AGENTS.md guide, read 6 December 2026).
+
+### Does Hindsight work with Codex CLI memory?
+
+Yes, as an add-on. Hindsight's Coding Agents package installs into Codex with npx @vectorize-io/hindsight-coding-agents install codex and keeps one memory bank per repo. Since Coding Agents 0.9.0 (30 November 2026), Codex memory comes back after a compaction. Hindsight's benchmarks are its own runs, not independent tests.
 
