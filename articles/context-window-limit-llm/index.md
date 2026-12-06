@@ -57,7 +57,7 @@ A long context costs money and time on every call, not once.
 
 - Google Gemini 3.1 Pro (preview, paid tier): $2 input and $12 output per million tokens for prompts up to 200K; $4 and $18 above 200K.
 - xAI grok-4.3: $1.25 input and $2.50 output per million tokens under 200K prompt tokens; $2.50 and $5.00 at 200K and above, billed at the higher rate for every token in the request.
-- OpenAI GPT-6.1 Sol: prompts over 272K input tokens are priced at 2x input and cache rates and 1.5x output, for the full request ([OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.1-sol), read 6 December 2026).
+- OpenAI GPT-6.2 Sol: prompts over 272K input tokens are priced at 2x input and cache rates and 1.5x output, for the full request ([OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), read 6 December 2026).
 
 A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-context rate ($4 per million). Twenty agent steps at that size is $40 of input. Current figures for every provider are in the [LLM context window comparison](/articles/context-window-llm-ranking/).
 
@@ -164,7 +164,7 @@ Each number was read from the source named in its row on 6 December 2026. The pr
 | Raw-RAG vs strongest agentic memory | First in six of seven benchmark-model settings; 0.13 to 5.53 points ahead | [arXiv 2610.30755](https://arxiv.org/abs/2610.30755) abstract |
 | Gemini 3.1 Pro (paid, preview) | $2 input and $12 output up to 200K prompt tokens; $4 and $18 above | [Google AI Studio pricing](https://aistudio.google.com/docs/pricing) |
 | grok-4.3 | $1.25 input and $2.50 output under 200K prompt tokens; $2.50 and $5.00 at 200K and above | [xAI pricing docs](https://docs.grok.com/developers/pricing.md) |
-| OpenAI GPT-6.1 Sol, long-context tier | Above 272K input tokens: 2x input and cache rates, 1.5x output, for the full request (the pricing page itself does not show it; the model page does) | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.1-sol) |
+| OpenAI GPT-6.2 Sol, long-context tier | Above 272K input tokens: 2x input and cache rates, 1.5x output, for the full request (the pricing page itself does not show it; the model page does) | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol) |
 
 ## How to measure your effective context window
 

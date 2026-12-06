@@ -2,7 +2,7 @@
 
 > What the context window of an LLM is, how input, output and thinking tokens share it, why it has a limit, and how it differs from real memory for AI agents.
 
-Source: https://aiagentmemory.org/articles/context-window-of-an-llm/ · Updated 2026-10-12 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-of-an-llm/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 The **context window of an LLM** is the amount of text, counted in tokens, that the model can look at while it produces one response. It holds your instructions, the chat history, pasted documents, tool results and the answer being written. As of October 2026, most frontier APIs offer about 1 million tokens. Nothing outside the window exists for the model.
@@ -44,7 +44,7 @@ The window is a single budget split between what goes in and what comes out. **E
 
 Providers express this in different ways:
 
-- **OpenAI** lists GPT-6.1 Sol with a 1,050,000-token context window, a 922,000-token maximum input and a 128,000-token maximum output ([OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.1-sol)).
+- **OpenAI** lists GPT-6.2 Sol with a 1,050,000-token context window, a 922,000-token maximum input and a 128,000-token maximum output ([OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol)).
 - **Anthropic** gives current Claude models a 1M-token window and up to 128K output tokens per request ([Anthropic models overview](https://platform.claude.com/docs/en/models/overview)).
 - **Google** lists `gemini-3.1-pro-preview` with an input limit of 1,048,576 tokens and an output limit of 65,536 tokens ([Gemini models](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview)).
 
@@ -84,18 +84,18 @@ On the next turn, the app sends all of this again plus the new exchange. The mod
 
 ## How big are LLM context windows in 2026?
 
-As of October 2026, the hosted frontier has converged on roughly 1M tokens. These figures come from each provider's official model pages.
+As of 6 December 2026, the hosted frontier has converged on roughly 1M tokens. The OpenAI and Anthropic rows were re-read on their model pages that day; the Google, DeepSeek, xAI and Meta rows are from October and not re-read.
 
 | Provider | Model | Context window | Max output |
 |---|---|---|---|
-| OpenAI | GPT-6 Astra, GPT-6.1 Sol, GPT-6 Luna | 1.05M | 128K |
-| Anthropic | Claude Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 | 1M | 128K |
+| OpenAI | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra | 1.05M | 128K |
+| Anthropic | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | 1M | 128K |
 | Google | Gemini 3.1 Pro (preview), Gemini 3.8 Flash | 1,048,576 | 65,536 |
 | DeepSeek | deepseek-flash, deepseek-v4-pro | 1M | 384K |
 | xAI | grok-4.3 / grok-4.7 | 1M / 500K | see xAI docs |
 | Meta (open weights) | Llama 4 Scout | 10M | n/a |
 
-*As of October 2026. Sizes change often; check the provider page before you build on a number.*
+*OpenAI and Anthropic: 6 December 2026. Others: October 2026. Sizes change often; check the provider page before you build on a number.*
 
 The full ranking, with sources, open-weight models and long-context pricing, is in our [LLM context window comparison](/articles/context-window-llm-ranking/). For models you can download and run, see [the largest context window open-source LLMs](/articles/largest-context-window-llm-open-source/).
 
