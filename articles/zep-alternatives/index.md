@@ -19,7 +19,7 @@ Zep's README (read 6 December 2026) calls it "the enterprise context layer for r
 
 Three changes drive most searches for alternatives:
 
-1. **Community Edition is gone.** Zep's [announcement](https://blog.getzep.com/announcing-a-new-direction-for-zeps-open-source-strategy/) says "we've decided to stop maintaining and releasing Zep Community Edition"; its [deprecation notice](https://help.getzep.com/ce-deprecation-notice) points users to Zep Cloud or Graphiti. The [getzep/zep README](https://github.com/getzep/zep) says the repo is "not Zep's product or service" and holds examples and integrations. Old guides to [running Zep with Docker](/articles/what-is-zep-memory/#can-you-self-host-zep) describe that deprecated edition.
+1. **Community Edition is gone.** Zep's [announcement](https://blog.getzep.com/announcing-a-new-direction-for-zeps-open-source-strategy/) says "we've decided to stop maintaining and releasing Zep Community Edition"; the announcement says Zep is focusing its open-source work on Graphiti (blog updated June 2026, read 6 December). The [getzep/zep README](https://github.com/getzep/zep) says the repo is "not Zep's product or service" and holds examples and integrations. Old guides to [running Zep with Docker](/articles/what-is-zep-memory/#can-you-self-host-zep) describe that deprecated edition.
 2. **Self-hosting means Enterprise.** Zep's [pricing page](https://www.getzep.com/pricing) lists "Bring Your Own Cloud" (deployment in your VPC) as Enterprise only.
 3. **Pricing is credit-based.** Free gives 10,000 credits a month. Flex costs $125/month for 50,000 credits; Flex Plus is $375/month for 200,000. Each data object you send costs 1 credit per 350 bytes. Retrieval, storage and users are unmetered, so cost tracks how much you ingest.
 

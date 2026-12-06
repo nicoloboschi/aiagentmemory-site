@@ -24,7 +24,7 @@ Mem0's design is described in [arXiv 2504.19413](https://arxiv.org/abs/2504.1941
 | | Zep | Mem0 | Hindsight |
 |---|---|---|---|
 | Product form | Managed service (Zep Cloud) | Library, self-hosted server, or Mem0 Platform | Self-hosted server, embedded Python, or Hindsight Cloud |
-| Open source | Graphiti (Apache 2.0); Zep says Community Edition is deprecated | Library and server (Apache 2.0) | Full server (MIT), every feature included |
+| Open source | Graphiti (Apache 2.0); Zep stopped maintaining Community Edition (April 2025) | Library and server (Apache 2.0) | Full server (MIT), every feature included |
 | Memory model | Temporal graph: entities, facts as edges, episodes as provenance | Extracted facts with embeddings plus an entity collection | Facts, experiences, consolidated observations, mental models |
 | Changed facts | Old fact gets an invalid date; history kept | New fact stored next to old one (ADD-only); retrieval ranks the current one | Observations are refined with new evidence, not overwritten |
 | Retrieval | Context Block, or graph search with RRF, MMR or cross-encoder reranking | Semantic + BM25 + entity, fused | Semantic + BM25 + graph + time range, fused, cross-encoder rerank |
@@ -89,7 +89,7 @@ This is where the two diverge most.
 
 **Mem0** you can run yourself completely: the library, or the Docker server with Postgres and pgvector, a dashboard and API keys. You supply the LLM and embedder.
 
-**Zep** you can't, unless you buy Enterprise. Zep's help site says it has deprecated **Community Edition** and points users to Zep Cloud or Graphiti. We could not re-open that notice on 6 December 2026 (the link returned "Page not found"), so treat the deprecation as reported, not re-checked. The getzep/zep README, re-read the same day, says the repo is "not Zep's product or service" and points to Graphiti as the open-source framework. The [Zep pricing page](https://www.getzep.com/pricing) lists Bring Your Own Cloud (deploy in your VPC) under Enterprise, with contact sales. The open-source path is **Graphiti**: the same temporal graph engine, but you run Neo4j, FalkorDB, Neptune or embedded Relate and build users, threads and context assembly yourself. Our [Zep Docker guide](/articles/zep-memory-docker/) covers what self-hosting looks like now.
+**Zep** you can't, unless you buy Enterprise. Zep stopped maintaining and releasing **Community Edition** in April 2025, [per its announcement](https://www.getzep.com/blog/announcing-a-new-direction-for-zeps-open-source-strategy/) (updated June 2026, read 6 December). The repository stays open under Apache 2.0, with no updates or active support. The getzep/zep README, re-read the same day, says the repo is "not Zep's product or service" and points to Graphiti as the open-source framework. The [Zep pricing page](https://www.getzep.com/pricing) lists Bring Your Own Cloud (deploy in your VPC) under Enterprise, with contact sales. The open-source path is **Graphiti**: the same temporal graph engine, but you run Neo4j, FalkorDB, Neptune or embedded Relate and build users, threads and context assembly yourself. Our [Zep Docker guide](/articles/zep-memory-docker/) covers what self-hosting looks like now.
 
 ## Pricing
 
@@ -147,7 +147,7 @@ Hindsight sits between the two designs. Like Zep, it extracts entities, relation
 It's the strongest pick when:
 
 - **Histories are long.** Its BEAM 1M and 10M leads over Mem0 (+9.8 and +15.5 points, from Mem0's own page) are its biggest advantage in any published head-to-head.
-- **You left Zep for self-hosting.** Zep reports its Community Edition as deprecated (see above); Hindsight is a full memory server on PostgreSQL, so you don't operate Neo4j or build users and context assembly the way you would with Graphiti.
+- **You left Zep for self-hosting.** Zep stopped maintaining Community Edition in April 2025 (see above); Hindsight is a full memory server on PostgreSQL, so you don't operate Neo4j or build users and context assembly the way you would with Graphiti.
 - **The agent should learn, not just recall.** **Observations** merge related facts into evidence-backed beliefs that get refined as facts change, and **mental models** keep standing answers up to date in the background.
 - **You build coding agents or use a framework.** One Coding Agents package covers 22 CLI agents, including Claude Code, Codex, Cursor and Copilot. There is also an MCP server, and integrations for LangGraph, CrewAI and the OpenAI Agents SDK.
 
@@ -182,7 +182,7 @@ Zep stores memory in a temporal knowledge graph where each fact has a validity w
 
 ### Is Zep or Mem0 open source?
 
-Mem0's library and self-hosted server are Apache 2.0. Zep's managed service is not open source. Zep's help site says Community Edition is deprecated; we could not re-open that notice on 6 December 2026. Zep's open-source project is Graphiti, an Apache 2.0 temporal graph framework that you run with your own Neo4j, FalkorDB or Neptune database.
+Mem0's library and self-hosted server are Apache 2.0. Zep's managed service is not open source. Zep stopped maintaining Community Edition in April 2025, per its announcement (updated June 2026, read 6 December 2026). The repository stays Apache 2.0 with no updates or support. Zep's open-source project is Graphiti, an Apache 2.0 temporal graph framework that you run with your own Neo4j, FalkorDB or Neptune database.
 
 ### Which scores higher on LoCoMo, Zep or Mem0?
 
