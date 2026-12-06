@@ -83,6 +83,20 @@ OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考�
 
 如需对比 OpenClaw 与其他开源个人 AI agent 的 GitHub 星标和 npm 下载量，请看[开源个人 AI agent 统计](/articles/personal-ai-agent-statistics/)（英文）。
 
+## README 怎么说（2026 年 12 月 6 日核对）
+
+本页的安装和费用说法来自 [OpenClaw README](https://github.com/openclaw/openclaw)，2026 年 12 月 6 日读取。每一行对应 README 中的一句话。
+
+| 问题 | README 的说法 | 核对日期 |
+|---|---|---|
+| 在 macOS、Linux 或 WSL2 上安装 | `curl -fsSL https://openclaw.ai/install.sh` 命令，通过管道交给 bash | 2026 年 12 月 6 日 |
+| 包安装所需的 Node.js 版本 | 24.x 系列需 24.16.0 或更新，或 26.1.0 或更新；为安全起见推荐 24.22.1+ 或 26.12.1+ | 2026 年 12 月 6 日 |
+| npm 参数 | npm 12 和 npm 11.16 及更新版本使用 `--allow-scripts=openclaw`；npm 11.15 及更旧版本省略该参数 | 2026 年 12 月 6 日 |
+| 包安装后的引导 | `openclaw onboard --install-daemon` | 2026 年 12 月 6 日 |
+| 付费版本 | 没有：“no paid tier, hosted service, or token”（没有付费版、托管服务或代币） | 2026 年 12 月 6 日 |
+| 许可证 | MIT（LICENSE 文件，© OpenClaw Foundation） | 2026 年 12 月 6 日 |
+| 更新检查 | 默认开启；`update.checkOnStart: false` 会停止更新遥测和自动更新 | 2026 年 12 月 6 日 |
+
 ## 先检查什么
 
 1. 运行 `openclaw gateway status`，然后在控制界面发一条消息。

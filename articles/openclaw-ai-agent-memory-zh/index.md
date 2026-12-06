@@ -72,7 +72,7 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updat
 
 有两个后台进程让记忆保持最新：
 
-1. **记忆刷新。** 在[压缩](https://docs.openclaw.ai/concepts/compaction)缩短对话之前，OpenClaw 会运行一轮静默的对话，让 agent 保存所有重要内容。这个功能默认开启。你可以用 `agents.defaults.compaction.memoryFlush.enabled: false` 关闭它。只读沙箱会话会跳过它。记忆文档（2026 年 12 月 5 日核对）说，刷新使用当前会话的模型及其回退链；如果想让记忆提取留在本机，请让会话使用本地模型，并配置本地回退。刷新期间的写入只能追加到当天的笔记中，重复的整段笔记会被拒绝。
+1. **记忆刷新。** 在[压缩](https://docs.openclaw.ai/concepts/compaction)缩短对话之前，OpenClaw 会运行一轮静默的对话，让 agent 保存所有重要内容。这个功能默认开启。你可以用 `agents.defaults.compaction.memoryFlush.enabled: false` 关闭它。只读沙箱会话会跳过它。记忆文档（2026 年 12 月 6 日核对）说，刷新使用当前会话的模型及其回退链；如果想让记忆提取留在本机，请让会话使用本地模型，并配置本地回退。刷新期间的写入只能追加到当天的笔记中，重复的整段笔记会被拒绝。
 2. **Dreaming。** 一个定期运行的任务会给短期召回信号打分，只有通过分数、频率和查询多样性阈值的条目才会晋升到 `MEMORY.md`。不可信的和系统生成的候选会被排除。摘要写入 `DREAMS.md`，供你审阅。用 `plugins.entries.memory-core.config.dreaming.enabled: false` 关闭它。
 
 Dreaming 是 OpenClaw 版的[记忆巩固](/articles/memory-consolidation-ai-agents/)：把一堆每日笔记变成一小组持久的事实。

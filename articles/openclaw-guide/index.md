@@ -96,6 +96,20 @@ To add skills (install from ClawHub, write a SKILL.md, check before you install)
 
 For OpenClaw's stars and npm downloads next to eight other open-source personal agents, see [open-source personal AI agent statistics](/articles/personal-ai-agent-statistics/).
 
+## What the README says, checked 6 December 2026
+
+The install and cost claims on this page come from the [OpenClaw README](https://github.com/openclaw/openclaw), read on 6 December 2026. Each row is one line of it.
+
+| Question | What the README says | Date checked |
+|---|---|---|
+| Install on macOS, Linux or WSL2 | The `curl -fsSL https://openclaw.ai/install.sh` command, piped to bash | 6 Dec 2026 |
+| Node.js version for a package install | Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer; 24.22.1+ or 26.12.1+ recommended for security | 6 Dec 2026 |
+| npm flag | `--allow-scripts=openclaw` for npm 12 or npm 11.16 and newer; omit it on npm 11.15 and older | 6 Dec 2026 |
+| Onboarding after a package install | `openclaw onboard --install-daemon` | 6 Dec 2026 |
+| Paid tier | None: "no paid tier, hosted service, or token" | 6 Dec 2026 |
+| License | MIT (the LICENSE file, © OpenClaw Foundation) | 6 Dec 2026 |
+| Update check | On by default; `update.checkOnStart: false` stops update telemetry and automatic updates | 6 Dec 2026 |
+
 ## Commands you will use
 
 The commands below are from the OpenClaw README, the security docs, the memory docs and the 2026.12.3 changelog, all read 5 December 2026.
@@ -138,7 +152,7 @@ OpenClaw v2026.12.3 (5 December 2026) is the newest stable release by version nu
 
 ### Is OpenClaw safe to run?
 
-It ships with conservative defaults. On a regular host install the Gateway listens on loopback only. Most chat channels answer an unknown direct-message sender with a pairing code, and group access is allowlisted behind a mention. Container images bind to the network by default, so add auth first. Run openclaw security audit to check for drift. The security docs say one Gateway should serve one trust boundary: a single operator or a team that trusts each other, not strangers. Checked 5 December 2026.
+It ships with conservative defaults. On a regular host install the Gateway listens on loopback only. Most chat channels answer an unknown direct-message sender with a pairing code, and group access is allowlisted behind a mention. Container images bind to the network by default, so add auth first. Run openclaw security audit to check for drift. The security docs say one Gateway should serve one trust boundary: a single operator or a team that trusts each other, not strangers. The loopback default was re-read on the security docs on 6 December 2026.
 
 ### Is OpenClaw free?
 

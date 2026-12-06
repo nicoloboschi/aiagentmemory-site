@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/hermes-agent/ Â· Updated 2026-12-06 Â
 
 **Hermes Agent** is an open-source AI agent from Nous Research that runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
-This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 5 December 2026. The latest stable release is v0.23.6 (2 December 2026). It removed the ByteRover and RetainDB memory providers. Canary builds from 4 December are test builds, not releases.
+This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 6 December 2026. The latest stable release is v0.23.6 (2 December 2026, GitHub API). It removed the ByteRover and RetainDB memory providers. Canary builds from 4 December are test builds, not releases.
 
 **Hermes agent in short:** install it with the one-line script below, run `hermes setup` (or `hermes setup --portal` for a single Nous Portal sign-in that covers a model and four tools), and keep its built-in memory on. Add the Hindsight plugin only when you need a store the agent can search across many sessions.
 
@@ -17,6 +17,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Memory providers removed | ByteRover, RetainDB | in v0.23.6 | Same release notes; the docs may still list them |
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
+| Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
 
 ## What is Hermes Agent?
 
@@ -33,7 +34,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 
 Run one command. The installer sets up Python, Node.js and the other tools Hermes needs.
 
-1. **Linux, macOS or WSL2:** `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`
+1. **Linux, macOS or WSL2:** `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`. A copy of the script is also in the repo at `scripts/install.sh` on the main branch (checked 6 December 2026). The nousresearch.com address is the one the docs give.
 2. **Native Windows:** run this in PowerShell: `iex (irm https://hermes-agent.nousresearch.com/install.ps1)`. It is the same script as `irm ... | iex`. Files go under `%LOCALAPPDATA%\hermes`. WSL2 installs use `~/.hermes`, as on Linux.
 3. **Android (Termux):** use the Termux guide and the APT package, not the desktop script.
 4. **Run the setup wizard:** `hermes setup` configures everything at once. To change only the model, run `hermes model`. The docs' faster path is `hermes setup --portal`, which uses one Nous Portal sign-in.
@@ -100,7 +101,7 @@ For the details of the built-in files and how to tune them, see [Hermes Agent me
 
 Hindsight is a separate memory system. Hermes has a plugin for it, and the plugin is in Hermes's plugin catalog.
 
-1. Install it: `hermes plugins install hindsight`. Update Hermes to v0.23.6 (2 December 2026) first. On v0.23.0 and older, the plugin catalog was too large for the client's 2 MiB cap, so the install could fall back to an older pinned copy of a plugin added after your last update.
+1. Install it: `hermes plugins install hindsight`. Update Hermes to v0.23.6 (2 December 2026) first. On v0.23.0 and older, the plugin catalog was too large for the client's 2 MiB cap, so the install could fall back to an older pinned copy of a plugin added after your last update. v0.23.1 raised that cap to 16 MiB.
 2. Choose a mode in `~/.hermes/hindsight/config.json`:
    - `cloud` (the default) uses a Hindsight cloud account.
    - `local_embedded` runs a local daemon with its own Postgres. It needs an LLM key and stops after 5 minutes idle.
@@ -195,4 +196,16 @@ Its built-in memory is a frozen snapshot. A save is written to disk at once, but
 ### What does hermes setup ask first, and how do I change the model later?
 
 hermes setup asks one question first: How do you want to power Hermes? You can sign in to Nous Portal with OAuth (300+ models plus the Tool Gateway tools), or use your own API key or subscription through the hermes model picker. Change the model later with hermes model, and add the messaging gateway later with hermes setup gateway. Checked on the Hermes quickstart, 6 December 2026.
+
+### Does Hermes Agent have a memory_notifications setting?
+
+Not in v0.23.6. The example config.yaml in the NousResearch/hermes-agent repo at that tag (read 6 December 2026) has no key with that name. Its memory section has nudge_interval, which reminds the agent to consider saving memory every N user turns (the example sets 10; 0 turns it off). Its display section has suppress_warning_notifications, which hides automatic warnings such as compression and retry notices.
+
+### Can I run Hermes Agent from a second computer?
+
+Yes, through a gateway. Hermes Desktop can drive a gateway on another machine if you give it the URL of a hermes serve backend that runs there, per the Hermes docs (read 5 December 2026). The v0.23.0 release notes say one gateway owns each profile's sessions, so the CLI, Desktop, bots and cron attach to it instead of each running its own agent.
+
+### What did Hermes v0.23.1 change for plugin installs?
+
+It raised the plugin catalog size limit from 2 MiB to 16 MiB (PR #151860), so hermes plugins install reads the live catalog again. Before that, installs silently fell back to a pinned copy that was missing plugins added since your last update. Source: the v0.23.1 release notes on GitHub, published 10 November 2026, read 6 December 2026.
 

@@ -74,7 +74,7 @@ Hermes 第一次设置时会问你想怎样为它提供模型。Nous Portal 是�
 
 Hindsight 是一个独立的记忆系统。Hermes 有对应的插件，这个插件在 Hermes 的插件目录里。
 
-1. 安装插件：`hermes plugins install hindsight`。请先把 Hermes 更新到 v0.23.1（2026 年 11 月 10 日）。在 v0.23.0 及更早版本上，插件目录超过了客户端 2 MiB 的上限，所以安装可能会退回到某个插件的旧固定版本，而这个插件是在你上次更新后才新增的。
+1. 安装插件：`hermes plugins install hindsight`。请先把 Hermes 更新到 v0.23.1（2026 年 11 月 10 日）。在 v0.23.0 及更早版本上，插件目录超过了客户端 2 MiB 的上限，所以安装可能会退回到某个插件的旧固定版本，而这个插件是在你上次更新后才新增的。v0.23.1 把这个上限提高到了 16 MiB。
 2. 在 `~/.hermes/hindsight/config.json` 中选择模式：
    - `cloud`（默认）使用 Hindsight 云账号。
    - `local_embedded` 运行一个本地守护进程，带自己的 Postgres。它需要一个 LLM 密钥，闲置 5 分钟后停止。
@@ -122,6 +122,18 @@ Hermes 也能连接 MCP 服务器，把外部工具加进 Agent。MCP 的设置�
 ### 如何安装 Hermes Agent？
 
 在 Linux、macOS 或 WSL2 上运行 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash。原生 Windows 请使用 Hermes 文档中的 PowerShell 一行命令。然后运行 hermes setup 打开完整的设置向导，或运行 hermes model 选择模型提供商。
+
+### Hermes Agent 有 memory_notifications 设置吗？
+
+v0.23.6 没有。NousResearch/hermes-agent 仓库里该版本的示例 config.yaml（2026 年 12 月 6 日读取）没有这个名字的配置项。memory 部分有 nudge_interval，示例设为 10，表示每 10 个用户回合提醒 agent 考虑保存记忆，设为 0 关闭。display 部分有 suppress_warning_notifications，用来隐藏压缩、重试等自动警告。
+
+### 我能从第二台电脑运行 Hermes Agent 吗？
+
+可以，通过 gateway。按 Hermes 文档（2026 年 12 月 5 日读取），如果你把那台机器上运行的 `hermes serve` 后端 URL 告诉 Hermes Desktop，它就能驱动另一台机器上的 gateway。v0.23.0 的发行说明写道，一个 gateway 负责每个 profile 的会话，所以 CLI、Desktop、机器人和定时任务都接入它，而不是各自运行一个 agent。
+
+### Hermes v0.23.1 对插件安装做了什么改动？
+
+它把插件目录的大小上限从 2 MiB 提高到 16 MiB（PR #151860），所以 `hermes plugins install` 又能读取最新目录。在此之前，安装会悄悄退回到一个固定版本，漏掉你上次更新后新增的插件。来源：GitHub 上的 v0.23.1 发行说明，2026 年 11 月 10 日发布，2026 年 12 月 6 日读取。
 
 ### Hermes Agent 把记忆存在哪里？
 
