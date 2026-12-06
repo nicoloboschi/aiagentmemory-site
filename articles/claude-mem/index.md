@@ -29,7 +29,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **claude-mem is a persistent memory layer for coding agents, built first for Claude Code. It hooks into the agent's session lifecycle, turns tool use into compressed observations, keeps them in a local SQLite database with hybrid vector and keyword search, and primes each new session with what matters. Nothing is written by hand; capture is automatic.**
 
-The README's own summary: it "captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions."
+The README's own summary: a second agent "takes notes while it works," and the next session starts with "a short index of what matters, and pulls in the details only when it needs them."
 
 That is a different design from an instruction file. CLAUDE.md holds rules you write. claude-mem holds a searchable record of what happened, which you never write and mostly never read.
 
@@ -82,7 +82,7 @@ Requirements (README, checked 6 December 2026): Node.js 20.19 or later in the 20
 
 ## Searching your history without burning context
 
-claude-mem exposes its memory to the agent through MCP tools in a deliberate three-step pattern, because fetching whole observations is expensive:
+claude-mem exposes its memory to the agent through a `mem-search` skill that works in three steps (index, timeline, details), because fetching whole observations is expensive:
 
 1. **`search`** returns a compact index with IDs, roughly 50 to 100 tokens per result, filterable by type, date and project.
 2. **`timeline`** shows what was happening chronologically around an interesting result.
@@ -187,11 +187,11 @@ Run npx claude-mem install in a terminal, then restart your agent. Inside Claude
 
 ### What does claude-mem do?
 
-It records what your coding agent did in each session through lifecycle hooks, compresses those records into observations and summaries with an LLM, stores them in a local SQLite database with a Chroma vector index, and injects relevant context back at the start of the next session. The agent can also search that history on demand with MCP tools.
+It records what your coding agent did in each session through lifecycle hooks, compresses those records into observations and summaries with an LLM, stores them in a local SQLite database with a Chroma vector index, and injects relevant context back at the start of the next session. The agent can also search that history on demand with a mem-search skill.
 
 ### Is claude-mem free?
 
-The code is Apache 2.0 and free to self-host, but the compression step costs model calls. The installer offers a hosted "claude-mem observer" with a 30-day free trial, after which it falls back to your Anthropic plan unless you subscribe. You can instead point it at your own OpenRouter or Gemini key, or skip sign-in entirely with the --provider flag.
+The code is Apache 2.0 and free to self-host, but the compression step costs model calls. Choosing the claude-mem observer in the installer starts a 30-day free trial on a checkout page that asks for a payment method. To skip sign-in, pass an explicit --provider flag or set CLAUDE_MEM_ONLINE_OPTIN=false. The README does not list the provider names, so check npx claude-mem --help.
 
 ### What changed in claude-mem 15?
 

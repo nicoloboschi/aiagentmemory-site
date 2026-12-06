@@ -178,16 +178,16 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman, with 121,988 GitHub stars on 6 December 2026 (101,326 on 17 October). Its README says it "captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions." It works through Claude Code lifecycle hooks (SessionStart, UserPromptSubmit, PostToolUse, Stop, SessionEnd), so capture is automatic.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin from the `thedotmack` GitHub account, with 121,988 GitHub stars on 6 December 2026 (101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic.
 
 How it works, per the README:
 
 - A local worker service (run with Bun) stores sessions, observations and summaries in **SQLite**, with **Chroma** for hybrid semantic and keyword search.
-- Claude searches the history through MCP tools in three steps: `search` returns a compact index (about 50-100 tokens per result), `timeline` shows what happened around a result, and `get_observations` fetches full details only for chosen IDs.
-- A web viewer shows the memory stream, and `<private>` tags keep content out of storage.
-- It also installs for Codex, OpenCode, Gemini, Copilot and others.
+- A `mem-search` skill searches the history in three steps (index, timeline, details), so the agent opens only what it needs, per the README.
+- A web viewer ("My Work") shows live work, and `<private>` tags keep content out of storage.
+- It installs for Claude Code, Codex, Cursor, OpenCode and 11 more agents. Copilot CLI, Goose, Roo Code, Warp and Zed get memory search only; their sessions do not add to it.
 
-Install it from inside Claude Code with `/plugin marketplace add thedotmack/claude-mem` and `/plugin install claude-mem`, or run `npx claude-mem install`. The `npx` installer asks you to sign in and offers a hosted "claude-mem observer" with a 30-day free trial. You can instead pick your own OpenRouter or Gemini key or your Anthropic plan, or pass `--provider` to skip sign-in. Summaries cost model calls, so check which provider you picked. Full detail, including the other agents it installs for and what the hosted observer costs, is on [claude-mem install guide](/articles/claude-mem/).
+Install it from inside Claude Code with `/plugin marketplace add thedotmack/claude-mem` and `/plugin install claude-mem`, or run `npx claude-mem install`. The `npx` installer asks you to sign in by email link. Choosing the claude-mem observer starts a 30-day free trial on a checkout page that asks for a payment method. To skip sign-in, pass an explicit `--provider` flag or set `CLAUDE_MEM_ONLINE_OPTIN=false`. The README does not list the provider names, so check `npx claude-mem --help`. Summaries cost model calls, so check which provider you picked. Full detail, including the other agents it installs for and what the hosted observer costs, is on [claude-mem install guide](/articles/claude-mem/).
 
 ECC (Everything Claude Code, 294,084 GitHub stars on 1 November 2026) is a bigger workflow bundle that also carries memory: hooks save and reload session state, `/save-session` writes a full handoff file, and an opt-in Haiku observer turns your tool use into "instincts" with confidence scores. How each layer works and what's off by default is on [Everything Claude Code memory](/articles/everything-claude-code-memory/).
 
@@ -215,7 +215,7 @@ The limits: it returns more context per retrieval than Mem0 by default (about 4x
 | Who writes memory | You (CLAUDE.md), Claude (auto memory) | Automatic, from hooks on every session | Automatic: extracted facts, consolidated into observations |
 | What is stored | Instructions; short typed notes | Tool-use observations and AI-compressed session summaries | Facts, experiences, observations, mental models |
 | Storage | Markdown in the repo and `~/.claude/projects/` | Local SQLite + Chroma; optional cloud sync | PostgreSQL (embedded option), local or Hindsight Cloud |
-| How it loads | Files at session start; topic notes on demand | Context injected at start; MCP search on demand | Recall by semantic, keyword, graph and time search |
+| How it loads | Files at session start; topic notes on demand | Context injected at start; `mem-search` skill on demand | Recall by semantic, keyword, graph and time search |
 | Reasoning over memory | No | No | Yes (`reflect`) |
 | Shared across machines | Only what you commit to git | Not by default; optional cloud backup to cmem.ai | Yes, through one server or Cloud |
 | Extra cost | None | Model calls for summaries | LLM calls per write; more tokens per recall |

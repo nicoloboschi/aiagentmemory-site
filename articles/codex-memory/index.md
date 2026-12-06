@@ -132,7 +132,7 @@ Codex CLI supports hooks and MCP servers, so external memory plugs in without ch
 
 | | Codex memories | Hindsight | agentmemory |
 |---|---|---|---|
-| How it captures | Background pass over idle chats | Hooks: recall before each prompt, retain at stop | Hooks record each session |
+| How it captures | Background pass over idle chats | Hooks: recall before each prompt, retain at stop | Its Codex plugin registers 6 lifecycle hooks and 17 skills (its README, read 6 Dec) |
 | Where data lives | `~/.codex/memories_v2/` (older setups: `memories/`) | Hindsight Cloud, your own server or a local daemon | Local files, or Redis |
 | Shared with other agents | No | Yes: one bank per repo, shared by Claude Code, Codex, Cursor CLI and others | Claude Code, Cursor, Gemini CLI and others |
 | Search | Not exposed | Semantic + keyword + graph + time-range, reranked | BM25 + vector + graph, fused |
