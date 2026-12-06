@@ -23,7 +23,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 ## LLM memory comparison table: license, storage and hosting
 
-| System | License (Mem0, Graphiti and LangMem checked on GitHub 4 December 2026) | Storage model | Retrieval | Self-host | Hosted option |
+| System | License (checked on GitHub 6 December 2026) | Storage model | Retrieval | Self-host | Hosted option |
 |---|---|---|---|---|---|
 | [Mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | Extracted facts in a vector store (local Qdrant by default; Postgres + pgvector for the server), plus an entity collection | Semantic + BM25 + entity matching, fused | Library or Docker server | Mem0 Platform |
 | [Graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | Temporal knowledge graph: entities, facts with validity windows, episodes | Semantic + BM25 + graph traversal | Yes (Neo4j, FalkorDB or Neptune) | No (that's Zep) |
@@ -37,7 +37,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | [MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | Graph-structured memory "cubes"; server uses Neo4j + Qdrant, local plugin uses SQLite | Hybrid (full-text + vector) | Yes | MemOS Cloud |
 | [Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | Structured state in your own database (BYODB) or Memori Cloud | Automatic recall through a wrapped LLM client | BYODB | Memori Cloud |
 
-Two notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. And Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch.
+Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026).
 
 ## How each system writes memory
 
@@ -163,6 +163,10 @@ Some can. Cognee runs locally with small models and no LLM key, and its default 
 ### What do Letta and Zep cost to start with?
 
 Letta's free plan is $0 and covers 3 stateful agents. Pro is $20 a month, with $20 of credits and up to 20 agents (Letta pricing page, read 6 December 2026). Zep's free plan gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits (Zep pricing page, read 6 December 2026). Both have hosted plans, and Letta can also run on your own machine.
+
+### Which LLM memory system is best for coding agents?
+
+Hindsight has the most direct package: one npm package, @vectorize-io/hindsight-coding-agents, installs memory into 22 CLI agents, including Claude Code, Codex CLI and Cursor CLI. In Vectorize's own coding benchmark (61 repository tasks, three runs each), it cut corrections per task (Claude Code 0.85 to 0.36, Codex CLI 1.34 to 0.47), but the agents solved 60 to 61 of 61 tasks with or without it. Vectorize ran that benchmark. We did not find a coding-agent result for the other systems in this table.
 
 ### What is the best long-term memory for an LLM?
 

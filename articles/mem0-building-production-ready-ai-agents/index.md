@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**"Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory"** is the 2025 paper from the Mem0 team that describes how Mem0 extracts, updates and retrieves memories from conversations. It introduces two systems, Mem0 and a graph-based variant called **Mem0g**. It reports that both beat the memory baselines on the LoCoMo benchmark while using far fewer tokens than full-context prompting. Full context still scored highest on accuracy.
+**Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
 
 The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 6 December 2026 against the paper's Table 2 (arXiv HTML), the Mem0 README and its migration guide.
 
@@ -103,7 +103,7 @@ The open-source Mem0 SDK, as of 5 December 2026, differs from the paper in the w
 | | 2025 paper | Open-source SDK (April 2026 algorithm) |
 |---|---|---|
 | Extraction | An LLM picks ADD, UPDATE, DELETE or NOOP for each fact | Single pass, ADD only: "nothing is overwritten"; corrections are explicit API calls |
-| Graph | Mem0g: Neo4j graph; a conflicting relationship is marked invalid | Removed from the SDK ("no OSS equivalent"); a Platform feature on Custom plans |
+| Graph | Mem0g: Neo4j graph; a conflicting relationship is marked invalid | Removed from the SDK; the migration guide says graph memory "is now a Mem0 Platform feature" |
 | Retrieval | Top 10 similar memories by embedding (s = 10) | Semantic + BM25 + entity, fused; BM25 only boosts semantic hits |
 | LoCoMo | 66.88% (Mem0), 68.44% (Mem0g), judged by an LLM | 92.5 in the README, 91.6 in the migration guide |
 | LongMemEval | Not in the paper | 94.4 in the README, 93.4 in the migration guide |
@@ -227,4 +227,8 @@ LoCoMo is a set of 10 long conversations, each about 600 dialogue turns and 26,0
 ### How does Mem0 retrieve memories?
 
 In the 2025 paper, the update step retrieves the 10 most similar stored memories for each new fact, by embedding search. The April 2026 SDK fuses semantic search, BM25 keyword and entity matching, but its migration guide says BM25 only boosts results that semantic search already found.
+
+### Is Mem0 a dense vector memory or a graph memory?
+
+The 2025 paper had both: facts stored as dense embeddings in a vector database, and Mem0g, which adds a Neo4j entity graph. The open-source SDK today is vector-based (semantic search, BM25 and entity matching, fused) and has no graph. Graph memory is a Mem0 Platform feature on Custom plans (Mem0 README and v2-to-v3 migration guide, read 6 December 2026).
 
