@@ -2,7 +2,7 @@
 
 > OpenClaw 记忆如何工作：MEMORY.md 与每日笔记、混合 memory_search、嵌入模型、dreaming，以及 8 个记忆插件的对比（OpenViking、Hindsight）。
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **OpenClaw 的记忆是一组文件。** agent 写下它要记住的内容，再读回来。`MEMORY.md` 存持久的事实和决定，`USER.md` 存你的偏好，按日期命名的每日笔记存正在进行的上下文。前两个文件在会话开始时加载。所有内容都会被存入 SQLite 建立索引，agent 通过 `memory_search`（向量搜索和关键词搜索的混合）找回更早的笔记。
@@ -92,7 +92,7 @@ Dreaming 是 OpenClaw 版的[记忆巩固](/articles/memory-consolidation-ai-age
 | Mem0 | 记忆（插件） | Mem0 平台或自托管 | 提取出的事实，而不是文件搜索 |
 | Hindsight | 记忆（插件） | Hindsight Cloud、你自己的服务器，或本地嵌入式守护进程 | 提取出的事实、巩固后的 observations、`reflect` |
 
-来源：前五行来自 [OpenClaw 记忆文档](https://docs.openclaw.ai/concepts/memory)（2026 年 10 月 24 日核对）；OpenViking 的 [OpenClaw 集成指南](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md)；以及各厂商的插件页面。
+来源：前五行来自 [OpenClaw 记忆文档](https://docs.openclaw.ai/concepts/memory)（2026 年 12 月 6 日重新读取，前五行仍然一致）；OpenViking 的 [OpenClaw 集成指南](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md)；以及各厂商的插件页面。
 
 **PostgreSQL 选项**是最新的内置选择。SQLite 仍然是默认，但 memory-core 也可以索引并搜索 PostgreSQL 里的 agent 数据库。使用 `memory.search.provider: "none"` 即可只做关键词搜索，此时不需要 `vector` 扩展。
 
@@ -137,6 +137,10 @@ OpenClaw 2026.10.10 于 2026 年 11 月 3 日发布。它的[更新日志](https
 | 很长的记录改为分页读取，不再一次性全部读取（之前在 8 MiB 时失败，“在新会话中恢复”时工作进程内存耗尽） | 大会话可以恢复和加载，不再崩溃 | [#188450](https://github.com/openclaw/openclaw/pull/188450)、[#182091](https://github.com/openclaw/openclaw/pull/182091)、[#190690](https://github.com/openclaw/openclaw/pull/190690) |
 
 这些都不改变排序或保存的内容，所以升级后不需要重新测试。上面 2026.10.10 的搜索变化仍然适用。
+
+### OpenClaw 2026.10.35（扩展稳定版补丁，2026 年 12 月 6 日）
+
+OpenClaw 2026.10.35 是 10 月系列的一个补丁，标为扩展稳定版（发行说明称它相当于 OpenClaw 的 LTS）。它不是最新版本，最新的是 2026.12.3。它的记忆修复只有一条：大批量导入时，记忆 wiki 的搜索保持响应；只有标题的文件不再产生超大分块（[#188256](https://github.com/openclaw/openclaw/pull/188256)、[#198996](https://github.com/openclaw/openclaw/pull/198996)）。GitHub 发布列表显示它在 2026 年 12 月 6 日出现。来源：[发行说明](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35)。
 
 ### OpenClaw 2026.10.33（2026 年 11 月 18 日）和 2026.11.7（2026 年 11 月 23 日）
 

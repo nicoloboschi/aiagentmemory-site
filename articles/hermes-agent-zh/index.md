@@ -2,12 +2,12 @@
 
 > 用一条 curl 命令在 Linux、macOS 或 WSL2 上安装 Hermes Agent，运行 hermes setup，然后设置它的内置记忆和 Hindsight 插件。内容来自官方文档，2026-11-10 核对。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-11-24 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Hermes Agent** 是 Nous Research 开发的开源 AI Agent。它在终端里运行，也能接入 Telegram、Discord、Slack 等聊天应用。你可以用一条命令切换模型，它还会把过去工作中的技能和笔记保存下来。它的内置记忆是两个很小的文本文件，加上一份可以搜索的历史会话记录。如果需要更大的记忆层，可以再接入外部提供商，比如 [Hindsight](https://github.com/vectorize-io/hindsight)。
 
-本指南介绍安装、首次运行、消息网关和记忆。官方文档在 [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)。内容于 2026 年 11 月 10 日核对，最新版本为 v0.23.1（2026 年 11 月 10 日发布）。
+本指南介绍安装、首次运行、消息网关和记忆。官方文档在 [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)。内容于 2026 年 12 月 6 日核对，最新稳定版本为 v0.23.6（2026 年 12 月 2 日发布）。英文版有更完整的版本表，这里只同步了部分内容。
 
 ## 什么是 Hermes Agent？
 
@@ -54,6 +54,21 @@ Hermes 有两层内置记忆，以及一层可选的外部记忆。
 文档还提醒了一个常见的设置错误：不要让两个 Agent 进程指向同一个 Hermes 主目录。它们的记忆写入会混在一起。如果需要第二个 Agent，请给它单独的 profile，或者使用外部记忆提供商。
 
 关于内置文件的细节和调整方法，见 [Hermes Agent 记忆](/articles/hermes-agent-memory/)。
+
+## 该选哪个模型提供商？
+
+Hermes 第一次设置时会问你想怎样为它提供模型。Nous Portal 是免配置的选择：一次 OAuth 登录，就有 300 多个模型和 Tool Gateway 工具，计入同一个订阅。其他提供商都通过 `hermes model` 设置，它会列出每家的登录方式。下表来自 Hermes 快速开始文档（2026 年 12 月 6 日核对）：
+
+| 提供商 | 设置方式（依据 Hermes 快速开始） |
+|---|---|
+| **Nous Portal** | 通过 `hermes model` 做 OAuth 登录，或 `hermes setup --portal` |
+| **OpenAI Codex** | ChatGPT 或 Codex 订阅，通过 `hermes model` 做设备码认证 |
+| **Anthropic** | Max 套餐加额外用量额度（通过 `hermes model` 做 OAuth），或 Anthropic API key |
+| **OpenRouter** | 填入你的 OpenRouter API key |
+| **Google AI Studio** | 设置 `GOOGLE_API_KEY` 或 `GEMINI_API_KEY` |
+| **xAI** | 设置 `XAI_API_KEY`，或用 xAI Grok OAuth（需要 SuperGrok 或 Premium+ 套餐） |
+
+快速开始的完整表格还有二十多个提供商，包括 Fireworks AI、Z.AI、Kimi、MiniMax、阿里云、Hugging Face 和 AWS Bedrock，每个都有自己的密钥变量名。随时可以用 `hermes model` 换提供商。如果回复是空的或乱的，快速开始给的第一个办法是再运行一次 `hermes model`，检查提供商、模型和认证。
 
 ## 如何为 Hermes Agent 添加 Hindsight？
 
@@ -110,6 +125,10 @@ Hermes 也能连接 MCP 服务器，把外部工具加进 Agent。MCP 的设置�
 ### Hermes Agent 把记忆存在哪里？
 
 内置记忆是两个纯文本文件：MEMORY.md（Agent 的笔记，约 2,200 个字符）和 USER.md（用户资料，约 1,375 个字符），都在 ~/.hermes/memories/ 下。每一次 CLI 和消息会话也会保存到 ~/.hermes/state.db，并支持全文搜索。
+
+### hermes setup 第一步问什么？以后怎么换模型？
+
+hermes setup 第一步会问：你想怎样为 Hermes 提供模型？你可以用 OAuth 登录 Nous Portal（300 多个模型，加上 Tool Gateway 工具），也可以用自己的 API key 或订阅，通过 hermes model 选择。以后用 hermes model 换模型，用 hermes setup gateway 添加消息网关。来源：Hermes 快速开始文档，2026 年 12 月 6 日核对。
 
 ### Hermes Agent 能和 Hindsight 一起用吗？
 

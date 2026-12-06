@@ -2,7 +2,7 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
@@ -105,7 +105,7 @@ The memory slot is pluggable, and since some plugins also take over context asse
 | Mem0 | Memory (plugin) | Mem0 Platform or self-hosted | Extracted facts instead of file search |
 | Hindsight | Memory (plugin) | Hindsight Cloud, your server, or a local embedded daemon | Extracted facts, consolidated observations, `reflect` |
 
-Sources: the [OpenClaw memory docs](https://docs.openclaw.ai/concepts/memory) for the first five rows (checked 24 October 2026), OpenViking's [OpenClaw integration guide](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md), and each vendor's plugin listing.
+Sources: the [OpenClaw memory docs](https://docs.openclaw.ai/concepts/memory) for the first five rows (re-read 6 December 2026; the rows still match), OpenViking's [OpenClaw integration guide](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md), and each vendor's plugin listing.
 
 The **PostgreSQL option** is the newest built-in choice. SQLite stays the default, but memory-core can index and search a PostgreSQL agent database instead. Keyword-only search works with `memory.search.provider: "none"` and then doesn't need the `vector` extension.
 
@@ -173,6 +173,10 @@ The next stable release, [2026.11.1](https://github.com/openclaw/openclaw/releas
 | Very long transcripts are read in pages instead of all at once (earlier failures at 8 MiB, worker out-of-memory on "Resume in new session") | Big sessions resume and load instead of crashing | [#188450](https://github.com/openclaw/openclaw/pull/188450), [#182091](https://github.com/openclaw/openclaw/pull/182091), [#190690](https://github.com/openclaw/openclaw/pull/190690) |
 
 None of these change ranking or what gets saved, so there is nothing to re-test after upgrading. The search changes in 2026.10.10 above still apply.
+
+### OpenClaw 2026.10.35 (extended-stable patch, 6 December 2026)
+
+OpenClaw 2026.10.35 is a patch on the October line, marked extended-stable (its release notes call that OpenClaw's equivalent of LTS). It is not the newest release; 2026.12.3 is. Its one memory fix: memory wiki search stays responsive during large imports, and heading-only files no longer produce oversized chunks ([#188256](https://github.com/openclaw/openclaw/pull/188256), [#198996](https://github.com/openclaw/openclaw/pull/198996)). The GitHub release feed shows it on 6 December 2026. Source: [release notes](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35).
 
 ### OpenClaw 2026.10.33 (18 November 2026) and 2026.11.7 (23 November 2026)
 

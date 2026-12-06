@@ -2,7 +2,7 @@
 
 > Hermes Agent 用 MEMORY.md（2,200 字符）和 USER.md（1,375 字符）记住内容，每次会话开始时加载一次，并用 SQLite 搜索历史会话。说明它的 9 个外部记忆插件怎么选，以及 Hermes 为什么会忘事。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Hermes Agent 的记忆由两个小文件加一份可搜索的历史组成。** 这两个文件都由 agent 自己管理：`MEMORY.md`（2,200 字符）存 agent 的笔记，`USER.md`（1,375 字符）存你的资料。两者在会话开始时加载进系统提示词。较早的对话存在 SQLite 里，需要时再搜索。还可以再加一个外部插件。
@@ -38,7 +38,7 @@ Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 20
 agent 用一个工具、三个动作编辑记忆：
 
 1. **add**：追加一个新条目。
-2. **replace**：用唯一的子串（`old_text`）找到条目，然后覆盖。
+2. **patch**：用唯一的子串（`old_text`）找到条目里的一段文字，只替换这一段，条目其余部分保留。以前有一个 `replace` 动作会覆盖整个条目；文档说它已被移除，因为模型会用它把多事实条目里的其他内容抹掉（2026 年 12 月 6 日核对）。
 3. **remove**：删除匹配 `old_text` 的条目。
 
 没有读取动作，因为内容已经在提示词里。完全相同的重复条目会被拒绝。如果写入会超过上限，工具会返回错误并列出当前条目，agent 必须用一批操作既腾出空间又添加新条目。Hermes 从不自动压缩记忆。文档建议用量超过 80% 时整理一次。
@@ -96,7 +96,7 @@ Hermes 可以在内置文件之外同时运行**一个外部插件**。启用后
 | **Mem0** | LLM 事实抽取，语义搜索和去重 | 云端、自托管或进程内 | 4 |
 | **Hindsight**（Vectorize） | 带知识图谱和实体解析的长期记忆 | 云端、嵌入式 Postgres 或本地服务器 | 3 |
 | **Holographic** | 本地 SQLite 事实库，带 FTS5、信任评分和 HRR 代数 | 仅本地 | 2 |
-| **RetainDB** | 带混合搜索的云记忆 API，覆盖七种记忆类型 | 付费账户；也可指向自建实例 | 文档未统计 |
+| **RetainDB** | 带混合搜索的云记忆 API，覆盖七种记忆类型 | 付费账户；也可指向自建实例 | 10（文档的对比表） |
 | **ByteRover** | 本地优先的记忆，通过 `brv` 命令行工具 | 本地，可选云同步 | 3 |
 | **Supermemory** | 带用户画像召回的语义长期记忆 | 云端或自托管 | 4 |
 | **Memori**（Memori Labs） | 结构化长期记忆 | Memori Cloud | 5 |

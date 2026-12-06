@@ -2,7 +2,7 @@
 
 > Hermes agent memory uses MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its 9 memory providers and why Hermes forgets.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Hermes Agent memory** is two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
@@ -38,7 +38,7 @@ Entries are separated by `§`. The injected block has a header showing usage (fo
 The agent edits memory with one tool and three actions:
 
 1. **add**: append a new entry.
-2. **replace**: find an entry by a unique substring (`old_text`) and overwrite it.
+2. **patch**: find a span inside one entry by a unique substring (`old_text`) and replace only that span. The rest of the entry stays. Hermes used to have a `replace` action that overwrote the whole entry; the docs say it was removed because models used it to wipe other facts in multi-fact entries (checked 6 December 2026).
 3. **remove**: delete the entry matching `old_text`.
 
 There's no read action, since the content is already in the prompt. Exact duplicates are rejected. When a write would go over the limit, the tool returns an error with the current entries, and the agent must send one batch of operations that frees space and adds the new entry. Hermes never compacts memory on its own. The docs suggest consolidating once usage passes 80%.
@@ -96,7 +96,7 @@ Hermes can run **one external provider at a time** next to the built-in files. W
 | **Mem0** | LLM fact extraction with semantic search and dedup | Cloud, self-hosted or in-process | 4 |
 | **Hindsight** (Vectorize) | Long-term memory with knowledge graph and entity resolution | Cloud, embedded Postgres or local server | 3 |
 | **Holographic** | Local SQLite fact store with FTS5, trust scoring and HRR algebra | Local only | 2 |
-| **RetainDB** | Cloud memory API with hybrid search over seven memory types | Paid account; self-hosted URL possible | Not counted in the docs |
+| **RetainDB** | Cloud memory API with hybrid search over seven memory types | Paid account; self-hosted URL possible | 10 (docs' comparison table) |
 | **ByteRover** | Local-first memory via the `brv` CLI | Local, optional cloud sync | 3 |
 | **Supermemory** | Semantic long-term memory with profile recall | Cloud or self-hosted | 4 |
 | **Memori** (Memori Labs) | Structured long-term memory | Memori Cloud | 5 |

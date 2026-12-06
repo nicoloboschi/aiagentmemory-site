@@ -41,6 +41,21 @@ Run one command. The installer sets up Python, Node.js and the other tools Herme
 
 Useful commands after install: `hermes tools` (turn tools on and off), `hermes config set` and `hermes config get` (read and write single settings), and `hermes gateway` (start the messaging gateway).
 
+## Which model provider do you pick?
+
+Hermes's first setup question is how you want to power it. Nous Portal is the zero-config choice: one OAuth sign-in, with 300+ models and the Tool Gateway tools on one subscription. Any other provider works through `hermes model`, which lists each one's login method. The quickstart's table, checked 6 December 2026, shows the main paths:
+
+| Provider | How it is set up (per the Hermes quickstart) |
+|---|---|
+| **Nous Portal** | OAuth login via `hermes model`, or `hermes setup --portal` |
+| **OpenAI Codex** | ChatGPT or Codex subscription, device code auth via `hermes model` |
+| **Anthropic** | Max plan with extra usage credits (OAuth via `hermes model`), or an Anthropic API key |
+| **OpenRouter** | Enter your OpenRouter API key |
+| **Google AI Studio** | Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` |
+| **xAI** | Set `XAI_API_KEY`, or use xAI Grok OAuth with a SuperGrok or Premium+ plan |
+
+The quickstart's full table lists about two dozen more, including Fireworks AI, Z.AI, Kimi, MiniMax, Alibaba Cloud, Hugging Face and AWS Bedrock, each with its own key name. Switch providers at any time with `hermes model`. If replies come back empty or broken, the quickstart's first fix is to run `hermes model` again and check the provider, model and auth.
+
 ## How do you connect a chat app?
 
 The messaging gateway is one process that serves your chat apps. The steps below are from the Hermes messaging docs, read 5 December 2026:
@@ -174,4 +189,8 @@ In a source install, run hermes update. To follow the main branch instead of rel
 ### Why did Hermes Agent forget what I just told it?
 
 Its built-in memory is a frozen snapshot. A save is written to disk at once, but it appears in the system prompt only in a new session. If memory.write_approval is on, saves wait until you run /memory approve all. Checked on the Hermes memory docs, 5 December 2026.
+
+### What does hermes setup ask first, and how do I change the model later?
+
+hermes setup asks one question first: How do you want to power Hermes? You can sign in to Nous Portal with OAuth (300+ models plus the Tool Gateway tools), or use your own API key or subscription through the hermes model picker. Change the model later with hermes model, and add the messaging gateway later with hermes setup gateway. Checked on the Hermes quickstart, 6 December 2026.
 
