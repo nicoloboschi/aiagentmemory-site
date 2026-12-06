@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 
 
 There is no official **agent memory leaderboard**, as of 6 December 2026. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
 
-So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Everything was checked on the source pages on 12 October 2026, except DolphinBench, which was read from its paper on 26 November 2026. On 3 December 2026 we re-read Mem0's comparison page with Hindsight: its figures (LongMemEval 94.4 vs 94.6, LoCoMo 92.5 vs 92, BEAM 64.1 / 48.6 and 73.9 / 64.1) are unchanged. That page is written by Mem0, so it is a competitor's source, not a neutral one. On 6 December 2026 Mem0's research page still states 92.5 on LoCoMo and 94.4 on LongMemEval, and the OmniMemEval rows for Mem0, Zep, Supermemory and Letta match the table further down. The Hindsight benchmarks site and Zep's research page load their numbers with scripts, so a plain fetch on 6 December showed no figures for them. Those rows still carry the 12 October check. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
+So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Everything was checked on the source pages on 12 October 2026, except DolphinBench, which was read from its paper on 26 November 2026. On 3 December 2026 we re-read Mem0's comparison page with Hindsight: its figures (LongMemEval 94.4 vs 94.6, LoCoMo 92.5 vs 92, BEAM 64.1 / 48.6 and 73.9 / 64.1) are unchanged. That page is written by Mem0, so it is a competitor's source, not a neutral one. On 6 December 2026 Mem0's research page still states 92.5 on LoCoMo and 94.4 on LongMemEval. The OmniMemEval rows for Mem0, Zep, Supermemory, Letta and Hindsight match the table further down. Honcho's evals page matches too: 90.4 on LongMemEval S and 89.9 on LoCoMo, and its BEAM 1M and 10M figures of 0.618 and 0.409 are the 61.8 and 40.9 shown here. Hindsight's own Agent Memory Benchmark result files match its published numbers (table below). The Hindsight benchmarks site and Zep's research page load their numbers with scripts, so a plain fetch on 6 December showed no figures for them. Those rows still carry the 12 October check. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -70,6 +70,27 @@ Every row is vendor-run. Hindsight's README adds that research collaborators at 
 
 Two things stand out. On LongMemEval and LoCoMo, the top four systems are within about five points of each other, which is less than the effect of changing the answer model. On BEAM 10M, the gap is larger: Hindsight reports 64.1 against 48.6 for Mem0 and 40.9 for Honcho, and Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) shows the same Hindsight and Mem0 figures. past.dev reports far higher BEAM scores than the other vendors, from a run where one model both answers and judges; no other source has reproduced them. Cognee's own report gives 0.79 on BEAM 100K and 0.67 on an exploratory 10M run. Both are above Hindsight's 75 and 64.1 on paper, but Cognee's 10M run chose its settings on the same questions it scored, and the report says the two scales are not a controlled comparison.
 
+### Hindsight's own result files (Agent Memory Benchmark, read 6 December 2026)
+
+The Agent Memory Benchmark (AMB) publishes the raw run files behind its results. We read them on 6 December 2026. Hindsight's memory rows match its published figures, except BEAM 100K: the file gives 73.4, and Hindsight's benchmarks site lists 75 (not re-opened on 6 December, because the site loads its numbers with scripts). Vectorize ran all of these, so the table is not independent. The same file has a plain hybrid search and Cognee, run in the same harness; Cognee's runs are partial.
+
+| Benchmark (AMB file) | Questions | Hindsight | Plain hybrid search | Cognee | Average context tokens, Hindsight |
+|---|---|---|---|---|---|
+| LongMemEval S | 500 | 94.6 | 74.0 | not run | 43,625 |
+| LoCoMo (10 conversations) | 1,540 | 92.0 | 79.1 | 80.3 (152 questions only) | 36,235 |
+| PersonaMem 32K | 589 | 86.6 | 84.4 | 81.8 | 15,812 |
+| LifeBench EN | 2,003 | 71.5 | 61.0 | not run | 34,324 |
+| BEAM 100K (single query) | 400 | 73.4 | not run | not run | 17,655 |
+| BEAM 500K (single query) | 700 | 71.1 | not run | not run | 20,530 |
+| BEAM 1M (single query) | 700 | 73.9 | not run | not run | 23,902 |
+| BEAM 10M (single query) | 200 | 64.1 | not run | not run | 27,342 |
+
+Three things to read from it:
+
+- **Against plain hybrid search, same harness:** Hindsight is about 21 points ahead on LongMemEval, 13 on LoCoMo, 11 on LifeBench and 2 on PersonaMem. Vectorize ran both sides.
+- **The lead costs context:** Hindsight sends about 1.5 to 1.9 times the context of plain hybrid search (43.6K against 23.2K tokens on LongMemEval, 36.2K against 22.2K on LoCoMo, 34.3K against 23.5K on LifeBench).
+- **The setting moves the score:** a second Hindsight LoCoMo run in the same file (agent mode, over HTTP, run named hindsight-gemma4) scores 85.5, with 1,284 of 1,502 questions right. The 92.0 is one setup, not a fixed number for every setup.
+
 ### LongMemEval by question type
 
 A single LongMemEval number hides where systems differ. The Hindsight paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, December 2025) is the one source we found that breaks LongMemEval S down by question type for several memory systems side by side.
@@ -108,7 +129,7 @@ What this table shows:
 
 - **Scores drop a lot under someone else's harness.** Mem0 reports 94.4 on LongMemEval; here Mem0 cloud scores 56.0. Zep reports 94.7 on LoCoMo; here it scores 63.8. Hindsight reports 92 on LoCoMo; here it scores 82.0. Only MemOS matches its own README, because its README numbers come from this harness.
 - **Hindsight is highest on BEAM 10M** (59.75) and within a point of the top at 100K, under a competitor's settings. That matches the pattern in the vendor numbers: its lead shows on the longest histories.
-- **Hindsight is middle of the pack on LongMemEval here** (72.20). Most of the drop is one category: 14.3% on single-session-assistant questions (things the assistant said). It was run self-hosted, not on Hindsight Cloud.
+- **Hindsight is middle of the pack on LongMemEval here** (72.20). Most of the drop is one category: 14.3% on single-session-assistant questions (things the assistant said). The snapshot labels its LongMemEval and BEAM runs "local/self-hosted" and its LoCoMo run "cloud".
 
 ## Same-harness results with cost and latency: DolphinBench
 
@@ -177,16 +198,17 @@ Both are covered in [LLM memory evaluation](/articles/llm-memory-evaluation/).
 **[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed agent memory server from Vectorize. On the published data it's a strong choice when:
 
 - **Histories are long.** It reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, 9.8 and 15.5 points over Mem0 by Mem0's own page, and in MemTensor's OmniMemEval run it scores 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32), where a competitor set up every system.
-- **You want every feature open source.** Graph and temporal recall, consolidation into observations, mental models and `reflect` are all in the MIT release. Mem0 keeps graph memory and temporal reasoning on its hosted Platform (graph memory only on custom paid plans).
+- **Against plain search, same harness:** in Vectorize's AMB files, Hindsight scores 94.6 against 74.0 for plain hybrid search on LongMemEval S, and 92.0 against 79.1 on LoCoMo (table above).
+- **You want every feature open source.** Graph and temporal recall, consolidation into observations, mental models and `reflect` are all in the MIT release. Mem0 keeps graph memory and Dream on its Custom plan (Mem0's pricing page, read 6 December 2026).
 - **The agent should reason over memory.** `reflect` answers questions that need thinking across many memories, not only lookup.
 
-Its limits on the same data: it returns more tokens per retrieval than Mem0 or Zep, writes cost more because retain and consolidation both call an LLM, and its README says it "may be overkill" for simple workflows. It also has no published compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. On LongMemEval and LoCoMo its self-reported lead over Mem0 and Zep is within a point or two, or behind. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) and the [Hindsight explainer](/articles/ai-memory-hindsight/); for every system's license and storage model, see the [LLM memory comparison](/articles/llm-memory-comparison/).
+Its limits on the same data: it returns more tokens per retrieval than Mem0 or Zep (and 1.5 to 1.9 times the context of plain hybrid search in Vectorize's own AMB run), writes cost more because retain and consolidation both call an LLM, and its README says it "may be overkill" for simple workflows. It also has no published compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. On LongMemEval and LoCoMo its self-reported lead over Mem0 and Zep is within a point or two, or behind. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) and the [Hindsight explainer](/articles/ai-memory-hindsight/); for every system's license and storage model, see the [LLM memory comparison](/articles/llm-memory-comparison/).
 
 ## Document search: Hindsight knowledge banks (Vectorize-run)
 
 This is not a memory leaderboard. Vectorize reports these document-search results for its knowledge banks (v1.3.0, 24 November 2026), run in its own Agent Memory Benchmark harness. Other systems' scores are the ones they published.
 
-- LegalBench-RAG mini (776 questions over 714 contracts): Hindsight **87.2**, ranked first.
+- LegalBench-RAG mini (776 questions over 714 contracts): Hindsight **87.2**, a recall@5 score (the right passage is in the top five), which Vectorize says ranked first. The AMB file also has a run with file names added: 95.0.
 - ATM-Bench (one person's photos, videos and emails): **93.1%** of the evidence in the top 10 results, which Vectorize says is above every entry on that leaderboard. Hindsight has not submitted there, so there is no official rank.
 - ViDoRe V3 (enterprise PDFs): Hindsight **second**, 1.5 points behind Mixedbread with its reranker.
 
@@ -216,6 +238,10 @@ It depends on who ran the test. On self-reported scores, Hindsight, Mem0, Zep an
 ### Is Hindsight's 94.6 on LongMemEval independent?
 
 No. The 94.6 on LongMemEval S is Hindsight's own figure, from its [benchmarks site](https://benchmarks.hindsight.vectorize.io/). Its README says research collaborators at Virginia Tech (Sanghani Center) and The Washington Post reproduced its results. That is a reproduction by collaborators, not an independent audit. The Agent Memory Benchmark at agentmemorybenchmark.ai is also run by Vectorize, so it is not independent either. Source: the [Hindsight README](https://github.com/vectorize-io/hindsight).
+
+### Does Hindsight's own result file match its published scores?
+
+Mostly. Read on 6 December 2026, the Agent Memory Benchmark result files give LongMemEval S 94.6 (473 of 500 questions right), LoCoMo 92.0, BEAM 1M 73.9, BEAM 10M 64.1, PersonaMem 32K 86.6 and LifeBench 71.5, the same as Hindsight's published figures. BEAM 100K is the exception: the file gives 73.4 (326 of 400), and Hindsight's benchmarks site lists 75, which we did not re-open on 6 December. Vectorize ran all of these, so none is independent.
 
 ### Which memory system is best at temporal reasoning and multi-session questions on LongMemEval?
 
