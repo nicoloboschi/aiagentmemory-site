@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**"Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory"** is the 2025 paper from the Mem0 team that describes how Mem0 extracts, updates and retrieves memories from conversations. It introduces two systems, Mem0 and a graph-based variant called **Mem0g**, and reports that both beat other memory systems on the LoCoMo benchmark while using far fewer tokens than full-context prompting.
+**"Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory"** is the 2025 paper from the Mem0 team that describes how Mem0 extracts, updates and retrieves memories from conversations. It introduces two systems, Mem0 and a graph-based variant called **Mem0g**. It reports that both beat the memory baselines on the LoCoMo benchmark while using far fewer tokens than full-context prompting. Full context still scored highest on accuracy.
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 5 December 2026 against the paper's Table 2, the Mem0 README and its migration guide.
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 6 December 2026 against the paper's Table 2 (arXiv HTML), the Mem0 README and its migration guide.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -113,6 +113,23 @@ The two Mem0 sources disagree by about a point on the new algorithm's scores. Th
 
 Mem0 now reports 92.5 on LoCoMo and 94.4 on LongMemEval for the new algorithm, measured on its managed platform. Those figures aren't comparable with the paper's 66.88, since the judge setup, retrieval budget and models differ. On the same comparison pages, Mem0 lists [Hindsight](https://github.com/vectorize-io/hindsight), an MIT-licensed memory server, level on LongMemEval and LoCoMo but ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens), while returning several times more tokens per retrieval. Our [what is Mem0 guide](/articles/what-is-mem0-ai/) covers the current system.
 
+## Mem0's LoCoMo scores, by who ran them
+
+Mem0 has published several LoCoMo numbers. They use different algorithms, judges and models, so compare a score with the one next to it in the same row group. Checked 6 December 2026:
+
+| Score | System | Who ran it | Source |
+|---|---|---|---|
+| 66.88% | Mem0, 2025 paper (LLM judge) | Mem0's team, GPT-4o-mini for every call | arXiv 2504.19413, Table 2 |
+| 68.44% | Mem0g, 2025 paper | Mem0's team | arXiv 2504.19413, Table 2 |
+| 71.4 | Mem0, algorithm before April 2026 | Mem0 | README comparison table |
+| 91.6 | Mem0, April 2026 algorithm | Mem0 | v2-to-v3 migration guide |
+| 92.5 | Mem0 Platform, April 2026 algorithm | Mem0, on its managed platform | README |
+| 92 | Hindsight | Not stated on Mem0's comparison page | mem0.ai/compare/mem0-vs-hindsight |
+| 78%, 80%, 95% | Mem0 OSS 2.1.0, with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5 | MemoryTax study (Shanghai Jiao Tong, not a memory vendor) | arXiv 2610.29823 |
+| 75.14% ± 0.17 | Zep, its own corrected run | Zep (May 2025 post, revised later) | Zep blog; not re-read 6 December |
+
+The 91.6 and 92.5 rows are the same April 2026 algorithm in two Mem0 documents, 0.9 point apart. The MemoryTax row tested one of the ten LoCoMo conversations, with one run per model. Every other row is the vendor's own run.
+
 ## How today's Mem0 did in an outside test
 
 The paper's cost argument got an independent check in October 2026. [MemoryTax](https://arxiv.org/abs/2610.29823) (Zedong Peng, Shanghai Jiao Tong University, not a memory vendor) ran **Mem0 OSS 2.1.0** with default extraction and retrieval (top 200 facts, no reranking) on one LoCoMo conversation: 419 turns, 152 questions. The same model wrote the memories and answered.
@@ -186,6 +203,10 @@ On LoCoMo, Mem0 scored 66.88% and Mem0g 68.44% on an LLM-as-a-judge metric, vers
 ### Does Mem0 still work the way the paper describes?
 
 Not exactly. The paper's update phase let an LLM choose ADD, UPDATE, DELETE or NOOP for each fact, and Mem0g used Neo4j. Mem0's April 2026 release switched to single-pass ADD-only extraction and removed graph memory from the open-source SDK; graph memory is now a Mem0 Platform feature.
+
+### What LoCoMo score does Mem0 have?
+
+Mem0 reports 92.5 on LoCoMo for its April 2026 algorithm, run on its own managed platform (README; the migration guide says 91.6). The 2025 paper reported 66.88% for Mem0 and 68.44% for Mem0g, on an older setup. The only outside run, MemoryTax, tested one of the ten LoCoMo conversations and got 78%, 80% and 95% with three models. Every other score is vendor-run. The table in the 'Mem0's LoCoMo scores' section gives the source of each.
 
 ### Has anyone tested Mem0 independently?
 
