@@ -2,7 +2,7 @@
 
 > AI agent memory comes in four types: working, episodic, semantic and procedural (the CoALA split). The page also covers parametric vs external memory and how LangGraph, Letta and Mastra name them.
 
-Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 The **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it. LangGraph's memory overview, re-read on 6 December 2026, still splits long-term memory into semantic, episodic and procedural.
@@ -121,7 +121,7 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Dates in the table: LangGraph, Google ADK and Claude Code re-read 6 December 2026, Mastra 6 December 2026, Letta 4 December 2026, Hindsight's README and Mem0's docs 5 December 2026:
+Every framework uses its own words. Dates in the table: LangGraph, Google ADK and Claude Code re-read 6 December 2026, Graphiti 7 December 2026, Mastra 6 December 2026, Letta 4 December 2026, Hindsight's README and Mem0's docs 5 December 2026:
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
@@ -130,6 +130,7 @@ Every framework uses its own words. Dates in the table: LangGraph, Google ADK an
 | [Mastra](https://mastra.ai/docs/memory/observational-memory) | Message history, "working memory" (persistent structured user data like names and goals), semantic recall, Observational Memory | Mastra's working memory is closer to CoALA semantic memory; Observational Memory compresses history into an observation log |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models (plus pages: mental models written as wiki-style documents) | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
 | [Mem0](https://docs.mem0.ai/core-concepts/memory-types) | Scopes memory by `user_id`, `agent_id` and `run_id` filters, so users, agents and sessions don't mix; contents are mostly extracted facts | A scope split; contents are mostly extracted facts |
+| [Graphiti](https://github.com/getzep/graphiti) (Zep's open-source engine; README read 7 December 2026) | Episodes: the raw data as ingested, kept as provenance; facts (edges) between entities, each with a validity window | Episodes = episodic; facts and entities = semantic. No procedural part |
 | [Google ADK](https://google.github.io/adk-docs/sessions/memory/) (checked 6 December 2026) | A session (the events and state of one chat) for short-term; a MemoryService for long-term, a searchable archive of past chats | Short-term = session; long-term = MemoryService. Its docs use no episodic, semantic or procedural labels |
 | [Claude Code memory](https://code.claude.com/docs/en/memory) (read 6 December 2026) | CLAUDE.md files you write, read at the start of every session; auto memory, where Claude saves what it learns | Our reading, not the docs' wording: CLAUDE.md is mostly procedural (rules); auto memory mixes episodic and semantic notes |
 

@@ -2,7 +2,7 @@
 
 > Open-source agent memory on GitHub, compared by license, stars and free self-hosting: Hindsight (MIT, full server), Mem0, MemPalace, Graphiti, Cognee.
 
-Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Short answer (6 December 2026):** start with Hindsight if you want every feature open source (MIT, 65,153 stars). Start with Mem0 for per-user memory in a chat app (Apache-2.0, 70,102 stars), and with MemPalace for a local, verbatim archive of coding-agent sessions (MIT, 60,834 stars). Stars show attention, not quality.
@@ -86,7 +86,7 @@ Stores conversations and project files verbatim, sorted into wings and rooms, an
 
 ### Graphiti
 
-Builds temporal knowledge graphs: entities, facts with validity windows, and the raw episodes they came from. Old facts are invalidated, not deleted, so you can query past states. Needs a graph database (Neo4j, FalkorDB or Amazon Neptune; Kuzu support is deprecated). Includes REST and MCP servers with no authentication; since 0.31.2 their Docker Compose files publish ports on localhost only ([running Graphiti in Docker](/articles/zep-memory-docker/)). See [Zep alternatives](/articles/zep-alternatives/) and [knowledge graphs for AI memory](/articles/ai-memory-knowledge-graph/).
+Builds temporal knowledge graphs: entities, facts with validity windows, and the raw episodes they came from. Old facts are invalidated, not deleted, so you can query past states. Needs a graph database (Neo4j, FalkorDB or Amazon Neptune). Its Kuzu driver was removed in version 0.32.0 (November 2026, per its release notes). Includes REST and MCP servers with no authentication; since 0.31.2 their Docker Compose files publish ports on localhost only ([running Graphiti in Docker](/articles/zep-memory-docker/)). See [Zep alternatives](/articles/zep-alternatives/) and [knowledge graphs for AI memory](/articles/ai-memory-knowledge-graph/).
 
 ### Cognee
 

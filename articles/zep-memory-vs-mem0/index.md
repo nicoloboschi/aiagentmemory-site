@@ -2,7 +2,7 @@
 
 > Zep vs Mem0 compared (Oct 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
 
-Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Short answer (checked 6 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
@@ -140,7 +140,7 @@ Every figure here is vendor-run, with different models, judges and settings. The
 | GPT-6 Luna | 92% | 80% | 51% |
 | Claude Opus 5.5 | 95% | 95% | 87% |
 
-Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
+Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti removed its Kuzu driver in version 0.32.0 (November 2026, per its release notes), so that exact setup is no longer one Graphiti ships. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
 
 ## Where Hindsight fits
 

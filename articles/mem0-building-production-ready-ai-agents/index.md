@@ -2,7 +2,7 @@
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
-Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
@@ -191,6 +191,10 @@ For how this approach compares with other memory designs, see the [LLM memory co
 ### What is the Mem0 paper?
 
 It is 'Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory' by Chhikara, Khant, Aryan, Singh and Yadav, posted to arXiv (2504.19413) on 28 April 2025. It describes Mem0's extract-then-update memory pipeline and a graph variant, Mem0g, and evaluates both on the LoCoMo benchmark.
+
+### How do I cite the Mem0 paper?
+
+Cite it as: Chhikara, P., Khant, D., Aryan, S., Singh, T. and Yadav, D. (2025). Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory. arXiv:2504.19413. Its arXiv page lists one version (v1, 28 April 2025) and no journal, so cite it as a preprint, and say the results are the authors' own.
 
 ### Was the Mem0 paper peer reviewed?
 

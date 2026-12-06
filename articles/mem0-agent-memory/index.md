@@ -1,8 +1,8 @@
 # What Is Mem0? How the Mem0 Memory Layer Works
 
-> What Mem0 is in 2026: how it extracts and stores memories, open source vs Platform, graph memory, setup, delete, and the new Free + bring-your-own-key pricing (Oct 26).
+> What is Mem0? How it extracts and stores agent memories, open source vs Platform, graph memory, setup, delete, and its pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Mem0** ("mem-zero") is an open-source memory layer for AI agents (Apache 2.0 library, as of 6 December 2026). It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.

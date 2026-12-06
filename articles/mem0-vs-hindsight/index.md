@@ -2,7 +2,7 @@
 
 > Mem0 vs Hindsight compared (Dec 2026): how each stores and retrieves memory, open-source vs hosted features, benchmarks and token cost, pricing, and which fits.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Short answer (6 December 2026): pick Hindsight for long histories and for a full feature set you can self-host for free. Pick Mem0 for the smallest prompt per call, the cheapest writes and hosted SOC 2 / HIPAA.** Mem0's own comparison page shows Hindsight ahead on the two BEAM long-history tests, and Mem0 returning 3.6 to 6.5 times fewer tokens per retrieval. Every score is vendor-run.
@@ -199,4 +199,8 @@ Honcho is AGPL-3.0 with 8,402 GitHub stars (6 December 2026, 18:28 UTC). It is b
 ### Where does claude-mem fit next to Mem0 and Hindsight?
 
 claude-mem is a memory plugin for coding agents, mainly Claude Code, not a general memory server. It records each session through lifecycle hooks, compresses it with an LLM and stores it in local SQLite with a Chroma index. Mem0 is a per-user fact store. Hindsight is a memory server with recall and reflect, and it covers Claude Code too, through its Coding Agents package. Our claude-mem guide has its install steps and costs.
+
+### Which works better in Chinese or other languages, Mem0 or Hindsight?
+
+We did not test Mem0's language support, so this page cannot say which is better in Chinese. What we can check is Hindsight's side: its self-hosted defaults are English-only (embedding model BAAI/bge-small-en-v1.5, English reranker). Its docs recommend BAAI/bge-m3 and BAAI/bge-reranker-v2-m3 for other languages. Its full-text search handles Chinese on Hindsight Memlake, the Enterprise storage engine (Hindsight facts, checked 6 December 2026).
 
