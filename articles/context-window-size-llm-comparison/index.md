@@ -1,6 +1,6 @@
 # LLM Context Window Comparison: Largest Models (2026)
 
-> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of October 2026, with long-context pricing.
+> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 6 December 2026, with long-context pricing.
 
 Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-06 · aiagentmemory.org
 
@@ -20,14 +20,15 @@ Two cautions apply to any context window ranking:
 
 ## Context window comparison table: hosted APIs
 
-Every number below comes from the provider's own documentation, checked on October 8, 2026.
+The OpenAI, Anthropic and Google rows were checked on 6 December 2026 against each provider's model page (context window and max output). The DeepSeek and xAI rows were not re-read that day; they are as checked on October 8, 2026.
 
 | Provider | Model (API ID) | Context window | Max output | Source |
 |---|---|---|---|---|
-| OpenAI | GPT-6 Astra (`gpt-6-astra`) | 1,050,000 | 128,000 | [OpenAI models](https://developers.openai.com/api/docs/models) |
-| OpenAI | GPT-6.1 Sol (`gpt-6.1-sol`) | 1,050,000 (922,000 max input) | 128,000 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.1-sol) |
+| OpenAI | GPT-6.2 Astra (`gpt-6.2-astra`) | 1,050,000 | 128,000 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-astra) |
+| OpenAI | GPT-6.1 Terra (`gpt-6.1-terra`) | 1,050,000 | 128,000 | [OpenAI models](https://developers.openai.com/api/docs/models) |
+| OpenAI | GPT-6.2 Sol (`gpt-6.2-sol`) | 1,050,000 (922,000 max input) | 128,000 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol) |
 | OpenAI | GPT-6 Luna (`gpt-6-luna`) | 1,050,000 | 128,000 | OpenAI models |
-| Anthropic | Claude Fable 5.1 (`claude-fable-5-1`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
+| Anthropic | Claude Fable 5.2 (`claude-fable-5-2`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
 | Anthropic | Claude Opus 5.5 (`claude-opus-5-5`) | 1M | 128K | Anthropic models |
 | Anthropic | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 1M | 128K | Anthropic models |
 | Anthropic | Claude Haiku 5.5 (`claude-haiku-5-5`) | 1M | 128K | Anthropic models |
@@ -39,12 +40,12 @@ Every number below comes from the provider's own documentation, checked on Octob
 | xAI | `grok-4.3` | 1M | not checked | [xAI models](https://docs.x.ai/docs/models) |
 | xAI | `grok-4.7` | 500K | not checked | xAI models |
 
-*As of October 2026. Model lineups change every few months; confirm on the provider page before you depend on a number.*
+*OpenAI, Anthropic and Google rows: checked 6 December 2026. DeepSeek and xAI rows: as of October 2026. Model lineups change every few months; confirm on the provider page before you depend on a number.*
 
 A few things stand out:
 
 - **1M is the new default.** Anthropic says 1M is the standard window on all its current models, with no beta header needed. Older Claude models, such as Claude Sonnet 4.5, stay at 200K.
-- **OpenAI's window includes output.** GPT-6.1 Sol's 1.05M window allows up to 922,000 input tokens, leaving room for its 128,000-token output.
+- **OpenAI's window includes output.** GPT-6.2 Sol's 1.05M window allows up to 922,000 input tokens, leaving room for its 128,000-token output.
 - **DeepSeek allows the longest output** in this list, at up to 384K tokens.
 - **xAI's newest model has a smaller window.** grok-4.7 lists 500K, half of the older grok-4.3.
 
@@ -75,8 +76,8 @@ Some providers charge a higher rate once a prompt passes a size threshold. This 
 
 | Provider and model | Standard price (input / output per 1M tokens) | Long-context rule |
 |---|---|---|
-| OpenAI GPT-6.1 Sol | $2 / $10 | Over 272K input tokens: 2x input and cache rates, 1.5x output, for the whole request |
-| OpenAI GPT-6 Astra | $10 / $50 | Same 272K rule |
+| OpenAI GPT-6.2 Sol | $2 / $10 | Over 272K input tokens: 2x input and cache rates, 1.5x output, for the whole request |
+| OpenAI GPT-6.2 Astra | $8 / $40 | Same 272K rule (both checked 6 Dec) |
 | Google Gemini 3.1 Pro (preview; Google model page re-read 4 December 2026) | $2 / $12 | Over 200K tokens: $4 / $18 |
 | Google Gemini 3.8 Flash | $0.75 / $3.75 (through Dec 31, 2026) | No separate long-context tier listed |
 | Anthropic Claude Opus 5.5 | $4 / $20 | Standard pricing across the 1M window |
@@ -84,9 +85,9 @@ Some providers charge a higher rate once a prompt passes a size threshold. This 
 | xAI grok-4.3 | $1.25 / $2.50 | At or above 200K tokens: $2.50 / $5.00 |
 | DeepSeek deepseek-v4-pro | $0.66 / $1.98 (off-peak, cache miss) | No length tier; peak hours cost double |
 
-*As of October 2026. Sources: [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows), [xAI](https://docs.x.ai/docs/models), [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/).*
+*Prices: the OpenAI rows were checked on 6 December 2026; the other rows are as of October 2026. Sources: [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows), [xAI](https://docs.x.ai/docs/models), [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/).*
 
-A worked example: a single 500K-token prompt to GPT-6.1 Sol crosses the 272K line, so input costs $4 per million instead of $2. That's $2.00 of input for one call. An agent that resends that context on 20 turns spends $40 on input alone, before output. Prompt caching cuts this a lot, but cached tokens still fill the window.
+A worked example: a single 500K-token prompt to GPT-6.2 Sol crosses the 272K line, so input costs $4 per million instead of $2. That's $2.00 of input for one call. An agent that resends that context on 20 turns spends $40 on input alone, before output. Prompt caching cuts this a lot, but cached tokens still fill the window.
 
 ## Bigger isn't always better: advertised vs effective context
 
