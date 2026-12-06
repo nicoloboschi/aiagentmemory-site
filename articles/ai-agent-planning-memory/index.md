@@ -2,7 +2,7 @@
 
 > How AI agents remember plans: to-do lists in working memory, plans stored as episodes, and plan reuse through workflow memory and plan caching, with code.
 
-Source: https://aiagentmemory.org/articles/ai-agent-planning-memory/ · Updated 2026-10-12 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-planning-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **AI agent planning memory** is the memory an agent uses to make, follow and reuse plans. It has three parts: the **active plan** kept in working memory (usually a to-do list), **past plans and outcomes** stored as episodes, and **reusable plan templates** extracted from earlier runs. The first keeps long tasks on track; the others make the next plan cheaper.
@@ -88,7 +88,7 @@ The third part is reuse. If an agent has solved a kind of task before, it should
 | [Agentic Plan Caching](https://arxiv.org/abs/2506.14852) (Zhang et al., 2025) | Plan templates extracted from completed runs | Keyword extraction matches new requests; a small model adapts the template | 50.31% lower cost and 27.28% lower latency on average, with performance maintained |
 | Voyager skill library (Wang et al., 2023) | Working code for each solved subtask | Embedding similarity | Reused skills to solve new tasks in a new Minecraft world |
 
-Plan caching targets cost. The APC authors note that normal LLM caches don't fit agents well, because agent outputs depend on external data and context, so they cache the *plan* rather than the answer. Workflow memory targets quality: the agent follows a routine that already worked.
+Plan caching targets cost. The APC authors note that normal LLM caches don't fit agents well, because agent outputs depend on external data and context, so they cache the *plan* rather than the answer. Workflow memory targets quality: the agent follows a routine that already worked. The full WebArena and Mind2Web tables, limits and build steps for [agent workflow memory](/articles/agent-workflow-memory/) are on their own page.
 
 Once a plan template is reused across many tasks, it's effectively procedural memory. That means it needs the same care as a system prompt: versioning, review and removal when it goes stale. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
 

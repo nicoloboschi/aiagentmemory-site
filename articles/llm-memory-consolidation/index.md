@@ -1,11 +1,11 @@
-# Memory Consolidation in AI Agents (2026): Methods, Python Loop, Results
+# Memory Consolidation in AI Agents: Methods Compared (2026)
 
-> Memory consolidation in AI agents merges duplicate memories, fixes conflicts and writes summaries, usually in the background. REM (arXiv 2610.27377) resolved 27.6% of coding tasks vs 24.9%, at 17% lower cost.
+> Memory consolidation merges duplicate agent memories and fixes conflicts. Compares reflection, sleep-time and invalidation methods, with dated numbers from each paper or vendor.
 
 Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session.
+**Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. The main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
 
 The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. The numbers in the dated tables were re-read on 6 December 2026, from each paper's abstract or the vendor page named in the row.
 
@@ -101,12 +101,13 @@ Hindsight v1.2.2 (19 November 2026) added an experimental **Observation Tree**: 
 | Claude dreams | input store never modified; output goes to a new store; research preview | [Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams) |
 | LangMem | extraction prompt says "Consolidate and compress redundant memories"; `enable_deletes=False` in `create_memory_manager` (the `MemoryStoreManager` class defaults to True) | [LangMem source](https://github.com/langchain-ai/langmem/blob/main/src/langmem/knowledge/extraction.py) |
 
-## New consolidation research (October 2026)
+## New consolidation research (October and November 2026)
 
-Four arXiv papers from October 2026 test consolidation directly. The numbers below are the authors' own, from their abstracts. None were reproduced here, and they use different setups, so don't compare them with each other or with product scores.
+Five arXiv papers from October and November 2026 test consolidation directly. The numbers below are the authors' own, from their abstracts. None were reproduced here, and they use different setups, so don't compare them with each other or with product scores.
 
 | Paper | What it consolidates | How | Reported result |
 |---|---|---|---|
+| [ARISE](https://arxiv.org/abs/2611.23588) (Zhang et al., 2026-11-17) | Corrections from an agent's own failures on enterprise workflows | Keeps each correction as a retrievable micro memory, consolidates them into macro rules, and accepts a rule only if held-out accuracy rises | 10.9 percentage points over the baseline on SOP-Bench and 5.8 on tau2-bench, with Claude Opus 4.6 as teacher; 14 domains, 5 models |
 | [PreCoMem](https://arxiv.org/abs/2610.29467) (Zhong et al., 2026-10-21) | User beliefs in long dialogues | A "surprisal" score sends each turn to one of three updates: MAINTAIN (reinforce), PROFILE (hold as a low-confidence guess), CORRECT (softly decay a contradicted fact) | "Consistent state-of-the-art accuracy" on LoCoMo, LongMemEval-S and PersonaMem-v2; adapts to real change without over-reacting to noise |
 | [Curation and Consolidation](https://arxiv.org/abs/2610.39790) (Gupta et al., 2026-10-29) | Episodic plus structured relational memories | Hybrid store with a consolidation step built to stay efficient | 90.2% on LoCoMo, 85.5% on LongMemEval-S; the two memory types help each other |
 | [REM](https://arxiv.org/abs/2610.27377) (Chen et al., 2026-10-19) | Coding-agent runs | Each finished trajectory becomes a phase-structured document two orders of magnitude smaller (the abstract's words); the detailed record is shown once, then evicted | 27.6% vs 24.9% resolved on SWE-ContextBench Lite at 17% lower cost; the same experience as a plain summary or raw trajectory did not help |
@@ -252,7 +253,7 @@ Consolidation merges many records into fewer, better memories; forgetting lowers
 
 ### Does memory consolidation actually improve agents?
 
-Often, but test it. REM (arXiv 2610.27377) reports 27.6% vs 24.9% resolved coding tasks at 17% lower cost when runs are consolidated into small structured documents. A controlled study of driving agents (arXiv 2610.27714) found a consolidated rulebook's lead disappeared on fresh data and was matched by a 15-token caution instruction. Compare against no memory and a short fixed prompt.
+Often, but test it. REM (arXiv 2610.27377) reports 27.6% vs 24.9% resolved coding tasks at 17% lower cost when runs are consolidated into small structured documents. A controlled study of driving agents (arXiv 2610.27714) found a consolidated rulebook's lead disappeared on fresh data and was matched by a 15-token caution instruction. ARISE (arXiv 2611.23588, November 2026) builds the same test into the loop: a consolidated rule is kept only if accuracy on held-out cases rises. Compare against no memory and a short fixed prompt.
 
 ### What are the self-reflection patterns for autonomous agents?
 

@@ -78,9 +78,11 @@ The same post checks the other side too. In a Pokémon game run, Claude Sonnet 3
 
 Two findings matter for anyone designing writable procedural memory. First, Anthropic found it works best to tell Claude what memory is for, not how to use it: a fixed rule to "record only failures" cost Opus 5 and Opus 4.7 much of the gain memory gave them. Second, steering helped weaker models most: prompting Sonnet 4.6 to read its memory files before answering and to test its theories nearly doubled its score, while Sonnet 5 read its memory unprompted 9 times out of 10. Anthropic's offline "dreaming" pass, which checks such rules against the original transcripts and rewrites the wrong ones, is covered in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
-## Does a learned procedure beat no memory? A December 2026 test
+## Does a learned procedure beat no memory? Two late-2026 tests
 
 MOV-Evol ([arXiv 2612.01258](https://arxiv.org/abs/2612.01258), single author, submitted 1 Dec 2026) stores procedures the agent writes from its own runs, then checks how often each one helps or hurts later. On 134 unseen ALFWorld household games, its authors report 130 solved with GLM-5.3 and 123 with Qwen3.8. With Qwen3.8 and no memory, the same model solved 101. The authors say half of that 22-game gap comes from two-object tasks. They also say that only the comparison with no memory passes their significance threshold after correction, and that their memory-removal and fixed-role ablations are inconclusive. So the honest reading: a learned procedure helped in this test, and the parts that made it work are not yet pinned down.
+
+ARISE ([arXiv 2611.23588](https://arxiv.org/abs/2611.23588), Zhang et al., 17 November 2026) runs the same loop on enterprise workflows. It keeps each correction, attributed to a failure by the deployed model or a teacher model, as a retrievable micro memory, consolidates them into macro rules, and accepts a rule update only if held-out accuracy rises. Across 14 domains from SOP-Bench and tau2-bench with 5 models, the authors report 10.9 points over baseline on SOP-Bench with the Claude Opus 4.6 teacher, and 10.0 points on SOP-Bench when the deployed model judges its own failures. Those are their figures, and model weights, tools and workflow logic stay unchanged.
 
 ## How shipped tools store procedures
 
@@ -91,6 +93,7 @@ Each row comes from the vendor's own docs, opened 5 December 2026 (Hindsight's r
 | [Claude Code skills](https://code.claude.com/docs/en/skills) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always; the full file when the task matches the description, or when the user types `/<name>` |
 | [Codex skills](https://developers.openai.com/codex/skills) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window; the full file when Codex uses the skill |
 | [Hindsight mental models](https://github.com/hindsightai/hindsight) | Stored in the memory bank | Hindsight, in the background, from retained memories | Read as a database lookup, with no retrieval or LLM call at read time |
+| [Azure AI Foundry memory stores](/articles/azure-ai-foundry-long-term-memory/) (preview; the API needs the `MemoryStores=V1Preview` flag) | A memory item with kind `procedural`: "a procedure extracted from conversations", per the API reference | The create-item call takes `content` and `kind`; the reference does not say when a procedure is extracted | Not stated in the create-item reference (Azure API reference read 6 December 2026) |
 | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 6 December 2026) | The agent's system prompt, kept in the store | The agent, or the developer; the docs say it is "more common for agents to modify their own prompts" | Read as the current prompt on each run |
 | [Claude Code memory](https://code.claude.com/docs/en/memory) (read 6 December 2026) | CLAUDE.md files you write, plus auto memory, where Claude saves what it learns | You write CLAUDE.md; Claude writes auto memory | CLAUDE.md is read "at the start of every session" |
 
@@ -164,7 +167,7 @@ Because procedural memory runs on every future task, treat updates like code cha
 
 1. **Version every change.** Keep prompts and skills in git or a store with history, so you can diff and roll back.
 2. **Separate proposal from approval.** Let the agent propose prompt or skill edits; have a person or an evaluation gate approve them.
-3. **Evaluate before shipping.** Run the new prompt on a fixed test set and compare it with the old one.
+3. **Evaluate before shipping.** Run the new prompt on a fixed test set and compare it with the old one. ARISE builds this gate into the loop: a learned rule is kept only if held-out accuracy rises (arXiv 2611.23588).
 4. **Scope updates.** A rule learned from one user's feedback shouldn't silently change the agent for everyone.
 5. **Watch for poisoning.** An attacker who can get text into the agent's learned instructions controls future behavior. Don't let untrusted content write procedural memory directly.
 6. **Deprecate stale procedures.** Memp's results suggest removing outdated entries matters as much as adding new ones.
@@ -181,6 +184,10 @@ Procedural memory is the agent's knowledge of how to do things. In the CoALA fra
 ### How do LLM agents learn procedural memory?
 
 Mostly by editing text, not weights. Agents rewrite their own instructions from feedback (LangMem's prompt optimizer), save working code as reusable skills (Voyager), or distill past trajectories into reusable workflows (Agent Workflow Memory, Memp). Anthropic's November 2026 tests show frontier Claude models doing this on their own: given a memory folder and the correct answer after each task, Opus 5 and later wrote validated rules with the evidence for each. Fine-tuning the model is the costly alternative.
+
+### Can an agent learn new procedures from feedback without retraining?
+
+Yes, in the tests published so far, by writing text rules rather than changing weights. ARISE (Zhang et al., arXiv 2611.23588, 17 November 2026) keeps corrections from failed enterprise tasks, consolidates them into rules, and accepts a rule only if held-out accuracy rises. Its authors report 10.9 points over baseline on SOP-Bench with Claude Opus 4.6 as teacher; these are their own numbers, abstract read 6 December 2026.
 
 ### Who defined procedural memory for AI agents?
 

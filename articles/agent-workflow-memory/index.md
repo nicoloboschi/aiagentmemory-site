@@ -1,6 +1,6 @@
 # Agent Workflow Memory (AWM): What It Is and Results (2026)
 
-> Agent workflow memory is an LLM agent reusing routines from its past runs. The AWM paper reports 35.5% vs 23.5% on WebArena with GPT-4 (authors' numbers), plus how it works, limits and code.
+> Agent workflow memory: an LLM agent reuses routines from past runs. AWM paper: 35.5% vs 23.5% on WebArena with GPT-4 (authors' numbers), with limits and code.
 
 Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
