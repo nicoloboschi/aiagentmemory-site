@@ -62,7 +62,7 @@ Three memory tools document a Grok Bot integration. All three work around the sa
 | Shared memory across Bots | Yes, shared bank and Bot-to-Bot handoffs | Same account, scoping not documented | One local store, tagged by Bot |
 | Reads other tools' memory | Yes: Claude Code, ChatGPT, Hermes, OpenClaw banks (read only) | Not documented | Same worker as its other installs, if you run them |
 | Where data lives | Hindsight Cloud, or self-hosted (needs public HTTPS MCP with OAuth 2.1) | Supermemory cloud | Your machine (`127.0.0.1`), or a remote worker |
-| Open source | Yes, MIT (65,229 GitHub stars, 6 Dec 2026, 18:27 UTC) | Server source not public | Yes (121,898 GitHub stars, 6 Dec 2026) |
+| Open source | Yes, MIT (65,229 GitHub stars, 6 Dec 2026, 19:11 UTC) | Server source not public | Yes (121,990 GitHub stars, 6 Dec 2026, 19:11 UTC) |
 
 Sources: [Hindsight Grok Bot docs](https://hindsight.ai/oss/sdks/integrations/grok-bot) and [launch post](https://hindsight.vectorize.io/blog/2026/10/09/grok-bot-agent-memory) (October 9, 2026); [Supermemory Grok Bot docs](https://supermemory.ai/docs/integrations/grok-bot); [claude-mem Grok Bot docs](https://docs.claude-mem.ai/grok-bot). Star counts from the GitHub API. We found no Grok Bot plugin from Mem0.
 
@@ -119,6 +119,14 @@ We found none. The xAI pages we read on 6 December 2026 (Bots, overview, and com
 ### Can I copy a Grok Bot's memory to a new Bot?
 
 No. On iPhone, duplicating a Bot copies its profile, settings, enabled skills, routines and avatar, but not its conversation history, learned memory or attachments. xAI's Bots page states this for iPhone only (re-read 6 December 2026). To carry facts over, save them in a shared place: a file in the shared computer's workspace, or a plugin's shared bank.
+
+### How do I rebuild a Grok Bot and keep only the important memory?
+
+Duplicating on iPhone carries no learned memory, so move the facts yourself. Ask the old Bot to write its rules and the facts you need to a file on the shared computer, then ask the new Bot to read that file and remember what matters. Ask the Bot to forget anything out of date, with xAI's wording, 'Forget that...'. xAI's docs don't say how memory affects token use, so a shorter memory is the only lever the docs give you.
+
+### Does Grok Bot remember what it did in the past?
+
+Yes, in a dated log. xAI's Bots page says a Bot keeps 'a dated log of what it has worked on with you' as part of its memory (read 6 December 2026). The page gives no limit on how far back that log goes, and it describes no way to export it.
 
 ### Do Grok Bots share memory with each other?
 

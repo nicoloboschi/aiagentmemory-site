@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 20
 
 **AI coding agent memory** is how tools like Claude Code, Codex, Cursor and GitHub Copilot carry project knowledge from one session to the next. The main mechanism is a plain **instruction file** (CLAUDE.md, AGENTS.md or Cursor rules) loaded into every session. Some agents add **automatic memory** that saves lessons as they work. For more, teams add an external memory server. For Claude Code specifically, see [Claude Code memory](/articles/claude-code-memory/). For how popular each agent is (GitHub stars, npm and PyPI downloads), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/).
 
-Every session starts with an empty context window, so anything the agent should know about your build, conventions or past mistakes has to be written down somewhere and loaded back. This page compares how the major coding agents do it, from their official docs. The Claude Code, Codex and GitHub Copilot rows were re-read on 5 and 6 December 2026, and the Cline row on 6 December. The Cursor rules page now redirects to another host, so the Cursor row comes from earlier reads.
+Every session starts with an empty context window, so anything the agent should know about your build, conventions or past mistakes has to be written down somewhere and loaded back. This page compares how the major coding agents do it, from their official docs. The Claude Code, Codex and GitHub Copilot rows were re-read on 5 and 6 December 2026, the Cline and Gemini CLI rows on 6 December, and the Claude Code memory docs were opened again on 6 December for the 200-line and 25 KB limits. The Cursor rules page now redirects to another host, so the Cursor row comes from earlier reads.
 
 Kiro has its own memory too: see [Kiro memory](/articles/kiro-memory/) for its folders, access levels and sync.
 
@@ -33,9 +33,10 @@ Instructions belong in version control. Learnings are often machine-local and ge
 | **Cursor** | `.cursor/rules/*.mdc`, `AGENTS.md`, user and team rules | Memories removed in 2.1.x | n/a | Rule modes control loading |
 | **GitHub Copilot** | `AGENTS.md` and repo instructions | Copilot Memory (repo facts and user preferences), GA since 28 Oct 2026, in the Copilot app, CLI, VS Code, cloud agent, code review, autofix, Mobile, Slack and Teams | On for paid individual plans; admin policy for orgs; VS Code setting off by default | Expires 90 days after creation or last upvote (admins: 7 to 180 days for repo facts) |
 | **Cline** | `.clinerules/*.md`, global custom instructions | Memory Bank: six markdown files the agent maintains in `memory-bank/` | Off until you add the instructions | All files re-read at the start of every task |
+| **Gemini CLI** | `GEMINI.md` in `~/.gemini/`, in the project and its parent folders, and when a tool opens a folder; `AGENTS.md` too if you add it to `context.fileName` | Auto Memory (experimental): mines past sessions and proposes memory edits or skills that you approve in `/memory inbox` | Opt-in, after enabling it in settings | Not stated in the docs read (Gemini CLI docs, read 6 December 2026). The docs banner says Gemini CLI was replaced by Antigravity CLI for unpaid and Google One users on 18 June 2026 |
 
 Claude Code and Cursor differ in who writes the memory: Claude Code adds notes the agent writes itself, while Cursor's documented memory is the rules you write. The full
-side-by-side is in [Claude Code vs Cursor](/articles/claude-code-vs-cursor/).
+side-by-side is in [Claude Code vs Cursor](/articles/claude-code-vs-cursor/). Gemini CLI's own memory is on [Gemini CLI memory](/articles/gemini-cli-memory/).
 
 ### Claude Code: CLAUDE.md and auto memory
 
@@ -144,7 +145,7 @@ A one-time import is fine when you switch tools for good. If a team keeps using 
 Built-in memory is per machine and per tool. Teams that want lessons shared across developers, agents and months of history add an external store, usually over MCP:
 
 - **Session archives.** MemPalace mines Claude Code, Codex and Cursor transcripts into a local verbatim index with auto-save hooks; see [MemPalace](/articles/mempalace-ai-memory-system/).
-- **Hook-based session capture.** claude-mem hooks into the agent's session lifecycle, compresses tool use into observations with an LLM, and stores them in local SQLite with a Chroma index. At 121,989 GitHub stars on 6 December 2026 (GitHub API) it is the most starred of these add-ons, and it installs for OpenCode, Codex via T3 Code and several other harnesses as well as Claude Code; see [claude-mem install and cost](/articles/claude-mem/). ECC (Everything Claude Code) saves session summaries through hooks and can learn per-project "instincts" from tool calls, with a Markdown Memory Vault shared by Claude Code, Codex and Hermes; see [ECC memory](/articles/everything-claude-code-memory/).
+- **Hook-based session capture.** claude-mem hooks into the agent's session lifecycle, compresses tool use into observations with an LLM, and stores them in local SQLite with a Chroma index. At 121,990 GitHub stars on 6 December 2026 (GitHub API, 19:11 UTC) it is the most starred of these add-ons, and it installs for OpenCode, Codex via T3 Code and several other harnesses as well as Claude Code; see [claude-mem install and cost](/articles/claude-mem/). ECC (Everything Claude Code) saves session summaries through hooks and can learn per-project "instincts" from tool calls, with a Markdown Memory Vault shared by Claude Code, Codex and Hermes; see [ECC memory](/articles/everything-claude-code-memory/).
 - **Code knowledge graphs.** Graphify parses the repo with tree-sitter into a graph the agent queries instead of grepping. It remembers the code's structure, not past sessions; see [Graphify](/articles/graphify-memory/). CodeGraph does the same for code only, as one MCP tool with live sync; its own benchmark reports 88% fewer tool calls but more context left in the window; see [CodeGraph](/articles/codegraph-memory/).
 - **Markdown knowledge bases.** Basic Memory keeps notes as Markdown with an SQLite index and exposes them as MCP tools. Operator Memory goes further and argues curated Markdown should replace the memory server outright; that trade-off is laid out in [agent memory vs documentation](/articles/agent-memory-vs-documentation/).
 - **Extraction-based memory servers.** Mem0, Zep and [Hindsight](https://github.com/vectorize-io/hindsight) store extracted facts. Hindsight ships a coding-agents package (`@vectorize-io/hindsight-coding-agents`) for per-repo project memory and integrations for Claude Code, Codex, Cursor and others.
@@ -156,6 +157,16 @@ Of the extraction-based servers, Hindsight has the most coding-agent coverage. O
 - **Runs on your models.** The MIT server includes every feature and works with 25+ LLM providers, local Ollama included, or an existing Claude Code or Codex subscription instead of an API key.
 
 Coding Agents 0.9.0 (30 November 2026) brings memory back after a compaction in Claude Code, Codex, Cursor and six other agents; the docs list the compactions each one reports (Hindsight Coding Agents docs, read 5 December 2026).
+
+Vectorize also ran a coding test of its own, AMB's sdebench: 61 real repository tasks, three runs each, with and without memory (Vectorize-run; AMB is Vectorize's own benchmark, so it is not independent). A correction is one round trip: you stop the agent, explain a project decision it guessed wrong, and it redoes the work.
+
+| Agent | Corrections per task, no memory → with Hindsight | Cost per task (USD), no memory → with Hindsight |
+|---|---|---|
+| Claude Code | 0.85 → 0.36 | $0.445 → $0.338 |
+| Codex CLI | 1.34 → 0.47 | $0.577 → $0.276 |
+| opencode | 1.20 → 0.80 | $0.634 → $0.553 |
+
+Mean of three runs, from [Hindsight's coding agents page](https://hindsight.ai/oss/sdks/integrations/coding-agents), read 6 December 2026. The limit is in the same test: accuracy did not move. Every run solved 60 or 61 of the 61 tasks with or without memory, so these are tasks a good agent already does. What memory changed is the rework and the cost.
 
 The limit: it returns more context per retrieval than Mem0 by default, so set a lower `max_tokens` to keep each session's prompt small.
 
@@ -205,7 +216,7 @@ Yes. In MemHarmBench (Wang et al., November 2026), a rule planted through a docu
 
 ### What is the best memory for an AI coding agent?
 
-No single best. Rules every session needs belong in AGENTS.md or CLAUDE.md, which the agents read. For history shared by several agents and people, a memory server fits: Hindsight's one Coding Agents package covers 22 command-line agents with one bank per repo, and it restores memory after a compaction in Claude Code, Codex and Cursor (Coding Agents 0.9.0, 30 November 2026, Vectorize-run).
+No single best. Rules every session needs belong in AGENTS.md or CLAUDE.md, which the agents read. For history shared by several agents and people, a memory server fits: Hindsight's one Coding Agents package covers 22 command-line agents with one bank per repo, and it restores memory after a compaction in Claude Code, Codex and Cursor (Coding Agents 0.9.0, 30 November 2026, Vectorize-run). Its own coding test (AMB sdebench, 61 tasks, Vectorize-run) cut the corrections a person made per task, from 0.85 to 0.36 in Claude Code, but every agent solved 60 or 61 of the 61 tasks with or without memory, so memory did not change how many tasks were solved.
 
 ### Does Cursor still have Memories?
 

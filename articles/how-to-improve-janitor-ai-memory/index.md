@@ -2,12 +2,12 @@
 
 > Janitor AI memory is a fixed window of about 8K to 9K tokens on free JLLM, and the oldest messages drop first. A new chat starts empty, so it does not remember other chats. Covers permanent vs temporary tokens, Chat Memory and the August 2026 changes.
 
-Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
 
-The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read on 5 December 2026: the token and memory guides are unchanged, and the changelog through 4 December has no change to JLLM's context or Chat Memory. The changelog was read again on 6 December 2026; its newest entry is 4 December, so nothing newer has changed.
+The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read on 6 December 2026: the help center's tokens article (updated 8 November 2026) still gives 8,000 to 9,000 tokens and "under 1,500" permanent tokens, and the changelog's newest entry is 4 December, so it has no change to JLLM's context or Chat Memory.
 
 ## What is Janitor LLM memory?
 
@@ -104,6 +104,7 @@ If you build your own roleplay bot instead, [Hindsight](https://github.com/vecto
 
 - It keeps **observations**: beliefs built from many facts, each with the quotes it came from and a count of how many facts back it. When the story changes, they are refined, not overwritten.
 - It runs fully local, with Ollama, LM Studio or llama.cpp as the model.
+- Long histories are where its numbers lead: on BEAM at 10M tokens it scores 64.1, against 48.6 for Mem0 Platform. Both figures are from Mem0's own comparison page, and both are vendor-run. No roleplay benchmark exists for either.
 
 Its limits:
 
@@ -151,6 +152,14 @@ Yes. In the chat's memory panel you can generate a summary into Chat Memory, or 
 ### Is there a thinking meter on the Janitor+ text box?
 
 We found none. Janitor's help center and changelog, both read on 6 December 2026, mention no thinking meter. The only thinking control in the changelog is a 'Show Thinking' toggle, added 23 January 2026 in Generation Settings, that shows or hides the model's thinking process. It is on by default. The changelog does not say whether it is limited to Janitor+.
+
+### Can I carry a summary into a new Janitor AI chat so the bot keeps the plot?
+
+Yes, by hand. A new chat starts with an empty Chat Memory box, so summarize the old chat first, with the summarize option in its memory panel or an out-of-character recap. Then paste the summary into the new chat's Chat Memory box. Keep it to short bullets on the current plot, because every permanent token is sent with each message.
+
+### Does Janitor AI have a memory cataloguer or summarizer?
+
+Its built-in summarizer is the summarize option in each chat's memory panel. We found no feature called a memory cataloguer in Janitor's help center or changelog, both read on 6 December 2026. Third-party prompts or scripts that do that job were not checked.
 
 ### When should I start a new Janitor AI chat?
 
