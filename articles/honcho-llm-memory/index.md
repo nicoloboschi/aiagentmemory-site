@@ -181,7 +181,7 @@ Ingest suggestions for merging accounts that are one person, and bot detection i
 
 ## Honcho pricing
 
-From the [honcho.dev home page](https://honcho.dev/), checked 5 December 2026. Its `/pricing` address still returns 404, so the table follows the home page's own price list:
+From the [honcho.dev home page](https://honcho.dev/), checked 6 December 2026 (same prices as 5 December). Its `/pricing` address still returns 404, so the table follows the home page's own price list:
 
 | Item | Price |
 |---|---|
@@ -196,18 +196,18 @@ The cost side is where Honcho is cheap. Hindsight Cloud's list price for retain 
 
 ## Honcho benchmark results
 
-Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (checked 5 December 2026), with configurations in the `plastic-labs/honcho-benchmarks` repo. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
+Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (checked 6 December 2026), with configurations in the `plastic-labs/honcho-benchmarks` repo. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
 
 | Benchmark | Honcho (Honcho's run) | Claude Haiku 4.5 with full context | Hindsight (Hindsight's run) |
 |---|---|---|---|
 | LongMemEval-S | 90.4 | 62.6 | 94.6 |
 | LoCoMo | 89.9 | 75.6 | 92 |
-| BEAM 100K | 63.0 (reported 0.630) | 53.3 | 75 |
+| BEAM 100K | 63.0 (reported 0.630) | 52.9 (the evals page's detail card; its summary table shows 0.533) | 75 |
 | BEAM 500K | 64.6 (reported 0.646) | not reported | 71.1 |
 | BEAM 1M | 61.8 (reported 0.618) | not reported | 73.9 |
 | BEAM 10M | 40.9 (reported 0.409) | not reported | 64.1 |
 
-Both columns are **self-reported** by the two vendors. Both grade answers with an LLM judge, but the models and setups differ, so this is not a head-to-head test. Honcho's own page says LoCoMo is "not well suited to test memory systems today" and that LongMemEval is "no longer well suited" for the same reason. Hindsight's numbers come from its [benchmark site](https://benchmarks.hindsight.vectorize.io/). Our [LLM memory comparison](/articles/llm-memory-comparison/) lists claims side by side, and [LLM memory evaluation](/articles/llm-memory-evaluation/) explains the benchmarks.
+Honcho's evals page (read 6 December 2026) also reports 92.6% on LongMemEval S with Gemini 3 Pro, a setup that is not in the table above. Both columns are **self-reported** by the two vendors. Both grade answers with an LLM judge, but the models and setups differ, so this is not a head-to-head test. Honcho's own page says LoCoMo is "not well suited to test memory systems today" and that LongMemEval is "no longer well suited" for the same reason. Hindsight's numbers come from its [benchmark site](https://benchmarks.hindsight.vectorize.io/). Our [LLM memory comparison](/articles/llm-memory-comparison/) lists claims side by side, and [LLM memory evaluation](/articles/llm-memory-evaluation/) explains the benchmarks.
 
 ### An independent-ish run: DolphinBench
 
@@ -271,7 +271,7 @@ Honcho 3.5.0 (30 October 2026) makes explicit conclusions cite the messages they
 
 ### What does Honcho cost?
 
-On the managed service (honcho.dev home page, checked 5 December 2026): $2.00 per 1M tokens ingested, which covers storage and reasoning; context() reads are free and unlimited; dreaming is included. Chat questions cost $0.001 (minimal), $0.01 (low), $0.05 (medium), $0.10 (high) or $0.50 (max) per query. New accounts get $5 of free credits, plus $5 a month when a card is added. Self-hosting is free apart from your own LLM and database costs.
+On the managed service (honcho.dev home page, checked 6 December 2026): $2.00 per 1M tokens ingested, which covers storage and reasoning; context() reads are free and unlimited; dreaming is included. Chat questions cost $0.001 (minimal), $0.01 (low), $0.05 (medium), $0.10 (high) or $0.50 (max) per query. New accounts get $5 of free credits, plus $5 a month when a card is added. Self-hosting is free apart from your own LLM and database costs.
 
 ### Which LLM does Honcho use, and can I change it?
 
@@ -288,6 +288,10 @@ Yes. Honcho is built into Hermes Agent as a memory provider. Run hermes memory s
 ### Can Honcho give an AI agent long-term memory?
 
 Yes. Honcho treats agents and humans as peers, so an agent can have its own peer and a memory of its own. You write each chat turn to a session, Honcho builds conclusions about each peer in the background, and the agent reads them back with peer.chat(), peer.search(), peer.card() or session.context() before its next LLM call. Plugins for coding agents and a hosted MCP server at mcp.honcho.dev cover other clients.
+
+### Is Honcho cheaper than Hindsight?
+
+On list prices, Honcho is cheaper to write to: $2 per 1M ingested tokens against Hindsight Cloud's $10 per 1M for retain. Honcho's context() reads are free, while Hindsight recall is $0.75 per 1M. The one run with both systems in the same task points the other way: in DolphinBench's Hermes + GPT-5.6-Luna row (Table 2, arXiv 2609.24971, a Mem0-team benchmark), Honcho's total cost was $142.85 and Hindsight's $84.65.
 
 ### What changed in Honcho 3.8.0?
 

@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-06
 
 **Letta** is the open-source platform for stateful agents built by the team behind **MemGPT**. A Letta agent keeps its memory, identity and conversation history across sessions, and rewrites its own memory as it learns. In 2026 the main product is **Letta Code**, an agent harness with a CLI, desktop app and TypeScript SDK, backed by optional Letta Cloud hosting.
 
-That's a big change from the Letta most tutorials describe. The old Python API server is retired, and a lot of guides online now point at code paths Letta no longer supports. This page sticks to what the current [Letta Code repository](https://github.com/letta-ai/letta-code) and [docs](https://docs.letta.com) say as of 5 December 2026. Letta Code was at version 0.34.90 that day.
+That's a big change from the Letta most tutorials describe. The old Python API server is retired, and a lot of guides online now point at code paths Letta no longer supports. This page sticks to what the current [Letta Code repository](https://github.com/letta-ai/letta-code) and [docs](https://docs.letta.com) say as of 5 December 2026. Letta Code was at version 0.34.91 on 6 December 2026, the day this page was last re-read.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -53,7 +53,7 @@ Letta Code ships several releases a week. These are the memory changes since ear
 | 0.34.81 (Dec 2) | Memory sync and repair failures are shown to the user ([PR 5965](https://github.com/letta-ai/letta-code/pull/5965)) | Persistent memory sync and repair failures now reach the user |
 | 0.34.89 (Dec 4) | Memory sync failures are summarized in user notices ([PR 6115](https://github.com/letta-ai/letta-code/pull/6115)) | The notice about a failed sync is a summary now |
 
-The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. On 5 December 2026 the `letta-code` repository had 3,969 GitHub stars (GitHub API). The `letta` server repository had 25,656, and its last push was 18 October 2026; its README says the V1 server is retired.
+The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. On 6 December 2026 the `letta-code` repository had 3,968 GitHub stars (GitHub API, Apache 2.0). The `letta` server repository had 25,660, and its last push was 18 October 2026; its README says the V1 server is retired.
 
 ### Archival memory and recall memory
 
@@ -213,7 +213,11 @@ A built-in tool added in Letta Code 0.34.7 (October 2026) for MemFS v2 agents. R
 
 ### How much does Letta cost?
 
-Letta Code is open source (Apache 2.0, letta-ai/letta-code) and free to run locally with your own model keys. Letta's pricing page (checked 5 December 2026) lists Free ($0, up to 3 stateful agents, 5 MiB per memory repository, bring your own keys), Pro ($20 a month, with $20 of monthly credits, up to 20 agents and 50 MiB per memory repository), Teams Pro ($20 per seat a month, with shared agents) and custom Enterprise pricing. Sandboxes bill per running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge).
+Letta Code is open source (Apache 2.0, letta-ai/letta-code) and free to run locally with your own model keys. Letta's pricing page (checked 6 December 2026) lists Free ($0, up to 3 stateful agents, 5 MiB per memory repository, bring your own keys), Pro ($20 a month, with $20 of monthly credits, up to 20 agents and 50 MiB per memory repository), Teams Pro ($20 per seat a month, with shared agents) and custom Enterprise pricing. Sandboxes bill per running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge).
+
+### How much does it cost to run Letta yourself?
+
+Nothing from Letta. Letta Code is Apache 2.0 and free to run, and its pricing page (read 6 December 2026) says you pay your own model provider. Hosted plans are the only ones with fees: Pro is $20 a month, and cloud sandboxes bill $0.24 to $0.70 per running hour. The page lists no separate fee for the self-hosted App Server.
 
 ### Can I self-host Letta?
 
