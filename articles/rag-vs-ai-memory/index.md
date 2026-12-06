@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
+As of 6 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
 
 They use the same building blocks ([embeddings](/articles/vector-database-for-llm-memory/#embedding-models-for-agent-memory), vector search, reranking), which is why they're often confused. This page explains each one, the differences that matter, and how to run both in one agent.
 
@@ -120,6 +120,19 @@ Long context degrades as it grows. Chroma's [Context Rot report](https://www.try
 - **MemoryBank** ([Zhong et al., 2023](https://arxiv.org/abs/2305.10250)) is a research system that stores conversations, daily and global summaries, and a user profile, and forgets old memories along an Ebbinghaus-style curve.
 
 Both differ from RAG the same way: they write and update per-user memories, while RAG reads a shared corpus.
+
+## Which memory products also store documents?
+
+Most memory products store only what the agent learns from chats. Hindsight, Supermemory and Zep also take documents, each in its own way. Here is what each product's docs say, read 6 December 2026:
+
+| Product | Documents and files | Chats and facts | Kept apart from memory? |
+|---|---|---|---|
+| [Hindsight](https://hindsight.ai/oss/blog/2026/11/24/knowledge-banks) | Knowledge banks (v1.3.0, 24 Nov 2026): PDFs, Office files and spreadsheets stored as written; no LLM reads them at ingest | `retain` extracts facts with an LLM into a memory bank | Yes. A knowledge bank and a memory bank stay separate, and one `reflect` call can read both |
+| [Mem0](https://docs.mem0.ai/llms.txt) | Platform "Multimodal Support": images and PDFs can be stored as memory input | `add` extracts facts with an LLM | No separate document store in its docs index |
+| [Zep](https://help.getzep.com/v4/docs/build-with-context/ingest/llms.txt) | "Adding Business Data": structured and unstructured data go into Context Graphs | Chat messages go into user graphs | No. Both go into graphs |
+| [Supermemory](https://supermemory.ai/docs/llms.txt) | Documents, files and URLs; a `superrag` mode only chunks and embeds reference material | A `memory` mode extracts facts, a profile and a graph | Yes, by mode. Its docs say `superrag` is 5x cheaper |
+
+Read the table as what each product stores, not as a score. Hindsight's knowledge-bank results (85% against 75% and 71%) come from its own support-agent test, run by Vectorize, so they are its claim. Its limit: a knowledge bank does not learn about people, so chats and user facts stay in a memory bank.
 
 ## How to use RAG and agent memory together
 

@@ -177,8 +177,8 @@ Run locally, none of these tools has a free tier or a usage cap: you pay only fo
 | SQLite | Stores the memory file | [Public domain](https://sqlite.org/copyright.html) | n/a |
 | [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,402 (6 Dec 2026) |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT | 268,587 (6 Dec 2026) |
-| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,103 (6 Dec 2026) |
-| [Hindsight](https://github.com/vectorize-io/hindsight) | Memory server | MIT, full server in the open-source release | 65,155 (6 Dec 2026) |
+| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,130 (6 Dec 2026, 18:27 UTC) |
+| [Hindsight](https://github.com/vectorize-io/hindsight) | Memory server | MIT, full server in the open-source release | 65,229 (6 Dec 2026, 18:27 UTC) |
 | [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 68,945 (6 Dec 2026) |
 | [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License (BSD-3 style plus a rule: keep the "Open WebUI" branding once a deployment has more than 50 users in 30 days) | 160,333 (6 Dec 2026) |
 

@@ -62,7 +62,7 @@ Three memory tools document a Grok Bot integration. All three work around the sa
 | Shared memory across Bots | Yes, shared bank and Bot-to-Bot handoffs | Same account, scoping not documented | One local store, tagged by Bot |
 | Reads other tools' memory | Yes: Claude Code, ChatGPT, Hermes, OpenClaw banks (read only) | Not documented | Same worker as its other installs, if you run them |
 | Where data lives | Hindsight Cloud, or self-hosted (needs public HTTPS MCP with OAuth 2.1) | Supermemory cloud | Your machine (`127.0.0.1`), or a remote worker |
-| Open source | Yes, MIT (65,157 GitHub stars, 6 Dec 2026) | Server source not public | Yes (121,898 GitHub stars, 6 Dec 2026) |
+| Open source | Yes, MIT (65,229 GitHub stars, 6 Dec 2026, 18:27 UTC) | Server source not public | Yes (121,898 GitHub stars, 6 Dec 2026) |
 
 Sources: [Hindsight Grok Bot docs](https://hindsight.ai/oss/sdks/integrations/grok-bot) and [launch post](https://hindsight.vectorize.io/blog/2026/10/09/grok-bot-agent-memory) (October 9, 2026); [Supermemory Grok Bot docs](https://supermemory.ai/docs/integrations/grok-bot); [claude-mem Grok Bot docs](https://docs.claude-mem.ai/grok-bot). Star counts from the GitHub API. We found no Grok Bot plugin from Mem0.
 

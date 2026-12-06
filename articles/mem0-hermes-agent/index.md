@@ -2,7 +2,7 @@
 
 > What Mem0 is in 2026: how it extracts and stores memories, open source vs Platform, graph memory, setup, delete, and the new Free + bring-your-own-key pricing (Oct 26).
 
-Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Mem0** ("mem-zero") is an open-source memory layer for AI agents (Apache 2.0 library, as of 6 December 2026). It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
@@ -16,7 +16,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Fact | Value | Source (read 6 Dec 2026) |
 |---|---|---|
 | License | Apache 2.0 | GitHub API, mem0ai/mem0 |
-| GitHub stars | 70,103 | GitHub API |
+| GitHub stars | 70,130 (18:27 UTC, 6 Dec 2026) | GitHub API |
 | Python package | `mem0ai` 2.2.1 | PyPI |
 | Graph memory, open source | Removed in v3; Platform only, on Custom plans | Migration guide; pricing FAQ |
 | Free Platform tier | 10,000 adds and 1,000 retrievals a month for 30 days; then your own LLM key: 50,000 adds and 10,000 retrievals a month | Pricing FAQ |
@@ -31,7 +31,7 @@ These are Mem0's own figures and its own pricing. Every row was read on 6 Decemb
 
 The company behind it was founded by **Taranjeet Singh** and **Deshraj Yadav** and went through Y Combinator's S24 batch. Singh previously built Embedchain, an open-source RAG framework. In October 2025 Mem0 announced $24 million in combined seed and Series A funding led by Basis Set Ventures, according to [Inc42](https://inc42.com/buzz/mem0-raises-24-mn-to-scale-its-ai-memory-infrastructure).
 
-The GitHub repository had 70,103 stars on 6 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
+The GitHub repository had 70,130 stars at 18:27 UTC on 6 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
 
 ## How Mem0 stores and retrieves memory
 
@@ -157,6 +157,7 @@ For **Hermes Agent**, Mem0 maintains a standalone memory plugin with three modes
 ### Mem0 pricing since 26 October 2026
 
 Mem0 changed its Platform pricing on 26 October 2026. The [pricing page](https://mem0.ai/pricing) now has two plans, Free and Custom, and the [pricing FAQ](https://docs.mem0.ai/platform/pricing) says the old Starter, Growth and Pro plans "are no longer sold to new accounts." Existing subscribers keep their price and limits, but plan changes now go through Mem0's sales team.
+
 | | Free, first 30 days | Free, with your own LLM key | Custom |
 |---|---|---|---|
 | Price | $0 | $0 to Mem0; your LLM provider bills the extraction calls | Set by contract |
