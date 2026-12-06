@@ -27,7 +27,7 @@ For how popular each benchmark's repository is (stars, last push, license), see 
 | [OmniMemEval results](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md) | MemTensor, maker of MemOS | Own runs of 14 backends with one setup: GPT-4.1-mini answers, GPT-4o-mini judge; plus published reference scores | LoCoMo, LongMemEval, BEAM 100K and 10M, PersonaMem v2, HaluMem |
 | [Mem0 research](https://mem0.ai/research) and [compare pages](https://mem0.ai/compare/mem0-vs-hindsight) | Mem0 | Mem0's own runs on its managed Platform, plus competitor numbers on the compare pages | LoCoMo, LongMemEval, BEAM, tokens per retrieval |
 | [Zep research](https://www.getzep.com/research/) | Zep | Zep's own runs, GPT-5.4 as reader and judge | LoCoMo, LongMemEval |
-| [Honcho evals](https://honcho.dev/evals/) | Plastic Labs, maker of Honcho | Honcho's own runs, Claude Haiku 4.5 as the main model | LongMemEval S, LoCoMo, BEAM |
+| [Honcho evals](https://honcho.dev/evals/) | Plastic Labs, maker of Honcho | Honcho's own runs, with Claude Haiku 4.5 and Gemini 2.5 Flash-Lite as its models | LongMemEval S, LoCoMo, BEAM |
 | [past.dev BEAM leaderboard](https://past.dev/benchmarks/beam) | past.dev | Collected vendor results plus its own run (GPT-5.6 Luna answers and judges) | BEAM, all four tiers |
 | [Hindsight benchmarks](https://benchmarks.hindsight.vectorize.io/) | Vectorize | Hindsight's scores only; raw run files hosted on AMB | 8 datasets |
 | [DolphinBench](https://dolphinbench.ai) (arXiv 2609.24971) | Mem0's team | Own runs, 600 agent tasks, each run with and without the history; accuracy, cost and latency | Three simulated personas, Hermes and Claude Code harnesses |
@@ -60,7 +60,7 @@ These are the scores each vendor publishes for itself, with the source and the m
 | Hindsight | **94.6** | 92 | 73.9 | 64.1 | Vectorize ([benchmarks site](https://benchmarks.hindsight.vectorize.io/), AMB); Mem0's compare page lists the same four | Not stated on the site |
 | Mem0 Platform | 94.4 | 92.5 | 64.1 | 48.6 | Mem0 ([research](https://mem0.ai/research)) | Not stated |
 | Zep | 90.2 | **94.7** | not listed | not listed | Zep ([research](https://www.getzep.com/research/)) | GPT-5.4 reader and judge |
-| Honcho | 90.4 | 89.9 | 61.8 | 40.9 | Plastic Labs ([evals](https://honcho.dev/evals/)) | Claude Haiku 4.5; gemini-2.5-flash-lite for extraction |
+| Honcho | 90.4 | 89.9 | 61.8 | 40.9 | Plastic Labs ([evals](https://honcho.dev/evals/)) | claude-haiku-4.5 (dream) and gemini-2.5-flash-lite (deriver), per Honcho's evals page |
 | MemOS | 89.2 | 88.8 | not listed | 56.8 | MemTensor (README, via OmniMemEval) | GPT-4.1-mini answers, GPT-4o-mini judge |
 | Supermemory | 85.2 | not listed | not listed | not listed | Supermemory ([report](https://supermemory.ai/research/longmembench)) | Gemini 3 Pro answers, GPT-4o judge; 84.6 with GPT-5 |
 | past.dev | not listed | not listed | **90.65** | **85.03** | past.dev ([BEAM page](https://past.dev/benchmarks/beam)) | GPT-5.6 Luna answers and judges |

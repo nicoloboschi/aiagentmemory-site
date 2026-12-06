@@ -31,7 +31,17 @@ When Memory is on, Gemini can reference relevant earlier conversations to tailor
 - Sign in with a **personal** Google Account. It "isn't available when you sign in to a work, school, or supervised Google Account."
 - Have **Keep Activity** on. Without it, the feature is off.
 
-It works in the Gemini mobile app, the web app at gemini.google.com, Gemini in Chrome where available, and on smartwatches. Google's past-chats page says it is "not available in certain features, like Live chats." Google's [Gemini Live help page](https://support.google.com/gemini/answer/15274899), read 6 December 2026, says Gemini "can use memories of your past chats" in Live, and that this "is only available in English in the US." The past-chats page still lists Live chats as an exception, so the two pages disagree; check both before you rely on either. In a text chat you can also ask Gemini to reference a past Live conversation.
+The same page lists where it works (read 6 December 2026):
+
+| Where you use Gemini | Memory of past chats |
+|---|---|
+| Mobile app, and web app at gemini.google.com | Yes |
+| Gemini in macOS and in Windows | Yes |
+| Gemini in Chrome, in countries where it is available | Yes |
+| Gemini on your smartwatch | Yes |
+| Live chats (voice) | Conflicting: the past-chats page says no; the Live help page says yes (see below) |
+
+The past-chats page says it is "not available in certain features, like Live chats." Google's [Gemini Live help page](https://support.google.com/gemini/answer/15274899), read 6 December 2026, says Gemini "can use memories of your past chats" in Live, and that this "is only available in English in the US." The past-chats page still lists Live chats as an exception, so the two pages disagree; check both before you rely on either. In a text chat you can also ask Gemini to reference a past Live conversation.
 
 To check whether a reply drew on your history, ask: **"Did you use any info from past chats?"** An earlier read of the iPhone version of this help page said the feature isn't offered in the EEA, Switzerland or the UK and needs Gemini set to English. The desktop page we could read on 6 December does not say that, so check the page for your device and region.
 
