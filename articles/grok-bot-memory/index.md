@@ -84,7 +84,7 @@ The limits, from Hindsight's own docs:
 - **The OAuth grant is broad.** It reaches every bank in the authorized organization. "Read only" for other tools' banks is a rule in the skills, not a server permission.
 - **The Bot's name is its bank ID.** Setup won't start while a Bot is still named "Grok Bot", and renaming a Bot later strands its old memories under the old ID.
 - **Bots can't delete memory.** You remove things in the Hindsight dashboard.
-- **Marketplace listing was still in review** at the October 9 launch, so setup is the pasted prompt.
+- **No marketplace listing yet.** Hindsight's Grok Bot page, read 6 December 2026, says it is "not in the Grok Bot or Cursor marketplace yet", so setup is the pasted prompt, `connect-prompt.md`.
 - **Cost.** Each retain calls an LLM, and Hindsight returns more context per recall than Mem0 by default (about 4x, by Mem0's measurement). Set a lower token budget if that matters.
 
 For a wider view of Hindsight's design, see [Hindsight AI memory](/articles/ai-memory-hindsight/).
