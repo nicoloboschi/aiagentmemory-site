@@ -130,7 +130,7 @@ Hindsight beats Hermes's built-in memory and costs less than Mem0 in this test. 
 - Kanban workers and sub-agents created by `delegate_task` are not saved to memory, per the same release notes.
 - Hindsight does not replace the built-in files. Both run side by side.
 
-For a full comparison of how Hermes and OpenClaw handle memory, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/). For the plugin, see [Hermes Agent plugins](/articles/hermes-agent-plugins/).
+For a full comparison of how Hermes and OpenClaw handle memory, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/). New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/). For the plugin, see [Hermes Agent plugins](/articles/hermes-agent-plugins/).
 
 ## How do skills and MCP fit in?
 

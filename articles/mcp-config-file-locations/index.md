@@ -82,7 +82,7 @@ mcp_servers:
     args: ["-y", "@modelcontextprotocol/server-filesystem", "/home/user/projects"]
 ```
 
-VS Code's workspace file uses the key `servers`, not `mcpServers`. OpenClaw's section is `mcp.servers`, and the docs show its entries through the `openclaw mcp` commands, so this page gives no hand-written example for it.
+VS Code's workspace file uses the key `servers`, not `mcpServers`. OpenClaw's section is `mcp.servers`, and the docs show its entries through the `openclaw mcp` commands, so this page gives no hand-written example for it. For OpenClaw's install, first run and memory, see the [OpenClaw guide](/articles/openclaw-guide/).
 
 ## Things that catch people out
 

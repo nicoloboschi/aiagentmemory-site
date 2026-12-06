@@ -57,7 +57,7 @@ OpenClaw 把记忆保存为可以阅读和编辑的文件。默认工作区是 `
 
 OpenClaw 还自带一个 Memory Wiki。它是放在记忆插件旁边的知识库，会为每条论断保存依据，并追踪相互矛盾的内容和信息是否过时；它不能替代记忆插件。2026.12.6 测试版（2026 年 12 月 5 日发布）根据其发行说明，新增了对 Memory Wiki 所学内容的搜索和浏览功能。这是测试版，依赖前请先查看发行说明。发行说明在 [GitHub](https://github.com/openclaw/openclaw/releases)（英文）。
 
-搜索每日笔记时可以使用嵌入模型。默认提供商是 OpenAI，你可以换成其他提供商或本地模型。如果提供商失败，OpenClaw 会退回到关键词搜索。详细内容请看 [OpenClaw 记忆：文件、搜索与嵌入模型](/articles/openclaw-ai-agent-memory/)（英文）。
+搜索每日笔记时可以使用嵌入模型。设置了嵌入提供商时，搜索会把向量相似度和关键词匹配结合起来。OpenClaw 默认使用 OpenAI 的嵌入；设置 `memory.search.provider` 可以换成其他提供商或本地模型。它的记忆文档还说明了只用关键词的模式，设置 `memory.search.provider: "none"` 即可。详细内容请看 [OpenClaw 记忆：文件、搜索与嵌入模型](/articles/openclaw-ai-agent-memory/)（英文）。
 
 OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考，不是硬性规则。必须成立的规则，请用审批和沙箱设置来保证。
 
@@ -65,7 +65,7 @@ OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考�
 
 [Hindsight](https://github.com/vectorize-io/hindsight) 是一个开源记忆服务器，使用 MIT 许可证。完整的服务器都在开源版本中，包括图召回、整合和 reflect。
 
-1. 安装插件：`openclaw plugins install @vectorize-io/hindsight-openclaw`。
+1. 安装插件：在 OpenClaw 2026.11 及更新版本上运行 `openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force`。插件的 README 使用这种写法；`npm:` 前缀会阻止 OpenClaw 去 ClawHub 查找这个名字。旧版本请用 `openclaw plugins install @vectorize-io/hindsight-openclaw`。
 2. 选择它的运行位置：Hindsight 云服务、你自己的 Hindsight 服务器，或本地嵌入式守护进程。嵌入式守护进程可以运行 Ollama 这样的本地模型。
 3. 选择 `memoryMode`：`hybrid`（默认）会自动加入记忆上下文，并给 agent 提供工具；`context` 只加入上下文；`tools` 只提供工具。
 4. Agent 会获得 `hindsight_retain`、`hindsight_recall` 和 `hindsight_reflect`。从 v1.2.0（2026 年 11 月 3 日）起，它们的名称和参数与 Hermes 插件相同，所以同一个 bank 可以在两个 agent 之间迁移。
@@ -110,5 +110,5 @@ OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考�
 
 ### OpenClaw 能和 Hindsight 一起用吗？
 
-可以。用 openclaw plugins install @vectorize-io/hindsight-openclaw 安装插件。从 Hindsight v1.2.0（2026 年 11 月 3 日）起，它给 OpenClaw 提供和 Hermes 插件相同的 hindsight_retain、hindsight_recall 和 hindsight_reflect 工具。它需要 Hindsight 云服务、你自己的 Hindsight 服务器，或本地嵌入式守护进程。
+可以。在 OpenClaw 2026.11 及更新版本上，运行 openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force 安装插件。`npm:` 前缀很重要，否则名字会去 ClawHub 查找，而官方插件不在那里。从 Hindsight v1.2.0（2026 年 11 月 3 日）起，它给 OpenClaw 提供和 Hermes 插件相同的 hindsight_retain、hindsight_recall 和 hindsight_reflect 工具。它需要 Hindsight 云服务、你自己的 Hindsight 服务器，或本地嵌入式守护进程。
 

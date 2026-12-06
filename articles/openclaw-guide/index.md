@@ -7,7 +7,9 @@ Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-06
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
-This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 5 December 2026, with the latest stable release at v2026.12.3 (5 December 2026), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
+This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 6 December 2026, with the latest stable release at v2026.12.3 (5 December 2026), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
+
+**Short answer:** OpenClaw keeps its memory as Markdown files in `~/.openclaw/workspace` (MEMORY.md, USER.md and dated daily notes). Its search over those notes uses an embedding model, OpenAI by default. For months of history, add the Hindsight plugin.
 
 ## What is OpenClaw?
 
@@ -57,15 +59,26 @@ OpenClaw keeps memory as files you can read and edit. The default workspace is `
 
 OpenClaw also bundles a Memory Wiki. It is a vault next to the memory plugin that keeps claims with their evidence and tracks contradictions and freshness; it does not replace the plugin. The 2026.12.6 beta (released 5 December 2026) adds search and browsing for what the Memory Wiki has learned, according to its release notes. It is a beta, so check the release notes before you rely on it. The release notes are on [GitHub](https://github.com/openclaw/openclaw/releases).
 
-The search over daily notes can use an embedding model. OpenAI is the default provider, and you can switch it to another provider or to a local model. If the provider fails, OpenClaw falls back to keyword search. The details are in [OpenClaw memory: files, search and embedding models](/articles/openclaw-ai-agent-memory/).
+The search over daily notes combines vector similarity with keyword matching when an embedding provider is set. OpenClaw uses OpenAI embeddings by default. Setting `memory.search.provider` switches to Gemini, Voyage, Mistral, Bedrock, DeepInfra, a local GGUF model, Ollama, LM Studio, GitHub Copilot or an OpenAI-compatible endpoint. Its memory docs also describe a keyword-only mode, set with `memory.search.provider: "none"`. The details are in [OpenClaw memory: files, search and embedding models](/articles/openclaw-ai-agent-memory/).
 
-Memory in these files is guidance for the model, not a hard rule. OpenClaw's docs say so. Use the approval and sandbox settings for rules that must hold.
+OpenClaw's memory docs say: "Memory can preserve approval context, but it does not enforce policy." Treat the files as guidance for the model. Use approval settings, sandboxing and scheduled tasks for rules that must hold.
+
+### Memory changes in recent releases
+
+| Release | Date (UTC) | Channel | Memory change |
+|---|---|---|---|
+| v2026.12.3 | 5 Dec 2026 | Stable, newest by version number | Memory and transcript searches return indexed results without waiting on the backlog; embedding requests honor their deadline; plugin reloads no longer time out during memory maintenance |
+| v2026.10.35 | 6 Dec 2026 | Stable patch on the 2026.10 line | Wiki search stays responsive during large imports; no oversized chunks in heading-only files |
+| v2026.12.2 | 3 Dec 2026 | Stable | Long chats resume on small-context models by summarizing more of the older conversation; manual compaction works for CLI sessions |
+| v2026.12.6-beta.1 | 5 Dec 2026 | Prerelease | Search and browse what Knowledge has learned, from Memory Wiki |
+
+Source: the GitHub releases and the v2026.12.2 changelog of openclaw/openclaw, read 6 December 2026.
 
 ## How do you add Hindsight to OpenClaw?
 
 [Hindsight](https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is in the open-source version, including graph recall, consolidation and reflect.
 
-1. Install the plugin: `openclaw plugins install @vectorize-io/hindsight-openclaw`.
+1. Install the plugin: `openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force` on OpenClaw 2026.11 and later. The plugin's README gives this form; the `npm:` prefix stops OpenClaw from looking the name up on ClawHub. On older versions use `openclaw plugins install @vectorize-io/hindsight-openclaw`.
 2. Choose where it runs: Hindsight Cloud, your own Hindsight server, or a local embedded daemon. The embedded daemon can run on a local model such as Ollama.
 3. Pick a `memoryMode`: `hybrid` (the default) adds memory context automatically and gives the agent tools; `context` only adds context; `tools` only gives the tools.
 4. The agent gets `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`. Since v1.2.0 (3 November 2026) these have the same names and parameters as the Hermes plugin, so one bank can move between the two agents.
@@ -121,7 +134,7 @@ On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. O
 
 ### What changed in the latest OpenClaw release for memory?
 
-OpenClaw v2026.12.3 (5 December 2026) is the newest stable release. Its memory changes are small: searches over memory return what is already indexed instead of waiting on the indexing backlog, embedding requests honor their deadline, and plugin reloads no longer time out during memory maintenance. The release before it, v2026.12.2 (3 December), let a long chat keep going on a small-context model by summarizing more of the older conversation. Source: the changelogs in the openclaw/openclaw repository, read 5 December 2026.
+OpenClaw v2026.12.3 (5 December 2026) is the newest stable release by version number. Its memory changes are small: searches over memory return what is already indexed instead of waiting on the indexing backlog, embedding requests honor their deadline, and plugin reloads no longer time out during memory maintenance. A patch tagged v2026.10.35 came out on 6 December with a memory fix for wiki search. Source: the GitHub releases of openclaw/openclaw, read 6 December 2026.
 
 ### Is OpenClaw safe to run?
 
@@ -137,5 +150,5 @@ In the agent workspace, by default ~/.openclaw/workspace. MEMORY.md and USER.md 
 
 ### Does OpenClaw work with Hindsight?
 
-Yes. Install the plugin with openclaw plugins install @vectorize-io/hindsight-openclaw. Since Hindsight v1.2.0 (3 November 2026) it gives OpenClaw the same hindsight_retain, hindsight_recall and hindsight_reflect tools as the Hermes plugin. It needs Hindsight Cloud, your own Hindsight server, or a local embedded daemon.
+Yes. On OpenClaw 2026.11 and later, run openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force. The npm: prefix matters, because a bare name is looked up on ClawHub, where the official plugin is not listed. Since Hindsight v1.2.0 (3 November 2026) it gives OpenClaw the same hindsight_retain, hindsight_recall and hindsight_reflect tools as the Hermes plugin. It needs Hindsight Cloud, your own Hindsight server, or a local embedded daemon. Checked 6 December 2026 against the plugin's README.
 

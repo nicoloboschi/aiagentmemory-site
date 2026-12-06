@@ -2,12 +2,12 @@
 
 > How OpenAI Codex memory works (0.167.0): AGENTS.md load order and 32 KiB limit, Codex memories (v2 by default for new users), default limits and models (gpt-6-luna extraction, gpt-6.1-terra consolidation), config keys, importing Claude Code memory, and adding Hindsight.
 
-Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Codex memory** is two built-in layers. **AGENTS.md files** hold instructions you write, and Codex loads them at the start of every run. **Codex memories**, off by default, turn useful context from past chats into local files under `~/.codex/memories_v2/` (older setups: `memories/`). For memory that is searchable, shared across agents or kept on a server, add a hook-based plugin such as Hindsight.
 
-[Codex](https://github.com/openai/codex) is OpenAI's coding agent for the terminal, IDE and ChatGPT desktop app. Each session starts with an empty context window, so anything Codex should know must come back in from a file or a tool. Facts below come from OpenAI's [Codex memories docs](https://learn.chatgpt.com/docs/customization/memories) and [AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md), checked 13 October 2026, and from the Codex source and release notes up to 0.167.0 (6 November 2026). Release notes for 0.167.1 to 0.174.0 (10 November to 4 December 2026, read 4 December) name no change to Codex memories. OpenAI's memories page was read again on 5 December 2026 (its Markdown copy at learn.chatgpt.com/docs/customization/memories.md): the delete, `/memories` and storage wording below matches it. For Claude Code, Cursor and Copilot, see [AI coding agent memory](/articles/ai-coding-agent-memory/). For the two tools side by side (instruction files, defaults, skill folders), see [Claude Code vs Codex](/articles/claude-code-vs-codex/), and for Cursor's rules see [Codex vs Cursor](/articles/codex-vs-cursor/).
+[Codex](https://github.com/openai/codex) is OpenAI's coding agent for the terminal, IDE and ChatGPT desktop app. Each session starts with an empty context window, so anything Codex should know must come back in from a file or a tool. Facts below come from OpenAI's [Codex memories docs](https://learn.chatgpt.com/docs/customization/memories) and [AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md), checked 13 October 2026, and from the Codex source and release notes up to 0.167.0 (6 November 2026). Release notes for 0.167.1 to 0.174.0 (10 November to 4 December 2026, read 4 December) name no change to Codex memories. On 6 December 2026 the newest tag read was `rust-v0.176.0-alpha.24` (a prerelease); its memory defaults match 0.167.0. OpenAI's memories page was read again on 6 December 2026 (its Markdown copy at learn.chatgpt.com/docs/customization/memories.md): the delete, `/memories` and storage wording below matches it, and it names no numeric limits. For Claude Code, Cursor and Copilot, see [AI coding agent memory](/articles/ai-coding-agent-memory/). For the two tools side by side (instruction files, defaults, skill folders), see [Claude Code vs Codex](/articles/claude-code-vs-codex/), and for Cursor's rules see [Codex vs Cursor](/articles/codex-vs-cursor/).
 
 ## What is Codex memory?
 
@@ -67,22 +67,25 @@ The `/memories` command (desktop app and CLI) sets, for the current chat only, w
 
 For every other `config.toml` key, with its allowed values and where the file is read from, see the [Codex CLI config reference](/articles/codex-cli-config-reference/).
 
-### Default limits (OpenAI reference, read 5 December 2026)
+### Default limits (read 6 December 2026)
 
-The docs don't say when memories update. The source does. These are the defaults in `codex-rs/config/src/types.rs` and the config schema at tag `rust-v0.167.0` (released 6 November 2026; the limits are unchanged since 0.164.0, 0.166.0 added `consolidation_service_tier` and 0.167.0 changed only the default models):
+The two sources disagree on two numbers, and we could not settle which one a running Codex uses. OpenAI's [config reference](https://learn.chatgpt.com/docs/config-file/config-reference) gives the defaults in its text, read 6 December. The Codex source, `codex-rs/config/src/types.rs` at tag `rust-v0.167.0` (released 6 November 2026), sets different values in code. The newest prerelease read, `rust-v0.176.0-alpha.24`, has the same code values. OpenAI's memories page names none of these numbers.
 
-| Key | Default | What it means |
-|---|---|---|
-| `min_rollout_idle_hours` | 6 | A chat must sit idle 6 hours before it can become a memory (the schema recommends more than 12) |
-| `max_rollouts_per_startup` | 16 | Past chats processed per startup pass; capped at 128. The 0.167.0 source (6 Nov) had 2 |
-| `max_rollout_age_days` | 30 | Chats older than this are not used; clamped to 0 to 90. The 0.167.0 source had 10 |
+| Key | OpenAI config reference | Codex source, rust-v0.167.0 | What it means |
+|---|---|---|---|
+| `min_rollout_idle_hours` | 6 | 6 | A chat must sit idle this long before it can become a memory (the schema recommends more than 12) |
+| `max_rollouts_per_startup` | 16 (capped at 128) | 2 | Past chats processed per pass |
+| `max_rollout_age_days` | 30 (clamped 0 to 90) | 10 | Chats older than this are not used |
+| `max_unused_days` | 30 | 30 | A memory unused this long drops out of consolidation |
+| `max_raw_memories_for_consolidation` | 256 (capped at 4096) | 256 | Recent raw memories kept for the global pass |
+| `min_rate_limit_remaining_percent` | 25 | 25 | Generation is skipped if less than this share of your rate limit is left |
 | `max_unused_days` | 30 | A memory unused for 30 days drops out of consolidation |
 | `max_raw_memories_for_consolidation` | 256 | Recent raw memories kept for the global pass (1 to 4,096) |
 | `min_rate_limit_remaining_percent` | 25 | Generation is skipped if less than 25% of your rate limit is left |
 | `dedicated_tools` | false | When true, the model gets dedicated memory tools. Not in the current OpenAI reference; from the 0.167.0 source |
 | `version` | v2 for new users, v1 if `~/.codex/memories/` already exists | Picks the memory pipeline: `v1` or `v2` (see below) |
 
-So with defaults, a busy week of chats can take several passes to show up in memory: 16 chats per pass at most, each idle for at least six hours.
+So with defaults, a busy week of chats can take several passes to show up in memory: 16 chats per pass at most in the reference, 2 in the source, and each chat must be idle for at least six hours.
 
 ### What changed in October and November 2026
 
@@ -120,7 +123,7 @@ The built-in layers cover rules and a light personal recall. They leave gaps tha
 
 - **Search belongs to the model, not to you.** Codex can list, read and search its memories with internal tools, but you get no query of your own to ask "what did we decide about the cache last month?"
 - **One machine, one agent.** The store is local to the machine, and Claude Code or Cursor on the same repo can't read it. Codex can import Claude Code's memory files once, but nothing flows back and the two drift apart after that.
-- **Slow and partial by design.** With defaults, a chat waits 6 idle hours, at most 16 chats are processed per pass, and chats older than 30 days are skipped (see the table above).
+- **Slow and partial by design.** With defaults, a chat waits 6 idle hours, at most 16 chats (reference) or 2 (source) are processed per pass, and chats older than 30 days (reference) or 10 days (source) are not used (see the table above).
 - **Opt-in exclusions.** With `disable_on_external_context` on, chats that used MCP or web search never become memories.
 - **Instructions are capped.** AGENTS.md past 32 KiB gets cut unless you raise the limit, and every byte costs tokens on every run.
 
@@ -181,7 +184,7 @@ In the ChatGPT desktop app, open Settings > Personalization and turn on Enable C
 
 ### Why don't my Codex memories update right away?
 
-By default a chat must be idle for 6 hours before it can become a memory, each pass processes at most 16 chats (2 in the 0.167.0 source), chats older than 30 days are skipped (10 in that source), and generation pauses when less than 25% of your rate limit is left. The OpenAI reference read on 5 December 2026 gives the first numbers; the release notes we read name no change, so we cannot say which release moved them. You can change these with the memories keys in config.toml, such as min_rollout_idle_hours and max_rollouts_per_startup.
+By default a chat must sit idle for 6 hours before it can become a memory, and generation pauses when less than 25% of your rate limit is left. Each pass takes up to 16 chats, according to OpenAI's config reference (max_rollouts_per_startup), but only 2 in the Codex source at rust-v0.167.0. Chats older than 30 days are skipped by the reference, 10 days in the source (max_rollout_age_days). We could not tell which one a running Codex uses, so measure it on your own chats. You can change all of these with the memories keys in config.toml. Checked 6 December 2026.
 
 ### Can Codex import Claude Code's memory?
 
@@ -201,11 +204,23 @@ Yes. Hook-based memory servers plug into Codex CLI. Hindsight installs with npx 
 
 ### Do Codex memories use extra tokens?
 
-Codex builds memories in the background after a chat has been idle, so the memory step does not hold up the end of a chat. This page gives no token count for memory use, so measure it on your own sessions. What does cost tokens on every run is your AGENTS.md: Codex loads it each time, and it is cut at 32 KiB unless you raise the limit.
+Codex builds memories in the background after a chat has been idle, so the memory step does not hold up the end of a chat. It uses your rate limit: generation pauses when less than 25% is left. This page gives no token count for memory use, so measure it on your own sessions. What does cost tokens on every run is your AGENTS.md: Codex loads it each time, and it is cut at 32 KiB unless you raise the limit.
 
 ### How do I delete Codex memories?
 
 In the ChatGPT desktop app, open Settings > Personalization and select Delete Codex memories, then confirm. It resets the memory store of that one machine. On that machine it also clears Computer History, when that feature is there. OpenAI's memories page gives this reset only for the desktop app; for the CLI it names no delete command, so do not assume one.
+
+### Does agent memory work with Codex?
+
+Yes, in two ways. Codex's built-in memories stay on one machine, and only Codex reads them. A hook-based plugin such as Hindsight, installed with npx @vectorize-io/hindsight-coding-agents install codex, keeps one memory bank per repository that Codex, Claude Code and other agents can share. agentmemory installs as a Codex plugin and runs locally. Checked 6 December 2026.
+
+### What does the /memories command do in Codex?
+
+It controls memory for the current chat only: whether that chat can use existing memories, and whether it can feed new ones. The ChatGPT desktop app and the Codex terminal interface both have it. Checked against OpenAI's memories page on 6 December 2026.
+
+### How big can Codex AGENTS.md be?
+
+Codex stops adding AGENTS.md files once their combined size reaches project_doc_max_bytes, which is 32 KiB (32,768 bytes) by default. To allow more, raise that key in config.toml. Files are joined from the root down, with blank lines between them. Source: OpenAI's AGENTS.md guide, read 6 December 2026.
 
 ### Where are Codex memory files stored?
 
