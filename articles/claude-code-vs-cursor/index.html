@@ -17,7 +17,7 @@ Claude Code. The same package covers 22 CLI agents, including Cursor CLI, and gi
 repository (<code>coding-agent::{gitProject}</code>), so Claude Code and Cursor CLI share what they learn about a repo.</li><li><strong>Capture is automatic:</strong> there is no setup command after install. Memory can live in Hindsight Cloud, a
 server you run, or a local daemon.</li><li><strong>Where it does not fit:</strong> the Cursor IDE is not on the package&rsquo;s list of 22 agents. Gemini CLI is not on it
 either. The old Claude Code plugin is retired and gets no updates, so use the package.</li><li><strong>The limit:</strong> Hindsight is one more service to run or a cloud account to set up. A CLAUDE.md file or a
-<code>.cursor/rules</code> file needs neither. We found no benchmark for coding sessions, so this page
+<code>.cursor/rules</code> file needs neither. The only coding-session benchmark we found is Vectorize&rsquo;s own SDE-Bench, which tests Claude Code, Codex CLI and opencode, not Cursor, so this page
 makes no number claim for them.</li></ul><p>If your rules are short and stable, plain files are enough. If the agent should learn from each session and
 share it across tools, add a memory layer. See <a href=/articles/ai-coding-agent-memory/>AI coding agent memory</a> for
 the options, and <a href=/articles/claude-code-memory/>Claude Code memory</a> and <a href=/articles/cursor-rules/>Cursor rules</a>

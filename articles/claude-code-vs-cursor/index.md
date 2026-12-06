@@ -57,7 +57,7 @@ memory layer that the agent recalls from and writes to, on top of or in place of
 - **Where it does not fit:** the Cursor IDE is not on the package's list of 22 agents. Gemini CLI is not on it
   either. The old Claude Code plugin is retired and gets no updates, so use the package.
 - **The limit:** Hindsight is one more service to run or a cloud account to set up. A CLAUDE.md file or a
-  `.cursor/rules` file needs neither. We found no benchmark for coding sessions, so this page
+  `.cursor/rules` file needs neither. The only coding-session benchmark we found is Vectorize's own SDE-Bench, which tests Claude Code, Codex CLI and opencode, not Cursor, so this page
   makes no number claim for them.
 
 If your rules are short and stable, plain files are enough. If the agent should learn from each session and

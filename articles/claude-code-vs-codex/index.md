@@ -65,7 +65,7 @@ Both tools can write to the same external memory. [Hindsight](https://github.com
 **Limits:**
 - **Hosted costs tokens.** Hindsight Cloud charges $10.00 per 1M tokens retained and $0.75 per 1M tokens recalled. The price page was checked on 2026-11-16 ([vectorize.io/pricing](https://vectorize.io/pricing)).
 - **Old Claude Code plugin is retired.** Switching to the package needs `--import-conversations`, and the old recall and retain settings do not carry over.
-- **No coding-agent benchmark.** The BEAM 10M figures (64.1 for Hindsight, 48.6 for Mem0) both come from [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), not an independent test. BEAM is a long-memory test, not a coding-session test.
+- **One coding-agent benchmark, run by Vectorize.** Its SDE-Bench (61 bug-fix tasks, Claude Code and Codex CLI rows) is on [AI coding agent statistics](/articles/ai-coding-agent-statistics/). The BEAM 10M figures (64.1 for Hindsight, 48.6 for Mem0) both come from [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), not an independent test. BEAM is a long-memory test, not a coding-session test.
 
 For how memory works across other coding agents, see [AI coding agent memory](/articles/ai-coding-agent-memory/). For Hindsight in general, see [Hindsight and AI memory](/articles/ai-memory-hindsight/).
 
