@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 5 December 2026 the latest release is v17.2.4 and the repo has **121,841 stars** (121,717 on 4 December, 114,617 on 8 November, 103,771 on 28 October).
+**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 5 December 2026 the latest release is v17.2.4 and the repo has **121,896 stars** (6 December 2026, GitHub API; 121,841 on 5 December, 121,717 on 4 December, 114,617 on 8 November, 103,771 on 28 October).
 
 Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.4 from the same page on 5 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
@@ -123,7 +123,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.2 (4 Dec) | Uninstall keeps a `CLAUDE_CODE_DISABLE_AUTO_MEMORY` value you set yourself. Screenshot uploads to the cloud pause when the server refuses the account (402, 403 or 409), instead of retrying about once an hour | Your own auto-memory setting survives an uninstall |
 | 17.2.3 (4 Dec) | With `CLAUDE_MEM_DEDUP_ENABLED=true`, observations about opposite conditions (`retries > 0` and `retries < 0`) are no longer merged into one row. `CLAUDE_MEM_SKIP_BASH_PATTERNS` now also applies in the server runtime | Fewer wrongly merged notes; skip patterns work in both runtimes |
 
-Stars: 121,841 on 5 December 2026, up from 114,617 on 8 November.
+Stars: 121,896 on 6 December 2026 (GitHub API), up from 114,617 on 8 November. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
@@ -145,7 +145,9 @@ Sources: the [claude-mem README](https://github.com/thedotmack/claude-mem), the 
 
 claude-mem keeps a compressed log of what happened. [Hindsight](/articles/ai-memory-hindsight/) tries to keep conclusions instead: each write extracts facts, times, entities and relationships, and related facts are merged into **observations**, evidence-backed beliefs with supporting quotes and a proof count that get refined as later sessions add evidence rather than overwritten. **Mental models** are standing answers kept current in the background, so reading one is a database read with no retrieval and no LLM call. `reflect` reasons across many memories to answer a question like "why did we drop the Redis cache?", which a log search cannot do.
 
-That matters most as history grows. On the BEAM long-history benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform. Those figures are from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and every number in this space is vendor-run, including the "Agent Memory Benchmark" site, which Vectorize operates. Months of coding sessions on one repo are exactly this kind of history. Hindsight is also MIT with nothing held back: graph and temporal recall, consolidation, observations, mental models and `reflect` are all in the self-hosted server, and it runs against 25+ LLM providers including local Ollama, so it needs no extra API key.
+That matters most as history grows. On the BEAM long-history benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform. Those figures are from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and every number in this space is vendor-run, including the "Agent Memory Benchmark" site, which Vectorize operates. Months of coding sessions on one repo are exactly this kind of history. For Claude Code specifically, the direct Hindsight option is its Coding Agents package: `npx @vectorize-io/hindsight-coding-agents install claude-code` captures sessions automatically, keeps one bank per repo, and since Coding Agents 0.9.0 (30 November 2026) brings memory back after a compaction. The same package covers 22 CLI agents. Its storage can be Hindsight Cloud, a server you run, or a local daemon. (Hindsight's own docs, read 12 November 2026, and its 0.9.0 release notes.)
+
+Hindsight is also MIT with nothing held back: graph and temporal recall, consolidation, observations, mental models and `reflect` are all in the self-hosted server, and it runs against 25+ LLM providers including local Ollama, so it needs no extra API key.
 
 Its limits are real too. It returns about 4x more context per retrieval than Mem0 by default (Mem0's measurement), so set `max_tokens` lower. Each write calls an LLM, which costs more than appending to a log. Its README says it "may be overkill" for simple workflows, and it publishes no compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. A side-by-side is on [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
@@ -164,6 +166,10 @@ Other options are compared in [open-source memory systems compared](/articles/op
 
 
 ## FAQ
+
+### How do I install claude-mem?
+
+Run npx claude-mem install in a terminal, then restart your agent. Inside Claude Code you can instead run /plugin marketplace add thedotmack/claude-mem and then /plugin install claude-mem. Do not rely on npm install -g claude-mem alone: that installs the library only, without the hooks or the worker. The installer then asks you to sign in with an email link; an explicit --provider flag or CLAUDE_MEM_ONLINE_OPTIN=false skips the sign-in. Read in the README on 6 December 2026.
 
 ### What does claude-mem do?
 

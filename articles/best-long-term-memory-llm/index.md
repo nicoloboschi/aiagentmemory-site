@@ -5,9 +5,11 @@
 Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 or 5 December 2026 (licenses for Mem0, Graphiti, LangMem, Letta and Honcho; Honcho's benchmarks). Where a number is self-reported, the table says so.
+**Short answer (checked 6 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Hindsight is MIT-licensed with the full server included, and it reports the largest lead over Mem0 on long histories: 73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page. Mem0 returns the fewest tokens per retrieval (under 7K, by its own measure) against Hindsight's 24K to 44K. Zep, a managed temporal graph, and Letta, agents that edit their own memory files, are the picks if you want a hosted service or a different shape of memory.
 
-This page is the fact sheet. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 6 December 2026. On 6 December: Mem0's README (licence, ADD-only extraction, LoCoMo and LongMemEval), Supermemory's README and docs (95% Recall@15, local binary), and the Letta and Zep pricing pages. Where a number is self-reported, the table says so.
+
+This page is the reference table. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -35,7 +37,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | [MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | Graph-structured memory "cubes"; server uses Neo4j + Qdrant, local plugin uses SQLite | Hybrid (full-text + vector) | Yes | MemOS Cloud |
 | [Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | Structured state in your own database (BYODB) or Memori Cloud | Automatic recall through a wrapped LLM client | BYODB | Memori Cloud |
 
-Two notes the table can't hold. Mem0 removed graph memory from its open-source SDK in v3 ("not being replaced by an OSS equivalent"); it's now a platform feature. And Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch.
+Two notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. And Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch.
 
 ## How each system writes memory
 
@@ -70,16 +72,16 @@ Most memory vendors report scores on [LoCoMo](https://arxiv.org/abs/2402.17753) 
 | MemOS | LoCoMo 88.83, LongMemEval 89.20, BEAM-10M 56.75 | [MemOS README](https://github.com/MemTensor/MemOS) | Self-reported, via its own OmniMemEval harness |
 | Memori | LoCoMo 87% with an average 721 tokens per query | [Memori README](https://github.com/MemoriLabs/Memori) | Self-reported |
 | Cognee | BEAM 100K: 0.79; BEAM 10M: 0.67 | [Cognee BEAM report](https://github.com/topoteretes/cognee/blob/main/cognee/eval_framework/beam/REPORT.md) | Self-reported; Cognee calls the 10M result "exploratory" because settings were tuned on the scored questions |
-| Honcho | LongMemEval-S 90.4, LoCoMo 89.9, BEAM 100K 0.630, BEAM 500K 0.646, BEAM 1M 0.618, BEAM 10M 0.409 (Honcho's scale, 0 to 1) | [honcho.dev/evals](https://honcho.dev/evals/), checked 5 December 2026 | Self-reported; its own page says LoCoMo and LongMemEval are "no longer well suited" to test memory systems |
+| Honcho | LongMemEval-S 90.4, LoCoMo 89.9, BEAM 100K 0.630, BEAM 500K 0.646, BEAM 1M 0.618, BEAM 10M 0.409 (Honcho's scale, 0 to 1) | [honcho.dev/evals](https://honcho.dev/evals/), checked 5 December 2026 | Self-reported; its own page says "LongMem is no longer well suited" and "LoCoMo is not well suited" to test memory systems (evals page, checked 6 December 2026) |
 | Letta, LangMem | No memory benchmark scores in their READMEs | | |
 
 ### A competitor's table that puts Hindsight first
 
 Every row above is the vendor scoring itself, which is the main reason the table can't be read as a ranking. One partial exception is worth knowing, and it is worth being precise about what it is and isn't.
 
-[Mnemosyne](https://github.com/mnemosyne-oss/mnemosyne), an MIT-licensed SQLite memory layer with about 3,455 GitHub stars, ran BEAM on itself and published the result next to Hindsight's: **Mnemosyne 65.2%, Honcho 63.0%, Hindsight 73.4%, LIGHT 35.8%, plain RAG 32.3%** at the 100K scale. Its README states plainly: "Hindsight leads on this benchmark as published."
+[Mnemosyne](https://github.com/mnemosyne-oss/mnemosyne), an MIT-licensed SQLite memory layer (MIT per its README, checked 6 December 2026), ran BEAM on itself and published the result next to Hindsight's: **Mnemosyne 65.2%, Honcho 63.0%, Hindsight 73.4%, LIGHT 35.8%, plain RAG 32.3%** at the 100K scale. Its README states plainly: "Hindsight leads on this benchmark as published."
 
-What that is: a competing project putting a rival ahead of itself in its own README, which a vendor comparison page rarely does. What it is **not**: an independent re-run. Mnemosyne measured its own 65.2% and took Hindsight's 73.4% from Hindsight's published results, and its own caveat says the two used different judge models (DeepSeek V4 Flash for Mnemosyne's run, Llama-4-Maverick for Hindsight's), so the scores in that row are not directly comparable. Mnemosyne also labels its figures as measured on v3.0.0 (May 2026) and not re-run since. One more mismatch to note, since a reader can spot it: Hindsight's own benchmarks site lists **75** at BEAM 100K, not the 73.4 Mnemosyne's table quotes, so even a borrowed number has drifted between the two pages. Nobody outside the vendors has yet run BEAM across these systems under one judge, which is the measurement the field is still missing. The two systems are compared in full in [Mnemosyne vs Hindsight](/articles/mnemosyne-vs-hindsight/).
+What that is: a competing project putting a rival ahead of itself in its own README, which a vendor comparison page rarely does. What it is **not**: an independent re-run. Mnemosyne measured its own 65.2% and took Hindsight's 73.4% from Hindsight's published results, and its own caveat says the two used different judge models (DeepSeek V4 Flash for Mnemosyne's run, Llama-4-Maverick for Hindsight's), so the scores in that row are not directly comparable. Mnemosyne also labels its figures as measured on v3.0.0 (May 2026) and not re-run since. One more mismatch to note, since a reader can spot it: Hindsight's own benchmarks site lists **75** at BEAM 100K, not the 73.4 Mnemosyne's table quotes, so even a borrowed number has drifted between the two pages. We found no run of BEAM across these systems under one judge by anyone outside the vendors, which is the measurement the field is still missing. The two systems are compared in full in [Mnemosyne vs Hindsight](/articles/mnemosyne-vs-hindsight/).
 
 Two patterns stand out. First, the top claimed scores on both main benchmarks are now in the high 80s to mid 90s, so these tests may be close to saturated for separating systems. Second, larger tests like BEAM 10M show much bigger spreads, though only a few vendors report them: Cognee 0.67 (its own "exploratory" run), Hindsight 64.1, MemOS 56.75 and Mem0 48.6. For how these benchmarks work and where they fall short, see [LLM memory evaluation](/articles/llm-memory-evaluation/).
 
@@ -125,7 +127,7 @@ Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 
 
 ## Which is the best LLM memory?
 
-No system wins on every axis, and the published benchmarks can't settle it. The deciding factors are usually license and hosting, the shape of your data, and how much infrastructure you're willing to run. If your agent's histories run into the millions of tokens, or you want graph, temporal recall and consolidation fully open source, the published data points to Hindsight; if the smallest prompt per retrieval matters most, Mem0. The [decision guide by use case](/articles/best-ai-memory-framework/) walks through those choices, and [open-source memory systems compared](/articles/open-source-memory-systems-compared/) covers repo activity, stars and languages.
+No system wins on every axis, and the published benchmarks can't settle it. The deciding factors are usually license and hosting, the shape of your data, and how much infrastructure you're willing to run. If your agent's histories run into the millions of tokens, Hindsight reports the clearest lead over Mem0 (73.9 vs 64.1 on BEAM 1M). If you want graph, temporal recall and consolidation in a fully open-source server, Hindsight's MIT release includes them. If the smallest prompt per retrieval matters most, Mem0. The [decision guide by use case](/articles/best-ai-memory-framework/) walks through those choices, and [open-source memory systems compared](/articles/open-source-memory-systems-compared/) covers repo activity, stars and languages.
 
 
 ## FAQ
@@ -144,7 +146,7 @@ It is the component that stores what an agent learns outside the model and retri
 
 ### Which LLM memory systems are fully open source?
 
-Hindsight (MIT, with the full server, graph and mental models included), Letta Code (Apache-2.0), Graphiti (Apache-2.0), Cognee (Apache-2.0), Mem0's open-source SDK (Apache-2.0, though its graph memory is a platform feature since v3), MemOS (Apache-2.0), Memori (Apache-2.0), and Honcho (AGPL-3.0, which asks you to publish changes if you run a modified copy as a network service). Zep is commercial. Supermemory's local server is a free binary whose source is not public.
+Hindsight (MIT, with the full server, graph and mental models included), Letta Code (Apache-2.0), Graphiti (Apache-2.0), Cognee (Apache-2.0), Mem0's open-source SDK (Apache-2.0; its README does not describe graph memory), MemOS (Apache-2.0), Memori (Apache-2.0), and Honcho (AGPL-3.0, which asks you to publish changes if you run a modified copy as a network service). Zep is commercial. Supermemory's local server is a free binary whose source is not public (its docs, read 6 December 2026).
 
 ### Mem0 or Hindsight: which should I pick?
 
@@ -164,5 +166,5 @@ Letta's free plan is $0 and covers 3 stateful agents. Pro is $20 a month, with $
 
 ### What is the best long-term memory for an LLM?
 
-It depends on the job. Fact extraction systems like Mem0 or Supermemory suit user personalization, temporal graphs like Zep or Graphiti suit changing facts, and systems like Hindsight or Letta target agents that learn over time. For very long histories, Hindsight has the strongest published BEAM 1M score. Test two candidates on your own data.
+It depends on the job. Fact extraction systems like Mem0 or Supermemory suit user personalization, temporal graphs like Zep or Graphiti suit changing facts, and systems like Hindsight or Letta target agents that learn over time. For very long histories, Hindsight reports 73.9 on BEAM 1M, against 64.1 for Mem0 on Mem0's own comparison page. past.dev's own run reports 90.65 on BEAM 1M, so no single BEAM number settles the choice. Test two candidates on your own data.
 
