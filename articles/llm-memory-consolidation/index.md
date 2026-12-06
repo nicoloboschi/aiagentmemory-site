@@ -119,9 +119,9 @@ Two lessons line up with the rest of this page. First, PreCoMem's PROFILE stage 
 
 ## Newest preprint: E2Mem (3 December 2026)
 
-[E2Mem](https://arxiv.org/abs/2612.05645) (Zhang, Liu and Zhao, submitted 3 Dec 2026) builds memory in chunks cut at semantic boundaries, not at fixed lengths or single sentences, and uses reinforcement learning to refine what the agent writes. Its authors report a 2.7x context compression ratio on LongMemEval, with accuracy 4.1% to 47.0% above their baselines. These are the authors' own numbers from the abstract, not reproduced here, and the paper is one week old. Read it as a direction, not a result to plan around.
+[E2Mem](https://arxiv.org/abs/2612.05645) (Zhang et al., submitted 3 Dec 2026) builds memory in chunks cut at semantic boundaries, not at fixed lengths or single sentences, and uses reinforcement learning to refine what the agent writes. Its authors report a 2.7x context compression ratio on LongMemEval, with accuracy 4.1% to 47.0% above their baselines. These are the authors' own numbers from the abstract, not reproduced here, and the paper was three days old when checked on 6 December 2026. Read it as a direction, not a result to plan around.
 
-A second preprint from 2 December 2026 tackles a gap the table above does not cover: when you update one fact, the conclusions built on it go stale too. [DUNE](https://arxiv.org/abs/2612.03740) (Ma, Zhang and Chen) maps evidence and the conclusions derived from it into a graph and propagates each source update through it. Its authors built DRM-bench, 3,200 two-session scenarios, and report 84.8% on source updates and 73.6% on derived updates, the best of the methods they tested. Again, these are the authors' own figures from the abstract.
+A second preprint from 2 December 2026 tackles a gap the table above does not cover: when you update one fact, the conclusions built on it go stale too. [DUNE](https://arxiv.org/abs/2612.03740) (Ma et al., 2 Dec 2026) maps evidence and the conclusions derived from it into a graph and propagates each source update through it. Its authors built DRM-bench, 3,200 two-session scenarios, and report 84.8% on source updates and 73.6% on derived updates, the best of the methods they tested. Again, these are the authors' own figures from the abstract.
 
 ## When to run consolidation
 
