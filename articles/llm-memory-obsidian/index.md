@@ -2,12 +2,12 @@
 
 > Yes, Obsidian can be AI agent memory (checked Dec 2026): an agent keeps a Markdown wiki built from your sources, after Karpathy's LLM Wiki gist (April 2026).
 
-Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 **Yes, Obsidian can be an AI agent's memory.** Using Obsidian as LLM memory means letting an AI agent write and maintain a folder of linked Markdown notes that you browse in Obsidian. The best-known version is **Andrej Karpathy's LLM Wiki**, published as a gist in April 2026. You drop sources into a folder, the agent compiles them into wiki pages, and both of you read the wiki instead of re-searching raw documents.
 
-This page explains what Karpathy actually proposed, how to set it up with Obsidian, the tools that help it scale, and when a memory server fits better. The main source is Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), created April 4, 2026. We re-read it on 4 December 2026, along with Basic Memory's latest release (v1.0.0, 29 October 2026) and the Hindsight Obsidian plugin's README (Hindsight's latest release is v1.3.1, 2 December 2026).
+This page explains what Karpathy actually proposed, how to set it up with Obsidian, the tools that help it scale, and when a memory server fits better. The main source is Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), created April 4, 2026. We re-read it on 6 December 2026, along with Basic Memory's latest release (v1.0.0, 29 October 2026), the Hindsight Obsidian plugin's README (latest plugin release 0.4.1, 24 November 2026) and Hindsight's latest release (v1.3.1, 2 December 2026).
 
 ## What is Karpathy's LLM Wiki?
 
@@ -78,15 +78,31 @@ if __name__ == "__main__":
     lint(sys.argv[1] if len(sys.argv) > 1 else "wiki")
 ```
 
+## How the options compare (checked 6 December 2026)
+
+Each row comes from that project's own README, docs or release page, opened on 6 December 2026. Stars are from the GitHub API that day.
+
+| Option | Who writes the notes | How it finds notes | License, latest release, stars |
+|---|---|---|---|
+| Karpathy's LLM Wiki (the pattern) | The agent, from sources you put in `raw/` | `index.md` first; a search tool such as qmd past moderate scale | No code: an "idea file" in the gist |
+| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.0.0 (29 Oct 2026); 4,854 stars |
+| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,874 stars |
+| [Obsidian CLI](https://obsidian.md/cli) | Any agent that can run a shell command | `obsidian search query="..."` on the running app | Obsidian's own; early access (see above) |
+| [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight-obsidian) | You. The vault stays the source; the plugin syncs one way into a Hindsight bank | A chat panel answers with `reflect` and cites the notes it used; beta | Hindsight; plugin release 0.4.1 (24 Nov 2026) |
+
+**Where Hindsight leads here:** its README lists Ollama, LM Studio and llama.cpp as fully local LLM providers, so the server and its LLM calls can stay on your own machine (README, checked 6 December 2026). Its chat answers cite the source notes.
+
+**Its limits for a vault:** the plugin is in beta; chat conversations are not stored by default, and turning that on creates memory outside your vault; each note goes through an LLM extraction step when it is retained, so a large vault costs LLM calls. We have not tested it on a local model.
+
 ## Scaling past index.md
 
 Karpathy's gist says the index "works surprisingly well at moderate scale (~100 sources, ~hundreds of pages)" without embeddings. Past that, a search tool helps. Options:
 
 - **qmd.** Karpathy mentions [qmd](https://github.com/tobi/qmd), a local Markdown search engine with BM25, vector search and LLM reranking, all on-device. It has a CLI and an MCP server (`qmd mcp`) with tools like `query` and `get`.
-- **Obsidian CLI.** Obsidian has an official command-line interface (it needs Obsidian's 1.12.7 or later installer, per Obsidian's CLI help page, checked 5 December 2026) that talks to the running app: `obsidian search query="..."`, `obsidian read`, `obsidian create`. An agent can call it from a shell.
+- **Obsidian CLI.** Obsidian has an official command-line interface that talks to the running app: `obsidian search query="..."`, `obsidian read`, `obsidian create`. An agent can call it from a shell. It is an early-access feature: Obsidian's help page warns that commands may change, and the help pages we could reach name different installer versions (1.11.7 and 1.12.7), so check the page before you set it up. We read the commands through a web search on 6 December 2026, because the help page would not load in our check.
 - **Basic Memory.** An AGPL-3.0 MCP server that stores notes as Markdown with an SQLite index. Point Obsidian at its folder and both see the same files. Version 1.0 (29 October 2026) renamed its MCP tools to `bm_write`, `bm_read`, `bm_search` and so on, so older prompts that call `write_note` need updating; the full list is in [AI memory MCP servers](/articles/ai-memory-mcp-server/#other-memory-mcp-servers-compared).
 - **OpenClaw Memory Wiki.** [OpenClaw's](/articles/openclaw-ai-agent-memory/) `memory-wiki` plugin compiles agent knowledge into a vault with structured claims and evidence, and can write Obsidian-friendly Markdown.
-- **A memory server over the vault.** Hindsight's [Obsidian plugin](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) (beta, installed through BRAT) syncs a vault one way into a Hindsight bank, tags notes by vault, folder and date, and answers questions with citations to the source notes; the vault stays the source of truth. Limits from its README: it is in beta, chat conversations are not stored by default, and each note goes through an LLM extraction step when it is retained, so syncing a large vault costs LLM calls. The same README (checked 5 December 2026) also describes a `hindsight-obsidian-sync` command for running that sync on a headless server, for example a vault kept current by Obsidian Sync.
+- **A memory server over the vault.** Hindsight's [Obsidian plugin](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) (beta, installed through BRAT) syncs a vault one way into a Hindsight bank, tags notes by vault, folder and date, and answers questions with citations to the source notes; the vault stays the source of truth. Limits from its README: it is in beta, chat conversations are not stored by default, and each note goes through an LLM extraction step when it is retained, so syncing a large vault costs LLM calls. The same README (checked 6 December 2026) also describes a `hindsight-obsidian-sync` command for running that sync on a headless server, for example a vault kept current by Obsidian Sync.
 
 ### Dating notes by last edit (Hindsight v1.2.0)
 
@@ -115,16 +131,17 @@ The wiki pattern shines for one person or a small team building up understanding
 
 Anthropic tested the same pattern at scale in November 2026: a wiki that Claude built over 128 offline "dreaming" sessions on a 420M-token corpus took its answers from 13% to 48% of graded criteria on its own, and search plus wiki reached 61% against 53% for search alone, while on a single-document task the wiki gave no gain and grew larger than the sources. The numbers and the limits are in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
-## What the sources say, checked 5 December 2026
+## What the sources say, checked 6 December 2026
 
 | Claim | Where it comes from | Checked |
 |---|---|---|
-| The pattern is an "idea file" with no code; the agent builds your version | Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (created 4 April 2026) | 5 Dec 2026 |
-| The schema file is `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex | The same gist | 5 Dec 2026 |
-| One source may touch 10 to 15 wiki pages on ingest | The same gist | 5 Dec 2026 |
-| The index works at moderate scale, about 100 sources and hundreds of pages | The same gist | 5 Dec 2026 |
-| The latest Basic Memory release is v1.0.0 | Its GitHub releases page (the `latest` link points to tag v1.0.0) | 5 Dec 2026 |
-| Hindsight's latest release is 1.3.1 (2 December 2026) | [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1) | 5 Dec 2026 |
+| The pattern is an "idea file" with no code; the agent builds your version | Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (created 4 April 2026) | 6 Dec 2026 |
+| The schema file is `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex | The same gist | 6 Dec 2026 |
+| One source may touch 10 to 15 wiki pages on ingest | The same gist | 6 Dec 2026 |
+| The index works at moderate scale, about 100 sources and hundreds of pages | The same gist | 6 Dec 2026 |
+| The latest Basic Memory release is v1.0.0 | Its GitHub releases page (the `latest` link points to tag v1.0.0) | 6 Dec 2026 |
+| Hindsight's latest release is 1.3.1 (2 December 2026) | [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1) and its GitHub releases page | 6 Dec 2026 |
+| The Obsidian plugin is in beta, one-way sync, chat not stored by default, headless `hindsight-obsidian-sync` command | [Plugin README](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) | 6 Dec 2026 |
 
 The gist is an idea, not a tool, so none of these rows is a benchmark. The Claude wiki test in the section above is the only measured result on this page.
 
@@ -156,6 +173,10 @@ Create a vault with a raw/ folder for sources the agent never edits and a wiki/ 
 ### Can Obsidian sync with a memory server?
 
 Yes, through Hindsight's Obsidian plugin. It is in beta and is installed with BRAT. It syncs your vault one way into a Hindsight bank, and chat answers cite the notes they came from. The vault stays the source of truth, and each note costs an LLM call when it is retained.
+
+### Which Obsidian memory option should I use?
+
+Pick by who should write the notes. If the agent should write and maintain a wiki, use Karpathy's pattern with a Markdown folder, optionally with Basic Memory (AGPL-3.0, v1.0.0) as the MCP server over it. If the agent only needs to search your notes and answer with citations, use Hindsight's Obsidian plugin (beta, installed with BRAT; latest release 0.4.1, 24 November 2026), which syncs your vault one way into a memory bank. Checked 6 December 2026; these are the options we could confirm in their docs.
 
 ### How does a memory server date notes I keep editing?
 

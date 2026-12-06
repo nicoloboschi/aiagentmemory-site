@@ -2,7 +2,7 @@
 
 > Local LLMs don't remember between chats. How to add persistent memory offline: chat apps, MCP, and tested Python with Ollama, SQLite, Mem0 and the Agno agent framework.
 
-Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-12-06 · aiagentmemory.org
 
 
 A **local LLM has no memory of its own**. Ollama, LM Studio and llama.cpp process each request and keep nothing. To give a local LLM memory, use a chat app with a memory feature (Open WebUI, AnythingLLM), connect a local MCP memory server, or build it: save facts to SQLite or a local vector store, embed them with a local model, and add the relevant ones to each prompt. For a lightweight open-source agent in Python with SQLite memory on Ollama, use [Agno](#lightweight-open-source-agents-with-sqlite-memory) (Apache-2.0) or the [short script below](#example-1-local-memory-from-scratch-with-ollama-and-sqlite). Every tool here is free to run locally, with no usage limits beyond your hardware ([licenses](#licenses-and-cost-of-local-memory-tools)). To run the Claude Code coding agent on a local Ollama model, see [Claude Code with Ollama](/articles/claude-code-ollama/).
@@ -19,11 +19,11 @@ A bigger window still empties when the chat ends. Long-term memory needs storage
 
 ## Local AI apps with long-term memory
 
-If you just want a local chat app that remembers you, these are the options we could confirm in each project's docs (re-read 5 December 2026).
+If you just want a local chat app that remembers you, these are the options we could confirm in each project's docs (Open WebUI, AnythingLLM and Jan re-read 6 December 2026; LM Studio not re-read this run).
 
 | App | Built-in memory | How it works | Where it's stored |
 |---|---|---|---|
-| [Open WebUI](https://docs.openwebui.com/features/chat-conversations/memory) | Yes | You add memories in Settings > Personalization > Memory; with native function calling, the model manages them with tools like `add_memory` and `search_memories` | Your Open WebUI database, per user |
+| [Open WebUI](https://docs.openwebui.com/features/chat-conversations/memory) | Yes | You add memories in Settings > Personalization > Memory; with native function calling, the model can look up and save memories itself with built-in memory tools | Your Open WebUI database, per user |
 | [AnythingLLM](https://docs.anythingllm.com/features/memories) | Yes, off by default | Workspace memories (20 max) and global memories (5 max); optional automatic extraction from recent conversations | Your AnythingLLM instance |
 | Jan | Not yet | Homepage lists Memory as "Coming Soon"; assistants give fixed instructions only | n/a; can connect MCP servers |
 | LM Studio | No built-in feature found | Search across chats (0.3.27); MCP host since 0.3.17; community memory plugins on the LM Studio Hub | Depends on the plugin or MCP server |
@@ -32,7 +32,7 @@ Two caveats from the docs themselves. Open WebUI warns that memory quality "depe
 
 If your notes already live in Obsidian, you can keep them as the agent's memory without a database: see [Obsidian memory for AI agents](/articles/llm-memory-obsidian/) for the Karpathy-style wiki and the Hindsight sync.
 
-**AnythingLLM's memory, in detail.** Memories are off by default; turn on Enable Personalization to start. Workspaces can hold up to 20 memories each, and global memories are capped at 5. Automatic extraction runs in two steps: an Observer proposes up to 3 candidate facts per run, and a Reflector checks them against existing memories. The docs do not state a default interval, so check the settings in your version. Memories go into the system prompt under a `## Things I Remember About You` heading. The docs warn that "Memory content is sent to your LLM provider as part of the system prompt," and say not to store passwords or API keys. If privacy is why you run locally, pair AnythingLLM with a local model. Source: [AnythingLLM memories docs](https://docs.anythingllm.com/features/memories), read 2026-12-05.
+**AnythingLLM's memory, in detail.** Memories are off by default; turn on Enable Personalization to start. Workspaces can hold up to 20 memories each, and global memories are capped at 5. Automatic extraction runs in two steps: an Observer proposes up to 3 candidate facts per run, and a Reflector checks them against existing memories. The docs do not state a default interval, so check the settings in your version. Memories go into the system prompt under a `## Things I Remember About You` heading. The docs warn that "Memory content is sent to your LLM provider as part of the system prompt," and say not to store passwords or API keys. If privacy is why you run locally, pair AnythingLLM with a local model. Source: [AnythingLLM memories docs](https://docs.anythingllm.com/features/memories), read 2026-12-06.
 
 **MCP memory servers** work with any app that can host MCP, including Jan and LM Studio. The reference [Knowledge Graph Memory Server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) stores entities, relations and observations in a local JSONL file you can point anywhere with `MEMORY_FILE_PATH`. Since version 2.0 (October 2026) it needs Node.js 24 or later; [what changed in 2.0](/articles/ai-memory-mcp-server/#what-changed-in-server-memory-10-and-20-october-2026) has the upgrade notes. More options are in [AI memory MCP servers](/articles/ai-memory-mcp-server/).
 
@@ -134,7 +134,7 @@ Our run (with `qwen2.5:1.5b-instruct` as the LLM) printed `0.43 User is vegetari
 If you want an agent framework rather than a memory library, two open-source options keep memory in a local SQLite file and run on Ollama. (OpenClaw does too for its search index: its memory is Markdown notes, embedded with Ollama when you set `memory.search.provider` to `ollama`; see [OpenClaw memory](/articles/openclaw-ai-agent-memory/).)
 
 - **[Agno](https://docs.agno.com/memory/overview)** (Python): pass `db=SqliteDb(...)` and `update_memory_on_run=True`, and the agent saves sessions plus extracted user memories in one SQLite file.
-- **[Hermes Agent](/articles/hermes-agent-memory/)** (a full agent, not a library): keeps session history in SQLite with FTS5 full-text search, and small `MEMORY.md` and `USER.md` files, as its README describes (checked 5 December 2026). Its [provider docs](https://hermes-agent.nousresearch.com/docs/integrations/providers) point it at Ollama with `provider: custom` and `base_url: http://localhost:11434/v1`, and its example sets `context_length: 64000` with a warning that Ollama's default window is too small. The docs state no minimum, so set a value your hardware can hold.
+- **[Hermes Agent](/articles/hermes-agent-memory/)** (a full agent, not a library): keeps session history in a full-text searchable store (FTS5 search) and small `MEMORY.md` and `USER.md` files, as its README describes (checked 6 December 2026). Its [provider docs](https://hermes-agent.nousresearch.com/docs/integrations/providers) point it at Ollama with `provider: custom` and `base_url: http://localhost:11434/v1`, and its example sets `context_length: 64000` with a warning that Ollama's default window is too small. The docs state no minimum, so set a value your hardware can hold.
 
 The Agno version of the peanut test, tested with `agno` 3.1.8 and `ollama` 0.6.3:
 
@@ -161,7 +161,7 @@ In our run, `gemma4:e2b` stored two facts ("User is allergic to peanuts.", "User
 
 Several agent memory servers accept a local model as their LLM, so you can self-host the whole stack:
 
-- **[Hindsight](https://github.com/vectorize-io/hindsight)** lists `ollama`, `lmstudio` and `llamacpp` as fully local LLM providers. It runs under Docker, pip or embedded in Python, and can use an embedded Postgres (`pg0`), so you don't need a database server. Clients are Python, TypeScript and Go, and its MCP server works with MCP hosts like LM Studio and Jan. It's MIT-licensed with every feature in the open-source release: graph and time-aware search, consolidation of facts into observations, and `reflect`. The local catch: each write and each consolidation pass calls your LLM, so a small model on a laptop does a lot more work than with a plain SQLite store. It also returns more text per lookup than Mem0 by default (about 4x, by Mem0's own measurements), which matters with Ollama's 4k default window: set `max_tokens` on recall lower. Its README (checked 5 December 2026) lists `ollama`, `lmstudio` and `llamacpp` as fully local providers. Limit: every retain runs an LLM extraction, so a small local model pulls out fewer facts. We have not tested Hindsight on a local model.
+- **[Hindsight](https://github.com/vectorize-io/hindsight)** lists `ollama`, `lmstudio` and `llamacpp` as fully local LLM providers. It runs under Docker, pip or embedded in Python, and can use an embedded Postgres (`pg0`), so you don't need a database server. Clients are Python, TypeScript and Go, and it has an MCP server. It's MIT-licensed with every feature in the open-source release: graph and time-aware search, consolidation of facts into observations, and `reflect`. The local catch: each write and each consolidation pass calls your LLM, so a small model on a laptop does a lot more work than with a plain SQLite store. It also returns more text per lookup than Mem0 by default (about 4x, by Mem0's own measurements), which matters with Ollama's 4k default window: set `max_tokens` on recall lower. Its README (checked 6 December 2026) lists `ollama`, `lmstudio` and `llamacpp` as fully local providers. Limit: every retain runs an LLM extraction, so a small local model pulls out fewer facts. We have not tested Hindsight on a local model.
 - **Mem0's self-hosted server** wraps the library above in a FastAPI service with Postgres and pgvector.
 - **Letta** (see [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/)) and **Cognee** can also be self-hosted; check each project's docs for current local-model support before you commit.
 
@@ -173,14 +173,14 @@ Run locally, none of these tools has a free tier or a usage cap: you pay only fo
 
 | Tool | What it is | License | GitHub stars (date we collected them) |
 |---|---|---|---|
-| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 187,830 (22 Nov 2026) |
+| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,283 (6 Dec 2026) |
 | SQLite | Stores the memory file | [Public domain](https://sqlite.org/copyright.html) | n/a |
-| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,347 (1 Dec 2026) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT | 268,256 (4 Dec 2026) |
-| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,051 (4 Dec 2026) |
-| [Hindsight](https://github.com/vectorize-io/hindsight) | Memory server | MIT, full server in the open-source release | 64,942 (4 Dec 2026) |
-| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 68,502 (22 Nov 2026) |
-| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License (BSD-3 style plus a rule: keep the "Open WebUI" branding once a deployment has more than 50 users in 30 days) | 159,245 (22 Nov 2026) |
+| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,402 (6 Dec 2026) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT | 268,587 (6 Dec 2026) |
+| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,103 (6 Dec 2026) |
+| [Hindsight](https://github.com/vectorize-io/hindsight) | Memory server | MIT, full server in the open-source release | 65,155 (6 Dec 2026) |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 68,945 (6 Dec 2026) |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License (BSD-3 style plus a rule: keep the "Open WebUI" branding once a deployment has more than 50 users in 30 days) | 160,333 (6 Dec 2026) |
 
 The star counts come from the GitHub REST API pulls on our own statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them.
 
@@ -215,7 +215,11 @@ Yes. Agno (Apache-2.0) is a Python agent framework: pass SqliteDb(db_file=...) a
 
 ### Can Hindsight run fully on your own machine?
 
-Yes. Its README (checked 5 December 2026) lists Ollama, LM Studio and llama.cpp as fully local LLM providers, and it can run its database embedded (pg0) so no separate database server is needed. Every retain still runs an LLM extraction, so a small local model extracts less than a large one. Version 1.3.1 (2 December 2026) fixed consolidation stalls with Ollama, according to [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1).
+Yes. Its README (checked 6 December 2026) lists Ollama, LM Studio and llama.cpp as fully local LLM providers, and it can run its database embedded (pg0) so no separate database server is needed. Every retain still runs an LLM extraction, so a small local model extracts less than a large one. Version 1.3.1 (2 December 2026) fixed consolidation stalls with Ollama, according to [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1).
+
+### What database works for agent memory that only lasts one run in Python?
+
+SQLite's in-memory database, sqlite3.connect(':memory:'). It lives only as long as its connection, and two connections get two separate empty databases, according to the SQLite docs (sqlite.org/inmemorydb.html). If the memory must survive a restart, use a file instead, as Example 1 does with memory.db.
 
 ### Does Jan have long-term memory?
 
@@ -223,7 +227,7 @@ Not as a finished feature as of October 2026. Jan's homepage lists Memory as Com
 
 ### Does llama.cpp have persistent memory?
 
-No. llama.cpp keeps nothing between requests, the same as Ollama and LM Studio. Your app has to resend the conversation or call a memory layer each time. Hindsight's README, checked 5 December 2026, lists llama.cpp as a fully local LLM provider, so a memory server can run on it.
+No. llama.cpp keeps nothing between requests, the same as Ollama and LM Studio. Your app has to resend the conversation or call a memory layer each time. Hindsight's README, checked 6 December 2026, lists llama.cpp as a fully local LLM provider, so a memory server can run on it.
 
 ### What database should I use for agent memory in Python?
 
@@ -231,7 +235,7 @@ For one user, SQLite: it is one file with no server, and Example 1 in this artic
 
 ### Does Ollama have usage limits?
 
-Not on your own hardware. Ollama's pricing page, checked 5 December 2026, says 'Running models on your own hardware is always unlimited.' Only its cloud models are metered, in usage credits on the Pro, Max, Team and pay-as-you-go plans.
+Not on your own hardware. Ollama's pricing page, checked 6 December 2026, says 'Running models on your own hardware is always unlimited.' Only its cloud models are metered, in usage credits on the Pro, Max, Team and pay-as-you-go plans.
 
 ### How do I add a memory function to a local model in Python?
 

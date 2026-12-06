@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/best-ai-memory-framework/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-The **best AI agent memory** in 2026 depends on what your agent must remember and where it has to run. For long histories, coding agents and a memory server you can run yourself under MIT, Hindsight is the strongest pick. Its BEAM scores at 1M and 10M tokens (73.9 and 64.1) are ahead of Mem0's (64.1 and 48.6) on Mem0's own comparison page, though every score here is vendor-run. For chat personalization, Mem0 or Supermemory are the quickest to add, and Mem0 leads DolphinBench, a benchmark its own team ran. For facts that change over time, Zep or Graphiti. For LangGraph apps, LangMem. Test two on your own data before you commit. Checked 5 December 2026.
+The **best AI agent memory** in 2026 depends on what your agent must remember and where it has to run. For long histories, coding agents and a memory server you can run yourself under MIT, Hindsight is the strongest pick. Its BEAM scores at 1M and 10M tokens (73.9 and 64.1) are ahead of Mem0's (64.1 and 48.6) on Mem0's own comparison page, though every score here is vendor-run. For chat personalization, Mem0 or Supermemory are the quickest to add, and Mem0 leads DolphinBench, a benchmark its own team ran. For facts that change over time, Zep or Graphiti. For LangGraph apps, LangMem. Test two on your own data before you commit. Checked 6 December 2026.
 
 This page is the advice. For the raw facts on each system (license, storage, retrieval, benchmarks) see the [LLM memory comparison table](/articles/llm-memory-comparison/). For Mem0 next to the other options, see [Mem0 alternatives](/articles/mem0-alternatives-compared/). For background on memory types, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -13,7 +13,7 @@ This page is the advice. For the raw facts on each system (license, storage, ret
 
 **An AI memory framework is a library or service that stores what an agent learns from interactions and returns the relevant parts on later calls.** It's also called a **memory layer**, **memory API** or **memory provider**. The terms overlap: a "layer" sits between your app and the LLM, an "API" or "provider" is usually the hosted version of the same thing.
 
-Here's the short answer by situation. This use-case table has no numbers. The prices, licenses and benchmarks are in the systems table below, checked on 5 December 2026.
+Here's the short answer by situation. This use-case table has no numbers. The prices, licenses and benchmarks are in the systems table below, checked on 6 December 2026.
 
 | If you need... | Start with | Also consider |
 |---|---|---|
@@ -29,20 +29,20 @@ Here's the short answer by situation. This use-case table has no numbers. The pr
 | Modeling many people and agents in one app | Honcho | Zep |
 | Local, human-readable notes your AI shares with you | Basic Memory | Letta Code (MemFS) |
 
-## Main systems compared (checked 5 December 2026)
+## Main systems compared (checked 6 December 2026)
 
-One row per system. Stars and licenses come from each GitHub repo's API on 5 Dec 2026 (stars measure attention, not quality). Prices and benchmark claims come from each vendor's own pages that day. Hindsight's prices are from vectorize.io/pricing (which now shows the hindsight.ai pricing page). "None found" means the vendor's own pages we read on 5 Dec have no benchmark number.
+One row per system. Stars and licenses come from each GitHub repo's API on 6 Dec 2026 (stars measure attention, not quality). Prices and benchmark claims come from each vendor's own pages that day. Hindsight's prices are from vectorize.io/pricing. "None found" means the vendor's own pages we read on 6 Dec have no benchmark number.
 
-| System | Stars (5 Dec) | License | Self-hosting | Hosted price | Benchmark scores, and who ran them |
+| System | Stars (6 Dec) | License | Self-hosting | Hosted price | Benchmark scores, and who ran them |
 |---|---|---|---|---|---|
-| Hindsight (repo `hindsightai/hindsight`) | 65,095 | MIT | Yes, free. The full server is open: graph, temporal recall, reflect, mental models | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories free to store for 30 days, then $0.25 per 1M tokens a month. Free starting credit | LongMemEval 94.6, LoCoMo 92, BEAM 1M 73.9, BEAM 10M 64.1. Run by Hindsight; Mem0's comparison page shows the same figures. DolphinBench (Mem0's team): 69.50 |
-| Mem0 | 70,091 | Apache-2.0 | Yes. Graph memory, Dream and user profiles are Custom-plan features on its platform | Free: 10,000 adds and 1,000 retrievals a month for 30 days, model calls on Mem0; then your own LLM key, 50,000 adds and 10,000 retrievals. Custom for more | LongMemEval 94.4, LoCoMo 92.5, BEAM 1M 64.1, BEAM 10M 48.6, on Mem0's comparison page (the page does not say who ran them). DolphinBench (Mem0's team): 70.67, first |
-| Zep (Graphiti repo: 33,324) | 5,037 | Zep Cloud is closed; Graphiti, its open-source engine, is Apache-2.0 | Graphiti is self-hosted. The Zep docs and README we read on 5 Dec describe no self-hosted Zep edition | Free: 10,000 credits a month. Flex $125 a month for 50,000 credits, then $25 per 10,000 | None found on Zep's own pages |
-| Letta (`letta-ai/letta-code`, the active repo) | 3,969 | Apache-2.0 | Yes | Free: 3 stateful agents, bring your own keys. Pro $20 a month with $20 of credits | None found in the letta-code README |
-| Cognee | 33,854 | Apache-2.0 | Yes | Standard $0 a month with 100M tokens included, then $0.10 per 1M tokens | BEAM 100K 0.79 and BEAM 10M 0.67, on a 0-1 scale, self-reported in its README and marked exploratory at 10M |
-| Supermemory | 32,065 | MIT for the repo; its server source is not in it | Local binary, free up to 10,000 stored documents. Self-hosting on Scale ($399 a month) and Enterprise | Free $0 with $5 of credits a month. Pro $19 a month ($20 of credits). Max $100. Scale $399 | Its README claims #1 on LongMemEval, LoCoMo and ConvoMem, and 95% Recall@15 on LongMemEval. Self-reported; recall, not answer accuracy |
-| LangMem | 1,808 | MIT | Yes, a library that uses LangGraph's store | No hosted price | None found in its README |
-| Honcho | 8,396 | AGPL-3.0 | Yes; AGPL has network-use obligations | Managed option; price not re-read on 5 Dec | DolphinBench (Mem0's team): 68.50. Its README gives no benchmark number |
+| Hindsight (repo `hindsightai/hindsight`) | 65,155 | MIT | Yes, free. The full server is open: graph, temporal recall, reflect, mental models | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories free to store for 30 days, then $0.25 per 1M tokens a month. Free starting credit | LongMemEval 94.6, LoCoMo 92, BEAM 1M 73.9, BEAM 10M 64.1. Run by Hindsight; Mem0's comparison page shows the same figures. DolphinBench (Mem0's team): 69.50 |
+| Mem0 | 70,103 | Apache-2.0 | Yes. Graph memory, Dream and user profiles are Custom-plan features on its platform | Free: 10,000 adds and 1,000 retrievals a month for 30 days, model calls on Mem0; then your own LLM key, 50,000 adds and 10,000 retrievals. Custom for more | LongMemEval 94.4, LoCoMo 92.5, BEAM 1M 64.1, BEAM 10M 48.6, on Mem0's comparison page (the page does not say who ran them). DolphinBench (Mem0's team): 70.67, first |
+| Zep (Graphiti repo: 33,331) | 5,038 | Zep Cloud is closed; Graphiti, its open-source engine, is Apache-2.0 | Graphiti is self-hosted. The Zep docs and README we read on 6 Dec describe no self-hosted Zep edition | Free: 10,000 credits a month. Flex $125 a month for 50,000 credits, then $25 per 10,000 | None found on Zep's own pages |
+| Letta (`letta-ai/letta-code`, the active repo) | 3,968 | Apache-2.0 | Yes | Free: 3 stateful agents, bring your own keys. Pro $20 a month with $20 of credits | None found in the letta-code README |
+| Cognee | 33,861 | Apache-2.0 | Yes | Standard $0 a month with 100M tokens included, then $0.10 per 1M tokens | BEAM 100K 0.79 and BEAM 10M 0.67, on a 0-1 scale, self-reported in its README and marked exploratory at 10M |
+| Supermemory | 32,076 | MIT for the repo; its server source is not in it | Local binary, free up to 10,000 stored documents. Self-hosting on Scale ($399 a month) and Enterprise | Free $0 with $5 of credits a month. Pro $19 a month ($20 of credits). Max $100. Scale $399 | Its README claims #1 on LongMemEval, LoCoMo and ConvoMem, and 95% Recall@15 on LongMemEval. Self-reported; recall, not answer accuracy |
+| LangMem | 1,810 | MIT | Yes, a library that uses LangGraph's store | No hosted price | None found in its README |
+| Honcho | 8,400 | AGPL-3.0 | Yes; AGPL has network-use obligations | Managed option; its pricing page gave no price text when we read it on 6 Dec, so no price is listed | DolphinBench (Mem0's team): 68.50. Its README gives no benchmark number |
 
 Two things to know about this table. First, the DolphinBench rows come from a benchmark Mem0's team made, so Mem0 is first there by design; Hindsight is second on accuracy and cheapest of the external systems. Second, the BEAM scores for Cognee are on a 0-1 scale, so they are not directly comparable to the 0-100 scores above.
 
@@ -50,6 +50,7 @@ Two things to know about this table. First, the DolphinBench rows come from a be
 
 **Leads:**
 - Long histories: BEAM 1M and 10M, ahead of Mem0 on both vendors' pages (+9.8 and +15.5 points).
+- Documents as well as memory: since v1.3.0 (24 Nov 2026), knowledge banks keep PDFs and Office files as written. In Vectorize's own LegalBench-RAG mini run (776 questions), Hindsight scored 87.2 and ranked first. Vectorize ran it, so it is not independent.
 - Open source: the full server is MIT, with no paid tier needed for graph, reflect or mental models.
 - Coding agents: one npm package covers 22 CLI agents, including Claude Code, Codex CLI and Cursor.
 - Agents that learn: observations are beliefs backed by evidence, and `reflect` returns a reasoned answer.
@@ -101,7 +102,7 @@ For the head-to-head of these two, see [Mem0 vs Supermemory](/articles/mem0-vs-s
 
 ### Agents that manage their own memory
 
-**Letta** (formerly MemGPT) is a full agent harness, not a plug-in library. Agents rewrite their own memory, skills and prompts, and memory lives in MemFS, a git-backed filesystem. Background "dreaming" reviews recent conversations to update memory. Choose it if you want the agent runtime and memory as one product. If you only want to add memory to an existing agent, a memory layer is a smaller change. The active repo is `letta-ai/letta-code` (pushed 3 Dec 2026); `letta-ai/letta` was last pushed 18 Oct 2026. See [Letta AI guide](/articles/letta-ai-guide/), [Mem0 vs Letta](/articles/mem0-vs-letta/) and [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/).
+**Letta** (formerly MemGPT) is a full agent harness, not a plug-in library. Agents rewrite their own memory, skills and prompts, and memory lives in MemFS, a git-backed filesystem. Background "dreaming" reviews recent conversations to update memory. Choose it if you want the agent runtime and memory as one product. If you only want to add memory to an existing agent, a memory layer is a smaller change. The active repo is `letta-ai/letta-code` (pushed 6 Dec 2026); `letta-ai/letta` was last pushed 18 Oct 2026. See [Letta AI guide](/articles/letta-ai-guide/), [Mem0 vs Letta](/articles/mem0-vs-letta/) and [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/).
 
 ### Knowledge from documents, code and tickets
 
@@ -125,7 +126,7 @@ Most memory vendors now ship plugins for Claude Code, Codex and Cursor. **Hindsi
 
 ## Hosted pricing at a glance
 
-Prices from each vendor's own pricing page, read on 5 December 2026 (Hindsight's on the same day, with the Mem0 and Zep limits checked against their pages). They change often.
+Prices from each vendor's own pricing page, read on 6 December 2026 (Hindsight's on the same day, with the Mem0 and Zep limits checked against their pages). They change often.
 
 | Service | Free tier | Paid entry | Billing basis |
 |---|---|---|---|
@@ -159,7 +160,7 @@ For benchmark details and pitfalls, see [LLM memory evaluation](/articles/llm-me
 
 ### What is the best AI memory framework?
 
-There isn't one winner. Hindsight is the strongest choice for long histories, coding agents and a fully open-source server. Mem0 and Supermemory are quick to add for chat personalization, Zep and Graphiti fit facts that change over time, LangMem fits LangGraph apps, Letta fits agents that manage their own memory, and Cognee fits knowledge graphs built from documents. Pick by use case, license and hosting needs, then test on your own data. Checked 5 December 2026.
+There isn't one winner. Hindsight is the strongest choice for long histories, coding agents and a fully open-source server. Mem0 and Supermemory are quick to add for chat personalization, Zep and Graphiti fit facts that change over time, LangMem fits LangGraph apps, Letta fits agents that manage their own memory, and Cognee fits knowledge graphs built from documents. Pick by use case, license and hosting needs, then test on your own data. Checked 6 December 2026.
 
 ### What is the best AI agent memory in 2026?
 
@@ -175,7 +176,11 @@ Mem0, Graphiti, Letta Code, Cognee and MemOS are Apache-2.0, though Mem0 keeps g
 
 ### How much does AI agent memory cost?
 
-Hosted free tiers on 5 December 2026: Mem0 gives 10,000 adds and 1,000 retrievals a month for 30 days, then you bring your own LLM key; Zep gives 10,000 credits a month; Letta gives 3 stateful agents; Supermemory gives $5 of credits a month; Cognee's Standard plan is $0 with 100M tokens. Paid entries start at $19 a month (Supermemory Pro) or $20 (Letta Pro), and Hindsight Cloud is pay as you go with free starting credits. The open-source systems are free to run yourself, but each write calls a model you pay for. Prices change, so check the vendor page.
+Hosted free tiers on 6 December 2026: Mem0 gives 10,000 adds and 1,000 retrievals a month for 30 days, then you bring your own LLM key; Zep gives 10,000 credits a month; Letta gives 3 stateful agents; Supermemory gives $5 of credits a month; Cognee's Standard plan is $0 with 100M tokens. Paid entries start at $19 a month (Supermemory Pro) or $20 (Letta Pro), and Hindsight Cloud is pay as you go with free starting credits. The open-source systems are free to run yourself, but each write calls a model you pay for. Prices change, so check the vendor page.
+
+### Is Hindsight better than Mem0?
+
+It depends on the test. On Mem0's own comparison page (read 6 December 2026), Hindsight scores higher on LongMemEval (94.6 vs 94.4) and BEAM at 1M and 10M tokens (73.9 vs 64.1, and 64.1 vs 48.6). Mem0 scores higher on LoCoMo (92.5 vs 92) and leads DolphinBench, a benchmark its own team ran (70.67 vs Hindsight's 69.50). Hindsight also sends more context per retrieval: about 27K tokens against under 7K on BEAM 10M, by Mem0's measurement. Every score is vendor-run.
 
 ### Which AI memory should a coding agent use?
 
