@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-1
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
 
-The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read on 5 December 2026: the token and memory guides are unchanged, and the changelog through 4 December has no change to JLLM's context or Chat Memory.
+The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read on 5 December 2026: the token and memory guides are unchanged, and the changelog through 4 December has no change to JLLM's context or Chat Memory. The changelog was read again on 6 December 2026; its newest entry is 4 December, so nothing newer has changed.
 
 ## What is Janitor LLM memory?
 
@@ -147,6 +147,10 @@ Janitor has no setting that clears tokens. You cut what counts: keep the persona
 ### Can I summarize a Janitor AI chat?
 
 Yes. In the chat's memory panel you can generate a summary into Chat Memory, or use 'summarize since last update' to add only what happened since the last one. The changelog says that option now also works if you typed your own memory. You can also ask in chat with a <system> prompt that pauses the roleplay, as Janitor's memory guide shows. Janitor's 27 October update added short chat summaries to the chat list, off by default; they don't change what the bot reads.
+
+### Is there a thinking meter on the Janitor+ text box?
+
+We found none. Janitor's help center and changelog, both read on 6 December 2026, mention no thinking meter. The only thinking control in the changelog is a 'Show Thinking' toggle, added 23 January 2026 in Generation Settings, that shows or hides the model's thinking process. It is on by default. The changelog does not say whether it is limited to Janitor+.
 
 ### When should I start a new Janitor AI chat?
 

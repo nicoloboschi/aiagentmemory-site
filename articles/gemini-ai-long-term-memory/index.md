@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/gemini-ai-long-term-memory/ · Update
 
 **Gemini AI long-term memory** is the setting in the Gemini app that lets it use details from your **past chats** to personalize answers, plus the option to ask it to **remember specific facts**. It needs you to be 18 or older, signed in with a personal Google Account, with **Keep Activity** on. You switch it in Gemini's personalization settings and erase it by deleting chats.
 
-For a long time there was no list of saved memories to scroll through and prune, unlike ChatGPT or Claude. That has started to change: Google's help pages now describe a **Memory summary** you can view, edit and delete, with a change history. It works in the web and mobile apps. Google's page names no excluded countries (read 5 December 2026); an earlier read listed the EEA, Nigeria, Switzerland and the UK, so check your region. For the separate "Remember that..." feature, the limits are stricter: that one needs a Google AI plan and is US-only, per Google's memory management page. Everything here comes from Google's Gemini Apps help pages and Google blog posts, checked on 7 and 17 November 2026 and re-read on 5 December 2026. Google's own pages differ slightly by device and region, which is noted where it matters.
+For a long time there was no list of saved memories to scroll through and prune, unlike ChatGPT or Claude. That has started to change: Google's help pages now describe a **Memory summary** you can view, edit and delete, with a change history. It works in the web and mobile apps. Google's page names no excluded countries (read 5 December 2026); an earlier read listed the EEA, Nigeria, Switzerland and the UK, so check your region. For the separate "Remember that..." feature, the limits are stricter: that one needs a Google AI plan and is US-only, per Google's memory management page. Everything here comes from Google's Gemini Apps help pages and Google blog posts, checked on 7 and 17 November 2026 and re-read on 5 and 6 December 2026. Google's own pages differ slightly by device and region, which is noted where it matters.
 
 ## Does Gemini have long-term memory?
 
@@ -31,7 +31,7 @@ When Memory is on, Gemini can reference relevant earlier conversations to tailor
 - Sign in with a **personal** Google Account. It "isn't available when you sign in to a work, school, or supervised Google Account."
 - Have **Keep Activity** on. Without it, the feature is off.
 
-It works in the Gemini mobile app, the web app at gemini.google.com, Gemini in Chrome where available, and on smartwatches. Google's past-chats page says it is "not available in certain features, like Live chats." Google's [Gemini Live help page](https://support.google.com/gemini/answer/15274899), read 5 December 2026, says Gemini "can use memories of your past chats" in Live, and that this "is only available in English in the US." The past-chats page still lists Live chats as an exception, so the two pages disagree; check both before you rely on either. In a text chat you can also ask Gemini to reference a past Live conversation.
+It works in the Gemini mobile app, the web app at gemini.google.com, Gemini in Chrome where available, and on smartwatches. Google's past-chats page says it is "not available in certain features, like Live chats." Google's [Gemini Live help page](https://support.google.com/gemini/answer/15274899), read 6 December 2026, says Gemini "can use memories of your past chats" in Live, and that this "is only available in English in the US." The past-chats page still lists Live chats as an exception, so the two pages disagree; check both before you rely on either. In a text chat you can also ask Gemini to reference a past Live conversation.
 
 To check whether a reply drew on your history, ask: **"Did you use any info from past chats?"** One version of the help page (iPhone) adds that the feature isn't offered in the EEA, Switzerland or the UK and needs Gemini set to English; check the page for your device and region.
 
@@ -131,7 +131,7 @@ Gemini's memory is tied to your account activity rather than a separate memory s
 
 ### Does Gemini remember past conversations?
 
-Yes, if Memory is on. Gemini can use details from your past chats to personalize answers when you're 18 or older, signed in with a personal Google Account, and have Keep Activity on. Gemini Live (voice) can use it too, in English and only in the US, per Google's Gemini Live help page. But Google's past-chats page (read 5 December 2026) lists Live chats among the features where it is not available, so the two pages disagree. You can ask Gemini 'Did you use any info from past chats?' to check.
+Yes, if Memory is on. Gemini can use details from your past chats to personalize answers when you're 18 or older, signed in with a personal Google Account, and have Keep Activity on. Gemini Live (voice) can use it too, in English and only in the US, per Google's Gemini Live help page (read 6 December 2026). But Google's past-chats page (read 6 December 2026) lists Live chats among the features where it is not available, so the two pages disagree. You can ask Gemini 'Did you use any info from past chats?' to check.
 
 ### How do I make Gemini remember past chats?
 
@@ -144,6 +144,10 @@ Turn Memory off under Personal context, and delete the chats that hold the infor
 ### What is a Temporary Chat in Gemini and does it feed memory?
 
 A Temporary Chat does not appear in your recent chats or in Gemini Apps Activity, and is not used to personalize later answers. Google's privacy hub (read 5 December 2026) says temporary chats are still kept with your account for about two months, for responses, safety and support, and that they are not used to train models with human reviewers.
+
+### Can I tell Gemini to memorize something for later?
+
+Yes, by saying so in a chat, for example 'Remember that I am vegetarian.' Google's memory management page (read 6 December 2026) says this needs a personal Google Account, being 18 or over, and a Google AI plan, and that it is only available in the US. Remembered items and instructions last at most 18 months, then are removed, and you can add them again. To check what Gemini now holds, ask 'What do you know about me?' or open the Memory summary where you have it.
 
 ### Do Gems keep memory of past chats in long chats?
 
