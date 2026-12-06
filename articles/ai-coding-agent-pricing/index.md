@@ -20,7 +20,7 @@ Source: https://aiagentmemory.org/articles/ai-coding-agent-pricing/ · Updated 2
 | Claude Code | Team, standard seat | $20 per seat billed yearly, $25 billed monthly | Claude Code included, more usage than Pro | claude.com/pricing |
 | Claude Code | Team, premium seat | $100 per seat billed yearly, $125 billed monthly | 5x the usage of a standard seat | claude.com/pricing |
 | Codex | Free | $0 | Limited Codex access | chatgpt.com/pricing |
-| Codex | Plus | $20 | Codex on the web, CLI, IDE extension and iOS; about 15 to 160 local messages per 5 hours on GPT-6.1 Sol | chatgpt.com/pricing, learn.chatgpt.com/docs/pricing |
+| Codex | Plus | $20 | Codex on the web, CLI, IDE extension and iOS; about 15 to 160 local messages per 5 hours on GPT-6.1 Sol, and 17 to 180 on GPT-6.2 Sol (OpenAI's estimates, Codex pricing page read 6 Dec 2026) | chatgpt.com/pricing, learn.chatgpt.com/docs/pricing |
 | Codex | Pro | from $100, three usage tiers | Longer Codex sessions; the Codex page says Pro has no five-hour limit | chatgpt.com/pricing, learn.chatgpt.com/docs/pricing |
 | Codex | API key | Pay per token at API rates | Codex CLI, SDK or IDE extension; no cloud features such as GitHub review or Slack | learn.chatgpt.com/docs/pricing |
 | GitHub Copilot | Pro | $10 | 1,000 base GitHub AI Credits, a selection of models | docs.github.com (plans for GitHub Copilot) |

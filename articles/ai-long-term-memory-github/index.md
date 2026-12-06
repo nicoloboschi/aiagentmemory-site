@@ -214,3 +214,7 @@ No single system wins every test, and every score here is vendor-run. Mem0's tea
 
 Mnemosyne is the simplest: one SQLite file and one pip install, with no server. Hindsight runs against local models through Ollama, LM Studio or llama.cpp; its self-hosted server needs PostgreSQL, and an embedded option runs without a separate server. Cognee uses file-based defaults (SQLite and LanceDB) and runs with local models and no API key. Basic Memory keeps Markdown files with a local SQLite index.
 
+### Which GitHub projects add persistent memory to an AI assistant?
+
+The table on this page lists the open-source projects that keep memory between sessions, with licence, stars and last push date from the GitHub API (6 December 2026). For a memory layer you can run yourself, start with Hindsight (MIT, runs in Docker, 65,153 stars), Mem0 (Apache-2.0, 70,102 stars) or MemPalace (MIT, 60,834 stars). For fully local setups with no separate server, see the Ollama and SQLite answer above. Stars show attention, not quality.
+

@@ -1,4 +1,4 @@
-# AI Agent Long-Term Memory: How It Works, How to Build It
+# AI Agent Long-Term Memory: Design for Conversational AI
 
 > AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 5 Dec 2026.
 

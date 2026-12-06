@@ -100,6 +100,8 @@ The database. Common choices:
 
 The search step. It might load everything (fine for a short list of notes), run a similarity search, or combine keyword, meaning and time filters. Good retrieval matters more than storage size: an app that stores everything but finds the wrong items still answers badly.
 
+Dates are a common miss: "last Tuesday" has to become a real day before the search can match it. Hindsight 1.3.1 (2 Dec 2026) reads the dates in a question with a small model, hs-date-1: MIT licence, a 9.7 MB file, about 1 ms on a CPU, no LLM call. On Hindsight's own date tests it scores 98.7%, against 91.0% for the dateparser library. Those are Hindsight's tests, not independent ones. The same post lists its limits: whole days only, no Hindu-calendar days such as Diwali yet, and personal events like "my birthday" give no date. Source: [hs-date-1, 4 Dec 2026](https://hindsight.ai/oss/blog/2026/12/04/hs-date-1), read 6 December 2026.
+
 ### The update and forget logic
 
 Facts change. "Lives in Berlin" should replace "lives in Paris," not sit next to it. Systems handle this by overwriting, by marking old facts as outdated, or by letting the user edit the list. Deletion also has to work end to end for privacy.
