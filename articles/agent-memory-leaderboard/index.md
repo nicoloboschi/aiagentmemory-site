@@ -58,7 +58,7 @@ These are the scores each vendor publishes for itself, with the source and the m
 | System | LongMemEval S | LoCoMo | BEAM 1M | BEAM 10M | Reported by | Models used |
 |---|---|---|---|---|---|---|
 | Hindsight | **94.6** | 92 | 73.9 | 64.1 | Vectorize ([benchmarks site](https://benchmarks.hindsight.vectorize.io/), AMB); Mem0's compare page lists the same four | Not stated on the site |
-| Mem0 Platform | 94.4 | 92.5 | 64.1 | 48.6 | Mem0 ([research](https://mem0.ai/research)) | Not stated |
+| Mem0 Platform | 94.4 | 92.5 | 64.1 | 48.6 | Mem0 ([research](https://mem0.ai/research) for LongMemEval and LoCoMo; BEAM on its [compare page](https://mem0.ai/compare/mem0-vs-hindsight), read 6 Dec 2026) | Not stated |
 | Zep | 90.2 | **94.7** | not listed | not listed | Zep ([research](https://www.getzep.com/research/)) | GPT-5.4 reader and judge |
 | Honcho | 90.4 | 89.9 | 61.8 | 40.9 | Plastic Labs ([evals](https://honcho.dev/evals/)) | claude-haiku-4.5 (dream) and gemini-2.5-flash-lite (deriver), per Honcho's evals page |
 | MemOS | 89.2 | 88.8 | not listed | 56.8 | MemTensor (README, via OmniMemEval) | GPT-4.1-mini answers, GPT-4o-mini judge |
