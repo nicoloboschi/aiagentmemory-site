@@ -2,7 +2,7 @@
 
 > Move Zep episodes to Hindsight (Dec 2026): export with Zep's list episodes API, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost.
 
-Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **There is no official tool to migrate Zep to Hindsight (checked 6 December 2026).** You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
@@ -169,4 +169,8 @@ Yes, if you use zep-ingest. Its docs say a created_at with no timezone offset is
 ### Is Hindsight better than Zep for the memories I move?
 
 On LongMemEval S, the numbers are not like-for-like. Zep's score of 71.2 with GPT-4o was copied from Supermemory's report, and Hindsight's paper reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by a different model. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
+
+### Can a big Zep import run in the background?
+
+Yes. Pass retain_async=True to retain_batch and Hindsight returns an operation_id at once, while the work runs in the background. Set your own operation_id so a retry after a failure does not start the same job twice. Hindsight splits large requests into parts on its side. Its docs do not state a maximum item count, so keep the chunk size you test with.
 

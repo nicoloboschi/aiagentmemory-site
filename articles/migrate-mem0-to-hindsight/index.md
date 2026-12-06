@@ -2,7 +2,7 @@
 
 > Move Mem0 memories to Hindsight (Dec 2026): export with get_all, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost of the import.
 
-Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **There is no official migration tool from Mem0 to Hindsight.** You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. Each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. This page shows the steps, the field mapping, and what does not carry over.
@@ -161,4 +161,8 @@ Hindsight leads on long histories in the numbers Mem0 publishes: BEAM 1M 73.9 ag
 ### Do Mem0 search scores carry over to Hindsight?
 
 No. Hindsight ranks results with its own recall, which runs four strategies in parallel and reranks them, so Mem0's scores do not match. After the import, run recall on a few facts you know are stored and check they come back.
+
+### Can a big Mem0 import run in the background?
+
+Yes. Pass retain_async=True to retain_batch and Hindsight returns an operation_id at once, while the work runs in the background. Set your own operation_id so a retry after a failure does not start the same job twice. Hindsight splits large requests into parts on its side. Its docs do not state a maximum item count, so keep the chunk size you test with.
 
