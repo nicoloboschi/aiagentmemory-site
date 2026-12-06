@@ -94,7 +94,7 @@ The README says an index row is about a tenth the size of a full record (roughly
 
 The code is free. The compression is not, because it calls a model on your sessions.
 
-`npx claude-mem install` sets everything up and then asks you to sign in with an email magic link; no card is needed to sign in. Choosing the hosted **claude-mem observer** starts its **30-day free trial** on a checkout page that asks for a payment method (README wording as of 8 November 2026), and the installer then saves your memory key. The observer runs memory off your Anthropic plan. When the trial ends, memory falls back to your Anthropic plan unless you subscribe. After sign-in you choose the provider: the observer, your own OpenRouter or Gemini key, or your Anthropic plan.
+`npx claude-mem install` sets everything up and then asks you to sign in with an email magic link; no card is needed to sign in. Choosing the hosted **claude-mem observer** starts its **30-day free trial** on a checkout page that asks for a payment method (README, read 6 December 2026), and the installer then saves your memory key. The README does not say what happens when the trial ends, and it does not list the providers the installer offers. Check `npx claude-mem --help` before you choose one.
 
 To avoid the account step entirely, pass an explicit `--provider` flag, set `CLAUDE_MEM_ONLINE_OPTIN=false`, or run the installer in CI or a non-interactive shell.
 
