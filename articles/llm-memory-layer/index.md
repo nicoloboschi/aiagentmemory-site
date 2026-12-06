@@ -42,7 +42,7 @@ One row per system. Stars and licenses come from each GitHub repo's API on 6 Dec
 | Cognee | 33,861 | Apache-2.0 | Yes | Standard $0 a month with 100M tokens included, then $0.10 per 1M tokens | BEAM 100K 0.79 and BEAM 10M 0.67, on a 0-1 scale, self-reported in its README and marked exploratory at 10M |
 | Supermemory | 32,076 | MIT for the repo; its server source is not in it | Local binary, free up to 10,000 stored documents. Self-hosting on Scale ($399 a month) and Enterprise | Free $0 with $5 of credits a month. Pro $19 a month ($20 of credits). Max $100. Scale $399 | Its README claims #1 on LongMemEval, LoCoMo and ConvoMem, and 95% Recall@15 on LongMemEval. Self-reported; recall, not answer accuracy |
 | LangMem | 1,810 | MIT | Yes, a library that uses LangGraph's store | No hosted price | None found in its README |
-| Honcho | 8,400 | AGPL-3.0 | Yes; AGPL has network-use obligations | Managed option; its pricing page gave no price text when we read it on 6 Dec, so no price is listed | DolphinBench (Mem0's team): 68.50. Its README gives no benchmark number |
+| Honcho | 8,400 | AGPL-3.0 | Yes; AGPL has network-use obligations | Managed: $2.00 per 1M ingested tokens (honcho.dev home page, read 6 Dec 2026) | DolphinBench (Mem0's team): 68.50. Its README gives no benchmark number |
 
 Two things to know about this table. First, the DolphinBench rows come from a benchmark Mem0's team made, so Mem0 is first there by design; Hindsight is second on accuracy and cheapest of the external systems. Second, the BEAM scores for Cognee are on a 0-1 scale, so they are not directly comparable to the 0-100 scores above.
 
