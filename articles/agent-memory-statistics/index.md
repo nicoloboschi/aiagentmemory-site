@@ -1,15 +1,47 @@
 # AI Agent Memory Statistics (December 2026)
 
-> AI agent memory statistics for 23 projects: GitHub stars (pulled 4 Dec 2026), PyPI and npm downloads (17 Nov 2026), and benchmark scores with who ran each one.
+> AI agent memory statistics for 23 projects: GitHub stars (pulled 6 Dec 2026), PyPI and npm downloads (17 Nov 2026), and benchmark scores with who ran each one.
 
 Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-06 · aiagentmemory.org
 
 
-These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 4 December 2026: claude-mem has the most (121,717), Mem0 is second (70,051), and Hindsight is third (64,942). The latest PyPI downloads are from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot (re-read 2026-12-04).
+These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 6 December 2026: claude-mem has the most (121,992), Mem0 is second (70,130), and Hindsight is third (65,232). The latest full PyPI pull is from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). On 6 December the same two packages had 2,205,785 and 1,040,970. The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot (re-read 2026-12-04).
 
 All GitHub and download numbers on this page were collected 2026-10-20 between about 18:45 and 18:56 UTC, by us, from public APIs. We're the primary source for them. Benchmark scores are not ours: they're copied from the vendors who ran them, with who ran each one. The exact calls are in the [Methodology](#methodology) section. For the coding agents themselves (Claude Code, Codex CLI, OpenClaw and others), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the memory tools built for coding agents (claude-mem, agentmemory, MemPalace and others), see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
 
 For the same kind of numbers on other tools, see [MCP server statistics](/articles/mcp-server-statistics/) (MCP servers and SDKs), [AI coding agent statistics](/articles/ai-coding-agent-statistics/), [vector database statistics](/articles/vector-database-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [local LLM statistics](/articles/local-llm-statistics/), [graph database statistics](/articles/graph-database-statistics/) and [memory library statistics](/articles/memory-library-statistics/) (the memory projects' own packages).
+
+## 6 December update (stars, collected 2026-12-06)
+
+Stars for the same 23 repositories, pulled on 6 December 2026 at 19:32 UTC from the GitHub REST API. The change column is measured from the 1 December pull (Table 1c below), so it covers about five days. claude-mem gained the most (+1,035). Hindsight gained 911, the second-biggest gain on the list, and stays third. Mem0 gained 330, to 70,130.
+
+**Table 1d. GitHub stars for 23 agent memory repositories, 2026-12-06, from the GitHub REST API.** Sorted by stars. Change is since 2026-12-01.
+
+| # | Project | Repository | Stars 2026-12-06 | Change since 12-01 | Forks 2026-12-06 |
+|---|---|---|---|---|---|
+| 1 | claude-mem | thedotmack/claude-mem | 121,992 | +1,035 | 10,642 |
+| 2 | Mem0 | mem0ai/mem0 | 70,130 | +330 | 8,369 |
+| 3 | Hindsight | hindsightai/hindsight | 65,232 | +911 | 7,478 |
+| 4 | MemPalace | MemPalace/mempalace | 60,848 | +81 | 7,685 |
+| 5 | Cognee | topoteretes/cognee | 33,867 | +107 | 3,605 |
+| 6 | Graphiti | getzep/graphiti | 33,346 | +139 | 3,447 |
+| 7 | Supermemory | supermemoryai/supermemory | 32,108 | +194 | 2,811 |
+| 8 | agentmemory | rohitg00/agentmemory | 30,793 | +93 | 2,754 |
+| 9 | Letta | letta-ai/letta | 25,667 | +64 | 2,705 |
+| 10 | Memori | MemoriLabs/Memori | 18,162 | +332 | 4,294 |
+| 11 | memvid | memvid/memvid | 17,455 | +14 | 1,461 |
+| 12 | memU | NevaMind-AI/memU | 14,665 | +18 | 1,108 |
+| 13 | EverOS | EverMind-AI/EverOS | 14,058 | +25 | 993 |
+| 14 | MemOS | MemTensor/MemOS | 12,588 | +41 | 1,142 |
+| 15 | Honcho | plastic-labs/honcho | 8,402 | +50 | 1,025 |
+| 16 | Zep | getzep/zep | 5,039 | +10 | 658 |
+| 17 | Basic Memory | basicmachines-co/basic-memory | 4,859 | +70 | 397 |
+| 18 | Mnemosyne | mnemosyne-oss/mnemosyne | 3,766 | +34 | 345 |
+| 19 | MemMachine | MemMachine/MemMachine | 3,101 | +4 | 232 |
+| 20 | Memary | kingjulio8238/Memary | 2,663 | -2 | 207 |
+| 21 | LangMem | langchain-ai/langmem | 1,814 | +20 | 214 |
+| 22 | MemoryOS | BAI-LAB/MemoryOS | 1,634 | +6 | 176 |
+| 23 | A-MEM | agiresearch/A-mem | 1,240 | +21 | 124 |
 
 ## December 2026 update (collected 2026-12-01)
 
@@ -284,15 +316,15 @@ The raw API responses are published as [agent-memory-stats-2026-10-20.json](/dat
 
 ### Which AI agent memory project has the most GitHub stars?
 
-On 2026-12-04, claude-mem had the most stars of the 23 agent memory repositories we checked (121,717), followed by Mem0 (70,051), Hindsight (64,942) and MemPalace (60,810). On 2026-11-17 the order was the same. Counts come from the GitHub REST API, collected by aiagentmemory.org.
+On 2026-12-06, claude-mem had the most stars of the 23 agent memory repositories we checked (121,992), followed by Mem0 (70,130), Hindsight (65,232) and MemPalace (60,848). On 2026-11-17 the order was the same. Counts come from the GitHub REST API, collected by aiagentmemory.org.
 
 ### Which agent memory Python package is downloaded the most?
 
-Mem0's mem0ai package had 2,459,534 PyPI downloads in the last month on 2026-11-17, the most of the packages we checked via pypistats.org. Hindsight's hindsight-client was second with 1,010,809, then Graphiti's graphiti-core with 857,452. Download counts include CI and automated installs.
+Mem0's mem0ai package had 2,459,534 PyPI downloads in the last month on 2026-11-17, the most of the packages we checked via pypistats.org. On 2026-12-06 it had 2,205,785, still the most of the nine memory libraries we re-pulled. Hindsight's hindsight-client was second with 1,040,970 on 6 December (1,010,809 on 17 November), then Graphiti's graphiti-core with 932,858. Download counts include CI and automated installs.
 
 ### How many GitHub stars does Hindsight have?
 
-Hindsight had 64,942 stars on 4 December 2026, third of the 23 agent memory repositories we track, behind claude-mem (121,717) and Mem0 (70,051). The repository moved from vectorize-io/hindsight to hindsightai/hindsight; the old link redirects.
+Hindsight had 65,232 stars on 6 December 2026, third of the 23 agent memory repositories we track, behind claude-mem (121,992) and Mem0 (70,130). It gained 911 stars in the five days from 1 December. The repository moved from vectorize-io/hindsight to hindsightai/hindsight; the old link redirects.
 
 ### Are agent memory benchmark scores independent?
 
@@ -300,5 +332,5 @@ Mostly no. Nearly every published LongMemEval, LoCoMo and BEAM score for a memor
 
 ### How often are these agent memory statistics updated?
 
-Stars were pulled on 1 December and 4 December 2026, and PyPI and npm downloads on 17 November 2026. The next download pull is planned for 15 December 2026. Each pull uses the same GitHub, PyPI and npm endpoints listed in the methodology, so the numbers can be compared from one pull to the next.
+Stars were pulled on 1, 4 and 6 December 2026, and PyPI and npm downloads on 17 November 2026 (the nine memory libraries were re-pulled on 6 December). The next full download pull is planned for 15 December 2026. Each pull uses the same GitHub, PyPI and npm endpoints listed in the methodology, so the numbers can be compared from one pull to the next.
 

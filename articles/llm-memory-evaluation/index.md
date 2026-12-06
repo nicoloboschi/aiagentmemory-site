@@ -83,7 +83,7 @@ The results are humbling. RAG agents beat the plain long-context baseline on ret
 
 The authors found that models with 1M-token windows, with or without retrieval, degrade as conversations get longer. They also propose **LIGHT**, a memory framework with long-term episodic memory, short-term working memory and a scratchpad, which improved scores by 3.5% to 12.69% over the strongest baselines depending on the model.
 
-BEAM is newer and fewer vendors report it, but it spreads systems out more than LoCoMo and LongMemEval, where top claimed scores now cluster in the high 80s to mid 90s. At 1M tokens, Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists Hindsight at 73.9 and Mem0 Platform at 64.1; at 10M, 64.1 and 48.6. Both systems sit within a point of each other on LongMemEval and LoCoMo, so the gap only shows on the longer test. These are vendor-run numbers.
+BEAM is newer and fewer vendors report it, but it spreads systems out more than LoCoMo and LongMemEval, where top claimed scores now cluster in the high 80s to mid 90s. On Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), Hindsight scores 73.9 at 1M tokens against Mem0 Platform's 64.1, and 64.1 at 10M against 48.6. Both systems sit within a point of each other on LongMemEval and LoCoMo, so the gap only shows on the longer test. These are vendor-run numbers.
 
 ## FEB-30: scoring the memory store, not the answer
 
@@ -184,6 +184,20 @@ Before comparing two numbers, check:
   contents of the store. FEB-30 measured a 16-point average gap between the two on one system, so two
   systems a point apart on LongMemEval can be far apart on whether they update a changed fact.
 
+## Where Hindsight fits
+
+Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 4 December 2026) lists the same Hindsight figures next to Mem0's own run: 94.4 on LongMemEval and 92.5 on LoCoMo for Mem0, and 64.1 and 48.6 on BEAM 1M and 10M.
+
+The two systems are close on LongMemEval and LoCoMo. The gap shows on BEAM, where the lead over Mem0 is 9.8 points at 1M and 15.5 at 10M. Cognee's README also reports a BEAM 10M score (0.67, on a 0 to 1 scale, marked exploratory), so Hindsight is not the top BEAM score at every size.
+
+Three points for your own tests:
+
+- **Evidence you can inspect.** Hindsight's observations keep their supporting facts and a `proof_count` (how many stored facts back each one), so you can check which stored belief a wrong answer came from. This is the store-level check described above.
+- **Every write costs model calls.** Retain uses an LLM to extract facts, so a benchmark run also measures model spend, not only accuracy.
+- **More context per retrieval.** Mem0's comparison page measured 23.9K to 43.6K tokens per retrieval for Hindsight, against under 7K for Mem0. Hindsight can cap this with `max_tokens`; test at the budget you plan to use. The FEB-30 paper did not score Hindsight, so there is no store-level result for it.
+
+For a side-by-side reading, see [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For every published score with who ran it, see the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
+
 ## How to run a memory benchmark yourself
 
 The fastest way to test your own system is LongMemEval, because the data and judge script are public.
@@ -262,4 +276,8 @@ Use LongMemEval, since its data and judge script are public. Clone the repo, loa
 ### What does one LongMemEval test item contain?
 
 Each item has a question_id, question_type, question, answer and question_date, plus the chat history as haystack_sessions with haystack_dates. answer_session_ids lists the evidence sessions, and turns marked has_answer: true are the evidence turns. That labelling lets you score retrieval separately from the judged answer (LongMemEval README, read 6 December 2026).
+
+### How do you evaluate memory in an LLM agent?
+
+Test it two ways. First, score the final answers on a public benchmark such as LongMemEval, using the same answer model and judge for every system you compare. Second, score retrieval on its own, and read what the system stored after ingesting a history, so a wrong answer can be traced to a missed memory or a bad retrieval. The second check is the store-level idea from the FEB-30 paper (October 2026).
 
