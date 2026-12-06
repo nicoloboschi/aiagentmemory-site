@@ -58,7 +58,7 @@ memory layer that the agent recalls from and writes to, on top of or in place of
   you run, or a local daemon.
 - **Where it does not fit:** the Cursor IDE is not on the package's list. Gemini CLI is not on it either.
 - **The limit:** Hindsight is one more service to run, or a cloud account to set up. An AGENTS.md file or a
-  `.cursor/rules` file needs neither. Our fact sheet has no benchmark for coding sessions, so this page makes no
+  `.cursor/rules` file needs neither. We found no benchmark for coding sessions, so this page makes no
   number claim for them.
 
 If your rules are short and stable, plain files are enough. If the agent should learn from each session and
@@ -73,7 +73,7 @@ what differs. Codex's docs say its memories are a recall layer, so a rule that m
 AGENTS.md.
 Sources: Codex AGENTS.md guide (developers.openai.com/codex/guides/agents-md, read 2026-11-20); Codex memories
 docs (developers.openai.com/codex/memories, read 2026-11-20); Cursor rules docs (cursor.com/docs/rules, read
-2026-11-20); Hindsight coding-agents page and fact sheet (read 2026-11-12).
+2026-11-20); Hindsight coding-agents page (read 2026-11-12).
 
 
 ## FAQ

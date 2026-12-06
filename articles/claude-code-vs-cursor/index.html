@@ -17,7 +17,7 @@ Claude Code. The same package covers 22 CLI agents, including Cursor CLI, and gi
 repository (<code>coding-agent::{gitProject}</code>), so Claude Code and Cursor CLI share what they learn about a repo.</li><li><strong>Capture is automatic:</strong> there is no setup command after install. Memory can live in Hindsight Cloud, a
 server you run, or a local daemon.</li><li><strong>Where it does not fit:</strong> the Cursor IDE is not on the package&rsquo;s list of 22 agents. Gemini CLI is not on it
 either. The old Claude Code plugin is retired and gets no updates, so use the package.</li><li><strong>The limit:</strong> Hindsight is one more service to run or a cloud account to set up. A CLAUDE.md file or a
-<code>.cursor/rules</code> file needs neither. Our fact sheet has no benchmark for coding sessions, so this page
+<code>.cursor/rules</code> file needs neither. We found no benchmark for coding sessions, so this page
 makes no number claim for them.</li></ul><p>If your rules are short and stable, plain files are enough. If the agent should learn from each session and
 share it across tools, add a memory layer. See <a href=/articles/ai-coding-agent-memory/>AI coding agent memory</a> for
 the options, and <a href=/articles/claude-code-memory/>Claude Code memory</a> and <a href=/articles/cursor-rules/>Cursor rules</a>
@@ -25,7 +25,7 @@ for the full file formats.</p><h2 id=how-to-choose>How to choose</h2><p>Pick the
 add the tool-specific file only for what differs. Claude&rsquo;s docs call CLAUDE.md context, not enforced settings,
 so a rule that must always hold needs a check outside the prompt. For Claude Code, a
 <a href=/articles/claude-code-hooks-memory/>hook</a> can block an action outright.</p><p>Sources: Claude Code memory docs (code.claude.com/docs/en/memory, read 2026-11-20); Cursor rules docs
-(cursor.com/docs/rules, read 2026-11-20); Hindsight coding-agents page and fact sheet (read 2026-11-12).</p></div><nav class=breadcrumb aria-label=Breadcrumb><ol itemscope itemtype=https://schema.org/BreadcrumbList><li itemprop=itemListElement itemscope itemtype=https://schema.org/ListItem><a itemprop=item href=/><span itemprop=name>Home</span></a>
+(cursor.com/docs/rules, read 2026-11-20); Hindsight coding-agents page (read 2026-11-12).</p></div><nav class=breadcrumb aria-label=Breadcrumb><ol itemscope itemtype=https://schema.org/BreadcrumbList><li itemprop=itemListElement itemscope itemtype=https://schema.org/ListItem><a itemprop=item href=/><span itemprop=name>Home</span></a>
 <meta itemprop=position content="1"></li><li itemprop=itemListElement itemscope itemtype=https://schema.org/ListItem><a itemprop=item href=/articles/><span itemprop=name>Articles</span></a>
 <meta itemprop=position content="2"></li><li itemprop=itemListElement itemscope itemtype=https://schema.org/ListItem><span itemprop=name>Claude Code vs Cursor: How Each One Remembers Your Project (2026)</span>
 <meta itemprop=position content="3"></li></ol></nav><nav class=related aria-label="Related articles"><h2>Related Articles</h2><ul><li><a href=https://aiagentmemory.org/articles/codex-vs-cursor/>Codex vs Cursor: How Each One Remembers Your Project (2026)</a>

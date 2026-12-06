@@ -31,7 +31,7 @@ The packages counted are: `mem0ai` (PyPI and npm), `graphiti-core` (PyPI), `cogn
 
 - **Mem0 leads on stars and on downloads.** It has the most stars (70,030) and the most PyPI and npm downloads of the 9 projects.
 - **Hindsight is second on stars and on PyPI downloads.** Its repository was created on 2025-10-30, so 64,677 stars came in about 13 months. Its PyPI client had 1,047,756 downloads last month, about 46 percent of Mem0's count.
-- **Supermemory's and Zep's npm counts are high.** Supermemory's `supermemory` npm package had 967,566 downloads, second to Mem0's npm package. Zep's `@getzep/zep-cloud` had 759,050, third, while its repository has 5,013 stars. Supermemory's server source is not in its public repository; you can self-host it with a free, closed-source local binary or Docker image.
+- **Supermemory's and Zep's npm counts are high.** Supermemory's `supermemory` npm package had 967,566 downloads, second to Mem0's npm package. Zep's `@getzep/zep-cloud` had 740,839, third, while its repository has 5,035 stars. Supermemory's server source is not in its public repository; you can self-host it with a free, closed-source local binary or Docker image.
 - **Letta's last push was 2026-10-18.** It is still listed as active on this table, but it has not pushed for about seven weeks as of this collection.
 - **Download counts are not like for like.** Mem0's `mem0ai` and Cognee's `cognee` are full libraries. Hindsight, Letta, Honcho and Zep count client or SDK packages. Compare the trend within a row more than the numbers across rows.
 
@@ -64,7 +64,7 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 
 ### Which agent memory library has the most GitHub stars?
 
-On 2026-12-04, Mem0 had the most GitHub stars of the 9 memory projects we checked (70,030), followed by Hindsight (64,677) and Cognee (33,488). Counts come from the GitHub REST API, collected by aiagentmemory.org. Stars measure interest, not production use.
+On 2026-12-04, Mem0 had the most GitHub stars of the 9 memory projects we checked (70,030), followed by Hindsight (64,677) and Cognee (33,830). Counts come from the GitHub REST API, collected by aiagentmemory.org. Stars measure interest, not production use.
 
 ### Which agent memory library is downloaded the most?
 
@@ -76,5 +76,5 @@ Not fully. Each row counts the main developer package the project publishes. Mem
 
 ### Can I run Hindsight for free on my own machine?
 
-Yes. Self-hosting is free under the MIT license, with no usage limits and no telemetry, according to Hindsight's pricing page (re-checked 16 November 2026). One docker run starts the server with a built-in Postgres saved to a volume; the API listens on port 8888 and the web UI on 9999. Each write still calls an LLM to extract facts, so the server is free but the model calls on each write are not.
+Yes. Self-hosting is free under the MIT license, with no usage limits and no telemetry, according to Hindsight's pricing page (re-checked 6 December 2026). One docker run starts the server with a built-in Postgres saved to a volume; the API listens on port 8888 and the web UI on 9999. Each write still calls an LLM to extract facts, so the server is free but the model calls on each write are not.
 

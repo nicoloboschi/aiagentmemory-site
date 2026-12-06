@@ -57,7 +57,7 @@ memory layer that the agent recalls from and writes to, on top of or in place of
 - **Where it does not fit:** the Cursor IDE is not on the package's list of 22 agents. Gemini CLI is not on it
   either. The old Claude Code plugin is retired and gets no updates, so use the package.
 - **The limit:** Hindsight is one more service to run or a cloud account to set up. A CLAUDE.md file or a
-  `.cursor/rules` file needs neither. Our fact sheet has no benchmark for coding sessions, so this page
+  `.cursor/rules` file needs neither. We found no benchmark for coding sessions, so this page
   makes no number claim for them.
 
 If your rules are short and stable, plain files are enough. If the agent should learn from each session and
@@ -73,7 +73,7 @@ so a rule that must always hold needs a check outside the prompt. For Claude Cod
 [hook](/articles/claude-code-hooks-memory/) can block an action outright.
 
 Sources: Claude Code memory docs (code.claude.com/docs/en/memory, read 2026-11-20); Cursor rules docs
-(cursor.com/docs/rules, read 2026-11-20); Hindsight coding-agents page and fact sheet (read 2026-11-12).
+(cursor.com/docs/rules, read 2026-11-20); Hindsight coding-agents page (read 2026-11-12).
 
 
 ## FAQ

@@ -11,18 +11,18 @@ Agent memory pricing comes in three shapes: a free tier with monthly limits, a f
 
 ## Price table
 
-Prices and limits as shown on each vendor's pricing page, read on 11 November 2026.
+Prices and limits as shown on each vendor's pricing page. Read on 11 November 2026 and re-read on 6 December 2026 (the Hindsight knowledge bank prices are new since then).
 
 | Product | Free tier | Paid plans | Usage prices | Self-hosting |
 |---|---|---|---|---|
-| Hindsight (Vectorize) | Self-hosting is free. Cloud gives new accounts free credits to start. | None. Pay as you go. | Retain $10.00 per 1M tokens. Recall $0.75 per 1M tokens. Reflect $0.05 per call. Storage $0.25 per 1M tokens per month, first 30 days free. | Yes, free. MIT license, full server. |
+| Hindsight (Vectorize) | Self-hosting is free. Cloud gives new accounts free credits to start. | None. Pay as you go. | Retain $10.00 per 1M tokens. Recall $0.75 per 1M tokens. Reflect $0.05 per call. Storage $0.25 per 1M tokens per month, first 30 days free. Knowledge banks (files): ingest $0.25 per 1M tokens, storage $0.10 per 1M tokens per month after 30 days, search $0.0045 per search. Iris file extraction $7.50 per 1M tokens. | Yes, free. MIT license, full server. |
 | Mem0 | Free: 10,000 adds and 1,000 retrievals a month for the first 30 days, model calls included. With your own LLM key: 50,000 adds and 10,000 retrievals a month. | Custom, priced by Mem0. Includes graph memory, user profiles, Dream consolidation, SSO and an SLA. | Usage past the free limits, with a monthly cap you set. | Only as on-prem deployment, on the Custom plan. |
 | Zep | Free: $0, 10,000 credits a month, 2 projects. | Flex: $125 a month, 50,000 credits, 5 projects. Flex Plus: $375 a month, 200,000 credits, 10 projects. Enterprise: custom. | Overage $25 per 10,000 credits on Flex. $75 per 40,000 credits on Flex Plus. | Flex is cloud only. Enterprise can run inside your own VPC. |
 | Supermemory | Free: $0, $5 of credits, 1M memory tokens, 1M queries. | Pro: $19 a month, $20 credits. Max: $100 a month, $130 credits. Scale: $399 a month, $600 credits. Enterprise: custom. | Credits are the meter. The page lists no per-unit price. | Free self-hosted binary up to 10,000 documents; running in your own cloud is on Scale. Enterprise has air-gapped or dedicated managed instances. |
 
 Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same thing, so the table does not give a cost per call. Compare the free tier, then the plan that matches your volume.
 
-Mem0's page shows a date of 10 November 2026. Our fact sheet notes that since 26 October 2026 Mem0 lists only Free and Custom plans. Prices change, so check the vendor page before you budget.
+Mem0's pricing page lists only Free and Custom plans (read 6 December 2026). Its page also carries an old FAQ answer that mentions a $249 Pro plan; the plan list on the page does not show it, so this table leaves it out. Prices change, so check the vendor page before you budget.
 
 ## Where Hindsight is strongest on cost
 
