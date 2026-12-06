@@ -53,7 +53,7 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `features.memories` | true or false | Turns on Codex memories. Off by default. |
 | `memories.use_memories` | true or false | When false, old memories are not injected into new sessions. Default true. |
 | `memories.generate_memories` | true or false | When false, new threads are not used to make memories. Default true. |
-| `mcp_servers` | table | Allowlist of MCP servers that may run. A server not on the list is disabled. |
+| `mcp_servers` | table | One table per MCP server, named by id (`[mcp_servers.<id>]`), with its `command` or `url`. `enabled = false` turns one server off without deleting it. An admin's `requirements.toml` can allowlist servers; that is for managed setups only. |
 | `hooks` | table | Lifecycle hooks inline in the file, for example `PreToolUse` and `Stop`. |
 
 ## Feature flags under `[features]`
