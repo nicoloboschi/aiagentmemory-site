@@ -90,6 +90,7 @@ Hindsight 是一个独立的记忆系统。Hermes 有对应的插件，这个插
 - 根据 v1.2.0 插件的发布说明，保存失败后的重试只保存在内存里。如果 Hindsight 服务器宕机，同时 Hermes 崩溃，这些内容会丢失。
 - 同一份发布说明指出，看板工作进程（kanban workers）和 `delegate_task` 创建的子 Agent 不会被保存到记忆中。
 - Hindsight 不会替代内置文件，两者并行运行。
+- Hindsight 的设置放在它自己的文件里：`~/.hermes/hindsight/config.json`（以及 `.env` 里的 `HINDSIGHT_*` 变量）。它不读取 `config.yaml` 里的 `memory.hindsight` 段，写在那里的键会被忽略。来源：Hermes 提供方文档，2026 年 12 月 6 日读取。
 
 关于 Hermes 和 OpenClaw 在记忆上的完整对比，见 [OpenClaw 与 Hermes Agent 记忆对比](/articles/openclaw-vs-hermes-agent-memory/)。关于插件，见 [Hermes Agent 插件](/articles/hermes-agent-plugins/)。
 

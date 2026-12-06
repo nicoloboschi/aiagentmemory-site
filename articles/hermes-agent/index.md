@@ -110,6 +110,8 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
 5. To give each project or profile its own memory bank, set `bank_id_template`, for example with `{profile}` or `{project}`.
 6. Update the plugin later with `hermes plugins update hindsight`. Running the install command again does not update it.
 
+**Put Hindsight settings in its own file.** Hindsight reads `~/.hermes/hindsight/config.json` (and `HINDSIGHT_*` variables in `.env`). It does not read a `memory.hindsight` section in `config.yaml`, so a key written there is ignored. The Hermes provider docs say this, read 6 December 2026.
+
 **Where Hindsight fits:** the built-in memory is small and always loaded, so it suits a few key facts. Hindsight keeps a larger store that the agent searches on demand, which suits long histories across many projects. The plugin's `recall_max_tokens` default is 4,096 tokens, so each recall adds prompt cost. Set a lower limit if you care about token use.
 
 **A test with Hermes as the agent (DolphinBench, arXiv 2609.24971, Table 2; Mem0's team ran it, so it is not independent).** Task completion over 600 tasks, Hermes with GPT-5.6-Luna:
