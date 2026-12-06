@@ -2,7 +2,7 @@
 
 > Zep alternatives compared, including open-source options after Zep Community Edition: Graphiti, Mem0, Letta, Cognee, Hindsight and Supermemory (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is the most complete open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
@@ -42,7 +42,7 @@ On benchmarks, Zep's paper (arXiv 2501.13956, read 6 December 2026) reports 94.8
 
 ## Graphiti: the open-source core of Zep
 
-**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store.
+**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Graphiti 0.32.0 (November 2026) removed its Kuzu driver, so a Kuzu setup has to move to one of these.
 
 It builds a **context graph**: entities as nodes, facts as edges, and **episodes** (the raw ingested data) as provenance. Each fact has a validity window. When something changes, the old fact is invalidated, not deleted, so you can query what's true now or what was true last March. Retrieval is hybrid: embeddings, BM25 and graph traversal. You can define custom entity and edge types with Pydantic models.
 

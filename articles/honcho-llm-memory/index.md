@@ -2,7 +2,7 @@
 
 > Honcho memory is Plastic Labs' AGPL memory service that models each user as a peer. What it is, $2 per 1M tokens on the managed service, self-hosting, the LLM it needs, and 3.8.0 (4 Dec 2026).
 
-Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-05 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.
@@ -303,6 +303,10 @@ Yes. Honcho treats agents and humans as peers, so an agent can have its own peer
 ### Is Honcho cheaper than Hindsight?
 
 On list prices, Honcho is cheaper to write to: $2 per 1M ingested tokens against Hindsight Cloud's $10 per 1M for retain. Honcho's context() reads are free, while Hindsight recall is $0.75 per 1M. The one run with both systems in the same task points the other way: in DolphinBench's Hermes + GPT-5.6-Luna row (Table 2, arXiv 2609.24971, a Mem0-team benchmark), Honcho's total cost was $142.85 and Hindsight's $84.65.
+
+### How do I install Honcho memory in Claude Code or Codex?
+
+Get a key at app.honcho.dev, then run honcho init. Honcho's README (read 7 December 2026) says it writes the key once to ~/.honcho/config.json for every integration. For Claude Code, run /plugin marketplace add plastic-labs/claude-honcho, then /plugin install honcho@honcho. For Codex, run npm install -g @honcho-ai/codex-honcho. Any other MCP client can add the hosted server at mcp.honcho.dev with claude mcp add honcho --transport http.
 
 ### What changed in Honcho 3.8.0?
 

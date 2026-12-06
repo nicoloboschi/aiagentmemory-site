@@ -2,7 +2,7 @@
 
 > LLM memory comparison table: Mem0, Zep/Graphiti, Letta, Cognee, LangMem, Supermemory, Hindsight, Honcho: license, storage, retrieval, hosting, benchmarks.
 
-Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Short answer (checked 6 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Hindsight is MIT-licensed with the full server included, and it reports the largest lead over Mem0 on long histories: 73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page. Mem0 returns the fewest tokens per retrieval (under 7K, by its own measure) against Hindsight's 24K to 44K. Zep, a managed temporal graph, and Letta, agents that edit their own memory files, are the picks if you want a hosted service or a different shape of memory.
@@ -26,7 +26,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | System | License (checked on GitHub 6 December 2026) | Storage model | Retrieval | Self-host | Hosted option |
 |---|---|---|---|---|---|
 | [Mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | Extracted facts in a vector store (local Qdrant by default; Postgres + pgvector for the server), plus an entity collection | Semantic + BM25 + entity matching, fused | Library or Docker server | Mem0 Platform |
-| [Graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | Temporal knowledge graph: entities, facts with validity windows, episodes | Semantic + BM25 + graph traversal | Yes (Neo4j, FalkorDB or Neptune) | No (that's Zep) |
+| [Graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | Temporal knowledge graph: entities, facts with validity windows, episodes | Semantic + BM25 + graph traversal | Yes (Neo4j, FalkorDB or Neptune; the Kuzu driver was removed in graphiti-core 0.32.0, November 2026) | No (that's Zep) |
 | [Zep](https://www.getzep.com/) | Commercial | Graphiti-based context graphs on Zep's own graph engine | Same as Graphiti, pre-tuned | Community Edition deprecated | Zep Cloud, or in your cloud |
 | [Letta](https://github.com/letta-ai/letta-code) | Apache-2.0 | Git-backed memory files (MemFS) and memory blocks the agent edits | Agent-driven: message search, files in context | Yes (local backend) | Letta Cloud |
 | [Cognee](https://github.com/topoteretes/cognee) | Apache-2.0 | Knowledge graph + vectors + relational (SQLite, LanceDB, LadybugDB by default) | Graph, vector, summary or hybrid; auto-routed | Yes | Cognee Cloud |

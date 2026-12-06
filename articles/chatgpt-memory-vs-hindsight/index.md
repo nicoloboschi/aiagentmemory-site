@@ -2,7 +2,7 @@
 
 > ChatGPT memory (saved memories, chat history, memory summary) vs Hindsight, an open-source memory server for your own agent. What OpenAI's Memory FAQ says (read 2026-11-29), what Hindsight stores, the limits of each, and which one fits.
 
-Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Short answer:** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
@@ -113,6 +113,10 @@ Open Settings, then Personalization, then Memory. Depending on your version you 
 ### When should I use Hindsight instead of ChatGPT memory?
 
 When your own agent or app needs memory it controls: its own data store, its own model, and the option to self-host. Hindsight is MIT-licensed and the full server is in the open-source release. The cost is that you run it, or pay for Hindsight Cloud, and you pay for the model calls that retain and recall make.
+
+### Does ChatGPT update old memories when facts change?
+
+OpenAI's 'Dreaming: Better memory for a more helpful ChatGPT' post (4 June 2026) names 'stay current over time' as one of three goals for memory, and says the rebuilt system (Dreaming V3) is meant to fix saved memories that go stale. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. The post does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept.
 
 ### Does ChatGPT memory train OpenAI's models?
 
