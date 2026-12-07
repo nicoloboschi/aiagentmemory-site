@@ -104,7 +104,7 @@ If you build your own roleplay bot instead, [Hindsight](https://github.com/vecto
 
 - It keeps **observations**: beliefs built from many facts, each with the quotes it came from and a count of how many facts back it. When the story changes, they are refined, not overwritten.
 - It runs fully local, with Ollama, LM Studio or llama.cpp as the model.
-- Long histories are where its numbers lead: on BEAM at 10M tokens it scores 64.1, against 48.6 for Mem0 Platform. Both figures are from Mem0's own comparison page, and both are vendor-run. No roleplay benchmark exists for either.
+- Long histories are where its numbers lead: on BEAM it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0 Platform. Both sets of figures are from Mem0's own comparison page, and both are vendor-run. We found no roleplay benchmark for either.
 
 Its limits:
 

@@ -144,7 +144,7 @@ Copilot Memory covers the "what is true about this repo right now" layer. Teams 
 - **Long histories are its strongest result.** On the BEAM benchmark it scores **73.9 at 1M tokens and 64.1 at 10M**, against 64.1 and 48.6 for Mem0's Platform. Those figures come from Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), so they are not Hindsight's marketing, but both are vendor-run, not an independent audit. Other vendors report higher BEAM scores under their own settings: Cognee's README lists 0.79 at 100K and 0.67 at 10M on a 0-1 scale, so Hindsight does not lead BEAM at every size.
 - **It can run on your Copilot subscription.** The MIT-licensed server includes every feature, including graph and temporal recall, and works with 25+ LLM providers, local Ollama included, or an existing Copilot, Claude or ChatGPT subscription instead of an API key.
 
-Two honest limits before you add it. It returns more context per retrieval than Mem0 by default, roughly 4x by Mem0's measurement, so set a lower `max_tokens` if session prompts matter to you. And it publishes **no compliance certifications**, which is a real gap next to a GitHub-managed feature if your code is covered by an audit. More in [Hindsight AI memory](/articles/ai-memory-hindsight/).
+Three honest limits before you add it. It returns more context per retrieval than Mem0 by default: by Mem0's own figures, 23.9K to 43.6K tokens per retrieval against 6.7K, or 3.6x to 6.5x, so set a lower `max_tokens` if session prompts matter to you. Every write calls an LLM (retain and consolidation), so each saved lesson costs model calls. And it publishes **no compliance certifications**, which is a real gap next to a GitHub-managed feature if your code is covered by an audit. The token figures are from Mem0's comparison page, which is vendor-run. More in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
 
 ## FAQ
@@ -164,6 +164,10 @@ Repository memory is the set of repository facts Copilot keeps about one reposit
 ### How long does Copilot Memory keep a memory?
 
 90 days by default, counted from when the memory was created or last upvoted by Copilot. Merely retrieving a memory does not reset the clock. Enterprise and organization owners can set the retention of repository facts anywhere from 7 to 180 days; user preferences always use the default. Downvoted memories stop being used and are deleted after a period of disuse.
+
+### Does Copilot Memory work in every Copilot harness?
+
+GitHub's Copilot Memory docs do not use the word 'harness', so we can't say which harness is meant. They list ten surfaces that can use Copilot Memory: the Copilot app, Copilot CLI, Copilot Chat, Copilot in VS Code, code review, the cloud agent, agentic autofix, Copilot in GitHub Mobile, Slack and Teams. The VS Code entry depends on its own setting, and code review and autofix never use personal preferences (GitHub's Copilot Memory docs, read 7 December 2026).
 
 ### Where do I delete Copilot memories?
 
