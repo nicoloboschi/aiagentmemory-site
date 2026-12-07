@@ -96,7 +96,7 @@ Limits to know:
 **Package names.** Each name was checked before counting:
 
 - `@anthropic-ai/claude-code`, `@openai/codex`, `@google/gemini-cli` and `openclaw` are the install commands in each project's README (checked 7 December 2026).
-- `@opencode/cli` is the npm install command in OpenCode's README (checked 7 December). We count it. The older npm package `opencode-ai` (latest 1.19.6, no repository link, one listed maintainer) had 15,344,942 downloads last month; we do not count it, because it is not the name the project's README uses now.
+- `@opencode/cli` is the npm install command in OpenCode's README (checked 7 December). We count it. The older npm package `opencode-ai` (latest 1.19.6, no repository link, one listed maintainer) had 15,153,627 downloads in the month to 6 December 2026 (npm API, checked 7 December); we do not count it, because it is not the name the project's README uses now.
 - `aider-chat` (PyPI) is named in Aider's README, and `openhands-ai` (PyPI) links to the OpenHands repository on its PyPI page. The OpenHands README has no pip install line, so that name is the one from PyPI, not the README.
 - `cline` (npm) is checked: the npm entry points to the Cline CLI in the `cline/cline` repository.
 - `@continuedev/cli` (npm) is checked: it is the package named in Continue's README.
