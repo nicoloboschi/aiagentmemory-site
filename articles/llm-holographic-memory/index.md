@@ -2,7 +2,7 @@
 
 > What holographic memory means for AI agents: holographic reduced representations (HRR), how bind and unbind work, and the Hermes Agent holographic provider.
 
-Source: https://aiagentmemory.org/articles/holographic-memory-ai-agent/ · Updated 2026-12-02 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/holographic-memory-ai-agent/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Holographic memory for AI agents** means storing facts as **holographic reduced representations (HRR)**: vectors bound together with circular convolution and added into one fixed-size vector, then pulled back out by unbinding with a cue. The idea dates from Tony Plate's 1995 paper. The main working example in agents is the Holographic memory provider in Hermes Agent.
@@ -145,7 +145,7 @@ Holographic no longer ships inside Hermes. The Hermes docs (read 2026-11-29) say
 
 The trade-off is clear. HRR gives cheap, deterministic, offline structure, but it doesn't understand meaning. Trained embeddings do, which is why most systems use them; see [vector databases for LLM memory](/articles/vector-database-for-llm-memory/). If entity relationships are what you need, a graph is the more common answer, covered in [knowledge graphs for AI memory](/articles/ai-memory-knowledge-graph/).
 
-Within Hermes, the other providers take those routes. Mem0 runs server-side LLM fact extraction, Honcho models users across sessions, and [Hindsight](https://github.com/vectorize-io/hindsight), which the Hermes docs list for knowledge graph and entity resolution, extracts structured facts with an LLM. The [Hermes Agent memory guide](/articles/hermes-agent-memory/) covers the built-in layers and how providers plug in.
+Within Hermes, the other providers take those routes. Mem0 runs server-side LLM fact extraction, Honcho models users across sessions, and [Hindsight](https://github.com/vectorize-io/hindsight), which the Hermes docs list for knowledge graph and entity resolution, extracts structured facts with an LLM. The [Hermes Agent memory guide](/articles/hermes-agent-memory/) covers the built-in layers and how providers plug in, and [hermes memory providers](/articles/hermes-memory-provider-statistics/) compares all seven with their install commands and download counts.
 
 ## When holographic memory makes sense
 

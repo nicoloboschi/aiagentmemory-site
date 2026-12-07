@@ -11,16 +11,16 @@ Hermes Agent runs one external memory provider at a time, next to its built-in `
 
 ## Providers, with stars and downloads
 
-Collected 2026-12-07 05:57 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider.
+Collected 2026-12-07 11:54 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Mem0 | mem0ai/mem0 | 70,145 | 8,369 | 2023-06-20 | 2026-12-04 | Apache-2.0 | 2,173,253 | 987,747 |
-| 2 | Hindsight | hindsightai/hindsight | 65,282 | 7,479 | 2025-10-30 | 2026-12-06 | MIT | 1,046,754 | 288,511 |
-| 3 | OpenViking | volcengine/OpenViking | 43,282 | 3,636 | 2026-01-05 | 2026-12-07 | AGPL-3.0 | 422,157 | - |
-| 4 | Supermemory | supermemoryai/supermemory | 32,120 | 2,810 | 2024-02-27 | 2026-12-06 | MIT | 199,733 | 980,210 |
-| 5 | Memori | MemoriLabs/Memori | 18,176 | 4,300 | 2025-07-24 | 2026-10-03 | NOASSERTION | 19,198 | - |
-| 6 | Honcho | plastic-labs/honcho | 8,407 | 1,025 | 2023-09-10 | 2026-12-04 | AGPL-3.0 | 262,142 | 124,069 |
+| 1 | Mem0 | mem0ai/mem0 | 70,154 | 8,377 | 2023-06-20 | 2026-12-04 | Apache-2.0 | 2,173,253 | 958,934 |
+| 2 | Hindsight | hindsightai/hindsight | 65,320 | 7,480 | 2025-10-30 | 2026-12-07 | MIT | 1,046,754 | 285,235 |
+| 3 | OpenViking | volcengine/OpenViking | 43,305 | 3,637 | 2026-01-05 | 2026-12-07 | AGPL-3.0 | 422,157 | - |
+| 4 | Supermemory | supermemoryai/supermemory | 32,122 | 2,810 | 2024-02-27 | 2026-12-06 | MIT | 199,733 | 970,825 |
+| 5 | Memori | MemoriLabs/Memori | 18,189 | 4,308 | 2025-07-24 | 2026-10-03 | NOASSERTION | 19,198 | - |
+| 6 | Honcho | plastic-labs/honcho | 8,412 | 1,025 | 2023-09-10 | 2026-12-04 | AGPL-3.0 | 262,142 | 121,876 |
 | 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 53 | 22 | 2026-10-10 | 2026-12-06 | MIT | - | - |
 
 Notes on the rows:
@@ -43,7 +43,7 @@ The Hermes docs (read 7 December 2026) describe each provider in their own words
 | Hindsight | Knowledge graph-based recall with entity relationships | `hermes plugins install hindsight`; a Hindsight Cloud API key, or an LLM key for local mode | Hindsight Cloud, local embedded PostgreSQL, or an external local Hindsight server | Hindsight pricing (cloud) or free (local) |
 | Holographic | Local-only memory with advanced retrieval, no external dependencies | `hermes plugins install holographic`; nothing else (SQLite is always available) | Local SQLite | Free |
 | Supermemory | Semantic recall with user profiling and session-level graph building | `hermes plugins install supermemory`; a cloud API key, or a self-hosted server | Supermemory Cloud or self-hosted | Supermemory pricing (cloud) / free (self-hosted) |
-| Memori | Agent-controlled recall with structured project and session attribution | An external `hermes-memori` installer and a Memori API key (not `hermes plugins install`) | Memori Cloud | Memori pricing |
+| Memori | Agent-controlled recall with structured project and session attribution | An externally supplied `hermes-memori` CLI and provider integration, plus a Memori API key (not `hermes plugins install`) | Memori Cloud | Memori pricing |
 
 ## How each one installs in Hermes
 
@@ -58,7 +58,7 @@ hermes plugins install holographic
 hermes plugins install supermemory
 ```
 
-Memori is different. The docs say it uses an external `hermes-memori` installer and a Memori API key, so it does not use `hermes plugins install`.
+Memori is different. The docs say it needs an externally supplied `hermes-memori` CLI and provider integration, plus a Memori API key, so it does not use `hermes plugins install`.
 
 ## Where Hindsight fits
 
@@ -71,7 +71,7 @@ What the numbers show, with who ran each one:
 
 Limits to weigh:
 
-- Hindsight's Hermes plugin returns more context per turn than the built-in files. It caps recall at 4,096 tokens by default (`recall_max_tokens`). Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
+- Hindsight's Hermes plugin returns more context per turn than the built-in files. It caps recall at 4,096 tokens by default (`recall_max_tokens`, and `recall_types` defaults to `observation`; Hindsight's Hermes page, checked 7 December 2026). Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
 - Each write calls an LLM to extract facts, so writes cost more than a local file store.
 - On DolphinBench, Mem0 scored 1.2 points higher on accuracy and was faster (37.69 s median per task against Hindsight's 55.31 s).
 - Built-in memory is enough for many setups. If `MEMORY.md` and `USER.md` already hold what the agent needs, skip the provider.
@@ -97,7 +97,7 @@ Limits to weigh:
 
 ### Which memory provider has the most adoption for Hermes Agent?
 
-Mem0 has the most GitHub stars (70,145) and the most PyPI downloads (2.17 million last month) of the seven providers we measured, collected 7 December 2026. Hindsight is second on stars (65,282) and has about 1.05 million PyPI and 289,000 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
+Mem0 has the most GitHub stars (70,154) and the most PyPI downloads (2.17 million last month) of the seven providers we measured, collected 7 December 2026. Hindsight is second on stars (65,320) and has about 1.05 million PyPI and 285,000 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
 
 ### Which Hermes memory providers did we leave out of the table, and why?
 
@@ -122,4 +122,12 @@ Yes. MEMORY.md and USER.md are built in and always on. An external provider is o
 ### How do I cut the memory cost or prompt size of a Hermes provider?
 
 Lower how much context the provider injects each turn. For Hindsight, recall_max_tokens defaults to 4,096 and recall_types defaults to observation only; in plugin 2.0.0 cron runs no longer recall memory automatically. For Honcho, contextTokens caps the context injected per turn (uncapped by default), and contextCadence and dialecticCadence set how often it calls the API and its LLM (Hermes Honcho docs, read 7 December 2026; Hindsight's Hermes plugin docs and 2.0.0 release notes).
+
+### How do I install a memory provider for Hermes Agent?
+
+Install it from the Hermes plugin catalog with hermes plugins install followed by the name, for example hermes plugins install hindsight. Then run hermes memory setup to pick it and enter its settings. Memori is the exception: it needs an externally supplied hermes-memori CLI and a Memori API key (Hermes memory provider docs, read 7 December 2026).
+
+### What is Holographic memory in Hermes Agent?
+
+Holographic is the local-only memory provider. The Hermes docs describe it as memory with advanced retrieval and no external dependencies, stored in local SQLite and free to run. It is maintained by itpartypattaya and installed with hermes plugins install holographic. Its 53 GitHub stars count the plugin repository alone, and it has no PyPI or npm package to count (Hermes memory provider docs and the table above, read 7 December 2026).
 

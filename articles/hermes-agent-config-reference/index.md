@@ -2,7 +2,7 @@
 
 > The main sections and keys of Hermes Agent's config.yaml, with the example value and a one-line meaning for each. Covers model, memory, compression, terminal, agent and delegation. Checked against the Hermes docs and its example config on 2026-11-26.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-config-reference/ · Updated 2026-11-26 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-config-reference/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 Hermes Agent keeps its settings in `~/.hermes/config.yaml`. Secrets (API keys, bot tokens) go in `~/.hermes/.env`. The config file wins for every non-secret setting when both are set.
@@ -190,6 +190,7 @@ Sources: [Hermes configuration docs](https://hermes-agent.nousresearch.com/docs/
 
 - [Hermes Agent memory](/articles/hermes-agent-memory/): how MEMORY.md and USER.md work
 - [Hermes Agent plugins](/articles/hermes-agent-plugins/): the plugin catalog and install commands
+- [hermes memory providers](/articles/hermes-memory-provider-statistics/): the seven external providers, with install commands and GitHub and PyPI counts (7 Dec 2026)
 - [Hermes Agent guide](/articles/hermes-agent/)
 
 **See also:** [Hermes Agent memory](/articles/hermes-agent-memory/), for how MEMORY.md, USER.md and external providers work.
