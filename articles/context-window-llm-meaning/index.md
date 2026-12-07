@@ -197,7 +197,7 @@ Dropping turns is the bluntest tool: whatever falls off is gone. Summarizing the
 - The window is **working memory**, not long-term memory. The model forgets everything between calls.
 - Effective context is smaller than advertised. Measure on your own task, and use retrieval or memory for anything that must persist.
 
-**See also:** [LLM context window ranking](/articles/context-window-llm-ranking/).
+**See also:** [largest context window LLM](/articles/context-window-llm-ranking/), with the dated list of hosted and open-weight models.
 
 
 ## FAQ

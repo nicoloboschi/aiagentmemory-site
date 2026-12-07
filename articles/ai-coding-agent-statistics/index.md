@@ -1,13 +1,13 @@
 # AI Coding Agent Statistics (December 2026)
 
-> GitHub stars, forks, licenses and monthly npm and PyPI downloads for 12 AI coding agents, including Claude Code, Codex CLI and OpenClaw. Collected 2026-12-06.
+> GitHub stars, forks, licenses and monthly npm and PyPI downloads for 12 AI coding agents, including Claude Code, Codex CLI and OpenClaw. Collected 2026-12-07.
 
 Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,719 on 2026-12-06. Codex CLI has the most npm downloads: 116,916,282 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
+OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,752 on 2026-12-07. Codex CLI has the most npm downloads: 116,916,282 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
 
-These numbers were pulled by aiagentmemory.org on 2026-12-06 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. Memory data for the same tools is on [Claude Code memory](/articles/claude-code-memory/) and [Codex memory](/articles/codex-memory/).
+These numbers were pulled by aiagentmemory.org on 2026-12-07 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. Memory data for the same tools is on [Claude Code memory](/articles/claude-code-memory/) and [Codex memory](/articles/codex-memory/).
 
 ## What is an AI coding agent?
 
@@ -15,22 +15,22 @@ An AI coding agent is a tool that reads and edits code in your project, and runs
 
 ## AI coding agent GitHub statistics
 
-Collected 2026-12-06 09:58 UTC. Sorted by stars. "Last push" is the last commit date on the default branch. Aider and Roo Code were last pushed in May 2026, so they have been quiet since then.
+Collected 2026-12-07 05:50 UTC. Sorted by stars. "Last push" is the last commit date on the default branch. Aider and Roo Code were last pushed in May 2026, so they have been quiet since then.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | OpenClaw | openclaw/openclaw | 395,719 | 83,102 | 2025-11-24 | 2026-12-06 | MIT | - | 13,844,556 |
-| 2 | Hermes Agent | NousResearch/hermes-agent | 268,648 | 61,238 | 2025-07-22 | 2026-12-06 | MIT | - | - |
-| 3 | OpenCode | anomalyco/opencode | 231,307 | 31,637 | 2025-04-30 | 2026-12-06 | MIT | - | 15,344,942 |
-| 4 | Claude Code | anthropics/claude-code | 158,277 | 25,201 | 2025-02-22 | 2026-12-06 | none | - | 69,845,079 |
-| 5 | Codex CLI | openai/codex | 137,443 | 21,770 | 2025-04-13 | 2026-12-06 | Apache-2.0 | - | 116,916,282 |
-| 6 | Gemini CLI | google-gemini/gemini-cli | 109,681 | 15,093 | 2025-04-17 | 2026-12-06 | Apache-2.0 | - | 2,173,969 |
-| 7 | OpenHands | OpenHands/OpenHands | 94,982 | 12,756 | 2024-03-13 | 2026-12-06 | MIT | 238,514 | - |
-| 8 | Cline | cline/cline | 72,092 | 8,036 | 2024-07-06 | 2026-12-06 | Apache-2.0 | - | 337,565 |
-| 9 | Goose | aaif-goose/goose | 57,351 | 6,744 | 2024-08-23 | 2026-12-04 | Apache-2.0 | - | - |
-| 10 | Aider | Aider-AI/aider | 50,379 | 5,164 | 2023-05-09 | 2026-05-22 | Apache-2.0 | 327,283 | - |
-| 11 | Continue | continuedev/continue | 36,626 | 5,612 | 2023-05-24 | 2026-12-03 | Apache-2.0 | - | 26,208 |
-| 12 | Roo Code | RooCodeInc/Roo-Code | 24,225 | 3,443 | 2024-10-31 | 2026-05-15 | Apache-2.0 | - | - |
+| 1 | OpenClaw | openclaw/openclaw | 395,752 | 83,099 | 2025-11-24 | 2026-12-07 | MIT | - | 13,844,556 |
+| 2 | Hermes Agent | NousResearch/hermes-agent | 268,823 | 61,298 | 2025-07-22 | 2026-12-07 | MIT | - | - |
+| 3 | OpenCode | anomalyco/opencode | 231,460 | 31,650 | 2025-04-30 | 2026-12-07 | MIT | - | 15,344,942 |
+| 4 | Claude Code | anthropics/claude-code | 158,364 | 25,208 | 2025-02-22 | 2026-12-06 | none | - | 69,845,079 |
+| 5 | Codex CLI | openai/codex | 137,502 | 21,769 | 2025-04-13 | 2026-12-07 | Apache-2.0 | - | 116,916,282 |
+| 6 | Gemini CLI | google-gemini/gemini-cli | 109,716 | 15,101 | 2025-04-17 | 2026-12-07 | Apache-2.0 | - | 2,173,969 |
+| 7 | OpenHands | OpenHands/OpenHands | 95,034 | 12,768 | 2024-03-13 | 2026-12-07 | MIT | 232,190 | - |
+| 8 | Cline | cline/cline | 72,101 | 8,046 | 2024-07-06 | 2026-12-07 | Apache-2.0 | - | 337,565 |
+| 9 | Goose | aaif-goose/goose | 57,371 | 6,753 | 2024-08-23 | 2026-12-04 | Apache-2.0 | - | - |
+| 10 | Aider | Aider-AI/aider | 50,384 | 5,165 | 2023-05-09 | 2026-05-22 | Apache-2.0 | 322,153 | - |
+| 11 | Continue | continuedev/continue | 36,631 | 5,611 | 2023-05-24 | 2026-12-03 | Apache-2.0 | - | 26,208 |
+| 12 | Roo Code | RooCodeInc/Roo-Code | 24,226 | 3,441 | 2024-10-31 | 2026-05-15 | Apache-2.0 | - | - |
 
 "none" means GitHub's API reports no license for that repository.
 
@@ -39,8 +39,8 @@ Collected 2026-12-06 09:58 UTC. Sorted by stars. "Last push" is the last commit 
 Downloads are for the last month before collection, from pypistats.org and api.npmjs.org. A dash means we did not find an official package on that registry for the project.
 
 - **npm leaders:** Codex CLI (116,916,282), Claude Code (69,845,079), OpenCode (15,344,942) and OpenClaw (13,844,556).
-- **PyPI leaders:** OpenHands (`openhands-ai`, 238,514) and Aider (`aider-chat`, 327,283).
-- **Gemini CLI** has 109,681 stars but 2,173,969 npm downloads a month, a much lower ratio than Codex CLI's.
+- **PyPI leaders:** Aider (`aider-chat`, 322,153) and OpenHands (`openhands-ai`, 232,190).
+- **Gemini CLI** has 109,716 stars but 2,173,969 npm downloads a month, a much lower ratio than Codex CLI's.
 
 Downloads can rise from CI runs, not only from people using the tool. Treat a gap of a few percent as noise.
 
@@ -65,12 +65,13 @@ Limits to know:
 
 - Gemini CLI is not on the 22-agent list. Do not assume Hindsight installs there.
 - Hindsight is a memory layer, not a coding agent, so it is not in this table, which covers coding agents only.
+- Writes cost model calls. Hindsight's retain step uses an LLM to extract facts, so every saved memory has a model cost on top of the agent's own.
 - The coding benchmark is small: 61 bug-fix tasks, one model per agent, three runs. Hindsight's docs say a good agent can already solve these tasks, so the gain shows in corrections and cost, not in tasks solved.
 - Its other benchmark numbers are on [agent memory statistics](/articles/agent-memory-statistics/), and they are Vectorize-run too.
 
 ## Frequently asked questions
 
-**Which AI coding agent has the most GitHub stars?** OpenClaw, with 395,719 on 2026-12-06. Hermes Agent had 268,648 and OpenCode had 231,307.
+**Which AI coding agent has the most GitHub stars?** OpenClaw, with 395,752 on 2026-12-07. Hermes Agent had 268,823 and OpenCode had 231,460.
 
 **Which AI coding agent has the most npm downloads?** Codex CLI, with 116,916,282 in the last month. Claude Code had 69,845,079.
 
@@ -84,7 +85,7 @@ Limits to know:
 
 ## Methodology
 
-**When.** Collected on 2026-12-06 at 09:58 UTC by aiagentmemory.org. The table is the output of `repo_stats.py`, a script in the site's repository that calls the APIs below and prints a Markdown table. No number was typed by hand.
+**When.** Collected on 2026-12-07 at 05:50 UTC by aiagentmemory.org. The table is the output of `repo_stats.py`, a script in the site's repository that calls the APIs below and prints a Markdown table. No number was typed by hand.
 
 **Which APIs.**
 
@@ -106,18 +107,18 @@ Limits to know:
 
 ## December 2026 update
 
-Compared with the 4 December 2026 pull, two days earlier, the order by stars did not change: OpenClaw gained 81 stars, Hermes Agent 392, OpenCode 301, Claude Code 191 and Codex CLI 125. Claude Code's npm count fell from 71.0 million to 69.8 million in the last month, and Codex CLI's from 117.3 million to 116.9 million. Monthly download counts are a rolling 30-day window, so a two-day gap moves them; read these as the latest pull, not as a trend. The 1 December, 4 December and 20 November numbers are in the git history of this page.
+Compared with the 6 December 2026 pull, one day earlier, the order by stars did not change. OpenClaw gained 33 stars, Hermes Agent 175, OpenCode 153, Claude Code 87 and Codex CLI 59. The npm counts were the same in both pulls. Monthly download counts are a rolling 30-day window, so read these as the latest pull, not as a trend. The 1 December, 4 December and 20 November numbers are in the git history of this page.
 
 
 ## FAQ
 
 ### Which AI coding agent has the most GitHub stars?
 
-On 2026-12-06, OpenClaw had the most GitHub stars of the 12 coding agents we checked (395,719), followed by Hermes Agent (268,648) and OpenCode (231,307). Claude Code had 158,277 and Codex CLI had 137,443. Counts come from the GitHub REST API, collected by aiagentmemory.org.
+On 2026-12-07, OpenClaw had the most GitHub stars of the 12 coding agents we checked (395,752), followed by Hermes Agent (268,823) and OpenCode (231,460). Claude Code had 158,364 and Codex CLI had 137,502. Counts come from the GitHub REST API, collected by aiagentmemory.org.
 
 ### Which AI coding agent has the most npm downloads?
 
-Codex CLI (@openai/codex) had 116,916,282 npm downloads in the last month on 2026-12-06, the most of the npm packages we checked. Claude Code (@anthropic-ai/claude-code) had 69,845,079. Download counts include CI and automated installs, so they measure installs, not active users.
+Codex CLI (@openai/codex) had 116,916,282 npm downloads in the last month on 2026-12-07, the most of the npm packages we checked. Claude Code (@anthropic-ai/claude-code) had 69,845,079. Download counts include CI and automated installs, so they measure installs, not active users.
 
 ### Does Hindsight work with these coding agents?
 
