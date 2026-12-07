@@ -67,7 +67,7 @@ The obvious shortcut is "RAG memory": embed every past message and search it lik
 
 **Granularity.** LongMemEval's authors found that how you split history into stored units matters, and proposed session decomposition, fact-augmented keys and time-aware query expansion to fix it. Those are memory-specific steps a document RAG pipeline doesn't have. Coding agents show the same thing: in the REM paper (October 2026), injecting a past bug-fixing run as a raw trajectory or a plain summary did not help, while a compact, phase-structured version did; see [AI coding agent memory](/articles/ai-coding-agent-memory/#does-reusing-past-coding-sessions-help).
 
-Dedicated memory systems handle these four problems at write time, not query time. Graphiti, for example, marks a replaced fact as superseded. **[Hindsight](https://github.com/vectorize-io/hindsight)** tags each fact with its time and entities as it's stored, runs a time-range search next to semantic, keyword and graph search, and folds related facts into **observations** that get refined as new facts arrive instead of piling up. That design is why it reports 94.6 on LongMemEval, the benchmark built around these failure modes (vendor-reported).
+Dedicated memory systems handle these four problems at write time, not query time. Graphiti, for example, marks a replaced fact as superseded. **[Hindsight](https://github.com/vectorize-io/hindsight)** tags each fact with its time and entities as it's stored, runs a time-range search next to semantic, keyword and graph search, and folds related facts into **observations** that get refined as new facts arrive instead of piling up. Hindsight reports 94.6 on LongMemEval, the benchmark built around these failure modes (vendor-reported). That shows its score, not that this design caused it.
 
 ## Does plain RAG lose to memory systems on benchmarks?
 
@@ -182,7 +182,7 @@ This is the bare structure, and it runs as-is with chromadb. Three rules carry o
 2. **Always filter memory by user.** The `where={"user_id": ...}` line is what stops one user's facts showing up for another.
 3. **Label the sections in the prompt.** The model should know which text is policy and which is about the user.
 
-In production, `remember()` is where a memory system earns its keep: extracting facts with an LLM, merging duplicates, and handling changes. Frameworks such as Mem0, Zep, Letta, LangMem and [Hindsight](https://github.com/vectorize-io/hindsight) do that part. Most of them are memory only, so you keep your RAG store next to them: Hindsight has no Drive or Notion-style document connectors, and its writes cost an LLM call each. Supermemory is the main one that bundles document RAG and connectors with memory in one API. The merging step itself is covered in [memory consolidation in AI agents](/articles/memory-consolidation-ai-agents/). For the storage layer under both stores, see [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
+In production, `remember()` is where a memory system earns its keep: extracting facts with an LLM, merging duplicates, and handling changes. Frameworks such as Mem0, Zep, Letta, LangMem and [Hindsight](https://github.com/vectorize-io/hindsight) do that part. Most of them are memory only, so you keep your RAG store next to them: we found no Drive or Notion-style connector for Hindsight, and its writes cost an LLM call each. Supermemory is the main one that bundles document RAG and connectors with memory in one API. The merging step itself is covered in [memory consolidation in AI agents](/articles/memory-consolidation-ai-agents/). For the storage layer under both stores, see [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
 
 Hindsight now keeps documents too. Its knowledge banks (v1.3.0, 24 November 2026) store files as written, with no LLM at ingest, and a single reflect call can read a linked memory bank and knowledge bank together. In Vectorize's support-agent benchmark, that linked setup answered 85% of questions correctly, against 75% with everything in memory and 71% with everything in documents (Vectorize-run, one run per setup). See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
@@ -228,7 +228,7 @@ On today's benchmarks, often. An October 2026 arXiv paper (Bao et al.) found pla
 
 ### Does agent memory replace RAG?
 
-No. Most memory tools store the user's own facts and leave shared knowledge to RAG. Hindsight is a memory system without Drive, Gmail or Notion connectors, so keep your document store beside it. Its knowledge banks (v1.3.0) now hold files too: in Vectorize's own support-agent test, a linked memory bank and knowledge bank answered 85% of questions, against 75% with everything in memory and 71% with everything in documents (Vectorize-run, one run per setup).
+No. Most memory tools store the user's own facts and leave shared knowledge to RAG. We found no Drive, Gmail or Notion connector for Hindsight, so keep your document store beside it. Its knowledge banks (v1.3.0) now hold files too: in Vectorize's own support-agent test, a linked memory bank and knowledge bank answered 85% of questions, against 75% with everything in memory and 71% with everything in documents (Vectorize-run, one run per setup).
 
 ### What does a knowledge bank cost compared with agent memory?
 

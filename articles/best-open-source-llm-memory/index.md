@@ -5,13 +5,13 @@
 Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Short answer (6 December 2026):** start with Hindsight if you want every feature open source (MIT, 65,153 stars). Start with Mem0 for per-user memory in a chat app (Apache-2.0, 70,102 stars), and with MemPalace for a local, verbatim archive of coding-agent sessions (MIT, 60,834 stars). Stars show attention, not quality.
+**Short answer (7 December 2026):** for GitHub projects that give an AI assistant persistent memory, start with Hindsight if you want every feature open source (MIT, 65,311 stars). Start with Mem0 for per-user memory in a chat app (Apache-2.0, 70,152 stars), and with MemPalace for a local, verbatim archive of coding-agent sessions (MIT, 60,858 stars). Stars show attention, not quality. The table below lists the open-source projects we checked, with license and last push.
 
 The leading **open-source AI agent memory systems** on GitHub are Mem0, MemPalace, Hindsight, Graphiti, Cognee, Letta, LangMem, MemOS, Memori, Honcho, Basic Memory and Memobase. Most are Apache-2.0 or MIT, written in Python, and self-hostable with Docker. They differ in storage (vectors, graphs, files), in how much is truly open versus paid, and in what they're built for.
 
 For the vendor scores on these projects and who ran each one, see the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
 
-If you want the most complete fully open option, it's **Hindsight**: its MIT server includes graph and temporal recall, consolidation and `reflect`, which Mem0 keeps on its paid Platform, and it leads Mem0 on the long-history BEAM benchmark by 9.8 points at 1M tokens and 15.5 at 10M (vendor-run). This page covers only open-source projects: repos, licenses, stars, languages and strengths. Star counts, licenses and last-push dates come from the GitHub API on **6 December 2026**; the change column runs from our 26 October count. For hosted options and benchmarks, see the [LLM memory comparison](/articles/llm-memory-comparison/). For background, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
+If you want the most complete fully open option, it's **Hindsight**: its MIT server includes graph and temporal recall, consolidation and `reflect`, which Mem0 keeps on its paid Platform, and it leads Mem0 on the long-history BEAM benchmark by 9.8 points at 1M tokens and 15.5 at 10M (vendor-run). This page covers only open-source projects: repos, licenses, stars, languages and strengths. Star counts, licenses and last-push dates come from the GitHub API on **7 December 2026**; the change column runs from our 26 October count. For hosted options and benchmarks, see the [LLM memory comparison](/articles/llm-memory-comparison/). For background, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -21,32 +21,32 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 ## Open-source memory systems on GitHub: the table
 
-| Project | Repo | License | Stars (6 Dec 2026) | Change since 26 Oct | Main language | Good at |
+| Project | Repo | License | Stars (7 Dec 2026) | Change since 26 Oct | Main language | Good at |
 |---|---|---|---|---|---|---|
-| Mem0 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | 70,102 | +2,263 | Python | Drop-in user, session and agent memory for chat apps; lowest tokens per retrieval |
-| Hindsight | [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | MIT | 65,153 | +11,187 | Python | Agents that learn over time; long histories; every feature open source, `reflect` |
-| MemPalace | [MemPalace/mempalace](https://github.com/MemPalace/mempalace) | MIT | 60,834 | +1,090 | Python | Verbatim local archive of coding-agent sessions and files; no LLM needed |
-| Cognee | [topoteretes/cognee](https://github.com/topoteretes/cognee) | Apache-2.0 | 33,861 | +1,093 | Python | Knowledge graphs from docs, code and conversations; runs without an LLM key |
-| Graphiti | [getzep/graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | 33,331 | +1,101 | Python | Temporal knowledge graphs where facts have validity windows |
-| Supermemory | [supermemoryai/supermemory](https://github.com/supermemoryai/supermemory) | MIT (see note) | 32,075 | +674 | TypeScript | Memory + RAG + connectors behind one API; coding-agent plugins |
-| TencentDB Agent Memory | [TencentCloud/TencentDB-Agent-Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory) | MIT (Tencent notice) | 31,360 | +1,280 (since 29 Oct) | TypeScript | Shared team memory for coding agents through an LLM proxy: chat memory, skills, wiki, code graph |
-| Letta | [letta-ai/letta](https://github.com/letta-ai/letta) / [letta-code](https://github.com/letta-ai/letta-code) | Apache-2.0 | 25,659 / 3,968 | +399 / +259 | TypeScript (letta-code) | Stateful agents that edit their own memory, skills and prompts |
-| Memori | [MemoriLabs/Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | 18,089 | +948 | Python | Memory on your existing SQL database through a wrapped LLM client |
-| MemOS | [MemTensor/MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | 12,582 | +478 | TypeScript (per GitHub) | Memory "operating system" with memory cubes, skill reuse, OpenClaw/Hermes plugins |
-| Honcho | [plastic-labs/honcho](https://github.com/plastic-labs/honcho) | AGPL-3.0 | 8,402 | +623 | Python | Modeling users, agents and groups ("peers") over time |
-| Basic Memory | [basicmachines-co/basic-memory](https://github.com/basicmachines-co/basic-memory) | AGPL-3.0 | 4,854 | +496 | Python | Local markdown knowledge base shared by you and your AI over MCP |
-| agent-memory | [tigerless-labs/agent-memory](https://github.com/tigerless-labs/agent-memory) | MIT | 4,049 | -683 | Python | Markdown files as the source of truth with a deletable local index on top; no API key |
-| Mnemosyne | [mnemosyne-oss/mnemosyne](https://github.com/mnemosyne-oss/mnemosyne) | MIT | 3,759 | +238 | Python | One SQLite file and one pip install, no server; end-to-end encrypted sync between your own machines |
-| Memobase | [memodb-io/memobase](https://github.com/memodb-io/memobase) | Apache-2.0 | 2,965 | +28 | Python | User profiles and event timelines for chatbots, low-latency reads |
+| Mem0 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | 70,152 | +2,313 | Python | Drop-in user, session and agent memory for chat apps; lowest tokens per retrieval |
+| Hindsight | [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | MIT | 65,311 | +11,345 | Python | Agents that learn over time; long histories; every feature open source, `reflect` |
+| MemPalace | [MemPalace/mempalace](https://github.com/MemPalace/mempalace) | MIT | 60,858 | +1,114 | Python | Verbatim local archive of coding-agent sessions and files; no LLM needed |
+| Cognee | [topoteretes/cognee](https://github.com/topoteretes/cognee) | Apache-2.0 | 33,879 | +1,111 | Python | Knowledge graphs from docs, code and conversations; runs without an LLM key |
+| Graphiti | [getzep/graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | 33,367 | +1,137 | Python | Temporal knowledge graphs where facts have validity windows |
+| Supermemory | [supermemoryai/supermemory](https://github.com/supermemoryai/supermemory) | MIT (see note) | 32,121 | +720 | TypeScript | Memory + RAG + connectors behind one API; coding-agent plugins |
+| TencentDB Agent Memory | [TencentCloud/TencentDB-Agent-Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory) | MIT (Tencent notice) | 31,382 | +1,302 (since 29 Oct) | TypeScript | Shared team memory for coding agents through an LLM proxy: chat memory, skills, wiki, code graph |
+| Letta | [letta-ai/letta](https://github.com/letta-ai/letta) / [letta-code](https://github.com/letta-ai/letta-code) | Apache-2.0 | 25,668 / 3,975 | +408 / +266 | TypeScript (letta-code) | Stateful agents that edit their own memory, skills and prompts |
+| Memori | [MemoriLabs/Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | 18,187 | +1,046 | Python | Memory on your existing SQL database through a wrapped LLM client |
+| MemOS | [MemTensor/MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | 12,588 | +484 | TypeScript (per GitHub) | Memory "operating system" with memory cubes, skill reuse, OpenClaw/Hermes plugins |
+| Honcho | [plastic-labs/honcho](https://github.com/plastic-labs/honcho) | AGPL-3.0 | 8,410 | +631 | Python | Modeling users, agents and groups ("peers") over time |
+| Basic Memory | [basicmachines-co/basic-memory](https://github.com/basicmachines-co/basic-memory) | AGPL-3.0 | 4,869 | +511 | Python | Local markdown knowledge base shared by you and your AI over MCP |
+| agent-memory | [tigerless-labs/agent-memory](https://github.com/tigerless-labs/agent-memory) | MIT | 4,052 | -680 | Python | Markdown files as the source of truth with a deletable local index on top; no API key |
+| Mnemosyne | [mnemosyne-oss/mnemosyne](https://github.com/mnemosyne-oss/mnemosyne) | MIT | 3,771 | +250 | Python | One SQLite file and one pip install, no server; end-to-end encrypted sync between your own machines |
+| Memobase | [memodb-io/memobase](https://github.com/memodb-io/memobase) | Apache-2.0 | 2,968 | +31 | Python | User profiles and event timelines for chatbots, low-latency reads |
 | Microsoft Kernel Memory | [dluc/kernel-memory](https://github.com/dluc/kernel-memory) (moved from microsoft/kernel-memory) | MIT | 2,228 | -5 | C# | .NET memory and RAG; labeled a research project |
-| LangMem | [langchain-ai/langmem](https://github.com/langchain-ai/langmem) | MIT | 1,810 | +88 | Python | Memory tools and background manager for LangGraph agents |
-| MemoryOS | [BAI-LAB/MemoryOS](https://github.com/BAI-LAB/MemoryOS) | Apache-2.0 | 1,634 | +21 | Python | Research system (EMNLP 2025 Oral) for personalized agent memory |
-| Leviathan | [elstongun/leviathan](https://github.com/elstongun/leviathan) | Apache-2.0 | 887 | +26 | Rust | Searching big record sets (logs, exports, tables) from an agent, in one binary |
-| OKF Agent Memory | [okf-memory/okf-agent-memory](https://github.com/okf-memory/okf-agent-memory) | MIT | 884 | +45 | Go | Git-versioned project memory for coding agents, as files in the repo |
+| LangMem | [langchain-ai/langmem](https://github.com/langchain-ai/langmem) | MIT | 1,817 | +95 | Python | Memory tools and background manager for LangGraph agents |
+| MemoryOS | [BAI-LAB/MemoryOS](https://github.com/BAI-LAB/MemoryOS) | Apache-2.0 | 1,635 | +22 | Python | Research system (EMNLP 2025 Oral) for personalized agent memory |
+| Leviathan | [elstongun/leviathan](https://github.com/elstongun/leviathan) | Apache-2.0 | 888 | +27 | Rust | Searching big record sets (logs, exports, tables) from an agent, in one binary |
+| OKF Agent Memory | [okf-memory/okf-agent-memory](https://github.com/okf-memory/okf-agent-memory) | MIT | 886 | +47 | Go | Git-versioned project memory for coding agents, as files in the repo |
 
-Stars are from the GitHub REST API, collected 6 December 2026 at about 04:08 UTC. For the same projects with PyPI and npm download counts, see [agent memory statistics](/articles/agent-memory-statistics/). The change column runs from the 26 October count to 6 December (41 days). TencentDB Agent Memory's change runs from its 29 October count. Letta's row shows the `letta` repo and `letta-code`, as before.
+Stars are from the GitHub REST API, collected 7 December 2026 at about 10:41 UTC, one pull for every row. For the same projects with PyPI and npm download counts, see [agent memory statistics](/articles/agent-memory-statistics/). The change column runs from the 26 October count to 7 December (42 days). TencentDB Agent Memory's change runs from its 29 October count. Letta's row shows the `letta` repo and `letta-code`, as before.
 
-**Growth since 26 October (41 days):** Hindsight added 11,187 stars (+21%), more than the next five projects together (Mem0, TencentDB Agent Memory, Graphiti, Cognee and MemPalace, about 6,800). The fastest-growing small project by percentage is Basic Memory (+496, +11.4%). tigerless-labs' agent-memory lost 683 stars (-14%), and Memori gained 948.
+**Growth since 26 October (42 days):** Hindsight added 11,345 stars (+21%), more than the next five projects together (Mem0, TencentDB Agent Memory, Graphiti, MemPalace and Cognee, about 7,000). The fastest-growing small project by percentage is Basic Memory (+511, +11.7%). tigerless-labs' agent-memory lost 680 stars (-14%), and Memori gained 1,046.
 
 Stars measure attention, not quality. LangMem has few stars because it ships as part of the LangChain ecosystem; Letta's older `letta` repo holds most of its stars while new work happens in `letta-code`.
 
@@ -76,7 +76,7 @@ Extracts facts from conversations and stores them per user, session or agent. Ru
 
 Built by Vectorize. Organizes memory into world facts, the agent's experiences, consolidated observations and mental models, with `retain`, `recall` and `reflect` operations. Recall runs semantic, BM25, graph and temporal search in parallel. Ships as Docker, pip, Helm or an embedded Python package, with clients for Python, Node.js, Go and a CLI, and a built-in MCP endpoint per bank. It works with 25+ LLM providers, local ones included, and has 60+ integrations, including one Coding Agents package for 22 CLI agents (Claude Code, Codex, Cursor, Copilot and more). Described in the paper [Hindsight is 20/20](https://arxiv.org/abs/2512.12818).
 
-Its strongest case is long histories: on BEAM it scores 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6, numbers that Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists. On LongMemEval it reports 94.6. The costs: it returns about 4x more context per retrieval than Mem0 by Mem0's measurement (you set `max_tokens`), writes call an LLM twice (retain and consolidation), and its README says it may be overkill for simple workflows. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its strongest case is long histories: on BEAM it scores 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6, numbers that Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists. On LongMemEval it reports 94.6. The costs: by Mem0's measurement it returns 3.6x to 6.5x more context per retrieval than Mem0 (23.9K against 6.7K tokens on LongMemEval, 43.6K against 6.7K on BEAM 1M; you set `max_tokens`), writes call an LLM twice (retain and consolidation), and its README says it may be overkill for simple workflows. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 Since v1.3.0 (24 November 2026) its knowledge banks also hold documents: PDFs and other files are stored as written and searched without an LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2). A knowledge bank does not learn about people or connect chats; that is the memory bank's job. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
@@ -168,11 +168,11 @@ For a decision guide by use case, see [the best AI memory framework for your age
 
 ### What is the most popular open-source AI memory system on GitHub?
 
-As of 6 December 2026, Mem0 (mem0ai/mem0) has the most GitHub stars of the dedicated memory projects at 70,102, followed by Hindsight (65,153), MemPalace (60,834), Cognee (33,861), Graphiti (33,331) and Supermemory (32,075). Hindsight is growing fastest: 11,187 new stars since 26 October, more than the next five projects combined (about 6,800). Stars measure attention, not quality or fit.
+As of 7 December 2026, Mem0 (mem0ai/mem0) has the most GitHub stars of the dedicated memory projects at 70,152, followed by Hindsight (65,311), MemPalace (60,858), Cognee (33,879), Graphiti (33,367) and Supermemory (32,121). Hindsight is growing fastest: 11,345 new stars since 26 October, more than the next five projects combined (about 7,000). Stars measure attention, not quality or fit.
 
 ### Which open-source memory system is growing fastest on GitHub?
 
-Between 26 October and 6 December 2026 (GitHub API), Hindsight gained 11,187 stars (+21%), Mem0 2,263, TencentDB Agent Memory 1,280 (since 29 October), Graphiti 1,101, Cognee 1,093 and MemPalace 1,090. tigerless-labs/agent-memory lost 683 stars in that time; we did not check why.
+Between 26 October and 7 December 2026 (GitHub API), Hindsight gained 11,345 stars (+21%), Mem0 2,313, TencentDB Agent Memory 1,302 (since 29 October), Graphiti 1,137, MemPalace 1,114 and Cognee 1,111. tigerless-labs/agent-memory lost 680 stars in that time; we did not check why.
 
 ### Which GitHub agent memory tools run fully local on one machine?
 
@@ -204,11 +204,11 @@ Its server is MIT-licensed (README, checked 5 December 2026) and includes graph 
 
 ### Which GitHub memory tool should I try first?
 
-It depends on the job. For user memory in a chat app, Mem0 (Apache-2.0, 70,102 stars). For agents that learn over long histories, Hindsight (MIT, full server, 65,153 stars). For a local, verbatim archive of coding-agent sessions with no LLM needed, MemPalace (MIT, 60,834 stars). Stars were collected from the GitHub API on 6 December 2026. They show attention, not quality.
+It depends on the job. For user memory in a chat app, Mem0 (Apache-2.0, 70,152 stars). For agents that learn over long histories, Hindsight (MIT, full server, 65,311 stars). For a local, verbatim archive of coding-agent sessions with no LLM needed, MemPalace (MIT, 60,858 stars). Stars were collected from the GitHub API on 7 December 2026 at about 10:41 UTC. They show attention, not quality.
 
 ### Which open-source memory system has the best benchmark scores?
 
-No single system wins every test, and every score here is vendor-run. Mem0's team made and ran DolphinBench (arXiv 2609.24971). In its Hermes setup with GPT-5.6-Luna, Mem0 scores 70.67% task accuracy, 1.2 points ahead of Hindsight at 69.50%. On its own pages, Hindsight reports 94.6 on LongMemEval S and 73.9 on BEAM 1M, and Mem0's comparison page lists Mem0 at 94.4 and 64.1. Read the agent memory leaderboard before you trust one table.
+No single system wins every test, and every score here is vendor-run. Mem0's team made and ran DolphinBench (arXiv 2609.24971). In its Hermes setup with GPT-5.6-Luna, Mem0 scores 70.67% task accuracy, 1.2 points ahead of Hindsight at 69.50%. On its own pages, Hindsight reports 94.6 on LongMemEval S and 73.9 on BEAM 1M. Mem0's comparison page lists Mem0 at 94.4 on LongMemEval and 64.1 on BEAM 1M. Read the agent memory leaderboard before you trust one table.
 
 ### Which open-source memory works with Ollama and SQLite?
 
@@ -216,5 +216,5 @@ Mnemosyne is the simplest: one SQLite file and one pip install, with no server. 
 
 ### Which GitHub projects add persistent memory to an AI assistant?
 
-The table on this page lists the open-source projects that keep memory between sessions, with licence, stars and last push date from the GitHub API (6 December 2026). For a memory layer you can run yourself, start with Hindsight (MIT, runs in Docker, 65,153 stars), Mem0 (Apache-2.0, 70,102 stars) or MemPalace (MIT, 60,834 stars). For fully local setups with no separate server, see the Ollama and SQLite answer above. Stars show attention, not quality.
+The table on this page lists the open-source projects that keep memory between sessions, with licence, stars and last push date from the GitHub API (7 December 2026). For a memory layer you can run yourself, start with Hindsight (MIT, runs in Docker, 65,311 stars), Mem0 (Apache-2.0, 70,152 stars) or MemPalace (MIT, 60,858 stars). For fully local setups with no separate server, see the Ollama and SQLite answer above. Stars show attention, not quality.
 

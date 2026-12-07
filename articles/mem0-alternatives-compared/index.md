@@ -43,7 +43,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. The commo
 | **Graphiti** | Zep's open-source graph framework | Apache 2.0 | Yes, with Neo4j, FalkorDB or Neptune | Bi-temporal knowledge graph with episodes | None (library) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | Agent-edited memory files (MemFS), message search, dreaming | Free (3 stateful agents); Pro $20/mo with $20 of credits |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Graph + vector + relational stores | $0 plan with 100M tokens/mo, then $0.10 per 1M tokens; $99/mo and $499/mo plans |
-| **Hindsight** | Memory server with retain/recall/reflect | MIT, full server included | Yes, Docker, pip, Helm or embedded; every feature included | Facts, experiences, observations, mental models | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, free credits |
+| **Hindsight** | Memory server with retain/recall/reflect | MIT, full server included | Yes, Docker, pip, Helm or embedded; every feature included | Facts, experiences, observations, mental models | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, $5 of free credit to start |
 | **Supermemory** | Memory, RAG and user-profile API | Engine closed source; plugins MIT, SDKs Apache 2.0 | Free local binary up to 10,000 documents (not open source); self-hosted option on Scale ($399/mo) and Enterprise | Extracted facts, user profiles, hybrid search | Free ($5 usage); Pro $19/mo ($20 usage); Max $100/mo; Scale $399/mo |
 | **LangMem** | Memory library for LangGraph | MIT | Yes (library) | Extracted memories in LangGraph's store | None (library) |
 
@@ -100,7 +100,7 @@ Head to head with Mem0 Platform, from [Mem0's own comparison page](https://mem0.
 | Tokens per retrieval (Mem0's measurement) | 24K-44K | **under 7K** |
 
 - **Pick Hindsight** if your users have long histories, you want temporal and entity-aware recall plus consolidated beliefs fully self-hosted under MIT without a separate graph database, or you're building coding agents.
-- **Look elsewhere** if you need a turnkey agent runtime (Letta) or a document knowledge graph (Cognee). By Mem0's measurement it returns about 4x more context per retrieval, so set `max_tokens` lower if prompt size matters. Retain and consolidation both call an LLM, and the README itself says it "may be overkill" for simple n8n-style workflows.
+- **Look elsewhere** if you need a turnkey agent runtime (Letta) or a document knowledge graph (Cognee). By Mem0's measurement it returns 3.6x to 6.5x more context per retrieval (23.9K to 43.6K tokens against Mem0's 6.7K), so set `max_tokens` lower if prompt size matters. Retain and consolidation both call an LLM, and the README itself says it "may be overkill" for simple n8n-style workflows.
 
 More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
@@ -118,7 +118,7 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 **LangMem** from LangChain gives LangGraph agents tools to manage memory in the hot path (`create_manage_memory_tool`, `create_search_memory_tool`) and a background manager that extracts and consolidates memories. It stores data in LangGraph's long-term memory store.
 
 - **Pick LangMem** if you're already on LangGraph and want memory without a new service.
-- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025; the GitHub repo (MIT, 1,816 stars on 7 December 2026) was last pushed on 16 November 2026 (GitHub API, 7 December 2026; PyPI read 5 December 2026). Check activity before you depend on it.
+- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025; the GitHub repo (MIT, 1,817 stars on 7 December 2026 at 10:41 UTC) was last pushed on 16 November 2026 (GitHub API, 7 December 2026; PyPI read 5 December 2026). Check activity before you depend on it.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
