@@ -140,7 +140,7 @@ Every figure here is vendor-run, with different models, judges and settings. The
 | GPT-6 Luna | 92% | 80% | 51% |
 | Claude Opus 5.5 | 95% | 95% | 87% |
 
-Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti removed its Kuzu driver in version 0.32.0 (November 2026, per its release notes), so that exact setup is no longer one Graphiti ships. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
+Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti marked Kuzu deprecated in v0.29.2 (8 June 2026) and removed the driver in 0.32.0 (its release notes; the 0.32.1 patch came on 24 November 2026), so that exact setup is no longer one Graphiti ships. The paper's own summary: Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
 
 ## Where Hindsight fits
 

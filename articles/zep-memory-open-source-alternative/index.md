@@ -42,7 +42,7 @@ On benchmarks, Zep's paper (arXiv 2501.13956, read 6 December 2026) reports 94.8
 
 ## Graphiti: the open-source core of Zep
 
-**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Graphiti 0.32.0 (November 2026) removed its Kuzu driver, so a Kuzu setup has to move to one of these.
+**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Graphiti 0.32.0 removed its Kuzu driver (its release notes; the 0.32.1 patch came on 24 November 2026), so a Kuzu setup has to move to one of these.
 
 It builds a **context graph**: entities as nodes, facts as edges, and **episodes** (the raw ingested data) as provenance. Each fact has a validity window. When something changes, the old fact is invalidated, not deleted, so you can query what's true now or what was true last March. Retrieval is hybrid: embeddings, BM25 and graph traversal. You can define custom entity and edge types with Pydantic models.
 
