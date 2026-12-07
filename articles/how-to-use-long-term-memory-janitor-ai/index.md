@@ -1,4 +1,4 @@
-# Janitor AI Memory (2026): JLLM's 9K Context, Chat Memory and Fixes
+# Janitor AI Memory (2026): JLLM Context and Chat Memory
 
 > Janitor AI memory is a fixed window of about 8K to 9K tokens on free JLLM, and the oldest messages drop first. A new chat starts empty, so it does not remember other chats. Covers permanent vs temporary tokens, Chat Memory and the August 2026 changes.
 
@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-1
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
 
-The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read on 6 December 2026: the help center's tokens article (updated 8 November 2026) still gives 8,000 to 9,000 tokens and "under 1,500" permanent tokens, and the changelog's newest entry is 4 December, so it has no change to JLLM's context or Chat Memory.
+The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read on 6 December 2026: the help center's tokens article (updated 8 November 2026) still gives 8,000 to 9,000 tokens and "under 1,500" permanent tokens, and the changelog's newest entry is 4 December, so it has no change to JLLM's context or Chat Memory. Re-read again on 7 December 2026: the tokens article and the chat memory guide (both dated 8 November 2026) say the same, and the changelog's newest entry is still 4 December (custom bio layouts, no memory change).
 
 ## What is Janitor LLM memory?
 
@@ -82,16 +82,16 @@ Its tips: keep one verb tense, because switching "confuses the model's understan
 3. **Refresh it with summaries** every so often, using "summarize since last update" or an out-of-character recap.
 4. **Decide on the replace toggle.** Leave "memory replaces old messages" off for the most faithful replies; turn it on only in very long chats where you'd rather keep more history summarized.
 5. **Start a new chat when it degrades.** If the bot repeats itself or loses the plot, the help center suggests a fresh chat that carries over only the essentials.
-6. **Consider more context.** Janitor+ advertises more context, but publishes no size on the pages we could read. A proxy to an external model uses that model's own window.
-7. **Use scripts for lore.** Janitor's help center has Scripts articles ("What Are Scripts" and "How to Use Scripts"). Lore kept there is not part of the permanent tokens you pay for in every message. Check the articles for how a script loads before you rely on it.
+6. **Consider more context.** Janitor+ includes '5x more context for better memory', per its subscription FAQ, but gives no token figure. A proxy to an external model uses that model's own window.
+7. **Use scripts for lore.** Janitor's help center describes scripts as "sticky notes that appear just for the current message": an entry loads when its keywords appear in the chat, so it is not sent with every message the way permanent tokens are. Both sides of the chat can trigger it by default; set the depth to 1 if only you should (What Are Scripts, read 7 December 2026).
 
-## Janitor AI context window: JLLM, Janitor+ and proxies (checked 5 December 2026)
+## Janitor AI context window: JLLM, Janitor+ and proxies (checked 5 and 7 December 2026)
 
 | Setup | Context, per Janitor | Notes |
 |---|---|---|
 | Free JLLM | About 8K-9K tokens | Help center and subscription FAQ |
-| Janitor+ | "More context" (advertised) | No size on the pages we could read, 5 Dec 2026 |
-| Proxy to DeepSeek (external model) | 1 million tokens for deepseek-v4-pro and deepseek-flash ([DeepSeek pricing page](https://api-docs.deepseek.com/quick_start/pricing), read 5 Dec 2026) | Janitor's pages we read do not say whether it caps a proxy's window |
+| Janitor+ | '5x more context for better memory' (Janitor's subscription FAQ, 25 June 2026 update, read 7 Dec 2026) | No token figure in Janitor's pages; 5x the free window would be about 45K (our arithmetic) |
+| Proxy to DeepSeek (external model) | 1 million tokens for deepseek-v4-pro and deepseek-flash ([DeepSeek pricing page](https://api-docs.deepseek.com/quick_start/pricing), read 7 Dec 2026) | Janitor's pages we read do not say whether it caps a proxy's window |
 | Proxy (any external model) | Set by that model and its provider | Janitor's proxy guides are listed in its help center; the pages we could open do not give a figure |
 
 In January 2026 Janitor's changelog said a new FP8 version of JLLM would be tested at 16,384 tokens of context. Treat that as a test note, not a guaranteed limit; the help center still states 8K-9K.
@@ -123,7 +123,7 @@ JLLM is JanitorLLM, the free model built into Janitor AI. Janitor's help center 
 
 ### How much memory does Janitor AI have?
 
-Janitor's help center puts the free JanitorLLM (JLLM) context at around 8,000 to 9,000 tokens. That budget holds the bot's permanent definition, your Chat Memory and recent messages together. Janitor+ advertises more context, but the pages we could read on 5 December 2026 give no size. With a proxy, the limit is the external model's own window.
+Janitor's help center puts the free JanitorLLM (JLLM) context at around 8,000 to 9,000 tokens. That budget holds the bot's permanent definition, your Chat Memory and recent messages together. Janitor+ includes '5x more context for better memory' (Janitor's subscription FAQ, updated 25 June 2026, read 7 December 2026), but that FAQ gives no token figure. Five times the free window would be about 45,000 tokens; that is our arithmetic, not a Janitor number. With a proxy, the limit is the external model's own window.
 
 ### How do I make Janitor AI remember things?
 
@@ -139,11 +139,11 @@ No. Chat Memory belongs to one chat, not to the character, so a new chat with th
 
 ### How long can DeepSeek remember a chat in Janitor AI?
 
-It depends on the model. On the free JanitorLLM the window is about 8,000 to 9,000 tokens. If you connect DeepSeek through a proxy, the window is the model's own: DeepSeek's pricing page lists a 1 million token context for its current models, deepseek-v4-pro and deepseek-flash (read 5 December 2026). Janitor's help center does not say whether it caps what a proxy sends, so test a long chat before you rely on it.
+It depends on the model. On the free JanitorLLM the window is about 8,000 to 9,000 tokens. If you connect DeepSeek through a proxy, the window is the model's own: DeepSeek's pricing page lists a 1 million token context for its current models, deepseek-v4-pro and deepseek-flash (read 7 December 2026). Janitor's help center does not say whether it caps what a proxy sends, so test a long chat before you rely on it.
 
 ### How many words should Janitor AI Chat Memory be?
 
-Janitor gives no word count. It gives a token budget instead: keep the bot's permanent part, including Chat Memory, under about 1,500 tokens, and past 2,000 the bot starts to suffer. Its help center asks for a few short bullets under six headings, not prose, and says Chat Memory should be like 'your best set of post-it notes, not a giant wiki.'
+Janitor gives no word count. It gives a token budget instead: keep the bot's permanent part, including Chat Memory, under about 1,500 tokens. Past 2,000, the help center says you are 'already skating on thin ice' (article updated 8 November 2026, read 7 December 2026). Its help center asks for a few short bullets under six headings, not prose, and says Chat Memory should be like 'your best set of post-it notes, not a giant wiki.'
 
 ### How do I cut the tokens a Janitor AI bot uses?
 

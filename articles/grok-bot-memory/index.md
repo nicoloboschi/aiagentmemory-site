@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-0
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 6 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5 and 6 December 2026 and matches what is written here. Star counts are from the GitHub API on 6 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page (marked "last updated November 23, 2026") was re-read on 5, 6 and 7 December 2026 and matches what is written here. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. Star counts are from the GitHub API on 6 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -44,7 +44,7 @@ This is the part that matters most if you run more than one Bot. Learned memory 
 | Cloud computer: files, browser sessions, sign-ins | Shared, owned by your account | Computer and apps page |
 | Connected apps (installed as plugins) | Shared: "available to every Bot you run" | Computer and apps page |
 
-Bots pass context to each other through direct messages, group chats and shared files, the docs say. The one native shared memory is the small set of facts about you (name, time zone): when one Bot learns one of them, your other Bots know it too. A note one Bot learned about its work stays with that Bot unless it writes it to a file or tells another Bot.
+Bots pass context to each other through direct messages, group chats and shared files, the docs say. The one native shared memory is the small set of facts about you (name, time zone): when one Bot learns one of them, your other Bots know it too. A note one Bot learned about its work stays with that Bot unless it writes it to a file or tells another Bot. Voice chats draw on the same memory: a Bot can use your earlier calls and your recent chat with it. In a group chat, each Bot keeps its own memory, and everyone in the group can read what your Bot says, so tell your Bot what to keep out of it (xAI's Bots page, read 7 December 2026). For teams on Enterprise, xAI's security FAQ (last updated 23 November 2026, read 7 December 2026) says Auto-review rules do not review memory writes, so an admin's review rules don't cover what a Bot saves.
 
 Two lifecycle rules follow from this. On iPhone, duplicating a Bot copies its profile, settings, enabled skills, routines and avatar, but "not conversation history, learned memory, or attachments" (the Bots page says this for iPhone only). Deleting a Bot erases its profile, conversations, memory, routines and attachments, including the shared facts it saved for your other Bots, and cannot be undone. Files and sign-ins on the shared computer can remain, and "backend retention follows the applicable Cursor terms." To keep a Bot's memory without deleting it, choose "Hide from sidebar". Deleting your account deletes the memory of all your Bots (xAI's Bots page, read 6 December 2026).
 
@@ -56,7 +56,7 @@ Three memory tools document a Grok Bot integration. All three work around the sa
 
 | | Hindsight | Supermemory | claude-mem |
 |---|---|---|---|
-| How it connects | MCP server + six skills | Plugin from Connect apps + three skills | Local worker that tails Bot transcripts |
+| How it connects | MCP server + six skills | Plugin added from its x.ai page + three skills | Local worker that tails Bot transcripts |
 | Install | Paste `connect-prompt.md` into a Bot, then OAuth sign-in | "Add to Grok Bot" on its x.ai plugin page, restart | `npx claude-mem install --ide grok-bot` (claude-mem 13.24+) |
 | Memory layout | One bank per Bot + `grok-bot::shared` team bank | Not stated in its docs | Observations tagged by Bot (`agentId`) |
 | Shared memory across Bots | Yes, shared bank and Bot-to-Bot handoffs | Same account, scoping not documented | One local store, tagged by Bot |
@@ -82,7 +82,7 @@ The limits, from Hindsight's own docs:
 
 - **Recall isn't guaranteed.** With no hooks, the Bot must choose to run the memory skills.
 - **The OAuth grant is broad.** It reaches every bank in the authorized organization. "Read only" for other tools' banks is a rule in the skills, not a server permission.
-- **The Bot's name is its bank ID.** Setup won't start while a Bot is still named "Grok Bot", and renaming a Bot later strands its old memories under the old ID.
+- **The Bot's name is its bank ID.** Setup won't start while a Bot is still named "Grok Bot". The docs say the name becomes the bank ID, but not what happens to the old bank if the Bot is renamed later, so name it before setup (Hindsight's Grok Bot docs, read 7 December 2026).
 - **Bots can't delete memory.** You remove things in the Hindsight dashboard.
 - **No marketplace listing yet.** Hindsight's Grok Bot page, read 6 December 2026, says it is "not in the Grok Bot or Cursor marketplace yet", so setup is the pasted prompt, `connect-prompt.md`.
 - **Cost.** Each retain calls an LLM, and Hindsight returns more context per recall than Mem0 by default (about 4x, by Mem0's measurement). Set a lower token budget if that matters.
@@ -138,7 +138,7 @@ Three documented ones as of October 2026: Hindsight (one bank per Bot plus a sha
 
 ### What memory features does Grok Bot have?
 
-Each Bot keeps its own stable preferences, rules you ask it to keep, facts about you and a dated log of its work with you. What a Bot saves in one chat, it remembers in all your chats with it. Logins, cards and contact details belong in the Vault, not in memory. Reset a conversation and the memory stays; hide a Bot from the sidebar and its memory stays too; delete the Bot and its memory is deleted (xAI's Bots page, read 6 December 2026).
+Each Bot keeps its own stable preferences, rules you ask it to keep, facts about you and a dated log of its work with you. What a Bot saves in one chat, it remembers in all your chats with it. Logins, cards and contact details belong in the Vault, not in memory. In a voice chat, a Bot can also draw on your earlier calls and your recent chat with it. Reset a conversation and the memory stays; hide a Bot from the sidebar and its memory stays too; delete the Bot and its memory is deleted (xAI's Bots page, read 7 December 2026).
 
 ### Can I see what my Grok Bot remembers?
 
@@ -146,7 +146,7 @@ Personal Bots have no memory screen. xAI's docs say to ask the Bot in chat, for 
 
 ### Does a Grok Bot's memory use tokens or cost more over time?
 
-xAI's docs don't say how memory affects token use or cost. They do say the point of memory is to keep a role over time 'without replaying every prior message'. Keeping facts short and in the right place is still the safe habit, but no xAI page gives a size limit or a cost.
+xAI's docs don't say how memory affects token use or cost. They do say the point of memory is to keep a role over time 'without replaying every prior message'. Keeping facts short and in the right place is still the safe habit, but no xAI page gives a size limit or a cost. To see what a Bot has stored and trim it, ask 'What do you remember about me?', then tell it what to drop with 'Forget that...'.
 
 ### Does resetting a Grok Bot or deleting it erase its memory?
 
@@ -155,4 +155,12 @@ Resetting a conversation does not. xAI's docs (Bots page, read 7 December 2026) 
 ### Can a Grok Team Bot remember things for the whole team?
 
 Yes, with limits. A Team Bot can learn things for the whole team, but the owner or a Manager approves what it learns from teammates. It does not save anything about you personally for the team, and what it remembers about working with you stays between you and the Bot. A teammate's Team Bot does not get the facts your own Bots share about you. In a group chat, each Bot keeps its own memory, and everyone in the group can read what your Bot says (xAI's Bots page, read 6 December 2026).
+
+### How do I improve my Grok Bot's memory?
+
+Tell the Bot a lasting rule in chat and ask it to remember, for example 'From now on, never send external messages without approval.' Personal Bots have no settings page for rules, so chat is the place to change them (xAI's Bots page, read 7 December 2026). Put the Bot's job, sources and approval limits in its first message, and ask it to remember them. Check what it saved with 'What do you remember about me?', and correct stale facts with 'That's out of date.'
+
+### Does Grok have memories?
+
+Grok on grok.com and in its apps has a separate memory feature. xAI added it in April 2025, as news coverage from that month reports. Grok Bot is a different product, and its memory is per Bot, as this page describes. We did not open xAI's help pages for the consumer feature, so this page gives no steps for it.
 
