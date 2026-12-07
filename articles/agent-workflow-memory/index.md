@@ -26,7 +26,7 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 | Learns from failures | No, failed runs are discarded |
 | Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 490 GitHub stars (7 December 2026, GitHub API), research scripts, last pushed 22 December 2025, not archived |
 
-All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026 and match the figures here. Details and sources are in the sections below.
+All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026; both match the figures here. The GitHub API (7 December 2026) gave 490 stars, Apache-2.0, last push 22 December 2025, not archived. Details and sources are in the sections below.
 
 ## What is agent workflow memory?
 
@@ -217,7 +217,7 @@ A later step in this direction is MOV-Evol ([arXiv 2612.01258](https://arxiv.org
 
 ## Where Hindsight fits
 
-[Hindsight](https://github.com/vectorize-io/hindsight) is an MIT-licensed memory server. It doesn't implement AWM and doesn't induce executable workflows. What it gives you is the storage and learning layer around the same idea: an agent that improves from past experience.
+[Hindsight](https://github.com/vectorize-io/hindsight) is an MIT-licensed memory server. It doesn't implement AWM and doesn't induce executable workflows. What it gives you is the storage and learning layer around the same idea: an agent that improves from past experience. Its wins for this use: the full server is MIT-licensed and free to self-host, and it has the long-history lead below. Its limits: it does not run workflows, and every retain calls an LLM.
 
 - **Experiences**: record each run and its outcome with `retain`; an LLM extracts the facts, time and entities.
 - **Observations**: related experiences are merged in the background into evidence-backed beliefs with quotes and a proof count, refined as new runs arrive instead of overwritten. Repeated outcomes on the same site can end up as one statement with its supporting evidence.
@@ -242,7 +242,7 @@ lessons = hs.reflect(bank_id="web-agent-gitlab",
 print(lessons.text)
 ```
 
-You can also store your induced AWM workflows in a bank and recall them by similarity instead of loading a whole JSON file.
+You can also store your induced AWM workflows in a bank and recall them by similarity instead of loading a whole JSON file. Use the `chunks` retain mode for this: it stores the text as-is with no LLM call. The default `concise` mode has an LLM pull facts out of the text, so the exact steps may come back paraphrased. Mode list from [Hindsight's retain docs](https://hindsight.ai/oss/developer/retain), read 7 December 2026.
 
 Hindsight's lead on long histories is real: on its own benchmark site it scores 94.6 on LongMemEval, and Mem0's comparison page shows it ahead of Mem0 by 9.8 and 15.5 points on BEAM 1M and 10M. Those are conversation-memory benchmarks, not web-agent tests, and they're vendor-run. The limits for this use: every `retain` and consolidation calls an LLM, so log once per task, not per click, and it returns more context per retrieval than Mem0 by default, so set `max_tokens`. For a single agent on one website, a JSON file of workflows like the one above may be all you need. More in [Hindsight explained](/articles/ai-memory-hindsight/).
 
@@ -268,6 +268,10 @@ Yes. Agent Workflow Memory by Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried and Gr
 ### Is the Agent Workflow Memory code still maintained?
 
 The official repo (zorazrw/agent-workflow-memory, Apache 2.0) is not archived, but its last push was 22 December 2025, so no push in almost a year. On 7 December 2026 the GitHub API showed 490 stars. It holds research scripts for WebArena and Mind2Web, not a package you install, so you would copy the pattern rather than depend on the code.
+
+### Can Hindsight store Agent Workflow Memory workflows?
+
+Hindsight does not induce workflows the way AWM does, but it can hold them. Retain each workflow text in a bank with the chunks mode, which stores it as-is with no LLM call, and recall by similarity. In the default concise mode an LLM extracts facts from the text, so the exact steps may come back paraphrased. Source: Hindsight's retain docs, read 7 December 2026.
 
 ### How much does Agent Workflow Memory improve agents?
 

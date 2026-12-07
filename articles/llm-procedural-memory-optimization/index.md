@@ -91,7 +91,7 @@ Each row comes from the vendor's own docs, opened 5 to 7 December 2026 (Hindsigh
 | System | Where the procedure lives | Who writes it | When it reaches the model |
 |---|---|---|---|
 | [Claude Code skills](https://code.claude.com/docs/en/skills) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always; the full file when Claude invokes the skill (chosen by its description), or when the user types `/<name>` |
-| [Codex skills](https://developers.openai.com/codex/skills) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window; the full file when Codex uses the skill |
+| [Codex skills](https://learn.chatgpt.com/docs/build-skills) (read 7 December 2026) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown); the full file when Codex uses the skill |
 | [Hindsight mental models](https://github.com/hindsightai/hindsight) | Stored in the memory bank | Hindsight, in the background, from retained memories | Read as a database lookup, with no retrieval or LLM call at read time |
 | [Azure AI Foundry memory stores](/articles/azure-ai-foundry-long-term-memory/) (preview; the API needs the `MemoryStores=V1Preview` flag) | A memory item with kind `procedural`: "a procedure extracted from conversations", per the API reference | The create-item call takes `content` and `kind`; the reference does not say when a procedure is extracted | Not stated in the create-item reference (Azure API reference read 6 December 2026) |
 | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 6 December 2026) | The agent's system prompt, kept in the store | The agent, or the developer; the docs say it is "more common for agents to modify their own prompts" | Read as the current prompt on each run |
@@ -102,6 +102,7 @@ The first two are files people version and review, the same guardrails as code. 
 
 ## Where Hindsight fits for procedures, and where it doesn't
 
+- **Win: MIT, free to self-host.** The full server is MIT-licensed. Mental models and consolidation, the parts that write procedures, are in the open-source version, so you can run them on your own machine.
 - **Win: standing answers are cheap to read.** A mental model is kept up to date in the background, and reading it is a database read with no retrieval or LLM call. A skill file has to be found and loaded first.
 - **Win: one package covers many coding agents.** Hindsight's Coding Agents package works with 22 CLI agents, including Claude Code, Codex and Cursor, so the same memory can reach more than one tool.
 - **Limit: writes cost more.** Retain and consolidation both call an LLM. Its docs say consolidation runs "in the background" and don't say when, so you can't schedule when a procedure changes.
@@ -196,7 +197,7 @@ The CoALA paper, 'Cognitive Architectures for Language Agents' by Theodore Sumer
 
 ### Do Claude Code and Codex load all their skills at startup?
 
-No. Both use progressive disclosure. Claude Code loads each skill's name and description, and the full SKILL.md only when Claude invokes the skill (it picks skills by their description) or the user types its name (Claude Code skills docs, read 5 December 2026). Codex lists each skill's name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown), and reads the full SKILL.md when it uses the skill (OpenAI Codex skills docs, read 5 December 2026).
+No. Both use progressive disclosure. Claude Code loads each skill's name and description, and the full SKILL.md only when Claude invokes the skill (it picks skills by their description) or the user types its name (Claude Code skills docs, read 7 December 2026). Codex lists each skill's name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown), and reads the full SKILL.md when it uses the skill (OpenAI Codex skills docs, read 7 December 2026).
 
 ### Where do Claude Code and Codex keep skill files?
 
