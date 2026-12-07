@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is the most complete open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
-This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. Zep, Graphiti, Letta, Cognee and Supermemory were re-read on 5 December 2026, and the table uses those figures. Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page.
+This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. Zep, Graphiti, Letta, Cognee and Supermemory were re-read on 5 December 2026, and the table uses those figures. Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page, read 7 December 2026.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -30,7 +30,7 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 | Tool | What it is | License | Self-host | Temporal facts | Hosted pricing (checked 6 Dec 2026) |
 |---|---|---|---|---|---|
 | **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune, or embedded Relate | Yes, bi-temporal with validity windows | None (library) |
-| **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, free credits |
+| **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, $5 free credit for new accounts (checked 6 Dec 2026) |
 | **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free: first 30 days with model calls on Mem0, then your own LLM key (50,000 adds, 10,000 retrievals a month); Custom plans |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 agents); Pro $20/mo in credits |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with 100M tokens, then $0.10 per 1M; Premium $99/mo |
@@ -59,7 +59,7 @@ For Hindsight against Zep alone, with the benchmark sources and prices, see [Zep
 
 It also consolidates facts into **observations**, beliefs that keep their supporting evidence and get refined rather than overwritten when new facts arrive. That's a different answer to the problem Zep solves with fact invalidation. Storage is PostgreSQL with pgvector, so there's no separate graph database to run. It deploys with Docker, pip, Helm or embedded in Python, works with 25+ LLM providers including local ones like Ollama, and ships an MCP server plus plugins for Claude Code, Codex, Cursor and Copilot.
 
-On Mem0's own comparison page it scores 94.6 on LongMemEval and leads Mem0 by 9.8 and 15.5 points on BEAM at 1M and 10M tokens, which matters if your users build up long histories. Its README says collaborators at Virginia Tech and The Washington Post reproduced its results.
+On Mem0's own comparison page it scores 94.6 on LongMemEval and leads Mem0 by 9.8 and 15.5 points on BEAM at 1M and 10M tokens, which matters if your users build up long histories. Its README says research collaborators at Virginia Tech and The Washington Post reproduced its results. That is a reproduction by partners, not an independent audit.
 
 - **Pick Hindsight** if you want self-hosted, time-aware memory with every feature open source and no graph DB, long user histories, or memory for coding agents.
 - **Look elsewhere** if you need Zep's strict per-fact validity windows, or a document knowledge graph. Every retain makes LLM calls, it returns more context per retrieval than Mem0 (about 4x by Mem0's measurement, tunable with `max_tokens`), and the README says it "may be overkill" for simple automation workflows.
@@ -162,5 +162,9 @@ Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay on
 
 ### How much does Zep cost?
 
-As of 5 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered.
+As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Zep's pricing page, read 7 December 2026.
+
+### Which Zep alternative keeps the history of a changed fact?
+
+Graphiti is the one whose docs describe validity windows: a superseded fact gets a closing date and is kept (Graphiti README). Mem0's April 2026 open-source algorithm only adds facts, so the old and new versions both stay, and retrieval ranks the current one (Mem0 migration guide). Hindsight refines observations and keeps the facts behind them. Letta keeps each memory edit as a git commit (MemFS docs).
 

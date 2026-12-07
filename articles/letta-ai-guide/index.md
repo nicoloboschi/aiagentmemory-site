@@ -53,7 +53,7 @@ Letta Code ships several releases a week. These are the memory changes since ear
 | 0.34.81 (Dec 2) | Memory sync and repair failures are shown to the user ([PR 5965](https://github.com/letta-ai/letta-code/pull/5965)) | Persistent memory sync and repair failures now reach the user |
 | 0.34.89 (Dec 4) | Memory sync failures are summarized in user notices ([PR 6115](https://github.com/letta-ai/letta-code/pull/6115)) | The notice about a failed sync is a summary now |
 
-The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. On 6 December 2026 the `letta-code` repository had 3,970 GitHub stars (GitHub API, Apache 2.0). The `letta` server repository had 25,664, and its last push was 18 October 2026; its README says the V1 server is retired.
+The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. On 7 December 2026 the `letta-code` repository had 3,971 GitHub stars (GitHub API, Apache 2.0). The `letta` server repository had 25,666, and its last push was 18 October 2026; its README says the V1 server is retired.
 
 ### Archival memory and recall memory
 
@@ -123,7 +123,7 @@ The method names and parameters above match `letta-client` 1.12.1. Check the pac
 
 ## Letta pricing and hosting
 
-Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/letta-code/pricing), checked 5 December 2026:
+Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/letta-code/pricing), checked 7 December 2026:
 
 | Plan | Price | What you get |
 |---|---|---|
@@ -132,7 +132,7 @@ Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or
 | Teams Pro | $20/seat/month | Everything in Pro, plus shared agents, access control and team members |
 | Enterprise | Custom, volume-based | Role-based access control, SAML/OIDC SSO, dedicated support |
 
-Cloud sandboxes bill by running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge). Server-side tools on the Letta API cost $0.00015 per second of CPU time. Letta's page says heavy coding users often go past $20 of credits and suggests pairing Letta Code with an external coding plan.
+Cloud sandboxes bill by running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge). Server-side tools on the Letta API cost $0.00015 per second of CPU time. Letta's page says heavy coding users often go past $20 of credits and suggests pairing Letta Code with an external coding plan. The same page lists external plans such as ChatGPT/Codex, Kimi and Z.AI as ways to bring your own model access on the Free plan.
 
 Hosting choices:
 
@@ -157,7 +157,7 @@ Hindsight is the closest match to Letta's "learns over time" idea for teams that
 | Background learning | Dreaming: subagents review conversations after a set number of steps or at compaction, with an optional review pass | Consolidation into observations; mental models kept up to date in the background |
 | Search | Keyword by default; semantic and hybrid need the MemFS Search mod and QMD | Semantic, keyword, graph and time search run together, merged and reranked |
 | License | Letta Code: Apache 2.0 | MIT, full server |
-| Hosted price | Free up to 3 agents; Pro $20 a month with $20 of credits | Usage-based: retain $10 per 1M tokens, recall $0.75 per 1M (checked 16 November 2026) |
+| Hosted price | Free up to 3 agents; Pro $20 a month with $20 of credits | Usage-based: retain $10 per 1M tokens, recall $0.75 per 1M; $5 free credit for new accounts (hindsight.ai/pricing, checked 6 December 2026) |
 | BEAM 1M and 10M | Not in the Letta pages we read for this update | 73.9 and 64.1 (Hindsight's runs) |
 
 Two limits of Hindsight to weigh: it does not run the agent or its schedule, which Letta does, and each write and consolidation pass calls an LLM, so its write costs are higher than a plain store.
@@ -197,11 +197,19 @@ Install Letta Code with npm install -g @letta-ai/letta-code, or uv tool install 
 
 ### When does Letta's dreaming run?
 
-Dreaming runs background subagents that review recent conversations and update memory. You choose the trigger in /sleeptime: after a set number of completed agent steps, or when the context window is compacted. An optional second pass, Agent reviews before applying, uses more model tokens. Letta's docs do not publish latency or token figures for either trigger, so measure them on your own workload.
+Dreaming runs background subagents that review recent conversations and update memory, without interrupting your active work (Letta's memory docs, read 7 December 2026). You choose the trigger in /sleeptime: after a set number of completed agent steps, or when the context window is compacted. An optional second pass, Agent reviews before applying, uses more model tokens. Letta's docs do not publish latency or token figures for either trigger, so measure them on your own workload.
 
 ### How do I set when dreaming runs in code?
 
 When you create an agent with the Letta SDK, pass a dreaming option. trigger is 'step-count' (after stepCount agent steps, for example 25), 'compaction-event' (when the context window is compacted) or 'off'. behavior is 'reminder' (the agent is asked to update its memory) or 'auto-launch' (a background dreaming subagent starts). behavior can only be set at creation. A session can override trigger and stepCount. Letta's memory docs, read 6 December 2026.
+
+### Can I start dreaming by hand?
+
+Yes. Letta Code has manual /dream and /reflect commands. They stay available on native Windows even though automatic dreaming is off there by default (Letta Code README, read 7 December 2026). Automatic dreaming runs on a step count or at context compaction, as set in /sleeptime.
+
+### How many extra tokens does dreaming use?
+
+The background review runs as a subagent, so it does not interrupt your chat. The optional Agent reviews before applying pass uses more model tokens, and Letta's memory docs say so without a figure. Letta does not publish token or latency numbers for the step-count or compaction triggers, so measure both on your own workload before you pick one.
 
 ### Does dreaming run automatically on Windows?
 
@@ -213,11 +221,15 @@ A built-in tool added in Letta Code 0.34.7 (October 2026) for MemFS v2 agents. R
 
 ### How much does Letta cost?
 
-Letta Code is open source (Apache 2.0, letta-ai/letta-code) and free to run locally with your own model keys. Letta's pricing page (checked 6 December 2026) lists Free ($0, up to 3 stateful agents, 5 MiB per memory repository, bring your own keys), Pro ($20 a month, with $20 of monthly credits, up to 20 agents and 50 MiB per memory repository), Teams Pro ($20 per seat a month, with shared agents) and custom Enterprise pricing. Sandboxes bill per running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge).
+Letta Code is open source (Apache 2.0, letta-ai/letta-code) and free to run locally with your own model keys. Letta's pricing page (checked 7 December 2026) lists Free ($0, up to 3 stateful agents, 5 MiB per memory repository, bring your own keys), Pro ($20 a month, with $20 of monthly credits, up to 20 agents and 50 MiB per memory repository), Teams Pro ($20 per seat a month, with shared agents) and custom Enterprise pricing. Sandboxes bill per running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge).
+
+### Is there a Letta Code 2.0?
+
+Not as of 7 December 2026. Letta Code's newest release is v0.34.93, published 6 December 2026 (GitHub). The 100 most recent releases, back to v0.32.19 in late September, are all 0.3x tags, so searches for '2.0' most likely mean the memory and dreaming changes listed in this guide. Letta's deprecation notes say AgentFile (.af) import and export were removed.
 
 ### How much does it cost to run Letta yourself?
 
-Nothing from Letta. Letta Code is Apache 2.0 and free to run, and its pricing page (read 6 December 2026) says you pay your own model provider. Hosted plans are the only ones with fees: Pro is $20 a month, and cloud sandboxes bill $0.24 to $0.70 per running hour. The page lists no separate fee for the self-hosted App Server.
+Nothing from Letta. Letta Code is Apache 2.0 and free to run, and its pricing page (read 7 December 2026) says you pay your own model provider. Hosted plans are the only ones with fees: Pro is $20 a month, and cloud sandboxes bill $0.24 to $0.70 per running hour. The page lists no separate fee for the self-hosted App Server.
 
 ### Can I self-host Letta?
 

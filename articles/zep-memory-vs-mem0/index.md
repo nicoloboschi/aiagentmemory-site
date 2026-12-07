@@ -5,11 +5,11 @@
 Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Short answer (checked 6 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
+**Short answer (checked 7 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
 
 **Zep vs Mem0** is a choice between two ways of storing what an agent learns. **Zep** keeps a temporal knowledge graph where every fact has a validity window, so old facts are invalidated rather than lost. **Mem0** extracts short facts into a vector store with entity linking, and ranks them by semantic, keyword and entity match. Mem0 is open source; Zep is a managed service with Graphiti as its open-source core.
 
-Many teams weighing the two also look at **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT-licensed memory server that does time-aware graph recall like Zep but runs fully self-hosted like Mem0. On Mem0's own comparison page it leads Mem0 by 9.8 and 15.5 points on the long-history BEAM 1M and 10M tests. This page compares all three on memory model, open-source status, APIs, pricing and benchmarks, based on their docs, READMEs and pricing pages, re-read on 5 December 2026. If you are moving a Zep graph rather than comparing, see [migrate Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
+Many teams weighing the two also look at **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT-licensed memory server that does time-aware graph recall like Zep but runs fully self-hosted like Mem0. On Mem0's own comparison page it leads Mem0 by 9.8 and 15.5 points on the long-history BEAM 1M and 10M tests. This page compares all three on memory model, open-source status, APIs, pricing and benchmarks, based on their docs, READMEs and pricing pages. Zep's and Mem0's pricing pages were re-read on 7 December 2026. If you are moving a Zep graph rather than comparing, see [migrate Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -95,13 +95,13 @@ This is where the two diverge most.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 6 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page and FAQ were re-read on 6 December 2026.
+Zep's prices below were re-read on getzep.com/pricing on 7 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page was re-read on 7 December 2026 and lists only Free and Custom.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
-| Free | 10,000 credits/month | First 30 days: 10,000 adds and 1,000 retrievals a month; then free with your own LLM key | Open source free to self-host; Cloud starts with free credits |
-| Entry paid | Flex: $125/month, 50,000 credits, then $25 per 10,000 | With your own LLM key: 50,000 adds and 10,000 retrievals a month; usage-based past that, with a monthly cap you set | Cloud: usage-based, no seat fee |
-| Next tier | Flex Plus: $375/month, 200,000 credits | Custom plans (sales-led), graph memory and Dream | No feature tiers; graph and temporal recall are in the MIT release |
+| Free | 10,000 credits/month | First 30 days: 10,000 adds and 1,000 retrievals a month; then free with your own LLM key | Open source free to self-host; Cloud starts with $5 of free credit for new accounts |
+| First paid plan | Flex: $125/month, 50,000 credits, then $25 per 10,000 | None. Mem0's pricing page lists only Free and Custom | Cloud: usage-based, no seat fee |
+| Next tier | Flex Plus: $375/month, 200,000 credits, then $75 per 40,000 | Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
 | Billing unit | 1 credit per 350 bytes ingested; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
 | Enterprise | Custom; BYOC, BYOK, SLA | Custom; on-prem, SSO, SLA | Self-host anywhere (Docker, Helm) |
 
@@ -148,7 +148,7 @@ Hindsight sits between the two designs. Like Zep, it extracts entities, relation
 
 It's the strongest pick when:
 
-- **Histories are long.** Its BEAM 1M and 10M leads over Mem0 (+9.8 and +15.5 points, from Mem0's own page) are its biggest advantage in any published head-to-head.
+- **Histories are long.** Its BEAM 1M and 10M leads over Mem0 (+9.8 and +15.5 points, from Mem0's own page) are its clearest measured lead over Mem0, and they come from Mem0's own comparison page.
 - **You left Zep for self-hosting.** Zep stopped maintaining Community Edition in April 2025 (see above); Hindsight is a full memory server on PostgreSQL, so you don't operate Neo4j or build users and context assembly the way you would with Graphiti.
 - **The agent should learn, not just recall.** **Observations** merge related facts into evidence-backed beliefs that get refined as facts change, and **mental models** keep standing answers up to date in the background.
 - **You build coding agents or use a framework.** One Coding Agents package covers 22 CLI agents, including Claude Code, Codex, Cursor and Copilot. There is also an MCP server, and integrations for LangGraph, CrewAI and the OpenAI Agents SDK.
@@ -192,7 +192,7 @@ It depends on who ran the test. Mem0's 2025 paper scored Zep at 65.99% and Mem0'
 
 ### Is there a free, open-source version of Zep's graph?
 
-Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,331 stars on 6 December 2026 (GitHub API).
+Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,360 stars on 7 December 2026 (GitHub API).
 
 ### Which is better, Zep or Mem0?
 
@@ -200,5 +200,9 @@ Neither wins on every test. Pick Mem0 for simple per-user preference memory that
 
 ### Is Zep cheaper than Mem0?
 
-It depends on how many writes and reads your app makes. Zep bills on ingestion and does not charge for searches: Free gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits, then $25 per 10,000. Mem0 bills every add and every retrieval. Its Free tier gives 10,000 adds and 1,000 retrievals a month for 30 days; after that, with your own LLM key, it gives 50,000 adds and 10,000 retrievals a month at no charge from Mem0, and you pay your LLM provider for extraction. Prices were read on 6 December 2026.
+It depends on how many writes and reads your app makes. Zep bills on ingestion and does not charge for searches: Free gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits, then $25 per 10,000. Mem0 bills every add and every retrieval. Its only self-serve plan is Free: 10,000 adds and 1,000 retrievals a month for 30 days, then, with your own LLM key, 50,000 adds and 10,000 retrievals a month, with usage-based billing past that under a cap you set. You pay your LLM provider for extraction. Prices were read on 7 December 2026.
+
+### Does Mem0 still have graph memory in its open-source version?
+
+No. Mem0's migration guide says graph memory 'is removed from the open-source SDK' in its April 2026 algorithm. Graph memory (entity linking), Dream and user profiles are on Mem0's Custom plan, read on its pricing page on 7 December 2026. Graphiti (Apache 2.0) and Hindsight's MIT server both keep a graph in their open-source releases.
 
