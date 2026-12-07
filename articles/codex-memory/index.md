@@ -143,7 +143,7 @@ Codex CLI supports hooks and MCP servers, so external memory plugs in without ch
 
 ## Where Hindsight fits
 
-**[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed memory server from Vectorize. Its [Coding Agents integration](https://hindsight.vectorize.io/sdks/integrations/coding-agents) installs for Codex with one command. The installer adds three hooks to `~/.codex/hooks.json` and an MCP server entry to `config.toml`; Hindsight's docs say Codex needs `codex_hooks = true` under `[features]`; OpenAI's config reference now calls that flag `features.hooks` and lists `codex_hooks` as a deprecated alias, so either name is accepted. It asks where memory should live: Hindsight Cloud, a self-hosted server, or a local `hindsight-embed` daemon on `127.0.0.1:9077`.
+**[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed memory server from Vectorize. Its [Coding Agents integration](https://hindsight.vectorize.io/sdks/integrations/coding-agents) installs for Codex with one command. The installer adds three hooks to `~/.codex/hooks.json` and an MCP server entry to `config.toml`; Hindsight's docs say Codex needs `codex_hooks = true`; in OpenAI's config reference that flag sits under `[features]`, is now called `features.hooks` and lists `codex_hooks` as a deprecated alias, so either name is accepted. It asks where memory should live: Hindsight Cloud, a self-hosted server, or a local `hindsight-embed` daemon on `127.0.0.1:9077`.
 
 What it adds over Codex memories:
 
