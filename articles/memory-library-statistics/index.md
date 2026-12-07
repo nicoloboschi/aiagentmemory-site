@@ -2,7 +2,7 @@
 
 > Memory library statistics for 9 agent memory projects: Mem0, Hindsight, Graphiti, Cognee, Supermemory, Letta, Honcho, Zep and LangMem. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-06.
 
-Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 On 2026-12-06, Mem0 had the most GitHub stars of the 9 agent memory projects we checked (70,130). Hindsight was second (65,232). Mem0's `mem0ai` package also had the most downloads, 2,205,785 on PyPI and 987,747 on npm last month. These memory library statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-06 at 19:31 UTC. We did not run any of these projects ourselves.
@@ -24,6 +24,8 @@ For the same kind of numbers on other tools, see [agent memory statistics](/arti
 | 7 | Honcho | plastic-labs/honcho | 8,402 | 1,025 | 2023-09-10 | 2026-12-04 | AGPL-3.0 | 265,219 | 124,069 |
 | 8 | Zep | getzep/zep | 5,039 | 658 | 2023-04-29 | 2026-12-04 | Apache-2.0 | 375,263 | 726,901 |
 | 9 | LangMem | langchain-ai/langmem | 1,814 | 214 | 2025-01-21 | 2026-11-16 | MIT | 923,886 | - |
+
+**Stars on 7 December 2026** (GitHub REST API, one read per repository, read 7 December): Mem0 70,132 (+2 since the table), Hindsight 65,251 (+19), Cognee 33,871 (+4), Graphiti 33,352 (+6), Supermemory 32,112 (+4), Letta 25,667 (no change), Honcho 8,404 (+2) and LangMem 1,815 (+1). Zep was not in this read, so its 5,039 in the table is still the latest figure we have. The table itself keeps the 6 December pull, and downloads are not refreshed here.
 
 The packages counted are: `mem0ai` (PyPI and npm), `graphiti-core` (PyPI), `cognee` (PyPI), `letta-client` (PyPI) and `@letta-ai/letta-client` (npm), `honcho-ai` (PyPI) and `@honcho-ai/sdk` (npm), `zep-cloud` (PyPI) and `@getzep/zep-cloud` (npm), `supermemory` (PyPI and npm), `hindsight-client` (PyPI) and `@vectorize-io/hindsight-client` (npm), and `langmem` (PyPI). "-" means our list has no npm package for that project, so there is no npm count.
 
