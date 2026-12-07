@@ -128,7 +128,7 @@ Source: [OmniMemEval results snapshot](https://github.com/MemTensor/OmniMemEval/
 What this table shows:
 
 - **Scores drop a lot under someone else's harness.** Mem0 reports 94.4 on LongMemEval; here Mem0 cloud scores 56.0. Zep reports 94.7 on LoCoMo; here it scores 63.8. Hindsight reports 92 on LoCoMo; here it scores 82.0. Only MemOS matches its own README, because its README numbers come from this harness.
-- **Hindsight is highest on BEAM 10M** (59.75) and within a point of the top at 100K, under a competitor's settings. That matches the pattern in the vendor numbers: its lead shows on the longest histories.
+- **Hindsight is highest of these nine on BEAM 10M** (59.75), but not in the full snapshot: Maasv (65.09) and LCM-X (63.32) score higher there. At 100K it is within a point of the best of these nine (Viking, 70.76), under a competitor's settings. That matches the pattern in the vendor numbers: its lead shows on the longest histories.
 - **Hindsight is middle of the pack on LongMemEval here** (72.20). Most of the drop is one category: 14.3% on single-session-assistant questions (things the assistant said). The snapshot labels its LongMemEval and BEAM runs "local/self-hosted" and its LoCoMo run "cloud".
 
 ## Same-harness results with cost and latency: DolphinBench

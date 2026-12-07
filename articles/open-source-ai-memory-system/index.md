@@ -33,7 +33,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Letta | [letta-ai/letta](https://github.com/letta-ai/letta) / [letta-code](https://github.com/letta-ai/letta-code) | Apache-2.0 | 25,659 / 3,968 | +399 / +259 | TypeScript (letta-code) | Stateful agents that edit their own memory, skills and prompts |
 | Memori | [MemoriLabs/Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | 18,089 | +948 | Python | Memory on your existing SQL database through a wrapped LLM client |
 | MemOS | [MemTensor/MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | 12,582 | +478 | TypeScript (per GitHub) | Memory "operating system" with memory cubes, skill reuse, OpenClaw/Hermes plugins |
-| Honcho | [plastic-labs/honcho](https://github.com/plastic-labs/honcho) | AGPL-3.0 | 8,400 | +623 | Python | Modeling users, agents and groups ("peers") over time |
+| Honcho | [plastic-labs/honcho](https://github.com/plastic-labs/honcho) | AGPL-3.0 | 8,402 | +623 | Python | Modeling users, agents and groups ("peers") over time |
 | Basic Memory | [basicmachines-co/basic-memory](https://github.com/basicmachines-co/basic-memory) | AGPL-3.0 | 4,854 | +496 | Python | Local markdown knowledge base shared by you and your AI over MCP |
 | agent-memory | [tigerless-labs/agent-memory](https://github.com/tigerless-labs/agent-memory) | MIT | 4,049 | -683 | Python | Markdown files as the source of truth with a deletable local index on top; no API key |
 | Mnemosyne | [mnemosyne-oss/mnemosyne](https://github.com/mnemosyne-oss/mnemosyne) | MIT | 3,759 | +238 | Python | One SQLite file and one pip install, no server; end-to-end encrypted sync between your own machines |

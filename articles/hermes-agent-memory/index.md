@@ -15,7 +15,7 @@ Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-
 
 The design is small on purpose. Together the two files are about 1,300 tokens, always in context. Everything else (full transcripts, old tasks) stays out of the prompt until the agent searches for it. That split between always-loaded memory and on-demand recall is the same one described in [AI agent memory explained](/articles/ai-agent-memory-explained/). New to Hermes? The [Hermes Agent guide](/articles/hermes-agent/) covers install, setup and where each memory file lives.
 
-## Hermes memory numbers, checked 6 December 2026
+## Hermes memory numbers, checked 6-7 December 2026
 
 Each number below was read from its source on 6 December 2026. The memory docs are Hermes's own page for the memory feature.
 
@@ -27,7 +27,7 @@ Each number below was read from its source on 6 December 2026. The memory docs a
 | Usage shown in the memory header (example) | 67%, 1,474 of 2,200 characters | same page, system prompt example |
 | Background review input budget | 75% of the model's context window, capped at 600,000 tokens | same page, review settings |
 | Latest stable Hermes release | v0.23.6, published 2 December 2026 (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 6 December 2026 |
-| Hindsight recall cap per turn in Hermes | 4,096 tokens (`recall_max_tokens`) | Hindsight's Hermes integration docs, last read 21 October 2026 (not re-read on 6 December) |
+| Hindsight recall cap per turn in Hermes | 4,096 tokens (`recall_max_tokens`) | [Hindsight's Hermes integration docs](https://github.com/vectorize-io/hindsight/blob/main/hindsight-docs/docs-integrations/hermes.md), read 7 December 2026; default 4096 and `recall_types` default `observation` both confirmed |
 
 The cap is the number that decides most "memory is full" reports. The 80% rule is a docs suggestion, not a hard limit: Hermes refuses a write that goes over the cap and never trims memory by itself.
 
@@ -263,7 +263,7 @@ Memory writes save to disk right away but only appear in the system prompt in th
 
 ### Which external memory providers does Hermes Agent support?
 
-As of 5 December 2026 the docs list Honcho, OpenViking, Mem0, Hindsight, Holographic, RetainDB, ByteRover, Supermemory and Memori. RetainDB and ByteRover used to ship inside Hermes; they now install from the plugin catalog as Hermes Labs plugins that the docs call not supported and likely not maintained going forward. Holographic is now a community plugin. Only one external provider can be active at a time, and it runs alongside the built-in MEMORY.md and USER.md.
+As of 7 December 2026 the docs list Honcho, OpenViking, Mem0, Hindsight, Holographic, RetainDB, ByteRover, Supermemory and Memori. RetainDB and ByteRover used to ship inside Hermes; they now install from the plugin catalog as Hermes Labs plugins that the docs call not supported and likely not maintained going forward. Holographic is now maintained by a community developer, not Nous. Only one external provider can be active at a time, and it runs alongside the built-in MEMORY.md and USER.md.
 
 ### What is the best memory provider for Hermes Agent?
 

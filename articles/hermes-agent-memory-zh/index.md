@@ -243,7 +243,7 @@ Hermes 在 ~/.hermes/memories/ 里保存两个小文件：MEMORY.md 存 agent �
 
 ### Hermes Agent 支持哪些外部记忆插件？
 
-截至 2026 年 12 月 5 日，文档列出 Honcho、OpenViking、Mem0、Hindsight、Holographic、RetainDB、ByteRover、Supermemory 和 Memori。RetainDB 和 ByteRover 已于 2026 年 10 月 15 日移出核心，无人维护；Holographic 现在是社区插件。同一时间只能启用一个外部插件，它与内置的 MEMORY.md 和 USER.md 并行运行。
+截至 2026 年 12 月 7 日，文档列出 Honcho、OpenViking、Mem0、Hindsight、Holographic、RetainDB、ByteRover、Supermemory 和 Memori。RetainDB 和 ByteRover 已于 2026 年 10 月 15 日移出核心，无人维护；Holographic 现在是社区插件。同一时间只能启用一个外部插件，它与内置的 MEMORY.md 和 USER.md 并行运行。
 
 ### Hermes Agent 最好的记忆插件是哪个？
 
