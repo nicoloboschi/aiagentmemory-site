@@ -166,6 +166,10 @@ For a decision guide by use case, see [the best AI memory framework for your age
 
 ## FAQ
 
+### Are there GitHub projects for persistent memory for an AI assistant?
+
+Yes, about twenty. The table above lists 20 open-source projects with their license and stars as of 7 December 2026 (GitHub API, about 17:05 UTC). The most starred are Mem0 (70,170), Hindsight (65,348, MIT) and MemPalace (60,864). If you want memory kept as plain files you can read and edit, look at Basic Memory (AGPL-3.0, Markdown files) and OKF Agent Memory (MIT, git-versioned files in the repo). Stars show attention, not fit: run two or three of them on your own data before you pick one.
+
 ### What is the most popular open-source AI memory system on GitHub?
 
 As of 7 December 2026, Mem0 (mem0ai/mem0) has the most GitHub stars of the dedicated memory projects at 70,170, followed by Hindsight (65,348), MemPalace (60,864), Cognee (33,881), Graphiti (33,372) and Supermemory (32,127). Hindsight is growing fastest: 11,382 new stars since 26 October, more than the next five projects combined (about 7,000). Stars measure attention, not quality or fit.
