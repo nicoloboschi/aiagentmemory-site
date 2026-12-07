@@ -132,7 +132,7 @@ Every figure here is vendor-run, with different models, judges and settings. The
 
 ## The one outside test: MemoryTax (October 2026)
 
-[MemoryTax](https://arxiv.org/abs/2610.29823) (Shanghai Jiao Tong University, not a memory vendor) ran Mem0 OSS 2.1.0 and Zep's open-source engine, Graphiti OSS 0.30.2, with default settings on one LoCoMo conversation: 419 turns and 152 questions, one run per cell. Each model wrote its own memories and answered.
+[MemoryTax](https://arxiv.org/abs/2610.29823) (Shanghai Jiao Tong University, not a memory vendor) ran Mem0 OSS 2.1.0 and Zep's open-source engine, Graphiti OSS 0.30.2, with default settings on one LoCoMo conversation: 419 turns and 152 questions, one run per cell. Each model wrote its own memories and answered. Re-read in the paper on 7 December 2026: every figure in the table below matches its text.
 
 | Model | Full context | Mem0 OSS 2.1.0 | Zep (Graphiti OSS 0.30.2) |
 |---|---|---|---|
@@ -144,7 +144,7 @@ Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti mark
 
 ## Where Hindsight fits
 
-Hindsight sits between the two designs. Like Zep, it extracts entities, relationships and time data and can search by time range, so "what changed in June?" works. Like Mem0, you can run all of it yourself, and unlike either, the open-source release includes graph, temporal recall, consolidation and `reflect` with no paid tier.
+Hindsight sits between the two designs. Like Zep, it extracts entities, relationships and time data and can search by time range, so "what changed in June?" works. Like Mem0, you can run all of it yourself. Like Graphiti, its open-source release keeps a graph. Unlike Mem0's open-source SDK, which dropped graph memory in April 2026, it also includes temporal recall, consolidation and `reflect` with no paid tier.
 
 It's the strongest pick when:
 
@@ -192,7 +192,7 @@ It depends on who ran the test. Mem0's 2025 paper scored Zep at 65.99% and Mem0'
 
 ### Is there a free, open-source version of Zep's graph?
 
-Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,360 stars on 7 December 2026 (GitHub API).
+Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,367 stars on 7 December 2026 (GitHub API).
 
 ### Which is better, Zep or Mem0?
 

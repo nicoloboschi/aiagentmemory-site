@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is the most complete open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
+**Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is a full open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
 This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. Zep, Graphiti, Letta, Cognee and Supermemory were re-read on 5 December 2026, and the table uses those figures. Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page, read 7 December 2026. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
@@ -35,6 +35,7 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 agents); Pro $20/mo in credits |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with 100M tokens, then $0.10 per 1M; Premium $99/mo |
 | **Supermemory** | Memory, RAG and user-profile API | SDKs Apache 2.0; server closed source | Free local binary (up to 10,000 documents); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry | Free $5 credits; Pro $19/mo; Scale $399/mo |
+| **[Honcho](/articles/honcho-llm-memory/)** | Memory service that models each user or agent as a peer (background reasoning) | AGPL-3.0 | Yes, `honcho start --setup` or Docker Compose; needs Postgres with pgvector and an LLM key | Conclusions cite their source messages (since 3.5.0); its docs describe no validity windows | Managed: $2 per 1M ingested tokens, context() reads free, $5 free credit (honcho.dev, read 7 Dec 2026) |
 
 Prices are published list prices and change often. Check each vendor's page before deciding.
 
@@ -55,7 +56,7 @@ The tradeoff is scope. Graphiti's own README compares it to Zep: with Graphiti y
 
 For Hindsight against Zep alone, with the benchmark sources and prices, see [Zep vs Hindsight](/articles/zep-vs-hindsight/).
 
-**[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed memory server, and the most complete open-source answer if you want a whole memory service rather than an engine. `retain` extracts facts, entities, relationships and time data with an LLM. `recall` runs semantic, BM25, graph and time-range searches in parallel and merges them with rank fusion and reranking, so a query like "what happened in June?" works. `reflect` reasons over the stored memories.
+**[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed memory server, and a fit if you want a whole memory service rather than an engine. `retain` extracts facts, entities, relationships and time data with an LLM. `recall` runs semantic, BM25, graph and time-range searches in parallel and merges them with rank fusion and reranking, so a query like "what happened in June?" works. `reflect` reasons over the stored memories.
 
 It also consolidates facts into **observations**, beliefs that keep their supporting evidence and get refined rather than overwritten when new facts arrive. That's a different answer to the problem Zep solves with fact invalidation. Storage is PostgreSQL with pgvector, so there's no separate graph database to run. It deploys with Docker, pip, Helm or embedded in Python, works with 25+ LLM providers including local ones like Ollama, and ships an MCP server plus plugins for Claude Code, Codex, Cursor and Copilot.
 
@@ -88,7 +89,7 @@ See the [letta ai guide](/articles/letta-ai-guide/) for how its memory works and
 
 **Cognee** builds a knowledge graph and vector index from documents, code and conversations, with `remember`, `recall`, `improve` and `forget` operations. It's Apache 2.0, self-hostable with pip or Docker, and since v1.6 can run text memory on local models without an LLM key.
 
-Its pricing page (checked 6 December 2026) lists a free Standard plan, Premium at $99 a month and a Business plan at $499, plus Enterprise as a deployment in your own cloud. It does not list bi-temporal fact tracking, so check the docs before you rely on it for fact history.
+Its pricing page (re-read 7 December 2026) lists a free Standard plan, Premium at $99 a month and a Business plan at $499, plus Enterprise as a deployment in your own cloud. It does not list bi-temporal fact tracking, so check the docs before you rely on it for fact history.
 
 - **Pick Cognee** if your memory is mostly company knowledge, documents and code.
 - **Look elsewhere** if the main job is per-user facts that change over time.
@@ -129,6 +130,7 @@ Start with the reason you're leaving.
 | You want graph, time-range recall and consolidation self-hosted, all free | Hindsight |
 | Your users build up long histories | Hindsight |
 | You need memory for coding agents (Claude Code, Codex, Cursor) | Hindsight, Mem0 |
+| Memory that models each user as a person, and what one agent knows about another | [Honcho](/articles/honcho-llm-memory/) (AGPL-3.0) |
 | You want a simple user-memory API | Mem0, Supermemory |
 | Your data is mostly documents and code | Cognee |
 | You want the agent itself to manage memory | Letta |

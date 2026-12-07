@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026), with 8,400 GitHub stars on 6 December 2026. The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026), with 8,410 GitHub stars on 7 December 2026 (GitHub API). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
@@ -203,11 +203,11 @@ From the [honcho.dev home page](https://honcho.dev/), checked 6 December 2026 (s
 | New accounts | $5 of free credits; another $5 each month with a card on file |
 | Startups (under $5M raised) | "Extra credits" and integration support; no dollar amount on the page |
 
-The cost side is where Honcho is cheap. Hindsight Cloud's list price for retain is $10 per 1M tokens (vectorize.io/pricing, checked 16 November 2026), so for write-heavy memory Honcho's ingestion is the lower bill. Hindsight's own cost figures are in the table below.
+The cost side is where Honcho is cheap. Hindsight Cloud's list price for retain is $10 per 1M tokens (vectorize.io/pricing, checked 16 November 2026), so for write-heavy memory Honcho's ingestion is the lower bill. The DolphinBench table below has run costs too, from a Mem0-team benchmark, not from either vendor.
 
 ## Honcho benchmark results
 
-Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (checked 6 December 2026), with configurations in the `plastic-labs/honcho-benchmarks` repo. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
+Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (re-read 7 December 2026; the headline figures match), with configurations in the `plastic-labs/honcho-benchmarks` repo. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
 
 | Benchmark | Honcho (Honcho's run) | Claude Haiku 4.5 with full context | Hindsight (Hindsight's run) |
 |---|---|---|---|
@@ -255,7 +255,7 @@ Honcho fits when understanding the person matters more than recalling a fact: tu
 
 It fits less well when you need document RAG, explicit fact validity windows, or a permissive license. Mem0 and Graphiti (Apache 2.0) and Hindsight (MIT) are alternatives with different memory models.
 
-Hindsight is the closest match if you like Honcho's background reasoning but want a permissive license. The [Honcho vs Hindsight comparison](/articles/honcho-vs-hindsight/) puts both in one table. Its open-source server includes consolidation into evidence-backed **observations**, standing **mental models**, and a `reflect` call that reasons over memories, much like Honcho's chat endpoint. On the four benchmark rows above, Hindsight's published numbers are higher, with the widest gap at BEAM 10M (64.1 vs 40.9). Neither vendor ran the other's setup, so that gap is a claim, not a test. Honcho's peer model of what one participant knows about another is its own; Hindsight's README doesn't list an equivalent. Like Honcho, Hindsight calls an LLM on every write. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/), [Supermemory alternatives](/articles/supermemory-alternatives/) and [Mem0 alternatives](/articles/mem0-alternatives-compared/). For how user modeling fits into agent memory overall, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
+Hindsight is the closest match if you like Honcho's background reasoning but want a permissive license. The [Honcho vs Hindsight comparison](/articles/honcho-vs-hindsight/) puts both in one table. Its open-source server includes consolidation into evidence-backed **observations**, standing **mental models**, and a `reflect` call that reasons over memories, much like Honcho's chat endpoint. On all six benchmark rows above, Hindsight's self-reported number is higher, with the widest gap at BEAM 10M (64.1 vs 40.9). Neither vendor ran the other's setup, so that gap is a claim, not a test. Honcho's peer model of what one participant knows about another is its own; Hindsight's README doesn't list an equivalent. Like Honcho, Hindsight calls an LLM on every write. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/), [Supermemory alternatives](/articles/supermemory-alternatives/) and [Mem0 alternatives](/articles/mem0-alternatives-compared/). For how user modeling fits into agent memory overall, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
 
 ## FAQ
@@ -263,6 +263,10 @@ Hindsight is the closest match if you like Honcho's background reasoning but wan
 ### What is Honcho?
 
 Honcho is an open-source memory service for LLM agents from Plastic Labs. You store conversations as messages on sessions; Honcho reasons over them in the background and builds a representation of each participant (a peer), which you can query in natural language or pull as prompt-ready context.
+
+### Is Honcho an AI model?
+
+No. Honcho is a memory service you call from your app, not a chat model. Its background reasoning calls an LLM you configure: the server needs one LLM key to start, and by default that is OpenAI's gpt-5.4-mini for text work and text-embedding-3-small for embeddings (the v3.8.0 .env.template, read 5 December 2026).
 
 ### Is Honcho open source?
 
