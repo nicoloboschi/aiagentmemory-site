@@ -2,7 +2,7 @@
 
 > Install Hermes Agent with one curl command on Linux, macOS or WSL2, run hermes setup, connect a chat app, update it, and set up its built-in memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-05.
 
-Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Hermes Agent** is an open-source AI agent from Nous Research that runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight).
@@ -108,7 +108,7 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
    - `local_external` connects to a Hindsight server you run yourself.
 3. Pick a `memory_mode`: `hybrid` (the default) adds memory context automatically and gives the agent tools; `context` only adds context; `tools` only gives the tools.
 4. The agent gets three tools: `hindsight_retain` (save), `hindsight_recall` (search) and `hindsight_reflect` (a synthesized answer from memory).
-5. To give each project or profile its own memory bank, set `bank_id_template`, for example with `{profile}` or `{project}`.
+5. To give each project or profile its own memory bank, set `bank_id_template`, for example with `{profile}` or `{project}`. The plugin picks the bank in this order: a per-chat `bank_id` in the `chats` settings, then a `.hindsight/config.toml` in a trusted repository, then `bank_id_template`, then `HINDSIGHT_BANK_ID` or `bank_id`. Hindsight's Hermes doc (read 7 December 2026) lists these; reads of more than one bank are merged, but reflect uses the main bank only.
 6. Update the plugin later with `hermes plugins update hindsight`. Running the install command again does not update it.
 
 **Put Hindsight settings in its own file.** Hindsight reads `~/.hermes/hindsight/config.json` (and `HINDSIGHT_*` variables in `.env`). It does not read a `memory.hindsight` section in `config.yaml`, so a key written there is ignored. The Hermes provider docs say this, read 6 December 2026.

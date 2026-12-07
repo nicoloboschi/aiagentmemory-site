@@ -2,7 +2,7 @@
 
 > Hermes Agent 用 MEMORY.md（2,200 字符）和 USER.md（1,375 字符）记住内容，每次会话开始时加载一次，并用 SQLite 搜索历史会话。说明它的 9 个外部记忆插件怎么选，以及 Hermes 为什么会忘事。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Hermes Agent 的记忆由两个小文件加一份可搜索的历史组成。** 这两个文件都由 agent 自己管理：`MEMORY.md`（2,200 字符）存 agent 的笔记，`USER.md`（1,375 字符）存你的资料。两者在会话开始时加载进系统提示词。较早的对话存在 SQLite 里，需要时再搜索。还可以再加一个外部插件。
@@ -163,6 +163,26 @@ hermes memory off               # disable the external provider
 同一版本给 Hindsight 的 OpenClaw 插件提供了相同的三个工具，所以同一个记忆库可以同时被两个 agent 使用，见 [OpenClaw 与 Hermes Agent 记忆对比](/articles/openclaw-vs-hermes-agent-memory/#same-tools-in-both-agents-hindsight-v120)。
 
 Hindsight 1.3.1（2026 年 12 月 2 日）是最新的 Hindsight 服务器版本。与 Hermes 记忆关系最大的改动是：回忆时，问题里的日期（如“上周二”）由一个小型本地模型读取，支持 16 种语言。这些测试由 Vectorize 自己完成，其文章也列出了限制，例如暂不支持印度历法的日子。
+
+## Hindsight 插件设置及默认值
+
+Hindsight 插件读取 `~/.hermes/hindsight/config.json`。以下默认值来自 Hindsight 自己的 Hermes 集成文档（GitHub，`hindsight-docs/docs-integrations/hermes.md`，2026 年 12 月 7 日查阅）。这是供应商的说法，不是外部测试。
+
+| 设置 | 默认值 | 改变什么 |
+|---|---|---|
+| `mode` | `cloud` | Hindsight Cloud、本地守护进程（`local_embedded`）或你自己的服务器（`local_external`） |
+| `memory_mode` | `hybrid` | `hybrid` 每轮加入记忆并提供工具；`context` 只加入记忆；`tools` 只提供工具 |
+| `bank_id_template` | 未设置 | 为每个 profile、项目、聊天或线程分配各自的 bank，例如用 `{project}` |
+| `recall_types` | `observation` | 只返回整合后的 observation。设为 `observation,world,experience` 才会同时返回原始事实 |
+| `recall_max_tokens` | `4096` | 一次召回最多返回的 token 数 |
+| `auto_retain` | `true` | 保存每一轮对话 |
+| `retain_cron` | `false` | 定时（cron）任务的输出不保存 |
+| `recall_cron` | `false` | 定时任务不自动召回记忆 |
+| `retain_kanban` | `false` | kanban 工作者可以召回，但不写入记忆 |
+| `mirror_builtin_memory` | `true` | 把 `MEMORY.md` 和 `USER.md` 的写入复制到 bank，并标记为 `builtin-memory` |
+| `idle_timeout` | `300` | 本地守护进程停止前的秒数（仅 `local_embedded`） |
+
+实际意思是：除非你改这些设置，否则定时任务或 kanban 工作者不会让 Hermes 学到任何东西。`hindsight_retain` 工具在 cron 运行中仍然可用。Hindsight 的文档把召回默认值的变化称为行为变化：以前召回会返回三种事实类型，现在默认只返回 observation。只有设置更宽的列表，才会返回原始事实。
 
 ## Hermes v0.23.0 的记忆变化
 

@@ -2,7 +2,7 @@
 
 > Hermes agent memory uses MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its 9 memory providers and why Hermes forgets.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Hermes Agent memory** is two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
@@ -183,6 +183,26 @@ The same release gives Hindsight's OpenClaw plugin the same three tools, so one 
 Hindsight's Hermes plugin 2.0.0 (26 November 2026) adds per-chat settings keyed by platform, chat and thread, page tools, a date on every recalled memory, a mental model or page in the system prompt, a save before Hermes compresses the context, and a separate reflect budget. Three defaults changed: cron runs no longer auto-recall, kanban workers no longer write, and cloud mode needs an API key. Source: [Hermes plugin 2.0.0](https://hindsight.vectorize.io/blog/2026/11/26/hermes-plugin-2-0-0), Vectorize blog.
 
 Hindsight 1.3.1 (2 December 2026) is the newest Hindsight server release. The change most relevant to Hermes memory is that recall reads dates in a question ("last Tuesday") with a small local model, in 16 languages. Vectorize's tests on that reader are its own, and its post names limits, such as no Hindu-calendar days yet.
+
+## Hindsight plugin settings and their defaults
+
+The Hindsight plugin reads `~/.hermes/hindsight/config.json`. These are the defaults in Hindsight's own Hermes integration doc (GitHub, `hindsight-docs/docs-integrations/hermes.md`, read 7 December 2026). They are the vendor's statement, not an outside test.
+
+| Setting | Default | What it changes |
+|---|---|---|
+| `mode` | `cloud` | Hindsight Cloud, a local daemon (`local_embedded`) or your own server (`local_external`) |
+| `memory_mode` | `hybrid` | `hybrid` adds memory to each turn and gives the agent tools; `context` only adds memory; `tools` only gives tools |
+| `bank_id_template` | not set | Gives each profile, project, chat or thread its own bank, for example with `{project}` |
+| `recall_types` | `observation` | Only consolidated observations come back. Set `observation,world,experience` to get raw facts too |
+| `recall_max_tokens` | `4096` | Most tokens one recall can return |
+| `auto_retain` | `true` | Saves each conversation turn |
+| `retain_cron` | `false` | Output of scheduled (cron) jobs is not saved |
+| `recall_cron` | `false` | Scheduled jobs do not recall memory automatically |
+| `retain_kanban` | `false` | Kanban workers can recall, but do not write to memory |
+| `mirror_builtin_memory` | `true` | Copies `MEMORY.md` and `USER.md` writes into the bank, tagged `builtin-memory` |
+| `idle_timeout` | `300` | Seconds before the local daemon stops (`local_embedded` only) |
+
+What this means in practice: a scheduled job or kanban worker does not teach Hermes anything unless you change those settings. The `hindsight_retain` tool still works in cron runs. Hindsight's doc calls the recall default a behavior change: recall used to return all three fact types, and now the default returns only observations. Raw facts come back only if you set the wider list.
 
 ## What changed for memory in Hermes v0.23.0
 

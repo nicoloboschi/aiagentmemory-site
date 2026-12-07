@@ -2,7 +2,7 @@
 
 > 用一条 curl 命令在 Linux、macOS 或 WSL2 上安装 Hermes Agent，运行 hermes setup，然后设置它的内置记忆和 Hindsight 插件。内容来自官方文档，2026-11-10 核对。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Hermes Agent** 是 Nous Research 开发的开源 AI Agent。它在终端里运行，也能接入 Telegram、Discord、Slack 等聊天应用。你可以用一条命令切换模型，它还会把过去工作中的技能和笔记保存下来。它的内置记忆是两个很小的文本文件，加上一份可以搜索的历史会话记录。如果需要更大的记忆层，可以再接入外部提供商，比如 [Hindsight](https://github.com/vectorize-io/hindsight)。
@@ -81,7 +81,7 @@ Hindsight 是一个独立的记忆系统。Hermes 有对应的插件，这个插
    - `local_external` 连接你自己运行的 Hindsight 服务器。
 3. 选择 `memory_mode`：`hybrid`（默认）自动添加记忆上下文，并提供工具；`context` 只添加上下文；`tools` 只提供工具。
 4. Agent 会得到三个工具：`hindsight_retain`（保存）、`hindsight_recall`（搜索）和 `hindsight_reflect`（根据记忆给出综合回答）。
-5. 要为每个项目或 profile 设置单独的记忆库，使用 `bank_id_template`，例如加上 `{profile}` 或 `{project}`。
+5. 要为每个项目或 profile 设置单独的记忆库，使用 `bank_id_template`，例如加上 `{profile}` 或 `{project}`。插件选择记忆库的顺序是：`chats` 设置里每个聊天的 `bank_id`，然后是受信任仓库里的 `.hindsight/config.toml`，然后是 `bank_id_template`，最后是 `HINDSIGHT_BANK_ID` 或 `bank_id`。Hindsight 的 Hermes 文档（2026 年 12 月 7 日查阅）列出了这个顺序；读取多个记忆库时结果会合并，但 reflect 只用主记忆库。
 6. 以后更新插件，运行 `hermes plugins update hindsight`。再次运行安装命令并不会更新它。
 
 **Hindsight 适合什么场景：** 内置记忆很小，并且每次都会加载，所以适合放几条关键事实。Hindsight 保存的是更大的记忆库，Agent 按需搜索，适合跨多个项目、时间很长的历史。插件的 `recall_max_tokens` 默认值是 4,096 个 token，所以每次回忆都会增加提示词成本。如果你在意 token 用量，请把这个值调低。

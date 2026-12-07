@@ -2,7 +2,7 @@
 
 > Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 6 December 2026.
 
-Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 6 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
@@ -44,12 +44,20 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `web_search` | `disabled`, `cached`, `indexed`, `live` | Default `cached`. Full-access sandboxes default to `live`. |
 | `model_reasoning_effort` | `low` to `ultra`, depending on model | Levels depend on the model and client. |
 | `project_doc_max_bytes` | number | Largest `AGENTS.md` read into project instructions. |
+| `project_doc_fallback_filenames` | array of strings | Other file names to try when `AGENTS.md` is missing. |
 | `model_auto_compact_token_limit` | number | Token count that triggers automatic history compaction. Unset uses the model's own default. |
 | `sandbox_workspace_write.writable_roots` | array of strings | Extra folders the agent may write to when `sandbox_mode` is `workspace-write`. |
 | `oss_provider` | `lmstudio` or `ollama` | Local provider used by `--oss`. Unset, Codex asks. |
 | `analytics.enabled` | true or false | `false` turns off the built-in metrics exporter for this machine or profile. |
 | `check_for_update_on_startup` | true or false | Checks for updates at start. Set `false` only when updates are managed centrally. |
 | `notify` | array of strings | Command run for notifications; it gets a JSON payload. |
+| `file_opener` | `vscode`, `vscode-insiders`, `windsurf`, `cursor`, `none` | App used to open citations from Codex output. Default `vscode`. |
+| `history.persistence` | `save-all` or `none` | Whether session transcripts are saved to `history.jsonl`. |
+| `history.max_bytes` | number | Caps the history file size; the oldest entries go first. |
+| `tool_output_token_limit` | number | Token budget for each stored tool output in history. |
+| `model_verbosity` | `low`, `medium`, `high` | Verbosity override for GPT-5 models. Unset uses the model's own default. |
+| `hide_agent_reasoning` | true or false | Hides reasoning events in the TUI and in `codex exec`. |
+| `show_raw_agent_reasoning` | true or false | Shows raw reasoning text when the model sends it. |
 | `features.memories` | true or false | Turns on Codex memories. Off by default. |
 | `memories.use_memories` | true or false | When false, old memories are not injected into new sessions. Default true. |
 | `memories.generate_memories` | true or false | When false, new threads are not used to make memories. Default true. |
@@ -96,8 +104,7 @@ Codex memories are on a separate switch. `features.memories` must be true first.
 | `memories.consolidation_service_tier` | default (Standard) | Service tier for the global pass |
 | `memories.dual_write` | not stated | With v1 selected, writes both stores; with v2 selected, only v2 is written |
 
-Checked against OpenAI's config reference on 4, 5 and 6 December 2026: the defaults above still match.
-
+Checked against OpenAI's config reference on 4, 5, 6 and 7 December 2026: the defaults above still match.
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
 
 ## Custom model providers
