@@ -40,7 +40,7 @@ CoALA borrows its modules from older cognitive architectures like Soar, which al
 
 ### Procedural memory
 
-**Procedural memory** stores how to act. CoALA splits it into **implicit** knowledge in the LLM weights and **explicit** knowledge in the agent's code and prompts. Unlike the other types, procedural memory can't start empty: the developer has to write it. A research form that learns routines from past runs is [agent workflow memory](/articles/agent-workflow-memory/); the shipped skill formats are compared in [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). CoALA also warns that writing to it is "significantly riskier" than writing to episodic or semantic memory, since a bad update can break the agent or subvert its designer's intent. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
+**Procedural memory** stores how to act. CoALA splits it into **implicit** knowledge in the LLM weights and **explicit** knowledge in the agent's code and prompts. Unlike the other types, procedural memory can't start empty: the developer has to write it. A research form that learns routines from past runs is [agent workflow memory](/articles/agent-workflow-memory/); the shipped skill formats are compared in [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). CoALA also warns that writing to it is "significantly riskier" than writing to episodic or semantic memory, since a bad update can break the agent or subvert its designer's intent.
 
 ## Types of long-term memory in agentic AI
 
@@ -148,7 +148,7 @@ Hindsight's **observations** solve a related problem differently. Instead of rep
 
 Hindsight also has **knowledge banks** (v1.3.0, 24 November 2026). They hold documents such as PDFs as written and search them by meaning and keyword, with no LLM reading them at ingest. They are not a memory type: a knowledge bank does not learn about people, so the agent's own memories stay in a memory bank. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
-**Where Hindsight fits.** Its sourced lead is on long histories: BEAM 10M, 64.1 against Mem0's 48.6, on Mem0's own comparison page (vendor-run numbers, not independent). It also keeps the kinds apart: world facts (semantic), experiences (episodic), and observations and mental models (consolidated semantic knowledge). The limit: retain and consolidation both call an LLM, so storing a memory costs more than appending it to a list.
+**Where Hindsight fits.** Its sourced lead is on long histories: BEAM 10M, 64.1 against Mem0's 48.6, on Mem0's own comparison page (vendor-run numbers, not independent). Cognee's README reports 0.67 on BEAM 10M, on a 0-1 scale from its own exploratory run, so the two figures are not directly comparable. It also keeps the kinds apart: world facts (semantic), experiences (episodic), and observations and mental models (consolidated semantic knowledge). The limit: retain and consolidation both call an LLM, so storing a memory costs more than appending it to a list.
 
 ## How to choose which memory types your agent needs
 
@@ -216,4 +216,8 @@ Short-term memory is what the agent keeps inside one thread or conversation. Lan
 ### Does TencentDB Agent Memory use working, episodic, semantic and procedural memory?
 
 Not by name. Its README (read 7 December 2026) describes four layers: L0 conversation, L1 atom, L2 scenario and L3 core and persona. None of the four CoALA type names appears in it. Any mapping to CoALA is our reading: L1 atoms are closest to semantic facts and L0 to raw episodes.
+
+### What is an example of each type of AI agent memory?
+
+Working memory is the current messages and plan, and episodic memory is a past event, such as 'the deploy failed last Tuesday because the migration timed out'. Semantic memory is a fact, such as 'the user is vegetarian', and procedural memory is how to act, such as the system prompt and tool code. CoALA's own retail assistant example gives the agent write access to episodic memory (each customer interaction) and read-only access to semantic and procedural memory.
 
