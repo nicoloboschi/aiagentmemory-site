@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-As of 7 December 2026, the **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it. LangGraph's memory overview, re-read on 6 December 2026, still splits long-term memory into semantic, episodic and procedural.
+As of 7 December 2026, the **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it. LangGraph's memory overview, re-read on 7 December 2026, still splits long-term memory into semantic, episodic and procedural.
 
 That four-way split is not the only useful one. You can also sort memory by where it lives (model weights, the prompt, or an external store) and by scope (one thread or many). This page covers all three views and shows how real frameworks name their memory types. For the bigger picture of how memory systems store and retrieve data, see the pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -74,7 +74,7 @@ The two views line up. Working memory is in-context. Episodic and semantic memor
 
 The third view is about scope and lifetime. LangGraph uses it as its main split:
 
-- **Short-term memory** is thread-scoped. It "tracks the ongoing conversation by maintaining message history within a session," and LangGraph saves it as agent state through a checkpointer.
+- **Short-term memory** is thread-scoped. LangGraph's docs say it "lets your application remember previous interactions within a single thread or conversation," and LangGraph saves it as agent state through a checkpointer.
 - **Long-term memory** is shared across threads. It is "saved within custom namespaces," so the same memories can be recalled in any conversation for that user or app.
 
 Scope is a deployment question, not a content question. A user's dietary preference is semantic memory either way; it becomes long-term once you save it outside the thread.
@@ -121,7 +121,7 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Dates in the table: Graphiti and Letta re-read 7 December 2026, LangGraph, Google ADK and Claude Code 6 December 2026, Mastra 6 December 2026, Hindsight's README 5 December 2026, and Mem0's entity-scoped memory docs 7 December 2026:
+Every framework uses its own words. Dates in the table: every row except Hindsight was re-read on 7 December 2026 (Hindsight's README was checked 5 December 2026):
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
@@ -129,10 +129,11 @@ Every framework uses its own words. Dates in the table: Graphiti and Letta re-re
 | [Letta](https://docs.letta.com/agent-sdk/memory) (read 7 December 2026) | Memory files in a git-backed MemFS; files under `system/` are in the prompt every turn, others are read on demand; background "dreaming" subagents review recent conversations and consolidate lessons | `system/` files act as working plus semantic memory; the agent can also rewrite its own system prompt (procedural), per Letta's [docs index](https://docs.letta.com/llms.txt) |
 | [Mastra](https://mastra.ai/docs/memory/observational-memory) | Message history, "working memory" (persistent structured user data like names and goals), semantic recall, Observational Memory | Mastra's working memory is closer to CoALA semantic memory; Observational Memory compresses history into an observation log |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models (plus pages: mental models written as wiki-style documents) | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
-| [Mem0](https://docs.mem0.ai/platform/features/entity-scoped-memory) | No type names. Separates memories by `user_id`, `agent_id` and `run_id` (session scope), so users, agents and sessions don't mix | A scope split; the pages read name no CoALA type |
+| [Mem0](https://docs.mem0.ai/platform/features/entity-scoped-memory) | No type names. Separates memories by `user_id`, `agent_id`, `app_id` and `run_id` (session scope), so users, agents, apps and sessions don't mix | A scope split; the pages read name no CoALA type |
 | [Graphiti](https://github.com/getzep/graphiti) (Zep's open-source engine; README read 7 December 2026) | Episodes: the raw data as ingested, the source each fact traces back to; facts (edges) between entities, each with a validity window | Episodes = episodic; facts and entities = semantic. No procedural part |
-| [Google ADK](https://google.github.io/adk-docs/sessions/memory/) (checked 6 December 2026) | A session (the events and state of one chat) for short-term; a MemoryService for long-term, a searchable archive of past chats | Short-term = session; long-term = MemoryService. Its docs use no episodic, semantic or procedural labels |
+| [Google ADK](https://adk.dev/sessions/memory/) (checked 7 December 2026) | A session (the events and state of one chat) for short-term; a MemoryService for long-term, a searchable archive of past chats | Short-term = session; long-term = MemoryService. Its docs use no episodic, semantic or procedural labels |
 | [Claude Code memory](https://code.claude.com/docs/en/memory) (read 6 December 2026) | CLAUDE.md files you write, read at the start of every session; auto memory, where Claude saves what it learns | Our reading, not the docs' wording: CLAUDE.md is mostly procedural (rules); auto memory mixes episodic and semantic notes |
+| [TencentDB Agent Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory) (README, 7 December 2026) | Four layers: L0 conversation, L1 atom, L2 scenario, L3 core and persona. None of the four type names appears | Our reading: L1 atoms are closest to semantic facts, L0 to raw episodes |
 
 ### What is observational memory?
 
@@ -144,7 +145,7 @@ Hindsight's **observations** solve a related problem differently. Instead of rep
 
 Hindsight also has **knowledge banks** (v1.3.0, 24 November 2026). They hold documents such as PDFs as written and search them by meaning and keyword, with no LLM reading them at ingest. They are not a memory type: a knowledge bank does not learn about people, so the agent's own memories stay in a memory bank. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
-**Where Hindsight fits.** Hindsight keeps the kinds apart: world facts (semantic), experiences (episodic), and observations and mental models (consolidated semantic knowledge). Its sourced strength on long histories is BEAM 10M: 64.1 against Mem0's 48.6, on Mem0's own comparison page (vendor-run numbers, not independent). The limit: retain and consolidation both call an LLM, so storing a memory costs more than appending it to a list.
+**Where Hindsight fits.** Its sourced lead is on long histories: BEAM 10M, 64.1 against Mem0's 48.6, on Mem0's own comparison page (vendor-run numbers, not independent). It also keeps the kinds apart: world facts (semantic), experiences (episodic), and observations and mental models (consolidated semantic knowledge). The limit: retain and consolidation both call an LLM, so storing a memory costs more than appending it to a list.
 
 ## How to choose which memory types your agent needs
 
@@ -203,5 +204,13 @@ No. A vector database is a place where memory can live, not a type of memory. Th
 
 ### Does Google use the four memory types (session, semantic, procedural, episodic)?
 
-Not in its agent framework docs. Google's Agent Development Kit (ADK) splits memory in two: a session (its events and state) is the short-term memory of one chat, and long-term knowledge through a MemoryService is a searchable archive that can hold many past chats. The ADK docs do not name episodic, semantic or procedural memory. Checked 6 December 2026 at google.github.io/adk-docs/sessions/memory/.
+Not in its agent framework docs. Google's Agent Development Kit (ADK) splits memory in two: a session (its events and state) is the short-term memory of one chat, and long-term knowledge through a MemoryService is a searchable archive that can hold many past chats. The ADK docs do not name episodic, semantic or procedural memory. Checked 7 December 2026 at adk.dev/sessions/memory/ (google.github.io/adk-docs now redirects there).
+
+### What is the difference between short-term and long-term memory in AI agents?
+
+Short-term memory is what the agent keeps inside one thread or conversation. LangGraph saves it as agent state through a checkpointer. It is lossless but small: the model sees every message until the context window fills. Long-term memory is saved across threads, in a store the agent searches by namespace, such as one per user or app. It is larger but lossy, because something decides what to keep. LangGraph's memory overview, read 7 December 2026, uses this split.
+
+### Does TencentDB Agent Memory use working, episodic, semantic and procedural memory?
+
+Not by name. Its README (read 7 December 2026) describes four layers: L0 conversation, L1 atom, L2 scenario and L3 core and persona. None of the four CoALA type names appears in it. Any mapping to CoALA is our reading: L1 atoms are closest to semantic facts and L0 to raw episodes.
 

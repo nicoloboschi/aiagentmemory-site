@@ -180,6 +180,8 @@ Neither page describes the episode record this page recommends (time, context, o
 - **Recording failures as successes.** If outcomes aren't stored, the agent may copy a past approach that didn't work.
 - **Privacy.** Episodes are raw personal data. Scope them per user and support deletion.
 
+**See also:** episodic memory is one of the four [types of AI agent memory](/articles/ai-agents-memory-types/), next to working, semantic and procedural memory.
+
 
 ## FAQ
 

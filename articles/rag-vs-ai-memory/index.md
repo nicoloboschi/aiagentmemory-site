@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-As of 6 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
+As of 7 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
 
 They use the same building blocks ([embeddings](/articles/vector-database-for-llm-memory/#embedding-models-for-agent-memory), vector search, reranking), which is why they're often confused. This page explains each one, the differences that matter, and how to run both in one agent.
 
@@ -61,7 +61,7 @@ The obvious shortcut is "RAG memory": embed every past message and search it lik
 
 **Changed facts.** "I live in NYC" from January and "I just moved to SF" from June both match "where do I live?" Plain RAG has no notion that one replaced the other. The [LongMemEval benchmark](https://arxiv.org/abs/2410.10813) (Wu et al., ICLR 2025) tests this as **knowledge updates**, along with multi-session reasoning, temporal reasoning, information extraction and abstention. Its authors found that commercial assistants and long-context LLMs show a 30% accuracy drop on memory across sustained interactions.
 
-**Time.** "What did we decide in the last meeting?" needs to know which meeting was last. Chunk similarity doesn't encode order.
+**Time.** "What did we decide in the last meeting?" needs to know which meeting was last. Chunk similarity doesn't encode order. Hindsight 1.3.1 (2 December 2026) reads the dates in a question with hs-date-1, a small MIT model with no LLM call. On Hindsight's own 834 date tests (Vectorize-run) it scores 98.7%, against 91.0% for dateparser. The limits: whole days only, and personal events such as "my birthday" give no date (Vectorize's blog, 4 December 2026).
 
 **Noise.** Raw messages are full of small talk. A question about diet can retrieve ten "thanks!" messages that happen to sit near a food mention. Memory systems extract facts first, so the search runs over cleaner units. Mem0's paper reports its extraction-based approach saved more than 90% of token cost versus full context on LoCoMo (a vendor-run evaluation).
 
@@ -86,7 +86,7 @@ The paper is [Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Tha
 | Mem0 | 66.88 | 64.20 | 66.40 |
 | Full context | 72.30 | 80.60 | 65.60 |
 
-Every figure in the table matches the paper's Table 3 (both LoCoMo columns and the LongMemEval column, re-checked 6 December 2026). The paper also tested MemOS, MemU, Nemori, MemoryOS, A-MEM and RecMem; all scored below Raw-RAG. Across seven benchmark and model settings (adding MEME and MemoryAgentBench), Raw-RAG came first in six. Its lead over the best memory system was 0.13 to 5.53 points.
+Every figure in the table matches the paper's Table 3 (both LoCoMo columns and the LongMemEval column, re-checked 7 December 2026). The paper also tested MemOS, MemU, Nemori, MemoryOS, A-MEM and RecMem; all scored below Raw-RAG. Across seven benchmark and model settings (adding MEME and MemoryAgentBench), Raw-RAG came first in six. Its lead over the best memory system was 0.13 to 5.53 points.
 
 Why it won, per the authors: raw history keeps more of the evidence a question needs, and extraction throws some away. Even given full access to their own stores, the memory systems trailed raw evidence. So **keep the raw messages** next to whatever you extract.
 
@@ -110,7 +110,7 @@ There's a third option people weigh: skip retrieval and put everything in a larg
 | Works across sessions | Only if you resend everything | Yes, for shared knowledge | Yes, for per-user knowledge |
 | Quality at scale | Drops as prompts grow | Depends on retrieval | Depends on extraction and retrieval |
 
-Long context degrades as it grows. Chroma's [Context Rot report](https://www.trychroma.com/research/context-rot) (July 2025) tested 18 models (report re-read 4 December 2026) and found that "model performance varies significantly as input length changes, even on simple tasks." On LongMemEval, all models did better with a focused prompt than with the full history. That's the case for retrieval, whether from documents or memories.
+Long context degrades as it grows. Chroma's [Context Rot report](https://www.trychroma.com/research/context-rot) (July 2025) tested 18 models (report re-read 7 December 2026) and found that "model performance varies significantly as input length changes, even on simple tasks." On LongMemEval, all models did better with a focused prompt than with the full history. That's the case for retrieval, whether from documents or memories.
 
 ## What is a memory bank?
 
@@ -123,14 +123,14 @@ Both differ from RAG the same way: they write and update per-user memories, whil
 
 ## Which memory products also store documents?
 
-Most memory products store only what the agent learns from chats. Hindsight, Supermemory, Zep and Cognee also take documents, each in its own way. Here is what each product's docs say, read 6 December 2026 (Cognee's README, 7 December):
+Most memory products store only what the agent learns from chats. Hindsight, Supermemory, Zep and Cognee also take documents, each in its own way. Here is what each product's docs say, read 7 December 2026:
 
 | Product | Documents and files | Chats and facts | Kept apart from memory? |
 |---|---|---|---|
 | [Hindsight](https://hindsight.ai/oss/blog/2026/11/24/knowledge-banks) | Knowledge banks (v1.3.0, 24 Nov 2026): PDFs, Office files and spreadsheets stored as written; no LLM reads them at ingest | `retain` extracts facts with an LLM into a memory bank | Yes. A knowledge bank and a memory bank stay separate, and one `reflect` call can read both |
 | [Mem0](https://docs.mem0.ai/llms.txt) | Platform "Multimodal Support": images and PDFs can be stored as memory input | `add` extracts facts with an LLM | No separate document store in its docs index |
-| [Zep](https://help.getzep.com/v4/docs/build-with-context/ingest/llms.txt) | "Adding Business Data": structured and unstructured data go into Context Graphs | Chat messages go into user graphs | No. Both go into graphs |
-| [Cognee](https://github.com/topoteretes/cognee) | Documents, code and conversations go into one self-hosted knowledge graph and vector index, per its README | Stored in the same graph, as its README describes it | No. Documents and chats share one graph |
+| [Zep](https://help.getzep.com/v4/adding-business-data) | "Adding Business Data": `graph.episode.add` puts business records, documents, events and communications into a Context Graph | Chat messages go into user graphs | No. Both go into graphs |
+| [Cognee](https://github.com/topoteretes/cognee) | Documents, code and conversations go into one self-hosted knowledge graph, per its README | Stored in the same graph, as its README describes it | No. Documents and chats share one graph |
 | [Supermemory](https://supermemory.ai/docs/llms.txt) | Documents, files and URLs; a `superrag` mode only chunks and embeds reference material | A `memory` mode extracts facts, a profile and a graph | Yes, by mode. Its docs say `superrag` is 5x cheaper |
 
 Read the table as what each product stores, not as a score. Hindsight's knowledge-bank results (85% against 75% and 71%) come from its own support-agent test, run by Vectorize, so they are its claim. Its limit: a knowledge bank does not learn about people, so chats and user facts stay in a memory bank.
