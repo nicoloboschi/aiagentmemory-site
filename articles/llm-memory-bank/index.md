@@ -56,7 +56,7 @@ Stars measure attention, not quality. LangMem has few stars because it ships as 
 
 Several projects are **open core**: the repo is open, but some features or the best-performing version are paid. Check these before you build on one.
 
-- **Mem0:** graph memory and its Dream feature sit on the paid Custom plan, per its pricing page (checked 30 October 2026; not re-read on 7 December). Its open-source SDK is Apache-2.0 and is the version this table counts.
+- **Mem0:** its v3 migration guide says graph memory "is removed from the open-source SDK" and "is not being replaced by an OSS equivalent". It is now a Mem0 Platform feature (read 7 December 2026). The open-source SDK is Apache-2.0 and is the version this table counts.
 - **Zep:** the getzep/zep repo now holds examples and integrations for Zep Cloud, not the server (README, 6 December 2026). **Graphiti** is the open-source part; Zep itself is a managed service.
 - **Supermemory:** the repo is MIT, but its self-hosting docs say the local server's "source is not in the public repository." It's a free binary under a "lite license," not code you can build.
 - **Cognee:** the core is Apache-2.0, but running the graph store on Postgres is a demo; "the production-ready version is available as a licensed product."
@@ -196,7 +196,7 @@ Both run on Postgres with pgvector. Mem0 is Apache-2.0 and its open-source serve
 
 ### Is Mem0 open source, and can I self-host it?
 
-Yes. The mem0ai/mem0 repo is Apache-2.0 (GitHub API and README, checked 7 December 2026). The library defaults to local Qdrant and the self-hosted server to Postgres with pgvector. Both default to OpenAI's text-embedding-3-small (Mem0 open-source overview, checked 7 December 2026). Its pricing page puts graph memory on the paid Custom plan (checked 30 October 2026).
+Yes. The mem0ai/mem0 repo is Apache-2.0 (GitHub API and README, checked 7 December 2026). The library defaults to local Qdrant and the self-hosted server to Postgres with pgvector. Both default to OpenAI's text-embedding-3-small (Mem0 open-source overview, checked 7 December 2026). Its v2-to-v3 migration guide says graph memory 'is removed from the open-source SDK' and is now a Mem0 Platform feature (docs.mem0.ai/migration/oss-v2-to-v3, read 7 December 2026).
 
 ### Is Hindsight fully open source?
 
