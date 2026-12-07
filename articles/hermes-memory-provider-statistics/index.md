@@ -73,6 +73,7 @@ Limits to weigh:
 - [Hermes Agent memory](/articles/hermes-agent-memory/): the built-in files and the provider rules.
 - [Hermes built-in memory vs Hindsight](/articles/hermes-memory-vs-hindsight/): the head-to-head with the DolphinBench rows.
 - [Hermes Agent plugins](/articles/hermes-agent-plugins/): how providers install and update.
+- [Hermes Agent install guide](/articles/hermes-agent/): install, setup, gateway and the Hindsight plugin steps for [hermes agent](/articles/hermes-agent/).
 - [Agent memory statistics](/articles/agent-memory-statistics/): the same kind of table for the wider market.
 
 

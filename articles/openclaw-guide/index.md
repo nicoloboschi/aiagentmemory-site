@@ -2,12 +2,12 @@
 
 > How to install OpenClaw, finish onboarding, open the Control UI and connect a chat app, plus where its memory lives and how the Hindsight plugin works. Sourced from the OpenClaw README and docs.
 
-Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
-This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 6 December 2026, with the latest stable release at v2026.12.3 (5 December 2026), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
+This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 7 December 2026, with the latest stable release at v2026.12.4 (7 December 2026, 00:27 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
 
 **Short answer:** OpenClaw keeps its memory as Markdown files in `~/.openclaw/workspace` (MEMORY.md, USER.md and dated daily notes). Its search over those notes uses an embedding model, OpenAI by default. For months of history, add the Hindsight plugin.
 
@@ -67,12 +67,13 @@ OpenClaw's memory docs say: "Memory can preserve approval context, but it does n
 
 | Release | Date (UTC) | Channel | Memory change |
 |---|---|---|---|
-| v2026.12.3 | 5 Dec 2026 | Stable, newest by version number | Memory and transcript searches return indexed results without waiting on the backlog; embedding requests honor their deadline; plugin reloads no longer time out during memory maintenance |
+| v2026.12.4 | 7 Dec 2026 | Stable, newest | Embedding commands honor the selected agent's configuration |
+| v2026.12.3 | 5 Dec 2026 | Stable | Memory and transcript searches return indexed results without waiting on the backlog; embedding requests honor their deadline; plugin reloads no longer time out during memory maintenance |
 | v2026.10.35 | 6 Dec 2026 | Stable patch on the 2026.10 line | Wiki search stays responsive during large imports; no oversized chunks in heading-only files |
 | v2026.12.2 | 3 Dec 2026 | Stable | Long chats resume on small-context models by summarizing more of the older conversation; manual compaction works for CLI sessions |
 | v2026.12.6-beta.1 | 5 Dec 2026 | Prerelease | Search and browse what Knowledge has learned, from Memory Wiki |
 
-Source: the GitHub releases and the v2026.12.2 changelog of openclaw/openclaw, read 6 December 2026.
+Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2026.12.4.md, read 7 December 2026, and v2026.12.2), read 6 to 7 December 2026.
 
 ## How do you add Hindsight to OpenClaw?
 
@@ -131,7 +132,7 @@ The commands below are from the OpenClaw README, the security docs, the memory d
 2. Pair only the chat senders you trust.
 3. Look at the files in `~/.openclaw/workspace` now and then. They are plain Markdown, so you can fix a wrong note by hand.
 4. Add Hindsight only when the file memory stops being enough. Test it on a copy of your notes first.
-5. Update OpenClaw and the Hindsight plugin on their own schedules. Check the release notes: the 2026.12.3 changelog (5 December 2026) changed memory search timing, the 2026.12.2 changelog (3 December 2026) changed how long chats are compacted, and memory behavior also changed in the 2026.10 and 2026.11 releases.
+5. Update OpenClaw and the Hindsight plugin on their own schedules. Check the release notes: the 2026.12.4 changelog (7 December 2026) changed embedding commands, the 2026.12.3 changelog (5 December 2026) changed memory search timing, the 2026.12.2 changelog (3 December 2026) changed how long chats are compacted, and memory behavior also changed in the 2026.10 and 2026.11 releases.
 
 FAQ, for quick reference:
 
@@ -148,7 +149,11 @@ On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. O
 
 ### What changed in the latest OpenClaw release for memory?
 
-OpenClaw v2026.12.3 (5 December 2026) is the newest stable release by version number. Its memory changes are small: searches over memory return what is already indexed instead of waiting on the indexing backlog, embedding requests honor their deadline, and plugin reloads no longer time out during memory maintenance. A patch tagged v2026.10.35 came out on 6 December with a memory fix for wiki search. Source: the GitHub releases of openclaw/openclaw, read 6 December 2026.
+OpenClaw v2026.12.4 (7 December 2026) is the newest stable release. Its one memory change: embedding commands now honor the selected agent's configuration. The release before it, v2026.12.3 (5 December), made memory searches return indexed results without waiting on the backlog, and stopped plugin reloads from timing out during memory maintenance. A patch tagged v2026.10.35 came out on 6 December with a memory fix for wiki search. Source: the GitHub releases of openclaw/openclaw, read 7 December 2026.
+
+### What is OpenClaw?
+
+OpenClaw is an open-source (MIT) personal AI assistant that runs on your own computer. It talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp, and one process, the Gateway, runs its sessions, tools and chat connections. Its README says it has no paid tier or hosted service, and that memory and credentials stay on your hardware. Checked 7 December 2026.
 
 ### Is OpenClaw safe to run?
 

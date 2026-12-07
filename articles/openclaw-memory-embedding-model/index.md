@@ -141,9 +141,17 @@ OpenClaw 2026.10.10 shipped on 3 November 2026. Its [changelog](https://github.c
 
 The changelog is careful to say the ranking change is "not a guarantee that every exact match comes first". The [report on exact recall](https://github.com/openclaw/openclaw/issues/162764) is still open. If your agent looks up exact tokens such as ticket numbers or env var names, test those queries after upgrading.
 
+### OpenClaw 2026.12.4 (7 December 2026)
+
+The newest stable release is [2026.12.4](https://github.com/openclaw/openclaw/releases/tag/v2026.12.4), published 7 December 2026 at 00:27 UTC and not a prerelease. Its changelog has one memory line, checked 7 December 2026 against [CHANGELOG/2026.12.4.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.4.md).
+
+| Change | What you notice | Source |
+|---|---|---|
+| Embedding commands honor the selected agent's configuration | Embedding commands use the settings of the agent you selected | Changelog, "Changes" (#211972) |
+
 ### OpenClaw 2026.12.3 (5 December 2026)
 
-The newest stable release is [2026.12.3](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3), published 5 December 2026 and not a prerelease. Its changelog has few memory changes, but two affect search and maintenance. Checked 5 December 2026 against [CHANGELOG/2026.12.3.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.3.md).
+The previous stable release is [2026.12.3](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3), published 5 December 2026 and not a prerelease. Its changelog has few memory changes, but two affect search and maintenance. Checked 5 December 2026 against [CHANGELOG/2026.12.3.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.3.md).
 
 | Change | What you notice | Source |
 |---|---|---|
@@ -227,7 +235,7 @@ The OpenClaw memory docs do not name a free hosted provider. The local options a
 
 ### Where do I set the OpenClaw memory search provider?
 
-Set it with the memory.search.provider key in your OpenClaw config, for example to Ollama, a local GGUF model, or none. The memory docs use the same key name in their examples. Dreaming, the background memory sweep, is set under plugins.entries.memory-core.config.dreaming.enabled. The page above covers rebuilding the index with openclaw memory index --force. Checked 5 December 2026.
+Set memory.search.provider in your OpenClaw config (openclaw.json). The memory keys sit in the top-level memory block, so the path is memory.search.provider. Set it to Ollama, a local GGUF model, or none for keyword-only search: the docs say explicit "none" enables keyword-only search with no vector extension. Dreaming, the background memory sweep, is set separately under plugins.entries.memory-core.config.dreaming.enabled (set false to turn it off). After you change the provider, rebuild the index with openclaw memory index --force. Checked 7 December 2026 against the OpenClaw memory and memory-search docs.
 
 ### What happens to OpenClaw memory search if the embedding provider goes down?
 
