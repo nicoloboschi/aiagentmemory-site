@@ -116,7 +116,7 @@ Long context degrades as it grows. Chroma's [Context Rot report](https://www.try
 
 "Memory bank" shows up in two senses:
 
-- **Google's Memory Bank** (Vertex AI Agent Engine Memory Bank, renamed Agent Platform Memory Bank in 2026) is a managed memory service. It uses Gemini to extract facts from conversations, consolidates them with existing memories in the same scope, and returns them by scope or similarity. It's agent memory, not RAG. Details are in the [Memory Bank guide](/articles/vertex-ai-agent-engine-memory-bank/).
+- **Google's Memory Bank** (called "Agent Platform Memory Bank" in Google's docs, read 7 December 2026) is a managed memory service. It extracts memories from conversations and consolidates them with existing memories in the same scope (its memory-generation docs). It's agent memory, not RAG. Details are in the [Memory Bank guide](/articles/vertex-ai-agent-engine-memory-bank/).
 - **MemoryBank** ([Zhong et al., 2023](https://arxiv.org/abs/2305.10250)) is a research system that stores conversations, daily and global summaries, and a user profile, and forgets old memories along an Ebbinghaus-style curve.
 
 Both differ from RAG the same way: they write and update per-user memories, while RAG reads a shared corpus.
