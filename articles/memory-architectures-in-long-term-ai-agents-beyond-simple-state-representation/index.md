@@ -74,7 +74,7 @@ The real systems use their own names for these parts. The table maps three of th
 | [Letta](https://docs.letta.com/concepts/memfs) | The context window; files at the memory root load into the system prompt every turn | Not named; folders with their own index stay out of context until needed | `human.md` and `persona.md`, loaded every turn | A `skills/` folder, one `SKILL.md` per skill |
 | [Mem0](https://docs.mem0.ai/core-concepts/how-it-works) | Not a session buffer: by default it stores extracted memories, not a transcript | Not named as a type; memories are scoped by `user_id`, `agent_id` or `run_id` | Extracted facts, scoped by user | Not named |
 
-These categories overlap in practice. One stored item can be both an episode and a source of facts. The full taxonomy, with more examples, is in [types of AI agent memory](/articles/ai-agents-memory-types/), and the cross-session side is covered in [AI agent long-term memory](/articles/ai-agent-long-term-memory/).
+These categories overlap in practice. One stored item can be both an episode and a source of facts. The full taxonomy, with more examples, is in [types of memory in AI agents](/articles/ai-agents-memory-types/), and the cross-session side is covered in [AI agent long-term memory](/articles/ai-agent-long-term-memory/).
 
 ## How agent memory systems store information
 

@@ -23,7 +23,7 @@ LangGraph's [memory docs](https://docs.langchain.com/oss/python/langgraph/memory
 
 A plain LLM has no episodic memory. Its weights store general patterns from training, not a record of your conversation from last week. Each API call starts fresh. What looks like recall within a chat is just the app resending earlier messages.
 
-The 2025 position paper [Episodic Memory is the Missing Piece for Long-Term LLM Agents](https://arxiv.org/abs/2502.06975) (Pink et al.) sets out five properties a real episodic memory needs, and checks which current techniques have them:
+The 2025 position paper [Position: Episodic Memory is the Missing Piece for Long-Term LLM Agents](https://arxiv.org/abs/2502.06975) (Pink et al.) sets out five properties a real episodic memory needs, and checks which current techniques have them:
 
 | Property | Meaning | Who has it today (per the paper) |
 |---|---|---|
@@ -195,7 +195,7 @@ Not inside the model. Both products add it around the model. OpenAI's ChatGPT Me
 
 ### Does generative AI have episodic memory?
 
-Not in the model itself. The model keeps nothing between calls, so the episodic record is added around it: a saved event with its time, which the app fetches later. Generative Agents (arXiv 2304.03442) is the published example. In consumer products, OpenAI's ChatGPT memory post of 4 June 2026 (read 7 December 2026) says memories are updated as time passes: 'You're going to Singapore in July' becomes 'You went to Singapore in July 2026' after the trip. That is closer to a dated event than the help pages describe, but OpenAI does not describe an outcome field.
+Not in the model itself. The model keeps nothing between calls, so the episodic record is added around it: a saved event with its time, which the app fetches later. Generative Agents (arXiv 2304.03442) is the published example. In consumer products, OpenAI's post 'Dreaming: Better memory for a more helpful ChatGPT' (4 June 2026, openai.com/index/chatgpt-memory-dreaming/, read 7 December 2026) says memories are updated as time passes: 'You're going to Singapore in July' becomes 'You went to Singapore in July 2026' after the trip. That is closer to a dated event than the help pages describe, but OpenAI does not describe an outcome field.
 
 ### Is episodic memory just the chat history?
 

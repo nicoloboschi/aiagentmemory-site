@@ -58,7 +58,7 @@ Three lines of work show agents building procedural memory from experience, with
 
 [Memp](https://arxiv.org/abs/2508.06433) (Fang et al., 2025) distills past trajectories into two forms: step-by-step instructions and higher-level, script-like abstractions. It studies build, retrieval and update strategies separately, including a regimen that "updates, corrects, and deprecates" entries. On TravelPlanner and ALFWorld, success rates rose as the repository improved. In the paper's build-policy table (Table 1, re-read 6 December 2026), GPT-4o's ALFWorld test score went from 42.14 with no memory to 77.86 with its proceduralization granularity, and to 74.29 with raw trajectories only (Fang et al., [arXiv 2508.06433](https://arxiv.org/abs/2508.06433), Table 1). These are the authors' own runs on one benchmark, on the paper's scale. Procedural memory built with a stronger model also helped when moved to a weaker one.
 
-A related approach, ReasoningBank (Ouyang et al., Google, [arXiv 2509.25140](https://arxiv.org/abs/2509.25140), ICLR 2026), distills reasoning strategies from an agent's self-judged successful and failed runs, which sits between episodic and procedural memory. Its headline numbers come from the WebArena-Shopping subset with Gemini-2.5-flash; the paper also has a Gemini-2.5-pro table (paper text re-read 6 December 2026). Success was 46.5% with success-only traces and 49.7% once failures were included (its Section 5). Its MaTTS method, which spends extra compute per task, lifted success from 49.7 at k = 1 to 55.1 at k = 5 with parallel scaling (its Section 4.3). These are the authors' own results, not independent ones.
+A related approach, ReasoningBank (Ouyang et al., Google, [arXiv 2509.25140](https://arxiv.org/abs/2509.25140), ICLR 2026), distills reasoning strategies from an agent's self-judged successful and failed runs, which sits between episodic and procedural memory. Its headline numbers come from the WebArena-Shopping subset with Gemini-2.5-flash; the paper also has a Gemini-2.5-pro table (paper text re-read 6 December 2026). Success was 46.5% with success-only traces and 49.7% once failures were included (its Section 5). Its MaTTS method, which spends extra compute per task, lifted success from 49.7 at k = 1 to 55.1 at k = 5 with parallel scaling (its Section 4.3; 55.1 is the best of five runs, while its Section 4.4 gives a single-run Pass@1 of 53.0 at k = 5). These are the authors' own results, not independent ones.
 
 ### Anthropic's learning loop: validated rules in a memory folder
 
@@ -74,7 +74,7 @@ What each model wrote is a progression from episodic notes to procedural rules:
 | Claude Opus 5 | Closed the loop: most entries held a rule, how it knew the rule was true, earlier answers, and warnings about traps |
 | Claude Opus 5.5 and Sonnet 5.5 | Same validated rules; with memory they scored about as Opus 5 did, from a slightly higher no-memory baseline |
 
-The same post checks the other side too. In a Pokémon game run, Claude Sonnet 3.7 wrote 413 memory files, one for each battle, item and character it met. Claude Fable 5 kept a much smaller folder, built around a current-goal file and a strategy folder, and progressed much further in the game (post re-read 4 December 2026). Writing less, but the right things, is the lesson.
+The same post checks the other side too. In a Pokémon game run, Claude Sonnet 3.7 wrote 413 memory files, one for each battle, item and character it met. Claude Fable 5 kept a much smaller folder, nine files in two folders plus one top-level file, and progressed much further in the game (post re-read 7 December 2026). Writing less, but the right things, is the lesson.
 
 Two findings matter for anyone designing writable procedural memory. First, Anthropic found it works best to tell Claude what memory is for, not how to use it: a fixed rule to "record only failures" cost Opus 5 and Opus 4.7 much of the gain memory gave them. Second, steering helped weaker models most: prompting Sonnet 4.6 to read its memory files before answering and to test its theories nearly doubled its score, while Sonnet 5 read its memory unprompted 9 times out of 10. Anthropic's offline "dreaming" pass, which checks such rules against the original transcripts and rewrites the wrong ones, is covered in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
@@ -90,7 +90,7 @@ Each row comes from the vendor's own docs, opened 5 December 2026 (Hindsight's r
 
 | System | Where the procedure lives | Who writes it | When it reaches the model |
 |---|---|---|---|
-| [Claude Code skills](https://code.claude.com/docs/en/skills) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always; the full file when the task matches the description, or when the user types `/<name>` |
+| [Claude Code skills](https://code.claude.com/docs/en/skills) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always; the full file when Claude invokes the skill (chosen by its description), or when the user types `/<name>` |
 | [Codex skills](https://developers.openai.com/codex/skills) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window; the full file when Codex uses the skill |
 | [Hindsight mental models](https://github.com/hindsightai/hindsight) | Stored in the memory bank | Hindsight, in the background, from retained memories | Read as a database lookup, with no retrieval or LLM call at read time |
 | [Azure AI Foundry memory stores](/articles/azure-ai-foundry-long-term-memory/) (preview; the API needs the `MemoryStores=V1Preview` flag) | A memory item with kind `procedural`: "a procedure extracted from conversations", per the API reference | The create-item call takes `content` and `kind`; the reference does not say when a procedure is extracted | Not stated in the create-item reference (Azure API reference read 6 December 2026) |
@@ -115,7 +115,7 @@ Most shipped agents store procedural memory as plain text files that people and 
 - **Self-editing agents.** Letta's docs describe agents that "learn skills, rewrite their own system prompts," with background "dreaming" subagents that consolidate lessons into memory.
 - **Memory servers with standing answers.** [Hindsight](https://github.com/vectorize-io/hindsight) keeps **mental models**: answers to questions you define (for example "how does this team want PRs reviewed?") that it keeps up to date from new memories in the background. Reading one is a database read, with no retrieval or LLM call. The difference from a skill file is that nobody edits it by hand, so review what it says before you let it steer the agent.
 
-- **Memory banks mounted as folders.** On 1 December 2026, Strands Stash added Hindsight as a plugin source. It mounts a memory bank as a folder: `pages/` holds knowledge pages that Hindsight keeps current, and `memories/` holds observations grouped by topic. Claude Code, Codex or Kiro can read them with `ls`, `cat` and `grep` ([Hindsight blog, 1 December 2026](https://hindsight.vectorize.io/blog/2026/12/01/strands-stash)). Hindsight writes these files itself, so the review rule above applies.
+- **Memory banks mounted as folders.** On 1 December 2026, Strands Stash added Hindsight as a plugin source. It mounts a memory bank as a folder: `pages/` holds knowledge pages that Hindsight keeps current, and `memories/` holds observations grouped by topic. Claude Code, Codex or Kiro can read them with `ls`, `cat` and `grep` ([Hindsight blog, 1 December 2026](https://hindsight.ai/oss/blog/2026/12/01/strands-stash)). Hindsight writes these files itself, so the review rule above applies.
 
 Progressive disclosure matters for scale. A system prompt holds every rule on every call. A skill library can hold hundreds of procedures while spending only a line of context on each one until it's needed.
 
@@ -172,7 +172,7 @@ Because procedural memory runs on every future task, treat updates like code cha
 5. **Watch for poisoning.** An attacker who can get text into the agent's learned instructions controls future behavior. Don't let untrusted content write procedural memory directly.
 6. **Deprecate stale procedures.** Memp's results suggest removing outdated entries matters as much as adding new ones.
 
-For how procedural memory relates to the other types, and how to decide which ones an agent needs, see [types of AI agent memory](/articles/ai-agents-memory-types/).
+For how procedural memory relates to the other types, and how to decide which ones an agent needs, see [types of memory in AI agents](/articles/ai-agents-memory-types/).
 
 
 ## FAQ
@@ -195,7 +195,7 @@ The CoALA paper, 'Cognitive Architectures for Language Agents' by Theodore Sumer
 
 ### Do Claude Code and Codex load all their skills at startup?
 
-No. Both use progressive disclosure. Claude Code loads each skill's name and description, and the full SKILL.md only when the task matches its description (Claude Code skills docs, read 5 December 2026). Codex lists each skill's name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown), and reads the full SKILL.md when it uses the skill (OpenAI Codex skills docs, read 5 December 2026).
+No. Both use progressive disclosure. Claude Code loads each skill's name and description, and the full SKILL.md only when Claude invokes the skill (it picks skills by their description) or the user types its name (Claude Code skills docs, read 5 December 2026). Codex lists each skill's name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown), and reads the full SKILL.md when it uses the skill (OpenAI Codex skills docs, read 5 December 2026).
 
 ### Where do Claude Code and Codex keep skill files?
 
@@ -208,6 +208,10 @@ It is how an agent loads a skill in three steps, so a long library costs little.
 ### What do the Wang et al. papers say about procedural memory?
 
 Two papers named after first author Wang are the best-known procedural memory systems for agents. Voyager (Wang et al., 2023, arXiv 2305.16291) keeps a growing library of working code as skills for its Minecraft agent. Agent Workflow Memory (Wang et al., ICML 2025, arXiv 2409.07429) turns past web-navigation runs into reusable workflows and puts them in the prompt. Both store how to act, not facts about the user. Sources: the arXiv links above.
+
+### What is ProceduralMemoryItem?
+
+It is the item type for procedural memory in Microsoft Foundry's memory stores: a memory item with kind 'procedural', described in the API reference as 'a procedure extracted from conversations'. It is in preview and needs the MemoryStores=V1Preview flag. The create call takes content and kind. The reference does not say when a procedure is extracted. Checked 7 December 2026; see the Azure memory store page on this site for the setup.
 
 ### Why is writing procedural memory risky?
 

@@ -13,7 +13,7 @@ That four-way split is not the only useful one. You can also sort memory by wher
 
 **AI agent memory types are categories for the information an agent keeps, based on what that information is for: holding the current task (working memory), recalling past events (episodic), knowing facts (semantic), or knowing how to act (procedural).** Each type gets written, stored and retrieved differently, so the type decides the design.
 
-The reference taxonomy is [Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427) (CoALA) by Sumers, Yao, Narasimhan and Griffiths, published in TMLR in 2024. It starts from a plain fact: language models are stateless, so any memory an agent has is something its code keeps for it. CoALA then organizes that kept information into "multiple memory modules, each containing a different form of information."
+The reference taxonomy is [Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427) (CoALA) by Sumers, Yao, Narasimhan and Griffiths, accepted to TMLR in 2024. It starts from a plain fact: language models are stateless, so any memory an agent has is something its code keeps for it. CoALA then organizes that kept information into "multiple memory modules, each containing a different form of information."
 
 ## The four CoALA memory types
 
@@ -130,7 +130,7 @@ Every framework uses its own words. Dates in the table: LangGraph, Google ADK an
 | [Mastra](https://mastra.ai/docs/memory/observational-memory) | Message history, "working memory" (persistent structured user data like names and goals), semantic recall, Observational Memory | Mastra's working memory is closer to CoALA semantic memory; Observational Memory compresses history into an observation log |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models (plus pages: mental models written as wiki-style documents) | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
 | [Mem0](https://docs.mem0.ai/core-concepts/memory-types) | Scopes memory by `user_id`, `agent_id` and `run_id` filters, so users, agents and sessions don't mix; contents are mostly extracted facts | A scope split; contents are mostly extracted facts |
-| [Graphiti](https://github.com/getzep/graphiti) (Zep's open-source engine; README read 7 December 2026) | Episodes: the raw data as ingested, kept as provenance; facts (edges) between entities, each with a validity window | Episodes = episodic; facts and entities = semantic. No procedural part |
+| [Graphiti](https://github.com/getzep/graphiti) (Zep's open-source engine; README read 7 December 2026) | Episodes: the raw data as ingested, the source each fact traces back to; facts (edges) between entities, each with a validity window | Episodes = episodic; facts and entities = semantic. No procedural part |
 | [Google ADK](https://google.github.io/adk-docs/sessions/memory/) (checked 6 December 2026) | A session (the events and state of one chat) for short-term; a MemoryService for long-term, a searchable archive of past chats | Short-term = session; long-term = MemoryService. Its docs use no episodic, semantic or procedural labels |
 | [Claude Code memory](https://code.claude.com/docs/en/memory) (read 6 December 2026) | CLAUDE.md files you write, read at the start of every session; auto memory, where Claude saves what it learns | Our reading, not the docs' wording: CLAUDE.md is mostly procedural (rules); auto memory mixes episodic and semantic notes |
 
@@ -192,6 +192,10 @@ Yes. In Generative Agents (Park et al., 2023) the agent stores raw events as epi
 ### How do you categorize AI agent memory?
 
 Three common ways: by kind (CoALA: working, episodic, semantic, procedural), by where it lives (model weights, the prompt or an external store), and by scope (short-term per thread, long-term across threads). One memory can fall in all three: a user's diet is semantic memory, and once it is saved outside the thread it counts as long-term.
+
+### Is a vector database one of the memory types?
+
+No. A vector database is a place where memory can live, not a type of memory. The types say what the memory is for (working, episodic, semantic, procedural). The where-it-lives view says whether it sits in the model's weights, in the prompt or in an external store. Episodic and semantic memory are usually external, and a vector store is a common home for them, alongside graphs, tables and files.
 
 ### Does Google use the four memory types (session, semantic, procedural, episodic)?
 

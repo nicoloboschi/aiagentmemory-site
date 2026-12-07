@@ -78,7 +78,7 @@ These are research systems. None of them gives you per-user isolation, deletion 
 | Cost per query | None beyond inference | A retrieval step and prompt tokens |
 | Best for | General knowledge, language, reasoning skill | User facts, events, changing data, private data |
 
-The two work together. Parametric memory supplies the general knowledge and reasoning; external memory supplies what's specific, recent or private. Some external systems shrink the per-query cost: Hindsight's [mental models](https://github.com/vectorize-io/hindsight) are standing answers kept current in the background, so reading one is a database read with no retrieval step. The trade-offs on the external side are covered in [RAG vs agent memory](/articles/rag-vs-agent-memory/), and the full set of memory categories is in [types of AI agent memory](/articles/ai-agents-memory-types/).
+The two work together. Parametric memory supplies the general knowledge and reasoning; external memory supplies what's specific, recent or private. Some external systems shrink the per-query cost: Hindsight's [mental models](https://github.com/vectorize-io/hindsight) are standing answers kept current in the background, so reading one is a database read with no retrieval step. The trade-offs on the external side are covered in [RAG vs agent memory](/articles/rag-vs-agent-memory/), and the full set of memory categories is in [types of memory in AI agents](/articles/ai-agents-memory-types/).
 
 
 ## FAQ

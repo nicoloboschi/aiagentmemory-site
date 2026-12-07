@@ -311,7 +311,7 @@ Some researchers see long-term memory as the route to agents that improve after 
 
 CoALA makes a related point from the agent side. Storing task-relevant language in memory is "cheaper and quicker than parameter updates," so most agent learning today happens in memory, not in weights. That's likely to stay true until per-user model updates become cheap and safe.
 
-**See also:** [AI agent memory, explained](/articles/ai-agent-memory-explained/) and [types of AI agent memory](/articles/ai-agents-memory-types/).
+**See also:** [AI agent memory, explained](/articles/ai-agent-memory-explained/) and [types of memory in AI agents](/articles/ai-agents-memory-types/).
 
 
 ## FAQ
