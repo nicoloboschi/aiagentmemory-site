@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Episodic memory in AI agents** is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in. The agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The system comparison below was checked against each vendor's docs on 6 December 2026.
+As of 7 December 2026, **episodic memory in AI agents** is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in: the agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The systems compared below differ on how each event keeps its time and outcome. Hindsight and Mem0 store a time with each memory; Zep keeps each source episode and stores the time a fact became invalid. Their docs were checked on 6 and 7 December 2026.
 
 The term comes from psychology. Endel Tulving coined "episodic memory" in 1972 to separate remembering an event from knowing a fact ([Wikipedia](https://en.wikipedia.org/wiki/Episodic_memory)). Agent designers kept the split. This page covers what goes into an episode, how agents retrieve and learn from episodes, and a working FAISS example. For how episodic memory fits next to the other types, see the [AI agent memory explained](/articles/ai-agent-memory-explained/) guide.
 
@@ -58,7 +58,7 @@ Similarity alone is a weak signal for episodes. A memory from five minutes ago u
 
 Each score is min-max normalized to [0, 1], and the three are summed with equal weights. The top memories that fit in the context window go into the prompt. Generative Agents also triggers **reflection** when the summed importance of recent events passes 150, which in practice happened two or three times per simulated day. Reflections are higher-level conclusions written back into the same memory stream.
 
-Current memory servers add an explicit time signal. [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) stores a timestamp with each extracted fact and runs a time-range search next to semantic, keyword and entity-graph search, then fuses and reranks the results. That's what lets "what did we discuss two weeks ago?" hit the right episodes instead of the most similar ones. Since Hindsight 1.3.1, recall reads the dates in a question with a small open model, hs-date-1 (MIT). Hindsight reports it right on 98.7% of its own date tests, against 91.0% for the dateparser library, and it says "no date" when a question has none ([Hindsight blog, 4 December 2026](https://hindsight.ai/oss/blog/2026/12/04/hs-date-1); vendor-run). The price is an LLM call on every write to pull out the time and entities. Hindsight's strongest sourced result for this use is its long-history score: 94.6 on LongMemEval S and 92 on LoCoMo, both reported on its own benchmark site (vendor-run). The main limit for episodes: by default, retain stores extracted facts, not the event's wording. Its default `concise` mode has an LLM pull facts out of each chunk. `verbatim` mode keeps the original chunk text, with the LLM-extracted entities and dates added, and `chunks` mode stores the text as-is with no LLM call. Pick the mode per bank before you write episodes you may need to quote (Hindsight's [retain docs](https://hindsight.ai/oss/developer/retain), read 5 December 2026).
+Current memory servers add an explicit time signal. [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) stores a time with each extracted fact and runs a time-range search next to semantic, keyword, graph and temporal recall, then fuses and reranks the results. That's what lets "what did we discuss two weeks ago?" hit the right episodes instead of the most similar ones. Since Hindsight 1.3.1, recall reads the dates in a question with hs-date-1, a small MIT model that makes no LLM call. On 834 date tests written for dateparser, Hindsight reports 98.7% against dateparser's 91.0% ([Hindsight blog, 4 December 2026](https://hindsight.ai/oss/blog/2026/12/04/hs-date-1); vendor-run). Its sourced win for long histories is BEAM 10M: 64.1 against Mem0's 48.6, on Mem0's own comparison page, where Mem0 ran the test. Hindsight's own LongMemEval S and LoCoMo scores are 94.6 and 92. The limits for episodes: retain stores extracted facts, not the event's wording, and every write calls an LLM. The default `concise` mode has an LLM pull facts out of each chunk; `verbatim` keeps the original chunk text with the extracted entities and dates added; `chunks` stores the text as-is with no LLM call. Pick the mode per bank before you write episodes you may need to quote (Hindsight's [retain docs](https://hindsight.ai/oss/developer/retain), read 5 and 7 December 2026). Recall also returns more context per query than Mem0: 23.9K tokens against 6.7K on LongMemEval, by Mem0's measurement. Set `max_tokens` lower to cut that.
 
 ## How agents learn from episodes
 
@@ -130,16 +130,18 @@ for ep in memory.recall("Why did the last deploy break?"):
 
 Two simplifications to know about. Generative Agents decays from the time a memory was last *accessed*, not created, and it normalizes all three scores before summing. `IndexFlatIP` does exact search, scanning every vector per query; for large stores FAISS also offers approximate indexes such as HNSW.
 
-## How the real systems store episodes (checked 6 December 2026)
+## How the real systems store episodes (checked 6 and 7 December 2026)
 
-Two shipped memory systems, read from their own docs on 6 December 2026. The ChatGPT and Claude rows are in the section above.
+Four shipped memory systems, read from their own docs on 6 and 7 December 2026. The ChatGPT and Claude rows are in the section above.
 
 | System | What it keeps from an event | Time and outcome | Source |
 |---|---|---|---|
-| [Hindsight](https://hindsight.ai/oss/developer/retain) | Retained text becomes facts, with a timestamp each. The retain mode sets how much original text stays: `concise` (default) keeps extracted facts; `verbose` adds richer facts with context; `verbatim` keeps the original chunk text plus extracted entities and dates; `chunks` stores the text as-is with no LLM call | Time-range search over the timestamps; since 1.3.1, hs-date-1 reads dates in questions | Hindsight retain docs, 6 Dec 2026 |
-| [Zep](https://help.getzep.com/concepts) | Raw "episodes" are the input: chat messages or business data. Facts and relationships are derived from them in a temporal graph, and each fact links back to the episodes it came from | When new data contradicts a fact, Zep stores the time the fact became invalid | Zep concepts page, 6 Dec 2026 |
+| [Hindsight](https://hindsight.ai/oss/developer/retain) | Retained text becomes facts. Hindsight tracks when each fact was told and, for events, when they occurred. The retain mode sets how much original text stays: `concise` (default) keeps extracted facts; `verbose` adds richer facts with context; `custom` uses your own extraction rules; `verbatim` keeps the original chunk text plus extracted entities and dates; `chunks` stores the text as-is with no LLM call | Time-range search over those times; since 1.3.1, hs-date-1 reads dates in questions | Hindsight retain docs, read 7 Dec 2026 |
+| [Mem0](https://docs.mem0.ai/core-concepts/memory-types) (its memory-types URL now serves "How Mem0 Works") | Memories, with time metadata extracted at write time. Memories are kept apart by `user_id`, `agent_id` and `run_id` (session scope), per [entity-scoped memory](https://docs.mem0.ai/platform/features/entity-scoped-memory) | A temporal signal scored at retrieval; the pages read name no outcome per event | Mem0 docs, read 7 Dec 2026 |
+| [Letta](https://docs.letta.com/agent-sdk/memory) | Each memory is a Markdown file in a git-backed repository the agent owns; `system/` files go in the prompt every turn, and other files are read on demand. Background "dreaming" subagents review recent conversations | The memory page states no timestamp for each entry; no outcome field | Letta memory docs, read 7 Dec 2026 |
+| [Zep](https://help.getzep.com/concepts) | Raw "episodes" are the input: chat messages or business data. Facts and relationships are derived from them in a temporal graph, and each fact links back to the episodes it came from | When new data contradicts a fact, Zep stores the time the fact became invalid | Zep concepts page, read 7 Dec 2026 |
 
-Both docs describe the keep-the-source idea this page recommends: a record of what happened, plus a way to get back to the original text. Neither is an independent test. The question to ask any system: does it keep the event's own text, and does each event carry a time?
+Hindsight and Zep describe the keep-the-source idea this page recommends: a record of what happened, plus a way to get back to the original text. Mem0 and Letta describe memory files and extracted memories, not a record of each event's outcome. None of these docs is an independent test. The question to ask any system: does it keep the event's own text, and does each event carry a time and an outcome?
 
 ## Episodic vs semantic memory
 
@@ -204,6 +206,10 @@ Not quite. Chat history is the raw log of every message, in order, and it grows 
 ### Which benchmarks test episodic memory in agents?
 
 The usual ones test recall of past conversations: LongMemEval (Wu et al., arXiv 2410.10813, 'Benchmarking Chat Assistants on Long-Term Interactive Memory') and LoCoMo (Maharana et al., arXiv 2402.17753, 'Evaluating Very Long-Term Conversational Memory of LLM Agents'). Hindsight's own site reports 94.6 on LongMemEval S and 92 on LoCoMo; these are vendor-run numbers. The leaderboard page lists other systems' scores and who ran each.
+
+### What is the difference between episodic memory, external memory and a cache?
+
+They answer different questions. Episodic memory is a type: specific events, each with a time and context. External memory is a place: the memory lives outside the model's weights, in a database or files. A cache is a stored copy kept to save time or money; it is not one of the memory types, and a cache hit returns an earlier result rather than recording a new event. Episodic memory is usually external. The where-it-lives view is set out in types of memory in AI agents.
 
 ### How do you implement episodic memory with FAISS?
 

@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-The **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it. LangGraph's memory overview, re-read on 6 December 2026, still splits long-term memory into semantic, episodic and procedural.
+As of 7 December 2026, the **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023, and LangGraph, LangMem and most memory tools now use it. LangGraph's memory overview, re-read on 6 December 2026, still splits long-term memory into semantic, episodic and procedural.
 
 That four-way split is not the only useful one. You can also sort memory by where it lives (model weights, the prompt, or an external store) and by scope (one thread or many). This page covers all three views and shows how real frameworks name their memory types. For the bigger picture of how memory systems store and retrieve data, see the pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -121,15 +121,15 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Dates in the table: LangGraph, Google ADK and Claude Code re-read 6 December 2026, Graphiti 7 December 2026, Mastra 6 December 2026, Letta 4 December 2026, Hindsight's README and Mem0's docs 5 December 2026:
+Every framework uses its own words. Dates in the table: Graphiti and Letta re-read 7 December 2026, LangGraph, Google ADK and Claude Code 6 December 2026, Mastra 6 December 2026, Hindsight's README 5 December 2026, and Mem0's entity-scoped memory docs 7 December 2026:
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
 | [LangGraph / LangMem](https://langchain-ai.github.io/langmem/concepts/conceptual_guide/) | Short-term (thread state); long-term semantic, episodic, procedural | Direct mapping |
-| [Letta](https://docs.letta.com/agent-sdk/memory) (checked 4 December 2026) | Memory files in a git-backed MemFS; files under `system/` are in the prompt every turn, others are read on demand; background "dreaming" consolidates lessons | `system/` files act as working plus semantic memory; agents can also rewrite their own system prompt (procedural) |
+| [Letta](https://docs.letta.com/agent-sdk/memory) (read 7 December 2026) | Memory files in a git-backed MemFS; files under `system/` are in the prompt every turn, others are read on demand; background "dreaming" subagents review recent conversations and consolidate lessons | `system/` files act as working plus semantic memory; the agent can also rewrite its own system prompt (procedural), per Letta's [docs index](https://docs.letta.com/llms.txt) |
 | [Mastra](https://mastra.ai/docs/memory/observational-memory) | Message history, "working memory" (persistent structured user data like names and goals), semantic recall, Observational Memory | Mastra's working memory is closer to CoALA semantic memory; Observational Memory compresses history into an observation log |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models (plus pages: mental models written as wiki-style documents) | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
-| [Mem0](https://docs.mem0.ai/core-concepts/memory-types) | Scopes memory by `user_id`, `agent_id` and `run_id` filters, so users, agents and sessions don't mix; contents are mostly extracted facts | A scope split; contents are mostly extracted facts |
+| [Mem0](https://docs.mem0.ai/platform/features/entity-scoped-memory) | No type names. Separates memories by `user_id`, `agent_id` and `run_id` (session scope), so users, agents and sessions don't mix | A scope split; the pages read name no CoALA type |
 | [Graphiti](https://github.com/getzep/graphiti) (Zep's open-source engine; README read 7 December 2026) | Episodes: the raw data as ingested, the source each fact traces back to; facts (edges) between entities, each with a validity window | Episodes = episodic; facts and entities = semantic. No procedural part |
 | [Google ADK](https://google.github.io/adk-docs/sessions/memory/) (checked 6 December 2026) | A session (the events and state of one chat) for short-term; a MemoryService for long-term, a searchable archive of past chats | Short-term = session; long-term = MemoryService. Its docs use no episodic, semantic or procedural labels |
 | [Claude Code memory](https://code.claude.com/docs/en/memory) (read 6 December 2026) | CLAUDE.md files you write, read at the start of every session; auto memory, where Claude saves what it learns | Our reading, not the docs' wording: CLAUDE.md is mostly procedural (rules); auto memory mixes episodic and semantic notes |
@@ -192,6 +192,10 @@ Yes. In Generative Agents (Park et al., 2023) the agent stores raw events as epi
 ### How do you categorize AI agent memory?
 
 Three common ways: by kind (CoALA: working, episodic, semantic, procedural), by where it lives (model weights, the prompt or an external store), and by scope (short-term per thread, long-term across threads). One memory can fall in all three: a user's diet is semantic memory, and once it is saved outside the thread it counts as long-term.
+
+### What is the difference between external memory, a cache and episodic memory for agents?
+
+They answer different questions. Episodic memory is a type: specific events with their time and context. External memory is a place: it lives outside the model's weights, in a database or files. A cache is a stored copy kept to save time or money; it is not one of the four types, and a cache hit returns an earlier result rather than recording a new event. Episodic memory is usually external, so a cache and an episode store can both exist in one system.
 
 ### Is a vector database one of the memory types?
 

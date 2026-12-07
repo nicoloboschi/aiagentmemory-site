@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
+As of 7 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
 
 It's the memory type agents use on every single step, and the one developers change most carefully. This page covers what counts as procedural memory, how research agents learn new procedures, and how to optimize prompts from feedback. For the full set of memory types, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -86,7 +86,7 @@ ARISE ([arXiv 2611.23588](https://arxiv.org/abs/2611.23588), Zhang et al., 17 No
 
 ## How shipped tools store procedures
 
-Each row comes from the vendor's own docs, opened 5 December 2026 (Hindsight's row from its README).
+Each row comes from the vendor's own docs, opened 5 to 7 December 2026 (Hindsight's row from its README).
 
 | System | Where the procedure lives | Who writes it | When it reaches the model |
 |---|---|---|---|
@@ -95,6 +95,7 @@ Each row comes from the vendor's own docs, opened 5 December 2026 (Hindsight's r
 | [Hindsight mental models](https://github.com/hindsightai/hindsight) | Stored in the memory bank | Hindsight, in the background, from retained memories | Read as a database lookup, with no retrieval or LLM call at read time |
 | [Azure AI Foundry memory stores](/articles/azure-ai-foundry-long-term-memory/) (preview; the API needs the `MemoryStores=V1Preview` flag) | A memory item with kind `procedural`: "a procedure extracted from conversations", per the API reference | The create-item call takes `content` and `kind`; the reference does not say when a procedure is extracted | Not stated in the create-item reference (Azure API reference read 6 December 2026) |
 | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 6 December 2026) | The agent's system prompt, kept in the store | The agent, or the developer; the docs say it is "more common for agents to modify their own prompts" | Read as the current prompt on each run |
+| [Letta memory](https://docs.letta.com/agent-sdk/memory) (read 7 December 2026) | Markdown files in a git-backed memory repository that the agent owns; files under `system/` | The agent, which can "rewrite [its] own system prompts" per Letta's [docs index](https://docs.letta.com/llms.txt) | `system/` files are in the system prompt every turn; other files are read on demand |
 | [Claude Code memory](https://code.claude.com/docs/en/memory) (read 6 December 2026) | CLAUDE.md files you write, plus auto memory, where Claude saves what it learns | You write CLAUDE.md; Claude writes auto memory | CLAUDE.md is read "at the start of every session" |
 
 The first two are files people version and review, the same guardrails as code. The Hindsight row is written by the memory system, so it needs the review step in the guardrails below.
@@ -112,7 +113,7 @@ Most shipped agents store procedural memory as plain text files that people and 
 
 - **System prompts and instruction files.** `AGENTS.md`, `CLAUDE.md` and similar files hold project rules that load every session. Deep Agents loads "persistent instructions and preferences" from `AGENTS.md` files at startup. More on this pattern in [AI coding agent memory](/articles/ai-coding-agent-memory/).
 - **Agent Skills.** The [Agent Skills](https://agentskills.io/) format, first developed by Anthropic and released as an open standard, packages "procedural knowledge" as folders with a `SKILL.md` file. Agents load skills by **progressive disclosure**: only each skill's name and description at startup, the full instructions when a task matches, and bundled files only when needed. Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot and Letta are among the listed clients.
-- **Self-editing agents.** Letta's docs describe agents that "learn skills, rewrite their own system prompts," with background "dreaming" subagents that consolidate lessons into memory.
+- **Self-editing agents.** Letta's [docs index](https://docs.letta.com/llms.txt) describes agents that "learn skills, rewrite their own system prompts, spawn subagents," and its [memory page](https://docs.letta.com/configuration/memory/index.md) describes background "dreaming" subagents that review recent conversations and consolidate lessons into memory (read 7 December 2026).
 - **Memory servers with standing answers.** [Hindsight](https://github.com/vectorize-io/hindsight) keeps **mental models**: answers to questions you define (for example "how does this team want PRs reviewed?") that it keeps up to date from new memories in the background. Reading one is a database read, with no retrieval or LLM call. The difference from a skill file is that nobody edits it by hand, so review what it says before you let it steer the agent.
 
 - **Memory banks mounted as folders.** On 1 December 2026, Strands Stash added Hindsight as a plugin source. It mounts a memory bank as a folder: `pages/` holds knowledge pages that Hindsight keeps current, and `memories/` holds observations grouped by topic. Claude Code, Codex or Kiro can read them with `ls`, `cat` and `grep` ([Hindsight blog, 1 December 2026](https://hindsight.ai/oss/blog/2026/12/01/strands-stash)). Hindsight writes these files itself, so the review rule above applies.
