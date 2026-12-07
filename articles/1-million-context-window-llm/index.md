@@ -29,9 +29,9 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | OpenAI | GPT-6.2 Sol (`gpt-6.2-sol`) | 1,050,000 (922,000 max input) | 128,000 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol) |
 | OpenAI | GPT-6 Luna (`gpt-6-luna`) | 1,050,000 | 128,000 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6-luna) |
 | Anthropic | Claude Fable 5.2 (`claude-fable-5-2`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
-| Anthropic | Claude Opus 5.5 (`claude-opus-5-5`) | 1M | 128K | Anthropic models |
-| Anthropic | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 1M | 128K | Anthropic models |
-| Anthropic | Claude Haiku 5.5 (`claude-haiku-5-5`) | 1M | 128K | Anthropic models |
+| Anthropic | Claude Opus 5.5 (`claude-opus-5-5`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
+| Anthropic | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
+| Anthropic | Claude Haiku 5.5 (`claude-haiku-5-5`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
 | Google | Gemini 3.1 Pro (`gemini-3.1-pro-preview`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview) |
 | Google | Gemini 3.8 Flash (`gemini-3.8-flash`) | 1,048,576 | 65,536 | Gemini model page |
 | Google | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | 1,048,576 | 65,536 | Gemini model page |
@@ -79,14 +79,14 @@ Some providers charge a higher rate once a prompt passes a size threshold. This 
 | OpenAI GPT-6.2 Sol | $2 / $10 | Over 272K input tokens: 2x input and cache rates, 1.5x output, for the whole request |
 | OpenAI GPT-6.2 Astra | $8 / $40 | Same 272K rule (both checked 6 Dec) |
 | Google Gemini 3.1 Pro (preview; Google model page re-read 4 December 2026) | $2 / $12 | Over 200K tokens: $4 / $18 |
-| Google Gemini 3.8 Flash | $0.75 / $3.75 (through Dec 31, 2026) | No separate long-context tier listed |
+| Google Gemini 3.8 Flash | $0.75 / $3.75 through Dec 31, 2026; $1.50 / $7.50 from Jan 1, 2027 | No separate long-context tier listed |
 | Anthropic Claude Opus 5.5 | $4 / $20 | Standard pricing across the 1M window |
 | Anthropic Claude Haiku 5.5 | from $0.10 / from $0.50 | Prompts over 100,000 tokens cost more |
 | xAI grok-4.3 | $1.25 / $2.50 | At or above 200K tokens: $2.50 / $5.00 |
 | xAI grok-4.7 | $2 / $6 | At or above 200K tokens: $4 / $12 |
 | DeepSeek deepseek-v4-pro | $0.66 / $1.98 (off-peak, cache miss) | No length tier; peak hours cost double |
 
-*Prices: the OpenAI rows were checked on 6 December 2026; the Anthropic, DeepSeek and xAI rows on 7 December 2026 (Haiku 5.5 is the price from $0.10 / $0.50 up to 100K prompt tokens); Gemini 3.8 Flash's prices were not re-read this time; its window (1,048,576 in, 65,536 out) was read on Google's model page on 7 December. Sources: [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows), [xAI](https://docs.x.ai/docs/models), [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/).*
+*Prices: the OpenAI rows were checked on 6 December 2026; the Anthropic, DeepSeek and xAI rows on 7 December 2026 (Haiku 5.5 is the price from $0.10 / $0.50 up to 100K prompt tokens); Gemini 3.8 Flash's prices were read on 7 December 2026 from Google's pricing page (it redirects to aistudio.google.com/docs/pricing), and its window (1,048,576 in, 65,536 out) on Google's model page the same day. Sources: [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows), [xAI](https://docs.x.ai/docs/models), [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/).*
 
 A worked example: a single 500K-token prompt to GPT-6.2 Sol crosses the 272K line, so input costs $4 per million instead of $2. That's $2.00 of input for one call. An agent that resends that context on 20 turns spends $40 on input alone, before output. Prompt caching cuts this a lot, but cached tokens still fill the window.
 
