@@ -1,13 +1,13 @@
-# LLM Context Window Limits (2026): Lost in the Middle and Fixes
+# Context Window Limitations (2026): Causes and Fixes
 
-> Yes, it is a real limit: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test on GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
+> Context window limitations are real: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test, one conversation, GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
 
-Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
 
-A 1M-token window, now standard on frontier APIs as of October 2026, doesn't remove these problems. It moves them. Anthropic's docs (read 6 December 2026) list a 1M-token window for its current Opus, Sonnet and Haiku 5.x models; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
+A 1M-token window, now standard on frontier APIs as of October 2026, doesn't remove these problems. It moves them. Anthropic's docs (read 7 December 2026) give a 1M-token window to Claude Fable 5.x, Claude Mythos, Opus 4.6 and newer, Sonnet 4.6 and newer, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
 
 ## What are context window limitations?
 
@@ -58,6 +58,7 @@ A long context costs money and time on every call, not once.
 - Google Gemini 3.1 Pro (preview, paid tier): $2 input and $12 output per million tokens for prompts up to 200K; $4 and $18 above 200K.
 - xAI grok-4.3: $1.25 input and $2.50 output per million tokens under 200K prompt tokens; $2.50 and $5.00 at 200K and above, billed at the higher rate for every token in the request.
 - OpenAI GPT-6.2 Sol: prompts over 272K input tokens are priced at 2x input and cache rates and 1.5x output, for the full request ([OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), read 6 December 2026).
+- Anthropic: on its 1M-token models, long-context requests are billed at the standard price, with one exception. On Claude Haiku 5.5, prompts over 100,000 tokens cost more ([Anthropic context windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows), read 7 December 2026).
 
 A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-context rate ($4 per million). Twenty agent steps at that size is $40 of input. Current figures for every provider are in the [LLM context window comparison](/articles/context-window-llm-ranking/).
 
@@ -69,7 +70,7 @@ When a request doesn't fit, APIs fail loudly. On Anthropic's API, input over the
 
 Chat apps fail quietly. Anthropic notes that interfaces like claude.ai can manage the window "first in, first out," so the oldest turns drop off. Local runtimes do something similar: Ollama allocates a context size based on your VRAM (as low as 4K tokens), and anything beyond it doesn't fit. Many "the AI forgot what I said" complaints are overflow, not a model bug.
 
-Coding agents fill the window faster. Claude Code's context window page (read 6 December 2026) lists what loads before you type anything: the system prompt, CLAUDE.md, auto memory (MEMORY.md), MCP tool names and skill descriptions. Its example session adds about 7,850 tokens of that before the first prompt; the page says the counts are illustrative and depend on your files. Each file read, command output and rule adds more. `/compact` replaces the history with a summary and reloads CLAUDE.md, auto memory and skill descriptions from disk, and a subagent can do large reads in its own window so they stay out of yours. We found no equivalent page for other coding agents, so check their own docs.
+Coding agents fill the window faster. Claude Code's context window page (read 7 December 2026) lists what loads before you type anything: the system prompt, CLAUDE.md, auto memory (MEMORY.md), MCP tool names and skill descriptions. Its example session adds about 7,850 tokens of that before the first prompt; the page says the counts are illustrative and depend on your files. Each file read, command output and rule adds more. `/compact` replaces the history with a summary and reloads CLAUDE.md, auto memory and skill descriptions from disk, and a subagent can do large reads in its own window so they stay out of yours. We found no equivalent page for other coding agents, so check their own docs.
 
 ## How to fix context window limitations
 
@@ -148,14 +149,17 @@ Each row is from that system's own page, opened on 4 December 2026. Pages change
 
 In all five, the full history is kept outside the prompt and only a part of it is pulled back per call. A bigger window does not change that design.
 
-## Numbers checked 6 December 2026
+## Numbers checked 6 and 7 December 2026
 
-Each number was read from the source named in its row on 6 December 2026. The pricing rows are list prices for the paid tier, per million tokens.
+Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
 
 | Claim | Value | Source |
 |---|---|---|
-| Context rot | Anthropic: "As token count grows, accuracy and recall degrade" | [Claude context windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows) |
-| Over-limit error | HTTP 400 "prompt is too long" on input; `model_context_window_exceeded` stop reason on output | same page |
+| Context rot | Anthropic: "As token count grows, accuracy and recall degrade" (read 7 December) | [Claude context windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows) |
+| Over-limit error | HTTP 400 "prompt is too long" on input; `model_context_window_exceeded` stop reason on output (read 7 December) | same page |
+| 1M-token models | Claude Fable 5.x, Mythos, Opus 4.6+, Sonnet 4.6+, Haiku 5.5; other Claude models 200K (read 7 December) | same page |
+| Haiku 5.5 long-context price | Standard price on 1M models, except prompts over 100,000 tokens cost more on Haiku 5.5 (read 7 December) | same page |
+| Hindsight vs Mem0 on BEAM | 73.9 vs 64.1 at 1M; 64.1 vs 48.6 at 10M. Tokens per retrieval: Hindsight ~27K at 10M, Mem0 under 7K at 10M. Both sets are on Mem0's own comparison page (Mem0 ran the comparison; re-read 7 December 2026) | [Mem0 vs Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight) |
 | Claude Code before the first prompt | Example rows sum to about 7,850 tokens (system prompt 4,200, project CLAUDE.md 1,800, auto memory 680, skill descriptions 450, MCP tool names 120, environment 280, user CLAUDE.md 320); counts are illustrative | [Claude Code context window docs](https://code.claude.com/docs/en/context-window) |
 | Mem0 vs full context | 91% lower p95 latency; more than 90% token cost saved (authors' claim) | [arXiv 2504.19413](https://arxiv.org/abs/2504.19413) abstract |
 | RULER | 17 models, 13 tasks; "only half of them can maintain satisfactory performance at the length of 32K" | [arXiv 2404.06654](https://arxiv.org/abs/2404.06654) abstract |
@@ -208,7 +212,7 @@ Two ways: summarize or compact old turns, and keep long-lived facts outside the 
 
 ### Why does my coding agent say the context window is full after a few prompts?
 
-Because much of the window is used before you type. In Claude Code, the system prompt, CLAUDE.md, auto memory, MCP tool names and skill descriptions load first, and each file read or command output adds more. Run /compact to replace the history with a summary, or start a new session for a new task. To see what fills your window, use /context (Claude Code's docs, read 6 December 2026); the docs' token counts are examples.
+Because much of the window is used before you type. In Claude Code, the system prompt, CLAUDE.md, auto memory, MCP tool names and skill descriptions load first, and each file read or command output adds more. Run /compact to replace the history with a summary, or start a new session for a new task. To see what fills your window, use /context (Claude Code's docs, read 7 December 2026); the docs' token counts are examples.
 
 ### How does a context window limit affect prompt design?
 
@@ -222,9 +226,13 @@ A long window keeps the whole text in view, but it costs more on every call and 
 
 We found no vendor that explains its window size in one place, so this is our reading, not a stated reason. A bigger window costs more on every call, accuracy drops well before the advertised size, and attention cost grows with the square of the length. A larger window moves the limit; it does not remove it.
 
+### Is a context window limit a bug?
+
+Usually not. It is the size the model accepts. Input over the limit fails with a 400 'prompt is too long' error, and a reply that runs into the limit stops with the stop reason model_context_window_exceeded (Anthropic's docs, read 7 December 2026). If an app says the window is full, first find which limit it hit: the model's size, the app's own cap, or a coding agent's session. To tell them apart, send a prompt of known length: a 400 'prompt is too long' error at that length is the limit. If the prompt is accepted but the model forgets earlier turns, that is a behaviour to test, not a size limit.
+
 ### How does a context window limit affect long-document processing? Give an example.
 
-Take 500K tokens of contracts. Sent whole to Gemini 3.1 Pro, the input alone costs $2.00 per call at the above-200K rate of $4 per million (Google's pricing page, read 6 December 2026). Accuracy can also drop for a clause in the middle. Retrieval sends only the matching passages, which is cheaper, but a passage retrieval misses is never seen by the model.
+Take 500K tokens of contracts. Sent whole to Gemini 3.1 Pro, the input alone costs $2.00 per call at the above-200K rate of $4 per million (Google's pricing page, read 7 December 2026). Accuracy can also drop for a clause in the middle. Retrieval sends only the matching passages, which is cheaper, but a passage retrieval misses is never seen by the model.
 
 ### Why do deep research agents miss sources?
 

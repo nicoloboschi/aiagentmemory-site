@@ -1,13 +1,13 @@
 # Memory Consolidation in AI Agents: Methods Compared (2026)
 
-> Memory consolidation merges duplicate agent memories and fixes conflicts. Compares reflection, sleep-time and invalidation methods, with dated numbers from each paper or vendor.
+> Memory consolidation merges duplicate agent memories and fixes conflicts. Compares self-reflection, sleep-time and invalidation patterns, with dated numbers from each paper or vendor.
 
 Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 6 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
+**Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 7 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
 
-The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. The numbers in the dated tables were re-read on 6 December 2026, from each paper's abstract or the vendor page named in the row.
+The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. The numbers in the dated tables were re-read between 5 and 7 December 2026, from each paper's abstract or the vendor page named in the row.
 
 ## What is memory consolidation in AI agents?
 
@@ -80,7 +80,7 @@ Graphiti, the engine inside Zep, keeps every fact with two timelines: when it wa
 Running consolidation inside a user's turn adds latency. Most current systems move it to the background:
 
 - **Letta** calls this **sleep-time compute** ([Lin et al., 2025](https://arxiv.org/abs/2504.13171)), now branded "dreaming" in Letta Code. Background subagents "review recent conversations, consolidate useful lessons, and update memory." The paper reports about 5x less test-time compute for the same accuracy on its stateful math benchmarks. Details are in the [Letta guide](/articles/letta-ai-guide/).
-- **LangMem** ships a "background memory manager that automatically extracts, consolidates, and updates agent knowledge." Its extraction prompt tells the model to "Consolidate and compress redundant memories to maintain information-density." Deletes are off by default in `create_memory_manager` (`enable_deletes=False`), but the `MemoryStoreManager` class defaults to `enable_deletes=True`, so check which one you call. Both are in the LangMem source file (`src/langmem/knowledge/extraction.py`, checked 6 December 2026); the README shows neither.
+- **LangMem** ships a "background memory manager that automatically extracts, consolidates, and updates agent knowledge." Its extraction prompt tells the model to "Consolidate and compress redundant memories to maintain information-density." Deletes are off by default in `create_memory_manager` (`enable_deletes=False`), but the `MemoryStoreManager` class defaults to `enable_deletes=True`, so check which one you call. Both are in the LangMem source file (`src/langmem/knowledge/extraction.py`, checked 7 December 2026: `MemoryStoreManager` defaults to `enable_deletes=True` at line 845, `create_memory_manager` to `False`); the README shows neither.
 - **Hindsight** also retries consolidation through provider outages: since 1.3.1, up to `HINDSIGHT_API_CONSOLIDATION_MAX_OUTAGE_RETRIES` times per fact (default 5), per its release notes (2 December 2026).
 - **Hindsight** ([GitHub](https://github.com/vectorize-io/hindsight), [paper](https://arxiv.org/abs/2512.12818)) runs background consolidation as facts are retained, turning related facts into **observations**, which its README calls "deduplicated beliefs the bank has built up over time." Each observation keeps its supporting quotes and a proof count, and is "refined rather than overwritten" when new evidence arrives. On top of that, **mental models** are standing answers you define, kept up to date in the background, so reading one is a database read with no retrieval or LLM call. Raw facts stay, and recall searches them alongside observations. All of it ships in the MIT open-source server. The cost is on the write side: both retain and consolidation call an LLM. Its docs say no more about timing than "in the background," so don't plan around a schedule it doesn't document.
 
@@ -88,12 +88,14 @@ Hindsight v1.2.2 (19 November 2026) added an experimental **Observation Tree**: 
 - **MemoryOS** promotes mid-term memory segments into long-term persona memory when a "heat" score passes 5. The MemoryOS paper covers the details.
 - **Anthropic** calls its offline pass **dreaming**. In Claude Managed Agents, a *dream* is an asynchronous job that reads a memory store plus 1 to 100 past session transcripts and writes a reorganized copy to a new store, with duplicates merged and contradicted entries replaced by the latest value; the input store is never modified ([Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview, November 2026). Anthropic's [research post](https://www.anthropic.com/research/components-of-agent-memory) of November 6, 2026 reports that a wiki built by dreaming over 128 sessions on a 420M-token corpus took Claude from 13% to 48% of graded criteria on 25 questions (the 48% used the wiki alone; search plus wiki reached 61%, against 53% for search alone, per the post, read 5 December 2026), and that a dream caught a wrong map note in Pokémon Red; in the run with the uncorrected note, Claude dropped back onto an earlier route three times. Details and limits in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
-## Numbers re-read on 6 December 2026
+## Numbers re-read on 5 to 7 December 2026
+
+Rows for Letta, Claude Dreams, Mem0 v3, LangMem and REM were re-opened on 7 December 2026; the rest on 5 and 6 December.
 
 | Claim | Value | Where it was read |
 |---|---|---|
 | Generative Agents reflection trigger | importance sum passes 150 (the authors' implementation value) | [arXiv 2304.03442, HTML](https://arxiv.org/html/2304.03442) |
-| Sleep-time compute | about 5x less test-time compute for the same accuracy (authors' abstract) | [arXiv 2504.13171](https://arxiv.org/abs/2504.13171) |
+| Sleep-time compute | about 5x less test-time compute for the same accuracy, on stateful GSM-Symbolic and AIME (authors' abstract) | [arXiv 2504.13171](https://arxiv.org/abs/2504.13171) |
 | REM, SWE-ContextBench Lite | 27.6% vs 24.9% resolved, at 17% lower cost | [arXiv 2610.27377](https://arxiv.org/abs/2610.27377) |
 | MemoryBank forgetting | R = e^(-t/S); strength S goes up by 1 on each recall, t resets to 0 | [arXiv 2305.10250, section 2.3](https://arxiv.org/html/2305.10250v3) |
 | MemGPT memory pressure | warning at about 70% of the window, flush at 100% | [arXiv 2310.08560, section 2.2](https://arxiv.org/html/2310.08560v2) |
@@ -269,7 +271,11 @@ Pick one policy and write it down. Overwrite: the newest fact replaces the old o
 
 ### What is sleep-time compute?
 
-Sleep-time compute is work an agent does between user turns instead of while the user waits. Letta's paper (Lin et al., 2025, arXiv 2504.13171) uses it to process memory in the background. Its abstract reports about 5x less test-time compute for the same accuracy; checked 5 December 2026 on the arXiv abstract. Letta now calls this pass dreaming in Letta Code.
+Sleep-time compute is work an agent does between user turns instead of while the user waits. Letta's paper (Lin et al., 2025, arXiv 2504.13171) uses it to process memory in the background. Its abstract reports about 5x less test-time compute for the same accuracy on stateful math tasks (GSM-Symbolic and AIME); checked 7 December 2026 on the arXiv abstract. Letta now calls this pass dreaming in Letta Code.
+
+### What does sleep-time consolidation look like in 2026?
+
+Four systems run it outside the user's turn, each in its own way. Letta's sleep-time agents come from the 2025 paper, and Letta Code calls the pass dreaming. OpenAI's ChatGPT memory runs a background process it also calls dreaming; its 4 June 2026 post says memory is built on it, with no published scores. Anthropic's Dreams in Claude Managed Agents (research preview, November 2026) reads a memory store and up to 100 past sessions, then writes a new store and never changes the input, so you can review it first. Hindsight consolidates in the background as facts are retained, in its open-source server. Anthropic's Dreams docs were re-read 7 December 2026; the other claims come from the pages linked in this article.
 
 ### Is hierarchical memory consolidation used for LLM agents?
 
