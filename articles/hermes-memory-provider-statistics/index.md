@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Short answer:** on 7 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best. On DolphinBench, a benchmark run by Mem0's team, Mem0 scored highest, and Hindsight beat Hermes's built-in memory.
+**Short answer:** on 7 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best. On DolphinBench, a benchmark run by Mem0's team, Mem0 scored highest on both Hermes setups we checked, and Hindsight beat Hermes's built-in memory on both (GPT-5.6-Luna and MiniMax M3). The full results are in the DolphinBench table below.
 
 Hermes Agent runs one external memory provider at a time, next to its built-in `MEMORY.md` and `USER.md` files. The providers and their install commands come from the [Hermes memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), read 7 December 2026. For the setup and the built-in files, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
@@ -60,25 +60,41 @@ hermes plugins install supermemory
 
 Memori is different. The docs say it needs an externally supplied `hermes-memori` CLI and provider integration, plus a Memori API key, so it does not use `hermes plugins install`.
 
+## DolphinBench results for each provider
+
+DolphinBench is a benchmark made and run by Mem0's team, so it is not an independent test. Its 600 tasks are graded on task completion. The table copies Table 2 of [arXiv 2609.24971](https://arxiv.org/abs/2609.24971) (v2, read 7 December 2026). Accuracy is the share of tasks passed. Cost is the total for ingestion and tests, in dollars. Latency is the median time per task, in seconds.
+
+| Memory system | Hermes + GPT-5.6-Luna: accuracy | cost ($) | latency (s) | Hermes + MiniMax M3: accuracy | cost ($) | latency (s) |
+|---|---|---|---|---|---|---|
+| Built-in files (MEMORY.md, USER.md) | 65.67 | **61.48** | 44.35 | 26.50 | **107.03** | 51.40 |
+| Mem0 | **70.67** | 96.21 | **37.69** | **47.83** | 148.02 | **46.95** |
+| Honcho | 68.50 | 142.85 | 44.66 | 47.33 | 211.85 | 80.33 |
+| Hindsight | 69.50 | 84.65 | 55.31 | 41.00 | 158.33 | 144.28 |
+| Supermemory | 59.17 | 345.64 | 52.68 | 20.00 | 497.70 | 137.52 |
+
+Bold marks the best value in each column. With Claude Code and Claude Sonnet 5 (a different harness), the paper reports the built-in files at 26.33%, Mem0 at 32.33% and Honcho at 35.83%, the best of the three. Hindsight was not run on that setup.
+
+What the table says: Mem0 has the best accuracy and speed on both Hermes setups. Hindsight beats the built-in files on accuracy in both, and it is the cheapest external provider with GPT-5.6-Luna. On MiniMax M3 it costs more than the built-in files and is the slowest external provider.
+
 ## Where Hindsight fits
 
 [Hindsight](https://github.com/vectorize-io/hindsight) is MIT-licensed, and its full server is in the open-source release, so you can run the whole memory store on your own machine. Its Hermes plugin is listed in the Hermes catalog, and Hindsight's Hermes integration page describes it ([Hindsight Hermes integration](https://hindsight.vectorize.io/sdks/integrations/hermes)). Its plugin reached 2.0.0 on 26 November 2026, according to Hindsight's own release notes. The release adds per-chat settings, a date on every recalled memory, a mental model or page in the system prompt, and a save before Hermes compresses the context. Two defaults changed: cron runs no longer recall memory automatically, and cloud mode needs an API key.
 
 What the numbers show, with who ran each one:
 
-- **DolphinBench** (a benchmark run by Mem0's team, not independent): with Hermes and GPT-5.6-Luna, Mem0 scored 70.67%, Hindsight 69.50%, Honcho 68.50% and Hermes's built-in memory 65.67%. Hindsight was second on accuracy, 1.2 points behind Mem0. It cost $84.65 against $61.48 for the built-in memory, the cheapest of the four external systems on that run ($96.21 for Mem0, $142.85 for Honcho, $345.64 for Supermemory). Its median time per task was 55.31 s, the slowest of the external systems, against 44.35 s for the built-in memory. Details on the [Hermes built-in memory vs Hindsight page](/articles/hermes-memory-vs-hindsight/).
-- **BEAM** (Hindsight's own figures): 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows 64.1 and 48.6 for Mem0 on the same two sizes. Both sets of numbers are vendor-run, so read them as claims, not as independent results. Other vendors publish higher BEAM scores under their own settings.
+- **DolphinBench** (a benchmark run by Mem0's team, not independent; table above): Hindsight beat the built-in memory on accuracy in both Hermes setups, and was second to Mem0 with GPT-5.6-Luna, 1.2 points behind. Details on the [Hermes built-in memory vs Hindsight page](/articles/hermes-memory-vs-hindsight/).- **BEAM** (Hindsight's own figures): 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows 64.1 and 48.6 for Mem0 on the same two sizes. Both sets of numbers are vendor-run, so read them as claims, not as independent results. Other vendors publish higher BEAM scores under their own settings.
 
 Limits to weigh:
 
 - Hindsight's Hermes plugin returns more context per turn than the built-in files. It caps recall at 4,096 tokens by default (`recall_max_tokens`, and `recall_types` defaults to `observation`; Hindsight's Hermes page, checked 7 December 2026). Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
 - Each write calls an LLM to extract facts, so writes cost more than a local file store.
-- On DolphinBench, Mem0 scored 1.2 points higher on accuracy and was faster (37.69 s median per task against Hindsight's 55.31 s).
+- On DolphinBench, Mem0 scored 1.2 points higher on accuracy with GPT-5.6-Luna and was faster (37.69 s median per task against Hindsight's 55.31 s).
+- With MiniMax M3, Hindsight costs more than the built-in files ($158.33 against $107.03) and takes longer (144.28 s median against 51.40 s). It still scored higher on accuracy (41.00% against 26.50%).
 - Built-in memory is enough for many setups. If `MEMORY.md` and `USER.md` already hold what the agent needs, skip the provider.
 
 ## Other providers in one line each
 
-- **Mem0** is the most-downloaded library in the table. Its own benchmark page is the source for the Mem0 numbers in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Its pricing page (checked 7 December 2026) lists a Free plan and a Custom plan, with no fixed monthly price.
+- **Mem0** has the most downloads in the table in total (PyPI and npm together). Its own benchmark page is the source for the Mem0 numbers in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Its pricing page (checked 7 December 2026) lists a Free plan and a Custom plan, with no fixed monthly price.
 - **Honcho** models the user over time. Its pricing (honcho.dev, checked 7 December 2026): $2.00 per 1M tokens stored, free unlimited reads, and $5 of free credits on a new account. See [Honcho LLM memory](/articles/honcho-llm-memory/).
 - **OpenViking** is a context database with a filesystem-style layout. See [OpenViking agent memory](/articles/openviking-agent-memory/).
 - **Supermemory** is a hosted or self-hosted fact store. See [Supermemory alternatives](/articles/supermemory-alternatives/).
@@ -113,7 +129,15 @@ Run hermes memory setup for the interactive picker, or set it directly with herm
 
 ### Is Hindsight the best memory provider for Hermes?
 
-It is a strong option, and it beat Hermes's built-in memory on DolphinBench, a benchmark run by Mem0's team. There, with Hermes and GPT-5.6-Luna, Hindsight scored 69.50% against 65.67% for the built-in files. Mem0 scored higher (70.67%) and Honcho was close (68.50%). Hindsight cost $84.65 per run against $61.48 for the built-in files, and its median time per task was 55.31 s against 44.35 s. Its Hermes plugin returns more context per turn than the built-in files, and each write calls an LLM.
+It is a strong option. On DolphinBench, a benchmark run by Mem0's team (arXiv 2609.24971, Table 2, read 7 December 2026), Hindsight beat Hermes's built-in memory on both Hermes setups: 69.50% against 65.67% with GPT-5.6-Luna, and 41.00% against 26.50% with MiniMax M3. Mem0 scored higher on both (70.67% and 47.83%). With GPT-5.6-Luna, Hindsight was the cheapest external provider ($84.65 against Mem0's $96.21) but the slowest in median time (55.31 s). Its Hermes plugin returns more context per turn than the built-in files, and each write calls an LLM.
+
+### What is the best memory provider for Hermes Agent?
+
+It depends on the job. Mem0 if you want hands-off extraction (its Hermes docs say it handles extraction automatically) and the top DolphinBench score (70.67% with GPT-5.6-Luna). Hindsight if you want graph-style recall over entities and relationships, an MIT-licensed server you can run yourself, and beat the built-in files on accuracy (sources: Hermes memory provider docs, DolphinBench Table 2). Honcho for context that carries across sessions and several agents. OpenViking for a self-hosted knowledge store you browse like folders (AGPL-3.0). Holographic if nothing may leave the machine. Supermemory if you want hosted recall with user profiles, but it scored lowest on DolphinBench (59.17%) and cost most ($345.64). The built-in MEMORY.md and USER.md files need no provider at all.
+
+### What is Honcho memory in Hermes Agent?
+
+Honcho is one of the seven external providers. The Hermes docs (read 7 December 2026) say it is for multi-agent systems with cross-session context and user-agent alignment. Install it with hermes plugins install honcho, then use an API key or a self-hosted instance. On DolphinBench with GPT-5.6-Luna it scored 68.50%, third of the external providers, at $142.85 total, second most expensive after Supermemory. With MiniMax M3 it scored 47.33%, close to Mem0's 47.83%.
 
 ### Does Hermes have memory without installing a provider?
 

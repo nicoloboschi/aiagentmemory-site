@@ -158,7 +158,7 @@ FAQ, for quick reference:
 - **Does it work with Hindsight?** Yes, through the Hindsight plugin. It needs a Hindsight cloud account or your own server.
 - **What is the latest Hermes Agent version?** v0.23.6, released 2 December 2026.
 
-**See also:** [Hermes memory provider statistics](/articles/hermes-memory-provider-statistics/) for which external memory providers people use with Hermes Agent.
+**See also:** [hermes memory providers](/articles/hermes-memory-provider-statistics/) for which external memory providers people use with Hermes Agent, with stars, downloads and DolphinBench results.
 
 
 ## FAQ
