@@ -1,13 +1,13 @@
-# Open-Source Personal AI Agent Statistics (November 2026)
+# Open-Source Personal AI Agent Statistics (December 2026)
 
-> GitHub stars, forks, licenses and monthly npm and PyPI downloads for 9 open-source personal AI agents, including OpenClaw and Hermes Agent. Collected 2026-11-23.
+> GitHub stars, forks, licenses and monthly npm and PyPI downloads for 9 open-source personal AI agents, including OpenClaw and Hermes Agent. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/personal-ai-agent-statistics/ · Updated 2026-11-23 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/personal-ai-agent-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-Of 9 open-source personal AI agents we checked, OpenClaw has the most GitHub stars: 395,114 on 2026-11-23. Hermes Agent is second with 265,661. OpenClaw also has the most npm downloads of the packages we checked, at 12,584,254 in the last month. Stars show interest, not how well an agent works. Downloads count installs, not active users.
+Of 9 open-source personal AI agents we checked, OpenClaw has the most GitHub stars: 395,762 on 2026-12-07. Hermes Agent is second with 268,881. OpenClaw also has the most npm downloads of the packages we checked, at 13,755,301 in the last month. Stars show interest, not how well an agent works. Downloads count installs, not active users.
 
-These numbers were pulled by aiagentmemory.org on 2026-11-23 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. Memory details for the two biggest agents are on the [OpenClaw guide](/articles/openclaw-guide/) and the [Hermes Agent install guide](/articles/hermes-agent/).
+These numbers were pulled by aiagentmemory.org on 2026-12-07 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. Memory details for the two biggest agents are on the [OpenClaw guide](/articles/openclaw-guide/) and the [Hermes Agent install guide](/articles/hermes-agent/).
 
 ## What is a personal AI agent?
 
@@ -15,19 +15,19 @@ A personal AI agent is a program that runs on your own machine or server, all th
 
 ## Personal agent GitHub statistics
 
-Collected 2026-11-23 23:43 UTC. Sorted by stars. "Last push" is the last commit date on the default branch. OpenManus was last pushed on 2026-11-02. "NOASSERTION" means GitHub could not read a standard license from the repository. Check its LICENSE file before you reuse the code.
+Collected 2026-12-07 23:43 UTC. Sorted by stars. "Last push" is the last commit date on the default branch. OpenManus was last pushed on 2026-11-02. "NOASSERTION" means GitHub could not read a standard license from the repository. Check its LICENSE file before you reuse the code.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | OpenClaw | openclaw/openclaw | 395,114 | 82,970 | 2025-11-24 | 2026-11-23 | MIT | - | 12,584,254 |
-| 2 | Hermes Agent | NousResearch/hermes-agent | 265,661 | 60,128 | 2025-07-22 | 2026-11-23 | MIT | - | - |
-| 3 | AutoGPT | Significant-Gravitas/AutoGPT | 188,156 | 45,822 | 2023-03-16 | 2026-11-23 | NOASSERTION | - | - |
-| 4 | OpenManus | FoundationAgents/OpenManus | 59,023 | 10,229 | 2025-03-06 | 2026-11-02 | MIT | - | - |
-| 5 | nanobot | HKUDS/nanobot | 50,289 | 8,760 | 2026-02-01 | 2026-11-23 | MIT | 86,453 | - |
-| 6 | Khoj | khoj-ai/khoj | 38,220 | 2,563 | 2021-08-16 | 2026-08-02 | AGPL-3.0 | 5,344 | - |
-| 7 | ZeroClaw | zeroclaw-labs/zeroclaw | 33,589 | 5,048 | 2026-02-13 | 2026-11-23 | Apache-2.0 | - | - |
-| 8 | PicoClaw | sipeed/picoclaw | 30,153 | 4,400 | 2026-02-04 | 2026-11-20 | MIT | - | - |
-| 9 | Agent Zero | agent0ai/agent-zero | 19,963 | 3,901 | 2024-06-10 | 2026-11-23 | NOASSERTION | - | - |
+| 1 | OpenClaw | openclaw/openclaw | 395,762 | 83,105 | 2025-11-24 | 2026-12-07 | MIT | - | 13,755,301 |
+| 2 | Hermes Agent | NousResearch/hermes-agent | 268,881 | 61,313 | 2025-07-22 | 2026-12-07 | MIT | - | - |
+| 3 | AutoGPT | Significant-Gravitas/AutoGPT | 188,328 | 45,818 | 2023-03-16 | 2026-12-07 | NOASSERTION | - | - |
+| 4 | OpenManus | FoundationAgents/OpenManus | 59,090 | 10,242 | 2025-03-06 | 2026-11-02 | MIT | - | - |
+| 5 | nanobot | HKUDS/nanobot | 50,603 | 8,810 | 2026-02-01 | 2026-12-07 | MIT | 68,280 | - |
+| 6 | Khoj | khoj-ai/khoj | 38,377 | 2,583 | 2021-08-16 | 2026-08-02 | AGPL-3.0 | 6,198 | - |
+| 7 | ZeroClaw | zeroclaw-labs/zeroclaw | 33,700 | 5,073 | 2026-02-13 | 2026-12-07 | Apache-2.0 | - | - |
+| 8 | PicoClaw | sipeed/picoclaw | 30,192 | 4,394 | 2026-02-04 | 2026-11-26 | MIT | - | - |
+| 9 | Agent Zero | agent0ai/agent-zero | 20,076 | 3,915 | 2024-06-10 | 2026-12-06 | NOASSERTION | - | - |
 
 A dash means we did not find an official package on that registry for the project.
 
@@ -35,8 +35,8 @@ A dash means we did not find an official package on that registry for the projec
 
 Downloads are for the last month before collection, from pypistats.org and api.npmjs.org.
 
-- **npm:** OpenClaw is the only personal agent in the table with a large npm count (12,584,254). Hermes Agent has no official npm package we could find.
-- **PyPI:** nanobot (`nanobot-ai`, 86,453) is the only one with an official PyPI package in the table, followed by Khoj (`khoj`, 5,344).
+- **npm:** OpenClaw is the only personal agent in the table with a large npm count (13,755,301). Hermes Agent has no official npm package we could find.
+- **PyPI:** nanobot (`nanobot-ai`, 68,280) is the only one with an official PyPI package in the table, followed by Khoj (`khoj`, 6,198).
 - **Name clashes:** PyPI has packages named `autogpt`, `openmanus` and `openclaw`, and npm has `hermes-agent` and `agent-zero`. They are not the projects in the table: some are unrelated tools, and the npm `hermes-agent` is an unofficial bridge. We left them out. Search by the repository, not the name.
 
 Downloads can rise from CI runs, not only from people using the agent. Treat a gap of a few percent as noise.
@@ -59,9 +59,9 @@ Limits to know:
 
 ## Frequently asked questions
 
-**Which open-source personal AI agent has the most GitHub stars?** OpenClaw, with 395,114 on 2026-11-23. Hermes Agent had 265,661 and AutoGPT had 188,156.
+**Which open-source personal AI agent has the most GitHub stars?** OpenClaw, with 395,762 on 2026-12-07. Hermes Agent had 268,881 and AutoGPT had 188,328.
 
-**How many npm downloads does OpenClaw get?** The official `openclaw` package had 12,584,254 downloads in the last month before collection. Downloads count installs, not active users.
+**How many npm downloads does OpenClaw get?** The official `openclaw` package had 13,755,301 downloads in the last month before collection. Downloads count installs, not active users.
 
 **Does Hermes Agent have an npm package?** No official one that we found. Its README installs it with a curl script.
 
@@ -69,7 +69,7 @@ Limits to know:
 
 ## Methodology
 
-**When.** Collected on 2026-11-23 at 23:43 UTC by aiagentmemory.org. The table is the output of `repo_stats.py`, a script in the site's repository that calls the APIs below and prints a Markdown table. No number was typed by hand.
+**When.** Collected on 2026-12-07 at 10:34 UTC by aiagentmemory.org. The table is the output of `repo_stats.py`, a script in the site's repository that calls the APIs below and prints a Markdown table. No number was typed by hand.
 
 **Which APIs.**
 
@@ -93,11 +93,11 @@ Limits to know:
 
 ### Which open-source personal AI agent has the most GitHub stars?
 
-On 2026-11-23, OpenClaw had the most GitHub stars of the 9 personal agents we checked (395,114), followed by Hermes Agent (265,661) and AutoGPT (188,156). Counts come from the GitHub REST API, collected by aiagentmemory.org.
+On 2026-12-07, OpenClaw had the most GitHub stars of the 9 personal agents we checked (395,762), followed by Hermes Agent (268,881) and AutoGPT (188,328). Counts come from the GitHub REST API, collected by aiagentmemory.org.
 
 ### How many npm downloads does OpenClaw get?
 
-The official openclaw package on npm had 12,584,254 downloads in the last month before 2026-11-23. Download counts include CI and automated installs, so they measure installs, not active users.
+The official openclaw package on npm had 13,755,301 downloads in the last month, as of 2026-12-07. Download counts include CI and automated installs, so they measure installs, not active users.
 
 ### Does Hermes Agent have an npm package?
 

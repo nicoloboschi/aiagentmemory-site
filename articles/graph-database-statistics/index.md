@@ -1,28 +1,28 @@
-# Graph Database Statistics (November 2026)
+# Graph Database Statistics (December 2026)
 
-> Graph database statistics for 8 projects: Neo4j, FalkorDB, ArangoDB, Kuzu and more. GitHub stars, licenses and last-month client downloads. Collected 2026-11-22.
+> Graph database statistics for 8 projects: Neo4j, FalkorDB, ArangoDB, Kuzu and more. GitHub stars, licenses and last-month client downloads. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/graph-database-statistics/ · Updated 2026-11-22 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/graph-database-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-On 2026-11-22, SurrealDB had the most GitHub stars of the 8 graph database projects we checked (33,348). Neo4j's client libraries had the most downloads: 14,937,952 on PyPI and 5,604,379 on npm last month. These graph database statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-11-22 at 15:50 UTC. We did not run any database ourselves.
+On 2026-12-07, SurrealDB had the most GitHub stars of the 8 graph database projects we checked (33,409). Neo4j's client libraries had the most downloads: 14,991,027 on PyPI and 5,513,096 on npm last month. These graph database statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 15:50 UTC. We did not run any database ourselves.
 
 Graph databases store the entities and links that knowledge-graph memory builds. For how that memory works, see [knowledge graphs for AI agent memory](/articles/ai-memory-knowledge-graph/). For the same kind of numbers on other tools, see [agent memory statistics](/articles/agent-memory-statistics/) and [local LLM statistics](/articles/local-llm-statistics/).
 
 ## Graph database GitHub statistics
 
-**Table 1. GitHub statistics for 8 graph database projects, collected 2026-11-22 from the GitHub REST API.** Sorted by stars. The PyPI and npm columns are last-month downloads for the client library each project publishes; see the notes below the table.
+**Table 1. GitHub statistics for 8 graph database projects, collected 2026-12-07 from the GitHub REST API.** Sorted by stars. The PyPI and npm columns are last-month downloads for the client library each project publishes; see the notes below the table.
 
-| # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI client/month | npm client/month |
+| # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | SurrealDB | surrealdb/surrealdb | 33,348 | 1,410 | 2021-12-09 | 2026-11-17 | NOASSERTION | 146,494 | 253,353 |
-| 2 | Neo4j | neo4j/neo4j | 17,478 | 2,748 | 2012-11-12 | 2026-11-06 | GPL-3.0 | 14,937,952 | 5,604,379 |
-| 3 | ArangoDB | arangodb/arangodb | 14,302 | 915 | 2011-10-26 | 2026-11-21 | NOASSERTION | 2,442,814 | 194,649 |
-| 4 | NebulaGraph | vesoft-inc/nebula | 12,474 | 1,341 | 2018-08-28 | 2026-09-08 | Apache-2.0 | 76,286 | - |
-| 5 | FalkorDB | FalkorDB/FalkorDB | 10,502 | 608 | 2023-07-20 | 2026-11-22 | NOASSERTION | 1,160,646 | 406,840 |
-| 6 | Apache AGE | apache/age | 4,955 | 549 | 2020-07-01 | 2026-11-04 | Apache-2.0 | - | - |
-| 7 | Memgraph | memgraph/memgraph | 4,668 | 301 | 2020-09-21 | 2026-11-22 | NOASSERTION | - | - |
-| 8 | Kuzu | kuzudb/kuzu | 4,019 | 531 | 2020-09-26 | 2025-10-10 | MIT | 444,123 | 20,173 |
+| 1 | SurrealDB | surrealdb/surrealdb | 33,409 | 1,423 | 2021-12-09 | 2026-12-06 | NOASSERTION | 153,880 | 271,680 |
+| 2 | Neo4j | neo4j/neo4j | 17,537 | 2,758 | 2012-11-12 | 2026-11-23 | GPL-3.0 | 14,991,027 | 5,513,096 |
+| 3 | ArangoDB | arangodb/arangodb | 14,308 | 914 | 2011-10-26 | 2026-12-07 | NOASSERTION | 2,521,319 | 185,099 |
+| 4 | NebulaGraph | vesoft-inc/nebula | 12,494 | 1,342 | 2018-08-28 | 2026-09-08 | Apache-2.0 | 71,451 | - |
+| 5 | FalkorDB | FalkorDB/FalkorDB | 10,581 | 609 | 2023-07-20 | 2026-12-07 | NOASSERTION | 1,226,611 | 317,350 |
+| 6 | Apache AGE | apache/age | 4,965 | 549 | 2020-07-01 | 2026-11-23 | Apache-2.0 | - | - |
+| 7 | Memgraph | memgraph/memgraph | 4,693 | 301 | 2020-09-21 | 2026-12-07 | NOASSERTION | - | - |
+| 8 | Kuzu | kuzudb/kuzu | 4,022 | 529 | 2020-09-26 | 2025-10-10 | MIT | 516,451 | 21,270 |
 
 "NOASSERTION" means GitHub did not match the repository's license file to a standard license, so read the file before you rely on it. This applies to SurrealDB, ArangoDB, FalkorDB and Memgraph. "-" means our list has no client package for that project, so there is no download count. Apache AGE and Memgraph have no package in our list.
 
@@ -30,10 +30,10 @@ Graph databases store the entities and links that knowledge-graph memory builds.
 
 ## What the numbers show
 
-- **SurrealDB has the most stars, but it is not only a graph database.** It is a multi-model database. Neo4j is second, with 17,478 stars.
-- **Neo4j leads on downloads by a wide margin.** Its `neo4j` PyPI package had 14,937,952 downloads last month, about six times the next package on the list, ArangoDB's `python-arango` (2,442,814). Its npm package `neo4j-driver` had 5,604,379.
-- **Client downloads do not measure database use.** ArangoDB's `python-arango` (2,442,814) is ahead of FalkorDB's `falkordb` (1,160,646) on PyPI, but a Python client install does not say which database a team runs.
-- **Kuzu is the one to check first.** It has 4,019 stars and an MIT license, but it is archived. Check its status before you choose it for new work.
+- **SurrealDB has the most stars, but it is not only a graph database.** It is a multi-model database. Neo4j is second, with 17,537 stars.
+- **Neo4j leads on downloads by a wide margin.** Its `neo4j` PyPI package had 14,991,027 downloads last month, about six times the next package on the list, ArangoDB's `python-arango` (2,521,319). Its npm package `neo4j-driver` had 5,513,096.
+- **Client downloads do not measure database use.** ArangoDB's `python-arango` (2,521,319) is ahead of FalkorDB's `falkordb` (1,226,611) on PyPI, but a Python client install does not say which database a team runs.
+- **Kuzu is the one to check first.** It has 4,022 stars and an MIT license, but it is archived. Check its status before you choose it for new work.
 
 Download counts include CI runs, container builds and packages installed as dependencies, so they are not user counts. Monthly counts also swing from one month to the next. Read a change of a few tens of percent as a signal, not a trend.
 
@@ -48,7 +48,7 @@ Hindsight is not a graph database. It is an open-source memory server (MIT licen
 
 ## Methodology
 
-**When.** All numbers were collected on 2026-11-22, starting at 15:50 UTC, by aiagentmemory.org with the same script used for [agent memory statistics](/articles/agent-memory-statistics/).
+**When.** All numbers were collected on 2026-12-07, starting at 10:34 UTC, by aiagentmemory.org with the same script used for [agent memory statistics](/articles/agent-memory-statistics/).
 
 **Which APIs.**
 
@@ -74,11 +74,11 @@ Hindsight is not a graph database. It is an open-source memory server (MIT licen
 
 ### Which graph database has the most GitHub stars?
 
-On 2026-11-22, SurrealDB had the most GitHub stars of the 8 graph database projects we checked (33,348), followed by Neo4j (17,478) and ArangoDB (14,302). SurrealDB is a multi-model database, not only a graph database. Counts come from the GitHub REST API, collected by aiagentmemory.org.
+On 2026-12-07, SurrealDB had the most GitHub stars of the 8 graph database projects we checked (33,409), followed by Neo4j (17,537) and ArangoDB (14,308). SurrealDB is a multi-model database, not only a graph database. Counts come from the GitHub REST API, collected by aiagentmemory.org.
 
 ### Which graph database client is downloaded the most?
 
-Neo4j's Python driver, the `neo4j` package on PyPI, had 14,937,952 downloads in the last month on 2026-11-22, the most of the packages we checked. Its npm package `neo4j-driver` had 5,604,379. These are client libraries, and download counts include CI runs and dependencies, so they are not user counts.
+Neo4j's Python driver, the `neo4j` package on PyPI, had 14,991,027 downloads in the last month on 2026-12-07, the most of the packages we checked. Its npm package `neo4j-driver` had 5,513,096. These are client libraries, and download counts include CI runs and dependencies, so they are not user counts.
 
 ### Does Hindsight need a graph database?
 

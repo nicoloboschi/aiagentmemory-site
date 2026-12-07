@@ -1,27 +1,27 @@
 # Memory Benchmark Statistics (December 2026)
 
-> GitHub stars, forks, last push and license for eight agent memory benchmarks (LongMemEval, LoCoMo, BEAM, MemoryAgentBench, PersonaMem, MemBench, LifeBench, DolphinBench), with Hindsight's own reported scores and Mem0's. Collected 2026-12-01.
+> GitHub stars, forks, last push and license for eight agent memory benchmarks (LongMemEval, LoCoMo, BEAM, MemoryAgentBench, PersonaMem, MemBench, LifeBench, DolphinBench), with Hindsight's own reported scores and Mem0's. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/memory-benchmark-statistics/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-benchmark-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-On 2026-12-01 we counted the GitHub stars and activity of eight agent memory benchmarks. LoCoMo had the most stars (1,299) and MemoryAgentBench had the latest push among the repositories created before 2026. Stars show interest, not quality. The scores that matter come from each benchmark's own paper, and vendors run them under their own settings.
+On 2026-12-07 we counted the GitHub stars and activity of eight agent memory benchmarks. LoCoMo had the most stars (1,306) and MemoryAgentBench had the latest push among the repositories created before 2026. Stars show interest, not quality. The scores that matter come from each benchmark's own paper, and vendors run them under their own settings.
 
-These numbers were pulled by aiagentmemory.org on 2026-12-01 from the GitHub REST API. The table is the script's output, pasted without edits. The exact calls are in [Methodology](#methodology). For who scored what, read the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
+These numbers were pulled by aiagentmemory.org on 2026-12-07 from the GitHub REST API. The table is the script's output, pasted without edits. The exact calls are in [Methodology](#methodology). For who scored what, read the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
 
 ## Benchmark activity table
 
-Collected 2026-12-01 17:12 UTC from the GitHub REST API. Benchmarks have no package, so the download columns are empty on purpose.
+Collected 2026-12-07 10:32 UTC from the GitHub REST API. Benchmarks have no package, so the download columns are empty on purpose.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | LoCoMo | snap-research/locomo | 1,299 | 122 | 2024-02-23 | 2024-08-13 | NOASSERTION | - | - |
-| 2 | LongMemEval | xiaowu0162/LongMemEval | 1,252 | 96 | 2024-10-10 | 2026-05-11 | MIT | - | - |
-| 3 | MemoryAgentBench | HUST-AI-HYZ/MemoryAgentBench | 491 | 63 | 2025-06-28 | 2026-09-25 | MIT | - | - |
+| 1 | LoCoMo | snap-research/locomo | 1,306 | 122 | 2024-02-23 | 2024-08-13 | NOASSERTION | - | - |
+| 2 | LongMemEval | xiaowu0162/LongMemEval | 1,263 | 96 | 2024-10-10 | 2026-05-11 | MIT | - | - |
+| 3 | MemoryAgentBench | HUST-AI-HYZ/MemoryAgentBench | 495 | 64 | 2025-06-28 | 2026-09-25 | MIT | - | - |
 | 4 | PersonaMem (Know Me, Respond to Me) | bowen-upenn/PersonaMem | 211 | 10 | 2024-08-29 | 2026-09-06 | MIT | - | - |
-| 5 | BEAM | mohammadtavakoli78/BEAM | 179 | 18 | 2025-10-28 | 2026-08-31 | MIT | - | - |
+| 5 | BEAM | mohammadtavakoli78/BEAM | 181 | 18 | 2025-10-28 | 2026-08-31 | MIT | - | - |
 | 6 | MemBench | import-myself/Membench | 62 | 4 | 2024-10-20 | 2025-11-27 | none | - | - |
-| 7 | DolphinBench | mem0ai/dolphinbench | 55 | 11 | 2026-09-22 | 2026-09-23 | Apache-2.0 | - | - |
+| 7 | DolphinBench | mem0ai/dolphinbench | 59 | 13 | 2026-09-22 | 2026-09-23 | Apache-2.0 | - | - |
 | 8 | LifeBench | 1754955896/LifeBench | 23 | 1 | 2025-10-11 | 2026-10-26 | Apache-2.0 | - | - |
 
 NOASSERTION means GitHub found no license it could name. "none" means the repository has no license file. Check the repository before you reuse the data.
@@ -43,7 +43,7 @@ Only numbers from the sources below. Hindsight's are from its own site. Mem0's a
 
 | Benchmark | Hindsight (own site) | Mem0 (Mem0's comparison page) | Other |
 |---|---|---|---|
-| LongMemEval S | 94.6 | 94.4 | Supermemory 85.2 (Mem0's page and Supermemory's report) |
+| LongMemEval S | 94.6 | 94.4 | Supermemory 85.2 (Supermemory's own report, Gemini 3 Pro answers) |
 | LoCoMo | 92 | 92.5 | |
 | BEAM 1M | 73.9 | 64.1 | Past.dev's own run: 90.65 |
 | BEAM 10M | 64.1 | 48.6 | Cognee's README: 0.67 (0-1 scale, its own settings) |
@@ -79,11 +79,11 @@ Its limits: by default it returns more context per retrieval than Mem0 does (low
 
 ### Which agent memory benchmark is the most starred on GitHub?
 
-On 2026-12-01, LoCoMo had the most stars of the eight repositories on this page: 1,299. LongMemEval had 1,252. The gap is small, and stars show attention, not how good a benchmark is.
+On 2026-12-07, LoCoMo had the most stars of the eight repositories on this page: 1,306. LongMemEval had 1,263. The gap is small, and stars show attention, not how good a benchmark is.
 
 ### Which memory benchmark has the most recent activity?
 
-MemoryAgentBench had the latest push among the repositories created before 2026, on 2026-09-25 (491 stars). DolphinBench, from Mem0's team, was created in September 2026 and was last pushed on 2026-09-23.
+MemoryAgentBench had the latest push among the repositories created before 2026, on 2026-09-25 (495 stars). DolphinBench, from Mem0's team, was created in September 2026 and was last pushed on 2026-09-23.
 
 ### Is Hindsight the best on these benchmarks?
 

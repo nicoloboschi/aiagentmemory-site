@@ -4,21 +4,21 @@
 
 Each article answers one question about memory for AI agents and LLMs. Start with the guides, then follow the topic you need.
 
-## Data pages (updated 2026-11-27)
+## Data pages (updated 2026-12-07)
 
 Numbers we collected on a stated date, with the source for each:
 
-- [AI Agent Memory Statistics (November 2026)](/articles/agent-memory-statistics/)
+- [AI Agent Memory Statistics (December 2026)](/articles/agent-memory-statistics/)
 - [Memory Library Statistics (December 2026)](/articles/memory-library-statistics/)
-- [Coding Agent Memory Statistics (November 2026)](/articles/coding-agent-memory-statistics/)
-- [AI Coding Agent Statistics (November 2026)](/articles/ai-coding-agent-statistics/)
-- [MCP Server Statistics (November 2026)](/articles/mcp-server-statistics/)
-- [Vector Database Statistics (November 2026)](/articles/vector-database-statistics/)
-- [AI Agent Framework Statistics (November 2026)](/articles/ai-agent-framework-statistics/)
-- [Local LLM Statistics (November 2026)](/articles/local-llm-statistics/)
-- [Graph Database Statistics (November 2026)](/articles/graph-database-statistics/)
-- [Open-Source Personal AI Agent Statistics (November 2026)](/articles/personal-ai-agent-statistics/)
-- [AI Agent Workflow Builder Statistics (November 2026)](/articles/agent-workflow-builder-statistics/)
+- [Coding Agent Memory Statistics (December 2026)](/articles/coding-agent-memory-statistics/)
+- [AI Coding Agent Statistics (December 2026)](/articles/ai-coding-agent-statistics/)
+- [MCP Server Statistics (December 2026)](/articles/mcp-server-statistics/)
+- [Vector Database Statistics (December 2026)](/articles/vector-database-statistics/)
+- [AI Agent Framework Statistics (December 2026)](/articles/ai-agent-framework-statistics/)
+- [Local LLM Statistics (December 2026)](/articles/local-llm-statistics/)
+- [Graph Database Statistics (December 2026)](/articles/graph-database-statistics/)
+- [Open-Source Personal AI Agent Statistics (December 2026)](/articles/personal-ai-agent-statistics/)
+- [AI Agent Workflow Builder Statistics (December 2026)](/articles/agent-workflow-builder-statistics/)
 - [Agent Memory Leaderboard: Benchmarks and Scores](/articles/agent-memory-leaderboard/)
 
 Hindsight v1.3.0 (24 November 2026) added [knowledge banks](/articles/hindsight-knowledge-banks/) for documents, next to its memory banks.
@@ -53,7 +53,7 @@ All benchmark numbers on this site are vendor-reported, and each page says who r
 - [AI Agent Long-Term Memory: Design for Conversational AI](https://aiagentmemory.org/articles/ai-agent-long-term-memory/): AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 5 Dec 2026.
 - [AI Agent Memory Statistics (December 2026)](https://aiagentmemory.org/articles/agent-memory-statistics/): AI agent memory statistics for 23 projects: GitHub stars (pulled 7 Dec 2026), PyPI and npm downloads (17 Nov 2026), and benchmark scores with who ran each one.
 - [AI Agent Planning Memory: Keeping and Reusing Plans](https://aiagentmemory.org/articles/ai-agent-planning-memory/): How AI agents remember plans: to-do lists in working memory, plans stored as episodes, and plan reuse through workflow memory and plan caching, with code.
-- [AI Agent Workflow Builder Statistics (November 2026)](https://aiagentmemory.org/articles/agent-workflow-builder-statistics/): GitHub stars, forks, creation dates and last-month PyPI and npm downloads for 8 visual AI agent workflow builders: n8n, Langflow, Dify, Flowise, Sim, Activepieces, Windmill and Botpress. Collected 2026-11-27.
+- [AI Agent Workflow Builder Statistics (December 2026)](https://aiagentmemory.org/articles/agent-workflow-builder-statistics/): GitHub stars, forks, creation dates and last-month PyPI and npm downloads for 8 visual AI agent workflow builders: n8n, Langflow, Dify, Flowise, Sim, Activepieces, Windmill and Botpress. Collected 2026-12-07.
 - [AI Chat App Memory Statistics (November 2026)](https://aiagentmemory.org/articles/ai-chat-app-memory-statistics/): GitHub stars, forks, license and last push for eight open-source AI chat apps (Open WebUI, LibreChat, LobeChat, AnythingLLM, Jan and more), with whether each has built-in memory, collected 28 Nov 2026.
 - [AI Coding Agent Memory: CLAUDE.md, AGENTS.md and More](https://aiagentmemory.org/articles/ai-coding-agent-memory/): How AI coding agents remember projects: Claude Code CLAUDE.md and auto memory, Codex AGENTS.md and memories, Cursor rules, Copilot Memory, and external memory tools.
 - [AI Coding Agent Pricing: Claude Code, Codex, GitHub Copilot Plans and Prices (November 2026)](https://aiagentmemory.org/articles/ai-coding-agent-pricing/): Plan prices and usage limits for Claude Code, OpenAI Codex and GitHub Copilot, read from each vendor's pricing page on 2026-11-25. Cursor and Windsurf are left out because their pages did not give a clean price list.
@@ -119,7 +119,7 @@ All benchmark numbers on this site are vendor-reported, and each page says who r
 - [Factory Droid Memory: AGENTS.md, Compaction and Hindsight](https://aiagentmemory.org/articles/factory-droid-memory/): How Factory's Droid carries project context: the AGENTS.md and context folders it reads, what its docs say about memory across sessions (none found), and adding Hindsight memory with one install command.
 - [Gemini CLI Memory: GEMINI.md, /memory and the Memory Tool (2026)](https://aiagentmemory.org/articles/gemini-cli-memory/): How Gemini CLI remembers: GEMINI.md files at three levels, the /memory command, and the memory tool that writes Markdown. Where a memory server such as Hindsight fits. Gemini CLI docs read 2026-11-29.
 - [GitHub Copilot Memory: What It Stores and Where](https://aiagentmemory.org/articles/github-copilot-memory/): How GitHub Copilot Memory works after its October 2026 GA: repository facts, user preferences, voting and the 90-day expiry, the ten surfaces, including VS Code and Copilot Chat, Copilot dreaming, bulk import, and how to manage or replace it.
-- [Graph Database Statistics (November 2026)](https://aiagentmemory.org/articles/graph-database-statistics/): Graph database statistics for 8 projects: Neo4j, FalkorDB, ArangoDB, Kuzu and more. GitHub stars, licenses and last-month client downloads. Collected 2026-11-22.
+- [Graph Database Statistics (December 2026)](https://aiagentmemory.org/articles/graph-database-statistics/): Graph database statistics for 8 projects: Neo4j, FalkorDB, ArangoDB, Kuzu and more. GitHub stars, licenses and last-month client downloads. Collected 2026-12-07.
 - [Graphify: Codebase Knowledge Graph Memory for Agents](https://aiagentmemory.org/articles/graphify-memory/): What Graphify does for Claude Code, Codex and Cursor: a local tree-sitter knowledge graph of your repo, its memory benchmarks, limits, and when to add Hindsight.
 - [Graphiti vs Hindsight: Agent Memory Compared (November 2026)](https://aiagentmemory.org/articles/graphiti-vs-hindsight/): Graphiti vs Hindsight compared (Nov 2026): Apache 2.0 framework vs MIT memory server, the graph database and LLM you must supply, the reference MCP server limits, benchmarks with who ran them, and which one fits your agent.
 - [Grok Bot Memory: How xAI's Bots Remember, and Plugins](https://aiagentmemory.org/articles/grok-bot-memory/): How Grok Bot memory works: what each Bot remembers, what all Bots share, what xAI hasn't documented, and the Hindsight, Supermemory and claude-mem plugins.
@@ -176,7 +176,7 @@ All benchmark numbers on this site are vendor-reported, and each page says who r
 - [LLM Memory Evaluation: Benchmarks for Agent Memory](https://aiagentmemory.org/articles/llm-memory-evaluation/): How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
 - [LLM Memory Survey Papers: The 6 Worth Reading (2026)](https://aiagentmemory.org/articles/llm-memory-survey/): A guide to the main LLM and agent memory survey papers on arXiv, 2024 to 2026: what each covers, the taxonomy it proposes, and which one to read first.
 - [LLM Parametric Memory: What Model Weights Remember](https://aiagentmemory.org/articles/llm-parametric-memory/): What parametric memory is in LLMs: how facts live in model weights, how much a model holds, how to update it (fine-tuning, ROME, MEMIT, Memory Tuning).
-- [Local LLM Statistics (November 2026)](https://aiagentmemory.org/articles/local-llm-statistics/): Local LLM runner statistics for 10 projects: Ollama, llama.cpp, vLLM, LM Studio and others. GitHub stars, forks, licenses and last-month PyPI and npm downloads. Collected 2026-11-22.
+- [Local LLM Statistics (December 2026)](https://aiagentmemory.org/articles/local-llm-statistics/): Local LLM runner statistics for 10 projects: Ollama, llama.cpp, vLLM, LM Studio and others. GitHub stars, forks, licenses and last-month PyPI and npm downloads. Collected 2026-12-07.
 - [MCP Server Config File Locations: Claude Code, Claude Desktop, Codex, Cursor, VS Code, Hermes, OpenClaw (2026)](https://aiagentmemory.org/articles/mcp-config-file-locations/): Where seven AI clients keep their MCP server list, the file path per OS and the top-level key, with a minimal example. Each row is from that client's own docs, read 2026-11-25.
 - [MCP Server Statistics (December 2026)](https://aiagentmemory.org/articles/mcp-server-statistics/): GitHub stars, forks and monthly npm and PyPI downloads for 9 MCP servers and SDKs, plus 4 memory projects that ship an MCP server (mem0, Hindsight, Graphiti, Basic Memory). Collected 2026-12-01.
 - [Mem0 Alternatives: 7 Agent Memory Tools Compared](https://aiagentmemory.org/articles/mem0-alternatives-compared/): Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Dec 2026).
@@ -189,7 +189,7 @@ All benchmark numbers on this site are vendor-reported, and each page says who r
 - [Mem0 vs MemPalace: Extracted Facts vs Verbatim Recall](https://aiagentmemory.org/articles/mem0-vs-mempalace/): Mem0 vs MemPalace compared (Oct 2026): extracted facts vs verbatim local storage, LLM and API needs, coding agent hooks, benchmarks, and which one to choose.
 - [Mem0 vs Supermemory: Agent Memory APIs Compared](https://aiagentmemory.org/articles/mem0-vs-supermemory/): Mem0 vs Supermemory compared (Oct 2026): memory model, RAG and connectors, open source vs hosted, self-hosting, benchmarks, pricing, and which one fits your app.
 - [Mem0: Building Production-Ready AI Agents, Scalable Memory](https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/): Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
-- [Memory Benchmark Statistics (December 2026)](https://aiagentmemory.org/articles/memory-benchmark-statistics/): GitHub stars, forks, last push and license for eight agent memory benchmarks (LongMemEval, LoCoMo, BEAM, MemoryAgentBench, PersonaMem, MemBench, LifeBench, DolphinBench), with Hindsight's own reported scores and Mem0's. Collected 2026-12-01.
+- [Memory Benchmark Statistics (December 2026)](https://aiagentmemory.org/articles/memory-benchmark-statistics/): GitHub stars, forks, last push and license for eight agent memory benchmarks (LongMemEval, LoCoMo, BEAM, MemoryAgentBench, PersonaMem, MemBench, LifeBench, DolphinBench), with Hindsight's own reported scores and Mem0's. Collected 2026-12-07.
 - [Memory Consolidation in AI Agents: Methods Compared (2026)](https://aiagentmemory.org/articles/memory-consolidation-ai-agents/): Memory consolidation merges duplicate agent memories and fixes conflicts. Compares self-reflection, sleep-time and invalidation patterns, with dated numbers from each paper or vendor.
 - [Memory Library Statistics (December 2026)](https://aiagentmemory.org/articles/memory-library-statistics/): Memory library statistics for 9 agent memory projects: Mem0, Hindsight, Graphiti, Cognee, Supermemory, Letta, Honcho, Zep and LangMem. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-07.
 - [MemoryOS: The Memory OS of AI Agent Paper Explained](https://aiagentmemory.org/articles/memory-os-ai-agent/): MemoryOS (EMNLP 2025) explained: three memory tiers, heat-based updates, LoCoMo results and the GitHub repo, plus how MemGPT/Letta and MemOS use the OS idea.
@@ -202,7 +202,7 @@ All benchmark numbers on this site are vendor-reported, and each page says who r
 - [n8n AI Agent Memory: Which Memory Node to Use](https://aiagentmemory.org/articles/best-memory-for-ai-agent-n8n/): The memory options for the n8n AI Agent node: Simple Memory, session IDs, Postgres, Redis, MongoDB and new Databricks Lakebase chat memory, deprecated Zep, long-term memory, clearing.
 - [Obsidian Memory for AI Agents (2026): Karpathy's LLM Wiki](https://aiagentmemory.org/articles/llm-memory-obsidian/): Yes, Obsidian can be AI agent memory (checked Dec 2026): an agent keeps a Markdown wiki built from your sources, after Karpathy's LLM Wiki gist (April 2026).
 - [Ollama Launch Codex (2026): Local Models Setup and Memory](https://aiagentmemory.org/articles/codex-ollama/): ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama docs read 2026-12-06.
-- [Open-Source Personal AI Agent Statistics (November 2026)](https://aiagentmemory.org/articles/personal-ai-agent-statistics/): GitHub stars, forks, licenses and monthly npm and PyPI downloads for 9 open-source personal AI agents, including OpenClaw and Hermes Agent. Collected 2026-11-23.
+- [Open-Source Personal AI Agent Statistics (December 2026)](https://aiagentmemory.org/articles/personal-ai-agent-statistics/): GitHub stars, forks, licenses and monthly npm and PyPI downloads for 9 open-source personal AI agents, including OpenClaw and Hermes Agent. Collected 2026-12-07.
 - [OpenClaw Built-in Memory vs Hindsight (November 2026): Files or a Memory Server](https://aiagentmemory.org/articles/openclaw-memory-vs-hindsight/): OpenClaw's built-in memory (MEMORY.md, daily notes, memory_search, dreaming) vs the Hindsight OpenClaw plugin. Sources: OpenClaw memory docs and Hindsight plugin docs, both read 2026-11-29. When the built-in files are enough.
 - [OpenClaw Config File: Main Keys and Defaults (2026)](https://aiagentmemory.org/articles/openclaw-config-reference/): The main sections of OpenClaw's openclaw.json, with the documented default and a one-line meaning for the keys people change most. Checked against OpenClaw's configuration docs on 2026-11-26, including the session, cron, hooks, logging, messages and talk keys.
 - [OpenClaw Docker Setup (2026): Run the Gateway in a Container](https://aiagentmemory.org/articles/openclaw-docker/): How to run the OpenClaw Gateway in Docker with the setup script, a pre-built image or the browser image, what to set in .env, and where memory fits. Steps from the OpenClaw Docker docs, read 2026-11-21.

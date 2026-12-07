@@ -1,11 +1,11 @@
-# Local LLM Statistics (November 2026)
+# Local LLM Statistics (December 2026)
 
-> Local LLM runner statistics for 10 projects: Ollama, llama.cpp, vLLM, LM Studio and others. GitHub stars, forks, licenses and last-month PyPI and npm downloads. Collected 2026-11-22.
+> Local LLM runner statistics for 10 projects: Ollama, llama.cpp, vLLM, LM Studio and others. GitHub stars, forks, licenses and last-month PyPI and npm downloads. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/local-llm-statistics/ · Updated 2026-11-22 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/local-llm-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-On 2026-11-22, Ollama had the most GitHub stars of the 10 local LLM projects we checked (187,830) and the most PyPI downloads (12,622,442 for its `ollama` package last month). These local LLM statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-11-22 at 09:21 UTC. We did not run any model ourselves.
+On 2026-12-07, Ollama had the most GitHub stars of the 10 local LLM projects we checked (189,437) and the most PyPI downloads (12,003,135 for its `ollama` package last month). These local LLM statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 10:34 UTC. We did not run any model ourselves.
 
 Local runners do not keep memory. Ollama, LM Studio and llama.cpp process each request on its own. If you want a local model to remember past chats, see [how to give a local LLM memory](/articles/how-to-give-local-llm-memory/), [Claude Code with Ollama](/articles/claude-code-ollama/) and [Codex with Ollama](/articles/codex-ollama/).
 
@@ -13,28 +13,28 @@ For the same kind of numbers on agent memory projects, see [agent memory statist
 
 ## Local LLM GitHub statistics
 
-**Table 1. GitHub statistics for 10 local LLM projects, collected 2026-11-22 from the GitHub REST API.** Sorted by stars. Open WebUI is a chat front end, not a model runner. The PyPI and npm columns are last-month downloads for the package each project publishes; see the notes below the table.
+**Table 1. GitHub statistics for 10 local LLM projects, collected 2026-12-07 from the GitHub REST API.** Sorted by stars. Open WebUI is a chat front end, not a model runner. The PyPI and npm columns are last-month downloads for the package each project publishes; see the notes below the table.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Ollama | ollama/ollama | 187,830 | 19,138 | 2023-06-26 | 2026-11-21 | MIT | 12,622,442 | 5,101,054 |
-| 2 | Open WebUI | open-webui/open-webui | 159,245 | 23,109 | 2023-10-06 | 2026-11-21 | NOASSERTION | 1,090,409 | - |
-| 3 | llama.cpp | ggml-org/llama.cpp | 135,992 | 25,891 | 2023-03-10 | 2026-11-22 | MIT | 585,369 | - |
-| 4 | vLLM | vllm-project/vllm | 97,328 | 25,128 | 2023-02-09 | 2026-11-22 | Apache-2.0 | 2,762,854 | - |
-| 5 | AnythingLLM | Mintplex-Labs/anything-llm | 68,502 | 7,730 | 2023-06-04 | 2026-11-21 | MIT | - | - |
-| 6 | LocalAI | mudler/LocalAI | 50,495 | 4,634 | 2023-03-18 | 2026-11-22 | MIT | - | - |
-| 7 | Jan | janhq/jan | 46,012 | 3,236 | 2023-08-17 | 2026-11-18 | NOASSERTION | - | - |
-| 8 | SGLang | sgl-project/sglang | 38,922 | 10,752 | 2024-01-08 | 2026-11-22 | Apache-2.0 | 678,365 | - |
-| 9 | MLX LM | ml-explore/mlx-lm | 7,729 | 1,213 | 2025-03-11 | 2026-11-21 | MIT | 593,711 | - |
-| 10 | LM Studio CLI | lmstudio-ai/lms | 5,445 | 479 | 2024-04-15 | 2026-11-17 | MIT | 144,148 | 277,913 |
+| 1 | Ollama | ollama/ollama | 189,437 | 19,450 | 2023-06-26 | 2026-12-07 | MIT | 12,003,135 | 5,072,875 |
+| 2 | Open WebUI | open-webui/open-webui | 160,427 | 23,282 | 2023-10-06 | 2026-12-07 | NOASSERTION | 1,312,416 | - |
+| 3 | llama.cpp | ggml-org/llama.cpp | 138,008 | 26,755 | 2023-03-10 | 2026-12-07 | MIT | 624,304 | - |
+| 4 | vLLM | vllm-project/vllm | 98,370 | 25,817 | 2023-02-09 | 2026-12-07 | Apache-2.0 | 2,815,201 | - |
+| 5 | AnythingLLM | Mintplex-Labs/anything-llm | 68,979 | 7,828 | 2023-06-04 | 2026-12-06 | MIT | - | - |
+| 6 | LocalAI | mudler/LocalAI | 50,733 | 4,675 | 2023-03-18 | 2026-12-07 | MIT | - | - |
+| 7 | Jan | janhq/jan | 46,495 | 3,345 | 2023-08-17 | 2026-11-23 | NOASSERTION | - | - |
+| 8 | SGLang | sgl-project/sglang | 39,498 | 11,247 | 2024-01-08 | 2026-12-07 | Apache-2.0 | 511,814 | - |
+| 9 | MLX LM | ml-explore/mlx-lm | 7,871 | 1,264 | 2025-03-11 | 2026-12-04 | MIT | 657,428 | - |
+| 10 | LM Studio CLI | lmstudio-ai/lms | 5,469 | 484 | 2024-04-15 | 2026-12-03 | MIT | 130,094 | 260,254 |
 
 "NOASSERTION" means GitHub did not match the repository's license file to a standard license, so read the file before you rely on it. This applies to Open WebUI and Jan. "-" means the list has no package for that project, or the project does not publish one.
 
 ## What the numbers show
 
-- **Ollama leads on stars and on both package counts.** It has the most stars, and the most npm and PyPI downloads of the runners. It does not have the most forks: llama.cpp (25,891), vLLM (25,128) and Open WebUI (23,109) all have more.
+- **Ollama leads on stars and on both package counts.** It has the most stars, and the most npm and PyPI downloads of the runners. It does not have the most forks: llama.cpp (26,755), vLLM (25,817) and Open WebUI (23,282) all have more.
 - **Two of the top four are not libraries.** Open WebUI is a chat front end that talks to a runner. vLLM is a serving engine. Its PyPI package installs the server itself, so its download count is not comparable with a client library such as the `ollama` package.
-- **llama.cpp's PyPI number is for a different project.** The 585,369 figure is for `llama-cpp-python`, a Python binding made by a separate developer (abetlen), not by the llama.cpp project. Read it as a proxy for Python use of llama.cpp, not as llama.cpp's own downloads.
+- **llama.cpp's PyPI number is for a different project.** The 624,304 figure is for `llama-cpp-python`, a Python binding made by a separate developer (abetlen), not by the llama.cpp project. Read it as a proxy for Python use of llama.cpp, not as llama.cpp's own downloads.
 - **LM Studio's download counts come from SDK packages.** The `lmstudio` Python package and the `@lmstudio/sdk` npm package are the libraries LM Studio publishes; both are maintained by the LM Studio team.
 
 Download counts include CI runs, container builds and packages installed as dependencies, so they are not user counts. Monthly counts also swing from one month to the next. Read a change of a few tens of percent as a signal, not a trend.
@@ -49,7 +49,7 @@ Hindsight is not a local runner. It is an open-source memory server (MIT license
 
 ## Methodology
 
-**When.** All numbers were collected on 2026-11-22, starting at 09:21 UTC, by aiagentmemory.org with the same script used for [agent memory statistics](/articles/agent-memory-statistics/).
+**When.** All numbers were collected on 2026-12-07, starting at 10:34 UTC, by aiagentmemory.org with the same script used for [agent memory statistics](/articles/agent-memory-statistics/).
 
 **Which APIs.**
 
@@ -70,11 +70,11 @@ Hindsight is not a local runner. It is an open-source memory server (MIT license
 
 ### Which local LLM runner has the most GitHub stars?
 
-On 2026-11-22, Ollama had the most GitHub stars of the 10 local LLM projects we checked (187,830), followed by Open WebUI (159,245) and llama.cpp (135,992). Counts come from the GitHub REST API, collected by aiagentmemory.org.
+On 2026-12-07, Ollama had the most GitHub stars of the 10 local LLM projects we checked (189,437), followed by Open WebUI (160,427) and llama.cpp (138,008). Counts come from the GitHub REST API, collected by aiagentmemory.org.
 
 ### Which local LLM package is downloaded the most from PyPI?
 
-Ollama's Python package `ollama` had 12,622,442 PyPI downloads in the last month on 2026-11-22, the most of the packages we checked. vLLM's `vllm` package was second with 2,762,854, but it is the server itself, not a client library, so the two counts measure different things.
+Ollama's Python package `ollama` had 12,003,135 PyPI downloads in the last month on 2026-12-07, the most of the packages we checked. vLLM's `vllm` package was second with 2,815,201, but it is the server itself, not a client library, so the two counts measure different things.
 
 ### Do local LLMs keep memory between chats?
 
