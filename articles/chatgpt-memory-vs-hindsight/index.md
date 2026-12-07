@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updat
 
 **Short answer:** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
 
-Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 December, and on 6 December 2026 via its text copy; the controls, the Regulated Workspace default and the project-memory rules still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
+Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 7 December 2026 via its text copy; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -106,7 +106,7 @@ Memory does not keep every detail from every chat, and ChatGPT decides what is r
 
 Yes. In a ChatGPT project you can choose project-only memory, which limits what the project's chats can reference: they can use other chats in the same project, but not chats outside it, and chats outside cannot reference it. You pick it when you create the project and can change it later in the project's settings. Shared projects always use it. In a Regulated Workspace, members must first choose improved memory. Availability depends on plan and workspace, per OpenAI's Projects in ChatGPT help page (read 6 December 2026).
 
-### How do I see what ChatGPT remembers about me?
+### What does ChatGPT remember about me, and how do I see it?
 
 Open Settings, then Personalization, then Memory. Depending on your version you will see a memory summary, saved memories and the Reference toggles. You can also ask ChatGPT what it remembers. The summary is a high-level view and may leave out details, so check the saved memories too. Where each control is and how to delete an item is on the How to find ChatGPT memory page. Read 5 December 2026 from OpenAI's help page.
 
@@ -116,7 +116,7 @@ When your own agent or app needs memory it controls: its own data store, its own
 
 ### Does ChatGPT update old memories when facts change?
 
-OpenAI's 'Dreaming: Better memory for a more helpful ChatGPT' post (4 June 2026) names 'stay current over time' as one of three goals for memory, and says the rebuilt system (Dreaming V3) is meant to fix saved memories that go stale. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. The post does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept.
+Yes, in OpenAI's view. OpenAI's 'Dreaming: Better memory for a more helpful ChatGPT' post (4 June 2026) lists three memory goals, one of them 'stay current over time', and says the new system (Dreaming V3) is built to tackle staleness. It is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. The post does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept. Read 7 December 2026.
 
 ### Does ChatGPT memory train OpenAI's models?
 

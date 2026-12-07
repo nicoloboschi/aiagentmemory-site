@@ -37,6 +37,24 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | [MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | Graph-structured memory "cubes"; server uses Neo4j + Qdrant, local plugin uses SQLite | Hybrid (full-text + vector) | Yes | MemOS Cloud |
 | [Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | Structured state in your own database (BYODB) or Memori Cloud | Automatic recall through a wrapped LLM client | BYODB | Memori Cloud |
 
+### Repo check, 7 December 2026
+
+Read from the GitHub API on 7 December 2026, about 05:00 UTC. Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch.
+
+| Project (GitHub repo) | Stars | License | Last push |
+|---|---|---|---|
+| mem0ai/mem0 | 70,144 | Apache-2.0 | 4 Dec 2026 |
+| getzep/graphiti | 33,360 | Apache-2.0 | 7 Dec 2026 |
+| letta-ai/letta-code | 3,971 | Apache-2.0 | 7 Dec 2026 |
+| topoteretes/cognee | 33,873 | Apache-2.0 | 6 Dec 2026 |
+| langchain-ai/langmem | 1,816 | MIT | 16 Nov 2026 |
+| supermemoryai/supermemory | 32,120 | MIT | 6 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 65,277 | MIT | 6 Dec 2026 |
+| plastic-labs/honcho | 8,406 | AGPL-3.0 | 4 Dec 2026 |
+| MemTensor/MemOS | 12,589 | Apache-2.0 | 7 Dec 2026 |
+| MemoriLabs/Memori | 18,174 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
+| volcengine/OpenViking | 43,280 | AGPL-3.0 | 7 Dec 2026 |
+
 Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026).
 
 ## How each system writes memory
@@ -139,6 +157,14 @@ Several vendors claim the top score, including Mem0, Supermemory, Hindsight and 
 ### What is the difference between Mem0 and Zep?
 
 Mem0 extracts facts from conversations into a vector store with entity linking and hybrid search. Zep stores facts in a temporal knowledge graph (built on its open-source Graphiti framework) where each fact has a validity window, so it can answer questions about what was true at a given time.
+
+### What is OpenViking, and how does it compare?
+
+OpenViking (volcengine/OpenViking, AGPL-3.0, 43,280 GitHub stars on 7 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is in that release. Its own page is /articles/openviking-agent-memory/.
+
+### What is Honcho's memory, and how does it score?
+
+Honcho (Plastic Labs, AGPL-3.0, 8,406 GitHub stars on 7 December 2026) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
 
 ### What is an AI agent memory engine?
 

@@ -2,10 +2,10 @@
 
 > What claude-mem is, how its hooks and local worker store and search your coding sessions, how to install it on Claude Code and other agents, what it costs, and when to pick something else.
 
-Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 6 December 2026 the latest release is v17.2.4 (published 4 December) and the repo has **121,989 stars** (GitHub API, 6 December 2026, 18:36 UTC; 121,896 at an earlier pull that day, 114,617 on 8 November, 103,771 on 28 October).
+**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 6 December 2026 the latest release is v17.2.4 (published 4 December) and the repo has **122,043 stars** (GitHub API, 7 December 2026, 04:55 UTC; 121,989 at 18:36 UTC on 6 December, 114,617 on 8 November, 103,771 on 28 October). No release has come out since v17.2.4 (4 December 2026, 19:34 UTC), per the releases API read on 7 December.
 
 Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.4 from the same page on 5 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
@@ -15,8 +15,8 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 121,989 (18:36 UTC) | GitHub API, `thedotmack/claude-mem` |
-| Open issues | 132 | GitHub API |
+| Stars | 122,043 (7 Dec 2026, 04:55 UTC) | GitHub API, `thedotmack/claude-mem` |
+| Open issues | 154 (7 Dec 2026) | GitHub API |
 | License | Apache-2.0 | GitHub API and README |
 | Latest release | v17.2.4, published 4 Dec 2026 | GitHub releases API |
 | Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
@@ -137,7 +137,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.2 (4 Dec) | Uninstall keeps a `CLAUDE_CODE_DISABLE_AUTO_MEMORY` value you set yourself. Screenshot uploads to the cloud pause when the server refuses the account (402, 403 or 409), instead of retrying about once an hour | Your own auto-memory setting survives an uninstall |
 | 17.2.3 (4 Dec) | With `CLAUDE_MEM_DEDUP_ENABLED=true`, observations about opposite conditions (`retries > 0` and `retries < 0`) are no longer merged into one row. `CLAUDE_MEM_SKIP_BASH_PATTERNS` now also applies in the server runtime | Fewer wrongly merged notes; skip patterns work in both runtimes |
 
-Stars: 121,989 on 6 December 2026 (GitHub API, 18:36 UTC), up from 114,617 on 8 November. Licence re-read the same day: Apache-2.0.
+Stars: 122,043 on 7 December 2026 (GitHub API, 04:55 UTC), up from 121,989 on 6 December and 114,617 on 8 November. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
