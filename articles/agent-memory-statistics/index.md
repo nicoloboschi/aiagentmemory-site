@@ -338,3 +338,7 @@ Mostly no. Nearly every published LongMemEval, LoCoMo and BEAM score for a memor
 
 Stars were pulled on 1, 4 and 6 December 2026, and PyPI and npm downloads on 17 November 2026 (the nine memory libraries were re-pulled on 6 December). The next full download pull is planned for 15 December 2026. Each pull uses the same GitHub, PyPI and npm endpoints listed in the methodology, so the numbers can be compared from one pull to the next.
 
+### Did the agent memory benchmark scores change in December 2026?
+
+We found no new scores. The benchmark table keeps the 12 October 2026 check. On 7 December 2026 a plain fetch of Mem0's research page showed the benchmark names but not the scores, which load by script, so we could not re-read them that day. Stars and downloads are the numbers that moved in this update.
+
