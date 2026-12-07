@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Context window limitations** are the ways an LLM falls short as its prompt grows: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
+**Context window limitations** are the ways an LLM falls short as its prompt grows. As of 7 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
 
 A 1M-token window, now standard on frontier APIs as of October 2026, doesn't remove these problems. It moves them. Anthropic's docs (read 7 December 2026) give a 1M-token window to Claude Fable 5.x, Claude Mythos, Opus 4.6 and newer, Sonnet 4.6 and newer, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
 
