@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor pages quoted below were re-read on 5 December 2026.
+**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The OpenAI memory FAQ quotes below were re-read on 7 December 2026; the other vendor pages on 5 December 2026.
 
 ## What is AI memory?
 
@@ -185,6 +185,10 @@ Not always. In an October 2026 paper (Bao et al.), plain search over the raw cha
 
 The consumer apps keep it as a setting. ChatGPT saves memories and can draw on past chats, Claude builds memory topics as you chat and searches past chats, and Gemini uses past chats under Personal context. If you build your own agent, you add a memory layer such as Mem0, Zep/Graphiti, Letta or Hindsight; the tools table in AI agent memory explained lists them with their licenses.
 
+### How do you store long-term memory for an AI app?
+
+Pick a store that fits how much you keep. A short list of notes per user, in a file or a table, is enough while it stays small. Once you need search by meaning, add a vector index, and add keyword search for names and IDs. Memory servers bundle these: Hindsight keeps facts, entities and time data in PostgreSQL with pgvector, and it runs from one Docker command (its README). Save each item with the user's ID, its date and the source message, so you can delete it, audit it and find the bad ones later.
+
 ### What are the parts of an AI memory system?
 
 The four steps of write, store, retrieve and inject each need a part. The extractor is a model call that decides what to save from a conversation, and it can drop details or record things never said. The store holds the memories, often a database with a vector or keyword index. The retriever searches the store for what matters to the current message. The injector puts those memories into the prompt. Some newer designs skip the model call at save time; LongMemOS (arXiv 2612.04831, one preprint, self-reported) is one.
@@ -195,7 +199,7 @@ Either. In Mem0 and Hindsight an extractor model reads each exchange and picks t
 
 ### Can you see and change what ChatGPT remembers?
 
-Yes, since OpenAI's June 2026 memory update. The memory summary page shows the memories ChatGPT built from past chats; you can review them, add or correct what it knows about you, and set which topics it brings up. The update is on Plus and Pro in the US first; OpenAI said Free and Go users and more countries would follow over the coming weeks (OpenAI, 4 June 2026, read 7 December 2026). OpenAI's own post does not give accuracy figures.
+Yes. OpenAI's memory help pages describe a memory summary that shows what ChatGPT has remembered and refreshes as you chat. It is a partial view: OpenAI says it may leave out less relevant items, and you can ask in chat whether something was remembered. Deleting a memory stops it being used for personalization, but past chats can still mention it, so delete the chat too (OpenAI Help Center, memory FAQ, read 7 December 2026). The help pages are undated, so we cannot give a rollout date.
 
 ### Does AI load things into memory on its own?
 

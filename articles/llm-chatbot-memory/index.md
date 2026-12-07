@@ -162,6 +162,8 @@ Memory you can't delete becomes a privacy problem and a quality problem. Plan cl
 
 If you're a user rather than a builder: in ChatGPT you can view and delete saved memories, or turn memory off. Steps are in [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
 
+For the design of a store that lasts across sessions, see [AI agent long-term memory](/articles/ai-agent-long-term-memory/).
+
 
 ## FAQ
 

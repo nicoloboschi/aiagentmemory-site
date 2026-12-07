@@ -101,6 +101,8 @@ Agent apps are a different case from chat apps. xAI's [Grok Bot](/articles/grok-
 
 **See also:** [Gemini long-term memory](/articles/gemini-ai-long-term-memory/) and [Claude long-term memory](/articles/claude-ai-long-term-memory/), with the controls each one offers.
 
+For the four steps that run behind any memory feature, see [how does memory work in AI](/articles/how-ai-memory-works/).
+
 
 ## FAQ
 

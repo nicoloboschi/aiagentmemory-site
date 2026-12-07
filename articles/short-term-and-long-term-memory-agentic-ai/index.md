@@ -160,6 +160,8 @@ CoALA's design advice boils down to a short checklist:
 
 Most production chat assistants need only working plus semantic memory. Long-running task agents gain the most from episodic and procedural memory, because that's where learning from past runs happens.
 
+The design choices behind it are covered in [AI agent long-term memory](/articles/ai-agent-long-term-memory/).
+
 
 ## FAQ
 

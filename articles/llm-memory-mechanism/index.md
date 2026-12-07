@@ -124,6 +124,8 @@ All four end the same way: text placed in the context window, read through atten
 
 Research is pushing at the boundary. Some architectures add memory that updates at inference time, such as Google's Titans; see [LLM parametric memory](/articles/llm-parametric-memory/#latent-memory-inside-the-model-outside-the-weights). Mainstream production models still work as described above.
 
+For how the four steps (write, store, retrieve, inject) fit together in a memory feature, see [how does memory work in AI](/articles/how-ai-memory-works/).
+
 
 ## FAQ
 

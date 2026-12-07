@@ -279,7 +279,7 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 
 History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
-Checked numbers for long-term memory, read 5 December 2026 from Mem0's comparison page, which lists both systems (every figure matches the page that day). All of them are vendor-run:
+Checked numbers for long-term memory, re-read 7 December 2026 from Mem0's comparison page, which lists both systems (every figure below matches the page that day). All of them are vendor-run:
 
 | Test | Hindsight | Mem0 Platform |
 |---|---|---|
@@ -318,7 +318,7 @@ CoALA makes a related point from the agent side. Storing task-relevant language 
 
 ### Does AI have long-term memory?
 
-Language models themselves don't: they keep general knowledge in their weights but forget each conversation when the call ends. AI products and agents get long-term memory from software around the model, which saves facts and events to a database and retrieves the relevant ones into later prompts. Consumer products do this too: ChatGPT's memory, updated in June 2026, revises saved memories as events change and lets users review a memory summary (OpenAI, 4 June 2026, read 7 December 2026).
+Language models themselves don't: they keep general knowledge in their weights but forget each conversation when the call ends. AI products and agents get long-term memory from software around the model, which saves facts and events to a database and retrieves the relevant ones into later prompts. Consumer products do this too: ChatGPT's memory updates saved memories as things change and offers a memory summary that users can review (OpenAI Help Center, memory FAQ, read 7 December 2026).
 
 ### How does long-term memory work in AI agents?
 
@@ -346,5 +346,5 @@ Mostly with files the agent reads at the start of each session, such as CLAUDE.m
 
 ### How should teams manage an AI agent's long-term memory and rule files over time?
 
-Keep the memory short and check it on a schedule. Claude Code's docs (read 5 Dec 2026) give a concrete size rule: a CLAUDE.md file over 200 lines uses more context and may be followed less, and its auto memory file (MEMORY.md) loads only its first 200 lines or 25 KB. Their advice when a file gets near the limit: one line per entry, detail in topic files, and merge or drop stale entries. Their /doctor prompt-audit command looks for outdated instructions, missing files and conflicting files, and proposes edits without changing anything until you approve. The docs do not measure how much instruction bloat hurts quality, so test a rule by removing it and checking the answers.
+Keep the memory short, prune it on a schedule, and test each rule before you trust it. Claude Code's memory docs (read 7 Dec 2026) say to keep each CLAUDE.md under 200 lines, because longer files use more context and may be followed less. Auto memory loads only the first 200 lines or 25 KB of MEMORY.md at session start. Their advice: one line per entry, detail in topic files, and merge or drop stale entries. Their /doctor prompt-audit command flags outdated, missing or conflicting instructions and proposes edits without applying them. Staleness and contradictions are handled in the store: keep a timestamp on each fact and prefer the newest. The docs we read do not measure how much instruction bloat hurts quality, and we found no practitioner report on promoting lessons into rules, so treat those as your own test. Test a rule by removing it and rerunning your question set, because a memory that always injects its top matches cannot show the value of any one item (Behnam, arXiv 2611.03289, November 2026). Validate writes before they become rules, since a planted instruction can persist (OWASP ASI06).
 
