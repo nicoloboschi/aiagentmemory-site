@@ -79,8 +79,8 @@ The two sources disagree on two numbers, and we could not settle which one a run
 | `max_unused_days` | 30 | 30 | A memory unused this long drops out of consolidation |
 | `max_raw_memories_for_consolidation` | 256 (capped at 4096) | 256 | Recent raw memories kept for the global pass |
 | `min_rate_limit_remaining_percent` | 25 | 25 | Generation is skipped if less than this share of your rate limit is left |
-| `dedicated_tools` | false | When true, the model gets dedicated memory tools. Not in the current OpenAI reference; from the 0.167.0 source |
-| `version` | v2 for new users, v1 if `~/.codex/memories/` already exists | Picks the memory pipeline: `v1` or `v2` (see below) |
+| `dedicated_tools` | not listed | not checked | When true, the model gets dedicated memory tools. Named in the 0.167.0 source only |
+| `memories.version` | v2 for new users, v1 if `~/.codex/memories/` already exists | not checked | Picks the memory pipeline: `v1` or `v2` (see below) |
 
 So with defaults, a busy week of chats can take several passes to show up in memory: 16 chats per pass at most in the reference, 2 in the source, and each chat must be idle for at least six hours.
 
