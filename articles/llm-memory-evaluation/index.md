@@ -5,6 +5,8 @@
 Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-07 · aiagentmemory.org
 
 
+**Short answer (checked 7 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
+
 **LLM memory evaluation** means testing whether a model or agent can recall, update and reason over information from earlier sessions. The standard benchmarks are **LoCoMo** and **LongMemEval**, with **MemoryAgentBench** and **BEAM** as harder, newer tests. Each feeds a long chat history to the system, then asks questions only that history can answer.
 
 The tests differ in what they stress: plain recall, time, changed facts, forgetting, or scale. Picking the wrong one tells you little about your use case. Two 2026 benchmarks, **FEB-30** and **Bemula**, go further and score the memory store itself rather than the answer, and three late-October papers split recall from the decision made with it. This page covers what each benchmark measures, how it's scored, and how to run one yourself.
@@ -44,6 +46,7 @@ The QA task has five categories: **single-hop, multi-hop, temporal, open-domain 
 Two details trip people up:
 
 - **The released set is smaller than the paper's.** The [LoCoMo repo](https://github.com/snap-research/locomo) ships `locomo10.json` with **ten** conversations, "a subset of the conversations released previously" (the first arXiv version had 50). Vendor scores labeled LoCoMo or LoCoMo10 use this set.
+- **The answer key has errors.** A public audit on GitHub (`dial481/locomo-audit`, read 7 December 2026) reports 99 of 1,540 questions (6.4%) with wrong golden answers, and an LLM judge that accepted 62.81% of vague but on-topic wrong answers in its test. The repo calls itself independent. A search summary says its author works on a competing memory product, which we did not confirm. Read its [AUDIT_REPORT.md](https://github.com/dial481/locomo-audit/blob/main/AUDIT_REPORT.md) before you quote it.
 - **Vendors often change the metric.** Many memory papers, such as Mem0's ([arXiv 2504.19413](https://arxiv.org/abs/2504.19413)), report LLM-as-judge accuracy instead of the original F1, so their numbers aren't on the same scale as the LoCoMo paper.
 
 ## LongMemEval: five long-term memory abilities
@@ -117,7 +120,7 @@ The paper deliberately doesn't name the system it tested, describing it as a rep
 extract, embed, classify, synthesize design, and names Hindsight, Mem0 and AriadneMem only as examples of
 that pattern. None of them was scored, so there's no ranking to read here. The abstract points to
 `github.com/amazon-science/feb-30-benchmark` for the benchmark, pipeline and scoring code; that URL still
-returned 404 on 18 October 2026 and again on 6 December 2026, so expect to wait for the release.
+returned 404 on 18 October 2026, on 6 December 2026 and on 7 December 2026, so expect to wait for the release.
 
 What you can do today is the cheap version of the same idea: after ingesting a history, **dump what your
 memory system stored and read it**. Systems that keep evidence make this easier. Hindsight's observations,
@@ -268,6 +271,10 @@ In late October 2026, three arXiv papers added domain tests: SciValidityBench (w
 ### Can I trust memory benchmark scores published by vendors?
 
 Treat them as self-reported claims. Each vendor picks its own answer model, judge model, prompts and retrieval budget, so scores from different vendors aren't directly comparable. Rerun the benchmark yourself with fixed settings before choosing a system.
+
+### Are the LoCoMo scores reliable?
+
+Treat them with care. A public audit (github.com/dial481/locomo-audit, read 7 December 2026) reports that 99 of 1,540 LoCoMo questions (6.4%) have wrong golden answers, and that its judge accepted 62.81% of vague but on-topic wrong answers in its test. A search summary says the author works on a competing memory product; we did not confirm that. Read its AUDIT_REPORT.md before quoting it, and rerun on a fixed set of questions.
 
 ### How do I test my own agent memory with a minimal setup?
 

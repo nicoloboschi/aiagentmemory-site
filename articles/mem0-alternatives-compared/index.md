@@ -11,7 +11,7 @@ Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Update
 
 For long histories, Hindsight has the strongest published numbers. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval.
 
-Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Mem0's pricing and comparison figures, and every price in the table, were re-read from the vendors' own pricing pages on 6 December 2026. Cognee's price changed after October; the table has the new one.
+Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Mem0's pricing and comparison figures, and every price in the table, were re-read from the vendors' own pricing pages on 6 December 2026. Cognee's price changed after October; the table has the new one. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 

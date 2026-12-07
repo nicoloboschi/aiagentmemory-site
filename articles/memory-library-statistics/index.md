@@ -34,6 +34,7 @@ The packages counted are: `mem0ai` (PyPI and npm), `graphiti-core` (PyPI), `cogn
 - **Mem0 leads on stars and on downloads.** It has the most stars (70,130) and the most PyPI and npm downloads of the 9 projects.
 - **Hindsight is second on stars and on PyPI downloads.** Its repository was created on 2025-10-30, so 65,232 stars came in about 13 months. Its PyPI client had 1,040,970 downloads last month, about 47 percent of Mem0's count.
 - **Supermemory's and Zep's npm counts are high.** Supermemory's `supermemory` npm package had 980,210 downloads, second to Mem0's npm package. Zep's `@getzep/zep-cloud` had 726,901, third, while its repository has 5,039 stars. Supermemory's server source is not in its public repository; you can self-host it with a free, closed-source local binary or Docker image.
+- **Stars grew fastest for Hindsight.** Between our 4 December and 6 December pulls, Hindsight went from 64,677 to 65,232 stars (+555, about 209 a day). Mem0 went from 70,030 to 70,130 (+100, about 38 a day). Those are the only two projects we pulled on both dates, so this is a snapshot, not a trend.
 - **Letta's last push was 2026-10-18.** It is still listed as active on this table, but it has not pushed for about seven weeks as of this collection.
 - **Download counts are not like for like.** Mem0's `mem0ai` and Cognee's `cognee` are full libraries. Hindsight, Letta, Honcho and Zep count client or SDK packages. Compare the trend within a row more than the numbers across rows.
 
@@ -45,7 +46,7 @@ Download counts include CI runs, container builds and packages installed as depe
 
 Hindsight is an open-source memory server, made by Vectorize, under the MIT license. The full server is in the open-source version, so you can self-host it without a paid tier. Its numbers below come from its [README](https://github.com/vectorize-io/hindsight) and from Mem0's own comparison page.
 
-- **Self-hosting is free.** One `docker run` starts the server with a built-in Postgres saved to a volume. Storage is PostgreSQL with pgvector.
+- **Self-hosting is free.** One `docker run` starts the server with a built-in Postgres saved to a volume. Storage is PostgreSQL with pgvector. The pricing page says "MIT licensed, no restrictions" (read 7 December 2026).
 - **Long histories.** Hindsight reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, against Mem0's 64.1 and 48.6 on the same tests. Both sets of figures are on Mem0's comparison page, and Hindsight's are Vectorize-run. The lead is over Mem0, not the top score: Cognee's README self-reports BEAM 10M 0.67 (a 0-1 scale, marked exploratory), and past.dev's run reports 90.65 on BEAM 1M.
 - **The limit: writes call an LLM.** Retain uses a model to extract facts, time, entities and relationships, so every write costs model calls. Hindsight also returns more context per retrieval than Mem0: Mem0's comparison page measured 23.9K to 43.6K tokens per retrieval for Hindsight, against under 7K for Mem0. Set `max_tokens` lower if that matters to you.
 
@@ -78,7 +79,11 @@ On 2026-12-06, Mem0's `mem0ai` package had the most downloads on PyPI (2,205,785
 
 Not fully. Each row counts the main developer package the project publishes. Mem0's `mem0ai` and Cognee's `cognee` are full libraries, while Hindsight, Letta, Honcho and Zep count client or SDK packages. Read the PyPI and npm columns as a rough sign of use, not a ranking of server or library quality.
 
+### Which memory library is gaining GitHub stars fastest?
+
+Between our pulls on 4 December (03:49 UTC) and 6 December (19:31 UTC), Hindsight added 555 stars, about 209 a day, and Mem0 added 100, about 38 a day. Those are the only two projects with two pulls on file, and two pulls are too few for a trend. Star counts come from the GitHub REST API.
+
 ### Can I run Hindsight for free on my own machine?
 
-Yes. Self-hosting is free under the MIT license, with no usage limits and no telemetry, according to Hindsight's pricing page (re-checked 6 December 2026). One docker run starts the server with a built-in Postgres saved to a volume; the API listens on port 8888 and the web UI on 9999. Each write still calls an LLM to extract facts, so the server is free but the model calls on each write are not.
+Yes. Self-hosting is free under the MIT license with no restrictions, according to Hindsight's pricing page (read 7 December 2026). One docker run starts the server with a built-in Postgres saved to a volume; the API listens on port 8888 and the web UI on 9999. Each write still calls an LLM to extract facts, so the server is free but the model calls on each write are not.
 
