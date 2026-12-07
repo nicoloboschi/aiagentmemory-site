@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The OpenAI memory FAQ quotes below were re-read on 7 December 2026; the other vendor pages on 5 December 2026.
+**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes and settings paths below were re-read on 7 December 2026.
 
 ## What is AI memory?
 
@@ -54,22 +54,22 @@ If step three fails, the answer might include peanuts. Nothing in the model "for
 
 ## How ChatGPT, Claude and Gemini do it
 
-The three biggest consumer apps all use the write, store, retrieve, inject loop, with different choices at each step. Settings paths reflect each vendor's help pages as of October 2026. The quoted sentences in the sections below were re-read on 5 December 2026.
+The three biggest consumer apps all use the write, store, retrieve, inject loop, with different choices at each step. The settings paths and quoted sentences below were checked against each vendor's help page on 7 December 2026.
 
 | | ChatGPT | Claude | Gemini |
 |---|---|---|---|
 | What gets written | Saved memories, plus past chats | Individual memory topics, saved as you chat | Past chats (with Keep Activity on) |
 | How it's retrieved | Saved memories, kept apart from chats; past chats drawn on, but not every detail is kept | Memory topics; past chats searched with RAG, shown as tool calls | Past chats used to personalize replies |
-| Where you see it | Settings > Personalization | Settings > Memory > Topics | Gemini Apps Activity |
-| Skip for one chat | Temporary Chat | Incognito chat, or memory off in the "+" menu | Delete the chat afterward |
+| Where you see it | Settings > Personalization > Memory | Settings > Your Claude, "Manage" next to Your memory, then Topics (older layout: Settings > Memory) | Personal context (Gemini Apps Activity for past chats) |
+| Skip for one chat | Temporary Chat | Incognito chat, or turn off "Memory" from the "+" menu in a new chat | Delete the chat afterward |
 
 ### ChatGPT
 
-ChatGPT has two settings. **Reference saved memories** covers details it stores as memories. **Reference chat history** lets it draw on past conversations. OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) says: "Memory does not retain every detail from every conversation." It also says "Saved memories are stored separately from chat history" and "Deleting the original chat does not automatically delete a separate saved memory" (re-read 5 December 2026). To see and clean up what it holds, see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
+ChatGPT has two settings. **Reference saved memories** covers details it stores as memories. **Reference chat history** lets it draw on past conversations. OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) says: "Memory does not retain every detail from every conversation." It also says "Saved memories are stored separately from chat history" and "Deleting the original chat does not automatically delete a separate saved memory" (re-read 7 December 2026). To see and clean up what it holds, see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
 
 ### Claude
 
-Claude saves memory as "a set of individual topics as you chat, rather than summarizing conversations after they end," per [Anthropic's help article](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context). Its chat search uses retrieval-augmented generation, and those searches "will appear as tool calls during your conversations." Each project has its own memory space. By default Claude does not store topics related to personal or sensitive subject matter. Some things are never saved even if you ask, including government ID numbers, criminal history, financial account numbers and immigration status (re-read 5 December 2026).
+Claude saves memory as "a set of individual topics as you chat, rather than summarizing conversations after they end," per [Anthropic's help article](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context). Its chat search uses retrieval-augmented generation, and those searches "will appear as tool calls during your conversations." Each project has its own memory space. By default Claude does not store topics related to personal or sensitive subject matter. Some things are never saved even if you ask, including government ID numbers, criminal history, financial account numbers and immigration status (re-read 7 December 2026).
 
 ### Gemini
 
@@ -106,7 +106,7 @@ Dates are a common miss: "last Tuesday" has to become a real day before the sear
 
 Facts change. "Lives in Berlin" should replace "lives in Paris," not sit next to it. Systems handle this by overwriting, by marking old facts as outdated, or by letting the user edit the list. Deletion also has to work end to end for privacy.
 
-Developers who build their own agent pick a tool for these parts or write them. Open-source memory servers bundle all four. **[Hindsight](https://github.com/vectorize-io/hindsight)** (MIT), for example, uses an LLM to extract facts, entities and dates on write, stores them in PostgreSQL with pgvector, and searches by meaning, keywords, entity links and time in parallel. For update logic, it merges related facts into **observations** that are refined as new evidence arrives, not overwritten. The tradeoff: every write calls an LLM, so writes cost more than a plain vector store. Hindsight's own result is the long-history one: 64.1 at 10M tokens against Mem0's 48.6 on Mem0's comparison page, checked 4 December 2026 (vendor-run). Its cost: by Mem0's measurement it returns about 27K tokens per retrieval at that size, against under 7K for Mem0, so set its token budget lower if prompt size matters. See [how Hindsight works](/articles/ai-memory-hindsight/).
+Developers who build their own agent pick a tool for these parts or write them. Open-source memory servers bundle all four. **[Hindsight](https://github.com/vectorize-io/hindsight)** (MIT), for example, uses an LLM to extract facts, entities and dates on write, stores them in PostgreSQL with pgvector, and searches by meaning, keywords, entity links and time in parallel. For update logic, it merges related facts into **observations** that are refined as new evidence arrives, not overwritten. The tradeoff: every write calls an LLM, so writes cost more than a plain vector store. Hindsight's own result is the long-history one: 64.1 at 10M tokens against Mem0's 48.6 on Mem0's comparison page, checked 7 December 2026 (Mem0 ran that comparison). Its cost: by Mem0's measurement it returns about 27K tokens per retrieval at that size, against under 7K for Mem0, so set its token budget lower if prompt size matters. See [how Hindsight works](/articles/ai-memory-hindsight/).
 
 ### How popular memory tools run the four steps
 
@@ -116,11 +116,11 @@ The same loop, as five widely used tools build it, per their own docs:
 |---|---|---|---|---|---|
 | Write | `add`: an LLM extracts facts and entities, skips duplicates | Episodes become graph nodes and edges, added incrementally | The agent edits its own memory files with file tools | `retain`: an LLM extracts facts, time, entities and links | Your code saves memories, in the hot path (before the reply) or in a background job |
 | Store | SQL (facts), vector store, entity store | Knowledge graph with a valid time on each fact | Git-backed memory files (MemFS) | PostgreSQL + pgvector | JSON documents in a store, filed under a namespace (like a folder) and a key (like a file name) |
-| Retrieve | `search`: semantic, keyword (BM25) and entity signals, scored together | Hybrid search over graph edges | Files at the memory root load every turn; the agent searches the rest with file tools | Meaning, keyword, graph and time search in parallel, then rerank | Your code searches a namespace; cross-namespace search uses content filters |
+| Retrieve | `search`: semantic, keyword, entity and time signals on the managed platform; the open-source library uses your vector store and boosts entity matches | Hybrid search over graph edges | Files at the memory root load every turn; the agent searches the rest with file tools | Meaning, keyword, graph and time search in parallel, then rerank | Your code searches a namespace; cross-namespace search uses content filters |
 | Inject | Your app decides which returned memories go in the prompt | Your app (or Zep's context block) | Root memory files go into the system prompt every turn | Your app, or Hindsight's plugins and LLM wrapper | Your app adds the results to the prompt |
 | Update | Each add runs a context lookup, then ADD-only: the new fact sits beside the old one, and retrieval ranks current facts first | Old fact is invalidated, not deleted, so history stays queryable | The agent edits its files | Related facts merge into observations that get refined | A profile is rewritten: pass the old one to the model and save a new one, which the docs say gets error-prone as it grows |
 
-Sources, re-read 5 to 7 December 2026: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) and its [v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [MemFS docs](https://docs.letta.com/concepts/memfs), LangGraph's [memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 7 December), and Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight), the agent itself (Letta), or your own code, which picks the hot-path or background timing (LangGraph).
+Sources, re-read 5 to 7 December 2026: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) (7 December: its stores and its four retrieval signals, which the managed platform fuses) and its [v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [MemFS docs](https://docs.letta.com/concepts/memfs), LangGraph's [memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 7 December), and Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight), the agent itself (Letta), or your own code, which picks the hot-path or background timing (LangGraph).
 
 Cloud platforms now ship the same parts as a managed service. [Azure AI Foundry memory](/articles/azure-ai-foundry-long-term-memory/) is in public preview; Microsoft says you pay for the chat and embedding models the store uses, and its pages list no separate memory meter (Microsoft Learn, read 2026-11-29).
 

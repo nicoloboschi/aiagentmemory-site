@@ -150,11 +150,11 @@ Pure vector similarity misses exact matches (product codes, names) and has no se
 - **Graph traversal** to follow links between entities.
 - **Temporal filtering** for questions like "what happened in June?"
 
-Hindsight runs all four in parallel, merges results with reciprocal rank fusion, then reranks with a cross-encoder. Graphiti combines semantic, BM25 and graph traversal. Mem0's 2026 algorithm scores semantic, BM25 and entity matching in parallel. Time-aware retrieval is its own topic; see [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/).
+Hindsight runs all four in parallel, merges results with reciprocal rank fusion, then reranks with a cross-encoder. Graphiti combines semantic, BM25 and graph traversal. Mem0's managed platform fuses semantic, keyword, entity and time signals; its open-source library depends on the vector store you configure and boosts on entity overlap alone, with no graph memory (Mem0's how-it-works page, read 7 December 2026). Time-aware retrieval is its own topic; see [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/).
 
 ## The main agent memory tools in 2026
 
-The table below lists the most used memory systems. Licenses and star counts were checked through the GitHub API on 6 December 2026. The other columns come from each project's README as read on 8 October 2026, so they may lag. Features change often, so check the repo before you commit.
+The table below lists the most used memory systems. Licenses and star counts were checked through the GitHub API on 7 December 2026 (Mem0 70,169 stars, Hindsight 65,344; the licenses match the table). The other columns come from each project's README as read on 8 October 2026, and we did not re-read them for this update, so they may lag. Features change often, so check the repo before you commit.
 
 | Tool | What it is | License | Storage approach | Self-host | Hosted |
 |---|---|---|---|---|---|
@@ -169,7 +169,7 @@ The table below lists the most used memory systems. Licenses and star counts wer
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,132 GitHub stars (GitHub API, 7 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
+- **Mem0** has 70,169 GitHub stars (GitHub API, 7 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`. The older `letta-ai/letta` repo is not archived (GitHub API, 6 Dec 2026), but its last push was 18 Oct 2026.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key.
@@ -181,7 +181,9 @@ Numbers and quotes re-read on 5 December 2026:
 
 | Claim | Value | Where it was read |
 |---|---|---|
-| Mem0 GitHub stars | 70,132; license Apache-2.0 | [GitHub API](https://api.github.com/repos/mem0ai/mem0), 7 Dec 2026 |
+| Mem0 GitHub stars | 70,169; license Apache-2.0 | [GitHub API](https://api.github.com/repos/mem0ai/mem0), 7 Dec 2026 |
+| Mem0 retrieval signals | Platform: semantic, keyword, entity, temporal. Open-source library: depends on your vector store; entity boost only | [Mem0 how it works](https://docs.mem0.ai/core-concepts/how-it-works), 7 Dec 2026 |
+| Mem0 vs Hindsight BEAM 1M / 10M | Hindsight 73.9 / 64.1; Mem0 64.1 / 48.6 (Mem0 ran the comparison) | [Mem0 comparison page](https://mem0.ai/compare/mem0-vs-hindsight), 7 Dec 2026 |
 | LangGraph short-term memory | "tracks the ongoing conversation by maintaining message history within a session" | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) |
 | Mem0 v3 extraction | "Single-pass ADD-only (one LLM call, no UPDATE/DELETE)" | [Mem0 v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) |
 | Plain search over raw chat, LoCoMo / LongMemEval-S, GPT-4.1-mini | 93.70 / 87.53 (Mem0: 64.20 / 66.40) | [Bao et al., arXiv 2610.30755](https://arxiv.org/html/2610.30755), main table |
