@@ -226,6 +226,10 @@ A long window keeps the whole text in view, but it costs more on every call and 
 
 We found no vendor that explains its window size in one place, so this is our reading, not a stated reason. A bigger window costs more on every call, accuracy drops well before the advertised size, and attention cost grows with the square of the length. A larger window moves the limit; it does not remove it.
 
+### What are the AI memory optimization techniques in 2026?
+
+Seven, in rough order of effort: order the prompt, clear old tool output, summarize or compact old turns, retrieve passages instead of pasting documents, split work across sub-agents, add external memory, and measure your own task at the lengths you run. The fixes table on this page gives each one's trade-off. External memory is the newest and most costly: it calls a model on every write, and the Mem0 paper's 91% latency cut is the vendor's own figure. We found no single benchmark that ranks these techniques against each other on one task, so test them on your own data.
+
 ### Is a context window limit a bug?
 
 Usually not. It is the size the model accepts. Input over the limit fails with a 400 'prompt is too long' error, and a reply that runs into the limit stops with the stop reason model_context_window_exceeded (Anthropic's docs, read 7 December 2026). If an app says the window is full, first find which limit it hit: the model's size, the app's own cap, or a coding agent's session. To tell them apart, send a prompt of known length: a 400 'prompt is too long' error at that length is the limit. If the prompt is accepted but the model forgets earlier turns, that is a behaviour to test, not a size limit.

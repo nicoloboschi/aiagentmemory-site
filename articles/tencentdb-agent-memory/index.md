@@ -2,7 +2,7 @@
 
 > TencentDB Agent Memory explained (v2.0.3, Oct 2026): what 2.0.3 changes, L0-L3 memory layers, Team Memory and Memory Hub, proxy setup for Claude Code and OpenClaw, and how it compares to Hindsight and Mem0.
 
-Source: https://aiagentmemory.org/articles/tencentdb-agent-memory/ · Updated 2026-10-29 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/tencentdb-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **TencentDB Agent Memory** (repo `TencentDB-Agent-Memory`) is an open-source memory hub for AI agents from Tencent Cloud Database. It sits as a proxy between a coding agent and its LLM, saves each conversation, distills it into four layers (L0 to L3), and injects the right memory, skills, docs and code knowledge into every request. Its Team Memory release lets several agents and people share those assets with access control.
@@ -13,12 +13,12 @@ It is MIT-licensed, written mostly in TypeScript, and had about 30,080 GitHub st
 
 **TencentDB Agent Memory is a self-hosted memory system that turns agent conversations, documents and code into four reusable "memory assets": Chat Memory, Skills, Wiki and CodeGraph. A Memory Hub panel decides which agent can use which asset, and a proxy injects them into agents like Claude Code without plugins or code changes.**
 
-The README frames the goal as cutting repeated work: "Any information that helps the next Agent avoid reinventing the wheel should be saved, organized, and reused." So it stores more than chat facts. The four assets are:
+Tencent Cloud's article on the project (read 7 December 2026) names four memory asset types. The README (checked 7 December 2026) describes the L0 to L3 layers and skill generation instead. The four asset types are:
 
 - **Chat Memory:** preferences, facts, decisions and history, refined from raw conversation into layers.
-- **Skill:** a reusable procedure pulled from finished work, with versions, resource files, trigger boundaries, steps and validation rules. Part of this code comes from Nous Research's Hermes Agent, which the README credits.
-- **Wiki:** documents turned into structured pages with a link graph, based on Andrej Karpathy's "LLM Wiki" idea. For the Obsidian version of that pattern, see [Obsidian memory](/articles/llm-memory-obsidian/).
-- **CodeGraph:** an index of symbols, files, call relationships and impact paths for a repository, built on the open-source `colbymchenry/codegraph` project.
+- **Skill:** a reusable procedure pulled from finished work, with versions, resource files, trigger boundaries, steps and validation rules.
+- **Wiki:** documents turned into structured pages with a link graph (Tencent Cloud article). For the Obsidian version of that pattern, see [Obsidian memory](/articles/llm-memory-obsidian/).
+- **CodeGraph:** a graph index of code symbols, call relationships and impact paths (Tencent Cloud article).
 
 **Timeline.** The project started as an OpenClaw memory plugin: the npm package `@tencentdb-agent-memory/memory-tencentdb` was first published on 31 March 2026, and Tencent's press release says the project was open-sourced in May 2026. The [releases list](https://github.com/TencentCloud/TencentDB-Agent-Memory/releases) shows `2.0.0-beta.1` (22 July 2026) as the first public release of the team version and `2.0.0` stable on 3 August 2026. Tencent Cloud announced **Team Memory** in a PR Newswire release on 13 August 2026. The latest stable version is **`2.0.3` (26 October 2026)**; see [what 2.0.3 changes](#whats-new-in-203-26-october-2026) below.
 
