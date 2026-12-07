@@ -2,7 +2,7 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
@@ -228,6 +228,10 @@ The OpenClaw memory docs do not name a free hosted provider. The local options a
 ### Where do I set the OpenClaw memory search provider?
 
 Set it with the memory.search.provider key in your OpenClaw config, for example to Ollama, a local GGUF model, or none. The memory docs use the same key name in their examples. Dreaming, the background memory sweep, is set under plugins.entries.memory-core.config.dreaming.enabled. The page above covers rebuilding the index with openclaw memory index --force. Checked 5 December 2026.
+
+### What happens to OpenClaw memory search if the embedding provider goes down?
+
+The fallback key (memory.search.fallback, default "none") names a second provider to try. If an outage switches to a fallback that cannot read the existing index, later searches retry the main provider with a 30-second wait between tries. When the main provider comes back and its settings match the stored ones, search resumes with no restart and no rebuild. OpenClaw's memory docs, read 7 December 2026, say an index built on the fallback stays on that provider, so recovery never swaps its embeddings silently. If the provider, model or sources change, the docs say search may pause or re-embed the corpus, which costs provider fees.
 
 ### Does OpenClaw remember me across chats and restarts?
 

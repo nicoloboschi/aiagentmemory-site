@@ -2,7 +2,7 @@
 
 > OpenClaw 记忆如何工作：MEMORY.md 与每日笔记、混合 memory_search、嵌入模型、dreaming，以及 8 个记忆插件的对比（OpenViking、Hindsight）。
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **OpenClaw 的记忆是一组文件。** agent 写下它要记住的内容，再读回来。`MEMORY.md` 存持久的事实和决定，`USER.md` 存你的偏好，按日期命名的每日笔记存正在进行的上下文。前两个文件在会话开始时加载。所有内容都会被存入 SQLite 建立索引，agent 通过 `memory_search`（向量搜索和关键词搜索的混合）找回更早的笔记。
@@ -184,6 +184,10 @@ OpenClaw 把记忆存成 agent 工作区（默认 ~/.openclaw/workspace）里的
 ### 升级到 2026.10.10 后，OpenClaw 记忆搜索结果为什么变了？
 
 OpenClaw 2026.10.10（2026 年 11 月 3 日发布）改了混合搜索：关键词只是部分重合的结果，权重低于语义上更接近的结果，因此排序会变，罕见的 ID 可能被排到后面。如果你设置了最低搜索分数，可以调低。现在会话记录也会在安静一段时间后才建立索引，所以刚说的话可能暂时搜不到。
+
+### 嵌入模型服务中断时，OpenClaw 记忆搜索会怎样？
+
+memory.search.fallback 可以指定备用提供方（默认 "none"）。如果中断后切到了无法读取现有索引的备用方，之后的搜索会每隔 30 秒重试主提供方。主提供方恢复且设置与保存的一致后，搜索不需要重启或重建索引就会继续。OpenClaw 记忆文档（2026 年 12 月 7 日读取）说，用备用方建的索引会一直留在该提供方上，恢复时不会悄悄替换嵌入。如果提供方、模型或来源改了，文档说搜索可能暂停，或重新嵌入整个语料，这会产生提供方费用。
 
 ### 哪些记忆插件可以用于 OpenClaw？
 
