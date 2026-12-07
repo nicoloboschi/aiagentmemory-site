@@ -1,6 +1,6 @@
 # Honcho Memory: What It Is, Price and Self-Hosting (2026)
 
-> Honcho memory is Plastic Labs' AGPL memory service that models each user as a peer. What it is, $2 per 1M tokens on the managed service, self-hosting, the LLM it needs, and 3.8.0 (4 Dec 2026).
+> Honcho memory from Plastic Labs: a peer model under AGPL-3.0. Price ($2 per 1M tokens), self-hosting, the LLM it needs, and the 3.8.0 release (Dec 2026).
 
 Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026), with 8,410 GitHub stars on 7 December 2026 (GitHub API). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 7 December 2026 per the GitHub API), with 8,418 GitHub stars on 7 December 2026 (GitHub API, about 21:40 UTC). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
@@ -119,7 +119,7 @@ The **AGPL-3.0** license is worth checking with your legal team. It requires you
 
 ## Integrations for coding agents
 
-Honcho's README (read 5 December 2026) lists first-party plugins for **Claude Code, Codex, OpenCode, Kilo Code, OpenClaw, Pi** and the DeepSeek Harness, and it's built into **Hermes Agent** as a memory provider (`hermes memory setup`). Its `honcho-cli` installer sets up the Claude Code, Hermes, OpenClaw and Pi plugins, and the Codex MCP server and skill. The plugins read one `~/.honcho/config.json`, so pointing two tools at the same workspace gives them shared memory. Cursor and Grok Bot are named in the README's use-case table, and a hosted MCP server at mcp.honcho.dev covers other clients. [Hindsight](https://github.com/vectorize-io/hindsight) covers the same ground with one Coding Agents package for Claude Code, Codex, Cursor, Copilot and other CLI agents (one bank per repo, shared by all of them), an MCP server per memory bank and 60+ integrations in total. See [Hermes Agent memory](/articles/hermes-agent-memory/) and OpenClaw memory for how Honcho compares with other providers there.
+Honcho's README (read 5 December 2026) lists first-party plugins for **Claude Code, Codex, OpenCode, Kilo Code, OpenClaw, Pi** and the DeepSeek Harness, and it's built into **Hermes Agent** as a memory provider (`hermes memory setup`). Its `honcho-cli` installer sets up the Claude Code, Hermes, OpenClaw and Pi plugins, and the Codex MCP server and skill. The plugins read one `~/.honcho/config.json`, so pointing two tools at the same workspace gives them shared memory. Cursor and Grok Bot are named in the README's use-case table, and a hosted MCP server at mcp.honcho.dev covers other clients. [Hindsight](https://github.com/vectorize-io/hindsight) covers the same ground with one Coding Agents package for Claude Code, Codex, Cursor, Copilot and other CLI agents (one bank per repo, shared by all of them), an MCP server and 60+ integrations in total. See [Hermes Agent memory](/articles/hermes-agent-memory/) and OpenClaw memory for how Honcho compares with other providers there.
 
 ## What changed in Honcho 3.4
 
@@ -192,7 +192,7 @@ Ingest suggestions for merging accounts that are one person, and bot detection i
 
 ## Honcho pricing
 
-From the [honcho.dev home page](https://honcho.dev/), checked 6 December 2026 (same prices as 5 December). Its `/pricing` address still returns 404, so the table follows the home page's own price list:
+From the [honcho.dev home page](https://honcho.dev/), checked 7 December 2026 (same prices as 5 and 6 December). Its `/pricing` address still returns 404, so the table follows the home page's own price list:
 
 | Item | Price |
 |---|---|
@@ -203,7 +203,7 @@ From the [honcho.dev home page](https://honcho.dev/), checked 6 December 2026 (s
 | New accounts | $5 of free credits; another $5 each month with a card on file |
 | Startups (under $5M raised) | "Extra credits" and integration support; no dollar amount on the page |
 
-The cost side is where Honcho is cheap. Hindsight Cloud's list price for retain is $10 per 1M tokens (vectorize.io/pricing, checked 16 November 2026), so for write-heavy memory Honcho's ingestion is the lower bill. The DolphinBench table below has run costs too, from a Mem0-team benchmark, not from either vendor.
+The cost side is where Honcho is cheap. Hindsight Cloud's list price for retain is $10 per 1M tokens (hindsight.ai/pricing, the page vectorize.io/pricing now redirects to; checked 7 December 2026), so for write-heavy memory Honcho's ingestion is the lower bill. The DolphinBench table below has run costs too, from a Mem0-team benchmark, not from either vendor.
 
 ## Honcho benchmark results
 
@@ -220,7 +220,7 @@ Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (r
 
 Honcho's evals page (read 6 December 2026) also reports 92.6% on LongMemEval S with Gemini 3 Pro, a setup that is not in the table above. Both columns are **self-reported** by the two vendors. Both grade answers with an LLM judge, but the models and setups differ, so this is not a head-to-head test. Honcho's own page says LoCoMo is "not well suited to test memory systems today" and that LongMemEval is "no longer well suited" for the same reason. Hindsight's numbers come from its [benchmark site](https://benchmarks.hindsight.vectorize.io/). Our [LLM memory comparison](/articles/llm-memory-comparison/) lists claims side by side, and [LLM memory evaluation](/articles/llm-memory-evaluation/) explains the benchmarks.
 
-### An independent-ish run: DolphinBench
+### A run by Mem0's team: DolphinBench
 
 The only run here that both systems took part in is DolphinBench (arXiv 2609.24971, Table 2). It was made and run by Mem0's team, so Mem0 is not neutral either. It scores task completion over 600 tasks. The first table uses Hermes Agent with GPT-5.6-Luna. Read it as one row of evidence, not a verdict.
 
@@ -319,4 +319,12 @@ Honcho 3.8.0 (4 December 2026) lets peer cards hold durable work facts, such as 
 ### Did Honcho 3.4.1 change what my filters return?
 
 Yes, if a filter puts a '*' wildcard or an empty {} inside AND, OR or NOT. Before 3.4.1 that clause was dropped; now it counts as TRUE. An OR of id '*' and id 'bob' used to return only bob and now returns every row. A NOT of id '*' used to return every row and now returns none. source_ids ['a', '*'] now returns conclusions linked to a instead of every conclusion. Top-level wildcards and the workspace boundary are unchanged.
+
+### Who makes Honcho?
+
+Plastic Labs makes Honcho. The server is open source under AGPL-3.0 at github.com/plastic-labs/honcho, and Plastic Labs runs a managed service at honcho.dev (home page and README, read 7 December 2026).
+
+### What do Honcho's reasoning levels do, and what do they cost?
+
+Honcho's chat endpoint has five reasoning levels: minimal, low, medium, high and max. On honcho.dev (read 7 December 2026) they cost $0.001, $0.01, $0.05, $0.10 and $0.50 per query. Minimal runs one semantic search and max runs a full history search. On a self-hosted server, the DIALECTIC_LEVELS__ settings choose the model for each level.
 

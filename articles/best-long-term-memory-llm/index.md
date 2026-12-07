@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 202
 
 **Short answer (checked 6 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Hindsight is MIT-licensed with the full server included, and it reports the largest lead over Mem0 on long histories: 73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page. Mem0 returns the fewest tokens per retrieval (under 7K, by its own measure) against Hindsight's 24K to 44K. Zep, a managed temporal graph, and Letta, agents that edit their own memory files, are the picks if you want a hosted service or a different shape of memory.
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 6 December 2026. On 6 December: Mem0's README (licence, ADD-only extraction, LoCoMo and LongMemEval), Supermemory's README and docs (95% Recall@15, local binary), and the Letta and Zep pricing pages. Where a number is self-reported, the table says so.
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 7 December: the GitHub stars, licence and last push of all eleven repos (one API pull, about 21:40 UTC), the Honcho home page and evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Mem0, Zep, Letta, Honcho, Hindsight, Cognee and Supermemory (table in the section on cost). On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
 
 This page is the reference table. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -37,23 +37,42 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | [MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | Graph-structured memory "cubes"; server uses Neo4j + Qdrant, local plugin uses SQLite | Hybrid (full-text + vector) | Yes | MemOS Cloud |
 | [Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | Structured state in your own database (BYODB) or Memori Cloud | Automatic recall through a wrapped LLM client | BYODB | Memori Cloud |
 
+### What each system costs to start, 7 December 2026
+
+Each price below is from the vendor's own pricing page, read on 7 December 2026. Open-source libraries have no hosted price, so the table says so. Prices change; check the page before you budget.
+
+| System | Free or self-hosted | Paid plans named on its pricing page |
+|---|---|---|
+| Mem0 | Free plan for developers building and testing (mem0.ai/pricing) | Custom, by contact; the page lists Free and Custom only |
+| Graphiti | Free, Apache-2.0 framework you run yourself | None (Zep is the hosted product) |
+| Zep | Free: 10,000 credits a month, no rollover | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000 |
+| Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits; Teams Pro $20 a seat |
+| Honcho | Self-hosting is free apart from your own LLM and database | Managed: $2.00 per 1M tokens ingested; context() reads free; $5 of credits for new accounts |
+| Hindsight | Self-hosting is free, MIT | Cloud: retain $10 per 1M tokens, recall $0.75 per 1M; $5 of free credit for new accounts |
+| Cognee | Open source, run it yourself | Standard: $0 a month with 100M tokens included, then $0.10 per 1M tokens; Premium $99 a month |
+| Supermemory | Free: $0 with $5 of usage a month; local binary | Pro $19 a month ($20 of usage); Max $100 ($130); Scale $399 ($600) |
+| LangMem | Free library (MIT), runs on LangGraph's store | No hosted price on its page we read |
+| MemOS, Memori, OpenViking | Open source | Not re-read on 7 December; check their pages |
+
+Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/letta-code/pricing, honcho.dev, hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
+
 ### Repo check, 7 December 2026
 
-Read from the GitHub API on 7 December 2026, about 05:00 UTC. Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch.
+Read from the GitHub API on 7 December 2026, about 21:40 UTC, in one pull for all eleven repos. Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch.
 
 | Project (GitHub repo) | Stars | License | Last push |
 |---|---|---|---|
-| mem0ai/mem0 | 70,144 | Apache-2.0 | 4 Dec 2026 |
-| getzep/graphiti | 33,360 | Apache-2.0 | 7 Dec 2026 |
-| letta-ai/letta-code | 3,971 | Apache-2.0 | 7 Dec 2026 |
-| topoteretes/cognee | 33,873 | Apache-2.0 | 6 Dec 2026 |
-| langchain-ai/langmem | 1,817 | MIT | 16 Nov 2026 |
-| supermemoryai/supermemory | 32,120 | MIT | 6 Dec 2026 |
-| hindsightai/hindsight (old vectorize-io link redirects) | 65,310 | MIT | 7 Dec 2026 |
-| plastic-labs/honcho | 8,406 | AGPL-3.0 | 4 Dec 2026 |
-| MemTensor/MemOS | 12,589 | Apache-2.0 | 7 Dec 2026 |
-| MemoriLabs/Memori | 18,174 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
-| volcengine/OpenViking | 43,280 | AGPL-3.0 | 7 Dec 2026 |
+| mem0ai/mem0 | 70,176 | Apache-2.0 | 4 Dec 2026 |
+| getzep/graphiti | 33,377 | Apache-2.0 | 7 Dec 2026 |
+| letta-ai/letta-code | 3,977 | Apache-2.0 | 7 Dec 2026 |
+| topoteretes/cognee | 33,887 | Apache-2.0 | 7 Dec 2026 |
+| langchain-ai/langmem | 1,818 | MIT | 16 Nov 2026 |
+| supermemoryai/supermemory | 32,127 | MIT | 7 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 65,367 | MIT | 7 Dec 2026 |
+| plastic-labs/honcho | 8,418 | AGPL-3.0 | 7 Dec 2026 |
+| MemTensor/MemOS | 12,592 | Apache-2.0 | 7 Dec 2026 |
+| MemoriLabs/Memori | 18,207 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
+| volcengine/OpenViking | 43,317 | AGPL-3.0 | 7 Dec 2026 |
 
 Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026).
 
@@ -90,7 +109,7 @@ Most memory vendors report scores on [LoCoMo](https://arxiv.org/abs/2402.17753) 
 | MemOS | LoCoMo 88.83, LongMemEval 89.20, BEAM-10M 56.75 | [MemOS README](https://github.com/MemTensor/MemOS) | Self-reported, via its own OmniMemEval harness |
 | Memori | LoCoMo 87% with an average 721 tokens per query | [Memori README](https://github.com/MemoriLabs/Memori) | Self-reported |
 | Cognee | BEAM 100K: 0.79; BEAM 10M: 0.67 | [Cognee BEAM report](https://github.com/topoteretes/cognee/blob/main/cognee/eval_framework/beam/REPORT.md) | Self-reported; Cognee calls the 10M result "exploratory" because settings were tuned on the scored questions |
-| Honcho | LongMemEval-S 90.4, LoCoMo 89.9, BEAM 100K 0.630, BEAM 500K 0.646, BEAM 1M 0.618, BEAM 10M 0.409 (Honcho's scale, 0 to 1) | [honcho.dev/evals](https://honcho.dev/evals/), checked 5 December 2026 | Self-reported; its own page says "LongMem is no longer well suited" and "LoCoMo is not well suited" to test memory systems (evals page, checked 6 December 2026) |
+| Honcho | LongMemEval-S 90.4, LoCoMo 89.9, BEAM 100K 0.630, BEAM 500K 0.646, BEAM 1M 0.618, BEAM 10M 0.409 (Honcho's scale, 0 to 1) | [honcho.dev/evals](https://honcho.dev/evals/), checked 7 December 2026 | Self-reported; its own page says "LongMem is no longer well suited" and "LoCoMo is not well suited" to test memory systems (evals page, checked 6 December 2026) |
 | Letta, LangMem | No memory benchmark scores in their READMEs | | |
 
 ### A competitor's table that puts Hindsight first
@@ -99,7 +118,7 @@ Every row above is the vendor scoring itself, which is the main reason the table
 
 [Mnemosyne](https://github.com/mnemosyne-oss/mnemosyne), an MIT-licensed SQLite memory layer (MIT per its README, checked 6 December 2026), ran BEAM on itself and published the result next to Hindsight's: **Mnemosyne 65.2%, Honcho 63.0%, Hindsight 73.4%, LIGHT 35.8%, plain RAG 32.3%** at the 100K scale. Its README states plainly: "Hindsight leads on this benchmark as published."
 
-What that is: a competing project putting a rival ahead of itself in its own README, which a vendor comparison page rarely does. What it is **not**: an independent re-run. Mnemosyne measured its own 65.2% and took Hindsight's 73.4% from Hindsight's published results, and its own caveat says the two used different judge models (DeepSeek V4 Flash for Mnemosyne's run, Llama-4-Maverick for Hindsight's), so the scores in that row are not directly comparable. Mnemosyne also labels its figures as measured on v3.0.0 (May 2026) and not re-run since. One more mismatch to note, since a reader can spot it: Hindsight's own benchmarks site lists **75** at BEAM 100K, not the 73.4 Mnemosyne's table quotes, so even a borrowed number has drifted between the two pages. We found no run of BEAM across these systems under one judge by anyone outside the vendors, which is the measurement the field is still missing. The two systems are compared in full in [Mnemosyne vs Hindsight](/articles/mnemosyne-vs-hindsight/).
+What that is: a competing project putting a rival ahead of itself in its own README, which a vendor comparison page rarely does. What it is **not**: an independent re-run. Mnemosyne measured its own 65.2% and took Hindsight's 73.4% from Hindsight's published results, and its own README says the two runs did not share a setup (Mnemosyne's run used a DeepSeek V4 Flash judge; it names Llama-4-Maverick as the setup behind Hindsight's published 73.4%), so the scores in that row are not directly comparable. Mnemosyne also labels its figures as measured on v3.0.0 (May 2026) and not re-run since. One more mismatch to note, since a reader can spot it: Hindsight's own benchmarks site lists **75** at BEAM 100K, not the 73.4 Mnemosyne's table quotes, so even a borrowed number has drifted between the two pages. We found no run of BEAM across these systems under one judge by anyone outside the vendors, which is the measurement the field is still missing. The two systems are compared in full in [Mnemosyne vs Hindsight](/articles/mnemosyne-vs-hindsight/).
 
 Two patterns stand out. First, the top claimed scores on both main benchmarks are now in the high 80s to mid 90s, so these tests may be close to saturated for separating systems. Second, larger tests like BEAM 10M show much bigger spreads, though only a few vendors report them: Cognee 0.67 (its own "exploratory" run), Hindsight 64.1, MemOS 56.75 and Mem0 48.6. For how these benchmarks work and where they fall short, see [LLM memory evaluation](/articles/llm-memory-evaluation/).
 
@@ -131,7 +150,7 @@ Memory, RAG, user profiles, connectors and file processing behind one API. The G
 
 ### Hindsight
 
-Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Everything, including graph and temporal recall, is in the MIT release, with no paid-only features. It works with 25+ LLM providers, local ones included, and 60+ integrations, with one Coding Agents package that covers 22 CLI agents, including Claude Code, Codex and Cursor, plus an MCP endpoint per memory bank.
+Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Everything, including graph and temporal recall, is in the MIT release, with no paid-only features. It works with 25+ LLM providers, local ones included, and 60+ integrations, with one Coding Agents package that covers 22 CLI agents, including Claude Code, Codex and Cursor, plus an MCP server.
 
 Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 1M and 64.1 vs 48.6 on BEAM 10M, by Mem0's own comparison. The cost: Mem0 measured it returning 24K-44K tokens per retrieval against Mem0's under 7K, so set `max_tokens` lower if prompt size matters. Its README also notes it may be overkill for simple workflows. Every retain also calls an LLM, so writes cost more than in a plain store. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Vectorize's own comparisons, such as [Hindsight vs Mem0](https://vectorize.io/articles/hindsight-vs-mem0), are vendor-written.
 
@@ -160,11 +179,11 @@ Mem0 extracts facts from conversations into a vector store with entity linking a
 
 ### What is OpenViking, and how does it compare?
 
-OpenViking (volcengine/OpenViking, AGPL-3.0, 43,280 GitHub stars on 7 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is in that release. Its own page is /articles/openviking-agent-memory/.
+OpenViking (volcengine/OpenViking, AGPL-3.0, 43,317 GitHub stars on 7 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is in that release. Its own page is /articles/openviking-agent-memory/.
 
 ### What is Honcho's memory, and how does it score?
 
-Honcho (Plastic Labs, AGPL-3.0, 8,406 GitHub stars on 7 December 2026) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
+Honcho (Plastic Labs, AGPL-3.0, 8,418 GitHub stars on 7 December 2026) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
 
 ### What is an AI agent memory engine?
 
@@ -188,7 +207,7 @@ Some can. Cognee runs locally with small models and no LLM key, and its default 
 
 ### What do Letta and Zep cost to start with?
 
-Letta's free plan is $0 and covers 3 stateful agents. Pro is $20 a month, with $20 of credits and up to 20 agents (Letta pricing page, read 6 December 2026). Zep's free plan gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits (Zep pricing page, read 6 December 2026). Both have hosted plans, and Letta can also run on your own machine.
+Letta's free plan is $0 and covers 3 stateful agents. Pro is $20 a month, with $20 of credits and up to 20 agents (Letta pricing page, read 7 December 2026). Zep's free plan gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits (Zep pricing page, read 7 December 2026). Both have hosted plans, and Letta can also run on your own machine.
 
 ### Which LLM memory system is best for coding agents?
 
