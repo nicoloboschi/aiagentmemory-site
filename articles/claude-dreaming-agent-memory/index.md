@@ -100,7 +100,7 @@ Anthropic reports the failures too. On a LAB task whose criteria could be answer
 | Open source | No; research preview on select models, standard token billing | Letta Code is Apache 2.0; you pay your model provider | Yes, MIT, in the self-hosted server |
 | Main limit | Output can lag; cost scales with transcripts; no reproduction of Anthropic's results yet | Memory can lag the conversation; extra tokens for the review pass | Every retain and consolidation calls an LLM, so writes cost more |
 
-Letta details are in the [letta ai guide](/articles/letta-ai-guide/). Hindsight's column comes from its README and release notes; a November 3, 2026 change (v1.2.0) stops consolidation from letting an older fact overwrite a newer same-day amendment, the same "latest value wins" rule Dreams apply to contradicted entries.
+Letta details are in the [letta ai guide](/articles/letta-ai-guide/). For the memory in Claude's chat apps, a separate product, see [claude ai long-term memory](/articles/claude-ai-long-term-memory/). Hindsight's column comes from its README and release notes; a November 3, 2026 change (v1.2.0) stops consolidation from letting an older fact overwrite a newer same-day amendment, the same "latest value wins" rule Dreams apply to contradicted entries.
 
 ## Where Hindsight fits
 

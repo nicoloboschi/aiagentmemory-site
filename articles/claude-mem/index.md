@@ -143,6 +143,8 @@ Stars: 122,142 on 7 December 2026 (GitHub API, 21:51 UTC), up from 122,086 at 10
 
 ## claude-mem vs built-in memory vs Hindsight
 
+This is about memory for Claude Code. For the memory in Claude's chat apps, see [claude ai long-term memory](/articles/claude-ai-long-term-memory/).
+
 | | CLAUDE.md + auto memory | claude-mem | [Hindsight](https://github.com/vectorize-io/hindsight) |
 |---|---|---|---|
 | What it is | Built into Claude Code | Plugin, Apache 2.0 | Memory server, MIT, full server included |

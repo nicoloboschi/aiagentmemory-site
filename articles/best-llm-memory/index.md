@@ -74,7 +74,7 @@ Read from the GitHub API on 7 December 2026, about 21:40 UTC, in one pull for al
 | MemoriLabs/Memori | 18,207 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
 | volcengine/OpenViking | 43,317 | AGPL-3.0 | 7 Dec 2026 |
 
-Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026).
+Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026). For download counts of the memory libraries in this table, see [memory library statistics](/articles/memory-library-statistics/).
 
 ## How each system writes memory
 

@@ -54,6 +54,7 @@ Hindsight, an open-source memory server, has one install for 22 CLI coding agent
 
 - [MCP Server Config File Locations](/articles/mcp-config-file-locations/): where Claude Code, Codex and other clients keep their MCP server list.
 - [Codex CLI config reference](/articles/codex-cli-config-reference/): the config keys Codex reads.
+- [ai coding agent statistics](/articles/ai-coding-agent-statistics/): GitHub stars and npm and PyPI downloads for 12 coding agents, from one dated pull.
 
 ## How this was checked
 

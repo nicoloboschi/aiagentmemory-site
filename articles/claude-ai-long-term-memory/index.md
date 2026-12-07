@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Yes, Claude AI has long-term memory.** It works in two ways. **Memory** saves what you tell it and what it learns as **individual topics** you can edit, and uses them in later chats. **Chat search** lets paid plans look up **past chats** on request. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Check the **Memory from chats** toggle there: Anthropic's article, read on 7 December, says memory is on by default for Free, Pro, Max and Ultra.
+**Yes, Claude AI has long-term memory.** It works in two ways. **Memory** saves what you tell it and what it learns as **individual topics** you can edit, and uses them in later chats. **Chat search** lets paid plans look up **past chats** on request. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Check the **Generate memory from chats** toggle there: Anthropic's article, read on 7 December, says memory is on by default for Free, Pro, Max and Ultra.
 
 That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs: the chat search and memory article was read on 7 December 2026, the import article is dated 2 November 2026, the context window article was read on 7 December and the memory tool page on 5 December (and again on 7 December, for its code sample). The plan rules were read again on 7 December 2026; the Claude Code paths were checked on 8 October and 1 November 2026.
 
@@ -26,7 +26,7 @@ Anthropic's help article shows "Updated this week" as of 1 November 2026. The ch
 
 | Before | Now (help center, checked 1 November 2026) |
 |---|---|
-| Settings > Memory > "Generate memory from chats" | **Settings > Your Claude > "Memory from chats"** (the old path still exists in the older Settings layout) |
+| Settings > Memory > "Generate memory from chats" | **Settings > Your Claude > "Generate memory from chats"** (the help article's name for the toggle; the old Settings > Memory path still exists in the older layout) |
 | Memory on by default for Free, Pro, Max | Same, plus the new **Ultra** plan, on web, Desktop and mobile (mobile needs the latest app) |
 | Project memory separate from regular chats | Projects read account memory too; switch off **Use account memory** to isolate one |
 | Not in our 8 October check | The chat search toggle also controls whether **Claude Duet** (a research preview on Pro, Max and Ultra) can search past chats; Duet also uses and adds to your memory |
@@ -59,7 +59,7 @@ Claude's memory leans toward work. Anthropic's import guide says Claude "may not
 Steps for the current memory experience on web and desktop (Anthropic's help article, read 7 December 2026):
 
 1. Open **Settings > Your Claude** (or **Settings > Memory** in the older Settings layout).
-2. Toggle **Memory from chats** (older layout: **Generate memory from chats**) to turn memory on or off.
+2. Turn **Generate memory from chats** on or off to control memory (the help article's name for the toggle). In the older layout, it is under Settings > Memory.
 3. Toggle **Search and reference chats** to control chat search (paid plans).
 4. Use the memory panel to read topics, edit them, or tell Claude what to change or remove.
 5. To stop memory without deleting it, **pause** it. Existing memory stays, but nothing new is added and nothing is used.
@@ -128,7 +128,7 @@ If you write your own handler, Anthropic's docs require rejecting any path outsi
 
 ### Claude Code memory
 
-[Claude Code](https://code.claude.com/docs/en/memory) uses **CLAUDE.md** files that you write (project, user or organization rules) and **auto memory**, notes Claude writes itself about your preferences, corrections, project context and references. Auto memory lives per repository in `~/.claude/projects/<project>/memory/`, and the first 200 lines or 25KB load at the start of each session. For memory that searches past sessions instead of a capped file, [Hindsight](https://github.com/vectorize-io/hindsight)'s Coding Agents package keeps one memory bank per repo, shared by 22 CLI agents including Claude Code. Since version 0.9.0 (30 November 2026, Vectorize-run), memory comes back after a compaction. Its limits: the older Claude Code-only plugin is retired, and memory lives in Hindsight Cloud, a server you run, or a local daemon. See [AI coding agent memory](/articles/ai-coding-agent-memory/). Code-graph tools such as [CodeGraph](/articles/codegraph-memory/) are a different layer: they index the repo's structure so Claude Code finds code without grepping, but they don't remember past sessions. Workflow bundles add their own layer too: [Everything Claude Code (ECC)](/articles/everything-claude-code-memory/) saves session summaries with hooks and can learn small habits ("instincts") from your tool use, though that learning is off by default.
+[Claude Code](https://code.claude.com/docs/en/memory) uses **CLAUDE.md** files that you write (project, user or organization rules) and **auto memory**, notes Claude writes itself about your preferences, corrections, project context and references. Auto memory lives per repository in `~/.claude/projects/<project>/memory/`, and the first 200 lines or 25KB load at the start of each session. For memory that searches past sessions instead of a capped file, [Hindsight](https://github.com/vectorize-io/hindsight)'s Coding Agents package keeps one memory bank per repo by default, shared by 22 CLI agents including Claude Code. Since 0.9.0, one bank can also serve several repos, with branch-aware memories. Since version 0.9.0 (30 November 2026, Vectorize-run), memory comes back after a compaction. Its limits: the older Claude Code-only plugin is retired, and memory lives in Hindsight Cloud, a server you run, or a local daemon. See [AI coding agent memory](/articles/ai-coding-agent-memory/). Code-graph tools such as [CodeGraph](/articles/codegraph-memory/) are a different layer: they index the repo's structure so Claude Code finds code without grepping, but they don't remember past sessions. Workflow bundles add their own layer too: [Everything Claude Code (ECC)](/articles/everything-claude-code-memory/) saves session summaries with hooks and can learn small habits ("instincts") from your tool use, though that learning is off by default.
 
 ## How Claude's memory compares
 
@@ -147,11 +147,13 @@ Claude's strengths in this table are editable topics, per-project memory you can
 
 If you're building your own assistant on Claude and need memory per end user, the memory tool gives you files, not search or fact extraction. Teams often add a memory layer such as Mem0, Zep, Letta or Hindsight for that. Hindsight's strengths for this:
 
+- **Long histories:** it reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, against Mem0's 64.1 and 48.6 on the same tests, per Mem0's own comparison page. Hindsight's figures are Vectorize-run and Mem0's are Mem0-run; other vendors report higher scores under their own settings.
 - `wrap_anthropic()` (the `hindsight-litellm` package) wraps the Anthropic SDK client, so memories are recalled before each call and retained after.
 - A Claude Agent SDK package, `hindsight-claude-agent-sdk`, gives retain, recall and reflect as in-process MCP tools.
+- Its README lists Claude among the existing subscriptions it can use without an API key.
 - Its observations keep the quotes behind them and a count of supporting facts.
 
-Its limits: every write calls an LLM, so each retained turn costs more than the memory tool's plain files; and by default it returns more context per retrieval than Mem0. The [AI agent memory guide](/articles/ai-agent-memory-explained/) explains the options.
+Its limits: every write calls an LLM, so each retained turn costs more than the memory tool's plain files. By default it returns more context per retrieval than Mem0: Mem0's comparison page measured 23.9K to 43.6K tokens for Hindsight, against under 7K for Mem0, so set `max_tokens` lower if that matters. It publishes no compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. The [AI agent memory guide](/articles/ai-agent-memory-explained/) explains the options.
 
 
 ## FAQ
@@ -174,7 +176,7 @@ Not fully, by default. Per Anthropic's help center (November 2026), each project
 
 ### How do I turn off Claude's memory, or keep one chat out of it?
 
-Open Settings > Your Claude and switch off Memory from chats. To stop new memory but keep what's saved, pause it instead. For one conversation, use an incognito chat, which isn't saved to memory or history, or turn memory off for that chat from the + menu before your first message (the chat stays in history). Anthropic's help article (read 7 December 2026) says deleting a chat does not delete memory made from it, so delete those memory entries yourself in the memory panel.
+Open Settings > Your Claude and switch off Generate memory from chats. To stop new memory but keep what's saved, pause it instead. For one conversation, use an incognito chat, which isn't saved to memory or history, or turn memory off for that chat from the + menu before your first message (the chat stays in history). Anthropic's help article (read 7 December 2026) says deleting a chat does not delete memory made from it, so delete those memory entries yourself in the memory panel.
 
 ### How large is Claude's context window?
 

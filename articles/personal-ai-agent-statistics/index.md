@@ -57,6 +57,8 @@ Limits to know:
 - In Hermes's plugin, a memory that failed to save while the server was down is kept only in memory. If the process crashes before it is sent, that memory is lost (Hindsight v1.2.0 release notes).
 - We found no Hindsight plugin for the other seven agents in this table. Check Hindsight's docs before assuming one exists.
 
+For the coding tools, including Claude Code, Codex CLI and Gemini CLI, see [ai coding agent statistics](/articles/ai-coding-agent-statistics/), collected the same way.
+
 ## Frequently asked questions
 
 **Which open-source personal AI agent has the most GitHub stars?** OpenClaw, with 395,762 on 2026-12-07. Hermes Agent had 268,881 and AutoGPT had 188,328.

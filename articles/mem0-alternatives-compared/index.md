@@ -142,7 +142,7 @@ Letta, LangMem and Graphiti have no score in the sources checked for this table,
 
 ## How to choose a Mem0 alternative
 
-Start from the shape of your memory, not from benchmark charts. Mem0, Supermemory, Zep and Hindsight all publish strong LongMemEval or LoCoMo scores, but with different models and setups. Mem0 itself notes its scores reflect the managed platform, not the open-source SDK. Test on your own conversations.
+Start from the shape of your memory, not from benchmark charts. Mem0, Supermemory, Zep and Hindsight all publish strong LongMemEval or LoCoMo scores, but with different models and setups. Mem0 itself notes its scores reflect the managed platform, not the open-source SDK. Test on your own conversations. For the stars and package downloads of these memory libraries, see [memory library statistics](/articles/memory-library-statistics/).
 
 | If you need... | Look at |
 |---|---|

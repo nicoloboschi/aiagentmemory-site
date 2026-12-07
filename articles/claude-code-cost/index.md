@@ -57,7 +57,7 @@ On cost, the trade-off is clear:
 - **Long histories are its strength.** On BEAM 10M, Hindsight scored 64.1 and Mem0 scored 48.6. Both figures come from Mem0's comparison page (mem0.ai/compare/mem0-vs-hindsight); our side-by-side is [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). They are vendor numbers, not an independent test.
 - **The old Claude Code plugin is retired.** Switch to the Coding Agents package. It does not carry over the old plugin's recall and retain settings.
 
-For a small project, a short CLAUDE.md is the cheaper option. A memory server makes more sense when many sessions need the same facts back. Measure both on your own repo with `/usage` before you choose.
+For a small project, a short CLAUDE.md is the cheaper option. A memory server makes more sense when many sessions need the same facts back. Measure both on your own repo with `/usage` before you choose. For how the coding agents compare on stars and downloads, see [ai coding agent statistics](/articles/ai-coding-agent-statistics/).
 
 ## Sources
 

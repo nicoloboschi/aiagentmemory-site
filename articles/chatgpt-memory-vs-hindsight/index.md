@@ -87,6 +87,7 @@ Hindsight is not a chat app. You build the agent that calls it, so it does not r
 - [How to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/): where the setting is and how to review it.
 - [Best chatbot for memory](/articles/best-chatbot-for-memory/): how the main chat apps compare.
 - [Hindsight AI memory](/articles/ai-memory-hindsight/): how Hindsight stores and recalls.
+- [claude ai long-term memory](/articles/claude-ai-long-term-memory/): how Claude's chat memory works, and how it compares with ChatGPT's, from both companies' help pages.
 
 
 ## FAQ
