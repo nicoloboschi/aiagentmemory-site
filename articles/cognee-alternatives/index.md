@@ -53,7 +53,7 @@ For background on graph-based memory in general, see [knowledge graphs for AI me
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | Agents that edit their own memory | Free; Pro $20/mo |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT | Yes, Docker, pip, Helm or embedded | Long histories; graph, temporal recall and consolidation all open source | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, free credits |
 | **MemPalace** | Local verbatim archive with search | MIT | Yes, runs on your machine by default | Keeping everything, with no LLM and no API key in the loop | None (local project) |
-| **Supermemory** | Memory, RAG and user-profile API | MIT (repo) | Local server; self-hosting listed on Scale plan | Memory plus RAG and connectors in one API | Free $5 credits; Pro $19/mo |
+| **Supermemory** | Memory, RAG and user-profile API | Engine closed source; plugins MIT, SDKs Apache 2.0 | Free local binary up to 10,000 documents (not open source); self-hosted option on Scale and Enterprise | Memory plus RAG and connectors in one API | Free $5 credits; Pro $19/mo |
 
 Prices are published list prices and change often.
 
@@ -124,7 +124,7 @@ See [MemPalace explained](/articles/mempalace-ai-memory-system/) and [Mem0 vs Me
 **Supermemory** is a hosted memory and context API. It extracts facts, keeps user profiles, combines RAG over your files with personal memory in one query, and syncs from Google Drive, Gmail, Notion, OneDrive and GitHub. Its README lists multi-modal extractors for PDFs, images, video and code.
 
 - **Pick Supermemory** if you want document RAG and user memory from one managed API, with little to run.
-- **Look elsewhere** if fully self-run, open infrastructure is a requirement. A local server exists, but self-hosting is listed under the $399/month Scale plan.
+- **Look elsewhere** if fully self-run, open infrastructure is a requirement. Its engine is not open source. A free local binary runs up to 10,000 documents, and the self-hosted option is on the $399/month Scale plan and Enterprise (Supermemory pricing page, read 7 December 2026).
 
 ## How to choose a Cognee alternative
 
