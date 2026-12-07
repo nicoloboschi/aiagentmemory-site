@@ -2,7 +2,7 @@
 
 > Yes, if Memory is on: Gemini uses past chats for 18+ users with a personal Google Account and Keep Activity on. How to turn it off, delete chats, or see its Memory summary.
 
-Source: https://aiagentmemory.org/articles/gemini-ai-long-term-memory/ · Updated 2026-11-20 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/gemini-ai-long-term-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Gemini AI long-term memory** is the setting in the Gemini app that lets it use details from your **past chats** to personalize answers, plus the option to ask it to **remember specific facts**. It needs you to be 18 or older, signed in with a personal Google Account, with **Keep Activity** on. You switch it in Gemini's personalization settings and erase it by deleting chats.
@@ -158,6 +158,10 @@ A Temporary Chat does not appear in your recent chats or in Gemini Apps Activity
 ### Can I tell Gemini to memorize something for later?
 
 Yes, by saying so in a chat, for example 'Remember that I am vegetarian.' Google's memory management page (read 6 December 2026) says this needs a personal Google Account, being 18 or over, and a Google AI plan, and that it is only available in the US. Remembered items and instructions last at most 18 months, then are removed, and you can add them again. To check what Gemini now holds, ask 'What do you know about me?' or open the Memory summary where you have it.
+
+### How do I store info in Gemini to recall later if Memory isn't open to me?
+
+Use Instructions. Under Personal context, open Your instructions for Gemini and add the rule or standing fact you want every chat to follow. Google's memory management page (read 6 December 2026) says instructions are open to everyone, and you can edit, delete or switch them off there. You write them yourself; Gemini does not draft them from your chats. Instructions apply to every reply, so keep them short.
 
 ### Do Gems keep memory of past chats in long chats?
 

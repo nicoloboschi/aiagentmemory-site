@@ -2,7 +2,7 @@
 
 > AI agent memory statistics for 23 projects: GitHub stars (pulled 6 Dec 2026), PyPI and npm downloads (17 Nov 2026), and benchmark scores with who ran each one.
 
-Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 6 December 2026: claude-mem has the most (121,992), Mem0 is second (70,130), and Hindsight is third (65,232). The latest full PyPI pull is from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). On 6 December the same two packages had 2,205,785 and 1,040,970. The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot (re-read 2026-12-04).
@@ -317,6 +317,10 @@ The raw API responses are published as [agent-memory-stats-2026-10-20.json](/dat
 ### Which AI agent memory project has the most GitHub stars?
 
 On 2026-12-06, claude-mem had the most stars of the 23 agent memory repositories we checked (121,992), followed by Mem0 (70,130), Hindsight (65,232) and MemPalace (60,848). On 2026-11-17 the order was the same. Counts come from the GitHub REST API, collected by aiagentmemory.org.
+
+### Which agent memory project gained the most GitHub stars in the five days to 6 December 2026?
+
+claude-mem gained the most, +1,035 stars, to 121,992. Hindsight was next with +911 (to 65,232), then Memori with +332 and Mem0 with +330 (to 70,130). The change is measured from the 1 December pull, so it covers about five days. Stars measure attention, not use, and the 6 December pull is the latest star count on this page.
 
 ### Which agent memory Python package is downloaded the most?
 

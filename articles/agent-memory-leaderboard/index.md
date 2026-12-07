@@ -2,7 +2,7 @@
 
 > Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
 
-Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 There is no official **agent memory leaderboard**, as of 6 December 2026. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
@@ -226,6 +226,10 @@ Full numbers and limits: [Hindsight knowledge banks](/articles/hindsight-knowled
 
 
 ## FAQ
+
+### What is the Agent Memory Benchmark (AMB) and what does it cover?
+
+The Agent Memory Benchmark, at agentmemorybenchmark.ai, is run by Vectorize, the company behind Hindsight. It has an open harness on GitHub and covers BEAM, LoCoMo, LongMemEval, PersonaMem, LifeBench, PrecisionMemBench and a coding-agent test. Its own runs cover Hindsight, a plain hybrid-search baseline and Cognee on parts of LoCoMo and PersonaMem. Competitor scores on the site come from a section of numbers copied from papers and vendor blogs. It is not independent, because Vectorize built it. Raw result files were read on 6 December 2026.
 
 ### Is there an official leaderboard for agent memory?
 

@@ -2,7 +2,7 @@
 
 > How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
 
-Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **LLM memory evaluation** means testing whether a model or agent can recall, update and reason over information from earlier sessions. The standard benchmarks are **LoCoMo** and **LongMemEval**, with **MemoryAgentBench** and **BEAM** as harder, newer tests. Each feeds a long chat history to the system, then asks questions only that history can answer.
@@ -272,6 +272,10 @@ Treat them as self-reported claims. Each vendor picks its own answer model, judg
 ### How do I test my own agent memory with a minimal setup?
 
 Use LongMemEval, since its data and judge script are public. Clone the repo, load the Hugging Face data, ingest each question's sessions in date order into your memory system, ask each question with the current date, and save one JSON line per answer. Then score it with the evaluation script, which needs an OpenAI API key. Score retrieval, the decision made from it and the final answer as separate numbers, so you can see where a failure starts. The step-by-step list is in the section below.
+
+### How do I measure retrieval hit rate in my own memory test without cherry-picking?
+
+Hit rate is the share of test questions whose evidence appears in the top k results a memory returns. Build a small test of your own: write seed facts into several sessions, ask each question after a delay, and note for each question which session holds the evidence. Write the question list and the evidence before you run any system, keep every question including the ones a system fails, and run every system on the same list with the same k, the same answer model and the same LLM judge. Publish the list with the score so others can rerun it.
 
 ### What does one LongMemEval test item contain?
 
