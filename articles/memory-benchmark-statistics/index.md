@@ -93,3 +93,7 @@ No single answer. Hindsight reports 94.6 on LongMemEval S and 73.9 on BEAM 1M, a
 
 Each vendor picks its own answer model, judge, retrieval budget and question subset. Mem0 and Hindsight both use the same benchmark names but not always the same settings. The leaderboard page explains each source.
 
+### Which benchmark should I run to test my agent's memory?
+
+Pick by the job your agent does. LongMemEval tests long chat histories and questions about earlier sessions. LoCoMo tests very long multi-session conversations. BEAM tests memory at 100K to 10M tokens. MemoryAgentBench tests memory across many incremental turns. PersonaMem tests what a user prefers. Hindsight publishes scores on LongMemEval, LoCoMo, BEAM and PersonaMem (table above). Run the same benchmark with the same answer model and judge for every system you compare, because vendors' settings differ.
+

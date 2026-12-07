@@ -174,7 +174,7 @@ see which step failed.
 
 ## How to read published memory benchmark scores
 
-Nearly every memory vendor publishes LoCoMo or LongMemEval numbers. **Treat them as self-reported.** The [LLM memory comparison](/articles/llm-memory-comparison/) collects the published scores for Mem0, Zep, Hindsight, Supermemory, MemOS, Cognee and others, with who ran each one. For the vendor leaderboards and who runs each, see the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
+Nearly every memory vendor publishes LoCoMo or LongMemEval numbers. **Treat them as self-reported.** The [LLM memory comparison](/articles/llm-memory-comparison/) collects the published scores for Mem0, Zep, Hindsight, Supermemory, MemOS, Cognee and others, with who ran each one. For the vendor leaderboards and who runs each, see the [agent memory leaderboard](/articles/agent-memory-leaderboard/). For star counts, last pushes and licences of the benchmark repositories, see [memory benchmark statistics](/articles/memory-benchmark-statistics/).
 
 Before comparing two numbers, check:
 
