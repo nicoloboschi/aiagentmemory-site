@@ -15,9 +15,9 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
 | Latest Claude Code release read | 2.1.337 (4 Dec 2026, UTC) | Claude Code GitHub releases |
-| claude-mem GitHub stars | 122,044 (7 Dec 2026); 121,988 on 6 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| claude-mem GitHub stars | 122,086 (7 Dec 2026, 11:16 UTC); 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
-Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 4 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
+Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 7 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
 ## What is Claude Code memory?
 
@@ -64,7 +64,7 @@ How the files load:
 - **HTML comments are removed.** A block-level `<!-- note -->` costs no tokens, so you can leave notes for people.
 - **Project-root CLAUDE.md survives `/compact`.** Claude Code reads it again from disk after compaction.
 
-The docs suggest keeping each file under 200 lines. A file can be up to 4 MiB; anything larger is skipped. CLAUDE.md files in subfolders load later and have a smaller limit of their own: 40,000 characters in a 200K context window (docs, read 6 December 2026). Run `/init` to generate a first CLAUDE.md from your codebase, and `/context` to see which files loaded under **Memory files**.
+The docs suggest keeping each file under 200 lines. A file can be up to 4 MiB; anything larger is skipped. CLAUDE.md files in subfolders load later and have a smaller limit of their own: 40,000 characters in a 200K context window (docs, read 7 December 2026). Run `/init` to generate a first CLAUDE.md from your codebase, and `/context` to see which files loaded under **Memory files**.
 
 ### Rules in .claude/rules/
 
@@ -178,7 +178,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,044 GitHub stars on 7 December 2026 (121,988 on 6 December, 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,086 GitHub stars on 7 December 2026 (11:16 UTC; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic.
 
 How it works, per the README:
 
@@ -204,7 +204,7 @@ Where it leads, by the numbers:
 
 - **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Claude Code compacts a long session, the hooks bring the relevant memories back. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks stay fast when the server is slow or down. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 
-The limits: it returns more context per retrieval than Mem0 by default (about 4x, by Mem0's measurement), so set a lower `max_tokens` to keep each prompt small. Each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
+The limits: it returns more context per retrieval than Mem0 by default. On BEAM 10M, Mem0 measures about 27K tokens per retrieval for Hindsight against under 7K for Mem0 (about 4x, Mem0's own figures), so set a lower `max_tokens` to keep each prompt small. Each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
 ## Built-in memory vs claude-mem vs Hindsight
 

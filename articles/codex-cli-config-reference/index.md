@@ -66,7 +66,7 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 
 ## Feature flags under `[features]`
 
-The `[features]` table turns on or off parts of Codex. OpenAI's reference lists about 25 of them. These are the ones people ask about, as the reference states them on 6 December 2026:
+The `[features]` table turns on or off parts of Codex. OpenAI's reference lists 41 `features.*` keys, sub-keys such as `features.network_proxy.*` included. These are the ones people ask about, as the reference states them on 7 December 2026:
 
 | Flag | Type | What it does |
 |---|---|---|
@@ -171,6 +171,10 @@ All the AGENTS.md files Codex reads together are capped at project_doc_max_bytes
 ### Which config.toml keys make Codex CLI use Ollama?
 
 Set oss_provider = "ollama" to make codex --oss use a local Ollama server. The reference reserves the built-in provider ids openai, ollama and lmstudio, so you cannot redefine them under [model_providers]. Full setup steps are in Codex with Ollama (OpenAI's configuration reference, read 7 December 2026).
+
+### What are the default Codex memory limits in config.toml?
+
+In OpenAI's config reference (read 7 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.167.0 sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
 
 ### Does Hindsight work with Codex CLI memory?
 
