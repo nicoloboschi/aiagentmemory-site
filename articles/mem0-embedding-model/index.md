@@ -16,7 +16,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Fact | Value | Source (read 6 Dec 2026) |
 |---|---|---|
 | License | Apache 2.0 | GitHub API, mem0ai/mem0 |
-| GitHub stars | 70,130 (18:27 UTC, 6 Dec 2026) | GitHub API |
+| GitHub stars | 70,144 (GitHub API, 7 Dec 2026) | GitHub API |
 | Python package | `mem0ai` 2.2.1 | PyPI |
 | Graph memory, open source | Removed in v3; Platform only, on Custom plans | Migration guide; pricing FAQ |
 | Free Platform tier | 10,000 adds and 1,000 retrievals a month for 30 days; then your own LLM key: 50,000 adds and 10,000 retrievals a month | Pricing FAQ |
@@ -31,7 +31,7 @@ These are Mem0's own figures and its own pricing. Every row was read on 6 Decemb
 
 The company behind it was founded by **Taranjeet Singh** and **Deshraj Yadav** and went through Y Combinator's S24 batch. Singh previously built Embedchain, an open-source RAG framework. In October 2025 Mem0 announced $24 million in combined seed and Series A funding led by Basis Set Ventures, according to [Inc42](https://inc42.com/buzz/mem0-raises-24-mn-to-scale-its-ai-memory-infrastructure).
 
-The GitHub repository had 70,130 stars at 18:27 UTC on 6 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
+The GitHub repository had 70,144 stars on 7 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
 
 ## How Mem0 stores and retrieves memory
 
@@ -57,7 +57,7 @@ That's a change from the design in the [Mem0 research paper](/articles/mem0-buil
 
 ### The read path
 
-`search` scores memories on several signals at once: **semantic** similarity, **BM25 keyword** matching and **entity** overlap. In the open-source library, keyword and entity search need the NLP extra (`pip install "mem0ai[nlp]"` plus a spaCy model); without it, search is semantic only.
+`search` ranks memories on several signals: **semantic** similarity, **keyword** matching for exact words and names, **entity** overlap (memories that mention the same person or project) and **temporal** match (memories whose dates fit the time in your question). Mem0's [How It Works](https://docs.mem0.ai/core-concepts/how-it-works) page, read 7 December 2026, says the managed Platform fuses all four. The open-source library depends on your vector store and an optional reranker, and boosts results on entity overlap alone. It has no graph and no temporal ranking, so questions like "when did I say that?" work best on the Platform.
 
 Data lives in three stores: a SQL database for facts and metadata, a vector database for embeddings, and an entity store. In the open-source library the defaults are a local Qdrant collection (at `/tmp/qdrant`) and a SQLite history file under `~/.mem0`.
 
