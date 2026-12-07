@@ -47,7 +47,7 @@ Read from the GitHub API on 7 December 2026, about 05:00 UTC. Stars move daily a
 | getzep/graphiti | 33,360 | Apache-2.0 | 7 Dec 2026 |
 | letta-ai/letta-code | 3,971 | Apache-2.0 | 7 Dec 2026 |
 | topoteretes/cognee | 33,873 | Apache-2.0 | 6 Dec 2026 |
-| langchain-ai/langmem | 1,816 | MIT | 16 Nov 2026 |
+| langchain-ai/langmem | 1,817 | MIT | 16 Nov 2026 |
 | supermemoryai/supermemory | 32,120 | MIT | 6 Dec 2026 |
 | hindsightai/hindsight (old vectorize-io link redirects) | 65,310 | MIT | 7 Dec 2026 |
 | plastic-labs/honcho | 8,406 | AGPL-3.0 | 4 Dec 2026 |

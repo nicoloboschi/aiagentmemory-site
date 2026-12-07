@@ -46,7 +46,7 @@ None of these make Letta a bad choice. If you want agents that persist, learn ac
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes (local, Docker) | Cognee Cloud | Graph plus embeddings | Python, CLI, MCP |
 | **LangMem** | Memory toolkit for LangGraph | MIT | Yes (library) | Via LangGraph Platform | Extracted memories in a LangGraph store | Python |
 | **Hindsight** | Memory server | MIT, full server | Yes (Docker, pip, Helm), every feature included | Hindsight Cloud | Facts, experiences, observations, mental models; 4-way recall; `reflect` | Python, Node, Go, REST, MCP |
-| **Supermemory** | Memory and context API | MIT (repo); server source not public | Local binary under a "lite license"; Enterprise | Supermemory API | Extracted facts, user profiles, hybrid RAG | TypeScript SDK, REST, MCP |
+| **Supermemory** | Memory and context API | Repo and plugins MIT, SDKs Apache 2.0; the memory engine is not open source (its pricing page FAQ, read 7 Dec 2026) | Local binary under a "lite license"; Enterprise | Supermemory API | Extracted facts, user profiles, hybrid RAG | TypeScript SDK, REST, MCP |
 
 Licenses are from each project's GitHub repo as of October 2026.
 
