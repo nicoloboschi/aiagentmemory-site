@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Hermes Agent** is Nous Research's open-source (MIT) AI agent. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
+**Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 7 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
 
 This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 7 December 2026. The latest stable release is v0.23.6 (2 December 2026, GitHub API, checked again 7 December). It removed the ByteRover and RetainDB memory providers. Canary builds from 4 December are test builds, not releases.
 
@@ -18,7 +18,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
-| GitHub stars, NousResearch/hermes-agent | 268,880 | 7 Dec 2026 | GitHub API (repos endpoint) |
+| GitHub stars, NousResearch/hermes-agent | 269,000 | 7 Dec 2026 | GitHub API (repos endpoint) |
 | License | MIT | 7 Dec 2026 | GitHub API (license field) |
 
 ## What is Hermes Agent?
@@ -148,7 +148,7 @@ For Hermes Agent's stars next to eight other open-source personal agents, see [o
 1. Run `hermes setup` and confirm the model works with one short question.
 2. Turn on only the tools you need with `hermes tools`. Fewer tools means a shorter prompt.
 3. Keep the built-in memory on. Add Hindsight only when you need a store the agent can search across many sessions.
-4. Look at `~/.hermes/memories/MEMORY.md` now and then. It is plain text, so you can fix a wrong entry by hand.
+4. Look at `~/.hermes/memories/MEMORY.md` now and then. It is plain text, so you can fix a wrong entry by hand. If the agent says "saved", check the file too: the memory docs (read 7 December 2026) say that small local models, roughly under 30B parameters, often confirm a save without calling the memory tool.
 5. Recheck the plugin after each Hermes release, since the plugin and the agent change together.
 
 FAQ, for quick reference:
@@ -209,7 +209,7 @@ hermes setup asks one question first: How do you want to power Hermes? You can s
 
 ### Does Hermes Agent have a memory_notifications setting?
 
-Not in v0.23.6. The example config.yaml in the NousResearch/hermes-agent repo at that tag (read 6 December 2026) has no key with that name. Its memory section has nudge_interval, which reminds the agent to consider saving memory every N user turns (the example sets 10; 0 turns it off). Its display section has suppress_warning_notifications, which hides automatic warnings such as compression and retry notices.
+Yes, in the docs at v0.23.6: display.memory_notifications takes off, on (the default, which shows a short 💾 Memory updated line in chat) or verbose (which adds a preview of the change). The example config.yaml at that tag does not list the key, and we did not confirm it in the code, so check your version before you rely on it. Read 7 December 2026. The example's memory section has nudge_interval, which reminds the agent to consider saving memory every N user turns (the example sets 10; 0 turns it off). Its display section has suppress_warning_notifications, which hides automatic warnings such as compression and retry notices.
 
 ### Can I run Hermes Agent from a second computer?
 

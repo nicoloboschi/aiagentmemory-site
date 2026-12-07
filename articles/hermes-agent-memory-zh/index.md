@@ -38,7 +38,7 @@ Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 20
 agent 用一个工具、三个动作编辑记忆：
 
 1. **add**：追加一个新条目。
-2. **patch**：用唯一的子串（`old_text`）找到条目里的一段文字，只替换这一段，条目其余部分保留。以前有一个 `replace` 动作会覆盖整个条目；文档说它已被移除，因为模型会用它把多事实条目里的其他内容抹掉（2026 年 12 月 6 日核对）。
+2. **patch**：用唯一的子串（`old_text`）找到条目里的一段文字，只替换这一段，条目其余部分保留。同一条目里出现两次的片段会被拒绝；让条目变长的 patch 仍可能超出上限，所以新文字必须装得下。以前有一个 `replace` 动作会覆盖整个条目；文档说它已被移除，因为模型会用它把多事实条目里的其他内容抹掉（2026 年 12 月 6 日核对）。
 3. **remove**：删除匹配 `old_text` 的条目。
 
 没有读取动作，因为内容已经在提示词里。完全相同的重复条目会被拒绝。如果写入会超过上限，工具会返回错误并列出当前条目，agent 必须用一批操作既腾出空间又添加新条目。Hermes 从不自动压缩记忆。文档建议用量超过 80% 时整理一次。
@@ -63,7 +63,7 @@ sessions:
 
 ### 后台审查和写入审批
 
-一次对话结束后，后台审查可以更新记忆和技能。它默认开启（`auxiliary.background_review.enabled`），默认使用主模型，输入上限为模型上下文窗口的 75%（最多 600,000 个 token）。如果你想审批写入，设置 `memory.write_approval: true`；待写入的内容会出现在 `/memory pending` 下，可以批准或拒绝。
+一次对话结束后，后台审查可以更新记忆和技能。它默认开启（`auxiliary.background_review.enabled`），默认使用主模型，输入上限为模型上下文窗口的 75%（最多 600,000 个 token）。如果你想审批写入，设置 `memory.write_approval: true`；待写入的内容会出现在 `/memory pending` 下，可以批准或拒绝。默认情况下，Hermes 会在聊天里显示一行简短的 `💾 Memory updated`。v0.23.6 的文档用 `display.memory_notifications`（`off`、`on` 或 `verbose`）设置它；该版本的示例 config.yaml 没有列出这个配置项，请先核对你的版本。
 
 从 v0.22.6 起，审查只保存对话支持的事实：每条事实都必须有用户消息或工具结果作为依据。之前，一次性的"把那个改短一点"会在 3 次测试中 3 次变成长期的"用户偏好简洁的回答"；现在是 3 次中 0 次，而你明确说出的事实（"始终用摄氏度，记住这个"）和调试时发现的环境事实仍会保存（[PR #80788](https://github.com/NousResearch/hermes-agent/pull/80788)，作者用一个故意较弱的模型做的 A/B 测试）。明确说出的长期喜好或厌恶（"不要再做 Y"）仍会保存。
 
@@ -218,7 +218,7 @@ Hindsight 插件读取 `~/.hermes/hindsight/config.json`。以下默认值来自
 
 大多数"Hermes 忘了"的报告来自少数几个原因：
 
-1. **快照是冻结的。** 写入会立即保存到磁盘，但只在下一次会话才出现在提示词中。运行 `/new` 重新加载。消息网关（Telegram、Discord）会一直是一个长会话，直到你重置它。
+1. **快照是冻结的。** 写入会立即保存到磁盘，但只在下一次会话才出现在提示词中。运行 `/new` 重新加载。消息网关（Telegram、Discord）会一直是一个长会话，直到你重置它。文档提醒，一个不重置的聊天可能作为一个会话持续数周，而且每一轮都会更贵，因为压缩会反复进行。在任务结束等自然断点运行 `/new`。
 2. **存储已满。** 达到 2,200 或 1,375 字符后，新增会失败，直到 agent 整理。在标题处或直接打开文件查看用量。
 3. **记忆被关闭。** 在 `config.yaml` 中确认 `memory_enabled` 和 `user_profile_enabled`，并确认 `memory` 没有出现在 `agent.disabled_toolsets` 里。
 4. **写入在等待审批。** 设置了 `write_approval: true` 时，在你于 `/memory pending` 下批准之前，什么都不会写入。
@@ -239,7 +239,7 @@ Hermes 在 ~/.hermes/memories/ 里保存两个小文件：MEMORY.md 存 agent �
 
 ### 为什么 Hermes 不记得我刚告诉它的事？
 
-记忆写入会立即保存到磁盘，但只会在下一次会话的系统提示词里出现，因为快照是冻结的，以保持提示词缓存稳定。运行 /new 开始新会话即可重新加载。同时检查 memory_enabled 是否为 true，以及存储是否已满。
+记忆写入会立即保存到磁盘，但只会在下一次会话的系统提示词里出现，因为快照是冻结的，以保持提示词缓存稳定。运行 /new 开始新会话即可重新加载。同时检查 memory_enabled 是否为 true，以及存储是否已满。先打开 MEMORY.md 看看保存是否真的发生：模型有时会说“已保存”，却没有调用记忆工具。按文档（2026 年 12 月 7 日读取），参数量约低于 30B 的小型本地模型经常这样。让它明确使用记忆工具，然后检查文件。
 
 ### Hermes Agent 支持哪些外部记忆插件？
 
@@ -251,7 +251,7 @@ Hermes 在 ~/.hermes/memories/ 里保存两个小文件：MEMORY.md 存 agent �
 
 ### Hermes 提示记忆已满，怎么优化？
 
-Hermes 的两个记忆文件有硬性上限：MEMORY.md 为 2,200 字符，USER.md 为 1,375 字符。超过上限的写入会被拒绝并返回错误，按文档，Hermes 从不自动压缩记忆。用量超过 80% 时就该整理一次，用量显示在记忆标题里。条目要短，外部插件最多只开一个；只有在你接受删除超过 retention_days（默认 90 天）的已结束会话时，才打开 sessions.auto_prune。
+Hermes 的两个记忆文件有硬性上限：MEMORY.md 为 2,200 字符，USER.md 为 1,375 字符。超过上限的写入会被拒绝并返回错误。文档示例的报错是：“Memory at 2,100/2,200 chars; adding this entry (250 chars) would exceed the limit by 153 chars”，然后 agent 需要在一个批次里删除或缩短条目，腾出这些空间。按文档，Hermes 从不自动压缩记忆。用量超过 80% 时就该整理一次，用量显示在记忆标题里。条目要短，外部插件最多只开一个；只有在你接受删除超过 retention_days（默认 90 天）的已结束会话时，才打开 sessions.auto_prune。
 
 ### Hermes Agent 记忆会占用大量内存（RAM）或泄漏吗？
 

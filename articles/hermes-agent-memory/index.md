@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Hermes Agent memory** is two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
+**Hermes Agent memory** is, as of 7 December 2026, two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) is an open-source (MIT) agent from Nous Research that runs in a terminal, the [Hermes Agent desktop app](/articles/hermes-agent-desktop/) or messaging apps (all sharing the same memory) and creates reusable skills from its own experience. This page covers each layer of its memory, the external providers, and what to check when memory seems broken. Details come from the official [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), re-read 6 December 2026: the two file caps, the 80% rule and the review budget all match the page as it stands today.
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) is an open-source (MIT) agent from Nous Research that runs in a terminal, the [Hermes Agent desktop app](/articles/hermes-agent-desktop/) or messaging apps (all sharing the same memory) and creates reusable skills from its own experience. This page covers each layer of its memory, the external providers, and what to check when memory seems broken. Details come from the official [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), re-read 7 December 2026 with the providers page and the v0.23.6 source: the two file caps, the 80% rule, the review budget and the memory tool's rules all match the page.
 
 ## What is Hermes Agent memory?
 
@@ -26,7 +26,7 @@ Each number below was read from its source on 6 December 2026. The memory docs a
 | Consolidate once a file is above | 80% of its cap, shown in the memory header | same page, "best practice" in the full-memory section |
 | Usage shown in the memory header (example) | 67%, 1,474 of 2,200 characters | same page, system prompt example |
 | Background review input budget | 75% of the model's context window, capped at 600,000 tokens | same page, review settings |
-| Latest stable Hermes release | v0.23.6, published 2 December 2026 (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 6 December 2026 |
+| Latest stable Hermes release | v0.23.6, published 2 December 2026 (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 7 December 2026 |
 | Hindsight recall cap per turn in Hermes | 4,096 tokens (`recall_max_tokens`) | [Hindsight's Hermes integration docs](https://github.com/vectorize-io/hindsight/blob/main/hindsight-docs/docs-integrations/hermes.md), read 7 December 2026; default 4096 and `recall_types` default `observation` both confirmed |
 
 The cap is the number that decides most "memory is full" reports. The 80% rule is a docs suggestion, not a hard limit: Hermes refuses a write that goes over the cap and never trims memory by itself.
@@ -54,7 +54,7 @@ Entries are separated by `§`. The injected block has a header showing usage (fo
 The agent edits memory with one tool and three actions:
 
 1. **add**: append a new entry.
-2. **patch**: find a span inside one entry by a unique substring (`old_text`) and replace only that span. The rest of the entry stays. Hermes used to have a `replace` action that overwrote the whole entry; the docs say it was removed because models used it to wipe other facts in multi-fact entries (checked 6 December 2026).
+2. **patch**: find a span inside one entry by a unique substring (`old_text`) and replace only that span. The rest of the entry stays. A span that appears twice in the entry is rejected, and a patch that makes an entry longer can still overflow the cap, so the new text must fit. Hermes used to have a `replace` action that overwrote the whole entry; the docs say it was removed because models used it to wipe other facts in multi-fact entries (checked 6 December 2026).
 3. **remove**: delete the entry matching `old_text`.
 
 There's no read action, since the content is already in the prompt. Exact duplicates are rejected. When a write would go over the limit, the tool returns an error with the current entries, and the agent must send one batch of operations that frees space and adds the new entry. Hermes never compacts memory on its own. The docs suggest consolidating once usage passes 80%.
@@ -79,7 +79,7 @@ Only ended sessions are deleted, aged from their last activity, and pruning runs
 
 ### Background review and write approval
 
-After a conversation, a background review can update memory and skills. It's on by default (`auxiliary.background_review.enabled`), uses the main model unless you set another, and caps input at 75% of the model's context window (up to 600,000 tokens). If you want to approve writes, set `memory.write_approval: true`; staged writes then appear under `/memory pending` and can be approved or rejected.
+After a conversation, a background review can update memory and skills. It's on by default (`auxiliary.background_review.enabled`), uses the main model unless you set another, and caps input at 75% of the model's context window (up to 600,000 tokens). By default Hermes shows a short `💾 Memory updated` line in chat. The v0.23.6 docs set this with `display.memory_notifications` (`off`, `on` or `verbose`); the example config at that tag doesn't list the key, so check your version. If you want to approve writes, set `memory.write_approval: true`; staged writes then appear under `/memory pending` and can be approved or rejected.
 
 Since v0.22.6 the review saves only facts the conversation supports: a user message or a tool result must back each one. Before, a one-off "make that one shorter" became a lasting "User prefers concise responses" in 3 of 3 test runs; now 0 of 3, while facts you state ("always use Celsius, remember that") and environment facts found while debugging are still saved ([PR #80788](https://github.com/NousResearch/hermes-agent/pull/80788), the PR author's own A/B with a deliberately weak model). A stated standing like or dislike ("stop doing Y") still counts.
 
@@ -238,7 +238,7 @@ The two that matter most for "Hermes remembers wrong things": the review no long
 
 Most "Hermes forgot" reports come from a handful of causes:
 
-1. **The snapshot is frozen.** Writes save to disk at once but show up in the prompt only next session. Run `/new` to reload. Messaging gateways (Telegram, Discord) are one long session until you reset them.
+1. **The snapshot is frozen.** Writes save to disk at once but show up in the prompt only next session. Run `/new` to reload. Messaging gateways (Telegram, Discord) are one long session until you reset them. The docs warn that a chat left running can last weeks as one session, and each turn gets more expensive as compaction repeats. Run `/new` at a natural break, such as the end of a task.
 2. **The store is full.** At 2,200 or 1,375 characters, new adds fail until the agent consolidates. Check usage in the header or open the files.
 3. **Memory is disabled.** Confirm `memory_enabled` and `user_profile_enabled` in `config.yaml`, and that `memory` isn't listed under `agent.disabled_toolsets`.
 4. **Writes are staged.** With `write_approval: true`, nothing lands until you approve it under `/memory pending`.
@@ -259,7 +259,7 @@ Hermes keeps two small files in ~/.hermes/memories/: MEMORY.md for the agent's n
 
 ### Why doesn't Hermes remember what I just told it?
 
-Memory writes save to disk right away but only appear in the system prompt in the next session, because the snapshot is frozen to keep the prompt cache stable. Run /new to start a fresh session and reload it. Also check that memory_enabled is true and that the store isn't full.
+Memory writes save to disk right away but only appear in the system prompt in the next session, because the snapshot is frozen to keep the prompt cache stable. Run /new to start a fresh session and reload it. Also check that memory_enabled is true and that the store isn't full. Open MEMORY.md to see whether the save happened at all: the model sometimes says it saved a fact without calling the memory tool, and the docs (read 7 December 2026) say small local models, roughly under 30B parameters, do this often. Ask it to use the memory tool, then check the file.
 
 ### Which external memory providers does Hermes Agent support?
 
@@ -275,7 +275,7 @@ Yes, in two ways. MEMORY.md and USER.md load into every new session. Older conve
 
 ### Why does Hermes say memory is full, and how do I optimize it?
 
-Hermes's two memory files have hard caps: MEMORY.md at 2,200 characters and USER.md at 1,375. A write over the cap is refused with an error, and per the docs Hermes never compacts memory on its own. Consolidate once usage passes 80%, which the memory header shows. Keep entries short, run one external provider at most, and turn on sessions.auto_prune only if you accept deleting ended sessions past retention_days (default 90).
+Hermes's two memory files have hard caps: MEMORY.md at 2,200 characters and USER.md at 1,375. A write over the cap is refused with an error. The docs' example reads 'Memory at 2,100/2,200 chars; adding this entry (250 chars) would exceed the limit by 153 chars', and the agent then has to send one batch that removes or shortens entries to free that room. Per the docs Hermes never compacts memory on its own. Consolidate once usage passes 80%, which the memory header shows. Keep entries short, run one external provider at most, and turn on sessions.auto_prune only if you accept deleting ended sessions past retention_days (default 90).
 
 ### Does Hermes Agent memory use a lot of RAM or leak?
 

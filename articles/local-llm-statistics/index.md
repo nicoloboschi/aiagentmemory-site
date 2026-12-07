@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/local-llm-statistics/ · Updated 2026
 
 On 2026-12-07, Ollama had the most GitHub stars of the 10 local LLM projects we checked (189,437) and the most PyPI downloads (12,003,135 for its `ollama` package last month). These local LLM statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 10:34 UTC. We did not run any model ourselves.
 
-Local runners do not keep memory. Ollama, LM Studio and llama.cpp process each request on its own. If you want a local model to remember past chats, see [how to give a local LLM memory](/articles/how-to-give-local-llm-memory/), [Claude Code with Ollama](/articles/claude-code-ollama/) and [Codex with Ollama](/articles/codex-ollama/).
+Local runners do not keep memory. Ollama, LM Studio and llama.cpp process each request on its own. If you want a local model to remember past chats, see [how to give a local LLM memory](/articles/how-to-give-local-llm-memory/), [Claude Code with Ollama](/articles/claude-code-ollama/) and [codex ollama](/articles/codex-ollama/).
 
 For the same kind of numbers on agent memory projects, see [agent memory statistics](/articles/agent-memory-statistics/). For coding agents, see [AI coding agent statistics](/articles/ai-coding-agent-statistics/).
 

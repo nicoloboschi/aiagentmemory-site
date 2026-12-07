@@ -129,7 +129,7 @@ Hermes Agent 是 Nous Research 开发的开源（MIT）智能体，运行在你�
 
 ### Hermes Agent 有 memory_notifications 设置吗？
 
-v0.23.6 没有。NousResearch/hermes-agent 仓库里该版本的示例 config.yaml（2026 年 12 月 6 日读取）没有这个名字的配置项。memory 部分有 nudge_interval，示例设为 10，表示每 10 个用户回合提醒 agent 考虑保存记忆，设为 0 关闭。display 部分有 suppress_warning_notifications，用来隐藏压缩、重试等自动警告。
+有。v0.23.6 的记忆文档（2026 年 12 月 7 日读取）描述了 display.memory_notifications，可设为 off、on（默认，在聊天中显示一行简短的 💾 Memory updated）或 verbose（附带变更预览）。但该版本的示例 config.yaml 没有列出这个配置项，我们也没有在代码中确认，所以依赖前请先核对你的版本。示例的 memory 部分有 nudge_interval，示例设为 10，表示每 10 个用户回合提醒 agent 考虑保存记忆，设为 0 关闭。display 部分有 suppress_warning_notifications，用来隐藏压缩、重试等自动警告。
 
 ### 我能从第二台电脑运行 Hermes Agent 吗？
 

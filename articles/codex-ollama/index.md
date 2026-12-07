@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
+**`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 7 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
 
 ## Quick setup
 
@@ -108,7 +108,7 @@ Hindsight's README lists Ollama among its 25+ LLM providers. So if you host the 
 
 Where Hindsight fits, with its sourced strengths:
 
-- **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M. Mem0's Platform scores 64.1 at 1M and 48.6 at 10M. Mem0's figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight). Hindsight's are its own Vectorize runs. Both are vendor-run, so check them on your own data.
+- **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M. Mem0's Platform scores 64.1 at 1M and 48.6 at 10M. Mem0's figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight). Hindsight's are its own Vectorize runs. Both are vendor-run, so check them on your own data. Other vendors self-report higher BEAM scores under their own settings, so this is not a ranking across the field.
 - **Open source.** The Hindsight server is MIT-licensed with the full feature set, so you can run the whole stack on your own machine.
 - **Coding sessions with Codex CLI.** In Hindsight's own coding-agent test (sdebench, run by Vectorize, so not independent), Codex CLI needed fewer corrections per task with Hindsight: 1.34 to 0.47. Agent cost per task went from $0.577 to $0.276. The memory model there was a cloud model, gemini-2.5-flash-lite, not a local one. Memory did not change how many of the 61 tasks were solved: 60 or 61 either way.
 
@@ -160,7 +160,7 @@ In ~/.codex/ollama-launch.config.toml. Ollama's Codex page, read 7 December 2026
 
 ### Does Codex web search work with Ollama?
 
-Yes. Web-search requests sent through the Ollama profile are run by Ollama, for both local and cloud models. Sign in with ollama signin first. To turn web search off for one session, run codex --profile ollama-launch -c 'web_search="disabled"'. Source: Ollama's Codex page, read 6 December 2026.
+Yes. Web-search requests sent through the Ollama profile are run by Ollama, for both local and cloud models. Sign in with ollama signin first. To turn web search off for one session, run codex --profile ollama-launch -c 'web_search="disabled"'. On the ChatGPT Desktop route, Ollama limits web search to three calls per response. Sources: Ollama's Codex page, read 6 December 2026, and Ollama's ChatGPT Desktop page, read 7 December 2026.
 
 ### Does Codex memory work with Ollama models?
 
@@ -172,7 +172,7 @@ Yes, from Ollama v0.34.0 or newer. In the Ollama desktop app, open Apps and turn
 
 ### What is ollama launch codex-app?
 
-Neither Ollama Codex page, read 6 December 2026, names an ollama launch codex-app command, so treat that command as unconfirmed. The documented route for the Codex app is ChatGPT Desktop. In the Ollama desktop app, open Apps, turn ChatGPT (Desktop) on, then pick models in Ollama Settings. You need Ollama v0.34.0 or newer.
+Neither Ollama's Codex page nor its ChatGPT Desktop page, both read 7 December 2026, names an ollama launch codex-app command, so treat that command as unconfirmed. The documented route for the Codex app is ChatGPT Desktop. In the Ollama desktop app, open Apps, turn ChatGPT (Desktop) on, then pick models in Ollama Settings. You need Ollama v0.34.0 or newer.
 
 ### How do I run Codex with Ollama on another computer?
 
