@@ -161,6 +161,8 @@ How facts reach the prompt matters as much as how they're stored:
 
 Keep the memory block small. A few precise facts beat twenty loose matches, and every irrelevant fact is a chance for the model to get distracted.
 
+To see the write, store, retrieve and inject steps that turn these facts into prompt text, read [how does memory work in AI](/articles/how-ai-memory-works/).
+
 
 ## FAQ
 

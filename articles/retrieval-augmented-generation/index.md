@@ -205,6 +205,8 @@ Hindsight now keeps documents too. Its knowledge banks (v1.3.0, 24 November 2026
 
 A quick test: if you'd store the information in a CMS or a wiki, it belongs in RAG. If you'd store it in a CRM or user profile, it belongs in memory.
 
+For the step-by-step loop behind any memory layer (write, store, retrieve, inject), see [how does memory work in AI](/articles/how-ai-memory-works/).
+
 
 ## FAQ
 

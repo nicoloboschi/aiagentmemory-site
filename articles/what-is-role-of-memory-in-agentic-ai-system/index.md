@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated
 
 **AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
 
-This guide covers what agent memory is, the four memory types, how memory systems write and retrieve data, how they're evaluated, and the main tools you can use today. The numbers and quotes in its dated tables were re-read on 5 December 2026, and each says where it came from.
+This guide covers what agent memory is, the four memory types, how memory systems write and retrieve data, how they're evaluated, and the main tools you can use today. The numbers and quotes in its dated tables were re-read between 5 and 7 December 2026, and each says where it came from.
 
 ## What is AI agent memory?
 
@@ -169,7 +169,7 @@ The table below lists the most used memory systems. Licenses and star counts wer
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,132 GitHub stars (GitHub API, 7 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature.
+- **Mem0** has 70,132 GitHub stars (GitHub API, 7 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`. The older `letta-ai/letta` repo is not archived (GitHub API, 6 Dec 2026), but its last push was 18 Oct 2026.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key.

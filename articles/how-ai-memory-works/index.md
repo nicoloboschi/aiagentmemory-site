@@ -110,17 +110,17 @@ Developers who build their own agent pick a tool for these parts or write them. 
 
 ### How popular memory tools run the four steps
 
-The same loop, as four widely used tools build it, per their own docs:
+The same loop, as five widely used tools build it, per their own docs:
 
-| Step | [Mem0](/articles/what-is-mem0-ai/) | [Zep / Graphiti](/articles/what-is-zep-memory/) | [Letta](/articles/letta-ai-guide/) | [Hindsight](/articles/ai-memory-hindsight/) |
-|---|---|---|---|---|
-| Write | `add`: an LLM extracts facts and entities, skips duplicates | Episodes become graph nodes and edges, added incrementally | The agent edits its own memory files with file tools | `retain`: an LLM extracts facts, time, entities and links |
-| Store | SQL (facts), vector store, entity store | Knowledge graph with a valid time on each fact | Git-backed memory files (MemFS) | PostgreSQL + pgvector |
-| Retrieve | `search`: semantic, keyword (BM25) and entity signals, scored together | Hybrid search over graph edges | Files at the memory root load every turn; the agent searches the rest with file tools | Meaning, keyword, graph and time search in parallel, then rerank |
-| Inject | Your app decides which returned memories go in the prompt | Your app (or Zep's context block) | Root memory files go into the system prompt every turn | Your app, or Hindsight's plugins and LLM wrapper |
-| Update | Each add runs a context lookup, then ADD-only: the new fact sits beside the old one, and retrieval ranks current facts first | Old fact is invalidated, not deleted, so history stays queryable | The agent edits its files | Related facts merge into observations that get refined |
+| Step | [Mem0](/articles/what-is-mem0-ai/) | [Zep / Graphiti](/articles/what-is-zep-memory/) | [Letta](/articles/letta-ai-guide/) | [Hindsight](/articles/ai-memory-hindsight/) | [LangGraph](https://docs.langchain.com/oss/python/langgraph/memory) |
+|---|---|---|---|---|---|
+| Write | `add`: an LLM extracts facts and entities, skips duplicates | Episodes become graph nodes and edges, added incrementally | The agent edits its own memory files with file tools | `retain`: an LLM extracts facts, time, entities and links | Your code saves memories, in the hot path (before the reply) or in a background job |
+| Store | SQL (facts), vector store, entity store | Knowledge graph with a valid time on each fact | Git-backed memory files (MemFS) | PostgreSQL + pgvector | JSON documents in a store, filed under a namespace (like a folder) and a key (like a file name) |
+| Retrieve | `search`: semantic, keyword (BM25) and entity signals, scored together | Hybrid search over graph edges | Files at the memory root load every turn; the agent searches the rest with file tools | Meaning, keyword, graph and time search in parallel, then rerank | Your code searches a namespace; cross-namespace search uses content filters |
+| Inject | Your app decides which returned memories go in the prompt | Your app (or Zep's context block) | Root memory files go into the system prompt every turn | Your app, or Hindsight's plugins and LLM wrapper | Your app adds the results to the prompt |
+| Update | Each add runs a context lookup, then ADD-only: the new fact sits beside the old one, and retrieval ranks current facts first | Old fact is invalidated, not deleted, so history stays queryable | The agent edits its files | Related facts merge into observations that get refined | A profile is rewritten: pass the old one to the model and save a new one, which the docs say gets error-prone as it grows |
 
-Sources, re-read 5 December 2026: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) and its [v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [MemFS docs](https://docs.letta.com/concepts/memfs), and Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight) or the agent itself (Letta).
+Sources, re-read 5 to 7 December 2026: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) and its [v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [MemFS docs](https://docs.letta.com/concepts/memfs), LangGraph's [memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 7 December), and Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight), the agent itself (Letta), or your own code, which picks the hot-path or background timing (LangGraph).
 
 Cloud platforms now ship the same parts as a managed service. [Azure AI Foundry memory](/articles/azure-ai-foundry-long-term-memory/) is in public preview; Microsoft says you pay for the chat and embedding models the store uses, and its pages list no separate memory meter (Microsoft Learn, read 2026-11-29).
 

@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
 
-Building it well comes down to a handful of design choices: what to store, how to index it, how to search it, and how the model reads what comes back. This page walks through each, using findings from the LongMemEval benchmark, then shows a working example. The pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/), covers memory types and tools in more breadth.
+**To design it for a conversational AI, make seven choices:** the scope (per user, agent or team, and refuse any call with no ID), what to keep, when to write it, how to index it, how to retrieve before each model call under a fixed token budget, how to handle updates and deletes, and how to test it on your own questions. This page walks through each, using findings from the LongMemEval benchmark, then shows a working example. The pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/), covers memory types and tools in more breadth.
 
 ## What is long-term memory in AI agents?
 
@@ -269,6 +269,7 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 | Tool | How it stores long-term memory | Notes |
 |---|---|---|
 | Mem0 | LLM-extracted facts in a vector store, with entity linking | Library or hosted platform |
+| LangGraph store | JSON documents under a namespace and key, which your code writes and searches | Your code decides what to write and when; read 7 Dec 2026 in [LangGraph's memory docs](https://docs.langchain.com/oss/python/langgraph/memory) |
 | Zep / Graphiti | Temporal knowledge graph; facts carry validity windows | Graphiti is open source; Zep is the managed service |
 | Letta | Agent-editable memory files in a git-backed filesystem | A full agent runtime, not a plug-in library |
 | LangMem | Any LangGraph store; hot-path tools or background extraction | Best fit if you already use LangGraph |
@@ -277,7 +278,7 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 | [AWS AgentCore Memory](/articles/building-smarter-ai-agents-agentcore-long-term-memory-deep-dive/) | Records extracted from events by semantic, preference, summary or episodic strategies; `IngestData` writes to long-term memory directly | Managed AWS service, priced per stored record |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | Facts and experiences on Postgres, consolidated into observations and mental models; 4-way recall (semantic, BM25, graph, temporal) | MIT, every feature self-hostable; `reflect` reasons over memories; BEAM 1M 73.9 and 10M 64.1 (vendor-run) |
 
-History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval (its benchmark cards, read 4 December 2026; today's read confirmed the 27K BEAM 10M figure) against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 Checked numbers for long-term memory, re-read 7 December 2026 from Mem0's comparison page, which lists both systems (every figure below matches the page that day). All of them are vendor-run:
 
@@ -297,7 +298,7 @@ Picking between them depends on your data and stack; the decision guide is in [h
 
 Storage isn't the limit. A database holds millions of items. The real limits are elsewhere:
 
-- **Retrieval quality.** LongMemEval found commercial chat assistants and long-context LLMs showed "a 30% accuracy drop" on information across sustained interactions (abstract re-read 4 December 2026), and that long-context LLMs lose 30% to 60% of their accuracy on its LongMemEval_S setting compared with being handed only the relevant sessions.
+- **Retrieval quality.** LongMemEval found commercial chat assistants and long-context LLMs showed "a 30% accuracy drop" on information across sustained interactions (abstract re-read 4 December 2026), and that long-context LLMs lose 30% to 60% of their accuracy on its LongMemEval_S setting compared with being handed only the relevant sessions (the paper's experiments, read in its HTML on 7 December 2026).
 - **Changing facts.** When a user's situation changes, systems that can't tell old from new facts return either one.
 - **Extraction errors.** An LLM decides what to save. It can drop details or record things that were never said, and every bad memory gets reused.
 - **Token budget.** Only a few hundred to a few thousand tokens of memory fit usefully in each prompt. More memories mean more ranking, not more context.
