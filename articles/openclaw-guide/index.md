@@ -11,6 +11,14 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 
 **Short answer:** OpenClaw keeps its memory as Markdown files in `~/.openclaw/workspace` (MEMORY.md, USER.md and dated daily notes). Its search over those notes uses an embedding model, OpenAI by default. For months of history, add the Hindsight plugin.
 
+| Fact | Value | Date | Source |
+|---|---|---|---|
+| Latest stable release | v2026.12.4 (00:27 UTC) | 7 Dec 2026 | GitHub releases, openclaw/openclaw |
+| Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
+| License | MIT | 7 Dec 2026 | README and LICENSE file |
+| Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
+| GitHub stars, openclaw/openclaw | 395,762 | 7 Dec 2026 | GitHub API (repos endpoint) |
+
 ## What is OpenClaw?
 
 **OpenClaw is a personal AI assistant you host yourself, with no paid tier or hosted service.** Its README says state, memory and credentials stay on your hardware. Models and agent harnesses, such as Claude, Codex or a local model, are plugins you can swap without changing the rest of the setup.
@@ -97,19 +105,19 @@ To add skills (install from ClawHub, write a SKILL.md, check before you install)
 
 For OpenClaw's stars and npm downloads next to eight other open-source personal agents, see [open-source personal AI agent statistics](/articles/personal-ai-agent-statistics/).
 
-## What the README says, checked 6 December 2026
+## What the README says, checked 6 and 7 December 2026
 
-The install and cost claims on this page come from the [OpenClaw README](https://github.com/openclaw/openclaw), read on 6 December 2026. Each row is one line of it.
+The install and cost claims on this page come from the [OpenClaw README](https://github.com/openclaw/openclaw), read on 6 and 7 December 2026. Each row is one line of it.
 
 | Question | What the README says | Date checked |
 |---|---|---|
 | Install on macOS, Linux or WSL2 | The `curl -fsSL https://openclaw.ai/install.sh` command, piped to bash | 6 Dec 2026 |
-| Node.js version for a package install | Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer; 24.22.1+ or 26.12.1+ recommended for security | 6 Dec 2026 |
-| npm flag | `--allow-scripts=openclaw` for npm 12 or npm 11.16 and newer; omit it on npm 11.15 and older | 6 Dec 2026 |
+| Node.js version for a package install | Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer; 24.22.1+ or 26.12.1+ recommended for security | 7 Dec 2026 |
+| npm flag | `--allow-scripts=openclaw` for npm 12 or npm 11.16 and newer; omit it on npm 11.15 and older | 7 Dec 2026 |
 | Onboarding after a package install | `openclaw onboard --install-daemon` | 6 Dec 2026 |
-| Paid tier | None: "no paid tier, hosted service, or token" | 6 Dec 2026 |
-| License | MIT (the LICENSE file, © OpenClaw Foundation) | 6 Dec 2026 |
-| Update check | On by default; `update.checkOnStart: false` stops update telemetry and automatic updates | 6 Dec 2026 |
+| Paid tier | None: "no paid tier, hosted service, or token" | 7 Dec 2026 |
+| License | MIT (the LICENSE file, © OpenClaw Foundation) | 7 Dec 2026 |
+| Update check | On by default; `update.checkOnStart: false` stops update telemetry and automatic updates | 7 Dec 2026 |
 
 ## Commands you will use
 
@@ -142,6 +150,14 @@ FAQ, for quick reference:
 
 
 ## FAQ
+
+### How is OpenClaw different from Hermes Agent?
+
+Both are MIT-licensed agents you run on your own machine, and both keep memory in plain files. OpenClaw's center is its Gateway, which runs sessions, tools and chat channels, and its memory is Markdown files in the agent workspace (MEMORY.md, USER.md and daily notes). Hermes Agent's README describes a learning loop that creates skills from experience and searches past conversations. Its built-in memory is two small text files plus a session database. Read the README of each, checked 7 December 2026. For the memory comparison, see OpenClaw vs Hermes Agent memory.
+
+### Which embedding provider does OpenClaw memory use, and can it run without an API bill?
+
+OpenAI is the default. Setting memory.search.provider switches to Gemini, Voyage, Mistral, Bedrock, DeepInfra, a local GGUF model, Ollama, LM Studio, GitHub Copilot or an OpenAI-compatible endpoint. The local options run on your own machine, so they avoid a per-call embedding bill; the memory docs give no price for them, so that is our reading. memory.search.provider: "none" turns on keyword-only search. Source: OpenClaw memory docs, read 7 December 2026.
 
 ### How do I install OpenClaw?
 

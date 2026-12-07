@@ -18,7 +18,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
-| GitHub stars, NousResearch/hermes-agent | 268,816 | 7 Dec 2026 | GitHub API (repos endpoint) |
+| GitHub stars, NousResearch/hermes-agent | 268,880 | 7 Dec 2026 | GitHub API (repos endpoint) |
 | License | MIT | 7 Dec 2026 | GitHub API (license field) |
 
 ## What is Hermes Agent?
@@ -162,6 +162,10 @@ FAQ, for quick reference:
 
 
 ## FAQ
+
+### What is Hermes Agent?
+
+Hermes Agent is an open-source (MIT) agent from Nous Research that you run on your own machine or a cheap server. You talk to it in the terminal or through Telegram, Discord, Slack, WhatsApp, Signal or CLI, and you switch models with hermes model. Its README, read 7 December 2026, describes an agent that creates skills from experience and searches its past conversations.
 
 ### How do I install Hermes Agent?
 

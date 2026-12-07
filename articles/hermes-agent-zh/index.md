@@ -119,6 +119,10 @@ Hermes 也能连接 MCP 服务器，把外部工具加进 Agent。MCP 的设置�
 
 ## FAQ
 
+### Hermes Agent 是什么？
+
+Hermes Agent 是 Nous Research 开发的开源（MIT）智能体，运行在你自己的电脑或廉价服务器上。你可以在终端里和它对话，也可以通过 Telegram、Discord、Slack、WhatsApp、Signal 或 CLI 与它交流，用 hermes model 切换模型。其 README（2026 年 12 月 7 日读取）描述的是一个能从经验中创建技能、并检索过去对话的智能体。
+
 ### 如何安装 Hermes Agent？
 
 在 Linux、macOS 或 WSL2 上运行 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash。原生 Windows 请使用 Hermes 文档中的 PowerShell 一行命令。然后运行 hermes setup 打开完整的设置向导，或运行 hermes model 选择模型提供商。

@@ -1,6 +1,6 @@
 # Ollama Launch Codex (2026): Local Models Setup and Memory
 
-> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama docs read 2026-12-06.
+> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama's Codex and context pages read 7 December 2026.
 
 Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-07 · aiagentmemory.org
 
@@ -57,7 +57,7 @@ Ollama is the most-starred and most-downloaded local runner we checked, as of 22
 
 ## Context length: the setting that decides local results
 
-Codex reads a lot of files and tool output, so a small context window cuts it short. Ollama's Codex page (a note, read 6 December 2026) says to use at least 64k tokens. Ollama's context-length page sets the default by GPU memory, and that default is far below 64k on most consumer cards. The numbers, all read 6 December 2026:
+Codex reads a lot of files and tool output, so a small context window cuts it short. Ollama's Codex page (a note, read 7 December 2026) says to use at least 64k tokens. Ollama's context-length page sets the default by GPU memory, and that default is far below 64k on most consumer cards. The numbers, all read 6 and 7 December 2026:
 
 | Setting | Value | Source |
 |---|---|---|
@@ -73,7 +73,7 @@ Check the setting with `ollama ps`. Its `CONTEXT` column shows the length the lo
 
 ## Ollama or LM Studio for Codex
 
-Codex works with either runner through its `--oss` flag. The two vendors' own Codex pages, both read 6 December 2026, set different defaults:
+Codex works with either runner through its `--oss` flag. The two vendors' own Codex pages, read 6 and 7 December 2026, set different defaults:
 
 | | Ollama | LM Studio |
 |---|---|---|
@@ -102,7 +102,7 @@ Ollama's page says each model keeps its own context window, vision and thinking 
 
 Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS.md files. For what those do, see [Codex memory](/articles/codex-memory/). Ollama's page says nothing about how a local model uses them, so test them on your own repo. For a store that keeps facts across sessions with a local model, see [how to give local LLM memory](/articles/how-to-give-local-llm-memory/).
 
-If you want facts to carry across sessions and tools, a separate memory store is the usual route. [Hindsight](https://github.com/vectorize-io/hindsight) is one option. Its Coding Agents package covers Codex CLI, along with 21 other CLI agents. Install it from your repo folder with `npx @vectorize-io/hindsight-coding-agents install all`, or name one agent, per the [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents), read 2026-11-12. Each repo gets its own memory bank, and every agent in that package shares it.
+If you want facts to carry across sessions and tools, a separate memory store is the usual route. [Hindsight](https://github.com/vectorize-io/hindsight) is one option. Its Coding Agents package covers Codex CLI, along with 21 other CLI agents. Install it from your repo folder with `npx @vectorize-io/hindsight-coding-agents install all`, or name one agent, per the [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents), read 2026-11-12. For Codex alone, `npx @vectorize-io/hindsight-coding-agents install codex` adds three hooks in `~/.codex/hooks.json` and an MCP entry in `config.toml`. It needs `codex_hooks = true`, and the page does not say where to set it. Each repo gets its own memory bank, and every agent in that package shares it.
 
 Hindsight's README lists Ollama among its 25+ LLM providers. So if you host the Hindsight server yourself, its memory writes can run on a local Ollama model. Hindsight 1.3.1 (2 December 2026) also fixed consolidation stalls with Ollama, per its release notes. Its Coding Agents package covers 22 CLI agents, Codex CLI among them. This page did not test how well a small local model extracts facts, so check the result on your own sessions.
 
@@ -110,6 +110,7 @@ Where Hindsight fits, with its sourced strengths:
 
 - **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M. Mem0's Platform scores 64.1 at 1M and 48.6 at 10M. Mem0's figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight). Hindsight's are its own Vectorize runs. Both are vendor-run, so check them on your own data.
 - **Open source.** The Hindsight server is MIT-licensed with the full feature set, so you can run the whole stack on your own machine.
+- **Coding sessions with Codex CLI.** In Hindsight's own coding-agent test (sdebench, run by Vectorize, so not independent), Codex CLI needed fewer corrections per task with Hindsight: 1.34 to 0.47. Agent cost per task went from $0.577 to $0.276. The memory model there was a cloud model, gemini-2.5-flash-lite, not a local one. Memory did not change how many of the 61 tasks were solved: 60 or 61 either way.
 
 The limits: each memory write calls an LLM, so a local model makes every save slower. Recall also returns more context than a simple file, so set a lower `max_tokens` if your local context is tight. For one small project, Codex's own memory and an AGENTS.md file may be enough.
 
@@ -120,10 +121,14 @@ The limits: each memory write calls an LLM, so a local model makes every save sl
 3. Keep AGENTS.md for rules you always want followed.
 4. Add a memory store only when sessions need to remember each other. [Hindsight](/articles/ai-memory-hindsight/) is the one this site covers in depth.
 
-Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) (read 2026-12-07; its commands, profile file and 64k note match this page); [Ollama, ChatGPT Desktop](https://docs.ollama.com/integrations/chatgpt) (read 2026-12-07; the v0.34.0 rule and the chat and voice routing match); [Ollama, context length](https://docs.ollama.com/context-length) (read 2026-12-07; the VRAM defaults match the table); [OpenAI, Codex CLI install](https://developers.openai.com/codex/cli) (read 2026-12-06); [Hindsight README](https://github.com/vectorize-io/hindsight); [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) (read 2026-11-12); [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight).
+Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) (read 2026-12-07; its commands, profile file and 64k note match this page); [LM Studio, Codex integration](https://lmstudio.ai/docs/integrations/codex) (read 2026-12-07; port 1234, `codex --oss`, the default model and the ~25k note match the table); [Ollama, ChatGPT Desktop](https://docs.ollama.com/integrations/chatgpt) (read 2026-12-07; the v0.34.0 rule and the chat and voice routing match); [Ollama, context length](https://docs.ollama.com/context-length) (read 2026-12-07; the VRAM defaults match the table); [OpenAI, Codex CLI install](https://developers.openai.com/codex/cli) (read 2026-12-06); [Hindsight README](https://github.com/vectorize-io/hindsight); [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) (read 2026-11-12); [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight).
 
 
 ## FAQ
+
+### What is the difference between ollama launch codex and codex --oss?
+
+ollama launch codex refreshes Ollama's model list and starts Codex on its own Ollama profile. codex --oss only tells Codex to use Ollama as the model provider, and you name the model yourself with -m. Use ollama launch codex --config to save the setup without starting Codex. Ollama's Codex page, read 7 December 2026, describes both.
 
 ### How do I run Codex CLI with Ollama?
 

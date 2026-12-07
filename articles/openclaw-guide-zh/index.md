@@ -114,6 +114,14 @@ OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考�
 
 ## FAQ
 
+### OpenClaw 和 Hermes Agent 有什么不同？
+
+两者都是 MIT 许可、运行在你自己电脑上的智能体，记忆都保存在普通文件里。OpenClaw 的核心是 Gateway，它负责会话、工具和聊天渠道；它的记忆是智能体工作区里的 Markdown 文件（MEMORY.md、USER.md 和每日笔记）。Hermes Agent 的 README 描述的是一个能从经验中创建技能、并检索过去对话的学习循环；其内置记忆是两个小文本文件加一个会话数据库。两者的 README 均于 2026 年 12 月 7 日核对。记忆方面的比较见《OpenClaw vs Hermes Agent 记忆》。
+
+### OpenClaw 记忆用哪个嵌入提供商？能不花 API 费用运行吗？
+
+默认是 OpenAI。设置 memory.search.provider 可切换到 Gemini、Voyage、Mistral、Bedrock、DeepInfra、本地 GGUF 模型、Ollama、LM Studio、GitHub Copilot 或兼容 OpenAI 的接口。本地选项在你自己的机器上运行，因此避免了按次计费的嵌入费用；记忆文档没有给出这些选项的价格，这是我们的理解。memory.search.provider: "none" 可开启仅关键词搜索。来源：OpenClaw 记忆文档，2026 年 12 月 7 日读取。
+
 ### 如何安装 OpenClaw？
 
 在 macOS、Linux 或 WSL2 上运行 curl -fsSL https://openclaw.ai/install.sh | bash。在 Windows 上，运行 openclaw.ai 提供的 PowerShell 安装脚本。安装脚本会启动入门引导。如果你自己管理 Node.js，运行 npm install -g openclaw@latest，然后运行 openclaw onboard --install-daemon。
