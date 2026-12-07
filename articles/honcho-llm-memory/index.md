@@ -282,7 +282,7 @@ Honcho 3.5.0 (30 October 2026) makes explicit conclusions cite the messages they
 
 ### What does Honcho cost?
 
-On the managed service (honcho.dev home page, checked 6 December 2026): $2.00 per 1M tokens ingested, which covers storage and reasoning; context() reads are free and unlimited; dreaming is included. Chat questions cost $0.001 (minimal), $0.01 (low), $0.05 (medium), $0.10 (high) or $0.50 (max) per query. New accounts get $5 of free credits, plus $5 a month when a card is added. Self-hosting is free apart from your own LLM and database costs.
+On the managed service (honcho.dev home page, checked 7 December 2026): $2.00 per 1M tokens ingested, which covers storage and reasoning; context() reads are free and unlimited; dreaming is included. Chat questions cost $0.001 (minimal), $0.01 (low), $0.05 (medium), $0.10 (high) or $0.50 (max) per query. New accounts get $5 of free credits, plus $5 a month when a card is added. Self-hosting is free apart from your own LLM and database costs.
 
 ### Which LLM does Honcho use, and can I change it?
 
