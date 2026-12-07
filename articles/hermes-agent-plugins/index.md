@@ -311,6 +311,8 @@ def register(ctx) -> None:
 
 Read secrets with `get_secret()`, not `os.environ`, so each Hermes profile gets its own key. Run slow work in `sync_turn()` on a thread from `agent.memory_provider.spawn_context_thread`, since the docs say a bare thread can write into the wrong profile's store. To list a plugin in the catalog, open a PR adding one `plugin-catalog/<name>.yaml` with an exact SHA, following the submission guide. Since prompt-injected memory is a real attack path, read [AI memory injection](/articles/ai-memory-injection/) before shipping a provider that stores untrusted chat content.
 
+See also: [hermes memory providers](/articles/hermes-memory-provider-statistics/) for the seven external providers with their stars, downloads and what the Hermes docs say each one is for.
+
 
 ## FAQ
 

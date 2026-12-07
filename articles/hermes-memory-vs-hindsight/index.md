@@ -2,7 +2,7 @@
 
 > Hermes built-in memory (MEMORY.md and USER.md, 2,200 and 1,375 characters) vs adding Hindsight as a Hermes plugin. Hermes docs and Hindsight docs read 2026-11-29, DolphinBench numbers from its paper, when the built-in files are enough.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-vs-hindsight/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-vs-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Short answer:** Keep the built-in files for a few standing facts about you and your setup. Add Hindsight when you need the agent to find things from many past sessions, not only what fits in 2,200 characters. On the one head-to-head number we have, the gain is small (about 4 points) and it costs more and runs slower.
@@ -92,6 +92,7 @@ Cloud mode asks for an API key from ui.hindsight.vectorize.io. For a server you 
 
 - [Hermes Agent memory](/articles/hermes-agent-memory/): the built-in layers in detail, and the external providers list.
 - [Hermes Agent plugins](/articles/hermes-agent-plugins/): how plugins are installed and updated.
+- [hermes memory providers](/articles/hermes-memory-provider-statistics/): stars, downloads and what the Hermes docs say each provider is for, with Mem0 and Honcho on the same DolphinBench run.
 - Plugin 2.0.0 (26 November 2026) changed the Hindsight defaults: cron runs no longer auto-recall, kanban workers no longer write, and cloud mode needs an API key. Details in [Hermes Agent memory](/articles/hermes-agent-memory/) (Vectorize blog, [Hermes plugin 2.0.0](https://hindsight.vectorize.io/blog/2026/11/26/hermes-plugin-2-0-0)).
 - [Hermes Agent guide](/articles/hermes-agent/): install and setup.
 - [Agent memory leaderboard](/articles/agent-memory-leaderboard/): the DolphinBench rows with every system.

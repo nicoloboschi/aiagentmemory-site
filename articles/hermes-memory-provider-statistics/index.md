@@ -1,38 +1,53 @@
 # Hermes Agent Memory Provider Statistics (December 2026)
 
-> GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 6 Dec 2026, with what the Hermes docs say about each.
+> GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 7 Dec 2026, with what the Hermes docs say each one is for.
 
 Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Short answer:** on 6 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best.
+**Short answer:** on 7 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best. On DolphinBench, a benchmark run by Mem0's team, Mem0 scored highest, and Hindsight beat Hermes's built-in memory.
 
-Hermes Agent runs one external memory provider at a time, next to its built-in `MEMORY.md` and `USER.md` files. The providers and their install commands come from the [Hermes memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), read 29 November 2026. For the setup and the built-in files, see [Hermes Agent memory](/articles/hermes-agent-memory/).
+Hermes Agent runs one external memory provider at a time, next to its built-in `MEMORY.md` and `USER.md` files. The providers and their install commands come from the [Hermes memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), read 7 December 2026. For the setup and the built-in files, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
 ## Providers, with stars and downloads
 
-Collected 2026-12-06 09:50 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider.
+Collected 2026-12-07 05:57 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Mem0 | mem0ai/mem0 | 70,111 | 8,369 | 2023-06-20 | 2026-12-04 | Apache-2.0 | 2,205,785 | 987,747 |
-| 2 | Hindsight | hindsightai/hindsight | 65,185 | 7,476 | 2025-10-30 | 2026-12-05 | MIT | 1,040,970 | 288,511 |
-| 3 | OpenViking | volcengine/OpenViking | 43,253 | 3,635 | 2026-01-05 | 2026-12-06 | AGPL-3.0 | 422,566 | - |
-| 4 | Supermemory | supermemoryai/supermemory | 32,083 | 2,809 | 2024-02-27 | 2026-12-06 | MIT | 201,132 | 980,210 |
-| 5 | Memori | MemoriLabs/Memori | 18,122 | 4,272 | 2025-07-24 | 2026-10-03 | NOASSERTION | 18,320 | - |
-| 6 | Honcho | plastic-labs/honcho | 8,400 | 1,025 | 2023-09-10 | 2026-12-04 | AGPL-3.0 | 265,219 | 124,069 |
-| 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 52 | 21 | 2026-10-10 | 2026-12-05 | MIT | - | - |
+| 1 | Mem0 | mem0ai/mem0 | 70,145 | 8,369 | 2023-06-20 | 2026-12-04 | Apache-2.0 | 2,173,253 | 987,747 |
+| 2 | Hindsight | hindsightai/hindsight | 65,282 | 7,479 | 2025-10-30 | 2026-12-06 | MIT | 1,046,754 | 288,511 |
+| 3 | OpenViking | volcengine/OpenViking | 43,282 | 3,636 | 2026-01-05 | 2026-12-07 | AGPL-3.0 | 422,157 | - |
+| 4 | Supermemory | supermemoryai/supermemory | 32,120 | 2,810 | 2024-02-27 | 2026-12-06 | MIT | 199,733 | 980,210 |
+| 5 | Memori | MemoriLabs/Memori | 18,176 | 4,300 | 2025-07-24 | 2026-10-03 | NOASSERTION | 19,198 | - |
+| 6 | Honcho | plastic-labs/honcho | 8,407 | 1,025 | 2023-09-10 | 2026-12-04 | AGPL-3.0 | 262,142 | 124,069 |
+| 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 53 | 22 | 2026-10-10 | 2026-12-06 | MIT | - | - |
 
 Notes on the rows:
 
-- **Holographic** has only its plugin repository, not a memory library, so its 52 stars measure the plugin alone. It has no PyPI or npm package to count.
+- **Holographic** has only its plugin repository, not a memory library, so its 53 stars measure the plugin alone. It has no PyPI or npm package to count.
 - **Memori** has no license GitHub can detect (shown as NOASSERTION). Its last push was on 3 October 2026, the oldest in the table.
 - **OpenViking** and **Honcho** are AGPL-3.0, which matters if you plan to modify and host them. Hermes installs OpenViking from the plugin catalog, and its repository holds the Hermes plugin under `examples/hermes-plugin`.
 - The PyPI and npm names are the client packages: `mem0ai` (Python and npm), `hindsight-client` and `@vectorize-io/hindsight-client`, `supermemory`, `memori`, `honcho-ai` and `@honcho-ai/sdk`, `openviking`.
+- Hindsight's repository moved from `vectorize-io/hindsight` to `hindsightai/hindsight`; the star count is for the new name.
+
+## What the Hermes docs say each one is for
+
+The Hermes docs (read 7 December 2026) describe each provider in their own words. The table copies their "best for", setup and storage lines. It does not rank the providers.
+
+| Provider | Hermes docs: best for | Needs | Data storage | Cost (per the docs) |
+|---|---|---|---|---|
+| Honcho | Multi-agent systems with cross-session context, user-agent alignment | `hermes plugins install honcho`; API key or self-hosted instance | Honcho Cloud or self-hosted | Honcho pricing (cloud) / free (self-hosted) |
+| OpenViking | Self-hosted knowledge management with structured browsing | `hermes plugins install openviking` plus a running OpenViking server | Self-hosted (local or cloud) | Free (open source, AGPL-3.0) |
+| Mem0 | Hands-off memory management; Mem0 handles extraction automatically | `hermes plugins install mem0`; a Mem0 API key, a running Mem0 server, or an LLM and vector store | Mem0 Cloud, your own Mem0 server, or in-process (open source) | Mem0 pricing (platform) / free (self-hosted) |
+| Hindsight | Knowledge graph-based recall with entity relationships | `hermes plugins install hindsight`; a Hindsight Cloud API key, or an LLM key for local mode | Hindsight Cloud, local embedded PostgreSQL, or an external local Hindsight server | Hindsight pricing (cloud) or free (local) |
+| Holographic | Local-only memory with advanced retrieval, no external dependencies | `hermes plugins install holographic`; nothing else (SQLite is always available) | Local SQLite | Free |
+| Supermemory | Semantic recall with user profiling and session-level graph building | `hermes plugins install supermemory`; a cloud API key, or a self-hosted server | Supermemory Cloud or self-hosted | Supermemory pricing (cloud) / free (self-hosted) |
+| Memori | Agent-controlled recall with structured project and session attribution | An external `hermes-memori` installer and a Memori API key (not `hermes plugins install`) | Memori Cloud | Memori pricing |
 
 ## How each one installs in Hermes
 
-Per the Hermes docs (read 29 November 2026), these install from the plugin catalog with the same command:
+Per the Hermes docs (read 7 December 2026), these install from the plugin catalog with the same command:
 
 ```bash
 hermes plugins install honcho
@@ -51,13 +66,14 @@ Memori is different. The docs say it uses an external `hermes-memori` installer 
 
 What the numbers show, with who ran each one:
 
-- **DolphinBench** (a benchmark run by Mem0's team, not independent): with Hermes and GPT-5.6-Luna, Hindsight scored 69.50% and Hermes's built-in memory 65.67%. Hindsight cost $84.65 against $61.48 and took 55.31 s median per task against 44.35 s. Details on the [Hermes built-in memory vs Hindsight page](/articles/hermes-memory-vs-hindsight/).
+- **DolphinBench** (a benchmark run by Mem0's team, not independent): with Hermes and GPT-5.6-Luna, Mem0 scored 70.67%, Hindsight 69.50%, Honcho 68.50% and Hermes's built-in memory 65.67%. Hindsight was second on accuracy, 1.2 points behind Mem0. It cost $84.65 against $61.48 for the built-in memory, the cheapest of the four external systems on that run ($96.21 for Mem0, $142.85 for Honcho, $345.64 for Supermemory). Its median time per task was 55.31 s, the slowest of the external systems, against 44.35 s for the built-in memory. Details on the [Hermes built-in memory vs Hindsight page](/articles/hermes-memory-vs-hindsight/).
 - **BEAM** (Hindsight's own figures): 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows 64.1 and 48.6 for Mem0 on the same two sizes. Both sets of numbers are vendor-run, so read them as claims, not as independent results. Other vendors publish higher BEAM scores under their own settings.
 
 Limits to weigh:
 
 - Hindsight's Hermes plugin returns more context per turn than the built-in files. It caps recall at 4,096 tokens by default (`recall_max_tokens`). Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
 - Each write calls an LLM to extract facts, so writes cost more than a local file store.
+- On DolphinBench, Mem0 scored 1.2 points higher on accuracy and was faster (37.69 s median per task against Hindsight's 55.31 s).
 - Built-in memory is enough for many setups. If `MEMORY.md` and `USER.md` already hold what the agent needs, skip the provider.
 
 ## Other providers in one line each
@@ -81,21 +97,29 @@ Limits to weigh:
 
 ### Which memory provider has the most adoption for Hermes Agent?
 
-Mem0 has the most GitHub stars (70,111) and the most PyPI downloads (2.21 million last month) of the seven providers we measured, collected 6 December 2026. Hindsight is second on stars (65,185) and has about 1.04 million PyPI and 289,000 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
+Mem0 has the most GitHub stars (70,145) and the most PyPI downloads (2.17 million last month) of the seven providers we measured, collected 7 December 2026. Hindsight is second on stars (65,282) and has about 1.05 million PyPI and 289,000 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
 
 ### Which Hermes memory providers did we leave out of the table, and why?
 
-RetainDB and ByteRover. Both are Hermes Labs plugins, and the repository that holds them (NousResearch/hermes-labs-plugins) also holds other plugins, so its star count does not belong to either provider. Hermes v0.23.6 (2 December 2026) removed the byterover and retaindb folders from its repo, and its release notes say both providers are removed; the Hermes docs read the same day still list them as catalog plugins. Mnemosyne is a catalog provider that Hermes does not ship, so we did not measure it either.
+RetainDB and ByteRover. Both are Hermes Labs plugins, and the repository that holds them (NousResearch/hermes-labs-plugins) also holds other plugins, so its star count does not belong to either provider. Hermes v0.23.6 (2 December 2026) removed the byterover and retaindb folders from its repo; we checked the folder list at v0.23.5 and v0.23.6 on 7 December, and the release notes say both providers are removed. The Hermes docs read the same day still list them as catalog plugins. Mnemosyne is a catalog provider that Hermes does not ship, so we did not measure it either.
 
 ### Does the Hermes documentation recommend a memory provider?
 
-No. The Hermes memory provider docs list the providers and say what each does, but they do not name a best one. Only one external provider can be active at a time, next to the built-in MEMORY.md and USER.md files.
+No. The Hermes memory provider docs list the providers and say what each one is best for, but they do not name a best one. Only one external provider can be active at a time, next to the built-in MEMORY.md and USER.md files (Hermes memory provider docs, read 7 December 2026).
 
 ### How do I switch or turn off the Hermes memory provider?
 
-Run hermes memory setup for the interactive picker, or set it directly with hermes config set memory.provider followed by the name, for example mem0. hermes memory status shows which provider is active, and hermes memory off turns the external one off. The built-in MEMORY.md and USER.md files keep working either way (Hermes memory provider docs, read 6 December 2026).
+Run hermes memory setup for the interactive picker, or set it directly with hermes config set memory.provider followed by the name, for example mem0. hermes memory status shows which provider is active, and hermes memory off turns the external one off. The built-in MEMORY.md and USER.md files keep working either way (Hermes memory provider docs, read 7 December 2026).
 
 ### Is Hindsight the best memory provider for Hermes?
 
-It is a strong option for long histories. On DolphinBench, a benchmark run by Mem0's team, Hindsight scored 69.50% with Hermes and GPT-5.6-Luna against 65.67% for Hermes's built-in memory, at a higher cost and speed cost. Hindsight's own BEAM numbers are also vendor-run. Its Hermes plugin returns more context per turn than the built-in files, and each write calls an LLM.
+It is a strong option, and it beat Hermes's built-in memory on DolphinBench, a benchmark run by Mem0's team. There, with Hermes and GPT-5.6-Luna, Hindsight scored 69.50% against 65.67% for the built-in files. Mem0 scored higher (70.67%) and Honcho was close (68.50%). Hindsight cost $84.65 per run against $61.48 for the built-in files, and its median time per task was 55.31 s against 44.35 s. Its Hermes plugin returns more context per turn than the built-in files, and each write calls an LLM.
+
+### Does Hermes have memory without installing a provider?
+
+Yes. MEMORY.md and USER.md are built in and always on. An external provider is optional and adds to them; Hermes runs only one external provider at a time. hermes memory status shows whether one is active (Hermes memory provider docs, read 7 December 2026). See Hermes Agent memory for the built-in files.
+
+### How do I cut the memory cost or prompt size of a Hermes provider?
+
+Lower how much context the provider injects each turn. For Hindsight, recall_max_tokens defaults to 4,096 and recall_types defaults to observation only; in plugin 2.0.0 cron runs no longer recall memory automatically. For Honcho, contextTokens caps the context injected per turn (uncapped by default), and contextCadence and dialecticCadence set how often it calls the API and its LLM (Hermes Honcho docs, read 7 December 2026; Hindsight's Hermes plugin docs and 2.0.0 release notes).
 
