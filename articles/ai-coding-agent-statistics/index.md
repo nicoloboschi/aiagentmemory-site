@@ -21,7 +21,7 @@ Collected 2026-12-07 05:50 UTC. Sorted by stars. "Last push" is the last commit 
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | OpenClaw | openclaw/openclaw | 395,752 | 83,099 | 2025-11-24 | 2026-12-07 | MIT | - | 13,844,556 |
 | 2 | Hermes Agent | NousResearch/hermes-agent | 268,823 | 61,298 | 2025-07-22 | 2026-12-07 | MIT | - | - |
-| 3 | OpenCode | anomalyco/opencode | 231,460 | 31,650 | 2025-04-30 | 2026-12-07 | MIT | - | 15,344,942 |
+| 3 | OpenCode | anomalyco/opencode | 231,460 | 31,650 | 2025-04-30 | 2026-12-07 | MIT | - | 4,157,456 |
 | 4 | Claude Code | anthropics/claude-code | 158,364 | 25,208 | 2025-02-22 | 2026-12-06 | none | - | 69,845,079 |
 | 5 | Codex CLI | openai/codex | 137,502 | 21,769 | 2025-04-13 | 2026-12-07 | Apache-2.0 | - | 116,916,282 |
 | 6 | Gemini CLI | google-gemini/gemini-cli | 109,716 | 15,101 | 2025-04-17 | 2026-12-07 | Apache-2.0 | - | 2,173,969 |
@@ -38,7 +38,7 @@ Collected 2026-12-07 05:50 UTC. Sorted by stars. "Last push" is the last commit 
 
 Downloads are for the last month before collection, from pypistats.org and api.npmjs.org. A dash means we did not find an official package on that registry for the project.
 
-- **npm leaders:** Codex CLI (116,916,282), Claude Code (69,845,079), OpenCode (15,344,942) and OpenClaw (13,844,556).
+- **npm leaders:** Codex CLI (116,916,282), Claude Code (69,845,079), OpenClaw (13,844,556) and OpenCode (4,157,456).
 - **PyPI leaders:** Aider (`aider-chat`, 322,153) and OpenHands (`openhands-ai`, 232,190).
 - **Gemini CLI** has 109,716 stars but 2,173,969 npm downloads a month, a much lower ratio than Codex CLI's.
 
@@ -95,7 +95,9 @@ Limits to know:
 
 **Package names.** Each name was checked before counting:
 
-- `@anthropic-ai/claude-code`, `@openai/codex`, `@google/gemini-cli`, `openclaw`, `aider-chat`, `openhands-ai` and `opencode-ai` are the names already on our list. This run did not re-check them against each project's README.
+- `@anthropic-ai/claude-code`, `@openai/codex`, `@google/gemini-cli` and `openclaw` are the install commands in each project's README (checked 7 December 2026).
+- `@opencode/cli` is the npm install command in OpenCode's README (checked 7 December). We count it. The older npm package `opencode-ai` (latest 1.19.6, no repository link, one listed maintainer) had 15,344,942 downloads last month; we do not count it, because it is not the name the project's README uses now.
+- `aider-chat` (PyPI) is named in Aider's README, and `openhands-ai` (PyPI) links to the OpenHands repository on its PyPI page. The OpenHands README has no pip install line, so that name is the one from PyPI, not the README.
 - `cline` (npm) is checked: the npm entry points to the Cline CLI in the `cline/cline` repository.
 - `@continuedev/cli` (npm) is checked: it is the package named in Continue's README.
 - Hermes Agent has no package we could confirm. Its README installs with a curl script (hermes-agent.nousresearch.com). Two registry names exist, and we did not count either. A PyPI package named `hermes-agent` has latest version 0.19.0. An npm package named `hermes-agent` has latest version 0.23.6 and 12,657 downloads in the last month to 2026-12-05, but its repository is `wyrtensi/hermes-agent-npm`, a third-party wrapper, not NousResearch's.
