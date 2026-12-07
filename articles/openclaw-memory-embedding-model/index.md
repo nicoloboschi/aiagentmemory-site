@@ -163,7 +163,7 @@ The previous stable release is [2026.12.3](https://github.com/openclaw/openclaw/
 
 ### OpenClaw 2026.12.2 (3 December 2026)
 
-The latest stable release is [2026.12.2](https://github.com/openclaw/openclaw/releases/tag/v2026.12.2). Its changelog has a Memory section, with three changes to long chats. Checked 4 December 2026 against [CHANGELOG/2026.12.2.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.2.md).
+The stable release before 2026.12.3 was [2026.12.2](https://github.com/openclaw/openclaw/releases/tag/v2026.12.2). Its changelog has a Memory section, with three changes to long chats. Checked 4 December 2026 against [CHANGELOG/2026.12.2.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.2.md).
 
 | Change | What you notice | Source |
 |---|---|---|
@@ -185,7 +185,7 @@ None of these change ranking or what gets saved, so there is nothing to re-test 
 
 ### OpenClaw 2026.10.35 (extended-stable patch, 6 December 2026)
 
-OpenClaw 2026.10.35 is a patch on the October line, marked extended-stable (its release notes call that OpenClaw's equivalent of LTS). It is not the newest release; 2026.12.3 is. Its one memory fix: memory wiki search stays responsive during large imports, and heading-only files no longer produce oversized chunks ([#188256](https://github.com/openclaw/openclaw/pull/188256), [#198996](https://github.com/openclaw/openclaw/pull/198996)). The GitHub release feed shows it on 6 December 2026. Source: [release notes](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35).
+OpenClaw 2026.10.35 is a patch on the October line, marked extended-stable (its release notes call that OpenClaw's equivalent of LTS). It is not the newest release; 2026.12.4 is. Its one memory fix: memory wiki search stays responsive during large imports, and heading-only files no longer produce oversized chunks ([#188256](https://github.com/openclaw/openclaw/pull/188256), [#198996](https://github.com/openclaw/openclaw/pull/198996)). The GitHub release feed shows it on 6 December 2026. Source: [release notes](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35).
 
 ### OpenClaw 2026.10.33 (18 November 2026) and 2026.11.7 (23 November 2026)
 

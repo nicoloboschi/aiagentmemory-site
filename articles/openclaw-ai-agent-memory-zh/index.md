@@ -141,7 +141,7 @@ OpenClaw 2026.10.10 于 2026 年 11 月 3 日发布。它的[更新日志](https
 
 ### OpenClaw 2026.10.35（扩展稳定版补丁，2026 年 12 月 6 日）
 
-OpenClaw 2026.10.35 是 10 月系列的一个补丁，标为扩展稳定版（发行说明称它相当于 OpenClaw 的 LTS）。它不是最新版本，最新的是 2026.12.3。它的记忆修复只有一条：大批量导入时，记忆 wiki 的搜索保持响应；只有标题的文件不再产生超大分块（[#188256](https://github.com/openclaw/openclaw/pull/188256)、[#198996](https://github.com/openclaw/openclaw/pull/198996)）。GitHub 发布列表显示它在 2026 年 12 月 6 日出现。来源：[发行说明](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35)。
+OpenClaw 2026.10.35 是 10 月系列的一个补丁，标为扩展稳定版（发行说明称它相当于 OpenClaw 的 LTS）。它不是最新版本，最新的是 2026.12.4。它的记忆修复只有一条：大批量导入时，记忆 wiki 的搜索保持响应；只有标题的文件不再产生超大分块（[#188256](https://github.com/openclaw/openclaw/pull/188256)、[#198996](https://github.com/openclaw/openclaw/pull/198996)）。GitHub 发布列表显示它在 2026 年 12 月 6 日出现。来源：[发行说明](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35)。
 
 ### OpenClaw 2026.10.33（2026 年 11 月 18 日）和 2026.11.7（2026 年 11 月 23 日）
 
