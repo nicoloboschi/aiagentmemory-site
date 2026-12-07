@@ -80,15 +80,15 @@ The abstract's headline "26% relative improvement over OpenAI" compares Mem0's 6
 
 ### Memory footprint
 
-Mem0 stored about 7,000 tokens of memory per conversation and Mem0g about 14,000. The authors measured Zep's graph at over 600,000 tokens, and reported that Zep's answers improved when searches were re-run hours after ingestion, which they attribute to background graph processing.
+Mem0 stored about 7,000 tokens of memory per conversation and Mem0g about 14,000. The authors measured Zep's memory graph at in excess of 600k tokens, and reported that Zep's answers improved when searches were re-run hours after ingestion, which they attribute to background graph processing.
 
 ## The Zep dispute over the paper's numbers
 
 Zep publicly rejected the paper's evaluation of its product. In a May 2025 post, ["Lies, Damn Lies, & Statistics: Is Mem0 Really SOTA in Agent Memory?"](https://www.getzep.com/blog/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/), Zep argued that the Mem0 team:
 
-- put both LoCoMo speakers in one user graph with the user role, so Zep treated two people as one;
-- appended timestamps to message text instead of using Zep's `created_at` field, which breaks its temporal handling;
-- ran searches one after another instead of in parallel, inflating latency.
+- gave the user role to both participants, in a graph built for one user and one assistant (its words: "assigned the user role to *both* participants");
+- appended timestamps to message text instead of using Zep's `created_at` field;
+- ran searches one after another instead of in parallel, which Zep says inflated its reported latency.
 
 Zep reported its own corrected score as 75.14% ± 0.17, above Mem0g's 68.44%. That post was itself revised after Zep found a miscalculation in an earlier figure. Zep's post also criticizes LoCoMo: conversations are short enough to fit in modern context windows, there are no knowledge-update questions, and some questions have wrong speaker labels or more than one defensible answer.
 
@@ -98,7 +98,7 @@ The fair reading: every number in this debate comes from a vendor running its ow
 
 ## How Mem0 has changed since the paper
 
-The open-source Mem0 SDK, as of 5 December 2026, differs from the paper in the ways below. Sources: the [Mem0 README](https://github.com/mem0ai/mem0) and its [v2-to-v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3).
+The open-source Mem0 SDK, as of 7 December 2026, differs from the paper in the ways below. Sources: the [Mem0 README](https://github.com/mem0ai/mem0) and its [v2-to-v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3).
 
 | | 2025 paper | Open-source SDK (April 2026 algorithm) |
 |---|---|---|
@@ -198,7 +198,7 @@ Cite it as: Chhikara, P., Khant, D., Aryan, S., Singh, T. and Yadav, D. (2025). 
 
 ### Was the Mem0 paper peer reviewed?
 
-Not as far as arXiv shows. The arXiv page for 2504.19413, read on 6 December 2026, lists one version (v1, submitted 28 April 2025) and no journal reference. We found no journal or conference listing for it, so treat it as a preprint whose results are the authors' own.
+Not as far as arXiv shows. The arXiv page for 2504.19413, read on 7 December 2026, lists one version (v1, submitted 28 April 2025) and no journal reference. We found no journal or conference listing for it, so treat it as a preprint whose results are the authors' own.
 
 ### What did the Mem0 paper find?
 
@@ -234,5 +234,5 @@ In the 2025 paper, the update step retrieves the 10 most similar stored memories
 
 ### Is Mem0 a dense vector memory or a graph memory?
 
-The 2025 paper had both: facts stored as dense embeddings in a vector database, and Mem0g, which adds a Neo4j entity graph. The open-source SDK today is vector-based (semantic search, BM25 and entity matching, fused) and has no graph. Graph memory is a Mem0 Platform feature on Custom plans (Mem0 README and v2-to-v3 migration guide, read 6 December 2026).
+The 2025 paper had both: facts stored as dense embeddings in a vector database, and Mem0g, which adds a Neo4j entity graph. The open-source SDK today is vector-based (semantic search, BM25 and entity matching, fused) and has no graph. Graph memory is a Mem0 Platform feature on Custom plans (Mem0 README and v2-to-v3 migration guide, read 7 December 2026).
 
