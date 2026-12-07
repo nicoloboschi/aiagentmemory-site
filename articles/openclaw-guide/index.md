@@ -79,6 +79,17 @@ The search over daily notes combines vector similarity with keyword matching whe
 
 OpenClaw's memory docs say: "Memory can preserve approval context, but it does not enforce policy." Treat the files as guidance for the model. Use approval settings, sandboxing and scheduled tasks for rules that must hold.
 
+### Memory engines OpenClaw lists
+
+OpenClaw's memory overview (docs.openclaw.ai, read 7 December 2026) lists three memory engines. Hindsight is not one of them. It comes in as a plugin, and the table shows where each one keeps its data.
+
+| Engine | Plugin? | What it does | Source |
+|---|---|---|---|
+| Builtin (default) | No | SQLite store with keyword, vector and hybrid search; no extra dependencies | Memory overview, "Memory engines" |
+| Honcho | Yes | Cross-session memory with user modeling, semantic search and multi-agent awareness | Memory overview, "Memory engines" |
+| LanceDB | Yes | Embeddings through any OpenAI-compatible endpoint, auto-recall, auto-capture, local Ollama embeddings | Memory overview, "Memory engines" |
+| Hindsight | Yes: npm `@vectorize-io/hindsight-openclaw` | Its own store: Hindsight Cloud, your own server or a local daemon. Tools: `hindsight_retain`, `hindsight_recall`, `hindsight_reflect` | Plugin README on npm, read 7 Dec 2026 |
+
 ### Memory changes in recent releases
 
 | Release | Date (UTC) | Channel | Memory change |

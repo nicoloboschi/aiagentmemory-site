@@ -68,6 +68,17 @@ OpenClaw 还自带一个 Memory Wiki。它是放在记忆插件旁边的知识�
 
 OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考，不是硬性规则。必须成立的规则，请用审批和沙箱设置来保证。
 
+### OpenClaw 文档列出的记忆引擎
+
+OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 7 日读取）列出了三个记忆引擎。Hindsight 不在其中，它是以插件形式接入的。下表说明每个引擎把数据存在哪里。
+
+| 引擎 | 是否为插件 | 作用 | 来源 |
+|---|---|---|---|
+| Builtin（默认） | 否 | 基于 SQLite，支持关键词、向量和混合搜索；无需额外依赖 | 记忆概览，“Memory engines” |
+| Honcho | 是 | 跨会话记忆，包含用户建模、语义搜索和多 agent 感知 | 记忆概览，“Memory engines” |
+| LanceDB | 是 | 通过任意兼容 OpenAI 的接口生成嵌入，支持自动回忆、自动捕获和本地 Ollama 嵌入 | 记忆概览，“Memory engines” |
+| Hindsight | 是：npm 包 `@vectorize-io/hindsight-openclaw` | 使用自己的存储：Hindsight 云、你自己的服务器或本地守护进程。工具：`hindsight_retain`、`hindsight_recall`、`hindsight_reflect` | npm 上的插件 README，2026 年 12 月 7 日读取 |
+
 ## 如何给 OpenClaw 添加 Hindsight？
 
 [Hindsight](https://github.com/vectorize-io/hindsight) 是一个开源记忆服务器，使用 MIT 许可证。完整的服务器都在开源版本中，包括图召回、整合和 reflect。
