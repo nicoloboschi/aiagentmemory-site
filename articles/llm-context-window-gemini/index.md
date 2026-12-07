@@ -155,6 +155,10 @@ Yes, if Memory is on. Gemini can use details from your past chats to personalize
 
 Check the three requirements: 18 or older, a personal Google Account, and Keep Activity on. Then turn Memory on under Personal context (mobile: Menu, your profile picture, Personal context; web: Menu, Settings & help, Personal context). For one fact, say 'Remember that I am vegetarian.' Saved facts need a Google AI plan and are US-only, per Google's memory management page (read 7 December 2026).
 
+### Does Gemini memory need a paid plan?
+
+No, not for memory of past chats or the Memory summary. Google's past-chats page lists only age 18+, a personal Google Account and Keep Activity on (read 7 December 2026), and its Memory summary page lists a personal account, age 18+, History on and Memory on (read 7 December 2026). The paid plan is needed only for 'Remember that...' saved facts, which is also US-only. Google's memory management page says all users can add instructions.
+
 ### How do I make Gemini stop remembering past chats?
 
 Turn Memory off under Personal context, and delete the chats that hold the information in Gemini Apps Activity (myactivity.google.com/product/gemini). Asking Gemini to forget a topic is not enough: Google says instructions to forget or avoid topics 'doesn't always work perfectly.' For one conversation you don't want kept as memory, start a Temporary Chat.

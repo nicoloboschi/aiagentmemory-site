@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Update
 
 **Yes, Claude AI has long-term memory.** It works in two ways. **Memory** saves what you tell it and what it learns as **individual topics** you can edit, and uses them in later chats. **Chat search** lets paid plans look up **past chats** on request. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Check the **Memory from chats** toggle there: Anthropic's article, read on 7 December, says memory is on by default for Free, Pro, Max and Ultra.
 
-That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs: the chat search and memory article was read on 7 December 2026, the import article is dated 2 November 2026, and the context window and memory tool pages were read on 5 December. The plan rules were read again on 7 December 2026; the Claude Code paths were checked on 8 October and 1 November 2026.
+That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs: the chat search and memory article was read on 7 December 2026, the import article is dated 2 November 2026, the context window article was read on 7 December and the memory tool page on 5 December (and again on 7 December, for its code sample). The plan rules were read again on 7 December 2026; the Claude Code paths were checked on 8 October and 1 November 2026.
 
 ## Does Claude have long-term memory?
 
@@ -178,7 +178,7 @@ Open Settings > Your Claude and switch off Memory from chats. To stop new memory
 
 ### How large is Claude's context window?
 
-In the Claude apps on paid plans it depends on the model. Per Anthropic's context window article (read 5 December 2026), Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5 and Haiku 5.5 have 1M tokens; Fable 5, Opus 4.8, 4.7 and 4.6 and Sonnet 4.6 have 500K; other models have 200K. With code execution on, Claude summarizes older messages in long chats so they can continue.
+In the Claude apps on paid plans it depends on the model. Per Anthropic's context window article (read 7 December 2026), Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5 and Haiku 5.5 have 1M tokens; Fable 5, Opus 4.8, 4.7 and 4.6 and Sonnet 4.6 have 500K; other models have 200K. With code execution on, Claude summarizes older messages in long chats so they can continue.
 
 ### Does Claude's memory carry into Cowork and Claude Code?
 
