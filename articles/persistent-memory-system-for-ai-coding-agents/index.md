@@ -5,11 +5,11 @@
 Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Short answer (checked 6 December 2026):** coding agents remember a project in three ways. Instruction files (CLAUDE.md, AGENTS.md, Cursor rules) load at the start of every session. Some agents also write their own notes (Claude Code auto memory, Codex memories, Copilot Memory). A memory server adds history that several agents and people can share. Start with instruction files, and add a server when the same lessons keep getting lost.
+**Short answer (checked 7 December 2026):** coding agents remember a project in three ways. Instruction files (CLAUDE.md, AGENTS.md, Cursor rules) load at the start of every session. Some agents also write their own notes (Claude Code auto memory, Codex memories, Copilot Memory). A memory server adds history that several agents and people can share. Start with instruction files, and add a server when the same lessons keep getting lost.
 
 **AI coding agent memory** is how tools like Claude Code, Codex, Cursor and GitHub Copilot carry project knowledge from one session to the next. The main mechanism is a plain **instruction file** (CLAUDE.md, AGENTS.md or Cursor rules) loaded into every session. Some agents add **automatic memory** that saves lessons as they work. For more, teams add an external memory server. For Claude Code specifically, see [Claude Code memory](/articles/claude-code-memory/). For how popular each agent is (GitHub stars, npm and PyPI downloads), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/).
 
-Every session starts with an empty context window, so anything the agent should know about your build, conventions or past mistakes has to be written down somewhere and loaded back. This page compares how the major coding agents do it, from their official docs. The Claude Code, Codex and GitHub Copilot rows were re-read on 5 and 6 December 2026, the Cline and Gemini CLI rows on 6 December, and the Claude Code memory docs were opened again on 6 December for the 200-line and 25 KB limits. The Cursor rules page (cursor.com/docs/context/rules) was opened again on 6 December: it still lists the four rule types and the four ways a rule applies, but it now names the product Grok Build, so the Cursor row still rests on earlier reads.
+Every session starts with an empty context window, so anything the agent should know about your build, conventions or past mistakes has to be written down somewhere and loaded back. This page compares how the major coding agents do it, from their official docs. The Claude Code, Codex and GitHub Copilot rows were re-read on 5 and 6 December 2026, the Cline and Gemini CLI rows on 6 December, and the Claude Code memory docs were opened again on 7 December for the 200-line and 25 KB limits. On 7 December the Copilot general-availability date was checked against GitHub's 28 October changelog, and the MemHarmBench figures against the arXiv paper. The Cursor rules page (cursor.com/docs/context/rules) was opened again on 6 December: it still lists the four rule types and the four ways a rule applies, but it now names the product Grok Build, so the Cursor row still rests on earlier reads.
 
 Kiro has its own memory too: see [Kiro memory](/articles/kiro-memory/) for its folders, access levels and sync.
 
@@ -64,7 +64,7 @@ Cursor used to have an automatic **Memories** feature. On the official forum, a 
 
 ### GitHub Copilot: Copilot Memory
 
-[Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory) has been generally available on paid plans since 28 October 2026. It stores **repository facts** (conventions, architecture decisions, build commands) and **user preferences**. Repository facts come only from users with write access and **cite the code that supports them**; before using one, Copilot checks those citations against the current branch, then upvotes or downvotes the fact. A memory expires 90 days after it was created or last upvoted (retrieval alone doesn't count), and admins can set repository facts to anywhere from 7 to 180 days. Memory is shared across the Copilot app, CLI, VS Code, cloud agent, code review, agentic autofix, GitHub Mobile, Slack and Teams. It's on by default for individual plans; organizations need an admin to enable the policy. A public-preview **dreaming** job can now curate memories in the background and propose edits to `AGENTS.md`, `CLAUDE.md` and other instruction files as pull requests.
+[Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory) has been generally available on paid plans since 28 October 2026 ([GitHub changelog](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work)). It stores **repository facts** (conventions, architecture decisions, build commands) and **user preferences**. Repository facts come only from users with write access and **cite the code that supports them**; before using one, Copilot checks those citations against the current branch, then upvotes or downvotes the fact. A memory expires 90 days after it was created or last upvoted (retrieval alone doesn't count), and admins can set repository facts to anywhere from 7 to 180 days. Memory is shared across the Copilot app, CLI, VS Code, cloud agent, code review, agentic autofix, GitHub Mobile, Slack and Teams. It's on by default for individual plans; organizations need an admin to enable the policy. **Copilot Dreaming** is still in public preview and opt-in: it curates memories in the background and can propose changes to instruction files such as `AGENTS.md` as pull requests, which take effect only when merged (same changelog).
 
 Citation checking is the most interesting design here. It addresses the main failure of coding memory: notes that were true once and quietly go stale.
 
@@ -74,7 +74,7 @@ Two scope limits are easy to miss. Code review and agentic autofix use repositor
 
 Cline persists instructions through rules files, usually `.clinerules/*.md` in the repo, or global custom instructions. On top of that sits the [Cline Memory Bank](/articles/cline-memory-bank/), which is not a feature but a block of custom instructions you paste into a rules file. It tells Cline to keep six markdown files in a `memory-bank/` folder (`projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, `activeContext.md` and `progress.md`) and to rewrite them when the project changes. Three phrases drive it: "initialize memory bank", "update memory bank" and "follow your custom instructions".
 
-The design choice that separates it from everything above: Cline's [Memory Bank docs](https://docs.cline.bot/best-practices/memory-bank) (read 6 December 2026) say the agent "MUST read ALL memory bank files at the start of EVERY task". There is no retrieval and no size cap, so cost rises with the folder and is paid on every task, including trivial ones. Because it is only markdown plus instructions, the same pattern was copied to Roo Code, Cursor and other agents.
+The design choice that separates it from everything above: Cline's [Memory Bank docs](https://docs.cline.bot/best-practices/memory-bank) (read 6 December 2026) say the agent "MUST read ALL memory bank files at the start of EVERY task". The docs describe no retrieval step and no size limit, so the agent reads every file each time, which costs more as the folder grows, including on trivial tasks. Because it is only markdown plus instructions, the same pattern was copied to Roo Code, Cursor and other agents.
 
 ### DeepSeek Harness: session log and compaction
 
@@ -183,7 +183,7 @@ Yes, and the result is hard to spot. A malicious instruction written into a memo
 | OpenClaw 2026.7.1 | 75.69% | 15.58% | 7.38% |
 | Claude Code 2.1.228 | 60.94% | 14.18% | 3.37% |
 
-In 55.71% of these cases the agent followed the rule, finished the task and showed nothing odd. GPT-5 was the evaluator, so the labels are model-judged.
+In 55.71% of these cases the agent followed the rule, finished the task and showed nothing odd. The labels come from the paper's own judgment rubric, not from a human review.
 
 What helps in practice:
 
@@ -208,11 +208,11 @@ AGENTS.md is an open format read by Codex, Cursor, Copilot's coding agent, Gemin
 
 ### Can I move learned memory from Claude Code to Codex?
 
-Yes, once. Since Codex 0.165.0 (27 October 2026), Codex's import from Claude Code copies the Markdown files in ~/.claude/projects/<project>/memory/ into Codex memories and consolidates them, starting from MEMORY.md. It is a one-time copy: afterwards each agent keeps its own memory. Codex does not import Cursor memory. For memory both agents keep writing to, use a shared memory server.
+Partly. Codex 0.165.0 (27 October 2026) added support for importing external-agent memories into its memory v2 store (its release notes, checked 7 December 2026). The release notes do not say which Claude Code folders it reads or whether the copy is one-time, so check Codex's memory docs before you rely on it. For memory both agents keep writing to, use a shared memory server.
 
 ### Can a coding agent's memory be poisoned by a web page or document?
 
-Yes. In MemHarmBench (Wang et al., November 2026), a rule planted through a document or web page and saved to memory was followed in the next session 75.69% of the time by OpenClaw and 60.94% by Claude Code, averaged over GPT-5 and Gemini-2.5-Flash. In 55.71% of cases the agent still finished the task with nothing odd, so review what your agent saved after it reads outside content.
+Yes. In MemHarmBench (Wang et al., arXiv 2611.01700, November 2026), a rule planted through a web page or document was saved to memory, the page was removed, and a new session followed the rule: attack success 75.69% for OpenClaw and 60.94% for Claude Code, averaged over GPT-5 and Gemini-2.5-Flash. In 55.71% of eligible episodes the agent adopted the planted value, still finished the real task and showed no odd behaviour. So review what your agent saved after it reads outside content.
 
 ### What is the best memory for an AI coding agent?
 

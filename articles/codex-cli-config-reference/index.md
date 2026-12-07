@@ -1,11 +1,11 @@
 # Codex CLI Config Reference: config.toml Keys (2026)
 
-> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 6 December 2026.
+> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 7 December 2026.
 
 Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 6 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
+**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 7 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
 
 ## What is the Codex CLI config file?
 
@@ -62,7 +62,7 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `memories.use_memories` | true or false | When false, old memories are not injected into new sessions. Default true. |
 | `memories.generate_memories` | true or false | When false, new threads are not used to make memories. Default true. |
 | `mcp_servers` | table | One table per MCP server, named by id (`[mcp_servers.<id>]`), with its `command` or `url`. `enabled = false` turns one server off without deleting it. An admin's `requirements.toml` can allowlist servers; that is for managed setups only. |
-| `hooks` | table | Lifecycle hooks inline in the file, for example `PreToolUse` and `Stop`. |
+| `hooks` | table | Lifecycle hooks inline in the file. The reference lists 14 events: `PreModelRequest`, `PostModelRequest`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `PreCompact`, `PostCompact`, `SessionStart`, `SessionEnd`, `SubagentStart`, `SubagentStop`, `UserPromptSubmit`, `Stop` and `Interrupt`. Command and MCP tool hooks run; prompt and agent hooks are parsed but skipped. |
 
 ## Feature flags under `[features]`
 
@@ -104,7 +104,7 @@ Codex memories are on a separate switch. `features.memories` must be true first.
 | `memories.consolidation_service_tier` | default (Standard) | Service tier for the global pass |
 | `memories.dual_write` | not stated | With v1 selected, writes both stores; with v2 selected, only v2 is written |
 
-Checked against OpenAI's config reference on 4, 5, 6 and 7 December 2026: the defaults above still match.
+Checked against OpenAI's config reference on 4, 5, 6 and 7 December 2026: the defaults above still match, and the reference's own text (7 December) confirms that `memories.dual_write` only writes `v1` and `v2` as described.
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
 
 ## Custom model providers
@@ -113,7 +113,7 @@ Use `[model_providers.<id>]` to point Codex at another API. The main fields are 
 
 ## Limits of this reference
 
-- The reference is long (about 230,000 characters of text once its markup is removed, read 6 December 2026). This page covers only the keys above. Search the full page for anything else.
+- The reference is long (its Markdown copy is about 155,000 characters, read 7 December 2026). This page covers only the keys above. Search the full page for anything else.
 - Some keys are for managed or enterprise setups (`requirements.toml`, Work Cloud). They are not part of a personal config.
 - Earlier third-party guides list keys that OpenAI's reference no longer names. Trust the reference.
 
@@ -136,8 +136,8 @@ For a Codex-only setup with a small rule set, the built-in memories are enough. 
 
 ## Sources
 
-- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10.
-- OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list re-read 2026-12-06.
+- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-07 (Markdown copy).
+- OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list re-read 2026-12-07.
 - OpenAI, [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), read 2026-12-06 (32 KiB default).
 - Hindsight: [Coding Agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) read 2026-11-12, and the Coding Agents 0.9.0 release (30 November 2026) from Hindsight's blog. BEAM and token figures from Mem0's [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight), re-read 2026-12-04.
 
@@ -167,6 +167,10 @@ web_search defaults to cached: an OpenAI-maintained index with no live web acces
 ### How long can an AGENTS.md file be in Codex?
 
 All the AGENTS.md files Codex reads together are capped at project_doc_max_bytes, which is 32 KiB by default. Codex stops adding files once the total reaches the cap. Raise the limit in config.toml or split the guidance into nested folders (OpenAI's AGENTS.md guide, read 6 December 2026).
+
+### Which config.toml keys make Codex CLI use Ollama?
+
+Set oss_provider = "ollama" to make codex --oss use a local Ollama server. The reference reserves the built-in provider ids openai, ollama and lmstudio, so you cannot redefine them under [model_providers]. Full setup steps are in Codex with Ollama (OpenAI's configuration reference, read 7 December 2026).
 
 ### Does Hindsight work with Codex CLI memory?
 
