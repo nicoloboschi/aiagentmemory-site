@@ -13,7 +13,7 @@ Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated
 
 ## Mem0 and Hindsight, side by side
 
-Each row comes from the vendor's own docs, read 6 December 2026.
+Each row comes from the vendor's own docs, read 7 December 2026.
 
 | Step | Mem0 (its docs) | Hindsight (its docs) |
 |---|---|---|
@@ -44,7 +44,7 @@ def export_user(user_id):
         page += 1
 ```
 
-Mem0's get-memories reference, read 6 December 2026, shows each memory with `id`, `memory`, `expiration_date`, `created_at` and `updated_at`, inside an envelope with `count`, `next`, `previous` and `results`. Two rules from that reference matter here. Entity ids such as `user_id` must sit inside `filters`, which the code does. Expired memories are hidden unless you pass `show_expired=True`, which the code does, so the export keeps them. `page_size` can go up to 200; the 50 above is our choice. The response sample shows an empty `metadata` object, so print a record that has metadata to check its shape before you rely on it.
+Mem0's get-memories reference, read 7 December 2026, shows each memory with `id`, `memory`, `expiration_date`, `created_at` and `updated_at`, inside an envelope with `count`, `next`, `previous` and `results`. Two rules from that reference matter here. Entity ids such as `user_id` must sit inside `filters`, which the code does. Expired memories are hidden unless you pass `show_expired=True`, which the code does, so the export keeps them. `page_size` can go up to 200; the 50 above is our choice. The response sample shows an empty `metadata` object, so print a record that has metadata to check its shape before you rely on it.
 
 Do not use Mem0's Memory Export for this. Its docs (read 6 December 2026) describe a schema-shaped export: you define a Pydantic schema, and Mem0 builds structured data from the memories. That is a generated profile, not a copy of each memory, so `get_all` is the route for the raw list.
 
@@ -71,7 +71,7 @@ We did not run this snippet against a live library. Compare the count you export
 | `created_at` | `timestamp` | ISO 8601 in both. Set it, or the import time is used. |
 | `id` | `document_id` | Re-sending the same id replaces that document, so re-runs do not duplicate. |
 | `user_id` | bank (`bank_id`) | One bank per user keeps the same isolation Mem0 gives per user. |
-| metadata | `metadata` | Hindsight stores metadata values as strings, so convert them. |
+| metadata | `metadata` | Hindsight stores metadata values as strings, so convert them. A `null` is dropped by Hindsight, so the code sends an empty string instead. |
 | (none) | `context` | Optional short label, for example `"mem0 import"`. |
 
 ## Step 3: Load into Hindsight with batch retain
@@ -91,7 +91,7 @@ def load_user(user_id):
             "timestamp": memory["created_at"],
             "document_id": memory["id"],
             "context": "mem0 import",
-            "metadata": {k: str(v) for k, v in (memory.get("metadata") or {}).items()},
+            "metadata": {k: "" if v is None else str(v) for k, v in (memory.get("metadata") or {}).items()},
         })
         if len(batch) == 50:
             hs.retain_batch(bank_id=user_id, items=batch)
@@ -119,11 +119,11 @@ Hindsight has no import tool. Cognee's docs describe one for Mem0. You hand a Me
 
 ## What it costs
 
-Retain calls an LLM for every item, so the import is paid work. On Hindsight Cloud, retain is priced at $10.00 per million tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 6 December 2026; vectorize.io/pricing now redirects there). Self-hosted Hindsight is free under MIT, and you pay your LLM provider for the calls. Estimate the cost from your total memory text before you start. The pricing page does not say how retain tokens are counted, so run one test user first and read the usage in the Hindsight dashboard.
+Retain calls an LLM for every item, so the import is paid work. On Hindsight Cloud, retain is priced at $10.00 per million tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 7 December 2026; vectorize.io/pricing now redirects there). Self-hosted Hindsight is free under MIT, and you pay your LLM provider for the calls. Estimate the cost from your total memory text before you start. The pricing page does not say how retain tokens are counted, so run one test user first and read the usage in the Hindsight dashboard.
 
 ## Where Hindsight wins, and where Mem0 does
 
-Both columns come from [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 6 December 2026. The Hindsight figures are Vectorize's own runs, and the Mem0 figures are Mem0's. Treat both as vendor-reported.
+Both columns are on [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1 for BEAM; those are Vectorize's runs. Treat all of these numbers as vendor-reported.
 
 | | Hindsight | Mem0 (Platform) |
 |---|---|---|
@@ -135,7 +135,7 @@ Both columns come from [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-
 | Tokens per retrieval, BEAM 10M | about 27K | under 7K |
 | Compliance | not publicly disclosed | SOC 2 Type 1, HIPAA |
 
-Hindsight's best lead is long histories. On BEAM 1M and 10M it scores higher than Mem0. Mem0's page calls its LongMemEval gap "marginal", which is fair. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server under MIT. Mem0 keeps graph memory (entity linking) and Dream (memory consolidation) on its Custom plan, per [Mem0's pricing page](https://mem0.ai/pricing), read 6 December 2026; its Free plan has neither.
+Hindsight's best lead is long histories. On BEAM 1M and 10M it scores higher than Mem0. Mem0's page calls its LongMemEval gap "marginal", which is fair. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server under MIT. Mem0 keeps graph memory (entity linking) and Dream (memory consolidation) on its Custom plan, per [Mem0's pricing page](https://mem0.ai/pricing), read 7 December 2026; its Free plan has neither.
 
 The limit: Hindsight returns more context per retrieval by default. Mem0's own measurement shows 43.6K tokens against 6.7K on BEAM 1M. Set `max_tokens` lower if your agent has a small context budget. For a side-by-side view, read [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For the Hindsight side in full, read [Hindsight AI memory](/articles/ai-memory-hindsight/).
 

@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**There is no official tool to migrate Zep to Hindsight (checked 6 December 2026).** You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
+**There is no official tool to migrate Zep to Hindsight (checked 7 December 2026).** You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
 
 ## What is Hindsight?
 
@@ -13,13 +13,13 @@ Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 
 
 ## Zep and Hindsight, side by side
 
-Each row comes from the vendor's own docs, read 6 December 2026.
+Each row comes from the vendor's own docs, read 7 December 2026.
 
 | Step | Zep (its docs) | Hindsight (its docs) |
 |---|---|---|
 | List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (1 to 100, default 50) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
 | Chat threads | Episodes added to a thread carry `thread_uuid` (Zep's episode reference, read 6 Dec 2026). | Not applicable. Put the speaker's name in the text. |
-| Expired items | `expired_at` is set when an episode waited more than 7 days. An expired episode is not in the graph until you add it again. | Not described in the retain docs we read. |
+| Expired items | The list can return `expired_at` and `wait_status` on an episode. Zep's episode reference shows both as sample fields and does not say when they are set. | Not described in the retain docs we read. |
 | Bulk load | `zep-ingest` is Zep's recommended path for historical imports. It sits on the Batch API, which takes up to 50,000 items per batch and up to 350 per `batch.add_items` call. | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
 | Order | Items in a batch are processed in the order added. Zep's guide says to submit each graph in chronological order. | Not stated in the docs we read. Each item's `timestamp` sets the date its facts carry. |
 | Same item twice | Not covered in the batch docs we read. | The same `document_id` replaces the document, so a re-run does not duplicate. |
@@ -61,7 +61,7 @@ The script reads one graph at a time. Keep the list of user uuids you want to mo
 
 If your chats went into Zep threads, check that the graph export has them. Episodes added to a thread carry a `thread_uuid` field (Zep's v4 reference, read 6 December 2026). We did not test whether the graph list returns every thread message, so count them on one user first. To read the raw messages with their `role` and `name`, use Zep's List thread messages endpoint, `GET https://api.getzep.com/api/v4/threads/{thread_uuid}/messages`, which pages the same way.
 
-Expired episodes need a decision. Zep's episode reference says an episode that waited more than 7 days gets an `expired_at` time, and an expired episode is not in the graph. Zep says you must add it again to process it. Once an episode has waited more than 24 hours, the same reference says it carries a `wait_status` field. The list call still returns these episodes with `expired_at` set, and the script above loads them too. Zep stopped processing them, so filter on `expired_at` if you only want what Zep kept.
+Some episodes can carry an `expired_at` time and a `wait_status` field. Zep's episode reference shows both as sample fields, read 7 December 2026, but it does not say when Zep sets them, so this page states no rule. The list call returns these episodes with `expired_at` set, and the script above loads them too. Before a full run, check on one graph what `expired_at` means for your data, then filter on it if you want only the episodes Zep still holds.
 
 ## Step 2: Map the fields
 
@@ -71,7 +71,7 @@ Expired episodes need a decision. Zep's episode reference says an episode that w
 | `reference_time` | `timestamp` | ISO 8601. Use the time the memory happened, not the import time. |
 | `uuid` | `document_id` | Re-sending the same id replaces that document, so re-runs do not duplicate. |
 | graph (user) | bank (`bank_id`) | One bank per user. |
-| `metadata` | `metadata` | Hindsight stores metadata values as strings, so convert them. |
+| `metadata` | `metadata` | Hindsight stores metadata values as strings, so convert them. A `null` is dropped by Hindsight, so the code sends an empty string instead. |
 | `role`, `role_name` | `context` or text | Zep keeps the sender as fields. Hindsight takes free text, so put the speaker in the content or in `context`. |
 
 ## Step 3: Load into Hindsight with batch retain
@@ -92,7 +92,7 @@ def load_user(graph_uuid):
             "timestamp": ep["reference_time"],
             "document_id": ep["uuid"],
             "context": "zep import",
-            "metadata": {k: str(v) for k, v in (ep.get("metadata") or {}).items()},
+            "metadata": {k: "" if v is None else str(v) for k, v in (ep.get("metadata") or {}).items()},
         })
         if len(batch) == 50:
             hs.retain_batch(bank_id=graph_uuid, items=batch)
@@ -126,7 +126,7 @@ Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/
 - **Zep's graph.** Zep builds entities and temporal facts from your episodes. Hindsight builds its own facts, entities, observations and mental models from the same text, so the graph will not match.
 - **Fact validity dates.** Zep tracks when a fact became true or stopped being true. Hindsight stores times from the text and the `timestamp` you send. Check any fact that changed over time with `recall`.
 - **Zep's search scores.** Hindsight ranks results with its own recall (four strategies in parallel, then a rerank). Scores do not match.
-- **Expired episodes.** Zep stopped processing an episode that waited more than 7 days, and an expired episode is not in the graph (Zep's episode reference, read 7 December 2026). Decide whether to load it, as Step 1 says.
+- **Expired episodes.** Some episodes carry `expired_at`. Decide whether to load them, as Step 1 says.
 - **Content policy state.** Zep episodes carry a `content_policy` object (Zep's episode reference, read 7 December 2026). We found no matching setting in Hindsight's docs, so reapply your own policy before you load.
 
 ## What it costs
@@ -138,7 +138,7 @@ If you want a tool that does the Zep load for you, Cognee's docs describe one. I
 ## Where Hindsight wins, and where Zep does
 
 - **Open source.** Hindsight's server includes its graph, temporal recall, consolidation and mental models, under MIT.
-- **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Hindsight's figures are Vectorize's own runs; Mem0's figures are on Mem0's comparison page (read 6 December 2026). We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
+- **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
 - **LongMemEval S, not like-for-like.** Zep scores 71.2 with GPT-4o. That number was copied from Supermemory's report, and it was judged with a GPT-4o judge. Hindsight's paper reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by a different model. Read the gap with that in mind.
 
 The limits: Hindsight returns more context per retrieval by default, so check your token budget and set `max_tokens` lower if your prompt is small. Every write calls an LLM, so the import and each new memory cost model calls. Zep's own fact validity dates do not move over.
@@ -166,7 +166,7 @@ In time order. Zep's own guide for moving data from Mem0 says to submit the item
 
 ### Does a Zep import need timezone offsets on the timestamps?
 
-Yes, if you use zep-ingest. Its docs say a created_at with no timezone offset is rejected before any API call. Use a value such as 2025-03-01T10:00:00Z. Hindsight takes ISO 8601 timestamps for timestamp, and the value unset for text with no date.
+Yes, if you use zep-ingest. Its docs say a created_at with no timezone offset is rejected before any API call, so use a value such as 2025-03-01T10:00:00Z. Hindsight takes ISO 8601 timestamps; the value unset is for text with no date.
 
 ### Is Hindsight better than Zep for the memories I move?
 
