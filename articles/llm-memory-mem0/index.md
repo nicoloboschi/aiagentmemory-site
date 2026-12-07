@@ -5,25 +5,25 @@
 Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**Mem0** ("mem-zero") is an open-source memory layer for AI agents (Apache 2.0 library, as of 6 December 2026). It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
+**Mem0** ("mem-zero") is an open-source memory layer for AI agents (Apache 2.0 library, as of 7 December 2026). It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
 
-This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change, and again on 5 and 6 December 2026 (Free and Custom plans, limits as stated; no change). The latest `mem0ai` package on PyPI is 2.2.1 (checked 5 December 2026); its GitHub release is dated 25 September 2026.
+This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change, and again on 5, 6 and 7 December 2026 (Free and Custom plans, limits as stated; no change on 7 December, when the pricing page's text was re-read). The latest `mem0ai` package on PyPI is 2.2.1 (checked 5 December 2026); its GitHub release is dated 25 September 2026.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
-## Mem0 at a glance (checked 6 December 2026)
+## Mem0 at a glance (checked 7 December 2026)
 
-| Fact | Value | Source (read 6 Dec 2026) |
+| Fact | Value | Source (read 7 Dec 2026) |
 |---|---|---|
 | License | Apache 2.0 | GitHub API, mem0ai/mem0 |
-| GitHub stars | 70,144 (GitHub API, 7 Dec 2026) | GitHub API |
+| GitHub stars | 70,152 (GitHub API, 7 Dec 2026, 10:46 UTC) | GitHub API |
 | Python package | `mem0ai` 2.2.1 | PyPI |
 | Graph memory, open source | Removed in v3; Platform only, on Custom plans | Migration guide; pricing FAQ |
 | Free Platform tier | 10,000 adds and 1,000 retrievals a month for 30 days; then your own LLM key: 50,000 adds and 10,000 retrievals a month | Pricing FAQ |
 | LoCoMo, Mem0's own run | 92.5 (April 2026 algorithm; 91.6 in the migration guide) | README; migration guide |
 | LongMemEval, Mem0's own run | 94.4 (93.4 in the migration guide) | README; migration guide |
 
-These are Mem0's own figures and its own pricing. Every row was read on 6 December 2026. The full LoCoMo picture, with who ran each number, is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/).
+These are Mem0's own figures and its own pricing. Every row was read on 7 December 2026. The full LoCoMo picture, with who ran each number, is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/).
 
 ## What is Mem0?
 
@@ -31,7 +31,7 @@ These are Mem0's own figures and its own pricing. Every row was read on 6 Decemb
 
 The company behind it was founded by **Taranjeet Singh** and **Deshraj Yadav** and went through Y Combinator's S24 batch. Singh previously built Embedchain, an open-source RAG framework. In October 2025 Mem0 announced $24 million in combined seed and Series A funding led by Basis Set Ventures, according to [Inc42](https://inc42.com/buzz/mem0-raises-24-mn-to-scale-its-ai-memory-infrastructure).
 
-The GitHub repository had 70,144 stars on 7 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
+The GitHub repository had 70,152 stars at 10:46 UTC on 7 December 2026 (GitHub API), up from about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
 
 ## How Mem0 stores and retrieves memory
 
@@ -89,7 +89,7 @@ On the Platform, graph memory links memories that share an entity, so a question
 
 ### What happened to OpenMemory
 
-**OpenMemory** was Mem0's local MCP memory server for tools like Cursor and Claude Desktop. Mem0 removed OpenMemory references from its docs in March 2026 and removed the code from the monorepo in July 2026 (commit "remove OpenMemory from the monorepo"). The supported MCP route now is Mem0's hosted MCP server at mcp.mem0.ai, which needs a Platform key.
+**OpenMemory** was Mem0's local MCP memory server for tools like Cursor and Claude Desktop. Mem0 removed OpenMemory references from its docs in March 2026 and removed the code from the monorepo in July 2026 (commit "remove OpenMemory from the monorepo"). Mem0's README (read 7 December 2026) lists no MCP server, so check its docs before you point an MCP client at one.
 
 ## How to configure Mem0: LLM, embeddings and vector store
 
@@ -231,7 +231,7 @@ Yes. Your code calls Mem0: add after a turn, search before the next model call. 
 
 ### Does Mem0 store the whole conversation?
 
-Not by default. On each add, Mem0 uses an LLM to pull out short facts, such as a preference or a decision, and stores those with embeddings. Search returns those facts. Mem0's How It Works docs (read 6 December 2026) say the default stores extracted memories, not a verbatim transcript. Pass infer=False if you need the raw content stored as given, and keep your own transcript if you need the full history.
+Not by default. On each add, Mem0 uses an LLM to pull out short facts, such as a preference or a decision, and stores those with embeddings. Search returns those facts. Mem0's How It Works docs (read 7 December 2026) say the default stores extracted memories, not a verbatim transcript. Pass infer=False if you need the raw content stored as given, and keep your own transcript if you need the full history.
 
 ### How do I implement Mem0 in my app?
 
@@ -239,5 +239,5 @@ Install mem0ai, call memory.add with the messages and a user_id after each turn,
 
 ### Is Mem0 the same as the mem0ai package?
 
-Mem0 is the project and the company. mem0ai is the Python package on PyPI: version 2.2.1, described as 'Long-term memory for AI Agents' (PyPI, read 6 December 2026). Install it with pip install mem0ai.
+Mem0 is the project and the company. mem0ai is the Python package on PyPI: version 2.2.1, described as 'Long-term memory for AI Agents' (PyPI, read 7 December 2026). Install it with pip install mem0ai.
 

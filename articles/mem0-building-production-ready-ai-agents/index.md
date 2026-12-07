@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-age
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 6 December 2026 against the paper's Table 2 (arXiv HTML), the Mem0 README and its migration guide.
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day), the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -115,7 +115,7 @@ Mem0 now reports 92.5 on LoCoMo and 94.4 on LongMemEval for the new algorithm, m
 
 ## Mem0's LoCoMo scores, by who ran them
 
-Mem0 has published several LoCoMo numbers. They use different algorithms, judges and models, so compare a score with the one next to it in the same row group. Checked 6 December 2026:
+Mem0 has published several LoCoMo numbers. They use different algorithms, judges and models, so compare a score with the one next to it in the same row group. Checked 7 December 2026 (the Mem0 comparison page still shows "Starting from $19/month" and the same benchmark rows):
 
 | Score | System | Who ran it | Source |
 |---|---|---|---|
@@ -126,7 +126,7 @@ Mem0 has published several LoCoMo numbers. They use different algorithms, judges
 | 92.5 | Mem0 Platform, April 2026 algorithm | Mem0, on its managed platform | README |
 | 92 | Hindsight | Not stated on Mem0's comparison page | mem0.ai/compare/mem0-vs-hindsight |
 | 78%, 80%, 95% | Mem0 OSS 2.1.0, with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5 | MemoryTax study (Shanghai Jiao Tong, not a memory vendor) | arXiv 2610.29823 |
-| 75.14% ± 0.17 | Zep, its own corrected run | Zep (May 2025 post, revised later) | Zep blog; not re-read 6 December |
+| 75.14% ± 0.17 | Zep, its own corrected run | Zep (May 2025 post, revised later) | Zep blog; not re-read this pass |
 
 The 91.6 and 92.5 rows are the same April 2026 algorithm in two Mem0 documents, 0.9 point apart. The MemoryTax row tested one of the ten LoCoMo conversations, with one run per model. Every other row is the vendor's own run.
 
