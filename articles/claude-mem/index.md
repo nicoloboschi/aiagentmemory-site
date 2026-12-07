@@ -5,17 +5,17 @@
 Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 6 December 2026 the latest release is v17.2.4 (published 4 December) and the repo has **122,043 stars** (GitHub API, 7 December 2026, 04:55 UTC; 121,989 at 18:36 UTC on 6 December, 114,617 on 8 November, 103,771 on 28 October). No release has come out since v17.2.4 (4 December 2026, 19:34 UTC), per the releases API read on 7 December.
+**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 7 December 2026 the latest release is v17.2.4 (published 4 December) and the repo has **122,086 stars** (GitHub API, 7 December 2026, 10:57 UTC; 122,043 at 04:55 UTC that day, 121,989 on 6 December, 114,617 on 8 November, 103,771 on 28 October). No release has come out since v17.2.4 (4 December 2026, 19:34 UTC): GitHub's latest-release link still points to it on 7 December.
 
 Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.4 from the same page on 5 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
-## The numbers, checked 6 December 2026
+## The numbers, checked 7 December 2026
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 122,043 (7 Dec 2026, 04:55 UTC) | GitHub API, `thedotmack/claude-mem` |
+| Stars | 122,086 (7 Dec 2026, 10:57 UTC) | GitHub API, `thedotmack/claude-mem` |
 | Open issues | 154 (7 Dec 2026) | GitHub API |
 | License | Apache-2.0 | GitHub API and README |
 | Latest release | v17.2.4, published 4 Dec 2026 | GitHub releases API |
@@ -94,7 +94,7 @@ The README says an index row is about a tenth the size of a full record (roughly
 
 The code is free. The compression is not, because it calls a model on your sessions.
 
-`npx claude-mem install` sets everything up and then asks you to sign in with an email magic link; no card is needed to sign in. Choosing the hosted **claude-mem observer** starts its **30-day free trial** on a checkout page that asks for a payment method (README, read 6 December 2026), and the installer then saves your memory key. The README does not say what happens when the trial ends, and it does not list the providers the installer offers. Check `npx claude-mem --help` before you choose one.
+`npx claude-mem install` sets everything up and then asks you to sign in with an email magic link; no card is needed to sign in. Choosing the hosted **claude-mem observer** starts its **30-day free trial** on a checkout page that asks for a payment method (README, read 7 December 2026), and the installer then saves your memory key. After sign-in you pick a provider: the claude-mem observer, your own OpenRouter or Gemini key, or your Anthropic plan. The README says that when the trial ends, memory falls back to your Anthropic plan unless you subscribe. It also says the observer runs memory off your plan's usage, which it puts at up to 100% more usage; that is the vendor's claim, and we did not measure it.
 
 To avoid the account step entirely, pass an explicit `--provider` flag, set `CLAUDE_MEM_ONLINE_OPTIN=false`, or run the installer in CI or a non-interactive shell.
 
@@ -137,7 +137,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.2 (4 Dec) | Uninstall keeps a `CLAUDE_CODE_DISABLE_AUTO_MEMORY` value you set yourself. Screenshot uploads to the cloud pause when the server refuses the account (402, 403 or 409), instead of retrying about once an hour | Your own auto-memory setting survives an uninstall |
 | 17.2.3 (4 Dec) | With `CLAUDE_MEM_DEDUP_ENABLED=true`, observations about opposite conditions (`retries > 0` and `retries < 0`) are no longer merged into one row. `CLAUDE_MEM_SKIP_BASH_PATTERNS` now also applies in the server runtime | Fewer wrongly merged notes; skip patterns work in both runtimes |
 
-Stars: 122,043 on 7 December 2026 (GitHub API, 04:55 UTC), up from 121,989 on 6 December and 114,617 on 8 November. Licence re-read the same day: Apache-2.0.
+Stars: 122,086 on 7 December 2026 (GitHub API, 10:57 UTC), up from 122,043 at 04:55 UTC that day, 121,989 on 6 December and 114,617 on 8 November. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
@@ -163,7 +163,7 @@ That matters most as history grows. On the BEAM long-history benchmark, Hindsigh
 
 Hindsight is also MIT with nothing held back: graph and temporal recall, consolidation, observations, mental models and `reflect` are all in the self-hosted server, and it runs against 25+ LLM providers including local Ollama, so it needs no extra API key.
 
-Its limits are real too. It returns about 4x more context per retrieval than Mem0 by default (Mem0's measurement), so set `max_tokens` lower. Each write calls an LLM, which costs more than appending to a log. Its README says it "may be overkill" for simple workflows, and it publishes no compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. A side-by-side is on [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its limits are real too. By default it returns more context per retrieval than Mem0. Mem0's own figures put Hindsight at 23.9K to 43.6K tokens against under 7K for Mem0, or 3.6x to 6.5x, so set `max_tokens` lower. Each write calls an LLM, which costs more than appending to a log. Its README says it "may be overkill" for simple workflows, and it publishes no compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. A side-by-side is on [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## When claude-mem is the right choice, and when it isn't
 
@@ -183,7 +183,7 @@ Other options are compared in [open-source memory systems compared](/articles/op
 
 ### How do I install claude-mem?
 
-Run npx claude-mem install in a terminal, then restart your agent. Inside Claude Code you can instead run /plugin marketplace add thedotmack/claude-mem and then /plugin install claude-mem. Do not rely on npm install -g claude-mem alone: that installs the library only, without the hooks or the worker. The installer then asks you to sign in with an email link; an explicit --provider flag or CLAUDE_MEM_ONLINE_OPTIN=false skips the sign-in. Read in the README on 6 December 2026.
+Run npx claude-mem install in a terminal, then restart your agent. Inside Claude Code you can instead run /plugin marketplace add thedotmack/claude-mem and then /plugin install claude-mem. Do not rely on npm install -g claude-mem alone: that installs the library only, without the hooks or the worker. The installer then asks you to sign in with an email link; an explicit --provider flag or CLAUDE_MEM_ONLINE_OPTIN=false skips the sign-in. Read in the README on 7 December 2026.
 
 ### What does claude-mem do?
 
@@ -191,7 +191,7 @@ It records what your coding agent did in each session through lifecycle hooks, c
 
 ### Is claude-mem free?
 
-The code is Apache 2.0 and free to self-host, but the compression step costs model calls. Choosing the claude-mem observer in the installer starts a 30-day free trial on a checkout page that asks for a payment method. To skip sign-in, pass an explicit --provider flag or set CLAUDE_MEM_ONLINE_OPTIN=false. The README does not list the provider names, so check npx claude-mem --help.
+The code is Apache 2.0 and free to self-host, but the compression step costs model calls. Choosing the claude-mem observer in the installer starts a 30-day free trial on a checkout page that asks for a payment method. To skip sign-in, pass an explicit --provider flag or set CLAUDE_MEM_ONLINE_OPTIN=false. After sign-in you pick a provider: the claude-mem observer, your own OpenRouter or Gemini key, or your Anthropic plan. The README (7 December 2026) says that when the trial ends, memory falls back to your Anthropic plan unless you subscribe.
 
 ### What changed in claude-mem 15?
 
