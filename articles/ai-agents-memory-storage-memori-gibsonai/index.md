@@ -49,7 +49,7 @@ Read from the GitHub API on 7 December 2026, about 05:00 UTC. Stars move daily a
 | topoteretes/cognee | 33,873 | Apache-2.0 | 6 Dec 2026 |
 | langchain-ai/langmem | 1,816 | MIT | 16 Nov 2026 |
 | supermemoryai/supermemory | 32,120 | MIT | 6 Dec 2026 |
-| hindsightai/hindsight (old vectorize-io link redirects) | 65,277 | MIT | 6 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 65,310 | MIT | 7 Dec 2026 |
 | plastic-labs/honcho | 8,406 | AGPL-3.0 | 4 Dec 2026 |
 | MemTensor/MemOS | 12,589 | Apache-2.0 | 7 Dec 2026 |
 | MemoriLabs/Memori | 18,174 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |

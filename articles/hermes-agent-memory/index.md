@@ -263,7 +263,7 @@ Memory writes save to disk right away but only appear in the system prompt in th
 
 ### Which external memory providers does Hermes Agent support?
 
-As of 7 December 2026 the docs list Honcho, OpenViking, Mem0, Hindsight, Holographic, RetainDB, ByteRover, Supermemory and Memori. RetainDB and ByteRover used to ship inside Hermes; they now install from the plugin catalog as Hermes Labs plugins that the docs call not supported and likely not maintained going forward. Holographic is now maintained by a community developer, not Nous. Only one external provider can be active at a time, and it runs alongside the built-in MEMORY.md and USER.md.
+As of 7 December 2026 the docs list Honcho, OpenViking, Mem0, Hindsight, Holographic, RetainDB, ByteRover, Supermemory and Memori. Hermes v0.23.6 (2 December 2026) removed the RetainDB and ByteRover folders from its repo; the docs still list them as catalog plugins that are not supported and likely not maintained going forward. Holographic is now maintained by a community developer, not Nous. Only one external provider can be active at a time, and it runs alongside the built-in MEMORY.md and USER.md.
 
 ### What is the best memory provider for Hermes Agent?
 

@@ -49,7 +49,7 @@ Transcripts are opt-in: add `"sessions"` to `sources` and set `experimental.sess
 
 ## Which embedding model OpenClaw uses
 
-OpenAI is the default embedding provider. The memory-search docs (read 5 December 2026) say that when `memory.search.provider` is unset or `"auto"`, embeddings go to the OpenAI provider's endpoint. You change it with `memory.search.provider`:
+OpenAI is the default embedding provider. The memory-search docs (read 7 December 2026) say that when `memory.search.provider` is unset or `"auto"`, embeddings go to the OpenAI provider's endpoint. You change it with `memory.search.provider`:
 
 | Provider | Config ID | API key | Default model or note |
 |---|---|---|---|
@@ -60,11 +60,12 @@ OpenAI is the default embedding provider. The memory-search docs (read 5 Decembe
 | DeepInfra | `deepinfra` | Yes | `BAAI/bge-m3` |
 | Bedrock | `bedrock` | No | AWS credential chain |
 | GitHub Copilot | `github-copilot` | No | Copilot subscription |
-| Local | `local` | No | Managed llama.cpp GGUF, about 0.3 GB |
+| Local | `local` | No | Managed llama.cpp GGUF: OpenClaw installs a verified llama-server and downloads the embedding model |
+| oMLX | `omlx` | Not stated | Listed in the memory docs' config example; the docs give no setup details |
 | Ollama / LM Studio | `ollama` / `lmstudio` | No | Your local model |
 | OpenAI-compatible | `openai-compatible` | Usually | Any `/v1/embeddings` endpoint |
 
-Set `none` for keyword-only search, or `auto` to let OpenClaw pick and fall back to keywords if embeddings fail. For local embeddings, install `@openclaw/llama-cpp-provider`; OpenClaw then installs `llama-server` and downloads the GGUF for you.
+Set `none` for keyword-only search, or `auto` to let OpenClaw pick and fall back to keywords if embeddings fail. For local embeddings with no API key, the docs say to configure the bundled llama.cpp provider and set `provider: "local"`. Choose llama.cpp once in interactive setup, and OpenClaw installs a verified `llama-server` and downloads the embedding GGUF.
 
 How to pick: stay on the default if you already use OpenAI. Use **local** or **Ollama** if notes must never leave the machine. Use **Gemini** if you want images and audio indexed. Changing provider or model means rebuilding the index with `openclaw memory index --force`, because vectors from different models aren't comparable. Background on choosing models is in [embedding models for RAG](/articles/vector-database-for-llm-memory/#embedding-models-for-agent-memory).
 
@@ -219,7 +220,7 @@ OpenClaw stores memory as plain Markdown files in the agent workspace (default ~
 
 ### What embedding model does OpenClaw use for memory?
 
-OpenAI is the default embedding provider. You can set memory.search.provider to Gemini, Voyage (voyage-4-large), Mistral (mistral-embed), Bedrock, DeepInfra (BAAI/bge-m3), Ollama, LM Studio, GitHub Copilot, a generic OpenAI-compatible endpoint, or a local llama.cpp GGUF model of about 0.3 GB. Set it to none for keyword-only search.
+OpenAI is the default embedding provider. You can set memory.search.provider to Gemini, Voyage (voyage-4-large), Mistral (mistral-embed), Bedrock, DeepInfra (BAAI/bge-m3), Ollama, LM Studio, GitHub Copilot, a generic OpenAI-compatible endpoint, or a local llama.cpp model (provider local, from the bundled llama.cpp provider). Set it to none for keyword-only search.
 
 ### Why is OpenClaw memory_search returning nothing?
 

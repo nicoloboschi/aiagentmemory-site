@@ -60,11 +60,12 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updat
 | DeepInfra | `deepinfra` | 需要 | `BAAI/bge-m3` |
 | Bedrock | `bedrock` | 不需要 | AWS 凭证链 |
 | GitHub Copilot | `github-copilot` | 不需要 | 需要 Copilot 订阅 |
-| 本地 | `local` | 不需要 | 托管的 llama.cpp GGUF，约 0.3 GB |
+| 本地 | `local` | 不需要 | 托管的 llama.cpp GGUF：OpenClaw 会安装经过验证的 llama-server 并下载嵌入模型 |
+| oMLX | `omlx` | 文档未说明 | 出现在记忆文档的配置示例中；文档没有给出设置细节 |
 | Ollama / LM Studio | `ollama` / `lmstudio` | 不需要 | 你本地的模型 |
 | OpenAI 兼容 | `openai-compatible` | 通常需要 | 任何 `/v1/embeddings` 接口 |
 
-设为 `none` 则只用关键词搜索；设为 `auto` 则由 OpenClaw 自动选择，嵌入失败时退回关键词搜索。要用本地嵌入，先安装 `@openclaw/llama-cpp-provider`；之后 OpenClaw 会安装 `llama-server` 并自动下载 GGUF 文件。
+设为 `none` 则只用关键词搜索；设为 `auto` 则由 OpenClaw 自动选择，嵌入失败时退回关键词搜索。要用本地嵌入且不需要 API key，文档说明应配置内置的 llama.cpp provider，并设置 `provider: "local"`。在交互式设置中选择一次 llama.cpp，OpenClaw 就会安装经过验证的 `llama-server` 并下载嵌入用的 GGUF 文件。
 
 如何选择：如果你已经在用 OpenAI，就保持默认。如果笔记绝不能离开本机，用**本地**或 **Ollama**。如果你想索引图片和音频，用 **Gemini**。更换提供商或模型后，需要用 `openclaw memory index --force` 重建索引，因为不同模型产生的向量无法比较。关于如何选择模型的背景知识，参见 [RAG 的嵌入模型](/articles/vector-database-for-llm-memory/#embedding-models-for-agent-memory)。
 
@@ -175,7 +176,7 @@ OpenClaw 把记忆存成 agent 工作区（默认 ~/.openclaw/workspace）里的
 
 ### OpenClaw 记忆默认用哪个嵌入模型？
 
-默认是 OpenAI。你可以用 memory.search.provider 切换到 Gemini、Voyage（voyage-4-large）、Mistral（mistral-embed）、Bedrock、DeepInfra（BAAI/bge-m3）、Ollama、LM Studio、GitHub Copilot、通用的 OpenAI 兼容接口，或大约 0.3 GB 的本地 llama.cpp GGUF 模型。设为 none 则只用关键词搜索。
+默认是 OpenAI。你可以用 memory.search.provider 切换到 Gemini、Voyage（voyage-4-large）、Mistral（mistral-embed）、Bedrock、DeepInfra（BAAI/bge-m3）、Ollama、LM Studio、GitHub Copilot、通用的 OpenAI 兼容接口，或本地 llama.cpp 模型（provider 设为 local，使用内置的 llama.cpp provider）。设为 none 则只用关键词搜索。
 
 ### OpenClaw 的 memory_search 返回空结果，怎么办？
 
