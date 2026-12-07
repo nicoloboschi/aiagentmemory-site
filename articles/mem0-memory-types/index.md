@@ -204,7 +204,7 @@ Mem0 fits personalization: chat assistants and support agents that should rememb
 
 It fits less well when you need open-source graph memory, facts that are explicitly invalidated over time, or an agent that edits its own memory. Those cases point to Graphiti, Zep, Letta, Cognee or [Hindsight](https://github.com/vectorize-io/hindsight). Hindsight is the closest swap if you want Mem0's Platform-only features self-hosted: graph and temporal recall, consolidation and `reflect` are all in its MIT release, and it's the stronger pick for long user histories. Its limits: writes cost more, since retain and consolidation both call an LLM, and it returns more context per retrieval, 24K to 44K tokens against under 7K for Mem0 on Mem0's own measurement. Head-to-heads are in [Mem0 vs Letta](/articles/mem0-vs-letta/), [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/), [Mem0 vs Cognee](/articles/mem0-vs-cognee/), [Mem0 vs Supermemory](/articles/mem0-vs-supermemory/), [Mem0 vs Honcho](/articles/mem0-vs-honcho/), [Mem0 vs MemPalace](/articles/mem0-vs-mempalace/) and [Zep vs Mem0](/articles/zep-memory-vs-mem0/). For the bigger picture of how memory layers fit into agents, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
-**See also:** [how to move from Mem0 to Hindsight](/articles/migrate-mem0-to-hindsight/) and [AI memory pricing compared](/articles/ai-memory-pricing-compared/).
+**See also:** [how to move from Mem0 to Hindsight](/articles/migrate-mem0-to-hindsight/) and [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 
 ## FAQ

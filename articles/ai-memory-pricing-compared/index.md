@@ -7,7 +7,9 @@ Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Update
 
 ## Which memory products cost what?
 
-Agent memory pricing comes in three shapes: a free tier with monthly limits, a fixed monthly plan with credits, and pay-per-use billing. As of 11 November 2026, Hindsight is the only product in this table with no paid plan at all. You pay for what you use on its Cloud, or nothing beyond your own servers if you self-host.
+**Short answer (checked 7 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
+
+Agent memory pricing comes in three shapes: a free tier with monthly limits, a fixed monthly plan with credits, and pay-per-use billing. On 7 December 2026, Hindsight is still the only product in this table with no fixed plan at all. You pay for what you use on its Cloud, or nothing beyond your own servers if you self-host.
 
 ## Price table
 
@@ -23,13 +25,20 @@ Prices and limits as shown on each vendor's pricing page. Read on 11 November 20
 
 Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same thing, so the table does not give a cost per call. Compare the free tier, then the plan that matches your volume.
 
+**What changed on the vendor pages, 11 November to 7 December 2026:**
+
+- **Zep:** Agent Skills are free on every plan until 4 January 2027. The Flex ($125) and Flex Plus ($375) prices did not change.
+- **Hindsight:** the reranker list now includes hs-decide-1-flash-mm at $0.05 per 1M input tokens (text and images). The other prices in the table match today's read.
+- **Mem0:** the free limits (10,000 adds and 1,000 retrievals for 30 days; 50,000 and 10,000 with your own LLM key) match the table.
+- **Supermemory and Cognee:** the plan prices in the table match the pages read on 7 December.
+
 Mem0's pricing page lists only Free and Custom plans (read 7 December 2026). Its page also carries an old FAQ answer that mentions a $249 Pro plan; the plan list on the page does not show it, so this table leaves it out. Prices change, so check the vendor page before you budget.
 
 ## Where Hindsight is strongest on cost
 
 - **Self-hosting with the full feature set.** The open-source Hindsight server is MIT licensed with no restrictions, according to its [pricing page](https://hindsight.ai/pricing). Its graph, temporal recall, consolidation, reflect and mental models are in that free version. Mem0 keeps graph memory and Dream on its paid Custom plan. Zep's self-hosting is Enterprise only. Supermemory's free self-hosted binary covers up to 10,000 stored documents. Its pricing page lists a self-hosted option on the $399 Scale plan without details, and its docs put dedicated deployments under Enterprise ([pricing page](https://supermemory.ai/pricing), [local vs enterprise docs](https://supermemory.ai/docs/self-hosting/local-vs-enterprise)).
 - **Pay per token, start free.** New Cloud accounts get $5 of free credit to start, and stored memories are free for their first 30 days. There is no monthly seat fee.
-- **Model calls are cheap.** Hindsight Models are billed per million input tokens: hs-embed-1 at $0.005, hs-decide-1-flash at $0.02, and hs-rerank-1 at $0.015, or $0.02 when used with hs-decide-1-flash. Output tokens for these models are free, per the same page.
+- **Model calls are cheap.** Hindsight Models are billed per million input tokens: hs-embed-1 at $0.005, hs-decide-1-flash at $0.02, and hs-rerank-1 at $0.015, or $0.02 when used with hs-decide-1-flash. hs-decide-1-flash-mm (text and images) is $0.05 on the Reranker API. Output tokens for these models are free, per the same page (checked 7 December 2026).
 
 ## Honest limits
 
@@ -56,6 +65,10 @@ Each product has a free tier. The lowest paid plans are Supermemory Pro at $19 a
 ### Which agent memory tool can I self-host for free?
 
 Hindsight and Cognee both have open-source servers you can run for free. Hindsight's is MIT licensed and includes its graph, temporal recall, consolidation, reflect and mental models. Mem0 keeps graph memory on its Custom plan, Zep runs in your own cloud only on Enterprise, and Supermemory has a free self-hosted binary up to 10,000 stored documents; its $399 Scale plan lists a self-hosted option without details.
+
+### Is Mem0 free?
+
+Mem0 has a Free plan. For the first 30 days it gives 10,000 adds and 1,000 retrievals a month, with model calls included. With your own LLM key it gives 50,000 adds and 10,000 retrievals a month. Past those limits you pay usage, with a monthly cap you set. Graph memory and user profiles are on its Custom plan, which Mem0 prices (pricing page read 7 December 2026).
 
 ### Can I compare these memory products by cost per call?
 

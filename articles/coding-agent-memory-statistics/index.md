@@ -28,6 +28,25 @@ For the same kind of numbers on other groups, see [agent memory statistics](/art
 
 The Hindsight repository was renamed from vectorize-io/hindsight to hindsightai/hindsight; the count follows the new name. The packages counted are: `mempalace` (PyPI), `openviking` (PyPI), `@tencentdb-agent-memory/memory-tencentdb` (npm), `@agentmemory/agentmemory` (npm), `mnemosyne-memory` (PyPI), `basic-memory` (PyPI), `ecc-universal` (npm), `claude-mem` (npm), `mem0ai` (PyPI and npm), `hindsight-client` (PyPI) and `@vectorize-io/hindsight-client` (npm). "-" means the project's README names no package on that registry, so there is no count. Hindsight's PyPI count is its client, `hindsight-client`, not its server package `hindsight-api`.
 
+## Re-check at 11:43 UTC on 7 December
+
+We pulled the same GitHub, PyPI and npm numbers again about six hours after Table 1. Stars and forks moved by a few dozen to a few hundred. PyPI counts did not change. npm counts are rolling 30-day totals, so they move from hour to hour. Table 1 is kept as collected.
+
+| Project | Stars 05:49 UTC | Stars 11:43 UTC | npm/month 05:49 UTC | npm/month 11:43 UTC |
+|---|---|---|---|---|
+| Everything Claude Code | 317,824 | 317,960 | 68,549 | 68,458 |
+| claude-mem | 122,048 | 122,087 | 650,160 | 655,878 |
+| Mem0 | 70,145 | 70,153 | 987,747 | 958,934 |
+| Hindsight | 65,282 | 65,318 | 288,511 | 285,235 |
+| MemPalace | 60,856 | 60,860 | - | - |
+| OpenViking | 43,282 | 43,305 | - | - |
+| TencentDB Agent Memory | 31,375 | 31,384 | 7,700 | 7,529 |
+| agentmemory | 30,797 | 30,803 | 78,515 | 77,871 |
+| Basic Memory | 4,863 | 4,870 | - | - |
+| Mnemosyne | 3,771 | 3,771 | - | - |
+
+The PyPI counts for `mem0ai`, `hindsight-client`, `mempalace`, `openviking`, `basic-memory` and `mnemosyne-memory` were the same at both times (2,173,253; 1,046,754; 74,332; 422,157; 49,833; 51,418). Hindsight's npm count is `@vectorize-io/hindsight-client`.
+
 ## What the numbers show
 
 - **Stars are spread across very different projects.** Everything Claude Code has 317,824 stars, but it is a whole agent setup, not only a memory tool. Among the memory tools, claude-mem leads with 122,048.
@@ -73,6 +92,10 @@ On 2026-12-07, Everything Claude Code had the most GitHub stars of the 10 projec
 ### Which coding agent memory package is downloaded the most?
 
 On 2026-12-07, Mem0's `mem0ai` package had the most PyPI downloads (2,173,253 in the last month) and the most npm downloads (987,747). Among the other PyPI packages, Hindsight's `hindsight-client` had 1,046,754, the second most. claude-mem's npm package had 650,160, but its README says the npm package installs only the SDK, not the plugin.
+
+### Does Hindsight's coding agent memory cost anything?
+
+Self-hosting is free. Hindsight's server is MIT licensed with the full feature set, and one `docker run` starts it. Hindsight Cloud bills per token, and new accounts get $5 of free credit (hindsight.ai/pricing, read 7 December 2026). The coding agent package, `@vectorize-io/hindsight-coding-agents`, is the same install whichever memory backend you choose: Hindsight Cloud, a server you run, or a local daemon.
 
 ### Are these download counts like for like?
 

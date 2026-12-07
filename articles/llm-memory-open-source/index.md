@@ -155,7 +155,7 @@ asyncio.run(main())
 To pick a repo for production, run through this list:
 
 1. **Check the license** against how you'll ship (internal tool, SaaS, on-prem product).
-2. **Check what's gated**: read the pricing page for features that are cloud-only. The plan prices and limits for Mem0, Zep, Supermemory and Hindsight are side by side in [AI memory pricing compared](/articles/ai-memory-pricing-compared/).
+2. **Check what's gated**: read the pricing page for features that are cloud-only. The plan prices and limits for Mem0, Zep, Supermemory and Hindsight are side by side in [ai memory pricing](/articles/ai-memory-pricing-compared/).
 3. **Check activity**: recent commits, open issues and release notes in the last 90 days.
 4. **Check dependencies**: Postgres only, or also a graph DB, Redis and a vector DB?
 5. **Check the LLM cost per write**: most systems call an LLM on every memory add.

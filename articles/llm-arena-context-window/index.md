@@ -27,7 +27,7 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | OpenAI | GPT-6.2 Astra (`gpt-6.2-astra`) | 1,050,000 | 128,000 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-astra) |
 | OpenAI | GPT-6.1 Terra (`gpt-6.1-terra`) | 1,050,000 | 128,000 | [OpenAI models](https://developers.openai.com/api/docs/models) |
 | OpenAI | GPT-6.2 Sol (`gpt-6.2-sol`) | 1,050,000 (922,000 max input) | 128,000 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol) |
-| OpenAI | GPT-6 Luna (`gpt-6-luna`) | 1,050,000 | 128,000 | OpenAI models |
+| OpenAI | GPT-6 Luna (`gpt-6-luna`) | 1,050,000 | 128,000 | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6-luna) |
 | Anthropic | Claude Fable 5.2 (`claude-fable-5-2`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
 | Anthropic | Claude Opus 5.5 (`claude-opus-5-5`) | 1M | 128K | Anthropic models |
 | Anthropic | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 1M | 128K | Anthropic models |
@@ -40,7 +40,7 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | xAI | `grok-4.3` | 1M | not stated | [xAI models](https://docs.grok.com/docs/models) |
 | xAI | `grok-4.7` | 500K | not stated | [xAI models](https://docs.grok.com/docs/models) |
 
-*OpenAI and Google rows: checked 6 December 2026. Anthropic, DeepSeek and xAI rows: checked 7 December 2026. Model lineups change every few months; confirm on the provider page before you depend on a number.*
+*OpenAI and Google rows: checked 6 December 2026 (GPT-6 Luna re-read 7 December, 1,050,000 and 128,000, unchanged). Anthropic, DeepSeek and xAI rows: checked 7 December 2026; the Anthropic models page re-read that day lists 1M and 128K for all four 5.x models. Model lineups change every few months; confirm on the provider page before you depend on a number.*
 
 A few things stand out:
 
@@ -154,6 +154,10 @@ The largest advertised window is Meta's Llama 4 Scout at 10M tokens (model card 
 ### Is there an LLM with a 2 million token context window?
 
 None of the official model pages we checked on 6 December 2026 lists a 2M-token window for a current hosted model. The hosted ceiling is about 1.05M tokens, and only Llama 4 Scout (10M, self-hosted) goes higher.
+
+### What open-weight LLMs have a 1 million token context window, and what do they cost?
+
+Open weights with 1M tokens or more include Llama 4 Scout (10M), Kimi K3, MiniMax-M3, DeepSeek-V4.1-Flash (MIT, up to 1M) and GLM-5.3 (1,048,576 in its config). Downloading the weights is free, but running a full window takes a lot of GPU memory. Hosted, DeepSeek's API prices deepseek-flash at $0.15 per 1M input tokens off-peak and $0.30 at peak (pricing page read 7 December 2026). We did not check hosted prices for the other open models.
 
 ### Does a bigger context window mean a better model?
 
