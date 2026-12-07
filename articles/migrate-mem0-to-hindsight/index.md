@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**There is no official migration tool from Mem0 to Hindsight.** You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. Each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. This page shows the steps, the field mapping, and what does not carry over.
+**As of 7 December 2026, there is no official migration tool from Mem0 to Hindsight.** You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. Each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. This page shows the steps, the field mapping, and what does not carry over.
 
 ## What is Hindsight?
 
@@ -134,6 +134,8 @@ Both columns are on [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hin
 | Tokens per retrieval, BEAM 1M | 43.6K | 6.7K |
 | Tokens per retrieval, BEAM 10M | about 27K | under 7K |
 | Compliance | not publicly disclosed | SOC 2 Type 1, HIPAA |
+
+Re-read on 7 December 2026: the BEAM and token figures and the LongMemEval pair are on Mem0's comparison page, and its compliance cell reads "Not publicly disclosed" for Hindsight.
 
 Hindsight's best lead is long histories. On BEAM 1M and 10M it scores higher than Mem0. Mem0's page calls its LongMemEval gap "marginal", which is fair. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server under MIT. Mem0 keeps graph memory (entity linking) and Dream (memory consolidation) on its Custom plan, per [Mem0's pricing page](https://mem0.ai/pricing), read 7 December 2026; its Free plan has neither.
 

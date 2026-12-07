@@ -105,7 +105,7 @@ Zep's prices below were re-read on getzep.com/pricing on 7 December 2026 and sti
 | Billing unit | 1 credit per 350 bytes ingested; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
 | Enterprise | Custom; BYOC, BYOK, SLA | Custom; on-prem, SSO, SLA | Self-host anywhere (Docker, Helm) |
 
-Zep bills on **ingestion**; searches are free. Mem0 bills on **requests**, and retrievals are the tighter limit on the lower tiers. Which is cheaper depends on whether your app writes a lot and reads a little, or the reverse. Self-hosting Mem0 or Hindsight swaps those bills for your own LLM calls; Hindsight's writes cost more than Mem0's, because retain and consolidation both call an LLM.
+Zep bills on **ingestion**; searches are free. Mem0 bills on **requests**, and retrievals are the tighter limit on the lower tiers. Which is cheaper depends on whether your app writes a lot and reads a little, or the reverse. Self-hosting Mem0 or Hindsight swaps those bills for your own LLM calls; Hindsight's writes cost more than Mem0's, because retain and consolidation both call an LLM. If you are moving a Zep graph to Hindsight, the [migrate zep to hindsight](/articles/migrate-zep-to-hindsight/) steps list the export calls and the fields that do not carry over.
 
 ## Benchmarks and the LoCoMo dispute
 

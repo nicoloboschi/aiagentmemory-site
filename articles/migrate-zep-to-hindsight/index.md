@@ -109,7 +109,7 @@ For a big history, `retain_async=True` returns an `operation_id` at once and the
 
 ### How the two systems load bulk history
 
-Zep's guide for moving data from Mem0 says to use its Batch API for imports, not the real-time add call. Zep also says to poll the batch with `batch.get`, then check each item with `batch.list_items`, and not to rely on the `ingest.batch.completed` webhook alone, because Zep does not send it when a batch fails. The limits below are from each vendor's docs, read 6 December 2026.
+Zep's guide for moving data from Mem0 says to use its Batch API for imports, not the real-time add call. Zep also says to poll the batch with `batch.get`, then check each item with `batch.list_items`, and not to rely on the `ingest.batch.completed` webhook alone, because Zep does not send it when a batch fails. The limits below are from each vendor's docs, re-read 7 December 2026: the 350 and 50,000 limits, the processing order and the timezone rule all match.
 
 Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/v4/mem0-to-zep) (the batch, order and polling steps), [Zep, batch ingestion](https://help.getzep.com/v4/adding-batch-data) (the 350 and 50,000 limits, and processing order), and [Zep, zep-ingest](https://help.getzep.com/v4/zep-ingest) (the timezone rule).
 
@@ -133,7 +133,7 @@ Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/
 
 Retain calls an LLM for each item, so the import costs model calls. Zep prices batch items the same as real-time adds (its batch docs, read 7 December 2026), so both sides bill per item. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 6 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider. Add up the total episode text before you start.
 
-If you want a tool that does the Zep load for you, Cognee's docs describe one. Its `ZepSource` reads a JSON export of a Zep graph and imports its episodes and entity nodes (Cognee's migration docs, [docs.cognee.ai/examples/migrate-memory-systems](https://docs.cognee.ai/examples/migrate-memory-systems), read 7 December 2026). The memories then sit in Cognee, not Hindsight.
+If you want a tool that does the Zep load for you, Cognee's docs describe one. Its `ZepSource` takes an export of a Zep graph and a `mode` setting, like its Mem0 importer (Cognee's migration docs, [docs.cognee.ai/examples/migrate-memory-systems](https://docs.cognee.ai/examples/migrate-memory-systems), read 7 December 2026). The memories then sit in Cognee, not Hindsight.
 
 ## Where Hindsight wins, and where Zep does
 
