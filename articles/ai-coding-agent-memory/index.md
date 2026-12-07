@@ -30,8 +30,8 @@ Instructions belong in version control. Learnings are often machine-local and ge
 |---|---|---|---|---|
 | **Claude Code** | `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, or `AGENTS.md` | Auto memory in `~/.claude/projects/<project>/memory/` | On (local sessions) | First 200 lines or 25 KB of `MEMORY.md` loaded |
 | **Codex** | `AGENTS.md`, `AGENTS.override.md`, fallback names | Memories in `~/.codex/memories_v2/` (older setups: `memories/`) | Off | 32 KiB of combined AGENTS.md |
-| **Cursor** | `.cursor/rules/*.mdc`, `AGENTS.md`, user and team rules | Memories removed in 2.1.x | n/a | Rule modes control loading |
-| **GitHub Copilot** | `AGENTS.md` and repo instructions | Copilot Memory (repo facts and user preferences), GA since 28 Oct 2026, in the Copilot app, CLI, VS Code, cloud agent, code review, autofix, Mobile, Slack and Teams | On for paid individual plans; admin policy for orgs; VS Code setting off by default | Expires 90 days after creation or last upvote (admins: 7 to 180 days for repo facts) |
+| **Cursor** | `.cursor/rules/*.mdc`, `AGENTS.md`, user and team rules | Memories: forum staff say removed in 2.1.x, another staff reply says only the UI went (disputed) | n/a | Rule modes control loading |
+| **GitHub Copilot** | `AGENTS.md` and repo instructions | Copilot Memory (repo facts and user preferences), GA since 28 Oct 2026, in the Copilot app, CLI, VS Code, cloud agent, code review, autofix, Mobile, Slack and Teams | On for paid individual plans; admin policy for orgs; VS Code default disputed (GitHub docs: off; VS Code docs: on) | Expires 90 days after creation or last upvote (admins: 7 to 180 days for repo facts) |
 | **Cline** | `.clinerules/*.md`, global custom instructions | Memory Bank: six markdown files the agent maintains in `memory-bank/` | Off until you add the instructions | All files re-read at the start of every task |
 | **Gemini CLI** | `GEMINI.md` in `~/.gemini/`, in the project and its parent folders, and when a tool opens a folder; `AGENTS.md` too if you add it to `context.fileName` | Auto Memory (experimental): mines past sessions and proposes memory edits or skills that you approve in `/memory inbox` | Opt-in, after enabling it in settings | Not stated in the docs read (Gemini CLI docs, read 6 December 2026). The docs banner says Gemini CLI was replaced by Antigravity CLI for unpaid and Google One users on 18 June 2026 |
 
@@ -60,7 +60,7 @@ Two more tools follow the same pattern. [OpenCode memory](/articles/opencode-mem
 
 Cursor's rules docs, read 7 December 2026, now live under Grok Build: cursor.com/docs/context/rules redirects to [docs.grok.com/build/agents-window/rules](https://docs.grok.com/build/agents-window/rules). They list four kinds: **project rules** as `.mdc` files in `.cursor/rules` (version-controlled), **user rules** in settings, **team rules** from the dashboard (Team and Enterprise plans, can be enforced), and **AGENTS.md** in the root or subfolders. Project rules load in one of four modes: always, when the agent judges them relevant from the description, when files matching `globs` are in context, or only when @-mentioned.
 
-Cursor used to have an automatic **Memories** feature. On the official forum, a Cursor staff member wrote that "the Memories feature was intentionally removed starting from version 2.1.x," and suggested running **Export memories** from the Command Palette and moving the result into Rules.
+Cursor used to have an automatic **Memories** feature. On the Cursor forum, staff have written that "the Memories feature was intentionally removed starting from version 2.1.x," and suggested running **Export memories** from the Command Palette and moving the result into Rules. Other staff replies in the same threads say the feature still works and only its settings screen was removed. We found no Cursor changelog entry that settles it, so write your rules in `.cursor/rules` and do not count on automatic Cursor memory.
 
 ### GitHub Copilot: Copilot Memory
 
@@ -68,7 +68,7 @@ Cursor used to have an automatic **Memories** feature. On the official forum, a 
 
 Citation checking is the most interesting design here. It addresses the main failure of coding memory: notes that were true once and quietly go stale.
 
-Two scope limits are easy to miss. Code review and agentic autofix use repository facts **only**, never personal preferences. And in VS Code the feature is off until you enable `chat.copilot.memory.enabled`, so by default your persistent context there still comes from `AGENTS.md`, `.github/copilot-instructions.md` and `.github/instructions/*.instructions.md`. Full breakdown, including the retention rules, the `/memory` commands and the JSONL bulk import in Copilot CLI, in [GitHub Copilot Memory](/articles/github-copilot-memory/).
+Two scope limits are easy to miss. Code review and agentic autofix use repository facts **only**, never personal preferences. The VS Code default is disputed. GitHub's docs say `chat.copilot.memory.enabled` is off until you turn it on, while VS Code's own memory page says Copilot Memory is on by default there (both read 7 December 2026). Check the setting in your version. Either way, `AGENTS.md`, `.github/copilot-instructions.md` and `.github/instructions/*.instructions.md` still load. Full breakdown, including the retention rules, the `/memory` commands and the JSONL bulk import in Copilot CLI, in [GitHub Copilot Memory](/articles/github-copilot-memory/).
 
 ### Cline: rules and the Memory Bank
 
@@ -220,7 +220,7 @@ No single best. Rules every session needs belong in AGENTS.md or CLAUDE.md, whic
 
 ### Does Cursor still have Memories?
 
-Cursor staff said on the official forum that the Memories feature was intentionally removed starting in version 2.1.x, and suggested running Export memories from the Command Palette and moving the content into Rules. Project rules in .cursor/rules and AGENTS.md are the supported way to persist instructions.
+Cursor staff have said on the forum that the Memories feature was removed starting in version 2.1.x, and suggested running Export memories from the Command Palette. Another staff reply in the same forum says only the Memories settings screen was removed, not the feature. We found no Cursor changelog or docs entry that settles it (forum search, 7 December 2026). Project rules in .cursor/rules and AGENTS.md are the documented way to persist instructions.
 
 ### How can I see which memory files a coding agent loaded?
 

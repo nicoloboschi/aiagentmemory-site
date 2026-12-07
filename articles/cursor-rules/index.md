@@ -39,7 +39,7 @@ The docs give one size limit: "Keep rules under 500 lines." They also suggest sp
 
 ## Does Cursor have memories as well?
 
-Older Cursor versions had a Memories feature that saved notes from chats. Cursor staff said on the Cursor forum that it was removed in version 2.1.x, and they suggested exporting the memories and moving them into Rules. The docs link for Memories now opens the Rules page. Treat rules you write as the supported way to keep instructions The [AI coding agent memory](/articles/ai-coding-agent-memory/) guide covers the same change.
+Older Cursor versions had a Memories feature that saved notes from chats. Cursor staff have said on the Cursor forum that it was removed in version 2.1.x, and suggested exporting the memories and moving them into Rules. Another staff reply in the same forum says only the settings screen was removed, and we found no Cursor changelog entry that settles it (forum search, 7 December 2026). Treat rules you write as the supported way to keep instructions. The [AI coding agent memory](/articles/ai-coding-agent-memory/) guide covers the same change.
 
 ## Where Hindsight fits
 

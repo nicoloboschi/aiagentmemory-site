@@ -21,7 +21,7 @@ persist.
 | **Plain markdown option** | `AGENTS.md`, read when no `CLAUDE.md` is above the working directory | `AGENTS.md` in the root and in any subdirectory |
 | **Personal rules** | `~/.claude/CLAUDE.md` | User Rules in Customize (used by Agent chat) |
 | **Team rules** | Organization-managed instructions | Team Rules from the dashboard (Team and Enterprise plans) |
-| **Notes the agent writes itself** | Auto memory: `MEMORY.md` plus topic files | None. Cursor removed its Memories feature in 2.1.x (see [Cursor rules](/articles/cursor-rules/)) |
+| **Notes the agent writes itself** | Auto memory: `MEMORY.md` plus topic files | None. Cursor staff say its Memories feature was removed in 2.1.x, but another staff reply says only the settings screen went; see [Cursor rules](/articles/cursor-rules/) |
 | **Limit on what loads** | First 200 lines or 25KB of `MEMORY.md`; a CLAUDE.md loads whole (up to 4 MiB), but the docs advise under 200 lines | No size limit stated in the rules docs |
 | **Which file wins** | Subdirectory and path-scoped files load when Claude works in them | Team Rules, then Project Rules, then User Rules; more specific `AGENTS.md` wins in a subdirectory |
 

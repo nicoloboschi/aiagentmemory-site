@@ -18,6 +18,7 @@ It became **generally available on paid Copilot plans on 28 October 2026**, per 
 | Expiry for user preferences | 90 days, not configurable | same |
 | Surfaces that can use Copilot Memory | 10, listed on the concepts page | same |
 | User preferences by plan | On for Copilot Pro, Pro+ and Max; off for Business and Enterprise until an organization enables it | same, plan table |
+| VS Code default for chat.copilot.memory.enabled | Disputed: off (GitHub's concepts docs), on (VS Code's memory page) | both read 7 December 2026 |
 | Export reuse (admins) | Reusable for two hours | Managing Copilot Memory for administrators |
 | New exports (admins) | 10 an hour per enterprise or organization; reused exports don't count | same |
 
@@ -54,11 +55,11 @@ A memory captured by one surface can be used by another: something the cloud age
 |---|---|---|
 | Copilot CLI, interactive | On, follows your GitHub settings | `/memory off`, `/memory on`, or `"memory": false` in CLI user settings |
 | Copilot CLI, programmatic (`copilot -p`) | **Off** | `--enable-memory` on each run |
-| Visual Studio Code (Local Agent Host sessions) | **Off** | `chat.copilot.memory.enabled` in VS Code settings |
+| Visual Studio Code (Local Agent Host sessions) | **Disputed:** GitHub's docs say off; VS Code's memory page says on (both read 7 Dec 2026) | `chat.copilot.memory.enabled` in VS Code settings |
 | GitHub Copilot app | Follows your GitHub settings, where enabled for your account | No in-app toggle |
 | Cloud agent, code review, autofix | Follow your GitHub and repository settings | Personal, repository and org settings |
 
-Two things about the VS Code entry. The setting applies to Copilot sessions that run in VS Code's Local Agent Host, and it is off by default even when your GitHub settings allow memory, so a developer who never touches it still gets no Copilot Memory in the editor. And it is separate from VS Code's own memory tool for local memory files, which keeps working either way. The Copilot app's project **Memory** setting is also a different feature: it stores per-project preferences across tasks, not the shared facts described here.
+Two things about the VS Code entry. The setting applies to Copilot sessions that run in VS Code's Local Agent Host, and GitHub's docs say it is off by default even when your GitHub settings allow memory. VS Code's own memory page says the opposite for cloud memory in VS Code: on by default, with a check that the setting is on. We could not settle which one your version follows, so look at the setting. And it is separate from VS Code's own memory tool for local memory files, which keeps working either way. The Copilot app's project **Memory** setting is also a different feature: it stores per-project preferences across tasks, not the shared facts described here.
 
 In the Copilot app and in interactive CLI sessions, Copilot can ask you to approve storing a memory. The cloud agent and code review don't ask. In the CLI only the root agent can call `store_memory` or `vote_memory`; subagents can read memories but not change them. Applications on the Copilot SDK can turn memory on when they create or resume a session, but the SDK has no API to list, edit or delete memories.
 
@@ -98,7 +99,7 @@ Per the docs read on 9 November 2026, the default expiry period for Copilot Memo
 4. **Review repository facts** under Repository Settings > Copilot > Memory. Anyone with write access and preferences enabled on their account can read and delete them.
 5. **Switch it off per repository.** A repository admin can disable repository facts in the repository's Copilot settings. After that, facts are neither saved nor read; existing facts are kept rather than deleted, and user preferences are untouched.
 6. **In Copilot CLI**, use `/memory show`, `/memory on` and `/memory off`. The opt-out is saved per machine and survives changes to your GitHub setting. Non-interactive runs (`copilot -p "..."`) have memory off unless you pass `--enable-memory`. Turning memory off mid-conversation doesn't remove memories already in that conversation's context; start a new session.
-7. **In VS Code**, enable `chat.copilot.memory.enabled`. It is off by default.
+7. **In VS Code**, check that `chat.copilot.memory.enabled` is on. GitHub's docs say it is off by default; VS Code's memory page says Copilot Memory is on by default there. Check the setting rather than trust either default.
 8. **Import memories in bulk** with `copilot memories import FILE --dry-run`, then without the flag. The file is JSONL, one object per line with `type`, `version`, `scope` (user, or a repository by host/owner/name), `subject`, `fact`, `reason` and `citations`. Conflicts fail per record unless you pass `--on-conflict skip`; rerunning a whole file after a partial failure can create duplicates. The import counts as approval, so no per-memory prompt, but secret scanning and permission checks still run.
 9. **Admins on Business and Enterprise** can export preferences as JSONL or delete them, in bulk or per user. Exports are reusable for two hours, and new ones are capped at 10 an hour per enterprise or organization.
 
@@ -150,7 +151,11 @@ Two honest limits before you add it. It returns more context per retrieval than 
 
 ### Does GitHub Copilot remember previous sessions?
 
-Yes, on paid plans. Copilot Memory, generally available since 28 October 2026, saves repository facts and personal preferences automatically and reuses them in the Copilot app, Copilot CLI, Copilot Chat, VS Code, Copilot cloud agent, code review, agentic autofix, GitHub Mobile, Slack and Teams. In VS Code it is off until you turn on the chat.copilot.memory.enabled setting; until then your persistent context there comes from instruction files like AGENTS.md.
+Yes, on paid plans. Copilot Memory, generally available since 28 October 2026, saves repository facts and personal preferences automatically and reuses them in the Copilot app, Copilot CLI, Copilot Chat, VS Code, Copilot cloud agent, code review, agentic autofix, GitHub Mobile, Slack and Teams. The VS Code default is disputed: GitHub's docs say the chat.copilot.memory.enabled setting is off until you turn it on, while VS Code's own memory page says Copilot Memory is on by default there (both read 7 December 2026). Check the setting in your version.
+
+### Is Copilot Memory on in VS Code by default?
+
+The two vendor pages disagree. GitHub's Copilot Memory docs say the VS Code setting chat.copilot.memory.enabled is off by default for Local Agent Host sessions. VS Code's own memory page (read 7 December 2026) says Copilot Memory is on by default in VS Code and only asks you to check that the setting is on, and that a setting you turned off stays off. Look at the setting in your own VS Code. VS Code's separate local store, chat.copilot.memory.local.enabled, is off by default.
 
 ### What is repository memory in GitHub Copilot?
 
