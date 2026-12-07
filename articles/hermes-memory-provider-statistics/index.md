@@ -2,7 +2,7 @@
 
 > GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 6 Dec 2026, with what the Hermes docs say about each.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **Short answer:** on 6 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best.
@@ -47,7 +47,7 @@ Memori is different. The docs say it uses an external `hermes-memori` installer 
 
 ## Where Hindsight fits
 
-[Hindsight](https://github.com/vectorize-io/hindsight) is MIT-licensed, and its full server is in the open-source release, so you can run the whole memory store on your own machine. Its Hermes plugin is listed in the Hermes catalog, and Hindsight's Hermes integration page describes it ([Hindsight Hermes integration](https://hindsight.vectorize.io/sdks/integrations/hermes)).
+[Hindsight](https://github.com/vectorize-io/hindsight) is MIT-licensed, and its full server is in the open-source release, so you can run the whole memory store on your own machine. Its Hermes plugin is listed in the Hermes catalog, and Hindsight's Hermes integration page describes it ([Hindsight Hermes integration](https://hindsight.vectorize.io/sdks/integrations/hermes)). Its plugin reached 2.0.0 on 26 November 2026, according to Hindsight's own release notes. The release adds per-chat settings, a date on every recalled memory, a mental model or page in the system prompt, and a save before Hermes compresses the context. Two defaults changed: cron runs no longer recall memory automatically, and cloud mode needs an API key.
 
 What the numbers show, with who ran each one:
 

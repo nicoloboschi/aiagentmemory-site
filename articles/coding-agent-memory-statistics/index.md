@@ -2,7 +2,7 @@
 
 > Statistics for 10 memory tools for coding agents: claude-mem, agentmemory, MemPalace, OpenViking, TencentDB Agent Memory, Mnemosyne, Basic Memory, Everything Claude Code, Mem0 and Hindsight. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-06.
 
-Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 On 2026-12-06, Everything Claude Code had the most GitHub stars of the 10 tools we checked (317,313). It is a wider agent setup, so its stars are not only for memory. Among the memory tools, claude-mem had the most stars (121,914), then Mem0 (70,111) and Hindsight (65,185). These coding agent memory statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-06 at 09:51 UTC. We did not run any of these tools ourselves.
@@ -43,7 +43,7 @@ Download counts include CI runs and packages installed as dependencies, so they 
 
 Hindsight is an open-source memory server, made by Vectorize, under the MIT license. The full server is in the open-source version, so you can self-host it without a paid tier. Its numbers below come from its [README](https://github.com/vectorize-io/hindsight) and from Mem0's own comparison page.
 
-- **Coding agents are covered.** One npm package, `@vectorize-io/hindsight-coding-agents`, works with 22 CLI coding agents, including Claude Code, Codex and Cursor. It also has MCP support. Its 0.9.0 release (30 November 2026) brings memory back after a context compaction in Claude Code, Codex, Cursor and others, and lets one bank serve many repos with branch-aware memories. These are Hindsight's own release claims.
+- **Coding agents are covered.** One npm package, `@vectorize-io/hindsight-coding-agents`, works with 22 CLI coding agents, including Claude Code, Codex and Cursor. It also has MCP support. Its 0.9.0 release (30 November 2026) brings memory back after a context compaction in Claude Code, Codex, Qwen Code, Factory Droid, Cursor, Kimi Code, opencode, Kilo and Pi, and lets one bank serve many repos with branch-aware memories. These are Hindsight's own release claims, from its release notes; we did not test them.
 - **Self-hosting is free.** One `docker run` starts the server with a built-in Postgres saved to a volume.
 - **Long histories.** On Mem0's head-to-head page, Hindsight scored 64.1 on BEAM 10M against Mem0's 48.6, and 73.9 against 64.1 on BEAM 1M. Both sets of figures come from Mem0's comparison page, not from an independent test.
 - **The limit: writes call an LLM.** Retain uses a model to extract facts, time, entities and relationships, so every write costs model calls. Hindsight also returns more context per retrieval than Mem0 by default, so set `max_tokens` lower if that matters to you.
