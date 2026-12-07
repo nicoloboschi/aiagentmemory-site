@@ -53,7 +53,7 @@ The full picture of memory types and tools is in [AI agent memory explained](/ar
 | Main failure | Retrieves the wrong chunk | Remembers wrong or stale facts, or leaks between users |
 | Typical tools | Vector DB + chunking + reranker | Mem0, Zep/Graphiti, Letta, LangMem, Hindsight, Memory Bank |
 
-The [Zep paper](https://arxiv.org/abs/2501.13956) (Rasmussen et al., 2025) puts the gap this way: existing RAG frameworks "are limited to static document retrieval," while agents need "dynamic knowledge integration from diverse sources including ongoing conversations and business data."
+The [Zep paper](https://arxiv.org/abs/2501.13956) (Rasmussen et al., 2025) puts the gap this way: existing RAG frameworks for LLM agents "are limited to static document retrieval," while enterprise applications "demand dynamic knowledge integration from diverse sources."
 
 ## Why RAG over chat history isn't enough
 
