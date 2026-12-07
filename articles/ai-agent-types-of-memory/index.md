@@ -144,7 +144,7 @@ Every framework uses its own words. Dates in the table: every row except Hindsig
 
 In CoALA terms, it's a working-memory compression scheme that produces something between episodic notes and semantic facts. The idea is close to Generative Agents' reflection step and to the background ("subconscious") memory formation that LangMem describes.
 
-Hindsight's **observations** solve a related problem differently. Instead of replacing the message log, it keeps the raw facts and consolidates them in the background into beliefs with supporting quotes and a proof count, refined as new evidence arrives. It costs an LLM call per write, but the original evidence stays searchable. Details in [Hindsight AI memory](/articles/ai-memory-hindsight/).
+Hindsight's **observations** solve a related problem differently. Instead of replacing the message log, it keeps the raw facts and consolidates them in the background into beliefs with supporting quotes and a proof count, refined as new evidence arrives. It costs an LLM call per write, but the original evidence stays searchable. Since v1.2.2 (19 November 2026) an experimental Observation Tree can write those observations out as a folder of Markdown files, one per topic, grouped by entity, with no LLM call. Details in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
 Hindsight also has **knowledge banks** (v1.3.0, 24 November 2026). They hold documents such as PDFs as written and search them by meaning and keyword, with no LLM reading them at ingest. They are not a memory type: a knowledge bank does not learn about people, so the agent's own memories stay in a memory bank. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
