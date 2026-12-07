@@ -123,7 +123,7 @@ OmniMemEval is the largest published run where every system used the same answer
 | Viking | 69.33 | 61.07 | **70.76** | 58.14 | 5,964 |
 | Zep / Graphiti | 63.83 | 79.80 | 68.70 | 56.11 | 1,862 |
 
-Source: [OmniMemEval results snapshot](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md), re-read 4 December 2026: all nine rows match the snapshot, and the context-token column matches the snapshot's LoCoMo results page. Selected rows: bold marks the best of these nine, not of the whole snapshot. The full snapshot has higher BEAM 10M scores for some backends, such as Maasv (65.09) and LCM-X (63.32), and the page lists 14 backends plus PersonaMem v2 and HaluMem.
+Source: [OmniMemEval results snapshot](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md), re-read 7 December 2026: all nine rows match the snapshot, and the context-token column matches the snapshot's LoCoMo results page (checked again 7 December). Selected rows: bold marks the best of these nine, not of the whole snapshot. The full snapshot has higher BEAM 10M scores for some backends, such as Maasv (65.09) and LCM-X (63.32), and the page lists 14 backends plus PersonaMem v2 and HaluMem.
 
 What this table shows:
 
@@ -199,7 +199,7 @@ Both are covered in [LLM memory evaluation](/articles/llm-memory-evaluation/).
 
 - **Histories are long.** It reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, 9.8 and 15.5 points over Mem0 by Mem0's own page, and in MemTensor's OmniMemEval run it scores 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32), where a competitor set up every system.
 - **Against plain search, same harness:** in Vectorize's AMB files, Hindsight scores 94.6 against 74.0 for plain hybrid search on LongMemEval S, and 92.0 against 79.1 on LoCoMo (table above).
-- **You want every feature open source.** Graph and temporal recall, consolidation into observations, mental models and `reflect` are all in the MIT release. Mem0 keeps graph memory and Dream on its Custom plan (Mem0's pricing page, read 6 December 2026).
+- **You want every feature open source.** Graph and temporal recall, consolidation into observations, mental models and `reflect` are all in the MIT release. Mem0 keeps graph memory and Dream on its Custom plan (Mem0's pricing page, read 7 December 2026).
 - **The agent should reason over memory.** `reflect` answers questions that need thinking across many memories, not only lookup.
 
 Its limits on the same data: it returns more tokens per retrieval than Mem0 or Zep (and 1.5 to 1.9 times the context of plain hybrid search in Vectorize's own AMB run), writes cost more because retain and consolidation both call an LLM, and its README says it "may be overkill" for simple workflows. It also has no published compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. On LongMemEval and LoCoMo its self-reported lead over Mem0 and Zep is within a point or two, or behind. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) and the [Hindsight explainer](/articles/ai-memory-hindsight/); for every system's license and storage model, see the [LLM memory comparison](/articles/llm-memory-comparison/).

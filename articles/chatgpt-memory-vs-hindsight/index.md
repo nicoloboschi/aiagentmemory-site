@@ -22,13 +22,13 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | **How it is read back** | ChatGPT chooses what is relevant to each reply | Your agent calls `recall` (semantic, keyword, graph and time search) or `reflect` (a reasoned answer) |
 | **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
 | **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
-| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 6 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 6 Dec 2026). Every retain and recall calls a model |
+| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 7 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 7 Dec 2026). Every retain and recall calls a model |
 
-## Checked numbers (6 December 2026)
+## Checked numbers (7 December 2026)
 
-| Item | Value | Source, read 6 Dec 2026 |
+| Item | Value | Source, read 7 Dec 2026 |
 |---|---|---|
-| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing |
+| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing, read 7 Dec 2026 |
 | Hindsight retain | $10 per 1M tokens | hindsight.ai/pricing |
 | Hindsight recall | $0.75 per 1M tokens | hindsight.ai/pricing |
 | Hindsight reflect | $0.05 per call | hindsight.ai/pricing |
@@ -116,9 +116,9 @@ When your own agent or app needs memory it controls: its own data store, its own
 
 ### Does ChatGPT update old memories when facts change?
 
-Yes, in OpenAI's view. OpenAI's 'Dreaming: Better memory for a more helpful ChatGPT' post (4 June 2026) lists three memory goals, one of them 'stay current over time', and says the new system (Dreaming V3) is built to tackle staleness. It is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. The post does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept. Read 7 December 2026.
+Yes, in OpenAI's view. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) (4 June 2026) lists three memory goals, one of them 'stay current over time', and says the new system (Dreaming V3) is built to tackle staleness. It is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. The post does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept. Read 7 December 2026.
 
 ### Does ChatGPT memory train OpenAI's models?
 
-Only if you leave 'Improve the model for everyone' on. For personal accounts, OpenAI may use chats and remembered information to improve its models while that setting is on, and you can turn it off in Data controls. By default OpenAI does not use content from ChatGPT Business, Enterprise, Edu or ChatGPT for Healthcare workspaces for training. OpenAI's Memory help page, read 6 December 2026.
+Only if you leave 'Improve the model for everyone' on. For personal accounts, OpenAI may use chats and remembered information to improve its models while that setting is on, and you can turn it off in Data controls. By default OpenAI does not use content from ChatGPT Business, Enterprise, Edu or ChatGPT for Healthcare workspaces for training. OpenAI's Memory help page, read 7 December 2026.
 
