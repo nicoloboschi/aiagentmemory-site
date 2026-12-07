@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-0
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 6 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page (marked "last updated November 23, 2026") was re-read on 5, 6 and 7 December 2026 and matches what is written here. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. Star counts are from the GitHub API on 6 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page (marked "last updated November 23, 2026") was re-read on 5, 6 and 7 December 2026 and matches what is written here. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). Star counts are from the GitHub API on 7 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -57,18 +57,18 @@ Three memory tools document a Grok Bot integration. All three work around the sa
 | | Hindsight | Supermemory | claude-mem |
 |---|---|---|---|
 | How it connects | MCP server + six skills | Plugin added from its x.ai page + three skills | Local worker that tails Bot transcripts |
-| Install | Paste `connect-prompt.md` into a Bot, then OAuth sign-in | "Add to Grok Bot" on its x.ai plugin page, restart | `npx claude-mem install --ide grok-bot` (claude-mem 13.24+) |
+| Install | Paste `connect-prompt.md` into a Bot, then OAuth sign-in | "Add to Grok Bot" on its x.ai plugin page, restart | `npx claude-mem install --ide grok-bot` (claude-mem 13.24+; npm 13.23.x rejects it). Pre-selects CMEM Pro as the observer; `--provider host` is the opt-in local one |
 | Memory layout | One bank per Bot + `grok-bot::shared` team bank | Not stated in its docs | Observations tagged by Bot (`agentId`) |
 | Shared memory across Bots | Yes, shared bank and Bot-to-Bot handoffs | Same account, scoping not documented | One local store, tagged by Bot |
 | Reads other tools' memory | Yes: Claude Code, ChatGPT, Hermes, OpenClaw banks (read only) | Not documented | Same worker as its other installs, if you run them |
-| Where data lives | Hindsight Cloud, or self-hosted (needs public HTTPS MCP with OAuth 2.1) | Supermemory cloud | Your machine (`127.0.0.1`), or a remote worker |
-| Open source | Yes, MIT (65,229 GitHub stars, 6 Dec 2026, 19:11 UTC) | Server source not public | Yes (121,990 GitHub stars, 6 Dec 2026, 19:11 UTC) |
+| Where data lives | Hindsight Cloud, or self-hosted (needs public HTTPS MCP with OAuth 2.1) | Supermemory cloud | Storage on your machine (`127.0.0.1`), or a remote worker. The default observer sends observation extraction to cmem.ai; `--provider host` keeps it on your Grok login |
+| Open source | Yes, MIT (65,370 GitHub stars, 7 Dec 2026) | Server source not public | Yes (122,143 GitHub stars, 7 Dec 2026) |
 
 Sources: [Hindsight Grok Bot docs](https://hindsight.ai/oss/sdks/integrations/grok-bot) and [launch post](https://hindsight.vectorize.io/blog/2026/10/09/grok-bot-agent-memory) (October 9, 2026); [Supermemory Grok Bot docs](https://supermemory.ai/docs/integrations/grok-bot); [claude-mem Grok Bot docs](https://docs.claude-mem.ai/grok-bot). Star counts from the GitHub API. We found no Grok Bot plugin from Mem0.
 
 **Supermemory** is the simplest install: it's a listed plugin you add from x.ai, then you ask the Bot to sign in. Its three skills are `memory-init` ("learn this codebase and remember it"), `memory-save` and `memory-search`, all triggered by plain requests. Its docs don't say how memories are scoped between Bots.
 
-**claude-mem** suits people who already use it with Claude Code and want Grok Bot work in the same local store. It needs no xAI API key. Its docs warn that the observation queue lives in RAM, so restarting a healthy worker drops it. More on the tool in our [claude-mem guide](/articles/claude-mem/).
+**claude-mem** suits people who already use it with Claude Code and want Grok Bot work in the same local store. It needs no xAI API key. Its default install is CMEM Pro: the observation step (turning transcripts into short notes) runs on cmem.ai's inference endpoint, not on your machine. Add `--provider host` to run that step on your own Grok login instead; it needs no API key and no Claude CLI. The local worker still keeps sessions on 127.0.0.1 by default (claude-mem's Grok Bot docs, read 7 December 2026). Its docs warn that the observation queue lives in RAM, so restarting a healthy worker drops it. More on the tool in our [claude-mem guide](/articles/claude-mem/).
 
 ## Where Hindsight fits
 
@@ -134,7 +134,7 @@ Not natively. Each Bot's learned memory is its own, except a few facts about you
 
 ### Which memory plugins work with Grok Bot?
 
-Three documented ones as of October 2026: Hindsight (one bank per Bot plus a shared team bank, and read access to memory from Claude Code, ChatGPT, Hermes and OpenClaw), Supermemory (save and search skills) and claude-mem (a local worker that watches Bot transcripts). Grok Bot runs no plugin lifecycle hooks, so all three depend on skills or log watching.
+Three documented ones as of October 2026: Hindsight (one bank per Bot plus a shared team bank, and read access to memory from Claude Code, ChatGPT, Hermes and OpenClaw), Supermemory (init, save and search skills) and claude-mem (a local worker that watches Bot transcripts). Grok Bot runs no plugin lifecycle hooks, so all three depend on skills or log watching.
 
 ### What memory features does Grok Bot have?
 
@@ -159,6 +159,10 @@ Yes, with limits. A Team Bot can learn things for the whole team, but the owner 
 ### How do I improve my Grok Bot's memory?
 
 Tell the Bot a lasting rule in chat and ask it to remember, for example 'From now on, never send external messages without approval.' Personal Bots have no settings page for rules, so chat is the place to change them (xAI's Bots page, read 7 December 2026). Put the Bot's job, sources and approval limits in its first message, and ask it to remember them. Check what it saved with 'What do you remember about me?', and correct stale facts with 'That's out of date.'
+
+### Does claude-mem send Grok Bot memories to a server?
+
+By default, partly. The default install (`npx claude-mem install --ide grok-bot`, claude-mem 13.24 or later) pre-selects CMEM Pro, so the step that turns transcripts into observations runs on cmem.ai's inference endpoint. Storage stays on your machine (127.0.0.1) unless you choose a remote worker. Add `--provider host` to keep the observation step on your own Grok login, with no API key (claude-mem's Grok Bot docs, read 7 December 2026).
 
 ### Does Grok have memories?
 
