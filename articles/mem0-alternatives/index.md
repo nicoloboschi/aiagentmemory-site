@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Update
 
 **Mem0 alternatives** (as of 6 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing. If Zep is the other option you are weighing, read [Zep vs Mem0](/articles/zep-memory-vs-mem0/) first.
 
-For long histories, Hindsight has the strongest published numbers. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval.
+For long histories, Hindsight reports the widest lead over Mem0 on BEAM, the long-history benchmark. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval. Other vendors self-report BEAM scores too, under their own settings; the table below lists them.
 
 Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Mem0's pricing and comparison figures, and every price in the table, were re-read from the vendors' own pricing pages on 6 December 2026. Cognee's price changed after October; the table has the new one. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
@@ -121,6 +121,24 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 - **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025; the GitHub repo (MIT, 1,817 stars on 7 December 2026 at 10:41 UTC) was last pushed on 16 November 2026 (GitHub API, 7 December 2026; PyPI read 5 December 2026). Check activity before you depend on it.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+
+## Published benchmark scores, and who ran them
+
+Each vendor's own scores, as of 7 December 2026. Vendor-run, different models and judges, so read across rows with care.
+
+| System | LongMemEval S | LoCoMo | BEAM (long histories) | Who ran it |
+|---|---|---|---|---|
+| Hindsight | 94.6 | 92 | 73.9 at 1M, 64.1 at 10M | Vectorize, on its [benchmark site](https://benchmarks.hindsight.vectorize.io/) |
+| Mem0 Platform | 94.4 | 92.5 | 64.1 at 1M, 48.6 at 10M | Mem0, on its [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) |
+| Supermemory | 85.2 with Gemini-3; 81.6 with GPT-4o | not listed | not listed | Supermemory's report, copied in Hindsight's paper (Table 3) |
+| Zep | 71.2 with GPT-4o | not listed | not listed | Supermemory's report, copied in Hindsight's paper (Table 3) |
+| Cognee | not listed | not listed | 0.79 at 100K, 0.67 at 10M (0-1 scale) | Cognee's [README](https://github.com/topoteretes/cognee), which calls the runs exploratory |
+
+Letta, LangMem and Graphiti have no score in the sources checked for this table, so none is shown.
+
+- **Same comparison page:** only the Hindsight and Mem0 rows come from one page, and that page is Mem0's. Its Hindsight figures match Vectorize's.
+- **Copied numbers:** the Zep and Supermemory rows are Supermemory's own report, which Hindsight's paper copies. Its judge is GPT-4o or Gemini-3, not the same judge as the others.
+- **Other BEAM runs:** past.dev reports 90.65 on BEAM 1M with its own setup (GPT-5.6 Luna answers and judges), so Hindsight does not lead BEAM at every size. Read the [BEAM benchmark notes](/articles/memory-benchmark-statistics/) before you quote a BEAM lead.
 
 ## How to choose a Mem0 alternative
 

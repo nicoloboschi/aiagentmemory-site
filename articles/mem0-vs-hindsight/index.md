@@ -114,7 +114,16 @@ Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), checked 7 D
 
 Hindsight's [benchmark site](https://benchmarks.hindsight.vectorize.io/) reports the same Hindsight scores (94.6 LongMemEval, 92 LoCoMo, 73.9 BEAM 1M, 64.1 BEAM 10M) but no token counts. The token columns are Mem0's measurements. Hindsight's README says research collaborators at Virginia Tech and The Washington Post reproduced its results.
 
-Read it this way: Hindsight's clearest win is on the very long BEAM sets, where the gap grows with history size (+9.8 at 1M tokens, +15.5 at 10M). Accuracy is close on the short benchmarks. Mem0 returns far fewer tokens per retrieval. Mem0's page says Hindsight spends "nearly 4x" the tokens for its edge. Per test, from the table above, Hindsight's count is 3.6x Mem0's on LongMemEval, 5.2x on LoCoMo, 6.5x on BEAM 1M and at least 3.9x on BEAM 10M (about 27K against under 7K). Token count per retrieval also depends on settings: Hindsight's `max_tokens` budget is yours to set. Mem0's scores come from its managed Platform, not the open-source SDK.
+Read it this way: Hindsight's clearest win is on the very long BEAM sets, where the gap grows with history size (+9.8 at 1M tokens, +15.5 at 10M). That lead is against Mem0. Accuracy is close on the short benchmarks. Mem0 returns far fewer tokens per retrieval. Mem0's page says Hindsight spends "nearly 4x" the tokens for its edge. Per test, from the table above, Hindsight's count is 3.6x Mem0's on LongMemEval, 5.2x on LoCoMo, 6.5x on BEAM 1M and at least 3.9x on BEAM 10M (about 27K against under 7K). Token count per retrieval also depends on settings: Hindsight's `max_tokens` budget is yours to set. Mem0's scores come from its managed Platform, not the open-source SDK.
+
+**Other runs, and where Mem0 leads.** DolphinBench (arXiv 2609.24971, Table 2) was made and run by Mem0's team, over 600 tasks with Hermes and GPT-5.6-Luna, checked 7 December 2026:
+
+| | Accuracy | Total cost | Median latency |
+|---|---|---|---|
+| Mem0 | **70.67%** | $96.21 | **37.69 s** |
+| Hindsight | 69.50% | **$84.65** | 55.31 s |
+
+Mem0 leads on accuracy by 1.2 points. Hindsight is the cheaper of the two and the slower one. Other vendors also self-report BEAM scores under their own settings: past.dev reports 90.65 on BEAM 1M (GPT-5.6 Luna answers and judges), and Cognee's README reports 0.79 at BEAM 100K and 0.67 at 10M on a 0-1 scale that it calls exploratory. So the BEAM lead on this page is over Mem0 only.
 
 Older comparisons quote much lower Mem0 numbers, from before its April 2026 algorithm. The [LLM memory evaluation guide](/articles/llm-memory-evaluation/) explains what these benchmarks test and why a small test on your own data matters more than vendor tables.
 
@@ -130,7 +139,7 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 
 **Hindsight is the stronger pick when:**
 
-- **Histories are long.** Its lead on BEAM grows with size: 73.9 vs 64.1 at 1M tokens, 64.1 vs 48.6 at 10M, on Mem0's own page.
+- **Histories are long.** Its lead over Mem0 on BEAM grows with size: 73.9 vs 64.1 at 1M tokens, 64.1 vs 48.6 at 10M, on Mem0's own page. Other vendors' BEAM self-reports are in the benchmarks section above.
 - **You want every feature self-hosted for free.** Graph links, temporal recall, observations, mental models and `reflect` are all in the MIT release. Mem0 keeps graph memory, temporal reasoning, decay and Dream on its hosted Platform (graph memory and Dream only on custom paid plans).
 - **The agent should learn, not just look things up.** Observations merge facts into evidence-backed beliefs that get refined over time, and `reflect` answers questions that need reasoning across many memories.
 - **Questions name dates.** Since 1.3.1 (2 December 2026) recall reads the dates in a question with its own small model, hs-date-1 (MIT, about 1 ms on CPU, 16 languages, no LLM call). It scored 98.7% on 834 date tests Vectorize wrote for dateparser, which scored 91.0%. Those are Vectorize's own tests. Its post lists limits: whole days only, and personal events such as "my birthday" give no date.
@@ -174,7 +183,7 @@ Both are memory layers your agent calls to store and fetch memories. Mem0 extrac
 
 ### Is Hindsight more accurate than Mem0?
 
-On long histories, yes, by Mem0's own comparison page: Hindsight leads on BEAM 1M (73.9 vs 64.1) and BEAM 10M (64.1 vs 48.6). On the shorter tests they're close: Hindsight 94.6 vs 94.4 on LongMemEval, Mem0 92.5 vs 92 on LoCoMo. Mem0 returns 3.6 to 6.5 times fewer tokens per retrieval. All scores are vendor-run.
+On long histories, yes, by Mem0's own comparison page: Hindsight leads on BEAM 1M (73.9 vs 64.1) and BEAM 10M (64.1 vs 48.6). On the shorter tests they're close: Hindsight 94.6 vs 94.4 on LongMemEval, Mem0 92.5 vs 92 on LoCoMo. Mem0 returns 3.6 to 6.5 times fewer tokens per retrieval. In DolphinBench, a benchmark made by Mem0's team, Mem0 is 1.2 points ahead on accuracy. All scores are vendor-run.
 
 ### Which is free to run at home, Mem0 or Hindsight?
 
@@ -182,7 +191,7 @@ Both are free to self-host, and you pay only for your LLM calls and database. Hi
 
 ### Which is better for self-hosting, Mem0 or Hindsight?
 
-Both self-host on PostgreSQL with pgvector. Hindsight's open-source build includes all its retrieval strategies, graph links and background consolidation. Mem0's open-source SDK dropped graph memory in April 2026, and temporal reasoning, decay and the Dream consolidation process are Mem0 Platform features.
+Both can run on PostgreSQL with pgvector. Mem0's self-hosted server and Hindsight both use it, but Mem0's library defaults to a local Qdrant store. Hindsight's open-source build includes all its retrieval strategies, graph links and background consolidation. Mem0's open-source SDK dropped graph memory in April 2026, and temporal reasoning, decay and the Dream consolidation process are Mem0 Platform features.
 
 ### How does each one handle a fact that changes or contradicts an old one?
 

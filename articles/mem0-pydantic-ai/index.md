@@ -17,6 +17,8 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 |---|---|---|
 | License | Apache 2.0 | GitHub API, mem0ai/mem0 |
 | GitHub stars | 70,152 (GitHub API, 7 Dec 2026, 10:46 UTC) | GitHub API |
+| Search signals, open source | Semantic; BM25 and entity matching with the `nlp` extra (Qdrant also needs `fastembed`) | Migration guide, read 7 Dec 2026 |
+| Search signals, Platform | Semantic, keyword, entity and temporal, fused | How It Works docs, read 7 Dec 2026 |
 | Python package | `mem0ai` 2.2.1 | PyPI |
 | Graph memory, open source | Removed in v3; Platform only, on Custom plans | Migration guide; pricing FAQ |
 | Free Platform tier | 10,000 adds and 1,000 retrievals a month for 30 days; then your own LLM key: 50,000 adds and 10,000 retrievals a month | Pricing FAQ |
@@ -57,7 +59,7 @@ That's a change from the design in the [Mem0 research paper](/articles/mem0-buil
 
 ### The read path
 
-`search` ranks memories on several signals: **semantic** similarity, **keyword** matching for exact words and names, **entity** overlap (memories that mention the same person or project) and **temporal** match (memories whose dates fit the time in your question). Mem0's [How It Works](https://docs.mem0.ai/core-concepts/how-it-works) page, read 7 December 2026, says the managed Platform fuses all four. The open-source library depends on your vector store and an optional reranker, and boosts results on entity overlap alone. It has no graph and no temporal ranking, so questions like "when did I say that?" work best on the Platform.
+`search` ranks memories on several signals: **semantic** similarity, **keyword** matching for exact words and names, **entity** overlap (memories that mention the same person or project) and **temporal** match (memories whose dates fit the time in your question). Mem0's [How It Works](https://docs.mem0.ai/core-concepts/how-it-works) page, read 7 December 2026, says the managed Platform fuses all four. The open-source library ranks with semantic search. Keyword (BM25) and entity matching need its `nlp` extra (spaCy); without that extra, search is semantic only. With the default Qdrant store, keyword search also needs the `fastembed` package, or BM25 stays off and the log warns once. It has no graph and no temporal ranking, so questions like "when did I say that?" work best on the Platform. The v2-to-v3 migration guide (read 7 December 2026) states both install conditions.
 
 Data lives in three stores: a SQL database for facts and metadata, a vector database for embeddings, and an entity store. In the open-source library the defaults are a local Qdrant collection (at `/tmp/qdrant`) and a SQLite history file under `~/.mem0`.
 
