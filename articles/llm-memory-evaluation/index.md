@@ -120,7 +120,7 @@ The paper deliberately doesn't name the system it tested, describing it as a rep
 extract, embed, classify, synthesize design, and names Hindsight, Mem0 and AriadneMem only as examples of
 that pattern. None of them was scored, so there's no ranking to read here. The abstract points to
 `github.com/amazon-science/feb-30-benchmark` for the benchmark, pipeline and scoring code; that URL still
-returned 404 on 18 October 2026, on 6 December 2026 and on 7 December 2026, so expect to wait for the release.
+returned 404 on 18 October 2026, on 6 December 2026 and again on 7 December 2026 (checked this run), so expect to wait for the release.
 
 What you can do today is the cheap version of the same idea: after ingesting a history, **dump what your
 memory system stored and read it**. Systems that keep evidence make this easier. Hindsight's observations,
@@ -189,7 +189,7 @@ Before comparing two numbers, check:
 
 ## Where Hindsight fits
 
-Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 4 December 2026) lists the same Hindsight figures next to Mem0's own run: 94.4 on LongMemEval and 92.5 on LoCoMo for Mem0, and 64.1 and 48.6 on BEAM 1M and 10M.
+Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 7 December 2026; the figures match) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
 
 The two systems are close on LongMemEval and LoCoMo. The gap shows on BEAM, where the lead over Mem0 is 9.8 points at 1M and 15.5 at 10M. Cognee's README also reports a BEAM 10M score (0.67, on a 0 to 1 scale, marked exploratory), so Hindsight is not the top BEAM score at every size.
 
@@ -282,7 +282,11 @@ Use LongMemEval, since its data and judge script are public. Clone the repo, loa
 
 ### How do I measure retrieval hit rate in my own memory test without cherry-picking?
 
-Hit rate is the share of test questions whose evidence appears in the top k results a memory returns. Build a small test of your own: write seed facts into several sessions, ask each question after a delay, and note for each question which session holds the evidence. Write the question list and the evidence before you run any system, keep every question including the ones a system fails, and run every system on the same list with the same k, the same answer model and the same LLM judge. Publish the list with the score so others can rerun it.
+Hit rate is the share of test questions whose evidence appears in the top k results a memory returns. Build a small test of your own: write seed facts into several sessions, ask each question after a delay, and note for each question which session holds the evidence. Write the question list and the evidence before you run any system, keep every question including the ones a system fails, and run every system on the same list with the same k, the same answer model and the same LLM judge. The minimal setup: one or a few simulated users, seed facts written into sessions, questions asked after a delay, and an LLM judge that scores each answer. Publish the list with the score so others can rerun it.
+
+### What is a 4-tuple benchmark task for LLM memory?
+
+We found no paper or project that defines a 4-tuple format for memory tests (search, 7 December 2026). Two papers come closest. Minerva (arXiv 2502.03358) is a programmable benchmark of atomic memory tasks: searching, recalling, editing, matching and comparing information in context. MemFail (arXiv 2605.26667) tests three operations, summarization, storage and retrieval, with five adversarial datasets across four tasks. If you want a 4-tuple for your own test, pick the four fields yourself, for example question, expected answer, evidence session and operation tested, and publish the list with your scores.
 
 ### What does one LongMemEval test item contain?
 

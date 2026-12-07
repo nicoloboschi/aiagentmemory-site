@@ -128,13 +128,21 @@ The app's memory isn't available through the Gemini API, which is stateless: eac
 
 - **Google ADK** session state (with `user:` and `app:` prefixes for cross-session values) and its memory services.
 - **Agent Platform Memory Bank**, formerly [Vertex AI Agent Engine Memory Bank](/articles/vertex-ai-agent-engine-memory-bank/), a managed service that extracts and consolidates memories per user with Gemini.
-- **An open-source memory server** if you want to self-host or switch models later. [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) has a Google ADK integration and works with 25+ LLM providers, including local ones through Ollama, LM Studio and llama.cpp. Its strengths here: memory lives in your own PostgreSQL database, and each consolidated observation keeps the quotes it came from and a count of the facts behind it, so you can audit what the agent believes. Its limits: it calls an LLM on every write, so it costs more than a simple chatbot needs, and by default it returns more context per retrieval than Mem0 (set `max_tokens` lower).
+- **An open-source memory server** if you want to self-host or switch models later. [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) has a Google ADK integration and works with 25+ LLM providers, including local ones through Ollama, LM Studio and llama.cpp. Its strengths here: memory lives in your own PostgreSQL database, and each consolidated observation keeps the quotes it came from and a count of the facts behind it, so you can audit what the agent believes. Its limits: it calls an LLM on every write, so it costs more than a simple chatbot needs, and by default it returns more context per retrieval than Mem0. Mem0's comparison page (checked 7 December 2026) measured 23.9K to 43.6K tokens per Hindsight retrieval, against under 7K for Mem0; set `max_tokens` lower to cap it. Its benchmark result for long histories: 73.9 on BEAM 1M against Mem0's 64.1. Vectorize ran the Hindsight number, and Mem0 ran its own.
 
 People searching "Google long-term memory AI" often mean Google Research's **Titans** architecture, which adds a learned memory module inside the model. That's research, not a product feature; the [parametric memory guide](/articles/llm-parametric-memory/) covers it.
 
 ## How Gemini's memory compares with other chatbots
 
-Gemini's memory is tied to your account activity rather than a separate memory store. That makes it simple to wipe (delete chats) but, for most users, hard to inspect. The Memory summary is the fix, on web and mobile. ChatGPT and Claude both show what they've saved and let you edit single items, though ChatGPT's controls vary by plan and region (its help page says so); see [Claude AI long-term memory](/articles/claude-ai-long-term-memory/) and the [best chatbot for memory](/articles/best-chatbot-for-memory/) comparison. For Microsoft's assistant, see [Microsoft Copilot memory](/articles/microsoft-copilot-memory/).
+Gemini's memory is tied to your account activity rather than a separate memory store. Each company's own help page, read 7 December 2026, describes its version:
+
+| | Gemini | ChatGPT | Claude |
+|---|---|---|---|
+| What it keeps | Details from past chats (Keep Activity on) and facts you ask it to remember ([Google](https://support.google.com/gemini/answer/16598469?hl=en)) | Saved memories, a memory summary, and what it learns from chats ([OpenAI](https://help.openai.com/en/articles/8590148-memory-in-chatgpt)) | Memory topics you can read and edit, saved as you chat ([Anthropic](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)) |
+| View and edit | Memory summary on web and mobile (18+, personal account); you edit it by prompting | Memory summary and saved memories; controls "can vary by plan, region, platform, and workspace settings" | Memory panel: read, edit, pause or reset |
+| Deleting a chat | "A short delay before Gemini stops using" the chat | "Deleting a chat alone does not necessarily delete a separate saved memory" | Memory from the chat stays; you delete those entries yourself |
+
+That makes Gemini simple to wipe (delete chats) but, for most users, hard to inspect. The Memory summary is the fix, on web and mobile. ChatGPT and Claude both show what they've saved and let you edit single items. For the other two side by side, see [Claude AI long-term memory](/articles/claude-ai-long-term-memory/) and the [best chatbot for memory](/articles/best-chatbot-for-memory/) comparison. For Microsoft's assistant, see [Microsoft Copilot memory](/articles/microsoft-copilot-memory/).
 
 
 ## FAQ
