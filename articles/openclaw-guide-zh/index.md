@@ -2,7 +2,7 @@
 
 > 如何安装 OpenClaw、完成入门引导、打开控制界面并连接聊天应用，以及它的记忆存在哪里、Hindsight 插件如何工作。内容来自 OpenClaw README 和官方文档。
 
-Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **OpenClaw** 是一个开源 AI 助手，运行在你自己的电脑上，通过 Telegram、Discord、Slack、WhatsApp 等聊天应用和你交流。一个叫 Gateway 的进程负责运行会话、工具和聊天连接。它的记忆是 agent 工作区里的纯 Markdown 文件。如果需要几个月的历史记录，可以再接入 [Hindsight](https://github.com/vectorize-io/hindsight) 这样的外部记忆插件。
@@ -11,7 +11,7 @@ Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12
 
 ## OpenClaw 是什么？
 
-**OpenClaw 是一个你自己托管的个人 AI 助手，没有付费版，也没有托管服务。** 它的 README 说，状态、记忆和凭证都留在你的硬件上。模型和 agent 框架（比如 Claude、Codex 或本地模型）都是插件，可以替换，不需要改动其他设置。
+**OpenClaw 是一个你自己托管的个人 AI 助手，没有付费版，也没有托管服务。** 它的 README 说，状态、记忆和凭证都留在你的硬件上；项目由 OpenClaw Foundation 维护，这是一家独立的 501(c)(3) 非营利组织（README，2026 年 12 月 7 日读取）。模型和 agent 框架（比如 Claude、Codex 或本地模型）都是插件，可以替换，不需要改动其他设置。
 
 | 组成部分 | 作用 | 运行位置 |
 |---|---|---|
@@ -54,6 +54,13 @@ OpenClaw 把记忆保存为可以阅读和编辑的文件。默认工作区是 `
 | 偏好 | `USER.md` | 每次会话开始时加载 |
 | 每日笔记 | `memory/` 下按日期命名的文件 | 建立索引，通过 `memory_search` 工具查找 |
 | 记忆插件 | 插件的存储，例如 Hindsight | 通过插件自己的工具和设置回忆 |
+| Dreaming（默认开启） | 梦境日记 `DREAMS.md`；被提升的事实写入 `MEMORY.md` | 每天 03:00 运行一次完整扫描（cron `0 3 * * *`），把每日笔记整理成长期事实 |
+
+Dreaming 是 OpenClaw 内置的后台整理功能（文档 concepts/dreaming，2026 年 12 月 7 日读取）。它分三个阶段：Light、REM 和 Deep。只有 Deep 阶段会写入 `MEMORY.md`，而且只写入通过评分和回忆次数门槛的内容。交互式会话会参与其中；cron、心跳和子 agent 会话不会。要关闭它，把 `plugins.entries.memory-core.config.dreaming.enabled` 设为 `false`。
+
+`MEMORY.md` 在会话开始时有大小上限。超过上限后，文件在磁盘上保持完整，但注入上下文的只是一部分。文档建议只在 `MEMORY.md` 保留持久摘要，把详细内容移到 `memory/*.md`。`/context list` 和 `openclaw doctor` 可以显示原始大小和注入大小。
+
+要导入其他助手的记忆，在控制界面打开 **Settings → Import Memory**，选择 Codex、Claude Code 或 Hermes。OpenClaw 只复制 Markdown 记忆文件，放进 `memory/imports/`，不并入 `MEMORY.md`，源文件保持不变。
 
 OpenClaw 还自带一个 Memory Wiki。它是放在记忆插件旁边的知识库，会为每条论断保存依据，并追踪相互矛盾的内容和信息是否过时；它不能替代记忆插件。2026.12.6 测试版（2026 年 12 月 5 日发布）根据其发行说明，新增了对 Memory Wiki 所学内容的搜索和浏览功能。这是测试版，依赖前请先查看发行说明。发行说明在 [GitHub](https://github.com/openclaw/openclaw/releases)（英文）。
 
@@ -128,7 +135,7 @@ OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考�
 
 ### OpenClaw 把记忆存在哪里？
 
-存在 agent 工作区里，默认是 ~/.openclaw/workspace。MEMORY.md 和 USER.md 会在每次会话开始时加载，memory/ 下按日期命名的每日笔记则通过 memory_search 工具搜索。除非模型提供商或聊天平台收到你的提示词，所有内容都留在你自己的机器上。
+存在 agent 工作区里，默认是 ~/.openclaw/workspace。MEMORY.md 和 USER.md 会在每次会话开始时加载，memory/ 下按日期命名的每日笔记则通过 memory_search 工具搜索。默认开启的 Dreaming 每天 03:00 运行一次，把持久事实从每日笔记提升到 MEMORY.md。除非模型提供商或聊天平台收到你的提示词，所有内容都留在你自己的机器上。2026 年 12 月 7 日对照 OpenClaw 记忆和 Dreaming 文档核对。
 
 ### OpenClaw 能和 Hindsight 一起用吗？
 

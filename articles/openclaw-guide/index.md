@@ -17,11 +17,12 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
-| GitHub stars, openclaw/openclaw | 395,762 | 7 Dec 2026 | GitHub API (repos endpoint) |
+| GitHub stars, openclaw/openclaw | 395,807 (22:10 UTC push) | 7 Dec 2026 | GitHub API (repos endpoint), read 22:11 UTC |
+| Hindsight plugin on npm, latest version | 1.2.3 | 25 Nov 2026 | npm registry, @vectorize-io/hindsight-openclaw |
 
 ## What is OpenClaw?
 
-**OpenClaw is a personal AI assistant you host yourself, with no paid tier or hosted service.** Its README says state, memory and credentials stay on your hardware. Models and agent harnesses, such as Claude, Codex or a local model, are plugins you can swap without changing the rest of the setup.
+**OpenClaw is a personal AI assistant you host yourself, with no paid tier or hosted service.** Its README says state, memory and credentials stay on your hardware, and that the project is stewarded by the OpenClaw Foundation, an independent 501(c)(3) (README, read 7 Dec 2026). Models and agent harnesses, such as Claude, Codex or a local model, are plugins you can swap without changing the rest of the setup.
 
 | Part | What it does | Where it runs |
 |---|---|---|
@@ -63,7 +64,14 @@ OpenClaw keeps memory as files you can read and edit. The default workspace is `
 | Durable facts | `MEMORY.md` | Loaded at the start of each session |
 | Preferences | `USER.md` | Loaded at the start of each session |
 | Daily notes | Dated files under `memory/` | Indexed and found with the `memory_search` tool |
+| Dreaming (default on) | `DREAMS.md` diary; promoted facts go into `MEMORY.md` | A full sweep runs at 03:00 every day (cron `0 3 * * *`), turning daily notes into durable facts |
 | Memory plugin | Plugin store, such as Hindsight | Recalled through the plugin's own tools and settings |
+
+Dreaming is OpenClaw's built-in background consolidation (docs: concepts/dreaming, read 7 Dec 2026). It has three phases, Light, REM and Deep. Only Deep writes to `MEMORY.md`, and only candidates that pass its score and recall thresholds. Interactive sessions feed it; cron, heartbeat and subagent sessions do not. To turn it off, set `plugins.entries.memory-core.config.dreaming.enabled` to `false`.
+
+`MEMORY.md` has a size budget at session start. Past that budget, OpenClaw keeps the file on disk whole but injects only part of it. The memory docs advise keeping only a durable summary there and moving detail into `memory/*.md`. `/context list` and `openclaw doctor` show the raw and injected sizes.
+
+To bring in memory from another assistant, open **Settings → Import Memory** in the Control UI and pick Codex, Claude Code or Hermes. OpenClaw copies only the Markdown memory files, into `memory/imports/` and not into `MEMORY.md`, and leaves the source files as they were.
 
 OpenClaw also bundles a Memory Wiki. It is a vault next to the memory plugin that keeps claims with their evidence and tracks contradictions and freshness; it does not replace the plugin. The 2026.12.6 beta (released 5 December 2026) adds search and browsing for what the Memory Wiki has learned, according to its release notes. It is a beta, so check the release notes before you rely on it. The release notes are on [GitHub](https://github.com/openclaw/openclaw/releases).
 
@@ -181,7 +189,7 @@ The code is MIT-licensed. The README says OpenClaw has no paid tier, hosted serv
 
 ### Where does OpenClaw keep its memory?
 
-In the agent workspace, by default ~/.openclaw/workspace. MEMORY.md and USER.md are loaded at the start of a session, and dated daily notes under memory/ are searched with the memory_search tool. Everything stays on your own machine unless a model provider or chat platform receives your prompts.
+In the agent workspace, by default ~/.openclaw/workspace. MEMORY.md and USER.md are loaded at the start of a session, and dated daily notes under memory/ are searched with the memory_search tool. Dreaming, on by default, runs a sweep at 03:00 each day and promotes durable facts from the daily notes into MEMORY.md. Everything stays on your own machine unless a model provider or chat platform receives your prompts. Checked 7 December 2026 against the OpenClaw memory and dreaming docs.
 
 ### Does OpenClaw work with Hindsight?
 

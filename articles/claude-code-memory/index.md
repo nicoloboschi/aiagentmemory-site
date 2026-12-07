@@ -14,8 +14,8 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window | Claude Code memory docs, "Claude isn't following my CLAUDE.md" |
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
-| Latest Claude Code release read | 2.1.337 (4 Dec 2026, UTC) | Claude Code GitHub releases |
-| claude-mem GitHub stars | 122,086 (7 Dec 2026, 11:16 UTC); 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| Latest Claude Code release read | 2.1.339 (7 Dec 2026, 21:23 UTC) | Claude Code GitHub releases |
+| claude-mem GitHub stars | 122,143 (7 Dec 2026, 22:11 UTC); 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 7 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -151,7 +151,7 @@ The toggle can turn memory off, but not back on, in background sessions or in a 
 
 If you say "remember that the API tests need a local Redis," Claude saves it to auto memory. To put it in CLAUDE.md instead, say "add this to CLAUDE.md," or edit the file through `/memory`. To check what loaded at launch, use `/context`. For the other commands that affect memory and context, such as `/compact` and `/clear`, see [Claude Code commands](/articles/claude-code-commands/).
 
-Recent memory fixes, from the release notes (checked 5 Dec 2026): in Claude Code 2.1.335 (3 Dec) the VS Code `/memory` dialog got an Instructions row that opens CLAUDE.md files, and 2.1.336 (3 Dec) fixed CLAUDE.md edits being missed by the next message after a `/btw` in VS Code or Desktop. Version 2.1.337 (4 Dec) fixed read-only side chats in the desktop app telling Claude that CLAUDE.md and rules files were gone. The full version-by-version table is in [Claude Code release notes: memory and context changes](/articles/claude-code-release-notes-memory/).
+Recent memory fixes, from the release notes (checked 7 Dec 2026): in Claude Code 2.1.339 (7 Dec) a `CLAUDE.md` import of a Markdown file now loads when a comma or period follows it (before, it was skipped), and in VS Code on Windows a worktree uses the main checkout's auto memory and MCP servers, so servers added in a worktree must be added again. In Claude Code 2.1.335 (3 Dec) the VS Code `/memory` dialog got an Instructions row that opens CLAUDE.md files, and 2.1.336 (3 Dec) fixed CLAUDE.md edits being missed by the next message after a `/btw` in VS Code or Desktop. Version 2.1.337 (4 Dec) fixed read-only side chats in the desktop app telling Claude that CLAUDE.md and rules files were gone. The full version-by-version table is in [Claude Code release notes: memory and context changes](/articles/claude-code-release-notes-memory/).
 
 ## Memory from other folders, and checking what loaded
 
@@ -178,7 +178,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,086 GitHub stars on 7 December 2026 (11:16 UTC; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,143 GitHub stars on 7 December 2026 (22:11 UTC; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic.
 
 How it works, per the README:
 
@@ -187,7 +187,7 @@ How it works, per the README:
 - A web viewer ("My Work") shows live work, and `<private>` tags keep content out of storage.
 - It installs for Claude Code, Codex, Cursor, OpenCode and 11 more agents. Copilot CLI, Goose, Roo Code, Warp and Zed get memory search only; their sessions do not add to it.
 
-Install it from inside Claude Code with `/plugin marketplace add thedotmack/claude-mem` and `/plugin install claude-mem`, or run `npx claude-mem install`. The `npx` installer asks you to sign in by email link. Choosing the claude-mem observer starts a 30-day free trial on a checkout page that asks for a payment method. To skip sign-in, pass an explicit `--provider` flag or set `CLAUDE_MEM_ONLINE_OPTIN=false`. The README does not list the provider names, so check `npx claude-mem --help`. Summaries cost model calls, so check which provider you picked. Full detail, including the other agents it installs for and what the hosted observer costs, is on [claude-mem install guide](/articles/claude-mem/).
+Install it from inside Claude Code with `/plugin marketplace add thedotmack/claude-mem` and `/plugin install claude-mem`, or run `npx claude-mem install`. The `npx` installer asks you to sign in by email link. Choosing the claude-mem observer starts a 30-day free trial on a checkout page that asks for a payment method. To skip sign-in, pass an explicit `--provider` flag or set `CLAUDE_MEM_ONLINE_OPTIN=false`. After sign-in the README (read 7 Dec 2026) has you pick a provider: the claude-mem observer, your own OpenRouter or Gemini key, or your Anthropic plan. With the observer, memory runs off your plan and, when the trial ends, falls back to the Anthropic plan unless you subscribe. Summaries cost model calls, so check which provider you picked. Full detail, including the other agents it installs for and what the hosted observer costs, is on [claude-mem install guide](/articles/claude-mem/).
 
 ECC (Everything Claude Code, 294,084 GitHub stars on 1 November 2026) is a bigger workflow bundle that also carries memory: hooks save and reload session state, `/save-session` writes a full handoff file, and an opt-in Haiku observer turns your tool use into "instincts" with confidence scores. How each layer works and what's off by default is on [Everything Claude Code memory](/articles/everything-claude-code-memory/).
 
@@ -203,6 +203,7 @@ Where it leads, by the numbers:
 - **Shared memory.** It runs as a server (Docker, pip or Hindsight Cloud), so several machines and agents can use the same memory bank, which built-in auto memory can't do.
 
 - **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Claude Code compacts a long session, the hooks bring the relevant memories back. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks stay fast when the server is slow or down. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
+- **Fewer corrections on coding tasks (Vectorize-run).** On AMB's sdebench, 61 real repository tasks with three runs each, Claude Code (claude-sonnet-5) needed 0.85 corrections per task without memory and 0.36 with Hindsight. Its agent cost fell from $0.445 to $0.338 per task. Every run solved 60 or 61 of the 61 tasks either way, so memory did not change the success rate. The memory model was gemini-2.5-flash-lite. AMB is Vectorize's own benchmark, not an independent one. Source: the Hindsight Coding Agents README (npm 0.9.1, read 7 December 2026).
 
 The limits: it returns more context per retrieval than Mem0 by default. On BEAM 10M, Mem0 measures about 27K tokens per retrieval for Hindsight against under 7K for Mem0 (about 4x, Mem0's own figures), so set a lower `max_tokens` to keep each prompt small. Each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 

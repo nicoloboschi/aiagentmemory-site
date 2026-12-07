@@ -90,7 +90,7 @@ your own. A skill is not memory. It does not store what the agent learns. For th
 &lt;p&gt;This guide covers the install, first run, the Gateway, and memory. The official docs are at &lt;a href="https://docs.openclaw.ai"&gt;docs.openclaw.ai&lt;/a&gt;. Checked on 7 December 2026, with the latest stable release at v2026.12.4 (7 December 2026, 00:27 UTC), read from the &lt;a href="https://github.com/openclaw/openclaw/releases"&gt;release page on GitHub&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>OpenClaw 指南：安装、入门引导、Gateway 与记忆</title><link>https://aiagentmemory.org/articles/openclaw-guide-zh/</link><pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate><guid>https://aiagentmemory.org/articles/openclaw-guide-zh/</guid><description>&lt;p&gt;&lt;strong&gt;OpenClaw&lt;/strong&gt; 是一个开源 AI 助手，运行在你自己的电脑上，通过 Telegram、Discord、Slack、WhatsApp 等聊天应用和你交流。一个叫 Gateway 的进程负责运行会话、工具和聊天连接。它的记忆是 agent 工作区里的纯 Markdown 文件。如果需要几个月的历史记录，可以再接入 &lt;a href="https://github.com/vectorize-io/hindsight"&gt;Hindsight&lt;/a&gt; 这样的外部记忆插件。&lt;/p&gt;
 &lt;p&gt;本指南涵盖安装、首次运行、Gateway 和记忆。官方文档在 &lt;a href="https://docs.openclaw.ai"&gt;docs.openclaw.ai&lt;/a&gt;。内容核对于 2026 年 12 月 7 日，最新稳定版为 v2026.12.4（2026 年 12 月 7 日发布）。&lt;/p&gt;
 &lt;h2 id="openclaw-是什么"&gt;OpenClaw 是什么？&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;OpenClaw 是一个你自己托管的个人 AI 助手，没有付费版，也没有托管服务。&lt;/strong&gt; 它的 README 说，状态、记忆和凭证都留在你的硬件上。模型和 agent 框架（比如 Claude、Codex 或本地模型）都是插件，可以替换，不需要改动其他设置。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;OpenClaw 是一个你自己托管的个人 AI 助手，没有付费版，也没有托管服务。&lt;/strong&gt; 它的 README 说，状态、记忆和凭证都留在你的硬件上；项目由 OpenClaw Foundation 维护，这是一家独立的 501(c)(3) 非营利组织（README，2026 年 12 月 7 日读取）。模型和 agent 框架（比如 Claude、Codex 或本地模型）都是插件，可以替换，不需要改动其他设置。&lt;/p&gt;
 &lt;table&gt;
  &lt;thead&gt;
  &lt;tr&gt;
@@ -123,12 +123,4 @@ your own. A skill is not memory. It does not store what the agent learns. For th
  &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 id="如何安装-openclaw"&gt;如何安装 OpenClaw？&lt;/h2&gt;
-&lt;p&gt;安装脚本支持 macOS、Linux、WSL2 和 Windows。需要时，它会安装受支持的 Node.js 版本。&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;macOS、Linux 或 WSL2：&lt;/strong&gt; &lt;code&gt;curl -fsSL https://openclaw.ai/install.sh | bash&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Windows PowerShell：&lt;/strong&gt; &lt;code&gt;iwr -useb https://openclaw.ai/install.ps1 | iex&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;如果你自己管理 Node.js：&lt;/strong&gt; &lt;code&gt;npm install -g openclaw@latest --allow-scripts=openclaw&lt;/code&gt;。README 要求 24.x 系列使用 Node 24.16.0 或更新版本，或者 26.1.0 或更新版本；为了安全修复，它推荐 24.22.1+ 或 26.12.1+。这个参数适用于 npm 12 或 npm 11.16 及更新版本；如果是 npm 11.15 或更旧的版本，请不要加它。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;完成入门引导：&lt;/strong&gt; 安装脚本会自动启动它。通过包管理器安装后，运行 &lt;code&gt;openclaw onboard --install-daemon&lt;/code&gt;。入门引导会检查模型访问、创建工作区并设置 Gateway。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;检查并打开界面：&lt;/strong&gt; 运行 &lt;code&gt;openclaw gateway status&lt;/code&gt;，然后运行 &lt;code&gt;openclaw dashboard&lt;/code&gt;。在控制界面发一条消息，确认助手会回复。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Docker、Nix 和其他安装方式，请看&lt;a href="https://docs.openclaw.ai/install"&gt;安装指南&lt;/a&gt;。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;安装脚本支持 macOS、Linux、WSL2 和 Windows。需要时，它会安装受支持的 Node.js 版本。&lt;/p&gt;</description></item></channel></rss>
