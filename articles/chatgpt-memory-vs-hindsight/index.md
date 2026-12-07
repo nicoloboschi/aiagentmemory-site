@@ -22,7 +22,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | **How it is read back** | ChatGPT chooses what is relevant to each reply | Your agent calls `recall` (semantic, keyword, graph and time search) or `reflect` (a reasoned answer) |
 | **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
 | **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
-| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 7 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 7 Dec 2026). Every retain and recall calls a model |
+| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 7 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 7 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
 
 ## Checked numbers (7 December 2026)
 
@@ -57,6 +57,7 @@ The page does not describe an API that lets your own program read or write ChatG
 ## What Hindsight does that ChatGPT memory does not
 
 - **Your own agent.** Hindsight has Python, Node/TypeScript, Go and CLI clients, an MCP server, and an LLM wrapper (`pip install hindsight-litellm`). `wrap_openai()` and `wrap_anthropic()` recall before each call and retain after it, so an app that calls the OpenAI or Anthropic API gets memory without rewriting its calls.
+- **Models you already pay for.** Its README (checked October 2026) lists 25+ LLM providers, including local Ollama, LM Studio and llama.cpp, and existing ChatGPT, Claude, Cursor and Copilot subscriptions that work without an API key. ChatGPT memory works only inside ChatGPT.
 - **Your data.** The server is MIT-licensed and the full server is in the open-source release. You can run it with Docker or pip, on local models through Ollama, LM Studio or llama.cpp.
 - **Export.** Hindsight can export a whole bank (facts, observations, mental models, bank settings) to a transfer archive and import it on another server. Import re-embeds the facts with no LLM extraction. The archive is Hindsight's own format, not a standard. The ChatGPT memory help page describes no export.
 - **Structure you can query.** Hindsight extracts facts, times, entities and relations, and builds observations and mental models. `reflect` answers a question by reasoning over the bank.
@@ -73,7 +74,7 @@ Hindsight is not a chat app. You build the agent that calls it, so it does not r
 ## Limits to know
 
 - **ChatGPT memory:** no export or API to your own code in the help page; memory is decided by ChatGPT; deleting a chat is not enough to forget something.
-- **Hindsight:** you run the server or pay for Cloud; each write and read calls an LLM, which costs money; recall returns more context by default (set `max_tokens` lower if prompts grow); we found no benchmark that compares the two, so there is no accuracy number to set side by side.
+- **Hindsight:** you run the server or pay for Cloud; each write calls an LLM, which costs money, and reflect does too; recall returns more context by default (Mem0's own measurement: 23.9K to 43.6K tokens against under 7K, so set `max_tokens` lower if prompts grow); it publishes no compliance certifications, so ask Vectorize for a BAA or SOC 2 report before you put regulated data in it; we found no benchmark that compares the two, so there is no accuracy number to set side by side.
 
 ## Verdict
 
@@ -112,7 +113,7 @@ Open Settings, then Personalization, then Memory. Depending on your version you 
 
 ### When should I use Hindsight instead of ChatGPT memory?
 
-When your own agent or app needs memory it controls: its own data store, its own model, and the option to self-host. Hindsight is MIT-licensed and the full server is in the open-source release. The cost is that you run it, or pay for Hindsight Cloud, and you pay for the model calls that retain and recall make.
+When your own agent or app needs memory it controls: its own data store, its own model, and the option to self-host. Hindsight is MIT-licensed and the full server is in the open-source release. The cost is that you run it, or pay for Hindsight Cloud, and you pay for the model calls: retain calls an LLM, and reflect does too.
 
 ### Does ChatGPT update old memories when facts change?
 

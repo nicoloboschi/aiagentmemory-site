@@ -167,22 +167,36 @@ Several agent memory servers accept a local model as their LLM, so you can self-
 
 For the download and star counts of the local runners themselves (Ollama, llama.cpp, vLLM, LM Studio and six more), see [local LLM statistics](/articles/local-llm-statistics/).
 
+## Where each tool keeps its memory
+
+Short answer: most of these keep memory in one local file or database on your machine. Hindsight runs as its own server with PostgreSQL. Mem0 uses a vector store, here Qdrant on disk. Each row is what the tool's own docs or README say, read on the date in the last column (the sources are linked above).
+
+| Tool | Where the memory lives | Who writes it | Docs read |
+|---|---|---|---|
+| [Agno](https://docs.agno.com/memory/overview) | One SQLite file (`SqliteDb`): sessions and extracted user memories | The model, through a tool call, when `update_memory_on_run` is on | 7 Dec 2026 |
+| [Hermes Agent](/articles/hermes-agent-memory/) | Session history in a full-text store (FTS5), plus `MEMORY.md` and `USER.md` | The agent | README, 6 Dec 2026 |
+| [Mem0](https://docs.mem0.ai/cookbooks/companions/local-companion-ollama) (library) | Vectors in a local Qdrant folder (`on_disk`), plus a history SQLite file | The local model rewrites each message as a fact | Cookbook; tested with `mem0ai` 2.2.1 |
+| [Hindsight](https://github.com/vectorize-io/hindsight) (server) | PostgreSQL with pgvector, or the embedded `pg0` | Its LLM extracts facts on each retain | README, 6 Dec 2026 |
+| [Open WebUI](https://docs.openwebui.com/features/chat-conversations/memory) | Its own database, per user | You add memories, or the model saves them with its memory tools | 7 Dec 2026 |
+| [AnythingLLM](https://docs.anythingllm.com/features/memories) | Its own instance, injected into the system prompt | Automatic extraction when Personalization is on | 7 Dec 2026 |
+| The script in Example 1 | `memory.db`, one SQLite file | Your code | Tested on Ollama 0.34 |
+
 ## Licenses and cost of local memory tools
 
 Run locally, none of these tools has a free tier or a usage cap: you pay only for your hardware. Licenses and star counts as of the dates shown:
 
 | Tool | What it is | License | GitHub stars (date we collected them) |
 |---|---|---|---|
-| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,439 (7 Dec 2026, 10:57 UTC) |
+| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,503 (7 Dec 2026, 21:52 UTC) |
 | SQLite | Stores the memory file | [Public domain](https://sqlite.org/copyright.html) | n/a |
-| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,417 (7 Dec 2026, 10:57 UTC) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT | 268,880 (7 Dec 2026, 10:57 UTC) |
-| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,152 (7 Dec 2026, 10:57 UTC) |
-| [Hindsight](https://github.com/vectorize-io/hindsight) | Memory server | MIT, full server in the open-source release | 65,311 (7 Dec 2026, 10:57 UTC) |
-| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 68,979 (7 Dec 2026, 10:57 UTC) |
-| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License: BSD-3-style terms plus a branding rule once a deployment passes 50 end users in any 30-day period (licence text, read 7 Dec 2026; GitHub does not classify it) | 160,429 (7 Dec 2026, 10:57 UTC) |
+| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,422 (7 Dec 2026, 21:52 UTC) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT | 268,996 (7 Dec 2026, 21:52 UTC) |
+| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,176 (7 Dec 2026, 21:52 UTC) |
+| [Hindsight](https://github.com/vectorize-io/hindsight) | Memory server | MIT, full server in the open-source release | 65,368 (7 Dec 2026, 21:52 UTC) |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 68,985 (7 Dec 2026, 21:52 UTC) |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License: BSD-3-style terms plus a branding rule once a deployment passes 50 end users in any 30-day period (licence text, read 7 Dec 2026; GitHub does not classify it) | 160,474 (7 Dec 2026, 21:52 UTC) |
 
-The star counts are from one GitHub API pull (7 December 2026, 10:57 UTC). The wider tables sit on our statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them, except Open WebUI, which GitHub does not classify; its licence text is quoted in the table.
+The star counts are from one GitHub API pull (7 December 2026, 21:52 UTC). The wider tables sit on our statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them, except Open WebUI, which GitHub does not classify; its licence text is quoted in the table.
 
 Mem0 and Hindsight also sell hosted cloud versions with their own pricing; the self-hosted versions above don't need them.
 

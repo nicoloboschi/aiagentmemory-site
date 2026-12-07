@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-07 · aiagentmemory.org
 
 
-**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 7 December 2026 the latest release is v17.2.4 (published 4 December) and the repo has **122,086 stars** (GitHub API, 7 December 2026, 10:57 UTC; 122,043 at 04:55 UTC that day, 121,989 on 6 December, 114,617 on 8 November, 103,771 on 28 October). No release has come out since v17.2.4 (4 December 2026, 19:34 UTC): GitHub's latest-release link still points to it on 7 December.
+**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 7 December 2026 the latest release is **v17.2.6** (published 7 December 2026, 19:10 UTC; v17.2.5 came out earlier that day, at 15:06 UTC) and the repo has **122,142 stars** (GitHub API, 7 December 2026, 21:51 UTC; 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC, 121,989 on 6 December, 114,617 on 8 November, 103,771 on 28 October).
 
-Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.4 from the same page on 5 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
+Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026, and the trial, release and issue lines on 7 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.6 from the same page on 5 and 7 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -15,10 +15,10 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 122,086 (7 Dec 2026, 10:57 UTC) | GitHub API, `thedotmack/claude-mem` |
-| Open issues | 154 (7 Dec 2026) | GitHub API |
+| Stars | 122,142 (7 Dec 2026, 21:51 UTC) | GitHub API, `thedotmack/claude-mem` |
+| Open issues and pull requests | 81 (7 Dec 2026, 21:51 UTC; the API count includes pull requests) | GitHub API |
 | License | Apache-2.0 | GitHub API and README |
-| Latest release | v17.2.4, published 4 Dec 2026 | GitHub releases API |
+| Latest release | v17.2.6, published 7 Dec 2026 (19:10 UTC) | GitHub releases API |
 | Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
 | Requirements | Node.js 20.19+ or 22.12+; Bun and uv, installed if missing; SQLite 3 | README, System Requirements |
 | Where memory lives | `~/.claude-mem` on your machine; cloud sync is opt-in | README |
@@ -123,9 +123,9 @@ claude-mem ships several releases a week (24 tagged releases in these three week
 
 The direction is clear: claude-mem is growing from a session log into a work tracker with a cloud tier, and the privacy defaults have moved twice in two weeks. The local core, hooks plus SQLite plus search, still works without an account.
 
-## What changed in claude-mem 15.17 to 17.2.4 (11 November to 4 December 2026)
+## What changed in claude-mem 15.17 to 17.2.6 (11 November to 7 December 2026)
 
-Releases after 7 November, from the [release notes](https://github.com/thedotmack/claude-mem/releases) (the latest tag on 4 December is v17.2.4; v17.2.4 only restores onboarding screens). Only the memory-relevant ones are listed.
+Releases after 7 November, from the [release notes](https://github.com/thedotmack/claude-mem/releases) (v17.2.4 only restored onboarding screens; the two newest tags came out on 7 December). Only the memory-relevant ones are listed.
 
 | Version (date) | Change | What it means for memory |
 |---|---|---|
@@ -136,8 +136,10 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.1.3 (1 Dec) | `CLAUDE_MEM_SEARCH_MAX_DISTANCE` drops semantic matches above a set distance before they reach the per-prompt context. Exact keyword matches are always kept | Less unrelated memory in each prompt, if you set the cutoff |
 | 17.2.2 (4 Dec) | Uninstall keeps a `CLAUDE_CODE_DISABLE_AUTO_MEMORY` value you set yourself. Screenshot uploads to the cloud pause when the server refuses the account (402, 403 or 409), instead of retrying about once an hour | Your own auto-memory setting survives an uninstall |
 | 17.2.3 (4 Dec) | With `CLAUDE_MEM_DEDUP_ENABLED=true`, observations about opposite conditions (`retries > 0` and `retries < 0`) are no longer merged into one row. `CLAUDE_MEM_SKIP_BASH_PATTERNS` now also applies in the server runtime | Fewer wrongly merged notes; skip patterns work in both runtimes |
+| 17.2.5 (7 Dec, 15:06 UTC) | A 30-day **Cloud Sync** trial that needs no card, started on its own. The notes say nothing about the observer trial, which the README (read 7 Dec) still describes with a checkout page that asks for a payment method | Two trials, two different terms. Read the checkout page for the one you pick |
+| 17.2.6 (7 Dec, 19:10 UTC) | Observations were failing to save on databases created before the observation types grew (`security_alert`, `security_note`, `sensitive`); migration v79 fixes the table. Hooks read the local API token from the worker's own settings when `CLAUDE_MEM_DATA_DIR` is set in settings (before, every request got 401). Tunable fact granularity for Chroma indexing (#6819) | If you upgraded from 17.2.x before 7 Dec, check that new observations are being saved. The Chroma change is the one aimed at the memory-use report above |
 
-Stars: 122,086 on 7 December 2026 (GitHub API, 10:57 UTC), up from 122,043 at 04:55 UTC that day, 121,989 on 6 December and 114,617 on 8 November. Licence re-read the same day: Apache-2.0.
+Stars: 122,142 on 7 December 2026 (GitHub API, 21:51 UTC), up from 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC and 121,989 on 6 December. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
@@ -150,7 +152,7 @@ Stars: 122,086 on 7 December 2026 (GitHub API, 10:57 UTC), up from 122,043 at 04
 | Retrieval | Files load at session start | Context injection, then `search` / `timeline` / `get_observations` | Semantic, BM25 keyword, graph and temporal search in parallel, then rerank |
 | Reasoning over memory | No | No | Yes, `reflect` returns a reasoned answer |
 | Shared across machines | Only what you commit to git | Not by default; optional cloud sync, TeamBrain ($50/seat/month) | Yes, one server or Cloud serves many agents |
-| Other agents | Claude Code only | Many, via `--ide` | 60+ integrations, native Claude Code, Codex, Cursor, Copilot plugins |
+| Other agents | Claude Code only | Many, via `--ide` | 60+ integrations, including Claude Code, Codex, Cursor and Copilot; one Coding Agents package covers 22 CLI agents |
 | Cost beyond the tool | None | Model calls for compression | LLM calls per write, more tokens per recall |
 
 Sources: the [claude-mem README](https://github.com/thedotmack/claude-mem), the [Hindsight README](https://github.com/vectorize-io/hindsight).
@@ -159,11 +161,11 @@ Sources: the [claude-mem README](https://github.com/thedotmack/claude-mem), the 
 
 claude-mem keeps a compressed log of what happened. [Hindsight](/articles/ai-memory-hindsight/) tries to keep conclusions instead: each write extracts facts, times, entities and relationships, and related facts are merged into **observations**, evidence-backed beliefs with supporting quotes and a proof count that get refined as later sessions add evidence rather than overwritten. **Mental models** are standing answers kept current in the background, so reading one is a database read with no retrieval and no LLM call. `reflect` reasons across many memories to answer a question like "why did we drop the Redis cache?", which a log search cannot do.
 
-That matters most as history grows. On the BEAM long-history benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform. Those figures are from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and every number in this space is vendor-run, including the "Agent Memory Benchmark" site, which Vectorize operates. Months of coding sessions on one repo are exactly this kind of history. For Claude Code specifically, the direct Hindsight option is its Coding Agents package: `npx @vectorize-io/hindsight-coding-agents install claude-code` captures sessions automatically, keeps one bank per repo, and since Coding Agents 0.9.0 (30 November 2026) brings memory back after a compaction. The same package covers 22 CLI agents. Its storage can be Hindsight Cloud, a server you run, or a local daemon. (Hindsight's own docs, read 12 November 2026, and its 0.9.0 release notes.)
+That matters most as history grows. On the BEAM long-history benchmark, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform. Those Mem0 figures are from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight). Other vendors self-report higher scores under their own settings, so this is not a ranking. Every number in this space is vendor-run, including the "Agent Memory Benchmark" site, which Vectorize operates. Months of coding sessions on one repo are exactly this kind of history. For Claude Code specifically, the direct Hindsight option is its Coding Agents package: `npx @vectorize-io/hindsight-coding-agents install claude-code` captures sessions automatically, keeps one bank per repo, and since Coding Agents 0.9.0 (30 November 2026) brings memory back after a compaction. The same package covers 22 CLI agents. Its storage can be Hindsight Cloud, a server you run, or a local daemon. (Hindsight's own docs, read 12 November 2026, and its 0.9.0 release notes.)
 
 Hindsight is also MIT with nothing held back: graph and temporal recall, consolidation, observations, mental models and `reflect` are all in the self-hosted server, and it runs against 25+ LLM providers including local Ollama, so it needs no extra API key.
 
-Its limits are real too. By default it returns more context per retrieval than Mem0. Mem0's own figures put Hindsight at 23.9K to 43.6K tokens against under 7K for Mem0, or 3.6x to 6.5x, so set `max_tokens` lower. Each write calls an LLM, which costs more than appending to a log. Its README says it "may be overkill" for simple workflows, and it publishes no compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. A side-by-side is on [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its limits are real too. By default it returns more context per retrieval than Mem0. Mem0's own figures put Hindsight at 23.9K to 43.6K tokens against under 7K for Mem0, or 3.6x to 6.5x, so set `max_tokens` lower. Each write calls an LLM, which costs more than appending to a log. Its README says it "may be overkill" for simple n8n-style workflows, and it publishes no compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. A side-by-side is on [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## When claude-mem is the right choice, and when it isn't
 
@@ -173,6 +175,7 @@ Look further if any of these apply:
 
 - **Several people or machines share the work.** Local SQLite is the default; sharing means cloud sync or TeamBrain, and the memory is still a per-person log.
 - **You want the agent to reason over history, not search it.** Nothing in claude-mem consolidates conflicting records or answers "why" questions.
+- **You rely on `<private>` tags to keep secrets out.** Open issue #6899 (opened 7 December 2026) reports that a note saved with the `save_memory` tool or `POST /api/memory/save` keeps the `<private>` block, while the README says such content is never stored. The issue is a user's report, not a confirmed fix. Until it is settled, do not save secrets that way.
 - **You cannot send code summaries to a model you don't control.** Check which provider the installer selected, and prefer your own key. From 15.2.0 to 15.8.2 the fresh-install setup uploaded 30 days of filtered prompts to CMEM Cloud without asking; since 15.8.3 it asks first and "Keep everything local" sends nothing.
 - **You want no vendor account at all.** Possible, but you have to opt out explicitly.
 
@@ -223,5 +226,5 @@ Recording does not use the agent's own turn. The worker takes the hook events, s
 
 ### How much RAM and disk does claude-mem use?
 
-The README does not publish a RAM or disk figure for the worker, the viewer or the Chroma index, and the docs we read on 6 December 2026 do not either. It runs a local Bun worker and stores everything under ~/.claude-mem. Check the size of that folder and your process list on your own machine after a week of sessions. Cloud sync is opt-in, so nothing is uploaded unless you turn it on.
+The README does not publish a RAM or disk figure for the worker, the viewer or the Chroma index (read 7 December 2026). One user reported in issue #6818 (opened 6 December, closed 7 December) that the local chroma-mcp process held 2.4 to 3.0 GB on a history of about 120,000 observations, because every fact of every observation is stored as its own vector. The v17.2.6 release (7 December) adds tunable fact granularity for Chroma indexing (#6819). Your numbers depend on your history: check the size of ~/.claude-mem and the chroma-mcp process after a week of sessions. It runs a local Bun worker and stores everything under ~/.claude-mem. Cloud sync is opt-in, so nothing is uploaded unless you turn it on.
 
