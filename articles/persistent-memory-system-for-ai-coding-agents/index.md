@@ -116,7 +116,7 @@ The practical lesson for teams: dumping old transcripts into context is not enou
 
 ## Sharing one file across agents
 
-If a team uses several agents, maintain **one AGENTS.md**. The format is stewarded by the Agentic AI Foundation under the Linux Foundation, and agents.md says it's used by over 60,000 open-source projects and read by Codex, Cursor, Copilot's coding agent, Gemini CLI, Jules, Aider, Zed, Windsurf and others.
+If a team uses several agents, maintain **one AGENTS.md**. The format is stewarded by the Agentic AI Foundation under the Linux Foundation, and agents.md says it is "used by over 60k open-source projects" (read 7 December 2026) and read by Codex, Cursor, Copilot's coding agent, Gemini CLI, Jules, Aider, Zed, Windsurf and others.
 
 Claude Code reads `AGENTS.md` directly when there's no `CLAUDE.md` (v2.1.277+; on some setups, such as Amazon Bedrock, only from v2.1.281, per Claude Code's memory docs read 6 December 2026). If you want both, put a one-line `CLAUDE.md` that imports it:
 
