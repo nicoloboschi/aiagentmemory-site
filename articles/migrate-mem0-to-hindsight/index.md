@@ -17,7 +17,7 @@ Each row comes from the vendor's own docs, read 6 December 2026.
 
 | Step | Mem0 (its docs) | Hindsight (its docs) |
 |---|---|---|
-| Read raw memories out | `get_all`, paginated with `page` and `page_size` (1 to 200). Returns `count`, `next`, `previous` and `results`. | No export to other products. `transfer/export` moves a whole bank between two Hindsight servers. |
+| Read raw memories out | `get_all`, paginated with `page` (from 1) and `page_size` (1 to 200, default 100). Returns `count`, `next`, `previous` and `results`. | No export to other products. `transfer/export` moves a whole bank between two Hindsight servers. |
 | Expired memories | Hidden by default. `show_expired=True` includes them. | No expiry field on a retain item. Keep the date in `metadata`. |
 | Structured export | Memory Export builds data from a Pydantic schema. That is a generated view, not a copy of each memory. | Not offered. |
 | Write memories in | Not covered on this page. | `retain_batch(bank_id, items=[...])`, which Hindsight's docs call "the recommended approach". |
@@ -26,7 +26,7 @@ Each row comes from the vendor's own docs, read 6 December 2026.
 
 ## Step 1: Export your memories from Mem0
 
-Mem0's Platform client returns memories with `get_all`. The page is paginated, so loop until there is no `next`. The cookbook examples call it once per user, so run the loop for every `user_id` you have.
+Mem0's Platform client returns memories with `get_all`. The page is paginated, so loop until there is no `next`. Run the loop once for each `user_id` you have.
 
 ```python
 from mem0 import MemoryClient
@@ -44,13 +44,13 @@ def export_user(user_id):
         page += 1
 ```
 
-Mem0's get-memories reference, read 6 December 2026, shows each memory with `id`, `memory`, `expiration_date`, `created_at` and `updated_at`, inside an envelope with `count`, `next`, `previous` and `results`. Two rules from that reference matter here. Entity ids such as `user_id` must sit inside `filters`, which the code does. Expired memories are hidden unless you pass `show_expired=True`, which the code does, so the export keeps them. `page_size` can go up to 200; the 50 above is our choice. The response sample does not show metadata, so print one record and check before you rely on it.
+Mem0's get-memories reference, read 6 December 2026, shows each memory with `id`, `memory`, `expiration_date`, `created_at` and `updated_at`, inside an envelope with `count`, `next`, `previous` and `results`. Two rules from that reference matter here. Entity ids such as `user_id` must sit inside `filters`, which the code does. Expired memories are hidden unless you pass `show_expired=True`, which the code does, so the export keeps them. `page_size` can go up to 200; the 50 above is our choice. The response sample shows an empty `metadata` object, so print a record that has metadata to check its shape before you rely on it.
 
 Do not use Mem0's Memory Export for this. Its docs (read 6 December 2026) describe a schema-shaped export: you define a Pydantic schema, and Mem0 builds structured data from the memories. That is a generated profile, not a copy of each memory, so `get_all` is the route for the raw list.
 
 ### If you run the open-source Mem0 library
 
-The code above calls Mem0's hosted API. If you run the open-source `mem0ai` library with your own vector store, `get_all` works differently. In the main branch of `mem0ai/mem0` (read 6 December 2026), `Memory.get_all` takes `filters`, `top_k` and `show_expired`, and it has no `page` argument. `top_k` defaults to 20, so pass a number at least as large as your memory count, or you export only 20 memories per user. Expired memories are hidden there too, so pass `show_expired=True`.
+The code above calls Mem0's hosted API. If you run the open-source `mem0ai` library with your own vector store, `get_all` works differently. In the `mem0ai` 2.2.1 wheel on PyPI (read 7 December 2026), `Memory.get_all` takes `filters`, `top_k` and `show_expired`, and it has no `page` argument. `top_k` defaults to 20, so pass a number at least as large as your memory count, or you export only 20 memories per user. Expired memories are hidden there too, so pass `show_expired=True`.
 
 ```python
 from mem0 import Memory
@@ -76,7 +76,7 @@ We did not run this snippet against a live library. Compare the count you export
 
 ## Step 3: Load into Hindsight with batch retain
 
-Hindsight's docs call batch ingestion "the recommended approach". The method is `retain_batch`, and `hindsight-client` 1.3.1 accepts `bank_id`, `items`, `document_id`, `document_tags`, `retain_async` and `operation_id`. The 50-item chunk size below is our choice. The docs do not set a maximum item count.
+Hindsight's docs call batch ingestion "the recommended approach". The method is `retain_batch`, and `hindsight-client` 1.3.1 accepts `bank_id`, `items`, `document_id`, `document_tags`, `retain_async` and `operation_id` (the `hindsight-client` 1.3.1 wheel on PyPI, read 7 December 2026, shows the same signature). The 50-item chunk size below is our choice. The docs do not set a maximum item count.
 
 ```python
 from hindsight_client import Hindsight
@@ -103,6 +103,10 @@ load_user("alice")
 ```
 
 Check the result with `recall` on a few known facts before you switch your agent over. The import and the `Hindsight(base_url=...)` constructor match Hindsight's README, and `retain_batch(bank_id=..., items=[...])` with a `document_id` per item matches its retain docs (both read 6 December 2026). We did not run this script against a live Mem0 account or Hindsight server, so run it on one test user first.
+
+## If you want a tool that imports for you
+
+Hindsight has no import tool. Cognee's docs describe one for Mem0. You hand a Mem0 export to `cognee.remember()` with `Mem0Source(...)`, and the mode you pick decides how Cognee treats the old data: `re-derive` runs its own extraction, `preserve` maps the source's facts into the graph with no LLM calls, and `hybrid` keeps both (Cognee's migration docs, [docs.cognee.ai/examples/migrate-from-mem0](https://docs.cognee.ai/examples/migrate-from-mem0), read 7 December 2026). That is a different product, so the memories would then live in Cognee, not in Hindsight. If you want them in Hindsight, the steps above are the route.
 
 ## What does not carry over
 
@@ -140,7 +144,7 @@ The limit: Hindsight returns more context per retrieval by default. Mem0's own m
 
 ### Is there an official tool to migrate from Mem0 to Hindsight?
 
-No. Neither Mem0 nor Hindsight has an official import tool or migration guide between them, as of 6 December 2026. You export your memories from Mem0 with its get_all call, then load them into Hindsight with batch retain.
+No. Neither Mem0 nor Hindsight has an official import tool or migration guide between them, as of 7 December 2026. You export your memories from Mem0 with its get_all call, then load them into Hindsight with batch retain. Cognee's docs describe a Mem0 import (Mem0Source, read 7 December 2026) if you want a tool that does the load for you.
 
 ### Are my Mem0 memories copied into Hindsight as they are?
 

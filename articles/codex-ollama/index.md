@@ -2,7 +2,7 @@
 
 > ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama docs read 2026-12-06.
 
-Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-06 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-07 · aiagentmemory.org
 
 
 **`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
@@ -120,7 +120,7 @@ The limits: each memory write calls an LLM, so a local model makes every save sl
 3. Keep AGENTS.md for rules you always want followed.
 4. Add a memory store only when sessions need to remember each other. [Hindsight](/articles/ai-memory-hindsight/) is the one this site covers in depth.
 
-Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) (read 2026-12-06); [Ollama, ChatGPT Desktop](https://docs.ollama.com/integrations/chatgpt) (read 2026-12-06); [OpenAI, Codex CLI install](https://developers.openai.com/codex/cli) (read 2026-12-06); [Hindsight README](https://github.com/vectorize-io/hindsight); [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) (read 2026-11-12); [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight).
+Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex) (read 2026-12-07; its commands, profile file and 64k note match this page); [Ollama, ChatGPT Desktop](https://docs.ollama.com/integrations/chatgpt) (read 2026-12-07; the v0.34.0 rule and the chat and voice routing match); [Ollama, context length](https://docs.ollama.com/context-length) (read 2026-12-07; the VRAM defaults match the table); [OpenAI, Codex CLI install](https://developers.openai.com/codex/cli) (read 2026-12-06); [Hindsight README](https://github.com/vectorize-io/hindsight); [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) (read 2026-11-12); [Mem0 vs Hindsight](https://mem0.ai/compare/mem0-vs-hindsight).
 
 
 ## FAQ
@@ -148,6 +148,10 @@ Type /model inside Codex. It lists your installed, tool-capable Ollama models an
 ### How do I undo ollama launch codex?
 
 Run ollama launch codex --restore. It removes the Ollama launch profile and the model catalog Ollama generated for Codex. To set the profile up again without starting Codex, run ollama launch codex --config.
+
+### Where does ollama launch codex save its config?
+
+In ~/.codex/ollama-launch.config.toml. Ollama's Codex page, read 7 December 2026, says the file sets the model, the model_provider (ollama-launch), the model catalog file, and a base_url of http://localhost:11434/v1/ with wire_api = "responses". Start Codex on it with codex --profile ollama-launch. ollama launch codex --config writes the setup without starting Codex, and --restore removes the launch profile.
 
 ### Does Codex web search work with Ollama?
 
