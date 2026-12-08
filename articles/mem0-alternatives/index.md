@@ -27,7 +27,7 @@ In April 2026 Mem0 shipped a new algorithm, described in its [README](https://gi
 
 The same release changed the open-source SDK in ways that push some users to look elsewhere. The [v2-to-v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) states "Graph memory is removed from the open-source SDK," the `enable_graph` and `graph_store` options are gone, and "OSS has no graph memory replacement." Graph memory now lives on the Platform, where the [pricing page](https://mem0.ai/pricing) lists it only on the Custom plan (checked 7 December 2026).
 
-Mem0 is still a solid default for user-preference memory in chat apps. The common reasons to switch are:
+Mem0 is still a solid default for user-preference memory in chat apps. For how the library works, see [what is Mem0](/articles/what-is-mem0-ai/). The common reasons to switch are:
 
 1. You need **graph or temporal memory you can self-host**.
 2. You want facts that are **invalidated over time**, not only appended.
@@ -87,7 +87,7 @@ Our [Cognee alternatives page](/articles/cognee-alternatives/) compares it in de
 
 In the background it consolidates facts into **observations** that keep their supporting evidence and get refined, not overwritten, when new facts arrive. It stores data in PostgreSQL with pgvector, ships an MCP server, and runs as Docker, pip, Helm or embedded in a Python process.
 
-Unlike Mem0, it keeps graph recall, temporal recall, consolidation and `reflect` in the open-source release, so self-hosting doesn't lose features. It works with 25+ LLM providers, including local ones like Ollama, and has 60+ integrations, including one Coding Agents package for 22 CLI agents (Claude Code, Codex, Cursor, Copilot and more). Its 0.9.0 release (30 November 2026) also brings memory back after a context compaction.
+Unlike Mem0, it keeps graph recall, temporal recall, consolidation and `reflect` in the open-source release, so self-hosting doesn't lose features. It works with 25+ LLM providers, including local ones like Ollama, and has 60+ integrations, including one Coding Agents package for 22 CLI agents (Claude Code, Codex, Cursor, Copilot and more). Its Coding Agents 0.9.0 package (30 November 2026) also brings memory back after a context compaction, for Claude Code, Codex and others.
 
 Head to head with Mem0 Platform, from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight) (vendor-run numbers):
 
@@ -100,7 +100,7 @@ Head to head with Mem0 Platform, from [Mem0's own comparison page](https://mem0.
 | Tokens per retrieval (Mem0's measurement) | 24K-44K | **under 7K** |
 
 - **Pick Hindsight** if your users have long histories, you want temporal and entity-aware recall plus consolidated beliefs fully self-hosted under MIT without a separate graph database, or you're building coding agents.
-- **Look elsewhere** if you need a turnkey agent runtime (Letta) or a document knowledge graph (Cognee). By Mem0's measurement it returns 3.6x to 6.5x more context per retrieval (23.9K to 43.6K tokens against Mem0's 6.7K), so set `max_tokens` lower if prompt size matters. Retain and consolidation both call an LLM, and the README itself says it "may be overkill" for simple n8n-style workflows.
+- **Look elsewhere** if you need a turnkey agent runtime (Letta) or a document knowledge graph (Cognee). By Mem0's measurement it returns 3.6x to 6.5x more context per retrieval (23.9K to 43.6K tokens against Mem0's 6.7K), so set `max_tokens` lower if prompt size matters. Retain and consolidation usually call an LLM. Two ways to cut that: retain's `chunks` mode stores text with no LLM call and no extracted facts, and async retains on OpenAI, Groq or Gemini can use the provider's Batch API for 50% less on fact extraction, with results up to 24 hours later. The README itself says Hindsight may be "overkill" for simple n8n-style workflows.
 
 More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
@@ -118,7 +118,7 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 **LangMem** from LangChain gives LangGraph agents tools to manage memory in the hot path (`create_manage_memory_tool`, `create_search_memory_tool`) and a background manager that extracts and consolidates memories. It stores data in LangGraph's long-term memory store.
 
 - **Pick LangMem** if you're already on LangGraph and want memory without a new service.
-- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025; the GitHub repo (MIT, 1,817 stars on 7 December 2026 at 10:41 UTC) was last pushed on 16 November 2026 (GitHub API, 7 December 2026; PyPI read 5 December 2026). Check activity before you depend on it.
+- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025. The GitHub repo (MIT, 1,818 stars on 8 December 2026, about 19:54 UTC) shows a last push on 8 December 2026 (GitHub API, `pushed_at`, which also counts side-branch pushes), so the code moves while releases do not. Check activity before you depend on it.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
@@ -163,7 +163,7 @@ Start from the shape of your memory, not from benchmark charts. Mem0, Supermemor
 Two practical checks before you switch:
 
 1. **Who runs it?** A library (LangMem, Mem0 OSS), a server you deploy (Hindsight, Cognee, Graphiti plus a graph DB), or a hosted API (Zep, Supermemory, Mem0 Platform).
-2. **What does a write cost?** Mem0 v3 makes one LLM call per add. Graphiti and Hindsight's retain also use an LLM to extract facts, and Hindsight's consolidation adds more LLM calls. Cognee can extract with a small local model when no LLM key is set. At high message volume, extraction is usually the biggest bill.
+2. **What does a write cost?** Mem0 v3 makes one LLM call per add. Graphiti and Hindsight's default retain also use an LLM to extract facts (Hindsight's `chunks` mode skips it), and Hindsight's consolidation adds more LLM calls. Cognee can extract with a small local model when no LLM key is set. At high message volume, extraction is usually the biggest bill.
 
 **See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, and [how to move from Mem0 to Hindsight](/articles/migrate-mem0-to-hindsight/).
 
@@ -185,4 +185,8 @@ The Mem0 library and self-hosted server are Apache 2.0 and free to run. The host
 ### Which Mem0 alternative is cheapest?
 
 Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee has the largest free tier: $0 with 100M tokens a month, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 6 and 7 December 2026.
+
+### Which Mem0 alternative can run fully on a local model?
+
+Hindsight and Cognee. Hindsight's server works with 25+ LLM providers, including Ollama, LM Studio and llama.cpp, and its self-hosted embedding default is a local model (BAAI/bge-small-en-v1.5, English only). Cognee's README says since v1.6 (September 2026) it can build and search text memory with local models and no LLM key. Mem0's open-source library also runs on Ollama, with a local Qdrant store. Zep's self-hosting is enterprise-only, and Hindsight's Hermes plugin local mode still needs an LLM key.
 

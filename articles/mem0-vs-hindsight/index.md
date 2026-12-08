@@ -31,6 +31,7 @@ Neither runs your agent. Your code (or a framework integration) calls them befor
 | Core calls | `add`, `search`, `update`, `delete` | `retain`, `recall`, `reflect` |
 | What gets stored | Short extracted facts with embeddings and entities | World facts, experiences, observations, mental models |
 | Write path | One LLM pass, ADD-only | LLM extraction of facts, entities, time and causal links, then background consolidation |
+| Store text with no LLM call | `infer=False` stores your messages exactly as given (Mem0's add docs, read 8 December 2026) | `chunks` retain mode stores chunks as-is, with no extracted facts or metadata |
 | Retrieval | Semantic + BM25 + entity matching, fused (BM25 and entities need the `nlp` extra; Qdrant also needs `fastembed`) | Semantic + BM25 + graph + temporal, fused and reranked |
 | Reasoning over memory | No; your prompt does it | `reflect` returns a reasoned answer over memories |
 | Graph in open source | Removed in April 2026 (Platform only) | Included |
@@ -133,7 +134,7 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 
 **Pricing conflict on Mem0's side.** Mem0's comparison page (8 December 2026) still says Mem0 Platform is "Starting from $19/month". Its pricing page lists only Free and Custom plans, so this page follows the pricing page.
 
-**Hindsight open source** costs your LLM calls plus a PostgreSQL database. Retain and consolidation both use an LLM, so writes cost more than Mem0's single pass. **Hindsight Cloud** is pay as you go, and new accounts start with $5 of free credit. Retain costs $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, and memories are free to store for their first 30 days ([pricing](https://hindsight.ai/pricing), read 8 December 2026).
+**Hindsight open source** costs your LLM calls plus a PostgreSQL database. Retain and consolidation use an LLM by default, so writes cost more than Mem0's single pass. Two ways to cut that: the `chunks` retain mode makes no LLM call, and async retains on OpenAI, Groq or Gemini can use their Batch APIs at 50% less on fact extraction, with results within 24 hours (Hindsight's retain docs, read 8 December 2026). **Hindsight Cloud** is pay as you go, and new accounts start with $5 of free credit. Retain costs $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, and memories are free to store for their first 30 days ([pricing](https://hindsight.ai/pricing), read 8 December 2026).
 
 ## Where each one wins
 
@@ -148,7 +149,7 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 **Mem0 is the stronger pick when:**
 
 - **Prompt size matters.** It returns under 7K tokens per retrieval against Hindsight's about 27K at BEAM 10M, on Mem0's page. Hindsight's `max_tokens` budget is yours to set lower, but the benchmark scores above come with the larger count.
-- **Writes must be cheap.** One LLM pass per `add`; Hindsight's retain and consolidation both call an LLM.
+- **Writes must be cheap.** One LLM pass per `add`; Hindsight's default retain and consolidation call an LLM (its `chunks` mode does not, but then it stores text without extracted facts).
 - **You need compliance on a hosted service.** Mem0 lists SOC 2 Type 1 and HIPAA for its Platform.
 - **You want the bigger community.** About 70,000 GitHub stars against Hindsight's 65,401 (8 December 2026, 03:57 UTC).
 - **You need a compliance certificate today.** Mem0 lists SOC 2 Type 1 and HIPAA. We found no compliance certification published for Hindsight. Mem0's comparison page lists Hindsight's compliance as "Not publicly disclosed" (checked 8 December 2026), so there is no certification to compare.
@@ -215,7 +216,7 @@ claude-mem is a memory plugin for coding agents, mainly Claude Code, not a gener
 
 ### Mem0和Hindsight有什么区别？哪个更好？
 
-Short answer in English: Hindsight leads on long histories (BEAM 1M 73.9 vs 64.1, BEAM 10M 64.1 vs 48.6, both Mem0's own comparison page). Mem0 returns fewer tokens per retrieval (under 7K vs about 27K at BEAM 10M) and has the cheaper write path. Both are free to self-host under open licenses (Apache 2.0 for Mem0, MIT for Hindsight). Hindsight is the stronger pick if you want graph, temporal recall and reflect self-hosted for free. Mem0 is the lighter one. All scores are vendor-run.
+简短回答：长历史场景下 Hindsight 更强（BEAM 1M：73.9 对 64.1；BEAM 10M：64.1 对 48.6，均来自 Mem0 自己的对比页面）。Mem0 每次检索返回的 token 更少（BEAM 10M 下低于 7K，Hindsight 约 27K），写入路径也更便宜。两者都可以免费自托管：Mem0 为 Apache 2.0，Hindsight 为 MIT。如果你想免费自托管图谱记忆、时间检索和 reflect，选 Hindsight；如果你要更轻量的方案，选 Mem0。所有分数都由各家自己测得。
 
 ### Which works better in Chinese or other languages, Mem0 or Hindsight?
 
