@@ -154,7 +154,7 @@ Memory, RAG, user profiles, connectors and file processing behind one API. The G
 
 Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Everything, including graph and temporal recall, is in the MIT release, with no paid-only features. It works with 25+ LLM providers, local ones included, and 60+ integrations, with one Coding Agents package that covers 22 CLI agents, including Claude Code, Codex and Cursor, plus an MCP server. Since v1.3.0 (24 November 2026) it also keeps documents, such as PDFs, spreadsheets and audio, in knowledge banks that a memory bank can link to. In Vectorize's own support-agent test (its benchmark, not independent), a memory bank linked to a knowledge bank scored 85%, against 75% with everything in memory and 71% with everything in documents. The limit: a knowledge bank does not learn about people; that is the memory bank's job.
 
-Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 1M and 64.1 vs 48.6 on BEAM 10M, by Mem0's own comparison. The cost: Mem0 measured it returning 24K-44K tokens per retrieval against Mem0's under 7K, so set `max_tokens` lower if prompt size matters. Its README also notes it may be overkill for simple workflows. Every retain also calls an LLM, so writes cost more than in a plain store. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Vectorize's own comparisons, such as [Hindsight vs Mem0](https://vectorize.io/articles/hindsight-vs-mem0), are vendor-written.
+Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 1M and 64.1 vs 48.6 on BEAM 10M, by Mem0's own comparison. The cost: Mem0 measured it returning 24K-44K tokens per retrieval against Mem0's under 7K, so set `max_tokens` lower if prompt size matters. Its README also notes it may be overkill for simple workflows. Its default retain modes call an LLM on every write, so writes cost more than in a plain store; its `chunks` mode stores text with no LLM call. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Vectorize's own comparisons, such as [Hindsight vs Mem0](https://vectorize.io/articles/hindsight-vs-mem0), are vendor-written.
 
 ### Honcho, MemOS and Memori
 
@@ -222,4 +222,8 @@ Hindsight has the most direct package: one npm package, @vectorize-io/hindsight-
 ### What is the best long-term memory for an LLM?
 
 It depends on the job. Fact extraction systems like Mem0 or Supermemory suit user personalization, temporal graphs like Zep or Graphiti suit changing facts, and systems like Hindsight or Letta target agents that learn over time. For very long histories, Hindsight reports 73.9 on BEAM 1M, against 64.1 for Mem0 on Mem0's own comparison page. past.dev's own run reports 90.65 on BEAM 1M, so no single BEAM number settles the choice. Test two candidates on your own data.
+
+### How do I compare LLM memory systems fairly?
+
+Start with the facts you can check on each vendor's own page: license, where memories are stored, whether you can self-host, and the price (the tables above, read 8 December 2026). Treat every benchmark as the vendor's own run, with its own answer model, judge and settings. Then test two candidates on your own data, with the same write and read calls your agent makes, and compare cost and latency as well as answer accuracy.
 

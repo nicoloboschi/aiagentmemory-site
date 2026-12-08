@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 8 December 2026 per the GitHub API), with 8,424 GitHub stars on 8 December 2026 (GitHub API, 04:03 UTC). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 8 December 2026 per the GitHub API), with 8,432 GitHub stars on 8 December 2026 (GitHub API, about 20:20 UTC). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
@@ -192,7 +192,7 @@ Ingest suggestions for merging accounts that are one person, and bot detection i
 
 ## Honcho pricing
 
-From the [honcho.dev home page](https://honcho.dev/), checked 7 December 2026 (same prices as 5 and 6 December). Its `/pricing` address still returns 404, so the table follows the home page's own price list:
+From the [honcho.dev home page](https://honcho.dev/), checked 8 December 2026 (same prices as 5, 6 and 7 December). Its `/pricing` address still returns 404, so the table follows the home page's own price list:
 
 | Item | Price |
 |---|---|
@@ -255,7 +255,7 @@ Honcho fits when understanding the person matters more than recalling a fact: tu
 
 It fits less well when you need document RAG, explicit fact validity windows, or a permissive license. Mem0 and Graphiti (Apache 2.0) and Hindsight (MIT) are alternatives with different memory models.
 
-Hindsight is the closest match if you like Honcho's background reasoning but want a permissive license. The [Honcho vs Hindsight comparison](/articles/honcho-vs-hindsight/) puts both in one table. Its open-source server includes consolidation into evidence-backed **observations**, standing **mental models**, and a `reflect` call that reasons over memories, much like Honcho's chat endpoint. On all six benchmark rows above, Hindsight's self-reported number is higher, with the widest gap at BEAM 10M (64.1 vs 40.9). Neither vendor ran the other's setup, so that gap is a claim, not a test. Honcho's peer model of what one participant knows about another is its own; Hindsight's README doesn't list an equivalent. Like Honcho, Hindsight calls an LLM on every write. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/), [Supermemory alternatives](/articles/supermemory-alternatives/) and [Mem0 alternatives](/articles/mem0-alternatives-compared/). For how user modeling fits into agent memory overall, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
+Hindsight is the closest match if you like Honcho's background reasoning but want a permissive license. The [Honcho vs Hindsight comparison](/articles/honcho-vs-hindsight/) puts both in one table. Its open-source server includes consolidation into evidence-backed **observations**, standing **mental models**, and a `reflect` call that reasons over memories, much like Honcho's chat endpoint. On all six benchmark rows above, Hindsight's self-reported number is higher, with the widest gap at BEAM 10M (64.1 vs 40.9). Neither vendor ran the other's setup, so that gap is a claim, not a test. Honcho's peer model of what one participant knows about another is its own; Hindsight's README doesn't list an equivalent. Like Honcho, Hindsight calls an LLM on most writes: its default retain modes do, and its `chunks` mode does not. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/), [Supermemory alternatives](/articles/supermemory-alternatives/) and [Mem0 alternatives](/articles/mem0-alternatives-compared/). For how user modeling fits into agent memory overall, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
 
 ## FAQ
@@ -288,9 +288,13 @@ Honcho 3.5.0 (30 October 2026) makes explicit conclusions cite the messages they
 
 On the managed service (honcho.dev home page, checked 7 December 2026): $2.00 per 1M tokens ingested, which covers storage and reasoning; context() reads are free and unlimited; dreaming is included. Chat questions cost $0.001 (minimal), $0.01 (low), $0.05 (medium), $0.10 (high) or $0.50 (max) per query. New accounts get $5 of free credits, plus $5 a month when a card is added. Self-hosting is free apart from your own LLM and database costs.
 
-### Which LLM does Honcho use, and can I change it?
+### Which LLM does Honcho use, and which parameters set it?
 
 Honcho 3.8.0 needs one LLM provider to start. Set LLM_OPENAI_API_KEY and it uses gpt-5.4-mini for text work (deriver, summaries, chat, dreaming) and text-embedding-3-small for embeddings. Each part has its own MODEL_CONFIG, so you can send it to any OpenAI-compatible endpoint with MODEL_CONFIG__OVERRIDES__BASE_URL, or to Anthropic or Gemini. The models must support tool calling. Plastic Labs' own benchmarks used gemini-2.5-flash-lite for the deriver and claude-haiku-4.5 for dreaming and chat.
+
+### Is Honcho AI memory the same as Honcho?
+
+On this page, yes. 'Honcho AI memory' is how many people search for Honcho, the memory service from Plastic Labs. Its Python package is honcho-ai (2.11.0 on PyPI, 5 December 2026), its server is at github.com/plastic-labs/honcho (v3.8.0, 4 December 2026), and its managed service is at honcho.dev. The Honcho home page (read 8 December 2026) prices it the same way as before.
 
 ### How do I run Honcho locally?
 
