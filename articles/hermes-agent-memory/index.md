@@ -206,6 +206,8 @@ What this means in practice: a scheduled job or kanban worker does not teach Her
 
 ## What changed for memory in Hermes v0.23.0
 
+For the memory change in every stable release from v0.22.0 to v1.0.0, see the [hermes agent release notes](/articles/hermes-agent-release-notes-memory/).
+
 [v0.23.0](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.0) (November 5, 2026) is the full release that documents the v0.22.1 to v0.22.7 patches, so everything in the v0.22.6 table below is in it too. These are the memory-related changes not covered there, from the release notes and the PR bodies:
 
 | Change | Before | In v0.23.0 | Source |
