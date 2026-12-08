@@ -28,7 +28,7 @@ The CoALA framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)) sp
 | **Explicit: prompts** | System prompt, instruction files | "Always run tests before opening a PR" | Edits by a developer, or prompt optimization from feedback | Cheap; easy to version and roll back |
 | **Explicit: skills** | Skill files loaded on demand | A `SKILL.md` describing how to file an expense report | Added by people or saved by the agent | Cheap; loaded only when relevant |
 
-CoALA makes two points that still hold. First, procedural memory can't start empty: "procedural memory must be initialized by the designer." Second, writing to it is "significantly riskier than writing to episodic or semantic memory, as it can easily introduce bugs or allow an agent to subvert its designers' intentions."
+CoALA makes two points that still hold (both quotes match the paper's HTML text, checked 8 December 2026). First, procedural memory can't start empty: "procedural memory must be initialized by the designer." Second, writing to it is "significantly riskier than writing to episodic or semantic memory, as it can easily introduce bugs or allow an agent to subvert its designers' intentions."
 
 LangGraph's docs add a practical note: agents rarely change their weights or code, but "it is more common for agents to modify their own prompts."
 

@@ -15,7 +15,7 @@ For the build steps, see [long term memory design for conversational AI](/articl
 
 **Episodic memory in an AI agent is a collection of records of past experiences, such as conversations, task attempts and tool results, each stored with its time, its context and often its outcome. The agent retrieves relevant episodes into its working context to guide what it does next.**
 
-The CoALA framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)) defines it as memory that "stores experience from earlier decision cycles." Its examples include input-output pairs, event logs and game trajectories from earlier episodes. During planning, the agent pulls episodes back into working memory to reason over them. After acting, it can write new experiences back as a form of learning.
+The CoALA framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)) defines it as memory that "stores experience from earlier decision cycles" (paper text checked 8 December 2026). Its examples include input-output pairs, event logs and game trajectories from earlier episodes. During planning, the agent pulls episodes back into working memory to reason over them. After acting, it can write new experiences back as a form of learning.
 
 LangGraph's [memory docs](https://docs.langchain.com/oss/python/langgraph/memory) give the practical angle: for agents, episodic memory "is often used to help an agent remember how to accomplish a task," and it's often implemented as few-shot examples picked from past runs.
 
