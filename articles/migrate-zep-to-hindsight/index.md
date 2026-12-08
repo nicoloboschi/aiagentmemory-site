@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**There is no official tool to migrate Zep to Hindsight (checked 8 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
+**There is no official tool to migrate Zep to Hindsight (checked 8 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. By default, Hindsight re-reads each episode with an LLM and stores the facts it extracts. Its `chunks` mode stores the text as-is with no LLM call (see the FAQ). Either way it does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
 
 ## What is Hindsight?
 
@@ -20,8 +20,8 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 | List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (default 50; the reference gives no maximum) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
 | Chat threads | Episodes added to a thread carry `thread_uuid` (Zep's episode reference, read 6 Dec 2026). | Not applicable. Put the speaker's name in the text. |
 | Expired items | The list can return `expired_at` and `wait_status` on an episode. Zep's episode reference shows both as sample fields and does not say when they are set. | Not described in the retain docs we read. |
-| Bulk load | `zep-ingest` is "the recommended path for backfills and other bulk imports" (its docs, read 8 Dec 2026). Zep's Mem0-migration guide points to the Batch API, directly or through `zep-ingest`. The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call (Zep's batch docs, read 6 Dec 2026). |
-| Graph address | The graph UUID, which is not the user's uuid (v3-to-v4 guide, read 8 Dec 2026). | A `bank_id` you name. Our loader uses one bank per graph. | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
+| Bulk load | `zep-ingest` is "the recommended path for backfills and other bulk imports" (its docs, read 8 Dec 2026). Zep's Mem0-migration guide points to the Batch API, directly or through `zep-ingest`. The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call (Zep's batch docs, read 6 Dec 2026). | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
+| Graph address | The graph UUID, which is not the user's uuid (v3-to-v4 guide, read 8 Dec 2026). | A `bank_id` you name. Our loader uses one bank per graph. |
 | Order | Items in a batch are processed in the order added. Zep's guide says to submit each graph in chronological order. | Not stated in the docs we read. Each item's `timestamp` sets the date its facts carry. |
 | Same item twice | Not covered in the batch docs we read. | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed. A re-run does not duplicate. |
 | Timestamps | `zep-ingest` rejects a `created_at` with no timezone offset before any call. | ISO 8601. The value `"unset"` stores text with no time. |
@@ -122,11 +122,11 @@ Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/
 | Items per batch | Up to 50,000 | Not documented. Large requests are split on the server when they pass `HINDSIGHT_API_RETAIN_BATCH_TOKENS`. |
 | Timestamps | `zep-ingest` rejects a `created_at` with no timezone offset | `timestamp` in ISO 8601. If omitted, the import time is used. |
 | Re-run safety | Not covered in the batch docs we read | Same `document_id` replaces the document |
-| What the server does | Zep extracts entities and temporal facts | Retain chunks the text and an LLM extracts facts. The content "is never stored verbatim" (retain docs, read 8 Dec 2026). |
+| What the server does | Zep extracts entities and temporal facts | Retain chunks the text and, in the default modes, an LLM extracts facts. In those modes the content "is never stored verbatim" (retain docs, read 8 Dec 2026). `chunks` mode stores the chunks as-is with no LLM call. |
 
 ## What does not carry over
 
-- **Zep's graph.** Zep builds entities and temporal facts from your episodes. Hindsight builds its own facts, entities, observations and mental models from the same text, so the graph will not match.
+- **Zep's graph.** Zep builds entities and temporal facts from your episodes. In its default modes Hindsight builds its own facts, entities, observations and mental models from the same text, so the graph will not match. In `chunks` mode it keeps the text instead, with no extracted entities or metadata.
 - **Fact validity dates.** Zep tracks when a fact became true or stopped being true. Hindsight stores times from the text and the `timestamp` you send. Check any fact that changed over time with `recall`.
 - **Zep's search scores.** Hindsight ranks results with its own recall (four strategies in parallel, then a rerank). Scores do not match.
 - **Expired episodes.** Some episodes carry `expired_at`. Decide whether to load them, as Step 1 says.
@@ -134,7 +134,7 @@ Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/
 
 ## What it costs
 
-Retain calls an LLM for each item, so the import costs model calls. Zep prices batch items the same as real-time adds (its batch docs, read 7 December 2026), so both sides bill per item. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 8 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider. Add up the total episode text before you start.
+By default, retain calls an LLM for each item, so the import costs model calls. In `chunks` mode there is no LLM call per item, so the import has no LLM cost per item. Zep prices batch items the same as real-time adds (its batch docs, read 7 December 2026), so both sides bill per item. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 8 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider. Add up the total episode text before you start.
 
 For a large history, Hindsight's retain docs (read 8 December 2026) describe the same cut as the Mem0 route: `HINDSIGHT_API_RETAIN_BATCH_ENABLED=true` with `retain_async=True` and a model from OpenAI, Groq or Gemini cuts fact-extraction cost by 50%, with up to 24 hours of processing. Zep's batch API bills per item too, so compare both bills on one test graph before you pick a route.
 
@@ -182,6 +182,10 @@ Zep uses the ingestion time, the day you import, to date the facts it extracts f
 ### Is Hindsight better than Zep for the memories I move?
 
 On LongMemEval S, the numbers are not like-for-like. Zep reports 71.2 with GPT-4o in its own paper (Table 2), and Hindsight's paper copies that number. Hindsight's paper reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
+
+### Can I keep the Zep episode wording as it is in Hindsight?
+
+Yes, with chunks mode. Set retain_extraction_mode to chunks on the bank, or HINDSIGHT_API_RETAIN_EXTRACTION_MODE=chunks on the server. Hindsight then stores the chunks as-is, with no LLM call and no extracted metadata. For the text plus entities and dates, use verbatim, which keeps the chunk text and still calls the LLM for the metadata. Hindsight's retain docs (read 8 December 2026) list five modes: concise (the default), verbose, custom, verbatim and chunks. Test recall on one graph in each mode before you pick one.
 
 ### Can a big Zep import run in the background?
 
