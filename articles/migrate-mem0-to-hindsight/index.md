@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**As of 8 December 2026, there is no official migration tool from Mem0 to Hindsight.** Hindsight's full documentation (read 8 December 2026) does not mention Mem0, and Mem0's documentation index does not mention Hindsight. You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. Each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. This page shows the steps, the field mapping, and what does not carry over.
+**As of 8 December 2026, there is no official migration tool from Mem0 to Hindsight.** Hindsight's full documentation (read 8 December 2026) does not mention Mem0, and Mem0's documentation index does not mention Hindsight. You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. By default each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. If you need the exact wording, set the bank to `chunks` mode first: it stores the text as-is with no LLM call (see the FAQ below). This page shows the steps, the field mapping, and what does not carry over.
 
 ## What is Hindsight?
 
@@ -21,7 +21,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 | Expired memories | Hidden by default. `show_expired=True` includes them. | No expiry field on a retain item. Keep the date in `metadata`. |
 | Structured export | Memory Export builds data from a Pydantic schema. That is a generated view, not a copy of each memory. | Not offered. |
 | Write memories in | Not covered on this page. | `retain_batch(bank_id, items=[...])`, which Hindsight's docs call "the recommended approach". |
-| Store text as written | `add(messages, infer=False)` stores each message verbatim, with no LLM step (Direct Import doc, read 8 Dec 2026). | No switch for this in the retain docs we read. "The content itself is never stored verbatim" (read 8 Dec 2026). |
+| Store text as written | `add(messages, infer=False)` stores each message verbatim, with no LLM step (Direct Import doc, read 8 Dec 2026). | Default mode never stores the text as-is: "The content itself is never stored verbatim" (API reference, read 8 Dec 2026). A bank setting, `retain_extraction_mode`, changes that: `verbatim` keeps the chunk text plus LLM-extracted entities and dates; `chunks` stores chunks as-is with no LLM call and no extracted metadata (retain modes page, read 8 Dec 2026). |
 | Same item twice | Direct Import (`infer=False`) drops exact repeats in the same scope, by hash of the text. It does not catch two phrasings of one fact (Mem0 Direct Import doc, read 8 Dec 2026). | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed (retain docs, read 8 Dec 2026). A re-run does not duplicate. |
 | Open-source `mem0ai` library | `get_all` takes `filters`, `top_k` (default 20) and `show_expired`. It has no `page` argument. | Not applicable. |
 
@@ -111,7 +111,7 @@ Hindsight has no import tool. Cognee's docs describe one for Mem0. You hand a Me
 
 ## What does not carry over
 
-- **The stored text.** Retain extracts facts, dates and entities with an LLM. Your memory "Alex prefers vegetarian restaurants" may become a different fact, a linked entity, or part of an observation. Check a sample. Hindsight's retain docs (read 8 December 2026) say the content "is never stored verbatim". Mem0's Direct Import (`infer=False`) stores each message as written, so if you need the exact wording later, keep the original text in your own store.
+- **The stored text.** By default, retain extracts facts, dates and entities with an LLM. Your memory "Alex prefers vegetarian restaurants" may become a different fact, a linked entity, or part of an observation. Check a sample. Hindsight's API reference (read 8 December 2026) says the content "is never stored verbatim" in default mode. Chunks mode keeps the text but gives up the extracted facts, so pick the mode for the job. Mem0's Direct Import (`infer=False`) stores each message as written, so if you need the exact wording later, keep the original text in your own store too.
 - **Mem0's search scores and ranking.** Hindsight ranks results with its own recall, which runs four strategies in parallel and reranks them. The scores do not match.
 - **Mem0's filters.** Mem0 filters by `user_id`, `agent_id`, `run_id` and metadata. In this layout, the bank is the scope. Filter on metadata in recall, or rebuild the filter.
 - **Expiry dates.** Mem0 returns `expiration_date` on each memory and hides expired ones unless you pass `show_expired=True` (the code above does). The retain item fields in Hindsight's docs have no expiry field, so keep the date in metadata or in your own code.
@@ -120,7 +120,7 @@ Hindsight has no import tool. Cognee's docs describe one for Mem0. You hand a Me
 
 ## What it costs
 
-Retain calls an LLM for every item, so the import is paid work. On Hindsight Cloud, retain is priced at $10.00 per million tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 8 December 2026; vectorize.io/pricing now redirects there). Self-hosted Hindsight is free under MIT, and you pay your LLM provider for the calls. Estimate the cost from your total memory text before you start. The pricing page does not say how retain tokens are counted, so run one test user first and read the usage in the Hindsight dashboard.
+Retain calls an LLM for every item in default mode, so the import is paid work. Chunks mode makes no LLM call, according to the retain modes page, but we did not measure what a chunks import costs. On Hindsight Cloud, retain is priced at $10.00 per million tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 8 December 2026; vectorize.io/pricing now redirects there). Self-hosted Hindsight is free under MIT, and you pay your LLM provider for the calls. Estimate the cost from your total memory text before you start. The pricing page does not say how retain tokens are counted, so run one test user first and read the usage in the Hindsight dashboard.
 
 For a large import, Hindsight's retain docs (read 8 December 2026, "Cut Costs 50% with Provider Batch APIs") describe a cheaper path. Set `HINDSIGHT_API_RETAIN_BATCH_ENABLED=true`, send the import with `retain_async=True`, and use OpenAI, Groq or Gemini for the model. The docs say the provider Batch API then cuts fact-extraction cost by 50%, in exchange for a processing window of up to 24 hours. The discount needs async requests and one of those three providers. Hindsight's docs state this; we did not measure the saving on a real import.
 
@@ -155,7 +155,11 @@ No. Neither Mem0 nor Hindsight has an official import tool or migration guide be
 
 ### Are my Mem0 memories copied into Hindsight as they are?
 
-No. Hindsight's retain step splits each item into chunks, has an LLM extract facts, and stores those facts. Your old memories are read again, so the import costs LLM calls and the stored facts can differ from the original text.
+Not by default. Hindsight's retain step splits each item into chunks, has an LLM extract facts, and stores those facts. Your old memories are read again, so the import costs LLM calls and the stored facts can differ from the original text. A bank set to chunks extraction mode is the exception: it stores the text as-is with no LLM call, but keeps no extracted facts (retain modes page, read 8 December 2026).
+
+### Can I keep my Mem0 memories word for word in Hindsight?
+
+Yes, with a bank setting. Set retain_extraction_mode to chunks for the bank, or set HINDSIGHT_API_RETAIN_EXTRACTION_MODE=chunks on the server, and Hindsight stores each chunk as written with no LLM call. Chunks mode stores no extracted facts, entities or dates. The verbatim mode keeps the original chunk text too, but adds LLM-extracted entities and dates. The retain docs describe both modes; we have not run a Mem0 import in either, so test one user first.
 
 ### Does a Mem0 export include expired memories?
 
