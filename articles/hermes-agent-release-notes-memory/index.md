@@ -11,7 +11,7 @@ This page tracks the stable Hermes Agent releases that touch memory, from v0.22.
 
 | Version | Published (UTC) | Memory change | Where it is |
 |---|---|---|---|
-| v1.0.0 | 8 Dec 2026 | ByteRover and RetainDB moved out of core into Hermes Labs plugins. Install with `hermes plugins install byterover` or `retaindb`. Existing users are switched over with a one-time notice. Providers now get the model, the previous message and whether a session was resumed. With `compression.idle_compact_after_seconds` set, idle chats are compacted in the background. | Release notes; plugin-catalog entries at the v1.0.0 tag |
+| v1.0.0 | 8 Dec 2026 | ByteRover and RetainDB moved out of core into Hermes Labs plugins. Install with `hermes plugins install byterover` or `retaindb`. Existing users are switched over with a one-time notice. Providers now get the model, the previous message and whether a session was resumed. Idle compaction arrives with `compression.idle_compact_after_seconds`; the notes say idle chats are compacted in the background, and the example config says the compaction runs when a session resumes after that many idle seconds, before the first reply. | Release notes; plugin-catalog entries at the v1.0.0 tag |
 | v0.23.6 | 2 Dec 2026 | "The ByteRover and RetainDB memory providers are removed." This was the only memory line in its notes. The v1.0.0 entry above brings both back as Labs plugins. | Release notes |
 | v0.23.2 | 16 Nov 2026 | UI fix only: a reply that streamed beside a memory tool call no longer leaves the Stop button on. | Release notes |
 | v0.23.0 | 5 Nov 2026 | Kanban worker turns are no longer saved as your memories. (The notes' other "memory" lines are about RAM, not agent memory.) | Release notes |
@@ -35,7 +35,7 @@ Each run reads the newest stable release from the GitHub releases API (`api.gith
 
 ### What changed in Hermes Agent memory in v1.0.0?
 
-Hermes Agent v1.0.0 (8 December 2026) moved the ByteRover and RetainDB memory providers out of core into Hermes Labs plugins, installed with hermes plugins install byterover or retaindb. Existing users are switched over with a one-time notice. Nous builds these plugins but does not support them. The same release lets idle chats be compacted in the background when compression.idle_compact_after_seconds is set.
+Hermes Agent v1.0.0 (8 December 2026) moved the ByteRover and RetainDB memory providers out of core into Hermes Labs plugins, installed with hermes plugins install byterover or retaindb. Existing users are switched over with a one-time notice. Nous builds these plugins but does not support them. The same release adds idle compaction, set with compression.idle_compact_after_seconds (0 is off).
 
 ### Did Hermes Agent remove its memory providers?
 

@@ -1,8 +1,8 @@
 # Hermes Agent config.yaml Reference: Main Sections and Keys (2026)
 
-> The main sections and keys of Hermes Agent's config.yaml, with the example value and a one-line meaning for each. Covers model, memory, compression, terminal, agent and delegation. Checked against the Hermes docs and its example config on 2026-11-26.
+> The main sections and keys of Hermes Agent's config.yaml, with the example value and a one-line meaning for each. Covers model, memory, compression, terminal, agent and delegation. Checked against the Hermes docs and its example config on 2026-11-26, and against the example config at the v1.0.0 tag on 2026-12-08.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-config-reference/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-config-reference/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 Hermes Agent keeps its settings in `~/.hermes/config.yaml`. Secrets (API keys, bot tokens) go in `~/.hermes/.env`. The config file wins for every non-secret setting when both are set.
@@ -115,6 +115,7 @@ These are second-level keys from the same example file, read on 2026-11-26. Valu
 | `compression.target_ratio` | `0.20` | Share of the threshold kept as the most recent messages |
 | `compression.max_attempts` | `3` | Compression retries before a turn fails with "max compression attempts reached" |
 | `compression.idle_compact_after_seconds` | `0` | When above 0, compacts old history after a session resumes following this many idle seconds. `0` is off |
+| `prompt_caching.cache_ttl` | `"auto"` (commented) | How long the provider keeps the cached prompt: `"5m"` or `"1h"` for every session, or `"off"`. Under `auto`, a chat a person types into gets `1h` and subagents, cron and one-shot runs get `5m`. Added in v1.0.0 (8 December 2026) |
 | `streaming.edit_interval` | `0.3` (commented) | Seconds between message edits while a reply streams to a chat platform |
 | `skills.creation_nudge_interval` | `15` | Reminds the model to save a skill every N tool-calling steps. `0` turns it off |
 | `agent.gateway_timeout` | `1800` (commented) | Inactivity limit for gateway runs, in seconds. `0` means no limit |
