@@ -34,7 +34,7 @@ Sources: [MemOS on GitHub](https://github.com/MemTensor/MemOS) and [Hindsight on
 
 Read these with care:
 
-- **MemTensor's harness favours MemOS on two tests.** MemOS leads LoCoMo and LongMemEval in the OmniMemEval run. Hindsight beats MemOS on BEAM 100K (70.22 against 66.87) and BEAM 10M (59.75 against 56.75) in that same run. MemTensor makes MemOS, so treat the run as one third party's view, not a neutral one.
+- **MemTensor's harness favours MemOS on two tests.** MemOS scores 88.83 on LoCoMo and 89.20 on LongMemEval S in the OmniMemEval run (snapshot re-read 8 December 2026), but four contributor-run rows score higher on one of those two. Hindsight beats MemOS on BEAM 100K (70.22 against 66.87) and BEAM 10M (59.75 against 56.75) in that same run. MemTensor makes MemOS, so treat the run as one third party's view, not a neutral one.
 - **The two sets of Hindsight numbers are not one run.** The 92 LoCoMo and 94.6 LongMemEval are Vectorize's own. The 81.99 and 72.20 are from OmniMemEval's harness. Do not put them in one column as if they were one test.
 - **Every Hindsight number is vendor-run.** Its README says Virginia Tech and The Washington Post collaborators reproduced its results. That is a reproduction by collaborators, not an independent audit.
 

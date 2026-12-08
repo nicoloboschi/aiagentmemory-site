@@ -2,7 +2,7 @@
 
 > Memory library statistics for 9 agent memory projects: Mem0, Hindsight, Graphiti, Cognee, Supermemory, Letta, Honcho, Zep and LangMem. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 On 2026-12-07, Mem0 had the most GitHub stars of the 9 agent memory projects we checked (70,176). Hindsight was second (65,372). Mem0's `mem0ai` package had the most PyPI downloads, 2,173,253 last month. On npm, Supermemory's package led at 970,825, ahead of `mem0ai` at 958,934. These memory library statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 22:26 UTC. We did not run any of these projects ourselves.
@@ -29,11 +29,20 @@ The table is one pull, collected 2026-12-07 at 22:26 UTC. It replaces the 10:28 
 
 The packages counted are: `mem0ai` (PyPI and npm), `graphiti-core` (PyPI), `cognee` (PyPI), `letta-client` (PyPI) and `@letta-ai/letta-client` (npm), `honcho-ai` (PyPI) and `@honcho-ai/sdk` (npm), `zep-cloud` (PyPI) and `@getzep/zep-cloud` (npm), `supermemory` (PyPI and npm), `hindsight-client` (PyPI) and `@vectorize-io/hindsight-client` (npm), and `langmem` (PyPI). "-" means our list has no npm package for that project, so there is no npm count.
 
+**Table 2. The four projects compared most, side by side, collected 2026-12-07.** Same pull and packages as Table 1.
+
+| Project | GitHub stars | PyPI, last month | npm, last month | License |
+|---|---|---|---|---|
+| Mem0 (`mem0ai`, library) | 70,176 | 2,173,253 | 958,934 | Apache-2.0 |
+| Hindsight (`hindsight-client`, client) | 65,372 | 1,046,754 | 285,235 | MIT |
+| Supermemory (`supermemory`, SDK) | 32,127 | 199,733 | 970,825 | MIT |
+| Zep (`zep-cloud`, SDK; repo `getzep/zep`) | 5,042 | 376,181 | 715,408 | Apache-2.0 |
+
 ## What the numbers show
 
 - **Mem0 leads on stars and on PyPI downloads.** It has the most stars (70,176) and the most PyPI downloads (2,173,253) of the 9 projects. On npm, Supermemory's package is first, with Mem0's close behind.
 - **Hindsight is second on stars and on PyPI downloads.** Its repository was created on 2025-10-30, so 65,372 stars came in about 13 months. Its PyPI client had 1,046,754 downloads last month, about 48 percent of Mem0's count.
-- **Supermemory's and Zep's npm counts are high.** Supermemory's `supermemory` npm package had 970,825 downloads, the most on npm. Zep's `@getzep/zep-cloud` had 715,408, third, while its repository has 5,042 stars (GitHub API read 8 December 2026; the table keeps the 7 December figure of 5,041) and was last pushed on 4 December. Supermemory's server source is not in its public repository; you can self-host it with a free, closed-source local binary or Docker image.
+- **Supermemory's and Zep's npm counts are high.** Supermemory's `supermemory` npm package had 970,825 downloads, the most on npm. Zep's `@getzep/zep-cloud` had 715,408, third, while its repository `getzep/zep` has 5,042 stars and was last pushed on 4 December. Supermemory's server source is not in its public repository; you can self-host it with a free, closed-source local binary or Docker image.
 - **Stars grew fastest for Hindsight.** Between our 4 December and 7 December pulls, Hindsight went from 64,677 to 65,372 stars (+695, about 184 a day). Mem0 went from 70,030 to 70,176 (+146, about 39 a day). Those are the only two projects in our 4 December pull, so this is a snapshot, not a trend.
 - **Letta's last push was 2026-10-18.** It is still listed as active on this table, but it has not pushed for about seven weeks as of this collection.
 - **Download counts are not like for like.** Mem0's `mem0ai` and Cognee's `cognee` are full libraries. Hindsight, Letta, Honcho and Zep count client or SDK packages. Compare the trend within a row more than the numbers across rows.
@@ -80,6 +89,14 @@ On 2026-12-07, Mem0's `mem0ai` package had the most downloads on PyPI (2,173,253
 ### Are these download counts like for like?
 
 Not fully. Each row counts the main developer package the project publishes. Mem0's `mem0ai` and Cognee's `cognee` are full libraries, while Hindsight, Letta, Honcho and Zep count client or SDK packages. Read the PyPI and npm columns as a rough sign of use, not a ranking of server or library quality.
+
+### Is Hindsight downloaded more than Mem0?
+
+No. On 2026-12-07, Hindsight's `hindsight-client` had 1,046,754 PyPI downloads last month, about 48% of Mem0's `mem0ai` (2,173,253). On npm, `@vectorize-io/hindsight-client` had 285,235 against 958,934 for `mem0ai`. Part of the gap is what each package is: Hindsight's client talks to a Hindsight server, while `mem0ai` is the library itself.
+
+### How many downloads does Zep have?
+
+On 2026-12-07, Zep's `zep-cloud` Python package had 376,181 PyPI downloads last month, and `@getzep/zep-cloud` had 715,408 on npm. Both are SDKs for the hosted Zep Cloud service. Graphiti, Zep's open-source library, is counted separately: `graphiti-core` had 934,041 on PyPI.
 
 ### Which memory library is gaining GitHub stars fastest?
 

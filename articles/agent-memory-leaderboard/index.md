@@ -24,7 +24,7 @@ For how popular each benchmark's repository is (stars, last push, license), see 
 | Leaderboard | Run by | How the numbers are made | What it covers |
 |---|---|---|---|
 | [agentmemorybenchmark.ai](https://agentmemorybenchmark.ai/) (AMB) | Vectorize, maker of Hindsight | Own runs with its open harness ([repo](https://github.com/vectorize-io/agent-memory-benchmark)), plus an "external results" section copied from papers and vendor blogs, each with a note on its settings | BEAM, LoCoMo, LongMemEval, PersonaMem, LifeBench, PrecisionMemBench, a coding-agent test |
-| [OmniMemEval results](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md) | MemTensor, maker of MemOS | Own runs of 14 backends with one setup: GPT-4.1-mini answers, GPT-4o-mini judge; plus published reference scores | LoCoMo, LongMemEval, BEAM 100K and 10M, PersonaMem v2, HaluMem |
+| [OmniMemEval results](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md) | MemTensor, maker of MemOS | Runs of 19 backends with one setup: GPT-4.1-mini answers, GPT-4o-mini judge; five rows run by contributors; plus published reference scores | LoCoMo, LongMemEval, BEAM 100K and 10M, PersonaMem v2, HaluMem |
 | [Mem0 research](https://mem0.ai/research) and [compare pages](https://mem0.ai/compare/mem0-vs-hindsight) | Mem0 | Mem0's own runs on its managed Platform, plus competitor numbers on the compare pages | LoCoMo, LongMemEval, BEAM, tokens per retrieval |
 | [Zep research](https://www.getzep.com/research/) | Zep | Zep's own runs, GPT-5.4 as reader and judge | LoCoMo, LongMemEval |
 | [Honcho evals](https://honcho.dev/evals/) | Plastic Labs, maker of Honcho | Honcho's own runs, with Claude Haiku 4.5 and Gemini 2.5 Flash-Lite as its models | LongMemEval S, LoCoMo, BEAM |
@@ -35,7 +35,7 @@ For how popular each benchmark's repository is (stars, last push, license), see 
 Some facts about these leaderboards that change how you read them:
 
 - **AMB is not independent.** Vectorize built it, and its launch post says the team built it "because we wanted to be honest about how Hindsight performs." Its harness supports other providers, including Mem0, Mastra and Cognee, but the results it publishes from its own runs cover Hindsight, a plain hybrid-search baseline and Cognee on parts of LoCoMo and PersonaMem. Competitor scores on AMB come from the external section.
-- **OmniMemEval is not independent either.** It's run by the maker of MemOS, and MemOS leads its LoCoMo and LongMemEval tables. Its results page says competitor adapters "are not a claim that every adapter has reached a globally optimal product-specific configuration."
+- **OmniMemEval is not independent either.** It's run by the maker of MemOS, and MemOS is near the top of its LoCoMo and LongMemEval tables (contributor rows beat it on some). Its results page says competitor adapters "are not a claim that every adapter has reached a globally optimal product-specific configuration."
 - **MemoryBench** ([repo](https://github.com/supermemoryai/memorybench)), from Supermemory, is a harness for running Supermemory, Mem0 and Zep on LoCoMo, LongMemEval and ConvoMem yourself. It doesn't publish a leaderboard.
 - **The LongMemEval repo** has no leaderboard. Its latest news (May 2026) is LongMemEval-V2 for agentic contexts.
 
@@ -123,7 +123,9 @@ OmniMemEval is the largest published run where every system used the same answer
 | Viking | 69.33 | 61.07 | **70.76** | 58.14 | 5,964 |
 | Zep / Graphiti | 63.83 | 79.80 | 68.70 | 56.11 | 1,862 |
 
-Source: [OmniMemEval results snapshot](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md), re-read 7 December 2026: all nine rows match the snapshot, and the context-token column matches the snapshot's LoCoMo results page (checked again 7 December). Selected rows: bold marks the best of these nine, not of the whole snapshot. The full snapshot has higher BEAM 10M scores for some backends, such as Maasv (65.09) and LCM-X (63.32), and the page lists 14 backends plus PersonaMem v2 and HaluMem.
+Source: [OmniMemEval results snapshot](https://github.com/MemTensor/OmniMemEval/blob/main/docs/user_memory/results.md), re-read 8 December 2026: all nine score rows match the snapshot. Its summary page has no context-token column, so those figures keep the 7 December check against the LoCoMo results page. Selected rows: bold marks the best of these nine, not of the whole snapshot.
+
+The full snapshot (19 backends) has higher BEAM 10M scores for Maasv (65.09) and LCM-X (63.32), both contributor-run. It also reports PersonaMem v2 and HaluMem. Hindsight scores 37.98 on PersonaMem v2, fourth of the 15 backends with a score there (behind MemOS 40.58, Maasv 39.86 and Supermemory 39.64), and 83.99 on HaluMem, third of 15 (behind EverOS 88.66 and Letta 85.43).
 
 What this table shows:
 
@@ -261,7 +263,7 @@ Each run picks its own answer model, judge model, prompts, dataset version and r
 
 ### What is OmniMemEval and how is it set up?
 
-OmniMemEval is an open harness from MemTensor, the company behind MemOS. Its results snapshot, read on 6 December 2026, runs 14 memory backends with one setup: GPT-4.1-mini answers and a GPT-4o-mini judge. It scores LoCoMo, LongMemEval S, BEAM at 100K and 10M, PersonaMem v2 and HaluMem. MemOS leads its LoCoMo and LongMemEval tables, so the harness is not independent of MemOS.
+OmniMemEval is an open harness from MemTensor, the company behind MemOS. Its results snapshot, read on 8 December 2026, runs 19 memory backends with one setup: answers from gpt-4.1-mini-2025-04-14 and a gpt-4o-mini-2024-07-18 judge. It scores LoCoMo, LongMemEval S, BEAM at 100K and 10M, PersonaMem v2 and HaluMem, and it reports answer-stage context tokens. MemOS is near the top of its tables, but five rows are contributor-run (Maasv, LCM-X, cachly, ThreadAtlas, CPersona), and four of them beat MemOS on LoCoMo or LongMemEval, so the harness is not independent of MemOS.
 
 ### Are HippoRAG and A-MEM on any agent memory leaderboard?
 
