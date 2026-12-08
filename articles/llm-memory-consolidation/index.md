@@ -103,7 +103,7 @@ Each row is the system's own description, read 5 to 7 December 2026. The last tw
 
 ## Numbers re-read on 5 to 8 December 2026
 
-Rows for Letta, Claude Dreams, Mem0 v3, LangMem and REM were re-opened on 7 December 2026; Mem0 v3 and Hindsight's observations docs were re-opened on 8 December 2026 and match; the rest were read on 5 and 6 December.
+Rows for Letta, Claude Dreams, Mem0 v3, LangMem and REM were re-opened on 7 December 2026; Mem0 v3, Hindsight's observations docs, the REM abstract, the Claude Dreams docs and the Letta sleep-time abstract were re-opened on 8 December 2026 and match; the rest were read on 5 and 6 December.
 
 | Claim | Value | Where it was read |
 |---|---|---|
