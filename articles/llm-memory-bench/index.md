@@ -202,6 +202,8 @@ Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12
 
 Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 7 December 2026. Mem0 says its token figures are "mean tokens per retrieval call." Both sets of scores are vendor-run, with different settings.
 
+Other vendors' LongMemEval S answer scores, as copied in Hindsight's arXiv paper (Table 3, read 8 December 2026; they come from Supermemory's report, with a GPT-4o judge): Zep 71.2 and Supermemory 81.6 with GPT-4o, and Supermemory 85.2 with Gemini-3. Supermemory's README also gives 95% Recall@15 on LongMemEval. That is a retrieval score, so it can't be set beside an answer score.
+
 The two systems are close on LongMemEval and LoCoMo. The gap shows on BEAM, where the lead over Mem0 is 9.8 points at 1M and 15.5 at 10M. Cognee's README also reports a BEAM 10M score (0.67, on a 0 to 1 scale, marked exploratory), so Hindsight is not the top BEAM score at every size.
 
 Three points for your own tests:

@@ -40,11 +40,11 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | xAI | `grok-4.3` | 1M | not stated | [xAI models](https://docs.grok.com/docs/models) |
 | xAI | `grok-4.7` | 500K | not stated | [xAI models](https://docs.grok.com/docs/models) |
 
-*OpenAI and Google rows: checked 6 December 2026 (GPT-6 Luna re-read 7 December, 1,050,000 and 128,000, unchanged). Anthropic, DeepSeek and xAI rows: checked 7 December 2026; the Anthropic models page re-read that day lists 1M and 128K for all four 5.x models. Model lineups change every few months; confirm on the provider page before you depend on a number.*
+*OpenAI rows: checked 6 December 2026 and re-read 8 December (window, max output and prices unchanged). Google rows: window checked 6 December; Gemini 3.1 Pro's long-prompt price and the 3.8 Flash prices re-read 8 December. Anthropic, DeepSeek and xAI rows: checked 7 December 2026 and the Anthropic models page and DeepSeek and xAI prices re-read 8 December; all match. Model lineups change every few months; confirm on the provider page before you depend on a number.*
 
 A few things stand out:
 
-- **1M is the new default.** Anthropic's models page (read 7 December 2026) lists a 1M-token window for all four 5.x models. Anthropic's context-window page says the window is 1M or 200K depending on the model, so older models stay at 200K.
+- **1M is the new default.** Anthropic's models page (read 8 December 2026) lists a 1M-token window for all four 5.x models. Its context-window page (read 8 December 2026) lists the 1M models as Fable 5.x, Mythos 5.x, Opus 5.5 down to 4.6, Sonnet 5.5, 5 and 4.6, and Haiku 5.5. Haiku 5.5 is the only one with a higher price for long prompts (over 100,000 tokens).
 - **OpenAI's window includes output.** GPT-6.2 Sol's 1.05M window allows up to 922,000 input tokens, leaving room for its 128,000-token output.
 - **DeepSeek allows the longest output** in this list, at up to 384K tokens.
 - **xAI's newest model has a smaller window.** grok-4.7 lists 500K, half of the older grok-4.3.
@@ -76,8 +76,8 @@ Some providers charge a higher rate once a prompt passes a size threshold. This 
 
 | Provider and model | Standard price (input / output per 1M tokens) | Long-context rule |
 |---|---|---|
-| OpenAI GPT-6.2 Sol | $2 / $10 | Over 272K input tokens: 2x input and cache rates, 1.5x output, for the whole request |
-| OpenAI GPT-6.2 Astra | $8 / $40 | Same 272K rule (both checked 6 Dec) |
+| OpenAI GPT-6.2 Sol | $2 / $10 | Over 272K input tokens: 2x input and cache rates, 1.5x output (checked 8 Dec on the model page) |
+| OpenAI GPT-6.2 Astra | $8 / $40 | Same 272K rule (model page checked 8 Dec) |
 | Google Gemini 3.1 Pro (preview; Google model page re-read 4 December 2026) | $2 / $12 | Over 200K tokens: $4 / $18 |
 | Google Gemini 3.8 Flash | $0.75 / $3.75 through Dec 31, 2026; $1.50 / $7.50 from Jan 1, 2027 | No separate long-context tier listed |
 | Anthropic Claude Opus 5.5 | $4 / $20 | Standard pricing across the 1M window |

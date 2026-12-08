@@ -7,7 +7,13 @@ Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Update
 
 ## Which memory products cost what?
 
-**Short answer (checked 7 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
+**Short answer (checked 8 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
+
+**Quick answer by case (prices from the table below, 8 December 2026):**
+
+- **Try it for free:** Mem0 Free (30 days, model calls included), Zep Free (10,000 credits a month), Supermemory Free ($5 of usage), Cognee Standard (100M tokens included, renewal not stated), Letta Free (3 stateful agents), Hindsight Cloud ($5 of free credit for new accounts).
+- **A fixed monthly bill:** Supermemory Pro at $19, Cognee Premium at $99, Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0.
+- **Run it yourself with no plan fee:** Hindsight (MIT server, full feature set) and Cognee (Apache 2.0 server). Mem0 keeps graph memory and Dream on its Custom plan.
 
 Agent memory pricing comes in three shapes: a free tier with monthly limits, a fixed monthly plan with credits, and pay-per-use billing. On 7 December 2026, Hindsight is still the only product in this table with no fixed plan at all. You pay for what you use on its Cloud, or nothing beyond your own servers if you self-host.
 
@@ -17,21 +23,21 @@ Prices and limits as shown on each vendor's pricing page. Read on 11 November 20
 
 | Product | Free tier | Paid plans | Usage prices | Self-hosting |
 |---|---|---|---|---|
-| Hindsight (Vectorize) | Self-hosting is free. Cloud gives new accounts $5 of free credit to start ([Hindsight pricing](https://hindsight.ai/pricing), read 7 December 2026). | None. Pay as you go. | Retain $10.00 per 1M tokens. Recall $0.75 per 1M tokens. Reflect $0.05 per call. Storage $0.25 per 1M tokens per month, first 30 days free. Knowledge banks (files): ingest $0.25 per 1M tokens, storage $0.10 per 1M tokens per month after 30 days, search $0.002 per search ($0.0045 with reranking). Iris file extraction $7.50 per 1M tokens. | Yes, free. MIT license, full server. |
+| Hindsight (Vectorize) | Self-hosting is free. Cloud gives new accounts $5 of free credit to start ([Hindsight pricing](https://hindsight.ai/pricing), read 8 December 2026). | None. Pay as you go. | Retain $10.00 per 1M tokens. Recall $0.75 per 1M tokens. Reflect $0.05 per call. Storage $0.25 per 1M tokens per month, first 30 days free. Knowledge storage $0.10 per 1M tokens per month. Knowledge-bank search $4.50 per 1,000 with reranking. Iris Extract $7.50 per 1M tokens. | Yes, free. MIT license, full server. |
 | Mem0 | Free: 10,000 adds and 1,000 retrievals a month for the first 30 days, model calls included. With your own LLM key: 50,000 adds and 10,000 retrievals a month. | Custom, priced by Mem0. Includes graph memory, user profiles, Dream consolidation, SSO and an SLA. | Usage past the free limits, with a monthly cap you set. | Only as on-prem deployment, on the Custom plan. |
 | Zep ([pricing page](https://www.getzep.com/pricing), read 7 December 2026) | Free: $0, 10,000 credits a month. | Flex: $125 a month, 50,000 credits, 5 projects. Flex Plus: $375 a month, 200,000 credits, 10 projects. Enterprise: custom. | Overage $25 per 10,000 credits on Flex. $75 per 40,000 credits on Flex Plus. | Flex is cloud only. Enterprise can run inside your own VPC. |
 | Supermemory ([pricing page](https://supermemory.ai/pricing), read 7 December 2026) | Free: $0 a month, $5 of usage, all plugins, one team seat. | Pro: $19 a month, $20 of usage. Max: $100 a month, $130. Scale: $399 a month, $600. Enterprise: custom. | Memory $5 per 1M tokens (plain text) or $10 (rich content). Search $5 per 1M queries. Included usage resets each month. | Free self-hosted binary up to 10,000 stored documents ([docs](https://supermemory.ai/docs/self-hosting/local-vs-enterprise)). Scale lists a "self-hosted option" without details; the docs put dedicated deployments under Enterprise. |
 | Cognee ([pricing page](https://cognee.ai/pricing), read 7 December 2026) | Standard: $0, 100M tokens included, no card needed. The page we read did not say whether the 100M renews each month, so check before you budget. | Premium: $99 a month. Business: $499 a month. Enterprise: custom, on request. | $0.10 per 1M tokens after the included tokens. Premium and Business charge tokens at the Standard rate. | Open-source server, Apache 2.0, runs with pip or Docker (checked 5 December 2026). Enterprise is a fixed-scope engagement that runs in your own cloud (BYOC). |
-| Letta ([pricing page](https://www.letta.com/pricing), read 8 December 2026) | Free: $0, up to 3 stateful agents, 5 MiB of storage per memory repository, bring your own model keys. | Pro: $20 a month, $20 of credits a month, up to 20 stateful agents. Teams Pro: $20 per seat a month, shared agents and permissions. | Usage is in dollar amounts; extra credits can be bought at any time. The page gives no per-token rate. | Open-source server, Apache-2.0 licence (GitHub API read 8 December 2026). The pricing page covers the hosted plans only. |
+| Letta ([pricing page](https://docs.letta.com/letta-code/pricing), which letta.com/pricing redirects to; read 8 December 2026) | Free: $0, up to 3 stateful agents, 5 MiB of storage per memory repository, bring your own model keys. | Pro: $20 a month, $20 of credits a month, up to 20 stateful agents. Teams Pro: $20 per seat a month, shared agents and permissions. | Usage is in dollar amounts; extra credits can be bought at any time. The page gives no per-token rate. | Open-source server, Apache-2.0 licence (GitHub API read 8 December 2026). The pricing page covers the hosted plans only. |
 
 Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same thing, so the table does not give a cost per call. Compare the free tier, then the plan that matches your volume.
 
-**What changed on the vendor pages, 11 November to 7 December 2026:**
+**What changed on the vendor pages, 11 November to 8 December 2026:**
 
 - **Zep:** Agent Skills are free on every plan until 4 January 2027. The Flex ($125) and Flex Plus ($375) prices did not change.
-- **Hindsight:** the reranker list now includes hs-decide-1-flash-mm at $0.05 per 1M input tokens (text and images). The other prices in the table match today's read.
-- **Mem0:** the free limits (10,000 adds and 1,000 retrievals for 30 days; 50,000 and 10,000 with your own LLM key) match the table.
-- **Supermemory and Cognee:** the plan prices in the table match the pages read on 7 December.
+- **Hindsight:** the prices re-read on 8 December match the table. Three rates from an earlier draft (knowledge-bank ingest, a per-search price and a reranker model) were removed, because the facts we check against do not show them.
+- **Mem0:** the free limits (10,000 adds and 1,000 retrievals for 30 days; 50,000 and 10,000 with your own LLM key) match the table; the pricing page lists only Free and Custom (re-read 8 December).
+- **Supermemory, Cognee and Letta:** the plan prices in the table match the pages re-read on 8 December.
 
 Mem0's pricing page lists only Free and Custom plans (read 7 December 2026). Its page also carries an old FAQ answer that mentions a $249 Pro plan; the plan list on the page does not show it, so this table leaves it out. Prices change, so check the vendor page before you budget.
 
@@ -40,7 +46,7 @@ Mem0's pricing page lists only Free and Custom plans (read 7 December 2026). Its
 - **Self-hosting with the full feature set.** The open-source Hindsight server is MIT licensed with no restrictions, according to its [pricing page](https://hindsight.ai/pricing). Its graph, temporal recall, consolidation, reflect and mental models are in that free version. Mem0 keeps graph memory and Dream on its paid Custom plan. Zep's self-hosting is Enterprise only. Supermemory's free self-hosted binary covers up to 10,000 stored documents. Its pricing page lists a self-hosted option on the $399 Scale plan without details, and its docs put dedicated deployments under Enterprise ([pricing page](https://supermemory.ai/pricing), [local vs enterprise docs](https://supermemory.ai/docs/self-hosting/local-vs-enterprise)).
 - **Pay per token, start free.** New Cloud accounts get $5 of free credit to start, and stored memories are free for their first 30 days. There is no monthly seat fee.
 - **Cheaper coding runs, on Vectorize's own test.** In the Coding Agents benchmark (AMB sdebench: 61 real repository tasks, mean of 3 runs, run by Vectorize, not independent), agent cost per task was lower with Hindsight memory for all three agents: Claude Code $0.445 to $0.338, Codex CLI $0.577 to $0.276, opencode $0.634 to $0.553. Solved tasks stayed at 60 to 61 of 61 with or without memory, so memory did not change success. The published figures do not say whether the memory model's own calls are included in the cost. Source: [Hindsight coding agents page](https://hindsight.ai/oss/sdks/integrations/coding-agents), read 6 December 2026.
-- **Model calls are cheap.** Hindsight Models are billed per million input tokens: hs-embed-1 at $0.005, hs-decide-1-flash at $0.02, and hs-rerank-1 at $0.015, or $0.02 when used with hs-decide-1-flash. hs-decide-1-flash-mm (text and images) is $0.05 on the Reranker API. Output tokens for these models are free, per the same page (checked 7 December 2026).
+- **Model calls are cheap.** Hindsight Models are billed per million input tokens: hs-embed-1 at $0.005, hs-decide-1-flash at $0.02, and hs-rerank-1 at $0.015, or $0.02 when used with hs-decide-1-flash. Output tokens for these models are free (checked 7 December 2026 against Hindsight's pricing page).
 
 ## Honest limits
 
