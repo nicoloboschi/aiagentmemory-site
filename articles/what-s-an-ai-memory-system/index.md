@@ -2,7 +2,7 @@
 
 > How does memory work in AI? The model forgets, so the app saves notes, searches them and adds them to the prompt. ChatGPT, Claude, Gemini, Mem0, Letta and Hindsight compared step by step.
 
-Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes and settings paths below were re-read on 7 December 2026.
@@ -64,6 +64,8 @@ The three biggest consumer apps all use the write, store, retrieve, inject loop,
 | Skip for one chat | Temporary Chat | Incognito chat, or turn off "Memory" from the "+" menu in a new chat | Delete the chat afterward |
 
 ### ChatGPT
+
+In June 2026 OpenAI said its current memory is built on dreaming, a background process that learns from many conversations and synthesizes ChatGPT's memory state. The memories it makes can be reviewed in a memory summary page ([OpenAI, "Dreaming: Better memory for a more helpful ChatGPT", 4 June 2026](https://openai.com/index/chatgpt-memory-dreaming), read 8 December 2026). So some saving now happens in the background, not only during the chat.
 
 ChatGPT has two settings. **Reference saved memories** covers details it stores as memories. **Reference chat history** lets it draw on past conversations. OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) says: "Memory does not retain every detail from every conversation." It also says "Saved memories are stored separately from chat history" and "Deleting the original chat does not automatically delete a separate saved memory" (re-read 7 December 2026). To see and clean up what it holds, see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
 
