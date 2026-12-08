@@ -138,3 +138,7 @@ In Vectorize's own SDE-Bench run (61 bug-fix tasks, three runs each), correction
 
 An npm package named hermes-agent exists (12,657 downloads in the last month to 2026-12-05), but its repository is wyrtensi/hermes-agent-npm, a third-party wrapper, not NousResearch's. We did not count it. Hermes Agent's README installs it with a curl script from hermes-agent.nousresearch.com.
 
+### Which AI coding agent is the most popular?
+
+No public count gives users, so there is no true ranking. On 2026-12-07 OpenClaw had the most GitHub stars (395,807) and Codex CLI had the most npm downloads last month (115,771,003). Stars show interest and downloads include CI and automated installs, so neither counts people who use the tool each week.
+

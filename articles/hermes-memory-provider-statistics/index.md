@@ -103,7 +103,7 @@ What the numbers show, with who ran each one:
 
 Limits to weigh:
 
-- Hindsight's Hermes plugin returns more context per turn than the built-in files. It caps recall at 4,096 tokens by default (`recall_max_tokens`, and `recall_types` defaults to `observation`; Hindsight's Hermes page, checked 7 December 2026). Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
+- Hindsight's Hermes plugin adds recalled memory to every turn. It caps recall at 4,096 tokens by default (`recall_max_tokens`, and `recall_types` defaults to `observation`; Hindsight's Hermes page, checked 7 December 2026). We did not measure how that compares with the size of your built-in files. Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
 - Each write calls an LLM to extract facts, so writes cost more than a local file store.
 - On DolphinBench, Mem0 scored 1.2 points higher on accuracy with GPT-5.6-Luna and was faster (37.69 s median per task against Hindsight's 55.31 s).
 - With MiniMax M3, Hindsight costs more than the built-in files ($158.33 against $107.03) and takes longer (144.28 s median against 51.40 s). It still scored higher on accuracy (41.00% against 26.50%).
@@ -116,6 +116,18 @@ Limits to weigh:
 - **OpenViking** is a context database with a filesystem-style layout. See [OpenViking agent memory](/articles/openviking-agent-memory/).
 - **Supermemory** is a hosted or self-hosted fact store. See [Supermemory alternatives](/articles/supermemory-alternatives/).
 - **Holographic** is a local SQLite store. See [holographic memory for AI agents](/articles/holographic-memory-ai-agent/).
+
+## What we re-checked on 8 December 2026
+
+Each source below was opened on 8 December 2026 for this update. The table says what we saw.
+
+| Source (opened 8 Dec 2026) | What it says | Matches this page |
+|---|---|---|
+| [Hermes memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers) | Seven catalog providers and the Hermes Labs ByteRover and RetainDB plugins; "best for", install and storage lines | Yes: the "What the Hermes docs say" table copies them |
+| [Hermes v1.0.0 release](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0), published 8 Dec 2026 12:23 UTC | ByteRover and RetainDB moved to Hermes Labs plugins; new users run `hermes plugins install byterover` or `retaindb` | Yes: the FAQ on removed providers |
+| Hermes repo, `plugins/memory` at tag v0.23.5 | Folders `byterover` and `retaindb` present | Yes |
+| Hermes repo, `plugins/memory` at tag v0.23.6 | Both folders gone; only `__init__.py`, `config_schema.py`, `query_rewrite.py` | Yes |
+| Stars and downloads | Pulled 8 Dec 2026, 15:23 UTC (table above) | Yes |
 
 ## Related
 
@@ -146,11 +158,11 @@ Run hermes memory setup for the interactive picker, or set it directly with herm
 
 ### Is Hindsight the best memory provider for Hermes?
 
-It is a strong option. On DolphinBench, a benchmark run by Mem0's team (arXiv 2609.24971, Table 2, read 7 December 2026), Hindsight beat Hermes's built-in memory on both Hermes setups: 69.50% against 65.67% with GPT-5.6-Luna, and 41.00% against 26.50% with MiniMax M3. Mem0 scored higher on both (70.67% and 47.83%). With GPT-5.6-Luna, Hindsight was the cheapest external provider ($84.65 against Mem0's $96.21) but the slowest in median time (55.31 s). Its Hermes plugin returns more context per turn than the built-in files, and each write calls an LLM.
+It is a strong option. On DolphinBench, a benchmark run by Mem0's team (arXiv 2609.24971, Table 2, read 7 December 2026), Hindsight beat Hermes's built-in memory on both Hermes setups: 69.50% against 65.67% with GPT-5.6-Luna, and 41.00% against 26.50% with MiniMax M3. Mem0 scored higher on both (70.67% and 47.83%). With GPT-5.6-Luna, Hindsight was the cheapest external provider ($84.65 against Mem0's $96.21) but the slowest in median time (55.31 s). Its Hermes plugin recalls up to 4,096 tokens per turn by default (`recall_max_tokens`), and each write calls an LLM.
 
 ### What is the best memory provider for Hermes Agent?
 
-It depends on the job. Mem0 if you want hands-off extraction (its Hermes docs say it handles extraction automatically) and the top DolphinBench score (70.67% with GPT-5.6-Luna). Hindsight if you want graph-style recall over entities and relationships, an MIT-licensed server you can run yourself, and beat the built-in files on accuracy (sources: Hermes memory provider docs, DolphinBench Table 2). Honcho for context that carries across sessions and several agents. OpenViking for a self-hosted knowledge store you browse like folders (AGPL-3.0). Holographic if nothing may leave the machine. Supermemory if you want hosted recall with user profiles, but it scored lowest on DolphinBench (59.17%) and cost most ($345.64). The built-in MEMORY.md and USER.md files need no provider at all.
+It depends on the job. Mem0 if you want hands-off extraction (its Hermes docs say it handles extraction automatically) and the top DolphinBench score (70.67% with GPT-5.6-Luna). Hindsight if you want graph-style recall over entities and relationships, an MIT-licensed server you can run yourself, and beat the built-in files on accuracy (sources: Hermes memory provider docs, DolphinBench Table 2). Honcho for context that carries across sessions and several agents. OpenViking for a self-hosted knowledge store you browse like folders (AGPL-3.0). Holographic if nothing may leave the machine. Supermemory if you want hosted recall with user profiles, but it scored lowest on DolphinBench (59.17%) and cost most ($345.64 with GPT-5.6-Luna). The built-in MEMORY.md and USER.md files need no provider at all.
 
 ### What is Honcho memory in Hermes Agent?
 

@@ -147,3 +147,11 @@ Five of the six tools we read on 2026-12-08 do, through hooks the agent runs: cl
 
 Not fully. Mem0's `mem0ai` and Basic Memory's `basic-memory` are full packages. Hindsight's count is its client package, `hindsight-client`. The npm package for Everything Claude Code counts the whole project. Compare each row's trend more than the numbers across rows.
 
+### Which coding agent memory tool works with Codex and Cursor, not only Claude Code?
+
+From the READMEs and docs we read on 8 December 2026: Hindsight's Coding Agents package installs into 22 CLI agents, including Claude Code, Codex CLI and Cursor. MemPalace has auto-save hooks for Claude Code, Codex CLI and Cursor. agentmemory connects other agents by MCP or REST, and Basic Memory works over MCP. claude-mem's hooks are for Claude Code. Check each README for the agent you use.
+
+### Which memory tool should I pick for Claude Code?
+
+There is no single best one, and we did not run any of them. Pick by what you need. For plain Markdown notes you can read and edit, Basic Memory (AGPL-3.0). For a local store that Claude Code fills by hooks, claude-mem (Apache-2.0) or MemPalace (MIT). For one memory that Claude Code, Codex and other agents share, Hindsight's Coding Agents package (MIT; Hindsight Cloud or a server you run). Hindsight's writes call an LLM, and its coding benchmark is Vectorize's own run.
+
