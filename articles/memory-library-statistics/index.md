@@ -58,7 +58,7 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 - **Self-hosting is free.** One `docker run` starts the server with a built-in Postgres saved to a volume. Storage is PostgreSQL with pgvector. The pricing page says "MIT licensed, no restrictions" (read 7 December 2026).
 - **Everything is in the open-source server.** Graph memory, temporal recall, consolidation, reflect and mental models are free to self-host. Mem0's pricing page (read 7 December 2026) lists graph memory and Dream (memory consolidation) on its Custom plan only.
 - **Long histories.** Hindsight reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, against Mem0's 64.1 and 48.6 on the same tests. Both sets of figures are on Mem0's comparison page, and Hindsight's are Vectorize-run. The lead is over Mem0, not the top score. Cognee's README self-reports BEAM 10M 0.67 (a 0-1 scale, marked exploratory), past.dev's run reports 90.65 on BEAM 1M, and Graphon (73.0) and Exabase M-1 (68.0) report more than Hindsight at 10M (checked 8 December 2026). See the [agent memory leaderboard](/articles/agent-memory-leaderboard/) for the full BEAM table.
-- **The limit: writes call an LLM.** Retain uses a model to extract facts, time, entities and relationships, so every write costs model calls. Hindsight also returns more context per retrieval than Mem0: Mem0's comparison page measured 23.9K to 43.6K tokens per retrieval for Hindsight, against under 7K for Mem0. Set `max_tokens` lower if that matters to you.
+- **The limit: by default, writes call an LLM.** Retain uses a model to extract facts, time, entities and relationships, so each write costs model calls. The `chunks` retain mode stores text with no LLM call and no extracted facts, and consolidation can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`. Hindsight also returns more context per retrieval than Mem0: Mem0's comparison page measured 23.9K to 43.6K tokens per retrieval for Hindsight, against under 7K for Mem0. Set `max_tokens` lower if that matters to you.
 - **No compliance certificates are published.** Mem0's comparison page lists SOC 2 Type 1 and HIPAA for Mem0 and "not publicly disclosed" for Hindsight.
 
 ## Methodology
@@ -104,5 +104,5 @@ Between our pulls on 4 December (03:49 UTC) and 8 December (15:11 UTC), Hindsigh
 
 ### Can I run Hindsight for free on my own machine?
 
-Yes. Self-hosting is free under the MIT license with no restrictions, according to Hindsight's pricing page (read 7 December 2026). One docker run starts the server with a built-in Postgres saved to a volume; the API listens on port 8888 and the web UI on 9999. Each write still calls an LLM to extract facts, so the server is free but the model calls on each write are not.
+Yes. Self-hosting is free under the MIT license with no restrictions, according to Hindsight's pricing page (read 7 December 2026). One docker run starts the server with a built-in Postgres saved to a volume; the API listens on port 8888 and the web UI on 9999. By default each write calls an LLM to extract facts, and that model call is separate from the free server. The `chunks` retain mode stores the text with no LLM call.
 

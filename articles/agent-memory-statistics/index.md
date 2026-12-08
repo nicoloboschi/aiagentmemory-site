@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2
 
 These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 8 December 2026 at 15:11 UTC: claude-mem has the most (122,218), Mem0 is second (70,220), and Hindsight is third (65,469). The latest full PyPI pull is from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). On 6 December the same two packages had 2,205,785 and 1,040,970. The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot (re-read 2026-12-04). The 7 December pulls of the nine memory libraries, with PyPI and npm downloads, are on [memory library statistics](/articles/memory-library-statistics/).
 
-All GitHub and download numbers on this page were collected 2026-10-20 between about 18:45 and 18:56 UTC, by us, from public APIs. We're the primary source for them. Benchmark scores are not ours: they're copied from the vendors who ran them, with who ran each one. The exact calls are in the [Methodology](#methodology) section. For the coding agents themselves (Claude Code, Codex CLI, OpenClaw and others), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the memory tools built for coding agents (claude-mem, agentmemory, MemPalace and others), see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
+Each GitHub and download number on this page is dated by its pull. The October 20 tables are kept for comparison; they were collected between about 18:45 and 18:56 UTC, by us, from public APIs. We're the primary source for these counts. Benchmark scores are not ours: they're copied from the vendors who ran them, with who ran each one. The exact calls are in the [Methodology](#methodology) section. For the coding agents themselves (Claude Code, Codex CLI, OpenClaw and others), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the memory tools built for coding agents (claude-mem, agentmemory, MemPalace and others), see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
 
 For the same kind of numbers on other tools, see [MCP server statistics](/articles/mcp-server-statistics/) (MCP servers and SDKs), [AI coding agent statistics](/articles/ai-coding-agent-statistics/), [vector database statistics](/articles/vector-database-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [local LLM statistics](/articles/local-llm-statistics/), [graph database statistics](/articles/graph-database-statistics/) and [memory library statistics](/articles/memory-library-statistics/) (the memory projects' own packages).
 
@@ -326,10 +326,10 @@ These scores are not data we collected. Each one was published by the party name
 - Zep scored 94.7 on LoCoMo and 90.2 on LongMemEval on Zep's research page, with GPT-5.4 as reader and judge (Zep-run, checked 2026-10-12).
 - In MemTensor's OmniMemEval, where one answer model and one judge were used for every system, Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot, and 72.20 on LongMemEval S (MemTensor-run, re-read 2026-12-04).
 - In the same OmniMemEval run, MemOS scored 88.83 on LoCoMo and 89.20 on LongMemEval S; MemTensor makes MemOS. Four contributor-run rows score higher on one of those two (snapshot re-read 2026-12-08).
-- past.dev reported 90.65 on BEAM 1M and 85.03 on BEAM 10M from a run where one model both answered and judged (past.dev-run, checked 2026-10-12); no other source has reproduced those scores.
+- past.dev reported 90.65 on BEAM 1M and 85.03 on BEAM 10M from a run where one model both answered and judged (past.dev-run, checked 2026-12-08); no other source has reproduced those scores.
 - Hindsight's own paper, "Hindsight is 20/20" (arXiv 2512.12818, December 2025), reports 83.6% with an open 20B model, up from 39% for a full-context baseline on the same model. Scaled up, it reports 91.4% on LongMemEval and up to 89.61% on LoCoMo, against 75.78% for the strongest earlier open system on LoCoMo. These are Vectorize-run numbers from the authors, older than the table below.
 
-**Table 4. Headline self-reported benchmark scores, as published by each vendor and checked 2026-10-12 (Graphon and Exabase M-1 rows checked 2026-12-08).** Not collected by us; "Ran it" names who produced the number.
+**Table 4. Headline self-reported benchmark scores, as published by each vendor and checked 2026-10-12 (past.dev, Graphon and Exabase M-1 rows checked 2026-12-08).** Not collected by us; "Ran it" names who produced the number.
 
 | System | LongMemEval S | LoCoMo | BEAM 1M | BEAM 10M | Ran it |
 |---|---|---|---|---|---|
@@ -339,7 +339,7 @@ These scores are not data we collected. Each one was published by the party name
 | Honcho | 90.4 | 89.9 | 61.8 | 40.9 | Plastic Labs (maker of Honcho) |
 | MemOS | 89.2 | 88.8 | not listed | 56.8 | MemTensor (maker of MemOS) |
 | Supermemory | 85.2 | not listed | not listed | not listed | Supermemory |
-| past.dev | not listed | not listed | **90.65** | **85.03** | past.dev |
+| past.dev | not listed | not listed | **90.65** | **85.03** | past.dev (BEAM page, checked 8 Dec 2026) |
 | Cognee (self-reported; 0-1 scale) | not listed | not listed | not listed | 0.67 (exploratory); 0.79 on BEAM 100K | Cognee, own report |
 | Graphon | not listed | not listed | 80.7 (per past.dev) | 73.0 | Graphon, graphonlabs.ai (checked 8 Dec 2026) |
 | Exabase M-1 | not listed | not listed | 75.0 | 68.0 | Exabase, its blog (checked 8 Dec 2026) |
@@ -358,7 +358,7 @@ Hindsight's README says research collaborators at Virginia Tech and The Washingt
 - **Python:** `hindsight-client` is second on PyPI (1,010,809 last month in the 17 November pull), about half of `mem0ai` (2,459,534 in the same pull).
 - **npm:** weaker. In the October window, Mem0, Zep, Letta and Supermemory each had more npm downloads than Hindsight's client (Table 3).
 - **Benchmarks:** 73.9 on BEAM 1M and 64.1 on BEAM 10M, both Vectorize-run. Mem0's comparison page shows Mem0 at 64.1 and 48.6, so Hindsight is 9.8 and 15.5 points ahead there. Other vendors self-report higher BEAM scores under their own settings (Cognee, past.dev, Graphon, Exabase M-1), so Hindsight does not lead every BEAM figure. Its strongest BEAM case is still the head-to-head with Mem0: 73.9 against 64.1 at 1M and 64.1 against 48.6 at 10M.
-- **Limits:** Mem0's measurement puts Hindsight at 23.9K to 43.6K tokens per retrieval, against under 7K for Mem0. Every write calls an LLM. No compliance certifications are published; Mem0 lists SOC 2 Type 1 and HIPAA.
+- **Limits:** Mem0's measurement puts Hindsight at 23.9K to 43.6K tokens per retrieval, against under 7K for Mem0. By default every write calls an LLM (the `chunks` retain mode makes no LLM call). No compliance certifications are published; Mem0 lists SOC 2 Type 1 and HIPAA.
 
 ## Research projects
 
