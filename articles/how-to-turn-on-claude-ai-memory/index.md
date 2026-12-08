@@ -155,7 +155,7 @@ If you're building your own assistant on Claude and need memory per end user, th
 - Its README lists Claude among the existing subscriptions it can use without an API key.
 - Its observations keep the quotes behind them and a count of supporting facts.
 
-Its limits: every write calls an LLM, so each retained turn costs more than the memory tool's plain files. By default it returns more context per retrieval than Mem0: Mem0's comparison page measured 23.9K to 43.6K tokens for Hindsight, against under 7K for Mem0, so set `max_tokens` lower if that matters. Compliance: Mem0's comparison page says Hindsight's compliance is "not publicly disclosed", while it lists SOC 2 Type 1 and HIPAA for Mem0. The [AI agent memory guide](/articles/ai-agent-memory-explained/) explains the options.
+Its limits: by default every write calls an LLM, so each retained turn costs more than the memory tool's plain files. Retain's `chunks` mode stores text with no LLM call, and consolidation can be turned off; the default modes do not. By default it returns more context per retrieval than Mem0: Mem0's comparison page measured 23.9K to 43.6K tokens for Hindsight, against under 7K for Mem0, so set `max_tokens` lower if that matters. Compliance: Mem0's comparison page says Hindsight's compliance is "not publicly disclosed", while it lists SOC 2 Type 1 and HIPAA for Mem0. The [AI agent memory guide](/articles/ai-agent-memory-explained/) explains the options.
 
 
 ## FAQ

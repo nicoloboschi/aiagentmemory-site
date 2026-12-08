@@ -121,7 +121,7 @@ If you build your own roleplay bot instead, [Hindsight](https://github.com/vecto
 
 Its limits:
 
-- Every write calls an LLM (retain and consolidation), so it costs more per message than a note you type yourself.
+- By default, every write calls an LLM: fact extraction on retain, then background consolidation. Two settings change that. Retain's `chunks` mode stores the text as-is with no LLM call, and consolidation can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`. Even so, it costs more per message than a note you type yourself.
 - By default it returns more context per retrieval than Mem0 does. Set `max_tokens` lower to keep recall short.
 - We found no Janitor AI integration in Hindsight's README (read 8 December 2026). You would wire it into your own bot with its client libraries (Python, Node/TS, Go or CLI).
 
