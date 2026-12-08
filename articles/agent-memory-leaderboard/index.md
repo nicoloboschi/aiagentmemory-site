@@ -2,7 +2,7 @@
 
 > Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
 
-Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 There is no official **agent memory leaderboard**, as of 6 December 2026. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
@@ -233,7 +233,7 @@ The Agent Memory Benchmark, at agentmemorybenchmark.ai, is run by Vectorize, the
 
 ### Is there an official leaderboard for agent memory?
 
-No. The LongMemEval, LoCoMo and BEAM authors don't run official leaderboards. The leaderboards that exist are run by memory vendors: agentmemorybenchmark.ai by Vectorize (the company behind Hindsight), OmniMemEval by MemTensor (MemOS), and pages by Mem0, Zep, Honcho and past.dev. Each one runs or collects scores under its own settings.
+No. The LongMemEval, LoCoMo and BEAM authors don't run official leaderboards. The LongMemEval README (read 8 December 2026) has no leaderboard; its scripts print the metrics of one run. The leaderboards that exist are run by memory vendors: agentmemorybenchmark.ai by Vectorize (the company behind Hindsight), OmniMemEval by MemTensor (MemOS), and pages by Mem0, Zep, Honcho and past.dev. Each one runs or collects scores under its own settings.
 
 ### Which memory system tops the agent memory leaderboards?
 

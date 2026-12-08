@@ -2,7 +2,7 @@
 
 > How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
 
-Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Short answer (checked 7 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
@@ -308,4 +308,8 @@ Each item has a question_id, question_type, question, answer and question_date, 
 ### How do you evaluate memory in an LLM agent?
 
 Test it two ways. First, score the final answers on a public benchmark such as LongMemEval, using the same answer model and judge for every system you compare. Second, score retrieval on its own, and read what the system stored after ingesting a history, so a wrong answer can be traced to a missed memory or a bad retrieval. The second check is the store-level idea from the FEB-30 paper (October 2026).
+
+### Is there a LongMemEval leaderboard?
+
+No official one. The LongMemEval README (read 8 December 2026) lists the data, the evaluation scripts and the retrieval scripts, with no ranking. Scores you see on leaderboards come from vendors or third parties, each with its own answer model, judge and token budget. The [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists who ran each one.
 

@@ -1,8 +1,8 @@
 # AI Memory Pricing 2026: Mem0, Zep, Supermemory, Hindsight
 
-> What agent memory products cost as of 7 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
+> What agent memory products cost as of 8 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
 
-Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 ## Which memory products cost what?
@@ -22,6 +22,7 @@ Prices and limits as shown on each vendor's pricing page. Read on 11 November 20
 | Zep ([pricing page](https://www.getzep.com/pricing), read 7 December 2026) | Free: $0, 10,000 credits a month. | Flex: $125 a month, 50,000 credits, 5 projects. Flex Plus: $375 a month, 200,000 credits, 10 projects. Enterprise: custom. | Overage $25 per 10,000 credits on Flex. $75 per 40,000 credits on Flex Plus. | Flex is cloud only. Enterprise can run inside your own VPC. |
 | Supermemory ([pricing page](https://supermemory.ai/pricing), read 7 December 2026) | Free: $0 a month, $5 of usage, all plugins, one team seat. | Pro: $19 a month, $20 of usage. Max: $100 a month, $130. Scale: $399 a month, $600. Enterprise: custom. | Memory $5 per 1M tokens (plain text) or $10 (rich content). Search $5 per 1M queries. Included usage resets each month. | Free self-hosted binary up to 10,000 stored documents ([docs](https://supermemory.ai/docs/self-hosting/local-vs-enterprise)). Scale lists a "self-hosted option" without details; the docs put dedicated deployments under Enterprise. |
 | Cognee ([pricing page](https://cognee.ai/pricing), read 7 December 2026) | Standard: $0, 100M tokens included, no card needed. | Premium: $99 a month. Business: $499 a month. Enterprise: custom, on request. | $0.10 per 1M tokens after the included tokens. Premium and Business charge tokens at the Standard rate. | Open-source server, Apache 2.0, runs with pip or Docker (checked 5 December 2026). Enterprise is a fixed-scope engagement that runs in your own cloud (BYOC). |
+| Letta ([pricing page](https://www.letta.com/pricing), read 8 December 2026) | Free: $0, up to 3 stateful agents, 5 MiB of storage per memory repository, bring your own model keys. | Pro: $20 a month, $20 of credits a month, up to 20 stateful agents. Teams Pro: $20 per seat a month, shared agents and permissions. | Usage is in dollar amounts; extra credits can be bought at any time. The page gives no per-token rate. | Open-source server, Apache-2.0 licence (GitHub API read 8 December 2026). The pricing page covers the hosted plans only. |
 
 Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same thing, so the table does not give a cost per call. Compare the free tier, then the plan that matches your volume.
 
