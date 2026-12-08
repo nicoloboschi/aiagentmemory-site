@@ -112,7 +112,7 @@ Limits to weigh:
 ## Other providers in one line each
 
 - **Mem0** has the most downloads in the table in total (PyPI and npm together). Its own benchmark page is the source for the Mem0 numbers in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Its pricing page (checked 7 December 2026) lists a Free plan and a Custom plan, with no fixed monthly price.
-- **Honcho** models the user over time. Its pricing (honcho.dev, checked 7 December 2026): $2.00 per 1M tokens stored, free unlimited reads, and $5 of free credits on a new account. See [Honcho LLM memory](/articles/honcho-llm-memory/).
+- **Honcho** models the user over time. Its pricing (honcho.dev, checked 8 December 2026): $2.00 per 1M tokens ingested, with context reads unlimited. A new account gets $5 of credits, and $5 more each month once a card is added. See [Honcho LLM memory](/articles/honcho-llm-memory/).
 - **OpenViking** is a context database with a filesystem-style layout. See [OpenViking agent memory](/articles/openviking-agent-memory/).
 - **Supermemory** is a hosted or self-hosted fact store. See [Supermemory alternatives](/articles/supermemory-alternatives/).
 - **Holographic** is a local SQLite store. See [holographic memory for AI agents](/articles/holographic-memory-ai-agent/).
