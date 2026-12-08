@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**There is no official tool to migrate Zep to Hindsight (checked 7 December 2026).** You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
+**There is no official tool to migrate Zep to Hindsight (checked 8 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
 
 ## What is Hindsight?
 
@@ -27,7 +27,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 
 ## Step 1: Export the episodes from Zep
 
-In Zep v4, each user has a graph, and the user's uuid works as the graph uuid. The list episodes endpoint is `POST https://api.getzep.com/api/v4/graphs/{graph_uuid}/episodes/list`. It returns `items`, each with `content`, `created_at`, `reference_time`, `metadata`, and for chat messages `role` and `role_name`. It pages with `next_cursor`, and the request takes `page_size` as a query parameter. Source: Zep's v4 API reference, https://help.getzep.com/v4/sdk-reference/graph/episode/list (read 6 December 2026): the path, `page_size` and `cursor` as query parameters, and `items` and `next_cursor` in the response all match.
+In Zep v4, each user has a graph, and the user's uuid works as the graph uuid. The list episodes endpoint is `POST https://api.getzep.com/api/v4/graphs/{graph_uuid}/episodes/list`. It returns `items`, each with `content`, `created_at`, `reference_time`, `metadata`, and for chat messages `role` and `role_name`. It pages with `next_cursor`, and the request takes `page_size` as a query parameter. Source: Zep's v4 API reference, https://help.getzep.com/v4/sdk-reference/graph/episode/list (read 6 and 8 December 2026): the path, `page_size` and `cursor` as query parameters, and `items` and `next_cursor` in the response all match. The same reference lets you filter with `filters.mentioned_node_uuids` (up to 256 node ids), so one request can return a known set of episodes. The script sends an empty filter, which lists the whole graph.
 
 ```python
 import requests
@@ -119,7 +119,7 @@ Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/
 | Items per batch | Up to 50,000 | Not documented. Large requests are split on the server when they pass `HINDSIGHT_API_RETAIN_BATCH_TOKENS`. |
 | Timestamps | `zep-ingest` rejects a `created_at` with no timezone offset | `timestamp` in ISO 8601. If omitted, the import time is used. |
 | Re-run safety | Not covered in the batch docs we read | Same `document_id` replaces the document |
-| What the server does | Zep extracts entities and temporal facts | Retain chunks the text and an LLM extracts facts |
+| What the server does | Zep extracts entities and temporal facts | Retain chunks the text and an LLM extracts facts. The content "is never stored verbatim" (retain docs, read 8 Dec 2026). |
 
 ## What does not carry over
 
@@ -131,11 +131,15 @@ Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/
 
 ## What it costs
 
-Retain calls an LLM for each item, so the import costs model calls. Zep prices batch items the same as real-time adds (its batch docs, read 7 December 2026), so both sides bill per item. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 6 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider. Add up the total episode text before you start.
+Retain calls an LLM for each item, so the import costs model calls. Zep prices batch items the same as real-time adds (its batch docs, read 7 December 2026), so both sides bill per item. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 8 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider. Add up the total episode text before you start.
 
-If you want a tool that does the Zep load for you, Cognee's docs describe one. Its `ZepSource` takes an export of a Zep graph and a `mode` setting, like its Mem0 importer (Cognee's migration docs, [docs.cognee.ai/examples/migrate-memory-systems](https://docs.cognee.ai/examples/migrate-memory-systems), read 7 December 2026). The memories then sit in Cognee, not Hindsight.
+For a large history on a server you run, Hindsight's retain docs (read 8 December 2026) describe the same cut as the Mem0 route: `HINDSIGHT_API_RETAIN_BATCH_ENABLED=true` with `retain_async=True` and a model from OpenAI, Groq or Gemini cuts fact-extraction cost by 50%, with up to 24 hours of processing. Zep's batch API bills per item too, so compare both bills on one test graph before you pick a route.
+
+If you want a tool that does the Zep load for you, Cognee's docs describe one. Its `ZepSource` takes an export of a Zep graph and a `mode` setting, like its Mem0 importer (Cognee's migration docs, [docs.cognee.ai/examples/migrate-memory-systems](https://docs.cognee.ai/examples/migrate-memory-systems), read 8 December 2026). The memories then sit in Cognee, not Hindsight.
 
 ## Where Hindsight wins, and where Zep does
+
+Zep's own README (the Graphiti repository, "Zep vs Graphiti" table, read 8 December 2026) names Zep's strengths. Zep ships built-in users, threads and ingestion for messages and business data, a dashboard with graph view and debug logs, a CLI, SDKs for Python, TypeScript and Go, and SLAs. It runs fully managed or in your cloud (BYOC). Zep's README also claims sub-200ms retrieval at scale; that is Zep's claim, and we did not measure it. Its open-source framework, Graphiti, keeps a validity window on each fact, which is the kind of data this migration does not copy.
 
 - **Open source.** Hindsight's server includes its graph, temporal recall, consolidation and mental models, under MIT.
 - **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
@@ -150,7 +154,7 @@ For the full comparison, read [Zep vs Hindsight](/articles/zep-vs-hindsight/) an
 
 ### Is there an official tool to migrate from Zep to Hindsight?
 
-No. Neither Zep nor Hindsight has an official import tool or migration guide to the other, as of 7 December 2026. You list the episodes from each Zep graph with Zep's list episodes API, then load them into Hindsight with batch retain. Cognee's docs describe a ZepSource import if you want a tool to do the load (read 7 December 2026), but the data then lives in Cognee.
+No. Neither Zep nor Hindsight has an official import tool or migration guide to the other, as of 8 December 2026. You list the episodes from each Zep graph with Zep's list episodes API, then load them into Hindsight with batch retain. Cognee's docs describe a ZepSource import if you want a tool to do the load (read 7 December 2026), but the data then lives in Cognee.
 
 ### Does Hindsight keep Zep's temporal facts and their validity dates?
 
