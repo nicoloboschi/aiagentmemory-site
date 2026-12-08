@@ -2,12 +2,12 @@
 
 > How Grok Bot memory works: what each Bot remembers, what all Bots share, what xAI hasn't documented, and the Hindsight, Supermemory and claude-mem plugins.
 
-Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 6 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page (marked "last updated November 23, 2026") was re-read on 5, 6 and 7 December 2026 and matches what is written here. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). Star counts are from the GitHub API on 7 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7 and 8 December 2026 and matches what is written here (the text fetched on 8 December carries no date; an earlier read saw "last updated November 23, 2026"). On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). Star counts are from the GitHub API on 7 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -46,7 +46,7 @@ This is the part that matters most if you run more than one Bot. Learned memory 
 
 Bots pass context to each other through direct messages, group chats and shared files, the docs say. The one native shared memory is the small set of facts about you (name, time zone): when one Bot learns one of them, your other Bots know it too. A note one Bot learned about its work stays with that Bot unless it writes it to a file or tells another Bot. Voice chats draw on the same memory: a Bot can use your earlier calls and your recent chat with it. In a group chat, each Bot keeps its own memory, and everyone in the group can read what your Bot says, so tell your Bot what to keep out of it (xAI's Bots page, read 7 December 2026). For teams on Enterprise, xAI's security FAQ (last updated 23 November 2026, read 7 December 2026) says Auto-review rules do not review memory writes, so an admin's review rules don't cover what a Bot saves.
 
-Two lifecycle rules follow from this. On iPhone, duplicating a Bot copies its profile, settings, enabled skills, routines and avatar, but "not conversation history, learned memory, or attachments" (the Bots page says this for iPhone only). Deleting a Bot erases its profile, conversations, memory, routines and attachments, including the shared facts it saved for your other Bots, and cannot be undone. Files and sign-ins on the shared computer can remain, and "backend retention follows the applicable Cursor terms." To keep a Bot's memory without deleting it, choose "Hide from sidebar". Deleting your account deletes the memory of all your Bots (xAI's Bots page, read 6 December 2026).
+Two lifecycle rules follow from this. On iPhone, duplicating a Bot copies its profile, settings, enabled skills, routines and avatar, but "not conversation history, learned memory, or attachments" (the Bots page says this for iPhone only). Deleting a Bot erases its profile, conversations, memory, routines and attachments, including the shared facts it saved for your other Bots, and cannot be undone. Files and sign-ins on the shared computer can remain, and "backend retention follows the applicable Cursor terms." To take a Bot off your list without deleting it, choose "Hide from sidebar". The page says this removes the Bot from the main list without deleting its work or pausing its routines; it does not name memory for that step. Deleting your account deletes the memory of all your Bots (xAI's Bots page, read 8 December 2026).
 
 To see, correct or remove a memory, the Bots page says to ask the Bot in chat, because a personal Bot has no memory screen. Examples from the page: "What do you remember about me?", "That's out of date. I moved to Denver." and "Forget that I'm on the launch team." To remove a shared fact completely, ask the Bot that saved it. A [Cursor forum request](https://forum.cursor.com/t/grok-bot-desktop-ios-memory-management/168066) from launch day complained that no settings screen lists memories. That complaint predates the chat-based steps above.
 
@@ -114,7 +114,7 @@ Yes. A Bot decides by itself what is worth keeping, and it doesn't ask first. It
 
 ### Does Grok Bot have a Garmin integration?
 
-We found none. The xAI pages we read on 6 December 2026 (Bots, overview, and computer and apps) name no Garmin connection. Apps are listed under Connect apps, which we did not check. For fitness files, keep the export in the shared computer's workspace and save a short summary in memory. xAI's docs describe memory as preferences, facts and summaries, not files.
+We found none. The xAI Bots and overview pages, read 8 December 2026, name no Garmin connection. The overview's integration list (Slack, Notion, Google Drive, Google Calendar, Gmail, Granola and Teams) has no fitness app. The full Connect apps list was not checked. For fitness files, keep the export in the shared computer's workspace and save a short summary in memory. xAI's docs describe memory as preferences, facts and summaries, not files.
 
 ### Can I copy a Grok Bot's memory to a new Bot?
 
@@ -138,7 +138,7 @@ Three documented ones as of October 2026: Hindsight (one bank per Bot plus a sha
 
 ### What memory features does Grok Bot have?
 
-Each Bot keeps its own stable preferences, rules you ask it to keep, facts about you and a dated log of its work with you. What a Bot saves in one chat, it remembers in all your chats with it. Logins, cards and contact details belong in the Vault, not in memory. In a voice chat, a Bot can also draw on your earlier calls and your recent chat with it. Reset a conversation and the memory stays; hide a Bot from the sidebar and its memory stays too; delete the Bot and its memory is deleted (xAI's Bots page, read 7 December 2026).
+Each Bot keeps its own stable preferences, rules you ask it to keep, facts about you and a dated log of its work with you. What a Bot saves in one chat, it remembers in all your chats with it. Logins, cards and contact details belong in the Vault, not in memory. In a voice chat, a Bot can also draw on your earlier calls and your recent chat with it. Reset a conversation and the memory stays; delete the Bot and its memory is deleted (xAI's Bots page, read 8 December 2026).
 
 ### Can I see what my Grok Bot remembers?
 
@@ -150,7 +150,7 @@ xAI's docs don't say how memory affects token use or cost. They do say the point
 
 ### Does resetting a Grok Bot or deleting it erase its memory?
 
-Resetting a conversation does not. xAI's docs (Bots page, read 7 December 2026) say the conversation history starts over while the Bot's memory, files, routines and settings are kept. Deleting a Bot erases its memory, and it also removes the shared facts that Bot saved for your other Bots. Deleting your whole account deletes the memory of all your Bots. To keep a Bot's memory without deleting it, the docs suggest Hide from sidebar.
+Resetting a conversation does not. xAI's docs (Bots page, read 8 December 2026) say the conversation history starts over while the Bot's memory, files, routines and settings are kept. Deleting a Bot erases its memory, and it also removes the shared facts that Bot saved for your other Bots. Deleting your whole account deletes the memory of all your Bots. To take a Bot off your list without deleting it, the docs suggest Hide from sidebar. That step removes the Bot from the list without deleting its work; the page does not name memory for it.
 
 ### Can a Grok Team Bot remember things for the whole team?
 

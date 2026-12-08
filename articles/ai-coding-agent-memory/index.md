@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 20
 
 **AI coding agent memory** is how tools like Claude Code, Codex, Cursor and GitHub Copilot carry project knowledge from one session to the next. The main mechanism is a plain **instruction file** (CLAUDE.md, AGENTS.md or Cursor rules) loaded into every session. Some agents add **automatic memory** that saves lessons as they work. For more, teams add an external memory server. For Claude Code specifically, see [Claude Code memory](/articles/claude-code-memory/). For how popular each agent is (GitHub stars, npm and PyPI downloads), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/).
 
-Every session starts with an empty context window, so anything the agent should know about your build, conventions or past mistakes has to be written down somewhere and loaded back. This page compares how the major coding agents do it, from their official docs. The Claude Code, Codex and GitHub Copilot rows were re-read on 5 and 6 December 2026, the Cline and Gemini CLI rows on 6 December, and the Claude Code memory docs were opened again on 7 December for the 200-line and 25 KB limits. On 7 December the Copilot general-availability date was checked against GitHub's 28 October changelog, and the MemHarmBench figures against the arXiv paper. The Cursor rules page (cursor.com/docs/context/rules) was opened again on 6 December: it still lists the four rule types and the four ways a rule applies, but it now names the product Grok Build, so the Cursor row still rests on earlier reads. The Gemini CLI row was re-read on 7 December from the GEMINI.md page of its repo: the file search and the size question are settled there, and the auto memory part still rests on earlier reads.
+Every session starts with an empty context window, so anything the agent should know about your build, conventions or past mistakes has to be written down somewhere and loaded back. This page compares how the major coding agents do it, from their official docs. The Claude Code, Codex and GitHub Copilot rows were re-read on 5 and 6 December 2026, the Cline and Gemini CLI rows on 6 December, and the Claude Code memory docs were opened again on 7 and 8 December for the 200-line and 25 KB limits and the AGENTS.md rule. On 8 December the Codex memories page and config reference were also re-read: memories are off by default, and the config reference does not state the default size cap for AGENTS.md. On 7 December the Copilot general-availability date was checked against GitHub's 28 October changelog, and the MemHarmBench figures against the arXiv paper. The Cursor rules page (cursor.com/docs/context/rules) was opened again on 6 December: it still lists the four rule types and the four ways a rule applies, but it now names the product Grok Build, so the Cursor row still rests on earlier reads. The Gemini CLI row was re-read on 7 December from the GEMINI.md page of its repo: the file search and the size question are settled there, and the auto memory part still rests on earlier reads.
 
 Kiro has its own memory too: see [Kiro memory](/articles/kiro-memory/) for its folders, access levels and sync.
 
@@ -29,7 +29,7 @@ Instructions belong in version control. Learnings are often machine-local and ge
 | Agent | Instruction files | Automatic memory | Default | Limits (per docs) |
 |---|---|---|---|---|
 | **Claude Code** | `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, or `AGENTS.md` | Auto memory in `~/.claude/projects/<project>/memory/` | On (local sessions) | First 200 lines or 25 KB of `MEMORY.md` loaded |
-| **Codex** | `AGENTS.md`, `AGENTS.override.md`, fallback names | Memories in `~/.codex/memories_v2/` (older setups: `memories/`) | Off | 32 KiB of combined AGENTS.md |
+| **Codex** | `AGENTS.md`, `AGENTS.override.md`, fallback names | Memories in `~/.codex/memories_v2/` (older setups: `memories/`) | Off | Combined AGENTS.md capped by `project_doc_max_bytes`; the 8 Dec config reference states no default (32 KiB in an earlier read) |
 | **Cursor** | `.cursor/rules/*.mdc`, `AGENTS.md`, user and team rules | Memories: forum staff say removed in 2.1.x, another staff reply says only the UI went (disputed) | n/a | Rule modes control loading |
 | **GitHub Copilot** | `AGENTS.md` and repo instructions | Copilot Memory (repo facts and user preferences), GA since 28 Oct 2026, in the Copilot app, CLI, VS Code, cloud agent, code review, autofix, Mobile, Slack and Teams | On for paid individual plans; admin policy for orgs; VS Code default disputed (GitHub docs: off; VS Code docs: on) | Expires 90 days after creation or last upvote (admins: 7 to 180 days for repo facts) |
 | **Cline** | `.clinerules/*.md`, global custom instructions | Memory Bank: six markdown files the agent maintains in `memory-bank/` | Off until you add the instructions | All files re-read at the start of every task |
@@ -50,7 +50,7 @@ The docs stress one limit: CLAUDE.md is context, "not enforced configuration." T
 
 ### Codex: AGENTS.md and memories
 
-Codex builds an instruction chain from [AGENTS.md files](https://agents.md/). It reads one global file from `~/.codex` (`AGENTS.override.md` if present, else `AGENTS.md`), then walks from the repo root down to the current directory, taking at most one file per directory. Files concatenate root-first, so closer files win. Combined size stops at `project_doc_max_bytes`, 32 KiB by default. You can add other file names with `project_doc_fallback_filenames` in `~/.codex/config.toml`.
+Codex builds an instruction chain from [AGENTS.md files](https://agents.md/). It reads one global file from `~/.codex` (`AGENTS.override.md` if present, else `AGENTS.md`), then walks from the repo root down to the current directory, taking at most one file per directory. Files concatenate root-first, so closer files win. Combined size stops at `project_doc_max_bytes`. The config reference read on 8 December does not state its default; an earlier read gave 32 KiB, so check the value on your install. You can add other file names with `project_doc_fallback_filenames` in `~/.codex/config.toml`.
 
 Codex **memories** are separate and off by default. Turn them on in settings or with `memories = true` under `[features]`. Codex then turns eligible past chats into files under `~/.codex/memories_v2/` (older setups: `memories/`) in the background, after a chat has been idle, skipping short sessions and redacting secrets. `/memories` controls whether the current chat uses or produces memories. OpenAI's docs say to "keep required team guidance in `AGENTS.md`," treating memories as a recall layer, not the source of rules that must always apply. Config keys and add-ons are in [Codex memory](/articles/codex-memory/).
 
@@ -118,7 +118,7 @@ The practical lesson for teams: dumping old transcripts into context is not enou
 
 If a team uses several agents, maintain **one AGENTS.md**. The format is stewarded by the Agentic AI Foundation under the Linux Foundation, and agents.md says it is "used by over 60k open-source projects" (read 7 December 2026) and read by Codex, Cursor, Copilot's coding agent, Gemini CLI, Jules, Aider, Zed, Windsurf and others.
 
-Claude Code reads `AGENTS.md` directly when there's no `CLAUDE.md` (v2.1.277+; on some setups, such as Amazon Bedrock, only from v2.1.281, per Claude Code's memory docs read 6 December 2026). If you want both, put a one-line `CLAUDE.md` that imports it:
+Claude Code reads `AGENTS.md` directly when there's no `CLAUDE.md` or `CLAUDE.local.md` in its working directory or above (v2.1.277+; on some setups, such as Amazon Bedrock, only from v2.1.281, per Claude Code's memory docs read 6 December 2026). If you want both, put a one-line `CLAUDE.md` that imports it:
 
 ```markdown
 @AGENTS.md
@@ -204,7 +204,7 @@ Mostly through instruction files that load at the start of every session: CLAUDE
 
 ### Should I use AGENTS.md or CLAUDE.md?
 
-AGENTS.md is an open format read by Codex, Cursor, Copilot's coding agent, Gemini CLI and many other tools; agents.md says it is used by over 60k open-source projects (read 7 December 2026). Claude Code reads AGENTS.md when no CLAUDE.md exists, or you can import it from CLAUDE.md with @AGENTS.md. Keeping one shared AGENTS.md avoids duplicate instructions.
+AGENTS.md is an open format read by Codex, Cursor, Copilot's coding agent, Gemini CLI and many other tools; agents.md says it is used by over 60k open-source projects (read 7 December 2026). Claude Code reads AGENTS.md only when no CLAUDE.md or CLAUDE.local.md sits in its working directory or above it (Claude Code memory docs, read 8 December 2026). You can also import it from CLAUDE.md with @AGENTS.md. Keeping one shared AGENTS.md avoids duplicate instructions.
 
 ### Can I move learned memory from Claude Code to Codex?
 
