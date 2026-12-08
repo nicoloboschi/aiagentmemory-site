@@ -2,7 +2,7 @@
 
 > How AI coding agents remember projects: Claude Code CLAUDE.md and auto memory, Codex AGENTS.md and memories, Cursor rules, Copilot Memory, and external memory tools.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Short answer (checked 7 December 2026):** coding agents remember a project in three ways. Instruction files (CLAUDE.md, AGENTS.md, Cursor rules) load at the start of every session. Some agents also write their own notes (Claude Code auto memory, Codex memories, Copilot Memory). A memory server adds history that several agents and people can share. Start with instruction files, and add a server when the same lessons keep getting lost.
@@ -221,6 +221,10 @@ No single best. Rules every session needs belong in AGENTS.md or CLAUDE.md, whic
 ### Does Cursor still have Memories?
 
 Cursor staff have said on the forum that the Memories feature was removed starting in version 2.1.x, and suggested running Export memories from the Command Palette. Another staff reply in the same forum says only the Memories settings screen was removed, not the feature. We found no Cursor changelog or docs entry that settles it (forum search, 7 December 2026). Project rules in .cursor/rules and AGENTS.md are the documented way to persist instructions.
+
+### Why is Claude Code auto memory off in some sessions?
+
+Auto memory is on by default in local Claude Code sessions. Sessions in a self-hosted environment start with it off. The /memory toggle saves autoMemoryEnabled to ~/.claude/settings.json, but it cannot turn memory back on in a background session or in a session another Claude Code session started, such as one run through its Bash tool. To turn it on there, run claude in a terminal and use the /memory toggle. To turn it off for one project, set autoMemoryEnabled to false in that project's settings. Source: Claude Code memory docs (code.claude.com/docs/en/memory), read 8 December 2026.
 
 ### How can I see which memory files a coding agent loaded?
 
