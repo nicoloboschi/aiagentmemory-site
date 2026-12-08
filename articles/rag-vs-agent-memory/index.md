@@ -37,7 +37,7 @@ The model is stateless, so without memory each session starts from zero. A memor
 - **Consolidates** duplicates and old details over time.
 - **Retrieves** a few relevant memories per turn.
 
-The full picture of memory types and tools is in [AI agent memory explained](/articles/ai-agent-memory-explained/).
+The full picture of memory types and tools is in [AI agent memory](/articles/ai-agent-memory-explained/).
 
 ## RAG vs agent memory: the key differences
 

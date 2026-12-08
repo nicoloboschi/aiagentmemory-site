@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/short-term-memory-ai-agents/ · Updat
 
 **Short-term memory in AI agents** is what the agent keeps for the task in front of it: recent messages, tool results, the plan and retrieved facts. It lasts for one conversation or run. LLM calls are stateless, so the agent's code holds this state and rebuilds the prompt from it each step, within the context window.
 
-It's the one memory type every agent has, even agents with no memory features at all. Getting it right decides cost, latency and whether the agent loses track halfway through a long task. For the other memory types and how they fit together, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
+It's the one memory type every agent has, even agents with no memory features at all. Getting it right decides cost, latency and whether the agent loses track halfway through a long task. For the other memory types and how they fit together, see [AI agent memory](/articles/ai-agent-memory-explained/).
 
 ## What is short-term memory in AI agents?
 

@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/semantic-memory-ai-agents/ · Updated
 
 **Semantic memory in AI agents** stores facts: who the user is, what they prefer, what's true about the domain, and how entities relate. Unlike episodic memory, a semantic fact isn't tied to the moment it was learned. The agent saves these facts outside the model and pulls the relevant ones into the prompt to ground and personalize its answers.
 
-It's the most common kind of agent memory in production, because most "the assistant remembers me" features are semantic memory. The hard part isn't storing facts. It's deciding what counts as a fact, and keeping facts correct when they change. The pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/), shows where semantic memory sits among the other types.
+It's the most common kind of agent memory in production, because most "the assistant remembers me" features are semantic memory. The hard part isn't storing facts. It's deciding what counts as a fact, and keeping facts correct when they change. The pillar guide, [AI agent memory](/articles/ai-agent-memory-explained/), shows where semantic memory sits among the other types.
 
 For the build steps, see [long term memory design for conversational AI](/articles/ai-agent-long-term-memory/), with tested Python.
 

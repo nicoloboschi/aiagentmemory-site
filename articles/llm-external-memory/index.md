@@ -156,7 +156,7 @@ Hindsight runs all four in parallel, merges results with reciprocal rank fusion,
 
 ## The main agent memory tools in 2026
 
-The table below lists the most used memory systems. Licenses and star counts were checked through the GitHub API on 8 December 2026 (Mem0 70,184 stars, Hindsight 65,396; the licenses match the table). The other columns come from each project's README as read on 8 October 2026, and we did not re-read them for this update, so they may lag. Features change often, so check the repo before you commit.
+The table below lists the most used memory systems. Its columns other than licenses and stars were not re-read this pass. Licenses and star counts were checked through the GitHub API on 8 December 2026 (Mem0 70,220 stars, Hindsight 65,693; the licenses of the repos in the table match it, and none of them is archived). The other columns come from each project's README as read on 8 October 2026, and we did not re-read them for this update, so they may lag. Features change often, so check the repo before you commit.
 
 | Tool | What it is | License | Storage approach | Self-host | Hosted |
 |---|---|---|---|---|---|
@@ -171,7 +171,7 @@ The table below lists the most used memory systems. Licenses and star counts wer
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,184 GitHub stars (GitHub API, 8 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
+- **Mem0** has 70,220 GitHub stars (GitHub API, 8 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`. The older `letta-ai/letta` repo is not archived (GitHub API, 6 Dec 2026), but its last push was 18 Oct 2026.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key.
@@ -183,7 +183,7 @@ Numbers and quotes re-read on 5 to 8 December 2026:
 
 | Claim | Value | Where it was read |
 |---|---|---|
-| Mem0 GitHub stars | 70,184; license Apache-2.0 | [GitHub API](https://api.github.com/repos/mem0ai/mem0), 8 Dec 2026 |
+| Mem0 GitHub stars | 70,220; license Apache-2.0 | [GitHub API](https://api.github.com/repos/mem0ai/mem0), 8 Dec 2026 |
 | Mem0 retrieval signals | Platform: semantic, keyword, entity, temporal. Open-source library: depends on your vector store; entity boost only | [Mem0 how it works](https://docs.mem0.ai/core-concepts/how-it-works), 7 Dec 2026 |
 | Mem0 vs Hindsight BEAM 1M / 10M | Hindsight 73.9 / 64.1; Mem0 64.1 / 48.6 (Mem0 ran the comparison) | [Mem0 comparison page](https://mem0.ai/compare/mem0-vs-hindsight), 7 Dec 2026 |
 | LangGraph short-term memory | "tracks the ongoing conversation by maintaining message history within a session" | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) |

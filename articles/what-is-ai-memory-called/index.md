@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes and settings paths below were re-read on 7 December 2026.
+**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes below were re-checked on 8 December 2026, and the settings paths on 7 December 2026.
 
 ## What is AI memory?
 
@@ -54,7 +54,7 @@ If step three fails, the answer might include peanuts. Nothing in the model "for
 
 ## How ChatGPT, Claude and Gemini do it
 
-The three biggest consumer apps all use the write, store, retrieve, inject loop, with different choices at each step. The settings paths and quoted sentences below were checked against each vendor's help page on 7 December 2026.
+The three biggest consumer apps all use the write, store, retrieve, inject loop, with different choices at each step. The quoted sentences below were re-checked against each vendor's help page on 8 December 2026, and the settings paths on 7 December 2026.
 
 | | ChatGPT | Claude | Gemini |
 |---|---|---|---|
@@ -67,11 +67,11 @@ The three biggest consumer apps all use the write, store, retrieve, inject loop,
 
 In June 2026 OpenAI said its current memory is built on dreaming, a background process that learns from many conversations and synthesizes ChatGPT's memory state. The memories it makes can be reviewed in a memory summary page ([OpenAI, "Dreaming: Better memory for a more helpful ChatGPT", 4 June 2026](https://openai.com/index/chatgpt-memory-dreaming), read 8 December 2026). So some saving now happens in the background, not only during the chat.
 
-ChatGPT has two settings. **Reference saved memories** covers details it stores as memories. **Reference chat history** lets it draw on past conversations. OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) says: "Memory does not retain every detail from every conversation." It also says "Saved memories are stored separately from chat history" and "Deleting the original chat does not automatically delete a separate saved memory" (re-read 7 December 2026). To see and clean up what it holds, see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
+ChatGPT has two settings. **Reference saved memories** covers details it stores as memories. **Reference chat history** lets it draw on past conversations. OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) says: "Memory does not retain every detail from every conversation." It also says "Saved memories are stored separately from chat history" and "Deleting the original chat does not automatically delete a separate saved memory" (re-checked 8 December 2026). To see and clean up what it holds, see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
 
 ### Claude
 
-Claude saves memory as "a set of individual topics as you chat, rather than summarizing conversations after they end," per [Anthropic's help article](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context). Its chat search uses retrieval-augmented generation, and those searches "will appear as tool calls during your conversations." Each project has its own memory space. By default Claude does not store topics related to personal or sensitive subject matter. Some things are never saved even if you ask, including government ID numbers, criminal history, financial account numbers and immigration status (re-read 7 December 2026).
+Claude saves memory as "a set of individual topics as you chat, rather than summarizing conversations after they end," per [Anthropic's help article](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context). Its chat search uses retrieval-augmented generation, and those searches "will appear as tool calls during your conversations." Each project has its own memory space. By default Claude does not store topics related to personal or sensitive subject matter. Some things are never saved even if you ask, including government ID numbers, criminal history, financial account numbers and immigration status (the quote re-checked 8 December 2026; the rest on 7 December).
 
 ### Gemini
 
@@ -108,7 +108,7 @@ Dates are a common miss: "last Tuesday" has to become a real day before the sear
 
 Facts change. "Lives in Berlin" should replace "lives in Paris," not sit next to it. Systems handle this by overwriting, by marking old facts as outdated, or by letting the user edit the list. Deletion also has to work end to end for privacy.
 
-Developers who build their own agent pick a tool for these parts or write them. Open-source memory servers bundle all four. **[Hindsight](https://github.com/vectorize-io/hindsight)** (MIT), for example, uses an LLM to extract facts, entities and dates on write, stores them in PostgreSQL with pgvector, and searches by meaning, keywords, entity links and time in parallel. For update logic, it merges related facts into **observations** that are refined as new evidence arrives, not overwritten. The tradeoff: every write calls an LLM, so writes cost more than a plain vector store. Hindsight's own result is the long-history one: 64.1 at 10M tokens against Mem0's 48.6 on Mem0's comparison page, checked 7 December 2026 (Mem0 ran that comparison). Its cost: by Mem0's measurement it returns about 27K tokens per retrieval at that size, against under 7K for Mem0, so set its token budget lower if prompt size matters. See [how Hindsight works](/articles/ai-memory-hindsight/).
+Developers who build their own agent pick a tool for these parts or write them. Open-source memory servers bundle all four. **[Hindsight](https://github.com/vectorize-io/hindsight)** (MIT), for example, uses an LLM to extract facts, entities and dates on write, stores them in PostgreSQL with pgvector, and searches by meaning, keywords, entity links and time in parallel. For update logic, it merges related facts into **observations** that are refined as new evidence arrives, not overwritten. The tradeoff: every write calls an LLM, so writes cost more than a plain vector store. Hindsight's own result is the long-history one: 64.1 at 10M tokens against Mem0's 48.6 on Mem0's comparison page, checked 8 December 2026 (Mem0 ran that comparison; its figures matched that day). Its cost: by Mem0's measurement it returns about 27K tokens per retrieval at that size, against under 7K for Mem0, so set its token budget lower if prompt size matters. See [how Hindsight works](/articles/ai-memory-hindsight/).
 
 ### How popular memory tools run the four steps
 
@@ -201,7 +201,7 @@ Either. In Mem0 and Hindsight an extractor model reads each exchange and picks t
 
 ### Can you see and change what ChatGPT remembers?
 
-Yes. OpenAI's memory help pages describe a memory summary that shows what ChatGPT has remembered and refreshes as you chat. It is a partial view: OpenAI says it may leave out less relevant items, and you can ask in chat whether something was remembered. Deleting a memory stops it being used for personalization, but past chats can still mention it, so delete the chat too (OpenAI Help Center, memory FAQ, read 7 December 2026). The help pages are undated, so we cannot give a rollout date.
+Yes. OpenAI's memory help pages describe a memory summary that shows what ChatGPT has remembered and refreshes as you chat. It is a partial view: OpenAI says it may leave out less relevant items, and you can ask in chat whether something was remembered. Deleting a memory stops it being used for personalization, but past chats can still mention it, so delete the chat too (OpenAI Help Center, memory FAQ, quotes re-checked 8 December 2026). The help pages are undated, so we cannot give a rollout date.
 
 ### Does AI load things into memory on its own?
 
