@@ -17,13 +17,13 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 
 | Step | Zep (its docs) | Hindsight (its docs) |
 |---|---|---|
-| List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (1 to 100, default 50) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
+| List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (default 50; the reference gives no maximum) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
 | Chat threads | Episodes added to a thread carry `thread_uuid` (Zep's episode reference, read 6 Dec 2026). | Not applicable. Put the speaker's name in the text. |
 | Expired items | The list can return `expired_at` and `wait_status` on an episode. Zep's episode reference shows both as sample fields and does not say when they are set. | Not described in the retain docs we read. |
-| Bulk load | Zep's Mem0-migration guide says to import history through the Batch API, directly or through `zep-ingest` (read 8 Dec 2026). The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call. |
+| Bulk load | `zep-ingest` is "the recommended path for backfills and other bulk imports" (its docs, read 8 Dec 2026). Zep's Mem0-migration guide points to the Batch API, directly or through `zep-ingest`. The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call (Zep's batch docs, read 6 Dec 2026). |
 | Graph address | The graph UUID, which is not the user's uuid (v3-to-v4 guide, read 8 Dec 2026). | A `bank_id` you name. Our loader uses one bank per graph. | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
 | Order | Items in a batch are processed in the order added. Zep's guide says to submit each graph in chronological order. | Not stated in the docs we read. Each item's `timestamp` sets the date its facts carry. |
-| Same item twice | Not covered in the batch docs we read. | The same `document_id` replaces the document, so a re-run does not duplicate. |
+| Same item twice | Not covered in the batch docs we read. | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed. A re-run does not duplicate. |
 | Timestamps | `zep-ingest` rejects a `created_at` with no timezone offset before any call. | ISO 8601. The value `"unset"` stores text with no time. |
 
 ## Step 1: Export the episodes from Zep
@@ -58,7 +58,7 @@ def export_graph(graph_uuid):
             break
 ```
 
-The script reads one graph at a time. Keep the list of user uuids you want to move in your own app and pass each one in.
+The script reads one graph at a time. Keep the list of user uuids you want to move in your own app and pass each one in. The script calls the REST endpoint directly. Zep's SDK list methods return only the first page in Python `.items` and TypeScript `.data`; to use the SDK, iterate the pager, as Zep's episode reference says (read 8 December 2026).
 
 If your chats went into Zep threads, check that the graph export has them. Episodes added to a thread carry a `thread_uuid` field (Zep's v4 reference, read 6 December 2026). We did not test whether the graph list returns every thread message, so count them on one user first. To read the raw messages with their `role` and `name`, use Zep's List thread messages endpoint, `GET https://api.getzep.com/api/v4/threads/{thread_uuid}/messages`, which pages the same way.
 
@@ -104,7 +104,9 @@ def load_user(graph_uuid):
 
 Sort the episodes by `reference_time` before the loop if your export is not already in time order. Zep's guide says to submit each graph in chronological order, and the code above does not sort.
 
-The `retain_batch` signature and the item keys above match the `hindsight-client` 1.3.1 wheel on PyPI (read 7 December 2026). The Zep list call matches Zep's episode reference (read 7 December 2026): a POST with `Api-Key` auth, `page_size` 1 to 100 and `next_cursor`. We did not run this against a live Zep project or Hindsight server. Check the field names against one real Zep response first, then test one user before a full run.
+The loader gives each episode its own `document_id`, so a re-run replaces each one. Hindsight's retain docs (read 8 December 2026) say a full conversation should be retained as one item, and that items sharing a `document_id` go into one document in request order. Do not split one thread's messages across two `retain_batch` calls under the same `document_id`: a second call with that id is an upsert, so Hindsight deletes the document and its memories before it inserts the new content, and the first part is lost. If you want one document per thread, send the whole thread in one call.
+
+The `retain_batch` signature and the item keys above match the `hindsight-client` 1.3.1 wheel on PyPI (read 7 December 2026). The Zep list call matches Zep's episode reference (read 7 December 2026): a POST with `Api-Key` auth, `page_size` (default 50) and `next_cursor`. We did not run this against a live Zep project or Hindsight server. Check the field names against one real Zep response first, then test one user before a full run.
 
 For a big history, `retain_async=True` returns an `operation_id` at once and the work runs in the background, per Hindsight's docs.
 

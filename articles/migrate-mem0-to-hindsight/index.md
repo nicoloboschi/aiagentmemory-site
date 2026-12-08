@@ -22,7 +22,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 | Structured export | Memory Export builds data from a Pydantic schema. That is a generated view, not a copy of each memory. | Not offered. |
 | Write memories in | Not covered on this page. | `retain_batch(bank_id, items=[...])`, which Hindsight's docs call "the recommended approach". |
 | Store text as written | `add(messages, infer=False)` stores each message verbatim, with no LLM step (Direct Import doc, read 8 Dec 2026). | No switch for this in the retain docs we read. "The content itself is never stored verbatim" (read 8 Dec 2026). |
-| Same item twice | Direct Import (`infer=False`) drops exact repeats in the same scope, by hash of the text. It does not catch two phrasings of one fact (Mem0 Direct Import doc, read 8 Dec 2026). | The same `document_id` replaces the document, so a re-run does not duplicate. |
+| Same item twice | Direct Import (`infer=False`) drops exact repeats in the same scope, by hash of the text. It does not catch two phrasings of one fact (Mem0 Direct Import doc, read 8 Dec 2026). | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed (retain docs, read 8 Dec 2026). A re-run does not duplicate. |
 | Open-source `mem0ai` library | `get_all` takes `filters`, `top_k` (default 20) and `show_expired`. It has no `page` argument. | Not applicable. |
 
 ## Step 1: Export your memories from Mem0
