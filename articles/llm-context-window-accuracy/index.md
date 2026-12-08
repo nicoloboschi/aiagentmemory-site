@@ -93,6 +93,19 @@ Every fix follows the same idea: send the model less, but better. In rough order
 | Sub-agents | Long multi-step tasks | More calls, coordination overhead |
 | External memory system | Cross-session memory, growing history | Extra service, write-time LLM cost |
 
+### Which fix for which symptom
+
+Match what you see to the cause, then try the first fix in its row. Each row uses a fact from this page.
+
+| Symptom | Usual cause | First fix | Section above |
+|---|---|---|---|
+| Facts in the middle of a long prompt get missed | Lost in the middle: position matters | Move key facts and the question to the edges; test a few positions | Lost in the middle |
+| A long conversation forgets early decisions | Old turns pushed out or buried under new ones | Compact old turns; keep long-lived facts outside the prompt | Summarization and compaction |
+| A coding agent says the window is full after a few prompts | Setup files and tool output fill the window before you type | Run /compact, check /context, start a new session per task | Overflow, coding agents |
+| Answers on a long document are wrong or costly | The whole document is sent on every call | Retrieve only the matching passages; compare against that baseline | Retrieval |
+| The API rejects input with "prompt is too long" | The input is over the model's limit | Shorten it or retrieve; the error is the limit working | Overflow |
+| Cost climbs with every agent step | The whole history is resent each call | Clear old tool output, use sub-agents; caching lowers the price of a repeated prefix but still uses window space | Cost and latency grow with every token |
+
 ### Retrieval
 
 **Retrieval-augmented generation** stores documents in an index and puts only the top matches into the prompt ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)). It turns a 500K-token document into a few thousand relevant tokens, which helps cost, latency and accuracy at once. The weak point is retrieval quality: if the right passage isn't retrieved, the model can't use it.

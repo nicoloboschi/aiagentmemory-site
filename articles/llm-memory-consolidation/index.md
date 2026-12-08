@@ -229,6 +229,8 @@ Consolidation is a lossy, LLM-driven rewrite of your data. These are the failure
 
 **Compounding drift.** Summaries of summaries lose detail at each level. Reflections built on reflections can move far from what was actually said. Keep raw episodes as the ground truth and rebuild derived layers when needed.
 
+**Memory can get worse as it is rewritten.** A May 2026 study had an LLM rewrite agent trajectories into a memory bank that it updated after every run. Memory use first rose, then fell, and could drop below a no-memory baseline. Even when it consolidated from ground-truth solutions, GPT-5.4 failed 54% of the ARC-AGI problems it had solved without memory. The same trajectories gave different memories under different update schedules. A control that kept only the raw trajectories stayed competitive, and in the authors' controlled stream test, keeping raw episodes doubled accuracy against forced consolidation. Their advice is to treat raw episodes as evidence and gate consolidation on purpose instead of firing it after every interaction ([arXiv 2605.12978](https://arxiv.org/abs/2605.12978), 13 May 2026; authors' results, read 8 December 2026). Hindsight keeps raw facts searchable next to its observations, and its auto-consolidation switch (`HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`) lets you gate the pass.
+
 **Lag.** Background consolidation means the newest facts may not be merged yet when the next question arrives. Retrieval should search raw recent memories as well as consolidated ones.
 
 **Cost.** Every consolidation pass is LLM calls. Batch work, trigger on thresholds rather than every message, and use a smaller model for rating and extraction.
@@ -272,7 +274,7 @@ Consolidation merges many records into fewer, better memories; forgetting lowers
 
 ### Does memory consolidation actually improve agents?
 
-Often, but test it. REM (arXiv 2610.27377) reports 27.6% vs 24.9% resolved coding tasks at 17% lower cost when runs are consolidated into small structured documents. A controlled study of driving agents (arXiv 2610.27714) found a consolidated rulebook's lead disappeared on fresh data and was matched by a 15-token caution instruction. ARISE (arXiv 2611.23588, November 2026) builds the same test into the loop: a consolidated rule is kept only if accuracy on held-out cases rises. Compare against no memory and a short fixed prompt.
+Often, but test it. REM (arXiv 2610.27377) reports 27.6% vs 24.9% resolved coding tasks at 17% lower cost when runs are consolidated into small structured documents. A controlled study of driving agents (arXiv 2610.27714) found a consolidated rulebook's lead disappeared on fresh data and was matched by a 15-token caution instruction. ARISE (arXiv 2611.23588, November 2026) builds the same test into the loop: a consolidated rule is kept only if accuracy on held-out cases rises. A May 2026 study (arXiv 2605.12978) found consolidated memory could fall below no memory as it was rewritten, and keeping the raw episodes did as well as consolidating them. Compare against no memory and a short fixed prompt.
 
 ### What are the self-reflection patterns for autonomous agents?
 
