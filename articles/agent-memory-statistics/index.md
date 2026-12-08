@@ -171,7 +171,7 @@ The November raw data is in [agent-memory-stats-2026-11-17.json](/data/agent-mem
 
 **An agent memory project is software that stores what an AI agent learns across sessions (facts, preferences, past events) and returns the relevant parts to the model later.** We counted libraries, servers and agent plugins whose main job is that. We left out vector databases, general agent frameworks and chat apps that only have a memory feature.
 
-The list has 23 GitHub repositories. It covers every system on our [agent memory leaderboard](/articles/agent-memory-leaderboard/), the projects compared in [open source agent memory on GitHub](/articles/open-source-memory-systems-compared/), and newer projects with more than 1,000 stars, such as claude-mem, MemPalace and agentmemory.
+The list has 23 GitHub repositories. It covers every system on our [agent memory leaderboard](/articles/agent-memory-leaderboard/), the projects compared in [open source agent memory on GitHub](/articles/open-source-memory-systems-compared/), and newer projects with more than 1,000 stars, such as [claude-mem](/articles/claude-mem/), MemPalace and agentmemory.
 
 ## Agent memory GitHub statistics
 

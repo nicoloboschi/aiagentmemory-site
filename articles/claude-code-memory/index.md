@@ -178,7 +178,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,143 GitHub stars on 7 December 2026 (22:11 UTC; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,143 GitHub stars on 7 December 2026 (22:11 UTC; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
 
 How it works, per the README:
 

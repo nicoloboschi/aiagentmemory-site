@@ -21,7 +21,8 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | `letta` server repository | 25,677 stars; last push 18 October 2026; its README says the V1 server is retired | GitHub API and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
 | Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | Letta pricing page (read 7 Dec) |
-| Database engine | Not named in the Letta Code README | Letta Code README (read 7 Dec) |
+| Database engine | Not named in the Letta Code README or the self-hosting docs; the App Server Docker setup persists `/root/.letta` | Letta Code README and self-hosting docs (read 8 Dec) |
+| Docker setup | `letta-ai/letta-app-server-deployment`: Dockerfile, Compose, Railway and Fly.io configs; App Server on port 4500 | Letta self-hosting docs and the deployment repo (read 8 Dec) |
 
 ## What is Letta AI?
 
@@ -138,7 +139,7 @@ The method names and parameters above match `letta-client` 1.12.1. Check the pac
 
 ## Letta pricing and hosting
 
-Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/letta-code/pricing), checked 7 December 2026:
+Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/letta-code/pricing), checked 8 December 2026:
 
 | Plan | Price | What you get |
 |---|---|---|
@@ -196,7 +197,7 @@ In the classic Letta API, core memory was a set of memory blocks, each with a la
 
 ### Which database does Letta store agents in?
 
-Neither the Letta Code README (read 7 December 2026) nor the docs we read name a database engine. Local agents keep their memory as a git repository on your disk, and message search on a local backend is full-text only. Letta Cloud holds agent state, memory and conversations in its hosted service. For the self-hosted App Server, check its quickstart before you pick storage.
+Letta's docs do not name a database engine (Letta Code README and self-hosting docs, read 8 December 2026). The local backend keeps agent state, memory and tool execution on the machine that runs it, and Letta's App Server deployment repo says to persist /root/.letta. Local agents keep their memory as a git repository on disk. Message search on a local backend is full-text only. Letta Cloud holds agent state, memory and conversations in its hosted service.
 
 ### What is MemFS?
 
@@ -240,7 +241,7 @@ A built-in tool added in Letta Code 0.34.7 (October 2026) for MemFS v2 agents. R
 
 ### How much does Letta cost?
 
-Letta Code is open source (Apache 2.0, letta-ai/letta-code) and free to run locally with your own model keys. Letta's pricing page (checked 7 December 2026) lists Free ($0, up to 3 stateful agents, 5 MiB per memory repository, bring your own keys), Pro ($20 a month, with $20 of monthly credits, up to 20 agents and 50 MiB per memory repository), Teams Pro ($20 per seat a month, with shared agents) and custom Enterprise pricing. Sandboxes bill per running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge).
+Letta Code is open source (Apache 2.0, letta-ai/letta-code) and free to run locally with your own model keys. Letta's pricing page (checked 8 December 2026) lists Free ($0, up to 3 stateful agents, 5 MiB per memory repository, bring your own keys), Pro ($20 a month, with $20 of monthly credits, up to 20 agents and 50 MiB per memory repository), Teams Pro ($20 per seat a month, with shared agents) and custom Enterprise pricing. Sandboxes bill per running hour: $0.24 (regular), $0.47 (large) and $0.70 (xlarge).
 
 ### Is there a Letta Code 2.0?
 
@@ -252,5 +253,9 @@ Nothing from Letta. Letta Code is Apache 2.0 and free to run, and its pricing pa
 
 ### Can I self-host Letta?
 
-Yes. Running letta server starts the full runtime on your own machine. If you are coming from an older setup, note that Letta's deprecation notes say the open-source Docker image is no longer supported as a backend for Letta Code, and AgentFile (.af) import and export were removed.
+Yes. Run letta server --backend local --listen ws://127.0.0.1:4500 to start the App Server on your own machine (Letta self-hosting docs, read 8 December 2026). If you are coming from an older setup, note that Letta's deprecation notes say the open-source Docker image is no longer supported as a backend for Letta Code, and AgentFile (.af) import and export were removed.
+
+### How do I run Letta in Docker?
+
+Use the App Server deployment repo, letta-ai/letta-app-server-deployment. It holds one Dockerfile and ready configs for Docker Compose, Railway and Fly.io. Clone it and run docker compose up --build -d. The container serves the App Server on port 4500 with the local backend, so agent state and memory stay on that machine. Persist /root/.letta, set LETTA_APP_SERVER_TOKEN and a model provider key, and use /readyz as the health check (Letta self-hosting docs, read 8 December 2026).
 

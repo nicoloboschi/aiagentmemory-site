@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 202
 
 **Short answer (checked 6 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Hindsight is MIT-licensed with the full server included, and it reports the largest lead over Mem0 on long histories: 73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page. Mem0 returns the fewest tokens per retrieval (under 7K, by its own measure) against Hindsight's 24K to 44K. Zep, a managed temporal graph, and Letta, agents that edit their own memory files, are the picks if you want a hosted service or a different shape of memory.
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 7 December: the GitHub stars, licence and last push of all eleven repos (one API pull, about 21:40 UTC), the Honcho home page and evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Mem0, Zep, Letta, Honcho, Hindsight, Cognee and Supermemory (table in the section on cost). On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 8 December: the GitHub stars of all eleven repos (read from each repo's GitHub page, about 04:14 UTC), and on 7 December their licences and last push dates (one API pull, about 21:40 UTC); also the Honcho home page and evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Mem0, Zep, Letta, Honcho, Hindsight, Cognee and Supermemory (table in the section on cost). On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
 
 This page is the reference table. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -58,23 +58,23 @@ Each price below is from the vendor's own pricing page, read on 7 December 2026.
 
 Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/letta-code/pricing, honcho.dev, hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
 
-### Repo check, 7 December 2026
+### Repo check, 8 December 2026
 
-Read from the GitHub API on 7 December 2026, about 21:40 UTC, in one pull for all eleven repos. Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch.
+Stars were read on 8 December 2026 at about 04:14 UTC from each repo's GitHub page, for all eleven repos. Licences and last-push dates are from the GitHub API pull on 7 December 2026, about 21:40 UTC; we did not re-read them on 8 December. Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch.
 
-| Project (GitHub repo) | Stars | License | Last push |
+| Project (GitHub repo) | Stars (8 Dec) | License | Last push (7 Dec pull) |
 |---|---|---|---|
-| mem0ai/mem0 | 70,176 | Apache-2.0 | 4 Dec 2026 |
-| getzep/graphiti | 33,377 | Apache-2.0 | 7 Dec 2026 |
-| letta-ai/letta-code | 3,977 | Apache-2.0 | 7 Dec 2026 |
-| topoteretes/cognee | 33,887 | Apache-2.0 | 7 Dec 2026 |
+| mem0ai/mem0 | 70,184 | Apache-2.0 | 4 Dec 2026 |
+| getzep/graphiti | 33,381 | Apache-2.0 | 7 Dec 2026 |
+| letta-ai/letta-code | 3,979 | Apache-2.0 | 7 Dec 2026 |
+| topoteretes/cognee | 33,889 | Apache-2.0 | 7 Dec 2026 |
 | langchain-ai/langmem | 1,818 | MIT | 16 Nov 2026 |
-| supermemoryai/supermemory | 32,127 | MIT | 7 Dec 2026 |
-| hindsightai/hindsight (old vectorize-io link redirects) | 65,367 | MIT | 7 Dec 2026 |
-| plastic-labs/honcho | 8,418 | AGPL-3.0 | 7 Dec 2026 |
-| MemTensor/MemOS | 12,592 | Apache-2.0 | 7 Dec 2026 |
-| MemoriLabs/Memori | 18,207 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
-| volcengine/OpenViking | 43,317 | AGPL-3.0 | 7 Dec 2026 |
+| supermemoryai/supermemory | 32,130 | MIT | 7 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 65,401 | MIT | 7 Dec 2026 |
+| plastic-labs/honcho | 8,424 | AGPL-3.0 | 7 Dec 2026 |
+| MemTensor/MemOS | 12,598 | Apache-2.0 | 7 Dec 2026 |
+| MemoriLabs/Memori | 18,215 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
+| volcengine/OpenViking | 43,341 | AGPL-3.0 | 7 Dec 2026 |
 
 Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026). For download counts of the memory libraries in this table, see [memory library statistics](/articles/memory-library-statistics/).
 
@@ -181,11 +181,11 @@ Mem0 extracts facts from conversations into a vector store with entity linking a
 
 ### What is OpenViking, and how does it compare?
 
-OpenViking (volcengine/OpenViking, AGPL-3.0, 43,317 GitHub stars on 7 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is in that release. Its own page is /articles/openviking-agent-memory/.
+OpenViking (volcengine/OpenViking, AGPL-3.0, 43,341 GitHub stars on 8 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is in that release. Its own page is /articles/openviking-agent-memory/.
 
 ### What is Honcho's memory, and how does it score?
 
-Honcho (Plastic Labs, AGPL-3.0, 8,418 GitHub stars on 7 December 2026) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
+Honcho (Plastic Labs, AGPL-3.0, 8,424 GitHub stars on 8 December 2026) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
 
 ### What is an AI agent memory engine?
 
@@ -206,6 +206,10 @@ Letta is built around that: each agent keeps its persona and user notes as Markd
 ### Can an LLM memory system run locally on SQLite?
 
 Some can. Cognee runs locally with small models and no LLM key, and its default stores are SQLite, LanceDB and LadybugDB, per the table above. Mnemosyne is an MIT-licensed memory layer on SQLite. Hindsight can run with an embedded Postgres (pg0) and no separate server, but its stores are PostgreSQL with pgvector, not SQLite. Check the current docs before you choose.
+
+### Which LLM memory systems can use a local model such as Ollama?
+
+Hindsight runs with 25+ LLM providers, including local ones such as Ollama, LM Studio and llama.cpp (its README). Cognee documents a local Ollama setup in its README. Graphiti's README names Ollama, vLLM, llama.cpp and LM Studio as local servers for its LLM, and Honcho's README reaches Ollama through an OpenAI-compatible endpoint. The READMEs for Mem0, LangMem, MemOS, Memori and Letta Code name no local model server (read 8 December 2026). Check each project's docs before you rely on one.
 
 ### What do Letta and Zep cost to start with?
 

@@ -2,12 +2,12 @@
 
 > What claude-mem is, how its hooks and local worker store and search your coding sessions, how to install it on Claude Code and other agents, what it costs, and when to pick something else.
 
-Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 7 December 2026 the latest release is **v17.2.6** (published 7 December 2026, 19:10 UTC; v17.2.5 came out earlier that day, at 15:06 UTC) and the repo has **122,142 stars** (GitHub API, 7 December 2026, 21:51 UTC; 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC, 121,989 on 6 December, 114,617 on 8 November, 103,771 on 28 October).
+**claude-mem is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 7 December 2026 the latest release is **v17.2.6** (published 7 December 2026, 19:10 UTC; v17.2.5 came out earlier that day, at 15:06 UTC) and the repo has **122,160 stars** (GitHub repo page, 8 December 2026, about 04:14 UTC; 122,142 at 21:51 UTC on 7 December by the GitHub API, 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC, 121,989 on 6 December, 114,617 on 8 November, 103,771 on 28 October).
 
-Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026, and the trial, release and issue lines on 7 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.6 from the same page on 5 and 7 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
+Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026, and the trial, release and issue lines on 7 December 2026, and the stars, latest release and Claude Code memory docs on 8 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.6 from the same page on 5 and 7 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -15,10 +15,10 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 122,142 (7 Dec 2026, 21:51 UTC) | GitHub API, `thedotmack/claude-mem` |
+| Stars | 122,160 (8 Dec 2026, about 04:14 UTC) | GitHub repo page, `thedotmack/claude-mem` (122,142 on 7 Dec by API) |
 | Open issues and pull requests | 81 (7 Dec 2026, 21:51 UTC; the API count includes pull requests) | GitHub API |
 | License | Apache-2.0 | GitHub API and README |
-| Latest release | v17.2.6, published 7 Dec 2026 (19:10 UTC) | GitHub releases API |
+| Latest release | v17.2.6, published 7 Dec 2026 (19:10 UTC); still the newest on 8 Dec | GitHub releases API (7 Dec) and releases/latest (8 Dec) |
 | Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
 | Requirements | Node.js 20.19+ or 22.12+; Bun and uv, installed if missing; SQLite 3 | README, System Requirements |
 | Where memory lives | `~/.claude-mem` on your machine; cloud sync is opt-in | README |
@@ -139,7 +139,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.5 (7 Dec, 15:06 UTC) | A 30-day **Cloud Sync** trial that needs no card, started on its own. The notes say nothing about the observer trial, which the README (read 7 Dec) still describes with a checkout page that asks for a payment method | Two trials, two different terms. Read the checkout page for the one you pick |
 | 17.2.6 (7 Dec, 19:10 UTC) | Observations were failing to save on databases created before the observation types grew (`security_alert`, `security_note`, `sensitive`); migration v79 fixes the table. Hooks read the local API token from the worker's own settings when `CLAUDE_MEM_DATA_DIR` is set in settings (before, every request got 401). Tunable fact granularity for Chroma indexing (#6819) | If you upgraded from 17.2.x before 7 Dec, check that new observations are being saved. The Chroma change is the one aimed at the memory-use report above |
 
-Stars: 122,142 on 7 December 2026 (GitHub API, 21:51 UTC), up from 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC and 121,989 on 6 December. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
+Stars: 122,160 on 8 December 2026 (GitHub repo page, about 04:14 UTC), up from 122,142 on 7 December (GitHub API, 21:51 UTC), 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC and 121,989 on 6 December. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
@@ -177,7 +177,7 @@ Look further if any of these apply:
 
 - **Several people or machines share the work.** Local SQLite is the default; sharing means cloud sync or TeamBrain, and the memory is still a per-person log.
 - **You want the agent to reason over history, not search it.** Nothing in claude-mem consolidates conflicting records or answers "why" questions.
-- **You rely on `<private>` tags to keep secrets out.** Open issue #6899 (opened 7 December 2026) reports that a note saved with the `save_memory` tool or `POST /api/memory/save` keeps the `<private>` block, while the README says such content is never stored. The issue is a user's report, not a confirmed fix. Until it is settled, do not save secrets that way.
+- **You rely on `<private>` tags to keep secrets out.** Issue #6899 (opened 7 December 2026) reports that a note saved with the `save_memory` tool or `POST /api/memory/save` keeps the `<private>` block, while the README says such content is never stored. The issue is a user's report, not a confirmed fix. Until it is settled, do not save secrets that way.
 - **You cannot send code summaries to a model you don't control.** Check which provider the installer selected, and prefer your own key. From 15.2.0 to 15.8.2 the fresh-install setup uploaded 30 days of filtered prompts to CMEM Cloud without asking; since 15.8.3 it asks first and "Keep everything local" sends nothing.
 - **You want no vendor account at all.** Possible, but you have to opt out explicitly.
 
@@ -205,6 +205,10 @@ Version 15.0.0 (20 October 2026) made Smart search the default: the agent runs s
 ### Does claude-mem upload my prompts?
 
 Capture and storage stay local by default. From 15.2.0 to 15.8.2 the fresh-install setup flow uploaded your filtered prompts from the last 30 days (gzip) to CMEM Cloud for hosted intent extraction without asking; 15.8.3 (2 November 2026) added a consent panel that lists each detected tool and its prompt count, uploads only ticked tools, and sends nothing if you pick Keep everything local. Prompts already uploaded by earlier versions are not removed. Excluded projects, agent-written prompts and private-tagged content are filtered out and redaction runs before any upload.
+
+### How is claude-mem different from Claude Code's built-in memory?
+
+Claude Code has two built-in layers, both plain Markdown. CLAUDE.md files are instructions you write, and auto memory is notes Claude writes itself from your corrections; auto memory loads the first 200 lines or 25KB of its MEMORY.md (Claude Code memory docs, read 8 December 2026). claude-mem is a separate plugin by a third party. Its hooks record each session's tool use, a model compresses it into observations, and a local SQLite store with a Chroma index serves the search.
 
 ### Does claude-mem only work with Claude Code?
 
