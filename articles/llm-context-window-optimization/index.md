@@ -2,7 +2,7 @@
 
 > LLM context window optimization in practice: token budgets, compaction, tool result clearing, prompt caching, retrieval and memory, with real API settings.
 
-Source: https://aiagentmemory.org/articles/llm-context-window-optimization/ · Updated 2026-10-12 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-context-window-optimization/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **LLM context window optimization** means deciding, on every request, which tokens the model sees: a fixed budget for instructions, tools, history, retrieved data and output, then compaction, tool-result clearing, caching and retrieval to stay inside it. The goal isn't filling a 1M-token window. It's sending the smallest context that still holds the answer.
@@ -173,6 +173,8 @@ These ideas carry over to any coding agent. For memory that persists across sess
 | Large documents, one question at a time | Retrieval with a token cap | Rerank before packing |
 | Facts needed across sessions | External memory store | Periodic consolidation |
 | Coding agent loses track in long sessions | `/compact` with instructions, `/clear` between tasks | Notes file or memory the agent writes to |
+
+For the largest context window each provider lists, see [largest context window LLM](/articles/context-window-llm-ranking/).
 
 Measure after each change. Track input tokens per request, cache hit rate, and task accuracy at your real context lengths. A change that saves tokens but drops answers isn't an optimization.
 

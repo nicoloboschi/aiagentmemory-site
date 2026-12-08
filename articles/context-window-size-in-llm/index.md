@@ -1,11 +1,11 @@
 # LLM Context Window Comparison: Largest Models (2026)
 
-> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 6 December 2026, with long-context pricing.
+> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 8 December 2026, with long-context pricing.
 
 Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**Which LLM has the largest context window?** As of 7 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x, DeepSeek V4 and Grok 4.3 models list 1M. Max output ranges from 64K to 384K.
+**Which LLM has the largest context window?** As of 8 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x, DeepSeek V4 and Grok 4.3 models list 1M. Max output ranges from 64K to 384K.
 
 The rest of this page is a sourced LLM context window comparison: hosted models, open-weight models, what long prompts cost, and why the biggest number isn't always the one to pick. If you want the basics first, read [what the context window of an LLM is](/articles/context-window-of-an-llm/).
 
@@ -20,7 +20,7 @@ Two cautions apply to any context window ranking:
 
 ## Context window comparison table: hosted APIs
 
-The OpenAI and Google rows were checked on 6 December 2026 against each provider's model page (context window and max output). The Anthropic, DeepSeek and xAI rows were checked on 7 December 2026 against those providers' own docs. The Anthropic rows come from platform.claude.com; the xAI rows from docs.grok.com, which docs.x.ai now redirects to.
+The OpenAI and Google rows were checked on 6 December 2026 against each provider's model page (context window and max output). The Anthropic, DeepSeek and xAI rows were checked on 7 December 2026 against those providers' own docs. The OpenAI, Anthropic, Gemini 3.1 Pro, DeepSeek and xAI rows were read again on 8 December 2026, and all matched. The Anthropic rows come from platform.claude.com; the xAI rows from docs.grok.com, which docs.x.ai now redirects to.
 
 | Provider | Model (API ID) | Context window | Max output | Source |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 A few things stand out:
 
 - **1M is the new default.** Anthropic's models page (read 8 December 2026) lists a 1M-token window for all four 5.x models. Its context-window page (read 8 December 2026) lists the 1M models as Fable 5.x, Mythos 5.x, Opus 5.5 down to 4.6, Sonnet 5.5, 5 and 4.6, and Haiku 5.5. Haiku 5.5 is the only one with a higher price for long prompts (over 100,000 tokens).
-- **OpenAI's window includes output.** GPT-6.2 Sol's 1.05M window allows up to 922,000 input tokens, leaving room for its 128,000-token output.
+- **OpenAI's window includes output.** All four GPT-6 models in the table allow up to 922,000 input tokens, leaving room for their 128,000-token output (OpenAI model pages, 8 December 2026).
 - **DeepSeek allows the longest output** in this list, at up to 384K tokens.
 - **xAI's newest model has a smaller window.** grok-4.7 lists 500K, half of the older grok-4.3.
 
@@ -66,7 +66,7 @@ Open-weight models publish their limits in the model card. These numbers come fr
 | Gemma 4 (12B, 31B, 26B MoE) | 256K | Apache 2.0 | [Hugging Face card](https://huggingface.co/google/gemma-4-31B-it) |
 | gpt-oss-120b, gpt-oss-20b | 131,072 | Apache 2.0 | [Hugging Face card](https://huggingface.co/openai/gpt-oss-120b) |
 
-*Checked 7 December 2026 against the model cards: Llama 4 Scout (card only; the repo is gated), Kimi K3, MiniMax-M3, DeepSeek-V4.1-Flash, Mistral Small 4 and Gemma 4 31B. GLM-5.3, gpt-oss-120b and Qwen3.8-27B were read from their config.json files that day, since their cards state no window or a different one (the GLM-5.3 config says 1,048,576; gpt-oss-120b says 131,072; Qwen3.8-27B's config says 262,144 native, and its card says it extends to 1M). Llama 4 Maverick, Mistral Medium 3.5 and Large 3 were not re-read this time.*
+*Checked 7 December 2026 against the model cards (Llama 4 Scout and Kimi K3 re-read 8 December 2026): Llama 4 Scout (card only; the repo is gated), Kimi K3, MiniMax-M3, DeepSeek-V4.1-Flash, Mistral Small 4 and Gemma 4 31B. GLM-5.3, gpt-oss-120b and Qwen3.8-27B were read from their config.json files that day, since their cards state no window or a different one (the GLM-5.3 config says 1,048,576; gpt-oss-120b says 131,072; Qwen3.8-27B's config says 262,144 native, and its card says it extends to 1M). Llama 4 Maverick, Mistral Medium 3.5 and Large 3 were not re-read this time.*
 
 Running these at full length takes a lot of GPU memory, mostly for the KV cache. The details, plus Ollama and llama.cpp settings, are in our guide to the [largest context window open-source LLMs](/articles/largest-context-window-llm-open-source/).
 
@@ -141,7 +141,7 @@ Treat the config value as a hint and the model card as the authority. Qwen3-8B's
 - **Running locally:** the limit is your GPU memory, not the model card.
 - **Agents whose history keeps growing:** no window holds months of sessions. An external memory layer such as [Hindsight](https://github.com/vectorize-io/hindsight) (MIT, full server open source) or Mem0 stores facts outside the model and sends back only the relevant ones.
   - **Win (Vectorize's own numbers):** Hindsight reports 73.9 on BEAM 1M and 64.1 on BEAM 10M. On Mem0's comparison page, the same tests give Hindsight 73.9 against Mem0's 64.1 at 1M, and 64.1 against 48.6 at 10M. That page is Mem0's, not an independent test. Other vendors report higher BEAM scores under their own settings, Cognee and past.dev among them.
-  - **Limit:** Hindsight sends more context per question. Mem0's measurement puts it at about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0, so it uses more of the window, not less. Writes also call an LLM.
+  - **Limit:** Hindsight sends more context per question. Mem0's measurement puts it at about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0, so it uses more of the window, not less. By default, writes also call an LLM.
   - See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 

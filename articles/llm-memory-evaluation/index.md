@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**Short answer (checked 7 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
+**Short answer (checked 8 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
 
 **LLM memory evaluation** means testing whether a model or agent can recall, update and reason over information from earlier sessions. The standard benchmarks are **LoCoMo** and **LongMemEval**, with **MemoryAgentBench** and **BEAM** as harder, newer tests. Each feeds a long chat history to the system, then asks questions only that history can answer.
 
@@ -46,7 +46,7 @@ The QA task has five categories: **single-hop, multi-hop, temporal, open-domain 
 Two details trip people up:
 
 - **The released set is smaller than the paper's.** The [LoCoMo repo](https://github.com/snap-research/locomo) ships `locomo10.json` with **ten** conversations, "a subset of the conversations released previously" (the first arXiv version had 50). Vendor scores labeled LoCoMo or LoCoMo10 use this set.
-- **The answer key has errors.** An independent audit on GitHub (`dial481/locomo-audit`, read 7 December 2026) finds 99 of 1,540 non-adversarial questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, 13 debatable and 3 incomplete answers. Its README also reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says its author works on a competing memory product, which we did not confirm. Read its [AUDIT_REPORT.md](https://github.com/dial481/locomo-audit/blob/main/AUDIT_REPORT.md) before you quote it.
+- **The answer key has errors.** An independent audit on GitHub (`dial481/locomo-audit`, read 8 December 2026) finds 99 of 1,540 non-adversarial questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, 13 debatable and 3 incomplete answers. Its README also reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says its author works on a competing memory product, which we did not confirm. Read its [AUDIT_REPORT.md](https://github.com/dial481/locomo-audit/blob/main/AUDIT_REPORT.md) before you quote it.
 - **Vendors often change the metric.** Many memory papers, such as the [Mem0: building production-ready AI agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/) ([arXiv 2504.19413](https://arxiv.org/abs/2504.19413)), report LLM-as-judge accuracy instead of the original F1, so their numbers aren't on the same scale as the LoCoMo paper.
 
 ## LongMemEval: five long-term memory abilities
@@ -63,7 +63,7 @@ It tests five abilities:
 
 Question types in the data are `single-session-user`, `single-session-assistant`, `single-session-preference`, `multi-session`, `knowledge-update` and `temporal-reasoning`. Abstention questions have a `question_id` ending in `_abs`.
 
-There are three history sizes. **Oracle** holds only the evidence sessions. **LongMemEval_S** is about 115K tokens per question. **LongMemEval_M** has about 500 sessions, roughly 1.5M tokens. In the paper's table (checked 7 December 2026), GPT-4o scores 0.870 on oracle histories and 0.606 on the full S history, a 30.3% drop. Answers are judged by GPT-4o, which the authors report agrees with human experts more than 97% of the time.
+There are three history sizes. **Oracle** holds only the evidence sessions. **LongMemEval_S** is about 115K tokens per question. **LongMemEval_M** has about 500 sessions, roughly 1.5M tokens. In the paper's long-context pilot study (Figure 3b, checked 8 December 2026), GPT-4o scores 0.870 on oracle histories and 0.606 on the full S history, a 30.3% drop. Answers are judged by GPT-4o, which the authors report agrees with human experts more than 97% of the time.
 
 The paper also tested fixes. Adding extracted user facts to the retrieval index raised recall@k by about 9.4% and final accuracy by about 5.4% on average across models. Time-aware query expansion raised temporal-reasoning recall by 6.8% to 11.3%, and only when a strong LLM wrote the expansion. For more on the time problem, see [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/).
 
@@ -120,7 +120,7 @@ The paper deliberately doesn't name the system it tested, describing it as a rep
 extract, embed, classify, synthesize design, and names Hindsight, Mem0 and AriadneMem only as examples of
 that pattern. None of them was scored, so there's no ranking to read here. The abstract points to
 `github.com/amazon-science/feb-30-benchmark` for the benchmark, pipeline and scoring code; that URL still
-returned 404 on 18 October 2026, on 6 December 2026 and again on 7 December 2026 (checked this run), so expect to wait for the release.
+returned 404 on 18 October 2026, on 6, 7 and 8 December 2026 (checked this run), so expect to wait for the release.
 
 What you can do today is the cheap version of the same idea: after ingesting a history, **dump what your
 memory system stored and read it**. Systems that keep evidence make this easier. Hindsight's observations,
@@ -189,7 +189,7 @@ Before comparing two numbers, check:
 
 ## Where Hindsight fits
 
-Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 7 December 2026; the figures match) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
+Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 8 December 2026; the figures match) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
 
 Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, read 8 December 2026): **91.4** with Gemini-3 and **89.0** with GPT-OSS-120B, judged by GPT-OSS-120B. The site's 94.6 is newer and has no judge named in the sources we checked, so do not put the two in one column. Mem0's comparison page does not name its judge or answer model either. Ask for both before you compare the rows.
 
@@ -200,7 +200,7 @@ Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12
 | BEAM 1M | 73.9 | 64.1 | 43.6K / 6.7K |
 | BEAM 10M | 64.1 | 48.6 | about 27K / under 7K |
 
-Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 7 December 2026. Mem0 says its token figures are "mean tokens per retrieval call." Both sets of scores are vendor-run, with different settings.
+Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 8 December 2026. Mem0 says its token figures are "mean tokens per retrieval call." Both sets of scores are vendor-run, with different settings.
 
 Other vendors' LongMemEval S answer scores, as copied in Hindsight's arXiv paper (Table 3, read 8 December 2026; they come from Supermemory's report, with a GPT-4o judge): Zep 71.2 and Supermemory 81.6 with GPT-4o, and Supermemory 85.2 with Gemini-3. Supermemory's README also gives 95% Recall@15 on LongMemEval. That is a retrieval score, so it can't be set beside an answer score.
 
@@ -209,7 +209,7 @@ The two systems are close on LongMemEval and LoCoMo. The gap shows on BEAM, wher
 Three points for your own tests:
 
 - **Evidence you can inspect.** Hindsight's observations keep their supporting facts and a `proof_count` (how many stored facts back each one), so you can check which stored belief a wrong answer came from. This is the store-level check described above.
-- **Every write costs model calls.** Retain uses an LLM to extract facts, so a benchmark run also measures model spend, not only accuracy.
+- **Writes cost model calls by default.** Retain uses an LLM to extract facts in its default modes, so a benchmark run also measures model spend. The `chunks` mode skips that call but stores no extracted facts.
 - **More context per retrieval.** Mem0's comparison page measured 23.9K to 43.6K tokens per retrieval for Hindsight, against under 7K for Mem0. Hindsight can cap this with `max_tokens`; test at the budget you plan to use. The FEB-30 paper did not score Hindsight, so there is no store-level result for it.
 
 For a side-by-side reading, see [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For every published score with who ran it, see the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
@@ -287,7 +287,7 @@ Treat them as self-reported claims. Each vendor picks its own answer model, judg
 
 ### Are the LoCoMo scores reliable?
 
-Treat them with care. A public audit (github.com/dial481/locomo-audit, read 7 December 2026) found 99 of 1,540 non-adversarial LoCoMo questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, and 16 debatable or incomplete answers. Its README reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says the author works on a competing memory product; we did not confirm that. Read its AUDIT_REPORT.md before quoting it, and rerun on a fixed set of questions.
+Treat them with care. A public audit (github.com/dial481/locomo-audit, read 8 December 2026) found 99 of 1,540 non-adversarial LoCoMo questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, and 16 debatable or incomplete answers. Its README reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says the author works on a competing memory product; we did not confirm that. Read its AUDIT_REPORT.md before quoting it, and rerun on a fixed set of questions.
 
 ### How do I run an ablation on my agent memory?
 

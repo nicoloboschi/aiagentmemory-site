@@ -2,7 +2,7 @@
 
 > Cognee alternatives compared: Mem0, Graphiti, Zep, Letta, Hindsight, MemPalace and Supermemory. What each does, licenses, self-hosting and pricing, checked October 2026.
 
-Source: https://aiagentmemory.org/articles/cognee-alternatives/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/cognee-alternatives/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Cognee alternatives** are other memory systems for AI agents: Mem0, Graphiti, Zep, Letta, Hindsight, MemPalace and Supermemory. People look for one when Cognee's knowledge-graph pipeline is more than they need for simple per-user memory, when they want temporal fact tracking in open source, or when they want the agent itself to manage memory. For that second reason, Graphiti and Hindsight both fit; Graphiti needs a graph database, while Hindsight runs its graph and temporal recall on Postgres, all in the MIT release.
@@ -144,8 +144,10 @@ Match the tool to what your memory is made of. For the open-source projects by l
 Three checks before you switch:
 
 1. **Do you need a graph database?** Graphiti does. Cognee ships local defaults and can swap in production backends. Hindsight and Mem0's server run on Postgres.
-2. **Who calls the LLM, and how often?** Mem0, Graphiti and Hindsight extract with an LLM on every write. Cognee can use a local model, and MemPalace calls no model at all.
+2. **Who calls the LLM, and how often?** Mem0 and Graphiti extract with an LLM on every write, and Hindsight does by default (its `chunks` retain mode skips the call). Cognee can use a local model, and MemPalace calls no model at all.
 3. **Can you move data later?** Cognee documents imports from Mem0, Letta, Zep and Graphiti. Check the export path of whatever you pick, too.
+
+For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 
 ## FAQ

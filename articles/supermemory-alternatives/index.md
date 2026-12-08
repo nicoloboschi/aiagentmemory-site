@@ -2,7 +2,7 @@
 
 > Supermemory alternatives compared (Oct 2026): Hindsight, Mem0, Zep, Graphiti, Letta, Cognee, Honcho. Licenses, self-hosting, memory models, benchmarks, pricing.
 
-Source: https://aiagentmemory.org/articles/supermemory-alternatives/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/supermemory-alternatives/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Supermemory alternatives** are other memory layers for AI agents: Hindsight, Mem0, Zep, Graphiti, Letta, Cognee and Honcho. People usually look for one when they need **fully open-source, self-run infrastructure** (Supermemory's local server is a closed-source binary), want memory without bundled RAG and connectors, or need a different memory model such as a temporal graph or an agent that manages its own memory.
@@ -131,7 +131,9 @@ Start from why you're leaving.
 Two checks before you switch:
 
 1. **Do you rely on Supermemory's RAG and connectors?** Most alternatives are memory-only. You'd pair them with your own retrieval stack; see RAG vs agent memory for where the line falls.
-2. **Who pays for extraction?** Self-hosting removes per-token platform fees, but Mem0, Graphiti, Honcho and Hindsight all call an LLM on writes. Estimate tokens per message before comparing bills.
+2. **Who pays for extraction?** Self-hosting removes per-token platform fees, but Mem0, Graphiti and Honcho call an LLM on writes, and Hindsight does by default (its `chunks` retain mode skips the call). Estimate tokens per message before comparing bills.
+
+For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 Vectorize publishes its own [Supermemory alternatives roundup](https://vectorize.io/articles/supermemory-alternatives); like any comparison from a memory vendor, read it as such. For a neutral fact sheet across eleven systems, see the [LLM memory comparison](/articles/llm-memory-comparison/).
 
