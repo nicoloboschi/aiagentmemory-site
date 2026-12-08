@@ -20,7 +20,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
 | GitHub stars, NousResearch/hermes-agent | 269,124 | 8 Dec 2026 | GitHub API (repos endpoint) |
 | Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 8 Dec 2026 | Hermes installation docs, Windows (native) section |
-| License | MIT | 7 Dec 2026 | GitHub API (license field) |
+| License | MIT text, plus a notice on Google OAuth client credentials for forks (GitHub's license field shows none as of 8 Dec 2026) | 8 Dec 2026 | LICENSE file in the repo, read 8 Dec 2026 |
 
 ## What is Hermes Agent?
 

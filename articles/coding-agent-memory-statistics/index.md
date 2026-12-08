@@ -47,6 +47,25 @@ We pulled the same GitHub, PyPI and npm numbers again about six hours after Tabl
 
 The PyPI counts for `mem0ai`, `hindsight-client`, `mempalace`, `openviking`, `basic-memory` and `mnemosyne-memory` were the same at both times (2,173,253; 1,046,754; 74,332; 422,157; 49,833; 51,418). Hindsight's npm count is `@vectorize-io/hindsight-client`.
 
+## Re-check at 15:23 UTC on 8 December
+
+A third pull, about four hours after the 11:43 UTC one, with the same script. Stars and npm counts move from hour to hour, so read the change as a snapshot.
+
+| Project | Stars 7 Dec 11:43 UTC | Stars 8 Dec 15:23 UTC | PyPI/month 8 Dec | npm/month 7 Dec 11:43 UTC | npm/month 8 Dec 15:23 UTC |
+|---|---|---|---|---|---|
+| Everything Claude Code | 317,960 | 319,175 | - | 68,458 | 68,630 |
+| claude-mem | 122,087 | 122,217 | - | 655,878 | 669,954 |
+| Mem0 | 70,153 | 70,220 | 2,204,216 | 958,934 | 967,690 |
+| Hindsight | 65,318 | 65,473 | 1,084,087 | 285,235 | 289,366 |
+| MemPalace | 60,860 | 60,877 | 76,162 | - | - |
+| OpenViking | 43,305 | 43,379 | 422,883 | - | - |
+| TencentDB Agent Memory | 31,384 | 31,405 | - | 7,529 | 7,683 |
+| agentmemory | 30,803 | 30,823 | - | 77,871 | 86,059 |
+| Basic Memory | 4,870 | 4,885 | 55,479 | - | - |
+| Mnemosyne | 3,771 | 3,776 | 51,072 | - | - |
+
+Table 1 stays as collected at 05:49 UTC on 7 December, and the 11:43 UTC table is kept as it was.
+
 ## What the numbers show
 
 - **Stars are spread across very different projects.** Everything Claude Code has 317,824 stars, but it is a whole agent setup, not only a memory tool. Among the memory tools, claude-mem leads with 122,048.
@@ -84,11 +103,12 @@ Notes from the READMEs:
 Hindsight is an open-source memory server, made by Vectorize, under the MIT license. The full server is in the open-source version, so you can self-host it without a paid tier. Its numbers below come from its [README](https://github.com/vectorize-io/hindsight) and from Mem0's own comparison page.
 
 - **Coding agents are covered.** One npm package, `@vectorize-io/hindsight-coding-agents`, works with 22 CLI coding agents, including Claude Code, Codex and Cursor. It also has MCP support. Its 0.9.0 release (30 November 2026) brings memory back after a context compaction in Claude Code, Codex, Qwen Code, Factory Droid, Cursor, Kimi Code, opencode, Kilo and Pi, and lets one bank serve many repos with branch-aware memories. These are Hindsight's own release claims, from its release notes; we did not test them.
-- **Fewer corrections, on Vectorize's own test.** In the Coding Agents benchmark (AMB sdebench, 61 real repository tasks, mean of 3 runs; run by Vectorize, so not independent), corrections per task fell from 0.85 to 0.36 with Claude Code, from 1.34 to 0.47 with Codex CLI, and from 1.20 to 0.80 with opencode. Solved tasks stayed at 60 to 61 of 61 with or without memory. Source: [Hindsight coding agents page](https://hindsight.ai/oss/sdks/integrations/coding-agents), read 6 December 2026.
+- **Fewer corrections, on Vectorize's own test.** In the Coding Agents benchmark (AMB sdebench, 61 real repository tasks, mean of 3 runs; run by Vectorize, so not independent), corrections per task fell from 0.85 to 0.36 with Claude Code, from 1.34 to 0.47 with Codex CLI, and from 1.20 to 0.80 with opencode. Agent cost per task fell too: $0.445 to $0.338, $0.577 to $0.276, and $0.634 to $0.553. Solved tasks stayed at 60 to 61 of 61 with or without memory. The agents were Claude Code on claude-sonnet-5, Codex CLI on gpt-5.4-mini and opencode on gemini-3.5-flash; the memory model was gemini-2.5-flash-lite. Source: [Hindsight coding agents page](https://hindsight.ai/oss/sdks/integrations/coding-agents), read 6 December 2026 and matched to the page's table again on 8 December.
 - **Self-hosting is free.** One `docker run` starts the server with a built-in Postgres saved to a volume.
-- **Long histories.** On Mem0's head-to-head page, Hindsight scored 64.1 on BEAM 10M against Mem0's 48.6, and 73.9 against 64.1 on BEAM 1M. Both sets of figures come from Mem0's comparison page, not from an independent test.
+- **Long histories.** On Mem0's head-to-head page, Hindsight scores 73.9 on BEAM 1M against Mem0's 64.1, and 64.1 on BEAM 10M against Mem0's 48.6. Both sets of figures come from Mem0's comparison page, not from an independent test. Other vendors report higher BEAM scores under their own settings: Cognee's README gives 0.67 on BEAM 10M (on a 0 to 1 scale, its own run), so Hindsight is not the top BEAM score.
 - **The limit: writes call an LLM.** Retain uses a model to extract facts, time, entities and relationships, so every write costs model calls.
 - **The limit: more context per question.** On the same Mem0 page, Hindsight's retrieval averages about 27K tokens on BEAM 10M, against under 7K for Mem0. Hindsight returns more context by default, so set `max_tokens` lower if that matters to you.
+- **The limit: the benchmark is Vectorize's.** The coding numbers above come from Vectorize's own AMB runs, and the BEAM numbers from Mem0's comparison page. Neither is an independent test.
 
 ## Methodology
 
@@ -117,7 +137,7 @@ On 2026-12-07, Mem0's `mem0ai` package had the most PyPI downloads (2,173,253 in
 
 ### Does Hindsight's coding agent memory cost anything?
 
-Self-hosting is free. Hindsight's server is MIT licensed with the full feature set, and one `docker run` starts it. Hindsight Cloud bills per token, and new accounts get $5 of free credit (hindsight.ai/pricing, read 7 December 2026). The coding agent package, `@vectorize-io/hindsight-coding-agents`, is the same install whichever memory backend you choose: Hindsight Cloud, a server you run, or a local daemon.
+Self-hosting is free. Hindsight's server is MIT licensed with the full feature set, and one `docker run` starts it. Hindsight Cloud bills per token, and new accounts get $5 of free credit (hindsight.ai/pricing, read 8 December 2026). The coding agent package, `@vectorize-io/hindsight-coding-agents`, is the same install whichever memory backend you choose: Hindsight Cloud, a server you run, or a local daemon.
 
 ### Do coding agent memory tools save memories automatically?
 

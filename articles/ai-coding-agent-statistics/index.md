@@ -59,14 +59,14 @@ Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory s
 | opencode (gemini-3.5-flash) | gemini-2.5-flash-lite | 100% → 99% | 1.20 → 0.80 (−33%) | $0.63 → $0.55 |
 | opencode (gemini-3.5-flash) | gemma-4-26b-a4b | 100% → 100% | 1.20 → 0.07 (−95%) | $0.63 → $0.30, plus $0.003 memory |
 
-Mean of 3 runs per task, from the table on the SDE-Bench page. A correction is a time you had to stop the agent and explain a project decision it got wrong. Agent Memory Benchmark shows no memory cost for the flash-lite rows, so those cost cells are the agent's own cost. The gemma-4 setup also has a one-time load of $0.13 per task to seed the bank from the repo's history.
+Mean of 3 runs per task, from the table on the SDE-Bench page. A correction is a time you had to stop the agent and explain a project decision it got wrong. Agent Memory Benchmark shows no memory cost for the flash-lite rows, so those cost cells are the agent's own cost. The gemma-4 setup also has a one-time load of $0.13 per task to seed the bank from the repo's history. We re-computed every correction, solved and cost cell from the AMB results API on 8 December 2026; all match the table.
 
 Limits to know:
 
 - Gemini CLI is not on the 22-agent list. Do not assume Hindsight installs there.
 - Hindsight is a memory layer, not a coding agent, so it is not in this table, which covers coding agents only.
 - Writes cost model calls. Hindsight's retain step uses an LLM to extract facts, so every saved memory has a model cost on top of the agent's own.
-- The coding benchmark is small: 61 bug-fix tasks, one model per agent, three runs. Hindsight's docs say a good agent can already solve these tasks, so the gain shows in corrections and cost, not in tasks solved.
+- The coding benchmark is small: 61 bug-fix tasks, one model per agent, three runs. Without memory, the agents solved 60 or 61 of the 61 tasks in every run, so the gain shows in corrections and cost, not in tasks solved.
 - Its other benchmark numbers are on [agent memory statistics](/articles/agent-memory-statistics/), and they are Vectorize-run too.
 
 ## Frequently asked questions
@@ -110,6 +110,10 @@ Limits to know:
 ## December 2026 update
 
 Compared with the 11:54 UTC pull earlier on 7 December, the order by stars did not change. In about ten hours OpenClaw gained 46 stars, Hermes Agent 113, OpenCode 96, Claude Code 34, Codex CLI 28 and Gemini CLI 21. The npm and PyPI counts were the same in both pulls. The monthly count is a rolling 30-day window, so old days drop out. Read these as the latest pull, not as a trend. The 5:50 UTC, 6 December, 1 December, 4 December and 20 November numbers are in the git history of this page.
+
+**Re-check at 15:24 UTC on 8 December.** The same script, four hours after the pull in the table. Stars: OpenClaw 395,859, Hermes Agent 269,206, OpenCode 231,796, Claude Code 158,500, Codex CLI 137,632, Gemini CLI 109,770. Last-month npm downloads: Codex CLI 117,007,173, Claude Code 68,451,134, OpenClaw 13,594,788, Gemini CLI 2,231,081. PyPI: OpenHands 237,337 and Aider 317,788. The table above keeps the 7 December numbers.
+
+**Hermes Agent's license changed in GitHub's data.** The table shows MIT, from the 7 December pull. On 8 December GitHub's license detector reported no standard license (NOASSERTION). We read the repository's LICENSE file that day: it is the MIT text, followed by a notice that forks need their own Google Cloud OAuth client. Read that file before you reuse the code.
 
 
 ## FAQ
