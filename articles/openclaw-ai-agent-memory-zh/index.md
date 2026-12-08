@@ -54,7 +54,7 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updat
 | 提供商 | 配置 ID | 是否需要 API key | 默认模型或说明 |
 |---|---|---|---|
 | OpenAI | `openai` | 视情况 | API key，或符合条件的 Codex OAuth |
-| Gemini | `gemini` | 需要 | 多模态（图片和音频）用 `gemini-embedding-2` |
+| Gemini | `gemini` | 需要 | 默认 `gemini-embedding-001`；也支持 `gemini-embedding-2`，它可以嵌入图片和音频（记忆配置参考，2026 年 12 月 8 日读取） |
 | Voyage | `voyage` | 需要 | 2026-12-08 查阅的记忆文档未写明默认模型 |
 | Mistral | `mistral` | 需要 | 2026-12-08 查阅的记忆文档未写明默认模型 |
 | DeepInfra | `deepinfra` | 需要 | 2026-12-08 查阅的记忆文档未写明默认模型 |
@@ -188,7 +188,7 @@ OpenClaw 2026.10.10（2026 年 11 月 3 日发布）改了混合搜索：关键�
 
 ### 嵌入模型服务中断时，OpenClaw 记忆搜索会怎样？
 
-memory.search.fallback 可以指定备用提供方。主提供方失败时，设置了 fallback 后，失败的端点不会被记录，每个进程会再次尝试它，然后转给备用方（OpenClaw 记忆搜索文档，2026 年 12 月 8 日读取）。明确指定的提供方总是被使用。真正的模型或索引不匹配仍会暂停搜索，不会返回不匹配的数据。
+memory.search.fallback 可以指定备用提供方（默认 "none"）。如果中断后切到了无法读取现有索引的备用方，之后的搜索会每隔 30 秒的冷却时间重试主提供方。主提供方恢复且其提供方、模型和设置与保存的一致后，搜索不需要重启或重建索引就会继续。用备用方建的索引会一直留在该兼容提供方上，恢复时不会悄悄替换嵌入。如果提供方、模型或来源改了，搜索可能暂停或重新嵌入语料，这会产生提供方费用。依据 OpenClaw 记忆配置参考，2026 年 12 月 8 日查阅。
 
 ### 哪些记忆插件可以用于 OpenClaw？
 

@@ -54,7 +54,7 @@ OpenAI is the default embedding provider. The memory-search docs (read 8 Decembe
 | Provider | Config ID | API key | Default model or note |
 |---|---|---|---|
 | OpenAI | `openai` | Depends | API key or eligible Codex OAuth |
-| Gemini | `gemini` | Yes | `gemini-embedding-2` for multimodal (image and audio) |
+| Gemini | `gemini` | Yes | Default `gemini-embedding-001`; `gemini-embedding-2` also supported, and it embeds images and audio (memory config reference and memory-search docs, 8 Dec 2026) |
 | Voyage | `voyage` | Yes | Default model not named in the memory docs (8 Dec 2026) |
 | Mistral | `mistral` | Yes | Default model not named in the memory docs (8 Dec 2026) |
 | DeepInfra | `deepinfra` | Yes | Default model not named in the memory docs (8 Dec 2026) |
@@ -77,7 +77,7 @@ The memory keys live under the top-level `memory` block in `openclaw.json`. The 
 |---|---|---|
 | `memory.search.enabled` | `true` | Turns memory search on or off |
 | `memory.search.provider` | `"openai"` when not set | The embedding provider from the table above |
-| `memory.search.fallback` | not named in the memory-search docs (8 Dec 2026) | Provider to try if the main one fails |
+| `memory.search.fallback` | `"none"` (memory config reference, 8 Dec 2026) | Provider to try if the main one fails |
 | `memory.search.rememberAcrossConversations` | on for personal installs | Lets the agent use its other private chats. Off when DM isolation is configured. Groups and channels are never used as sources |
 
 For every key, including the agent-level ones, see the [OpenClaw config file reference](/articles/openclaw-config-reference/).
@@ -240,7 +240,7 @@ Set memory.search.provider in your OpenClaw config (openclaw.json). The memory k
 
 ### What happens to OpenClaw memory search if the embedding provider goes down?
 
-The memory.search.fallback key names a second provider to try when the main one fails. The memory-search docs (read 8 December 2026) say that with a fallback set, a failed endpoint is not recorded, so each process tries it and hands off to the fallback. An explicitly named provider is always used. A real model or index mismatch still pauses search instead of serving mismatched data.
+The fallback key (memory.search.fallback, default "none") names a second provider to try. If an outage switches to a fallback that cannot read the existing index, later searches retry the main provider with a 30-second cooldown between recovery attempts. When the main provider comes back and matches the stored provider, model and settings, search resumes with no restart and no rebuild. An index built on the fallback stays on that compatible provider, so recovery never silently replaces its embeddings. If the provider, model or sources change, search may pause or re-embed the corpus, which costs provider fees. Checked in OpenClaw's memory config reference on 8 December 2026.
 
 ### Does OpenClaw remember me across chats and restarts?
 
