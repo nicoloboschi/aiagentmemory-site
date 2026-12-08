@@ -2,7 +2,7 @@
 
 > 用一条 curl 命令在 Linux、macOS 或 WSL2 上安装 Hermes Agent，运行 hermes setup，然后设置它的内置记忆和 Hindsight 插件。内容来自官方文档，2026-11-10 核对。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Hermes Agent** 是 Nous Research 开发的开源 AI Agent。它在终端里运行，也能接入 Telegram、Discord、Slack 等聊天应用。你可以用一条命令切换模型，它还会把过去工作中的技能和笔记保存下来。它的内置记忆是两个很小的文本文件，加上一份可以搜索的历史会话记录。如果需要更大的记忆层，可以再接入外部提供商，比如 [Hindsight](https://github.com/vectorize-io/hindsight)。
@@ -145,9 +145,9 @@ Hermes Agent 是 Nous Research 开发的开源（MIT）智能体，运行在你�
 
 ### hermes setup 第一步问什么？以后怎么换模型？
 
-hermes setup 第一步会问：你想怎样为 Hermes 提供模型？你可以用 OAuth 登录 Nous Portal（300 多个模型，加上 Tool Gateway 工具），也可以用自己的 API key 或订阅，通过 hermes model 选择。以后用 hermes model 换模型，用 hermes setup gateway 添加消息网关。来源：Hermes 快速开始文档，2026 年 12 月 6 日核对。
+hermes setup 第一步会问：你想怎样为 Hermes 提供模型？选项有：免费立即开始（无需账号或 API key，仅在可用时显示）、用 OAuth 登录 Nous Portal（300 多个模型，加上 Tool Gateway 工具）、用自己的 API key 或订阅（通过 hermes model 选择）、完整设置（每个选项都问），以及 Blank Slate。Blank Slate 会关闭记忆保存，以及网页、浏览器和代码工具，所以如果你要记忆，请选其他选项。以后用 hermes model 换模型，用 hermes setup gateway 添加消息网关。来源：Hermes 快速开始文档，2026 年 12 月 8 日核对。
 
 ### Hermes Agent 能和 Hindsight 一起用吗？
 
-可以。Hermes 有 Hindsight 插件，用 hermes plugins install hindsight 安装。它会增加 hindsight_retain、hindsight_recall 和 hindsight_reflect 三个工具，并能自动保存和回忆记忆。它需要 Hindsight 云账号，或者你自己运行的 Hindsight 服务器。
+可以。Hermes 有 Hindsight 插件，用 hermes plugins install hindsight 安装。它会增加 hindsight_retain、hindsight_recall 和 hindsight_reflect 三个工具，并能自动保存和回忆记忆。它有三种模式：Hindsight 云（默认，需要 API key）、带内嵌 Postgres 的本地守护进程（local_embedded，需要 LLM key，闲置 5 分钟后停止），或你自己运行的 Hindsight 服务器（local_external）。来源：Hindsight 的 Hermes 集成文档（hindsight-docs/docs-integrations/hermes.md），2026 年 12 月 8 日读取。
 

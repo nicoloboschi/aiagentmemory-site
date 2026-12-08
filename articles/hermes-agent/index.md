@@ -1,13 +1,13 @@
 # Hermes Agent Install Guide (2026): Setup, Memory, Plugins
 
-> Install Hermes Agent with one curl command on Linux, macOS or WSL2, run hermes setup, connect a chat app, update it, and set up its built-in memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-07.
+> Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-08.
 
-Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 7 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
+**Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 8 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
 
-This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 7 December 2026. The latest stable release is v0.23.6 (2 December 2026, GitHub API, checked again 7 December). It removed the ByteRover and RetainDB memory providers. Canary builds from 4 December are test builds, not releases.
+This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 8 December 2026. The latest stable release is v0.23.6 (2 December 2026, GitHub API, checked again 8 December). It removed the ByteRover and RetainDB memory providers. Canary builds from 4 December are test builds, not releases.
 
 **Hermes agent in short:** install it with the one-line script below, run `hermes setup` (or `hermes setup --portal` for a single Nous Portal sign-in that covers a model and four tools), and keep its built-in memory on. Add the Hindsight plugin only when you need a store the agent can search across many sessions.
 
@@ -18,7 +18,8 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
-| GitHub stars, NousResearch/hermes-agent | 269,000 | 7 Dec 2026 | GitHub API (repos endpoint) |
+| GitHub stars, NousResearch/hermes-agent | 269,124 | 8 Dec 2026 | GitHub API (repos endpoint) |
+| Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 8 Dec 2026 | Hermes installation docs, Windows (native) section |
 | License | MIT | 7 Dec 2026 | GitHub API (license field) |
 
 ## What is Hermes Agent?
@@ -181,11 +182,11 @@ Built-in memory is two plain text files, MEMORY.md (agent notes, about 2,200 cha
 
 ### What is the latest Hermes Agent version?
 
-v0.23.6, released 2 December 2026. It removed the ByteRover and RetainDB memory providers. The Hindsight plugin is at 2.0.0 (26 November 2026). Checked 7 December 2026 on the GitHub releases page: still v0.23.6. The newest entry is a canary test build from 4 December, which is not a release.
+v0.23.6, released 2 December 2026. It removed the ByteRover and RetainDB memory providers. The Hindsight plugin is at 2.0.0 (26 November 2026). Checked 8 December 2026 on the GitHub releases page: still v0.23.6. The newest entry is a canary test build from 4 December, which is not a release.
 
 ### Does Hermes Agent work with Hindsight?
 
-Yes. Hermes has a Hindsight plugin, installed with hermes plugins install hindsight. It adds hindsight_retain, hindsight_recall and hindsight_reflect tools and can save and recall memories automatically. It needs a Hindsight cloud account or a Hindsight server you run yourself.
+Yes. Hermes has a Hindsight plugin, installed with hermes plugins install hindsight. It adds hindsight_retain, hindsight_recall and hindsight_reflect tools and can save and recall memories automatically. It runs in one of three modes: Hindsight Cloud (the default, needs an API key), a local daemon with embedded Postgres (local_embedded, needs an LLM key, stops after 5 minutes idle), or a Hindsight server you run (local_external). Source: Hindsight's Hermes integration doc (hindsight-docs/docs-integrations/hermes.md), read 8 December 2026.
 
 ### How do Hermes Agent plugins work?
 
@@ -205,7 +206,7 @@ Its built-in memory is a frozen snapshot. A save is written to disk at once, but
 
 ### What does hermes setup ask first, and how do I change the model later?
 
-hermes setup asks one question first: How do you want to power Hermes? You can sign in to Nous Portal with OAuth (300+ models plus the Tool Gateway tools), or use your own API key or subscription through the hermes model picker. Change the model later with hermes model, and add the messaging gateway later with hermes setup gateway. Checked on the Hermes quickstart, 6 December 2026.
+hermes setup asks one question first: How do you want to power Hermes? The choices are Free, start now (no account or API key, shown only when available), Sign in to Nous Portal (OAuth, 300+ models plus the Tool Gateway tools), Use my own API key or subscription (the hermes model picker), Full Setup (every option) and Blank Slate. Blank Slate turns off memory capture, along with web, browser and code tools, so pick another choice if you want memory. Change the model later with hermes model, and add the messaging gateway later with hermes setup gateway. Checked on the Hermes quickstart, 8 December 2026.
 
 ### Does Hermes Agent have a memory_notifications setting?
 

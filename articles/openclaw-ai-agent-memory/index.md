@@ -2,7 +2,7 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
@@ -49,15 +49,15 @@ Transcripts are opt-in: add `"sessions"` to `sources` and set `experimental.sess
 
 ## Which embedding model OpenClaw uses
 
-OpenAI is the default embedding provider. The memory-search docs (read 7 December 2026) say that when `memory.search.provider` is unset or `"auto"`, embeddings go to the OpenAI provider's endpoint. You change it with `memory.search.provider`:
+OpenAI is the default embedding provider. The memory-search docs (read 8 December 2026) say that when `memory.search.provider` is unset or `"auto"`, embeddings go to the OpenAI provider's endpoint. You change it with `memory.search.provider`:
 
 | Provider | Config ID | API key | Default model or note |
 |---|---|---|---|
 | OpenAI | `openai` | Depends | API key or eligible Codex OAuth |
 | Gemini | `gemini` | Yes | `gemini-embedding-2` for multimodal (image and audio) |
-| Voyage | `voyage` | Yes | `voyage-4-large` |
-| Mistral | `mistral` | Yes | `mistral-embed` |
-| DeepInfra | `deepinfra` | Yes | `BAAI/bge-m3` |
+| Voyage | `voyage` | Yes | Default model not named in the memory docs (8 Dec 2026) |
+| Mistral | `mistral` | Yes | Default model not named in the memory docs (8 Dec 2026) |
+| DeepInfra | `deepinfra` | Yes | Default model not named in the memory docs (8 Dec 2026) |
 | Bedrock | `bedrock` | No | AWS credential chain |
 | GitHub Copilot | `github-copilot` | No | Copilot subscription |
 | Local | `local` | No | Managed llama.cpp GGUF: OpenClaw installs a verified llama-server and downloads the embedding model |
@@ -77,7 +77,7 @@ The memory keys live under the top-level `memory` block in `openclaw.json`. The 
 |---|---|---|
 | `memory.search.enabled` | `true` | Turns memory search on or off |
 | `memory.search.provider` | `"openai"` when not set | The embedding provider from the table above |
-| `memory.search.fallback` | `"none"` | Provider to try if the main one fails |
+| `memory.search.fallback` | not named in the memory-search docs (8 Dec 2026) | Provider to try if the main one fails |
 | `memory.search.rememberAcrossConversations` | on for personal installs | Lets the agent use its other private chats. Off when DM isolation is configured. Groups and channels are never used as sources |
 
 For every key, including the agent-level ones, see the [OpenClaw config file reference](/articles/openclaw-config-reference/).
@@ -144,7 +144,7 @@ The changelog is careful to say the ranking change is "not a guarantee that ever
 
 ### OpenClaw 2026.12.4 (7 December 2026)
 
-The newest stable release is [2026.12.4](https://github.com/openclaw/openclaw/releases/tag/v2026.12.4), published 7 December 2026 at 00:27 UTC and not a prerelease. Its changelog has one memory line, checked 7 December 2026 against [CHANGELOG/2026.12.4.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.4.md).
+The newest stable release is [2026.12.4](https://github.com/openclaw/openclaw/releases/tag/v2026.12.4), published 7 December 2026 at 00:27 UTC and not a prerelease. Newer tags on 8 December (2026.12.6-beta.2 and beta.3) are prereleases, so they are not the stable version (GitHub releases API, read 8 December 2026). Its changelog has one memory line, checked 7 December 2026 against [CHANGELOG/2026.12.4.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.4.md).
 
 | Change | What you notice | Source |
 |---|---|---|
@@ -220,7 +220,7 @@ OpenClaw stores memory as plain Markdown files in the agent workspace (default ~
 
 ### What embedding model does OpenClaw use for memory?
 
-OpenAI is the default embedding provider. You can set memory.search.provider to Gemini, Voyage (voyage-4-large), Mistral (mistral-embed), Bedrock, DeepInfra (BAAI/bge-m3), Ollama, LM Studio, GitHub Copilot, a generic OpenAI-compatible endpoint, or a local llama.cpp model (provider local, from the bundled llama.cpp provider). Set it to none for keyword-only search.
+OpenAI is the default embedding provider. You can set memory.search.provider to Gemini, Voyage, Mistral, Bedrock, DeepInfra, Ollama, LM Studio, GitHub Copilot, a generic OpenAI-compatible endpoint, or a local llama.cpp model (provider local, from the bundled llama.cpp provider). Set it to none for keyword-only search.
 
 ### Why is OpenClaw memory_search returning nothing?
 
@@ -232,7 +232,7 @@ OpenClaw 2026.10.10 (3 November 2026) changed hybrid search so weak keyword over
 
 ### Which embedding provider is free for OpenClaw memory?
 
-The OpenClaw memory docs do not name a free hosted provider. The local options are a local GGUF model, Ollama and LM Studio, which run on your own machine. Or set memory.search.provider to none for keyword-only search, which needs no embedding model. Checked on the docs page on 3 December 2026.
+The OpenClaw memory docs do not name a free hosted provider. The local options are a local GGUF model, Ollama and LM Studio, which run on your own machine. Or set memory.search.provider to none for keyword-only search, which needs no embedding model. Checked on the memory docs on 8 December 2026.
 
 ### Where do I set the OpenClaw memory search provider?
 
@@ -240,7 +240,7 @@ Set memory.search.provider in your OpenClaw config (openclaw.json). The memory k
 
 ### What happens to OpenClaw memory search if the embedding provider goes down?
 
-The fallback key (memory.search.fallback, default "none") names a second provider to try. If an outage switches to a fallback that cannot read the existing index, later searches retry the main provider with a 30-second wait between tries. When the main provider comes back and its settings match the stored ones, search resumes with no restart and no rebuild. OpenClaw's memory docs, read 7 December 2026, say an index built on the fallback stays on that provider, so recovery never swaps its embeddings silently. If the provider, model or sources change, the docs say search may pause or re-embed the corpus, which costs provider fees.
+The memory.search.fallback key names a second provider to try when the main one fails. The memory-search docs (read 8 December 2026) say that with a fallback set, a failed endpoint is not recorded, so each process tries it and hands off to the fallback. An explicitly named provider is always used. A real model or index mismatch still pauses search instead of serving mismatched data.
 
 ### Does OpenClaw remember me across chats and restarts?
 

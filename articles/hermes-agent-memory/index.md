@@ -2,12 +2,12 @@
 
 > Hermes agent memory uses MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its 9 memory providers and why Hermes forgets.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**Hermes Agent memory** is, as of 7 December 2026, two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
+**Hermes Agent memory** is, as of 8 December 2026, two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) is an open-source (MIT) agent from Nous Research that runs in a terminal, the [Hermes Agent desktop app](/articles/hermes-agent-desktop/) or messaging apps (all sharing the same memory) and creates reusable skills from its own experience. This page covers each layer of its memory, the external providers, and what to check when memory seems broken. Details come from the official [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), re-read 7 December 2026 with the providers page and the v0.23.6 source: the two file caps, the 80% rule, the review budget and the memory tool's rules all match the page.
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) is an open-source (MIT) agent from Nous Research that runs in a terminal, the [Hermes Agent desktop app](/articles/hermes-agent-desktop/) or messaging apps (all sharing the same memory) and creates reusable skills from its own experience. This page covers each layer of its memory, the external providers, and what to check when memory seems broken. Details come from the official [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), re-read 8 December 2026 with the providers page and the v0.23.6 source: the two file caps, the 80% rule, the review budget and the memory tool's rules all match the page.
 
 ## What is Hermes Agent memory?
 
@@ -121,7 +121,7 @@ Providers are moving out of the Hermes tree into their maintainers' own reposito
 
 If a provider you use stops shipping with Hermes, you don't have to reinstall it by hand. Per the docs, `hermes update` installs its catalog plugin for every profile that names it (the desktop app does the same on first start), and the provider name, settings, data directory and tools stay the same. If the install can't happen (offline, declined, or `security.allow_lazy_installs: false`), Hermes prints the exact `hermes plugins install <name>` command.
 
-**What a provider sees.** Hermes hands the provider each turn, the transcript including tool output, recall queries, session-end and pre-compression transcripts, mirrored memory writes, delegation results and the arguments of the provider's own tools. All of it first passes through the same secret scrub Hermes uses for chat delivery, even with `security.redact_secrets: false`, so an API key echoed into tool output is masked before the provider stores it. The docs add a limit: credentials with no recognisable shape, such as an arbitrary password, are not detected. If that matters, pick a provider you can self-host.
+**What a provider sees.** Hermes hands the provider each turn, the transcript including tool output, recall queries, session-end and pre-compression transcripts, mirrored memory writes, delegation results and the arguments of the provider's own tools. All of it first passes through the same secret scrub Hermes uses for chat delivery, even with `security.redact_secrets: false`, so an API key echoed into tool output is masked before the provider stores it. The docs add a limit: credentials with no recognisable shape, such as an arbitrary password, are not detected. If that matters, pick a provider you can self-host. The Mem0 entry in the same docs says its SDK sends anonymous usage telemetry unless `MEM0_TELEMETRY=false` is set in your shell or in `~/.hermes/.env` (providers page, re-read 8 December 2026).
 
 OpenViking has published a test against Hermes's own built-in memory. In its May 2026 benchmark post, Hermes scored 33.38% on LoCoMo with native memory and 82.86% with OpenViking, using 34.3% fewer input tokens. Those are OpenViking's own numbers, without a stated judge model, and they compare against Hermes's 1,300-token files rather than against other providers. OpenViking's Hermes setup also offers a Quick Local server or Volcengine's hosted service, and memories show up only after background extraction finishes; details in [OpenViking agent memory](/articles/openviking-agent-memory/).
 
@@ -186,7 +186,7 @@ Hindsight 1.3.1 (2 December 2026) is the newest Hindsight server release. The ch
 
 ## Hindsight plugin settings and their defaults
 
-The Hindsight plugin reads `~/.hermes/hindsight/config.json`. These are the defaults in Hindsight's own Hermes integration doc (GitHub, `hindsight-docs/docs-integrations/hermes.md`, read 7 December 2026). They are the vendor's statement, not an outside test.
+The Hindsight plugin reads `~/.hermes/hindsight/config.json`. It does not read a `memory.hindsight` block in `config.yaml`: a key there is ignored (Hermes provider docs, re-read 8 December 2026). These are the defaults in Hindsight's own Hermes integration doc (GitHub, `hindsight-docs/docs-integrations/hermes.md`, read 7 December 2026). They are the vendor's statement, not an outside test.
 
 | Setting | Default | What it changes |
 |---|---|---|
@@ -240,11 +240,11 @@ Most "Hermes forgot" reports come from a handful of causes:
 
 1. **The snapshot is frozen.** Writes save to disk at once but show up in the prompt only next session. Run `/new` to reload. Messaging gateways (Telegram, Discord) are one long session until you reset them. The docs warn that a chat left running can last weeks as one session, and each turn gets more expensive as compaction repeats. Run `/new` at a natural break, such as the end of a task.
 2. **The store is full.** At 2,200 or 1,375 characters, new adds fail until the agent consolidates. Check usage in the header or open the files.
-3. **Memory is disabled.** Confirm `memory_enabled` and `user_profile_enabled` in `config.yaml`, and that `memory` isn't listed under `agent.disabled_toolsets`.
+3. **Memory is disabled.** Confirm `memory_enabled` and `user_profile_enabled` in `config.yaml`, and that `memory` isn't listed under `agent.disabled_toolsets`. The Blank Slate choice in `hermes setup` turns off memory capture too (Hermes quickstart, read 8 December 2026).
 4. **Writes are staged.** With `write_approval: true`, nothing lands until you approve it under `/memory pending`.
 5. **Wrong profile.** Each profile has its own memory directory.
 6. **The detail was never memory.** Long task history belongs in session search, so ask the agent to search past sessions. If auto-prune is on, sessions older than `retention_days` are gone.
-7. **Provider problems.** Run `hermes memory status`. Only one provider can be active, and cloud providers need their credentials (RetainDB, for example, reads `RETAINDB_API_KEY` from `~/.hermes/.env`). Since v0.22.6, `Plugin: turned off` there means an update parked the provider's plugin; the startup notice gives the reason, and `hermes plugins enable <name>` turns it back on.
+7. **Provider problems.** Run `hermes memory status`. Only one provider can be active, and cloud providers need their credentials. Hindsight's settings go in its own `~/.hermes/hindsight/config.json`, so a `memory.hindsight` block in `config.yaml` does nothing (RetainDB, for example, reads `RETAINDB_API_KEY` from `~/.hermes/.env`). Since v0.22.6, `Plugin: turned off` there means an update parked the provider's plugin; the startup notice gives the reason, and `hermes plugins enable <name>` turns it back on.
 
 ## Hermes compared with other agents
 

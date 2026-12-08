@@ -2,7 +2,7 @@
 
 > Hermes Agent 用 MEMORY.md（2,200 字符）和 USER.md（1,375 字符）记住内容，每次会话开始时加载一次，并用 SQLite 搜索历史会话。说明它的 9 个外部记忆插件怎么选，以及 Hermes 为什么会忘事。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Hermes Agent 的记忆由两个小文件加一份可搜索的历史组成。** 这两个文件都由 agent 自己管理：`MEMORY.md`（2,200 字符）存 agent 的笔记，`USER.md`（1,375 字符）存你的资料。两者在会话开始时加载进系统提示词。较早的对话存在 SQLite 里，需要时再搜索。还可以再加一个外部插件。
@@ -105,7 +105,7 @@ Hermes 可以在内置文件之外同时运行**一个外部插件**。启用后
 
 如果你用的插件不再随 Hermes 一起发布，不必手动重新安装。据文档，`hermes update` 会为每个指定了它的 profile 安装其目录插件（桌面版首次启动时也会这样做），插件名、设置、数据目录和工具都保持不变。如果安装无法完成（离线、被拒绝，或 `security.allow_lazy_installs: false`），Hermes 会打印准确的 `hermes plugins install <name>` 命令。
 
-**插件能看到什么。** Hermes 会把每一轮的内容交给插件：包括工具输出在内的完整对话记录、召回查询、会话结束和压缩前的对话记录、同步的记忆写入、委派结果，以及插件自己工具的参数。所有内容先经过 Hermes 用于聊天投递的同一套密钥清理，即使设置了 `security.redact_secrets: false`，因此工具输出中回显的 API 密钥会在插件保存前被遮盖。文档还有一个限制：没有可识别格式的凭据（例如任意密码）不会被检测到。如果这很重要，请选择你能自托管的插件。
+**插件能看到什么。** Hermes 会把每一轮的内容交给插件：包括工具输出在内的完整对话记录、召回查询、会话结束和压缩前的对话记录、同步的记忆写入、委派结果，以及插件自己工具的参数。所有内容先经过 Hermes 用于聊天投递的同一套密钥清理，即使设置了 `security.redact_secrets: false`，因此工具输出中回显的 API 密钥会在插件保存前被遮盖。文档还有一个限制：没有可识别格式的凭据（例如任意密码）不会被检测到。如果这很重要，请选择你能自托管的插件。同一份文档中 Mem0 的说明还写道：除非在 shell 或 `~/.hermes/.env` 中设置 `MEM0_TELEMETRY=false`，其 SDK 会发送匿名使用遥测（插件页面，2026 年 12 月 8 日再次读取）。
 
 OpenViking 发布过一项针对 Hermes 自带记忆的测试。在其 2026 年 5 月的基准文章中，Hermes 使用原生记忆在 LoCoMo 上得分 33.38%，使用 OpenViking 时为 82.86%，输入 token 减少 34.3%。这些是 OpenViking 自己的数字，没有写明评判模型，并且比较的是 Hermes 那 1,300 个 token 的文件，而不是其他插件。OpenViking 的 Hermes 设置提供快速本地服务器或火山引擎的托管服务；记忆要等后台抽取完成后才会出现，详见 [OpenViking agent 记忆](/articles/openviking-agent-memory/)。
 
@@ -166,7 +166,7 @@ Hindsight 1.3.1（2026 年 12 月 2 日）是最新的 Hindsight 服务器版本
 
 ## Hindsight 插件设置及默认值
 
-Hindsight 插件读取 `~/.hermes/hindsight/config.json`。以下默认值来自 Hindsight 自己的 Hermes 集成文档（GitHub，`hindsight-docs/docs-integrations/hermes.md`，2026 年 12 月 7 日查阅）。这是供应商的说法，不是外部测试。
+Hindsight 插件读取 `~/.hermes/hindsight/config.json`。它不读取 `config.yaml` 里的 `memory.hindsight` 段：那里的键会被忽略（Hermes 提供方文档，2026 年 12 月 8 日再次读取）。以下默认值来自 Hindsight 自己的 Hermes 集成文档（GitHub，`hindsight-docs/docs-integrations/hermes.md`，2026 年 12 月 7 日查阅）。这是供应商的说法，不是外部测试。
 
 | 设置 | 默认值 | 改变什么 |
 |---|---|---|
@@ -220,7 +220,7 @@ Hindsight 插件读取 `~/.hermes/hindsight/config.json`。以下默认值来自
 
 1. **快照是冻结的。** 写入会立即保存到磁盘，但只在下一次会话才出现在提示词中。运行 `/new` 重新加载。消息网关（Telegram、Discord）会一直是一个长会话，直到你重置它。文档提醒，一个不重置的聊天可能作为一个会话持续数周，而且每一轮都会更贵，因为压缩会反复进行。在任务结束等自然断点运行 `/new`。
 2. **存储已满。** 达到 2,200 或 1,375 字符后，新增会失败，直到 agent 整理。在标题处或直接打开文件查看用量。
-3. **记忆被关闭。** 在 `config.yaml` 中确认 `memory_enabled` 和 `user_profile_enabled`，并确认 `memory` 没有出现在 `agent.disabled_toolsets` 里。
+3. **记忆被关闭。** 在 `config.yaml` 中确认 `memory_enabled` 和 `user_profile_enabled`，并确认 `memory` 没有出现在 `agent.disabled_toolsets` 里。`hermes setup` 里的 Blank Slate 选项也会关闭记忆保存（Hermes 快速开始文档，2026 年 12 月 8 日读取）。
 4. **写入在等待审批。** 设置了 `write_approval: true` 时，在你于 `/memory pending` 下批准之前，什么都不会写入。
 5. **profile 不对。** 每个 profile 有自己的记忆目录。
 6. **这个细节本来就不是记忆。** 长的任务历史属于会话搜索，所以让 agent 搜索过去的会话。如果开启了自动清理，超过 `retention_days` 的会话已经没了。
