@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**Context window limitations** are the ways an LLM falls short as its prompt grows. As of 7 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
+**Context window limitations** are the ways an LLM falls short as its prompt grows. As of 8 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
 
 A 1M-token window doesn't remove these problems. It moves them. Anthropic's docs (read 8 December 2026) give a 1M-token window to Claude Fable 5.x, Claude Mythos, Opus 4.6 and newer, Sonnet 4.6 and newer, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
 
@@ -137,7 +137,7 @@ More on these benchmarks is in [how to evaluate LLM memory](/articles/llm-memory
 
 ## How the real systems handle a long prompt
 
-Each row is from that system's own page, opened on 4 December 2026. Pages change, so check them before you build on a row.
+Each row is from that system's own page, opened on 4 December 2026; the Letta and Mem0 rows were re-opened on 8 December 2026 and still match. Pages change, so check them before you build on a row.
 
 | System | What it does when the prompt gets long | Its own page |
 |---|---|---|
@@ -149,9 +149,9 @@ Each row is from that system's own page, opened on 4 December 2026. Pages change
 
 In all five, the full history is kept outside the prompt and only a part of it is pulled back per call. A bigger window does not change that design.
 
-## Numbers checked 6 and 7 December 2026
+## Numbers checked 6 to 8 December 2026
 
-Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the Anthropic and Claude Code pages were read again on 8 December 2026, and the 1M-model list, the Haiku 5.5 rule, the "context rot" quote, the 400 error and the Claude Code token rows all matched. The rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
+Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the Anthropic and Claude Code pages were read again on 8 December 2026, and the 1M-model list, the Haiku 5.5 rule, the "context rot" quote, the 400 error and the Claude Code token rows all matched. The Mem0 comparison page and the Letta memory guide were re-opened on 8 December 2026; their figures matched. The rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
 
 | Claim | Value | Source |
 |---|---|---|
@@ -159,7 +159,7 @@ Each number was read from the source named in its row. Rows for Anthropic, Claud
 | Over-limit error | HTTP 400 "prompt is too long" on input; `model_context_window_exceeded` stop reason on output (read 7 December) | same page |
 | 1M-token models | Claude Fable 5.x, Mythos, Opus 4.6+, Sonnet 4.6+, Haiku 5.5; other Claude models 200K (read 7 December) | same page |
 | Haiku 5.5 long-context price | Standard price on 1M models, except prompts over 100,000 tokens cost more on Haiku 5.5 (read 7 December) | same page |
-| Hindsight vs Mem0 on BEAM | 73.9 vs 64.1 at 1M; 64.1 vs 48.6 at 10M. Tokens per retrieval: Hindsight ~27K at 10M, Mem0 under 7K at 10M. Both sets are on Mem0's own comparison page (Mem0 ran the comparison; re-read 7 December 2026) | [Mem0 vs Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight) |
+| Hindsight vs Mem0 on BEAM | 73.9 vs 64.1 at 1M; 64.1 vs 48.6 at 10M. Tokens per retrieval: Hindsight ~27K at 10M, Mem0 under 7K at 10M. Both sets are on Mem0's own comparison page (Mem0 ran the comparison; re-read 8 December 2026) | [Mem0 vs Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight) |
 | Claude Code before the first prompt | Example rows sum to about 7,850 tokens (system prompt 4,200, project CLAUDE.md 1,800, auto memory 680, skill descriptions 450, MCP tool names 120, environment 280, user CLAUDE.md 320); counts are illustrative | [Claude Code context window docs](https://code.claude.com/docs/en/context-window) |
 | Mem0 vs full context | 91% lower p95 latency; more than 90% token cost saved (authors' claim) | [arXiv 2504.19413](https://arxiv.org/abs/2504.19413) abstract |
 | RULER | 17 models, 13 tasks; "only half of them can maintain satisfactory performance at the length of 32K" | [arXiv 2404.06654](https://arxiv.org/abs/2404.06654) abstract |
@@ -241,4 +241,8 @@ Take 500K tokens of contracts. Sent whole to Gemini 3.1 Pro, the input alone cos
 ### Why do deep research agents miss sources?
 
 Usually retrieval. If the search step does not return the passage that holds the fact, the model never sees it, however large its window. Each search adds more tool output, so the window fills and the agent has to compact or summarize old steps, which loses details. Keep sub-agent results short, store findings outside the prompt, and check that the search returns the right passage before tuning the model.
+
+### Does a long context window make LLMs hallucinate more?
+
+The studies behind this page measure wrong and missed answers, not invented ones. None of them measures hallucination rate against context length, so we have no number to give. What they do show: accuracy falls as the prompt grows (RULER, NoLiMa, Chroma's context rot), and facts in the middle of a long prompt get missed. To test the failure you care about, give the model a document with known facts, ask questions whose answers are not in it, and count the invented answers at each prompt length.
 
