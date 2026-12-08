@@ -52,7 +52,7 @@ Three lines of work show agents building procedural memory from experience, with
 
 ### Agent Workflow Memory: reusable routines
 
-[Agent Workflow Memory](https://arxiv.org/abs/2409.07429) (AWM, Wang et al., 2024) induces "commonly reused routines, i.e., workflows" from past web-navigation runs and gives the relevant ones to the agent on new tasks. It reports relative success-rate gains of 24.6% on Mind2Web and 51.1% on WebArena (abstract, checked 6 December 2026), with fewer steps per solved task. It works offline (from training examples) or online (from test queries as they come). Our [agent workflow memory](/articles/agent-workflow-memory/) page has the full WebArena and Mind2Web tables, the limits and a build sketch.
+[Agent Workflow Memory](https://arxiv.org/abs/2409.07429) (AWM, Wang et al., 2024) induces "commonly reused routines, i.e., workflows" from past web-navigation runs and gives the relevant ones to the agent on new tasks. It reports relative success-rate gains of 24.6% on Mind2Web and 51.1% on WebArena (abstract, checked 6 and 8 December 2026), with fewer steps per solved task. It works offline (from training examples) or online (from test queries as they come). Our [agent workflow memory](/articles/agent-workflow-memory/) page has the full WebArena and Mind2Web tables, the limits and a build sketch.
 
 ### Memp: build, retrieve and update procedures
 
