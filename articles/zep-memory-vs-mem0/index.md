@@ -34,7 +34,7 @@ Mem0's design is described in [arXiv 2504.19413](https://arxiv.org/abs/2504.1941
 | Graph in open source | Yes, via Graphiti (bring Neo4j, FalkorDB or Neptune; or embedded Relate) | No; removed in April 2026, now Platform-only | Yes, on PostgreSQL + pgvector; no graph DB to run |
 | SDKs | Python, TypeScript, Go | Python, TypeScript, REST, CLI | Python, TypeScript, Go, REST, CLI |
 | Self-host the full product | Enterprise BYOC only | Yes, Docker server | Yes: Docker, pip, Helm or embedded |
-| Hosted pricing | Free 10,000 credits/mo; Flex $125/mo | Free (own LLM key after 30 days); Custom plans | Usage-based, free credits, no seat fee |
+| Hosted pricing | Free 10,000 credits/mo; Flex $125/mo | Hobby free; Starter $19/mo; Pro $249/mo; Custom | Usage-based, free credits, no seat fee |
 
 Sources: the [Graphiti README](https://github.com/getzep/graphiti), the [Mem0 README](https://github.com/mem0ai/mem0), the [Hindsight README](https://github.com/vectorize-io/hindsight) and each vendor's pricing page.
 
@@ -95,17 +95,17 @@ This is where the two diverge most.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 8 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page was re-read on 8 December 2026 and lists only Free and Custom.
+Zep's prices below were re-read on getzep.com/pricing on 8 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page, read with curl on 8 December 2026, lists Hobby (free), Starter ($19 a month), Pro ($249 a month) and Custom. An earlier read said only Free and Custom; that is no longer what the page shows.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
-| Free | 10,000 credits/month | First 30 days: 10,000 adds and 1,000 retrievals a month; then free with your own LLM key | Open source free to self-host; Cloud starts with $5 of free credit for new accounts |
-| First paid plan | Flex: $125/month, 50,000 credits (30-day rollover), then $25 per 10,000 | None. Mem0's pricing page lists only Free and Custom | Cloud: usage-based, no seat fee |
-| Next tier | Flex Plus: $375/month, 200,000 credits, then $75 per 40,000 | Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
+| Free | 10,000 credits/month | Hobby: 10,000 adds and 1,000 retrievals a month, free | Open source free to self-host; Cloud starts with $5 of free credit for new accounts |
+| First paid plan | Flex: $125/month, 50,000 credits (30-day rollover), then $25 per 10,000 | Starter: $19/month (its FAQ says paid plans start there) | Cloud: usage-based, no seat fee |
+| Next tier | Flex Plus: $375/month, 200,000 credits, then $75 per 40,000 | Pro: $249/month (500,000 adds, 50,000 retrievals); Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
 | Billing unit | 1 credit per 350 bytes ingested; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
 | Enterprise | Custom; BYOC, BYOK, SLA | Custom; on-prem, SSO, SLA | Self-host anywhere (Docker, Helm) |
 
-Zep bills on **ingestion**; searches are free. Mem0 bills on **requests**, and retrievals are the tighter limit on the lower tiers. Which is cheaper depends on whether your app writes a lot and reads a little, or the reverse. Self-hosting Mem0 or Hindsight swaps those bills for your own LLM calls; Hindsight's writes cost more than Mem0's, because retain and consolidation both call an LLM. If you are moving a Zep graph to Hindsight, the [migrate zep to hindsight](/articles/migrate-zep-to-hindsight/) steps list the export calls and the fields that do not carry over.
+Zep bills on **ingestion**; searches are free. Mem0 bills on **requests**, and retrievals are the tighter limit on the lower tiers. Which is cheaper depends on whether your app writes a lot and reads a little, or the reverse. Self-hosting Mem0 or Hindsight swaps those bills for your own LLM calls; Hindsight's writes cost more than Mem0's, because its default retain modes and consolidation call an LLM (its `chunks` mode does not). If you are moving a Zep graph to Hindsight, the [migrate zep to hindsight](/articles/migrate-zep-to-hindsight/) steps list the export calls and the fields that do not carry over.
 
 ## Benchmarks and the LoCoMo dispute
 
@@ -170,7 +170,7 @@ It's the strongest pick when:
 - **The agent should learn, not just recall.** **Observations** merge related facts into evidence-backed beliefs that get refined as facts change, and **mental models** keep standing answers up to date in the background.
 - **You build coding agents or use a framework.** One Coding Agents package covers 22 CLI agents, including Claude Code, Codex, Cursor and Copilot. There is also an MCP server, and integrations for LangGraph, CrewAI and the OpenAI Agents SDK.
 
-The limits: it returns about 4x more context per retrieval than Mem0 by Mem0's measurement (24K to 44K tokens against under 7K), so set `max_tokens` lower if prompt size matters. Writes also cost more, since retain and consolidation call an LLM. Its README describes time-range filtering and temporal links, but not Zep-style validity windows on each fact (read 7 December 2026), so check that point for your own data. In DolphinBench, a task benchmark made by Mem0's team, Mem0 scores 70.67% against Hindsight's 69.50%, and Hindsight's median latency is slower. And its README says it "may be overkill" for simple n8n-style flows. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). If you already run Mem0 and want to move, see [migrate mem0 to hindsight](/articles/migrate-mem0-to-hindsight/).
+The limits: it returns about 4x more context per retrieval than Mem0 by Mem0's measurement (24K to 44K tokens against under 7K), so set `max_tokens` lower if prompt size matters. Writes also cost more by default, since retain and consolidation call an LLM; the `chunks` retain mode stores text with no LLM call. Its README describes time-range filtering and temporal links, but not Zep-style validity windows on each fact (read 7 December 2026), so check that point for your own data. In DolphinBench, a task benchmark made by Mem0's team, Mem0 scores 70.67% against Hindsight's 69.50%, and Hindsight's median latency is slower. And its README says it "may be overkill" for simple n8n-style flows. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). If you already run Mem0 and want to move, see [migrate mem0 to hindsight](/articles/migrate-mem0-to-hindsight/).
 
 For GitHub stars and package downloads of Zep, Mem0 and seven other memory libraries, collected on the same day, see [Memory Library Statistics](/articles/memory-library-statistics/).
 
@@ -217,7 +217,7 @@ Neither wins on every test. Pick Mem0 for simple per-user preference memory that
 
 ### Is Zep cheaper than Mem0?
 
-It depends on how many writes and reads your app makes. Zep bills on ingestion and does not charge for searches: Free gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits, then $25 per 10,000. Mem0 bills every add and every retrieval. Its only self-serve plan is Free: 10,000 adds and 1,000 retrievals a month for 30 days, then, with your own LLM key, 50,000 adds and 10,000 retrievals a month, with usage-based billing past that under a cap you set. You pay your LLM provider for extraction. Prices were read on 7 December 2026.
+It depends on how many writes and reads your app makes. Zep bills on ingestion and does not charge for searches: Free gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits, then $25 per 10,000. Mem0 bills every add and every retrieval. Its pricing page, read with curl on 8 December 2026, lists a Hobby plan free (10,000 adds and 1,000 retrievals a month), Starter at $19 a month and Pro at $249 a month (500,000 adds and 50,000 retrievals), plus Custom. You pay your LLM provider for extraction. Zep's prices were read on 8 December 2026.
 
 ### Does Mem0 still have graph memory in its open-source version?
 
@@ -229,5 +229,5 @@ Each company ran its own setup. Mem0's comparison page shows Zep at 80.32 on LoC
 
 ### What does Mem0 cost?
 
-Mem0's pricing page, read 8 December 2026, lists only Free and Custom plans. Its comparison page with Zep shows a starting price that the pricing page does not list, so this article follows the pricing page. Free gives 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals a month with your own LLM key. Custom plans are sales-led.
+Mem0's pricing page, read with curl on 8 December 2026, lists Hobby (free: 10,000 adds and 1,000 retrievals a month), Starter ($19 a month), Pro ($249 a month: 500,000 adds and 50,000 retrievals) and Custom plans. Earlier reads, including its comparison page's 'starting from $19/month', said only Free and Custom; the page changed or the earlier read was wrong, so check the live page before you budget. Custom plans are sales-led.
 

@@ -31,7 +31,7 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 |---|---|---|---|---|---|
 | **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune, or embedded Relate | Yes, bi-temporal with validity windows | None (library) |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 7 Dec 2026) |
-| **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free: first 30 days with model calls on Mem0, then your own LLM key (50,000 adds, 10,000 retrievals a month); Custom plans |
+| **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Hobby free (10,000 adds, 1,000 retrievals a month); Starter $19/mo; Pro $249/mo; Custom (mem0.ai/pricing, curl read 8 Dec 2026) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 agents); Pro $20/mo in credits |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with 100M tokens, then $0.10 per 1M; Premium $99/mo |
 | **Supermemory** | Memory, RAG and user-profile API | Repo and plugins MIT; SDKs Apache 2.0; memory engine not open source | Free local binary (up to 10,000 documents, not open source); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry (its README) | Free: $5 of credits a month; Pro $19/mo; Max $100/mo; Scale $399/mo (supermemory.ai/pricing, read 7 Dec 2026) |
@@ -63,7 +63,7 @@ It also consolidates facts into **observations**, beliefs that keep their suppor
 On Mem0's own comparison page it scores 94.6 on LongMemEval and leads Mem0 by 9.8 and 15.5 points on BEAM at 1M and 10M tokens, which matters if your users build up long histories. Its README says research collaborators at Virginia Tech and The Washington Post reproduced its results. That is a reproduction by partners, not an independent audit.
 
 - **Pick Hindsight** if you want self-hosted, time-aware memory with every feature open source and no graph DB, long user histories, or memory for coding agents.
-- **Look elsewhere** if you need Zep's strict per-fact validity windows, or a document knowledge graph. Every retain makes LLM calls, it returns more context per retrieval than Mem0 (about 4x by Mem0's measurement, tunable with `max_tokens`), and the README says it "may be overkill" for simple automation workflows.
+- **Look elsewhere** if you need Zep's strict per-fact validity windows, or a document knowledge graph. Its default retain modes call an LLM on every write (the `chunks` mode does not), it returns more context per retrieval than Mem0 (about 4x by Mem0's measurement, tunable with `max_tokens`), and the README says it "may be overkill" for simple automation workflows.
 
 ## Mem0
 
@@ -139,7 +139,7 @@ Start with the reason you're leaving.
 Two checks before you migrate:
 
 1. **Do you rely on fact history?** If your agent answers "what was true before?", you need explicit time handling. Graphiti does it with validity windows; Hindsight with time-aware recall and evidence-backed observations. Read more on [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/).
-2. **Who pays for extraction?** Self-hosting removes Zep's credits but not the LLM calls. Graphiti, Mem0 and Hindsight all call an LLM on writes, so estimate tokens per message before you compare bills.
+2. **Who pays for extraction?** Self-hosting removes Zep's credits but not the LLM calls. Graphiti and Mem0 call an LLM on writes; Hindsight does by default, unless a bank uses its `chunks` retain mode. Estimate tokens per message before you compare bills.
 
 **See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, and [how to move from Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
 

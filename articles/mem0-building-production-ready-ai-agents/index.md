@@ -1,4 +1,4 @@
-# Mem0 Paper: Scalable Long-Term Memory for AI Agents
+# Mem0: Building Production-Ready AI Agents (2025 Paper)
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
@@ -173,7 +173,7 @@ Read it with three caveats. The version is **0.1.118**, the paper's original alg
 
 [Hindsight](https://github.com/vectorize-io/hindsight) is an MIT-licensed memory server. Its clearest lead over Mem0 is long history: on Mem0's own comparison page it scores 73.9 on BEAM at 1M tokens against Mem0's 64.1, and 64.1 against 48.6 at 10M. Its open-source release keeps the graph, temporal recall and consolidation that Mem0's SDK no longer has.
 
-The limits are real. On Mem0's measurement, Hindsight returns 23.9K to 43.6K tokens per retrieval, against under 7K for Mem0, and every write calls an LLM. In DolphinBench, a task benchmark made by Mem0's team, Mem0 leads with 70.67% accuracy against Hindsight's 69.50%, and Hindsight's median latency is slower. Neither the MemoryTax nor the Memorilla study tested Hindsight. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits are real. On Mem0's measurement, Hindsight returns 23.9K to 43.6K tokens per retrieval, against under 7K for Mem0. Its default retain modes call an LLM on every write; the `chunks` mode stores text with no LLM call (Hindsight retain docs, read 8 December 2026). In DolphinBench, a task benchmark made by Mem0's team, Mem0 leads with 70.67% accuracy against Hindsight's 69.50%, and Hindsight's median latency is slower. Neither the MemoryTax nor the Memorilla study tested Hindsight. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## What the paper still teaches
 
