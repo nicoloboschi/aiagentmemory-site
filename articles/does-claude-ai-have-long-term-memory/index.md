@@ -48,11 +48,13 @@ On Team and Enterprise, owners decide whether memory is available. In most organ
 
 Claude's memory leans toward work. Anthropic's import guide says Claude "may not retain imported personal details unrelated to work."
 
-**Sensitive topics are off by default.** Claude doesn't store personal or sensitive subjects, such as health, race, religion, politics or gender identity, unless you turn on "Include sensitive topics in memory" in Settings > Your Claude. Then it shows a notice each time it saves one. Turning the setting off again removes sensitive items already saved.
+**Sensitive topics are off by default.** Claude doesn't store personal or sensitive subjects, such as health, race, religion, politics or gender identity, unless you turn on "Include sensitive topics in memory" in Settings > Your Claude. When it declines to save something for that reason, it shows a one-time notice in chat the first time.
 
-**Deleted chats don't delete memories.** When a conversation expires or you delete it, memory entries generated from it stay. Delete those entries yourself in the memory panel. This is a change from the older "legacy" memory, which removed deleted conversations from its synthesis and updated every 24 hours.
+**Some things are never saved, even if you ask:** government ID numbers, criminal history, financial account numbers and immigration status. Claude tells you when it can't save something for this reason.
 
-**Claude tidies its memory in the background.** On Pro, Max and Ultra, Claude now and then reviews your memory. It links related notes, merges duplicates and moves outdated lines under a History heading in the same note. Anthropic says it adds no new facts. Lines it removes are kept for up to 30 days and can be restored if you ask support within 14 days; after that they are deleted. A custom data retention period, if your organization sets one, can also delete old entries (project memory is not affected).
+**Deleted chats don't delete memories.** When a conversation is deleted, memory entries generated from it stay. Delete those entries yourself in the memory panel, while memory is on. Anthropic's chat search and memory article, read 8 December 2026, says so.
+
+**Claude tidies its memory in the background.** On Pro, Max and Ultra, Claude now and then reviews your memory. It links related notes, merges duplicates and moves outdated lines under a History heading in the same note. Anthropic says it adds no new facts. Lines it removes are kept for up to 30 days, and you can ask support to restore them within 14 days. A custom data retention period, if your organization sets one, can also delete old entries (project memory is not affected).
 
 ## How to turn Claude memory on, off or reset it
 
@@ -67,7 +69,7 @@ Steps for the current memory experience on web and desktop (Anthropic's help art
 
 For a single conversation, two options:
 
-- **Incognito chat** (the ghost icon) isn't saved to memory or history, and Claude won't find it in search later. It's on every plan.
+- **Incognito chat** (the ghost icon) isn't saved to chat history, and Claude won't pull information from it when it searches past chats. Anthropic's help page says incognito chats don't contribute to memory. It's on every plan.
 - **Memory off for one chat** (the "+" menu, before your first message) keeps the chat in history and searchable but leaves it out of memory.
 
 A few Team and Enterprise organizations still use legacy memory, which lives under Settings > Capabilities instead.
@@ -153,7 +155,7 @@ If you're building your own assistant on Claude and need memory per end user, th
 - Its README lists Claude among the existing subscriptions it can use without an API key.
 - Its observations keep the quotes behind them and a count of supporting facts.
 
-Its limits: every write calls an LLM, so each retained turn costs more than the memory tool's plain files. By default it returns more context per retrieval than Mem0: Mem0's comparison page measured 23.9K to 43.6K tokens for Hindsight, against under 7K for Mem0, so set `max_tokens` lower if that matters. It publishes no compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. The [AI agent memory guide](/articles/ai-agent-memory-explained/) explains the options.
+Its limits: every write calls an LLM, so each retained turn costs more than the memory tool's plain files. By default it returns more context per retrieval than Mem0: Mem0's comparison page measured 23.9K to 43.6K tokens for Hindsight, against under 7K for Mem0, so set `max_tokens` lower if that matters. Compliance: Mem0's comparison page says Hindsight's compliance is "not publicly disclosed", while it lists SOC 2 Type 1 and HIPAA for Mem0. The [AI agent memory guide](/articles/ai-agent-memory-explained/) explains the options.
 
 
 ## FAQ

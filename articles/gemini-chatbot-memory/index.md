@@ -57,7 +57,7 @@ This narrower feature has stricter rules. Google's [memory management page](http
 
 | | Memory summary |
 |---|---|
-| Where | Settings > **Personal Intelligence** > **Memory summary** (web and mobile app) |
+| Where | Settings > **Personal Intelligence** > **Memory summary** (web and mobile app; Google's memory summary page, read 8 Dec 2026, says "only available in the Gemini mobile app and the Gemini web app") |
 | What it shows | A summary of what Gemini has learned about you from chats and saved facts |
 | Quick check | Ask Gemini "What do you know about me?" in a chat |
 | Edit | Prompt it: "Add to my memory that I speak Japanese", "Remove my old phone number from your memory". Gemini may ask a follow-up question if the request is ambiguous |
@@ -99,7 +99,7 @@ A skill is closer to procedural memory (how to do something) and the memory feat
 Google's pages use two labels for the same area, **Personal context** and **Personal Intelligence**, depending on device and version. The steps:
 
 1. **Mobile app:** tap Menu, then your profile picture, then **Personal context** (or Settings > Personal Intelligence).
-2. **Web app:** open Menu, then **Settings & help**, then **Personal context**.
+2. **Web app:** open Menu, then **Settings**, then **Personal context**.
 3. Switch **Memory** on or off.
 4. To remove what Gemini knows, open [Gemini Apps Activity](https://myactivity.google.com/product/gemini) and **delete every chat** that contains the information. Where Memory summary is available, you can instead open **Memory summary** and ask Gemini to remove the item (see above).
 5. For information that came from a connected Google app, delete those chats **and** disconnect the app. Google says doing only one isn't enough.
@@ -153,7 +153,7 @@ Yes, if Memory is on. Gemini can use details from your past chats to personalize
 
 ### How do I make Gemini remember past chats?
 
-Check the three requirements: 18 or older, a personal Google Account, and Keep Activity on. Then turn Memory on under Personal context (mobile: Menu, your profile picture, Personal context; web: Menu, Settings & help, Personal context). For one fact, say 'Remember that I am vegetarian.' Saved facts need a Google AI plan and are US-only, per Google's memory management page (read 8 December 2026).
+Check the three requirements: 18 or older, a personal Google Account, and Keep Activity on. Then turn Memory on under Personal context (mobile: Menu, your profile picture, Personal context; web: Menu, Settings, Personal context). For one fact, say 'Remember that I am vegetarian.' Saved facts need a Google AI plan and are US-only, per Google's memory management page (read 8 December 2026).
 
 ### Does Gemini memory need a paid plan?
 

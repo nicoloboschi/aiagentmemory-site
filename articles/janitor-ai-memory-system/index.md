@@ -53,14 +53,17 @@ What Janitor changed:
 
 A day later, Janitor found that deleting a message covered by memory also cleared the memory. It fixed that and restored memory on about **15,000 chats**, except memories made after 18 August that had been overwritten ([20 August entry](https://janitorai.com/news/changelog#20260820023555)).
 
-### June 2026: a shorter-reply beta and a repetition fix
+### April to June 2026: model changes
 
-Janitor's changelog has two June 2026 model entries. Neither gives a context size.
+Janitor's changelog, read on 8 December 2026, has these JLLM entries. None of them gives a new context size.
 
+- **20 April:** JLLM's base model moved to "a new architecture." Janitor warns that "writing style, pacing, and personality might feel a bit different."
+- **23 April:** "long chats and context fixed": long chats no longer fail with "unk" errors. Janitor does not say how much context was added.
+- **12 May:** "JLLM Improvements," with no details given.
 - **26 June:** a beta model, **jllm-short**, for Janitor+ users, with "notably shorter replies." It started on web only, with the app to follow, and it is turned on in Janitor+ settings.
 - **28 June:** JLLM and the free model were redeployed "with some updates to help repetition and stuttering."
 
-Read on 8 December 2026 in Janitor's changelog.
+The newest changelog entry, 4 December 2026, is about custom character bios, not memory.
 
 ### October 2026: chat list summaries and renaming
 
