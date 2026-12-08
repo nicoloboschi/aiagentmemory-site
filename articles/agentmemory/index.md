@@ -38,7 +38,7 @@ The memory pipeline runs on agent lifecycle hooks. Claude Code gets 12 hooks, Co
 
 **Search** fuses three streams with reciprocal rank fusion (k=60): BM25 keyword search (always on), vector search (when an embedding provider is set) and knowledge graph traversal (when the query names known entities). It keeps at most 3 results per session so one long session can't fill the context.
 
-**Memory tiers** follow the familiar split of working, episodic, semantic and procedural memory. The README says memories decay over time on an Ebbinghaus curve, frequently used ones get stronger, stale ones are evicted, and contradictions are detected. See [types of memory in AI agents](/articles/ai-agents-memory-types/) for what those tiers mean.
+**Memory tiers** follow the familiar split of working, episodic, semantic and procedural memory. The README says memories decay over time on an Ebbinghaus curve, frequently used ones get stronger, stale ones are evicted, and contradictions are detected. See [types of memory in ai agent](/articles/ai-agents-memory-types/) for what those tiers mean.
 
 **LLM use is optional.** The default provider is a no-op: compression is "synthetic" (no LLM) and recall uses BM25. LLM-written compression needs both a provider key (Anthropic, OpenAI, Gemini, OpenRouter, MiniMax or a local OpenAI-compatible server like Ollama) and `AGENTMEMORY_AUTO_COMPRESS=true`. Keyless mode also turns off vector embeddings until you set `EMBEDDING_PROVIDER=local`, which downloads `all-MiniLM-L6-v2` once and then runs on your machine.
 

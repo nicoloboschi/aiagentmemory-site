@@ -71,7 +71,7 @@ This is the one to read if your question is about long context and the KV cache 
 
 Each quadrant gets a human-memory label. Personal, non-parametric, long-term memory maps to **episodic memory**. Personal, parametric, long-term maps to **semantic memory**. System, non-parametric, long-term maps to **procedural memory**. All four short-term quadrants map to **working memory**.
 
-The value here is the object axis. Most surveys don't separate what an agent knows about a user from what it learned about doing its job. If you're building either, our page on [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/) goes deeper on the user side.
+The value here is the object axis. Most surveys don't separate what an agent knows about a user from what it learned about doing its job. If you're building either, our page on [episodic memory ai](/articles/episodic-memory-in-ai-agents/) goes deeper on the user side.
 
 ## Rethinking Memory in LLM based Agents (2025)
 

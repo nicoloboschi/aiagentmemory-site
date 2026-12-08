@@ -2,7 +2,7 @@
 
 > AI agent memory comes in four types: working, episodic, semantic and procedural (the CoALA split). The page also covers parametric vs external memory and how LangGraph, Letta and Mastra name them.
 
-Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 As of 7 December 2026, the **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023. LangGraph and LangMem use these names directly. Most other tools map onto them loosely, and several (Mem0, Google ADK, CrewAI, the OpenAI Agents SDK) use none of the labels. LangGraph's memory overview, re-read on 7 December 2026, still splits long-term memory into semantic, episodic and procedural.
@@ -140,7 +140,7 @@ Every framework uses its own words. Dates in the table: every row except Hindsig
 
 ### What is observational memory?
 
-**Observational Memory** is Mastra's name for a long-context memory feature added in `@mastra/memory` 1.1.0 (npm release 4 February 2026). Mastra's changelog for that release says it compresses history "5–40x" (its own figure, not measured here). Two background agents, an **Observer** and a **Reflector**, watch the agent's conversations and maintain a "dense observation log." Mastra's docs say raw messages and tool results "compress into a dense observation log, which lowers the cost and latency of every call" (checked 6 December 2026). The Observer writes observations; the Reflector merges related ones and condenses the log.
+**Observational Memory** is Mastra's name for a long-context memory feature added in `@mastra/memory` 1.1.0 (npm release 4 February 2026). Mastra's docs say the observation log is "typically 5 to 40 times smaller" than the messages it replaces (its own figure, not measured here; observational memory docs, read 8 December 2026). Two background agents, an **Observer** and a **Reflector**, watch the agent's conversations and maintain a "dense observation log." Mastra's docs say raw messages and tool results "compress into a dense observation log, which lowers the cost and latency of every call" (checked 6 December 2026). The Observer writes observations; the Reflector merges related ones and condenses the log.
 
 In CoALA terms, it's a working-memory compression scheme that produces something between episodic notes and semantic facts. The idea is close to Generative Agents' reflection step and to the background ("subconscious") memory formation that LangMem describes.
 

@@ -90,7 +90,7 @@ The third part is reuse. If an agent has solved a kind of task before, it should
 
 Plan caching targets cost. The APC authors note that normal LLM caches don't fit agents well, because agent outputs depend on external data and context, so they cache the *plan* rather than the answer. Workflow memory targets quality: the agent follows a routine that already worked. The full WebArena and Mind2Web tables, limits and build steps for [agent workflow memory](/articles/agent-workflow-memory/) are on their own page.
 
-Once a plan template is reused across many tasks, it's effectively procedural memory. That means it needs the same care as a system prompt: versioning, review and removal when it goes stale. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
+Once a plan template is reused across many tasks, it's effectively procedural memory. That means it needs the same care as a system prompt: versioning, review and removal when it goes stale. See [what is procedural memory in ai](/articles/ai-agent-procedural-memory/).
 
 ## Design tips for planning memory
 
