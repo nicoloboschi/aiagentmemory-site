@@ -191,6 +191,8 @@ Before comparing two numbers, check:
 
 Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 7 December 2026; the figures match) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
 
+Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, read 8 December 2026): **91.4** with Gemini-3 and **89.0** with GPT-OSS-120B, judged by GPT-OSS-120B. The site's 94.6 is newer and has no judge named in the sources we checked, so do not put the two in one column. Mem0's comparison page does not name its judge or answer model either. Ask for both before you compare the rows.
+
 | Benchmark (answer accuracy) | Hindsight, Vectorize's run | Mem0, Mem0's run | Tokens per retrieval, Hindsight / Mem0 |
 |---|---|---|---|
 | LongMemEval S | 94.6 | 94.4 | 23.9K / 6.7K |

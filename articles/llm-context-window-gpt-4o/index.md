@@ -2,7 +2,7 @@
 
 > Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 6 December 2026, with long-context pricing.
 
-Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Which LLM has the largest context window?** As of 7 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x, DeepSeek V4 and Grok 4.3 models list 1M. Max output ranges from 64K to 384K.
@@ -16,7 +16,7 @@ The rest of this page is a sourced LLM context window comparison: hosted models,
 Two cautions apply to any context window ranking:
 
 - **Advertised is not effective.** The listed size is the most the API accepts, not the most the model reads well. More on this below.
-- **Tokens aren't equal across models.** Each provider has its own tokenizer. Anthropic says 1M tokens is about 555K words on its current tokenizer, versus about 750K words on older Claude models.
+- **Tokens aren't equal across models.** Each provider has its own tokenizer. Anthropic's docs give no word count for a window. A third-party guide (Fast.io, not Anthropic) estimates 1M tokens is about 555K words on Opus 4.8 and about 750K on Sonnet 4.6, because newer Claude models use a tokenizer that makes more tokens from the same text.
 
 ## Context window comparison table: hosted APIs
 
@@ -44,7 +44,7 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 
 A few things stand out:
 
-- **1M is the new default.** Anthropic says 1M is the standard window on all its current models, with no beta header needed. Older Claude models, such as Claude Sonnet 4.5, stay at 200K.
+- **1M is the new default.** Anthropic's models page (read 7 December 2026) lists a 1M-token window for all four 5.x models. Anthropic's context-window page says the window is 1M or 200K depending on the model, so older models stay at 200K.
 - **OpenAI's window includes output.** GPT-6.2 Sol's 1.05M window allows up to 922,000 input tokens, leaving room for its 128,000-token output.
 - **DeepSeek allows the longest output** in this list, at up to 384K tokens.
 - **xAI's newest model has a smaller window.** grok-4.7 lists 500K, half of the older grok-4.3.
