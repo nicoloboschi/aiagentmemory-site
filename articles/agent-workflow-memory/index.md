@@ -66,7 +66,7 @@ The authors also tried a rule-based induction (deduplicate trajectories by actio
 
 ### Workflows build on workflows
 
-Online, workflows get more complex over time. On the WebArena map site, the agent first learned "find a place by its name," then reused those steps to build "get the zip code of a place." The paper calls this a snowball effect and shows most of the gain arriving in the first 40 or so tasks.
+Online, workflows get more complex over time. On the WebArena map site, the agent first learned "find a place by its name," then reused those steps to build "get the zip code of a place." The paper calls this a snowball effect. Its Figure 1 (WebArena map split) shows the gap over the baseline widening to 22.5 points after 40 examples.
 
 ### Online vs offline induction
 
@@ -98,7 +98,7 @@ WebArena has 812 tasks across five self-hosted websites. It has no training set,
 | BrowserGym (accessibility tree only) | 15.0 | 17.2 | 14.8 | 20.2 | 19.0 | 25.5 | 7.9 |
 | **AWM (online)** | **35.5** | 30.8 | 29.1 | 50.9 | 31.8 | 43.3 | **5.9** |
 
-The 51.1% relative gain is 35.5 against BrowserGym's 23.5. Against BrowserGym with the same page input as AWM (accessibility tree only), the gap is wider: 15.0 to 35.5. AWM also beat SteP, which uses human-written workflows, though SteP stays ahead on Shopping and Reddit. On a cross-template subset (one task per template, so workflows can't just copy a twin task) AWM scored 33.2% against 32.1% for SteP and 20.5% for BrowserGym.
+The 51.1% relative gain is 35.5 against BrowserGym's 23.5. Against BrowserGym with the same page input as AWM (accessibility tree only), the gap is wider: 15.0 to 35.5. AWM also beat SteP, which uses human-written workflows, though SteP stays ahead on Shopping and Reddit. The ICML abstract puts the gain over SteP at 7.9% relative; the table's rounded values (35.5 against 33.0) give 7.6%. On a cross-template subset (one task per template, so workflows can't just copy a twin task) AWM scored 33.2% against 32.1% for SteP and 20.5% for BrowserGym.
 
 The ICML version's Section D and Table 11 give the cost breakdown, checked on the PMLR PDF on 8 December 2026. Trajectory evaluation and workflow induction add **10.8%** on top of action generation: about 3,640 extra tokens against 33,718 for the action step, with per-task counts that match WebArena's 5.9 steps. The same section gives the accuracy gain as 51.5%, while the abstract and Table 1 give 51.1%; this page uses 51.1%.
 

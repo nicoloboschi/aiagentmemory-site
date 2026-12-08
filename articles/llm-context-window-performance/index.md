@@ -23,7 +23,7 @@ Their result: "performance is often highest when relevant information occurs at 
 
 What this means in practice:
 
-- **Order your prompt.** Put instructions and the question at the end, with key material near the start or end. Google's long-context guide says to put the query at the end of the prompt, after all the other context.
+- **Order your prompt.** Put instructions and the question at the end, with key material near the start or end. [Google's long-context guide](https://ai.google.dev/gemini-api/docs/long-context) says performance is better with the query at the end of the prompt, after all the other context (read 8 December 2026).
 - **Don't trust a single needle test.** A model that finds one fact anywhere may still miss facts that need combining across the middle.
 
 ## Effective vs advertised context window
@@ -62,7 +62,7 @@ A long context costs money and time on every call, not once.
 
 A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-context rate ($4 per million). Twenty agent steps at that size is $40 of input. Current figures for every provider are in the [LLM context window comparison](/articles/context-window-llm-ranking/).
 
-**Latency rises too.** Self-attention compares tokens with each other, so its cost grows with the square of sequence length ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)). Google's guide notes that "longer queries will have higher latency (time to first token)."
+**Latency rises too.** Self-attention compares tokens with each other, so its cost grows with the square of sequence length ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)). [Google's guide](https://ai.google.dev/gemini-api/docs/long-context) notes that "longer queries will have higher latency (time to first token)."
 
 ## Context window overflow: what happens at the limit
 
