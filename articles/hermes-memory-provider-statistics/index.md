@@ -2,7 +2,7 @@
 
 > GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 7 Dec 2026, with what the Hermes docs say each one is for.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Short answer:** on 7 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best. On DolphinBench, a benchmark run by Mem0's team, Mem0 scored highest on both Hermes setups we checked, and Hindsight beat Hermes's built-in memory on both (GPT-5.6-Luna and MiniMax M3). The full results are in the DolphinBench table below.
@@ -38,7 +38,7 @@ The Hermes docs (read 7 December 2026) describe each provider in their own words
 | Provider | Hermes docs: best for | Needs | Data storage | Cost (per the docs) |
 |---|---|---|---|---|
 | Honcho | Multi-agent systems with cross-session context, user-agent alignment | `hermes plugins install honcho`; API key or self-hosted instance | Honcho Cloud or self-hosted | Honcho pricing (cloud) / free (self-hosted) |
-| OpenViking | Self-hosted knowledge management with structured browsing | `hermes plugins install openviking` plus a running OpenViking server | Self-hosted (local or cloud) | Free (open source, AGPL-3.0) |
+| OpenViking | Self-hosted knowledge management with structured browsing | `hermes plugins install openviking` plus an OpenViking server (the plugin starts one locally if none is listening) | Self-hosted (local or cloud) | Free (open source, AGPL-3.0) |
 | Mem0 | Hands-off memory management; Mem0 handles extraction automatically | `hermes plugins install mem0`; a Mem0 API key, a running Mem0 server, or an LLM and vector store | Mem0 Cloud, your own Mem0 server, or in-process (open source) | Mem0 pricing (platform) / free (self-hosted) |
 | Hindsight | Knowledge graph-based recall with entity relationships | `hermes plugins install hindsight`; a Hindsight Cloud API key, or an LLM key for local mode | Hindsight Cloud, local embedded PostgreSQL, or an external local Hindsight server | Hindsight pricing (cloud) or free (local) |
 | Holographic | Local-only memory with advanced retrieval, no external dependencies | `hermes plugins install holographic`; nothing else (SQLite is always available) | Local SQLite | Free |
@@ -154,4 +154,8 @@ Install it from the Hermes plugin catalog with hermes plugins install followed b
 ### What is Holographic memory in Hermes Agent?
 
 Holographic is the local-only memory provider. The Hermes docs describe it as memory with advanced retrieval and no external dependencies, stored in local SQLite and free to run. It is maintained by itpartypattaya and installed with hermes plugins install holographic. Its 53 GitHub stars count the plugin repository alone, and it has no PyPI or npm package to count (Hermes memory provider docs and the table above, read 7 December 2026).
+
+### Does OpenViking need its own server running for Hermes?
+
+Not always. If the OpenViking endpoint is local and nothing is listening, the Hermes plugin starts openviking-server in the background. The Hermes memory provider docs (read 8 December 2026) say that server inherits the full Hermes environment, minus PYTHONPATH, including any bot, gateway or relay tokens set there. If that matters to you, start openviking-server yourself before Hermes, so the plugin never launches one. The docs say the fix is tracked upstream in volcengine/OpenViking#5553.
 
