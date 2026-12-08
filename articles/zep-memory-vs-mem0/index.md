@@ -141,9 +141,9 @@ Both companies publish a head-to-head page that picks the other as the rival. Th
 | Retrieval speed | LoCoMo 87 ms vs 3,060 ms; LongMemEval 104 ms vs 2,470 ms (p50) | Not published |
 | Tokens per retrieval | LoCoMo 5,760 vs 6,956; LongMemEval 4,408 vs 6,787 | Mem0 under 7,000 on average |
 | BEAM 1M / 10M | Not published | Mem0 64.1 / 48.6; Zep "not published" |
-| Price shown | None in the benchmark | Zep "starting from $125/month"; Mem0 "starting from $19/month" |
+| Price shown | None in the benchmark | Zep "starting from $125/month"; Mem0 shows a starting price its pricing page does not list |
 
-Zep says both systems ran with the same reader prompts and the same judge, and that Mem0's baseline numbers come from Mem0's own [memory-benchmarks repository](https://github.com/mem0ai/memory-benchmarks). Mem0's page says Zep Community Edition was deprecated in April 2025. Its $19 figure does not match Mem0's own [pricing page](https://mem0.ai/pricing), which lists only Free and Custom (read 8 December 2026). This article follows the pricing page.
+Zep says both systems ran with the same reader prompts and the same judge, and that Mem0's baseline numbers come from Mem0's own [memory-benchmarks repository](https://github.com/mem0ai/memory-benchmarks). Mem0's page says Zep Community Edition was deprecated in April 2025. Its starting price does not appear on Mem0's own [pricing page](https://mem0.ai/pricing), which lists only Free and Custom (read 8 December 2026). This article follows the pricing page.
 
 Neither page mentions Hindsight. The Hindsight figures in this article come from Mem0's [Mem0 vs Hindsight page](https://mem0.ai/compare/mem0-vs-hindsight), and Hindsight's own benchmark site.
 
@@ -227,7 +227,7 @@ No. Mem0's migration guide says graph memory 'is removed from the open-source SD
 
 Each company ran its own setup. Mem0's comparison page shows Zep at 80.32 on LoCoMo, and Zep's own page, read 8 December 2026, reports 94.7% against 91.6% for mem0 on 1,540 questions. Mem0's 2025 paper had Zep at 65.99%, and Zep's May 2025 rebuttal gave 75.14%. Pick the setup that matches your own app before you trust any of these.
 
-### Does Mem0 cost $19 a month?
+### What does Mem0 cost?
 
-Mem0's comparison page with Zep says 'starting from $19/month'. Its pricing page, read 8 December 2026, lists only Free and Custom plans, so this article follows the pricing page. Free gives 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals a month with your own LLM key. Custom plans are sales-led.
+Mem0's pricing page, read 8 December 2026, lists only Free and Custom plans. Its comparison page with Zep shows a starting price that the pricing page does not list, so this article follows the pricing page. Free gives 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals a month with your own LLM key. Custom plans are sales-led.
 
