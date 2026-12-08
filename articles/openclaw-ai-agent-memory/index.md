@@ -144,7 +144,7 @@ The changelog is careful to say the ranking change is "not a guarantee that ever
 
 ### OpenClaw 2026.12.4 (7 December 2026)
 
-The newest stable release is [2026.12.4](https://github.com/openclaw/openclaw/releases/tag/v2026.12.4), published 7 December 2026 at 00:27 UTC and not a prerelease. Newer tags on 8 December (2026.12.6-beta.2 and beta.3) are prereleases, so they are not the stable version (GitHub releases API, read 8 December 2026). Its changelog has one memory line, checked 7 December 2026 against [CHANGELOG/2026.12.4.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.4.md).
+The newest stable release is [2026.12.5](https://github.com/openclaw/openclaw/releases/tag/v2026.12.5), published 8 December 2026 at 10:31 UTC and not a prerelease. Its notes name no memory change (GitHub releases API, read 8 December 2026). The 2026.12.6 tags on 8 December are prereleases, so they are not the stable version. The 2026.12.4 changelog has one memory line, checked 7 December 2026 against [CHANGELOG/2026.12.4.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.4.md).
 
 | Change | What you notice | Source |
 |---|---|---|

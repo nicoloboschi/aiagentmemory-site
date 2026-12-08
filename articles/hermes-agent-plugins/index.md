@@ -144,8 +144,8 @@ The Hermes docs document nine external providers. Six install from the catalog, 
 | **Hindsight** (Vectorize) | `hermes plugins install hindsight` | Hindsight Cloud, local embedded Postgres, or your own server | Knowledge graph, entity resolution, multi-strategy retrieval; retain, recall and reflect tools |
 | **Holographic** | `hermes plugins install holographic` | Local SQLite | FTS5 fact store with trust scores and HRR recall; no network unless optional embeddings are on |
 | **Supermemory** | `hermes plugins install supermemory` | Supermemory Cloud or self-hosted | Profile recall, semantic search, per-turn capture; 4 tools |
-| **RetainDB** | `hermes memory setup` | RetainDB Cloud ($20/month listed) | Hybrid vector + BM25 search; 10 tools |
-| **ByteRover** | `brv` CLI, then `hermes memory setup` | Local, optional cloud sync | Knowledge tree with tiered retrieval; 3 tools |
+| **RetainDB** | `hermes plugins install retaindb` (Hermes Labs plugin since v1.0.0, 8 Dec 2026; was `hermes memory setup` in v0.22.6) | RetainDB Cloud ($20/month listed) | Hybrid vector + BM25 search; 10 tools; not supported by Nous |
+| **ByteRover** | `hermes plugins install byterover` (Hermes Labs plugin since v1.0.0; was `brv` CLI plus `hermes memory setup`) | Local, optional cloud sync | Knowledge tree with tiered retrieval; 3 tools; not supported by Nous |
 | **Memori** | external `hermes-memori` CLI | Memori Cloud | Structured recall; 5 tools |
 
 Honcho, Mem0, Supermemory, OpenViking, Hindsight and Holographic all used to ship inside Hermes. If `memory.provider` already names one, `hermes update` installs its catalog plugin and keeps the same settings and data. The docs (read 29 November 2026) say RetainDB and ByteRover, which used to ship inside Hermes, now install from the plugin catalog as Hermes Labs plugins: not supported, and likely not maintained going forward. Their folders were still in the repo's `plugins/memory/` on October 21. Hermes v0.23.6 (2 December 2026) removed both folders from that directory (present at the v0.23.5 tag, absent at v0.23.6), and its release notes say the providers are removed; the docs page read the same day still lists them as catalog plugins. **Mnemosyne** (`hermes plugins install mnemosyne`) is another local option, SQLite with vector + FTS5 hybrid recall, that declares 41 tools in its catalog entry; see [Mnemosyne vs Hindsight](/articles/mnemosyne-vs-hindsight/). Holographic's design is explained in [holographic memory for AI agents](/articles/holographic-memory-ai-agent/), and Honcho in [Honcho LLM memory](/articles/honcho-llm-memory/).
@@ -322,7 +322,7 @@ Run hermes plugins search <term> to find it in the catalog, then hermes plugins 
 
 ### Which memory provider plugins does Hermes Agent have?
 
-At the Hermes v0.23.0 tag (November 5, 2026) the plugin catalog had 79 entries on its Memory shelf, up from 67 on October 21, all community tier. The Hermes docs document Honcho, OpenViking, Mem0, Hindsight, Holographic and Supermemory as catalog providers, plus RetainDB, ByteRover and Memori outside the catalog. Only one external provider can be active at a time.
+At the Hermes v0.23.0 tag (November 5, 2026) the plugin catalog had 79 entries on its Memory shelf, up from 67 on October 21, all community tier. The Hermes docs document Honcho, OpenViking, Mem0, Hindsight, Holographic and Supermemory as catalog providers, plus RetainDB, ByteRover and Memori outside the catalog. At v1.0.0 (8 December 2026), RetainDB and ByteRover became Hermes Labs plugins, installed by name. Only one external provider can be active at a time.
 
 ### What is the difference between plugins.enabled and memory.provider in Hermes?
 

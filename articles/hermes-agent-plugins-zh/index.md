@@ -142,8 +142,8 @@ Hermes 文档记录了九个外部提供方。其中六个可以从目录安装�
 | **Hindsight**（Vectorize） | `hermes plugins install hindsight` | Hindsight Cloud、本地内嵌 Postgres，或你自己的服务器 | 知识图谱、实体解析、多策略检索；retain、recall 和 reflect 工具 |
 | **Holographic** | `hermes plugins install holographic` | 本地 SQLite | FTS5 事实存储，带信任分数和 HRR 召回；除非开启可选嵌入，否则不联网 |
 | **Supermemory** | `hermes plugins install supermemory` | Supermemory Cloud 或自托管 | 用户画像召回、语义搜索、每回合记录；4 个工具 |
-| **RetainDB** | `hermes memory setup` | RetainDB Cloud（列出价格 每月 $20） | 向量加 BM25 混合搜索；10 个工具 |
-| **ByteRover** | 先装 `brv` CLI，再运行 `hermes memory setup` | 本地，可选云同步 | 带分层检索的知识树；3 个工具 |
+| **RetainDB** | `hermes plugins install retaindb`（v1.0.0 起为 Hermes Labs 插件；此前是 `hermes memory setup`） | RetainDB Cloud（列出价格 每月 $20） | 向量加 BM25 混合搜索；10 个工具；Nous 不提供支持 |
+| **ByteRover** | `hermes plugins install byterover`（v1.0.0 起为 Hermes Labs 插件；此前需先装 `brv` CLI） | 本地，可选云同步 | 带分层检索的知识树；3 个工具；Nous 不提供支持 |
 | **Memori** | 外部 `hermes-memori` CLI | Memori Cloud | 结构化召回；5 个工具 |
 
 Honcho、Mem0、Supermemory、OpenViking、Hindsight 和 Holographic 原来都内置在 Hermes 中。如果 `memory.provider` 已经指定了其中一个，`hermes update` 会安装对应的目录插件，并保留原有设置和数据。文档说，RetainDB 和 ByteRover 将于 2026 年 10 月 15 日离开核心，其仓库已“不再维护，正在寻找新维护者”；2026 年 10 月 21 日，它们的文件夹仍在仓库的 `plugins/memory/` 中。**Mnemosyne**（`hermes plugins install mnemosyne`）是另一个本地选项，基于 SQLite，采用向量加 FTS5 混合召回，其目录条目声明了 41 个工具；见 [Mnemosyne 与 Hindsight 对比](/articles/mnemosyne-vs-hindsight/)。Holographic 的设计在 [AI agent 的全息记忆](/articles/holographic-memory-ai-agent/) 中有说明，Honcho 在 [Honcho LLM 记忆](/articles/honcho-llm-memory/) 中有说明。

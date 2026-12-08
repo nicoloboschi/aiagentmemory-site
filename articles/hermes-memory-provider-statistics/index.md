@@ -134,7 +134,7 @@ Mem0 has the most GitHub stars (70,154) and the most PyPI downloads (2.17 millio
 
 ### Which Hermes memory providers did we leave out of the table, and why?
 
-RetainDB and ByteRover. Both are Hermes Labs plugins, and the repository that holds them (NousResearch/hermes-labs-plugins) also holds other plugins, so its star count does not belong to either provider. Hermes v0.23.6 (2 December 2026) removed the byterover and retaindb folders from its repo; we checked the folder list at v0.23.5 and v0.23.6 on 7 December, and the release notes say both providers are removed. The Hermes docs read the same day still list them as catalog plugins. Mnemosyne is a catalog provider that Hermes does not ship, so we did not measure it either.
+RetainDB and ByteRover. Both are Hermes Labs plugins, and the repository that holds them (NousResearch/hermes-labs-plugins) also holds other plugins, so its star count does not belong to either provider. Hermes v0.23.6 (2 December 2026) removed the byterover and retaindb folders from its repo; we checked the folder list at v0.23.5 and v0.23.6 on 7 December. Hermes v1.0.0 (8 December 2026) moved both into Hermes Labs plugins: `hermes plugins install byterover` and `hermes plugins install retaindb`. Their catalog entries at the v1.0.0 tag say Nous builds them but does not support them. Mnemosyne is a catalog provider that Hermes does not ship, so we did not measure it either.
 
 ### Does the Hermes documentation recommend a memory provider?
 

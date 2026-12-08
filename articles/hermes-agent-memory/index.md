@@ -26,7 +26,7 @@ Each number below was read from its source on 6 December 2026. The memory docs a
 | Consolidate once a file is above | 80% of its cap, shown in the memory header | same page, "best practice" in the full-memory section |
 | Usage shown in the memory header (example) | 67%, 1,474 of 2,200 characters | same page, system prompt example |
 | Background review input budget | 75% of the model's context window, capped at 600,000 tokens | same page, review settings |
-| Latest stable Hermes release | v0.23.6, published 2 December 2026 (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 7 December 2026 |
+| Latest stable Hermes release | v1.0.0, published 8 December 2026 (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 8 December 2026 |
 | Hindsight recall cap per turn in Hermes | 4,096 tokens (`recall_max_tokens`) | [Hindsight's Hermes integration docs](https://github.com/vectorize-io/hindsight/blob/main/hindsight-docs/docs-integrations/hermes.md), read 7 December 2026; default 4096 and `recall_types` default `observation` both confirmed |
 
 The cap is the number that decides most "memory is full" reports. The 80% rule is a docs suggestion, not a hard limit: Hermes refuses a write that goes over the cap and never trims memory by itself.
@@ -112,8 +112,8 @@ Hermes can run **one external provider at a time** next to the built-in files. W
 | **Mem0** | LLM fact extraction with semantic search and dedup | Cloud, self-hosted or in-process | 4 |
 | **Hindsight** (Vectorize) | Long-term memory with knowledge graph and entity resolution | Cloud, embedded Postgres or local server | 3 |
 | **Holographic** | Local SQLite fact store with FTS5, trust scoring and HRR algebra | Local only | 2 |
-| **RetainDB** | Cloud memory API with hybrid search over seven memory types | Paid account; self-hosted URL possible | 10 (docs' comparison table) |
-| **ByteRover** | Local-first memory via the `brv` CLI | Local, optional cloud sync | 3 |
+| **RetainDB** | Cloud memory API with hybrid search over seven memory types | Paid account; self-hosted URL possible. Since v1.0.0 a Hermes Labs plugin (not supported) | 10 (docs' comparison table) |
+| **ByteRover** | Local-first memory via the `brv` CLI | Local, optional cloud sync. Since v1.0.0 a Hermes Labs plugin (not supported) | 3 |
 | **Supermemory** | Semantic long-term memory with profile recall | Cloud or self-hosted | 4 |
 | **Memori** (Memori Labs) | Structured long-term memory | Memori Cloud | 5 |
 
@@ -263,7 +263,7 @@ Memory writes save to disk right away but only appear in the system prompt in th
 
 ### Which external memory providers does Hermes Agent support?
 
-As of 7 December 2026 the docs list Honcho, OpenViking, Mem0, Hindsight, Holographic, RetainDB, ByteRover, Supermemory and Memori. Hermes v0.23.6 (2 December 2026) removed the RetainDB and ByteRover folders from its repo; the docs still list them as catalog plugins that are not supported and likely not maintained going forward. Holographic is now maintained by a community developer, not Nous. Only one external provider can be active at a time, and it runs alongside the built-in MEMORY.md and USER.md.
+As of 7 December 2026 the docs list Honcho, OpenViking, Mem0, Hindsight, Holographic, RetainDB, ByteRover, Supermemory and Memori. Hermes v0.23.6 (2 December 2026) removed the RetainDB and ByteRover folders from its repo. Hermes v1.0.0 (8 December 2026) moved both into Hermes Labs plugins, installed with `hermes plugins install retaindb` or `byterover`. Nous builds them but does not support them, and the ByteRover catalog entry says it is likely not maintained going forward. Holographic is now maintained by a community developer, not Nous. Only one external provider can be active at a time, and it runs alongside the built-in MEMORY.md and USER.md.
 
 ### What is the best memory provider for Hermes Agent?
 

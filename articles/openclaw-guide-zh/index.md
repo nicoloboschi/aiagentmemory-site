@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12
 
 **OpenClaw** 是一个开源 AI 助手，运行在你自己的电脑上，通过 Telegram、Discord、Slack、WhatsApp 等聊天应用和你交流。一个叫 Gateway 的进程负责运行会话、工具和聊天连接。它的记忆是 agent 工作区里的纯 Markdown 文件。如果需要几个月的历史记录，可以再接入 [Hindsight](https://github.com/vectorize-io/hindsight) 这样的外部记忆插件。
 
-本指南涵盖安装、首次运行、Gateway 和记忆。官方文档在 [docs.openclaw.ai](https://docs.openclaw.ai)。内容核对于 2026 年 12 月 7 日，最新稳定版为 v2026.12.4（2026 年 12 月 7 日发布）。
+本指南涵盖安装、首次运行、Gateway 和记忆。官方文档在 [docs.openclaw.ai](https://docs.openclaw.ai)。内容核对于 2026 年 12 月 8 日，最新稳定版为 v2026.12.5（2026 年 12 月 8 日发布）。
 
 ## OpenClaw 是什么？
 

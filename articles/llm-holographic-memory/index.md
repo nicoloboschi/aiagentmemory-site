@@ -131,7 +131,7 @@ The other actions are `add`, `search`, `update`, `remove` and `list`. A second t
 
 Install it with `hermes plugins install holographic`, then enable it with `hermes memory setup` and pick "holographic", or `hermes config set memory.provider holographic`. Settings sit under `plugins.hermes-memory-store` in `config.yaml`: `db_path`, `auto_extract` (off by default), `default_trust` and `hrr_dim` (1,024 by default).
 
-Holographic no longer ships inside Hermes. The Hermes docs (read 2026-11-29) say it is maintained by itpartypattaya ([hermes-plugin-holographic](https://github.com/itpartypattaya/hermes-plugin-holographic)) and installed from the plugin catalog, with the same provider name, settings and database. Nous Research's interim copy (`NousResearch/hermes-plugin-holographic`) is archived. RetainDB and ByteRover, which also used to ship inside Hermes, were removed from the repo in Hermes v0.23.6 (2 December 2026), according to its release notes. The Hermes docs read the same day still list them as catalog plugins, so check the catalog before you install either one.
+Holographic no longer ships inside Hermes. The Hermes docs (read 2026-11-29) say it is maintained by itpartypattaya ([hermes-plugin-holographic](https://github.com/itpartypattaya/hermes-plugin-holographic)) and installed from the plugin catalog, with the same provider name, settings and database. Nous Research's interim copy (`NousResearch/hermes-plugin-holographic`) is archived. RetainDB and ByteRover, which also used to ship inside Hermes, were removed from the repo in Hermes v0.23.6 (2 December 2026). Hermes v1.0.0 (8 December 2026) moved them into Hermes Labs plugins, installed with `hermes plugins install retaindb` or `byterover`. Nous builds them but does not support them.
 
 ## Holographic memory vs vector and graph memory
 
@@ -170,5 +170,5 @@ Not in general. HRR lets you ask structural questions such as which facts involv
 
 ### Is the Hermes Agent holographic memory provider still supported?
 
-Yes, as a plugin. It left the Hermes core tree and, per the Hermes docs in October 2026, is maintained by itpartypattaya and installed with hermes plugins install holographic, keeping the same provider name, settings and database. RetainDB and ByteRover used to ship inside Hermes. Hermes v0.23.6 (2 December 2026) removed their folders from the repo, and its release notes say the providers are removed; the Hermes docs read the same day still list them as catalog plugins.
+Yes, as a plugin. It left the Hermes core tree and, per the Hermes docs in October 2026, is maintained by itpartypattaya and installed with hermes plugins install holographic, keeping the same provider name, settings and database. RetainDB and ByteRover used to ship inside Hermes. Hermes v0.23.6 (2 December 2026) removed their folders from the repo. Hermes v1.0.0 (8 December 2026) moved them into Hermes Labs plugins, which Nous builds but does not support.
 

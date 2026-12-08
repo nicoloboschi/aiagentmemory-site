@@ -96,8 +96,8 @@ Hermes 可以在内置文件之外同时运行**一个外部插件**。启用后
 | **Mem0** | LLM 事实抽取，语义搜索和去重 | 云端、自托管或进程内 | 4 |
 | **Hindsight**（Vectorize） | 带知识图谱和实体解析的长期记忆 | 云端、嵌入式 Postgres 或本地服务器 | 3 |
 | **Holographic** | 本地 SQLite 事实库，带 FTS5、信任评分和 HRR 代数 | 仅本地 | 2 |
-| **RetainDB** | 带混合搜索的云记忆 API，覆盖七种记忆类型 | 付费账户；也可指向自建实例 | 10（文档的对比表） |
-| **ByteRover** | 本地优先的记忆，通过 `brv` 命令行工具 | 本地，可选云同步 | 3 |
+| **RetainDB** | 带混合搜索的云记忆 API，覆盖七种记忆类型 | 付费账户；也可指向自建实例。v1.0.0 起为 Hermes Labs 插件（不提供支持） | 10（文档的对比表） |
+| **ByteRover** | 本地优先的记忆，通过 `brv` 命令行工具 | 本地，可选云同步。v1.0.0 起为 Hermes Labs 插件（不提供支持） | 3 |
 | **Supermemory** | 带用户画像召回的语义长期记忆 | 云端或自托管 | 4 |
 | **Memori**（Memori Labs） | 结构化长期记忆 | Memori Cloud | 5 |
 
@@ -243,7 +243,7 @@ Hermes 在 ~/.hermes/memories/ 里保存两个小文件：MEMORY.md 存 agent �
 
 ### Hermes Agent 支持哪些外部记忆插件？
 
-截至 2026 年 12 月 7 日，文档列出 Honcho、OpenViking、Mem0、Hindsight、Holographic、RetainDB、ByteRover、Supermemory 和 Memori。Hermes v0.23.6（2026 年 12 月 2 日）已从仓库中删除 RetainDB 和 ByteRover 的目录；文档仍把它们列为目录插件，且说明不受支持、之后可能无人维护。Holographic 现在是社区插件。同一时间只能启用一个外部插件，它与内置的 MEMORY.md 和 USER.md 并行运行。
+截至 2026 年 12 月 7 日，文档列出 Honcho、OpenViking、Mem0、Hindsight、Holographic、RetainDB、ByteRover、Supermemory 和 Memori。Hermes v0.23.6（2026 年 12 月 2 日）已从仓库中删除 RetainDB 和 ByteRover 的目录；Hermes v1.0.0（2026 年 12 月 8 日）把两者移为 Hermes Labs 插件，用 `hermes plugins install retaindb` 或 `byterover` 安装，Nous 不提供支持。Holographic 现在是社区插件。同一时间只能启用一个外部插件，它与内置的 MEMORY.md 和 USER.md 并行运行。
 
 ### Hermes Agent 最好的记忆插件是哪个？
 

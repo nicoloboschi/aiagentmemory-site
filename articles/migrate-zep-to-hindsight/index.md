@@ -133,7 +133,7 @@ Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/
 
 Retain calls an LLM for each item, so the import costs model calls. Zep prices batch items the same as real-time adds (its batch docs, read 7 December 2026), so both sides bill per item. On Hindsight Cloud, retain is priced at $10.00 per 1M tokens, and new accounts start with $5 of free credit (hindsight.ai/pricing, read 8 December 2026). Self-hosted Hindsight is free under MIT, and you pay your LLM provider. Add up the total episode text before you start.
 
-For a large history on a server you run, Hindsight's retain docs (read 8 December 2026) describe the same cut as the Mem0 route: `HINDSIGHT_API_RETAIN_BATCH_ENABLED=true` with `retain_async=True` and a model from OpenAI, Groq or Gemini cuts fact-extraction cost by 50%, with up to 24 hours of processing. Zep's batch API bills per item too, so compare both bills on one test graph before you pick a route.
+For a large history, Hindsight's retain docs (read 8 December 2026) describe the same cut as the Mem0 route: `HINDSIGHT_API_RETAIN_BATCH_ENABLED=true` with `retain_async=True` and a model from OpenAI, Groq or Gemini cuts fact-extraction cost by 50%, with up to 24 hours of processing. Zep's batch API bills per item too, so compare both bills on one test graph before you pick a route.
 
 If you want a tool that does the Zep load for you, Cognee's docs describe one. Its `ZepSource` takes an export of a Zep graph and a `mode` setting, like its Mem0 importer (Cognee's migration docs, [docs.cognee.ai/examples/migrate-memory-systems](https://docs.cognee.ai/examples/migrate-memory-systems), read 8 December 2026). The memories then sit in Cognee, not Hindsight.
 

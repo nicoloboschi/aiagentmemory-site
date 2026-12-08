@@ -7,13 +7,13 @@ Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-08
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
-This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 7 December 2026, with the latest stable release at v2026.12.4 (7 December 2026, 00:27 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
+This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 8 December 2026, with the latest stable release at v2026.12.5 (8 December 2026, 10:31 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
 
 **Short answer:** OpenClaw keeps its memory as Markdown files in `~/.openclaw/workspace` (MEMORY.md, USER.md and dated daily notes). Its search over those notes uses an embedding model, OpenAI by default. For months of history, add the Hindsight plugin.
 
 | Fact | Value | Date | Source |
 |---|---|---|---|
-| Latest stable release | v2026.12.4 (00:27 UTC) | 7 Dec 2026 | GitHub releases, openclaw/openclaw |
+| Latest stable release | v2026.12.5 (10:31 UTC) | 8 Dec 2026 | GitHub releases, openclaw/openclaw |
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
@@ -94,7 +94,8 @@ OpenClaw's memory overview (docs.openclaw.ai, read 7 December 2026) lists three 
 
 | Release | Date (UTC) | Channel | Memory change |
 |---|---|---|---|
-| v2026.12.4 | 7 Dec 2026 | Stable, newest | An embedding command with no provider or model given uses the selected agent's embedding provider and model |
+| v2026.12.5 | 8 Dec 2026 | Stable, newest | No memory change in the notes. Highlights: Gateway keeps the last usable certificate during renewals, tool permissions follow the session, and context engines can request compaction between tool calls |
+| v2026.12.4 | 7 Dec 2026 | Stable | An embedding command with no provider or model given uses the selected agent's embedding provider and model |
 | v2026.12.3 | 5 Dec 2026 | Stable | Memory and transcript searches return indexed results without waiting on the backlog; embedding requests honor their deadline; plugin reloads no longer time out during memory maintenance |
 | v2026.10.35 | 6 Dec 2026 | Stable patch on the 2026.10 line | Wiki search stays responsive during large imports; no oversized chunks in heading-only files |
 | v2026.12.2 | 3 Dec 2026 | Stable | Long chats resume on small-context models by summarizing more of the older conversation; manual compaction works for CLI sessions |

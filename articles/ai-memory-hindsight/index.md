@@ -167,7 +167,7 @@ The README says these results were "independently reproduced by research collabo
 
 Hindsight is a heavier system than a vector store or a markdown file. Its real costs:
 
-- **Every retain calls an LLM.** Extraction and consolidation cost tokens and add write latency. Async retain moves it off the request path, and the docs say provider batch APIs (OpenAI, Groq) cut extraction cost by 50% with up to 24-hour delay.
+- **Every retain calls an LLM.** Extraction and consolidation cost tokens and add write latency. Async retain moves it off the request path. For async retain with OpenAI, Groq or Gemini, Hindsight's retain docs say that setting `HINDSIGHT_API_RETAIN_BATCH_ENABLED=true` sends extraction calls to the provider's Batch API, which costs 50% less and takes up to 24 hours (read 8 December 2026).
 - **You run a database.** Self-hosting means PostgreSQL with pgvector (or the embedded `pg0`), workers and migrations. The FAQ documents "zombie" background tasks after Docker restarts if `HINDSIGHT_API_WORKER_ID` isn't stable.
 - **Small models extract worse.** Fact quality depends on the extraction model. The docs point to a model leaderboard, but a weak local model will produce weaker memories.
 - **No direct entity-to-entity graph.** If your use case is ontology queries ("all suppliers two hops from X"), a property graph fits better.
