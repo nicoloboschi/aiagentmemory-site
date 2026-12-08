@@ -2,7 +2,7 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 7 December 2026 against Anthropic's memory docs.
@@ -276,4 +276,8 @@ They were probably given only in chat. Anthropic's docs say the project-root CLA
 ### Does Hindsight bring Claude Code memory back after compaction?
 
 Yes, since the Hindsight Coding Agents package 0.9.0 (30 November 2026). When Claude Code compacts a long session, the package's hooks bring the relevant memories back. The package is separate from Claude Code's own CLAUDE.md and auto memory, and it needs a Hindsight server, which can be self-hosted (MIT) or Hindsight Cloud.
+
+### Do Claude Code git worktrees share auto memory?
+
+Yes. The memory folder belongs to the git repository, so all worktrees and subdirectories of one repo use one folder under ~/.claude/projects/. Claude Code 2.1.339 (7 December 2026) fixed a Windows case: in VS Code, a worktree now uses the main checkout's auto memory and MCP servers, so an MCP server you added in a worktree has to be added again. A gitignored CLAUDE.local.md exists only in the worktree where you created it.
 

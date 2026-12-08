@@ -2,7 +2,7 @@
 
 > Move Zep episodes to Hindsight (Dec 2026): export with Zep's list episodes API, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost.
 
-Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **There is no official tool to migrate Zep to Hindsight (checked 7 December 2026).** You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. Hindsight re-reads each episode with an LLM and stores the facts it extracts. It does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
@@ -167,6 +167,10 @@ In time order. Zep's own guide for moving data from Mem0 says to submit the item
 ### Does a Zep import need timezone offsets on the timestamps?
 
 Yes, if you use zep-ingest. Its docs say a created_at with no timezone offset is rejected before any API call, so use a value such as 2025-03-01T10:00:00Z. Hindsight takes ISO 8601 timestamps; the value unset is for text with no date.
+
+### What date does a Zep episode get if it has no created_at?
+
+Zep uses the ingestion time, the day you import, to date the facts it extracts from that episode. Its latest-valid-at-wins rule then decides which fact is current, so a backfill without real dates can keep the wrong fact. The zep-ingest README (version 0.4.1, released 17 November 2026, read 8 December 2026) says this. In Hindsight, a missing timestamp also falls back to the import time, so set timestamp to the episode's real date on every item.
 
 ### Is Hindsight better than Zep for the memories I move?
 

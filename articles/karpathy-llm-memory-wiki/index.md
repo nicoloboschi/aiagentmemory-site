@@ -2,7 +2,7 @@
 
 > Yes, Obsidian can be AI agent memory (checked Dec 2026): an agent keeps a Markdown wiki built from your sources, after Karpathy's LLM Wiki gist (April 2026).
 
-Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **As of 7 December 2026, yes: Obsidian can be an AI agent's memory.** Using Obsidian as LLM memory means letting an AI agent write and maintain a folder of linked Markdown notes that you browse in Obsidian. The best-known version is **Andrej Karpathy's LLM Wiki**, published as a gist in April 2026. You drop sources into a folder, the agent compiles them into wiki pages, and both of you read the wiki instead of re-searching raw documents.
@@ -191,4 +191,8 @@ Not that an agent can use by itself, as far as we could confirm. Obsidian is a M
 ### Is Karpathy's LLM wiki a personal knowledge base?
 
 Yes. The gist calls the pattern 'a pattern for building personal knowledge bases using LLMs.' The LLM writes and keeps the wiki, you add sources to a raw folder, and you read the result in Obsidian. It is an idea file, so you adapt it to your own domain.
+
+### Can Obsidian LLM memory run fully local with Ollama?
+
+The wiki pattern can. Any agent that reads and writes files in your vault works with a local model, and the notes never leave your disk. Hindsight's Obsidian plugin needs a Hindsight server, and that server can use local LLM providers: its README lists Ollama, LM Studio and llama.cpp (checked 7 December 2026). We have not tested the plugin on a local model, so check its note extraction quality on your own vault before you rely on it.
 
