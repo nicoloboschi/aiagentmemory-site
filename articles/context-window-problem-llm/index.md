@@ -53,7 +53,7 @@ A long context costs money and time on every call, not once.
 
 **The model is stateless.** The whole conversation is resent on each turn, so an agent with a 300K-token history pays for 300K input tokens per step. Prompt caching lowers the price of repeated prefixes, but cached tokens still take up window space.
 
-**Some providers charge more past a threshold.** Checked on the vendor pricing pages on 6 December 2026:
+**Some providers charge more past a threshold.** Checked on the vendor pricing pages on 6 December 2026, and the Google, xAI and OpenAI rows again on 8 December 2026 (all match):
 
 - Google Gemini 3.1 Pro (preview, paid tier): $2 input and $12 output per million tokens for prompts up to 200K; $4 and $18 above 200K.
 - xAI grok-4.3: $1.25 input and $2.50 output per million tokens under 200K prompt tokens; $2.50 and $5.00 at 200K and above, billed at the higher rate for every token in the request.
