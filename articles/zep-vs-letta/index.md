@@ -43,7 +43,7 @@ Hindsight's limits: each write calls an LLM, recall returns more context by defa
 
 - **You have an agent and want memory:** Zep (cloud service) or Hindsight (self-hosted or cloud). Compare their data and pricing on your own tasks.
 - **You want to build the agent on a platform with memory built in:** Letta. Use the letta-code docs, not the archived V1 code.
-- **You need published accuracy numbers:** neither README gives them. Hindsight and Mem0 publish numbers from their own runs; read them with the notes on the [leaderboard](/articles/agent-memory-leaderboard/).
+- **You need published accuracy numbers:** neither README gives them. Hindsight and Mem0 publish numbers from their own runs; read them with the notes on the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
 
 ## Related
 

@@ -157,7 +157,7 @@ Semantic memory is often derived from episodic memory: many episodes about a use
 
 ## Newest research: episodic state inside the model (3 December 2026)
 
-Mem-∞ ([arXiv 2612.05129](https://arxiv.org/abs/2612.05129), submitted 3 Dec 2026) keeps an "evolving episodic state" in a learned model instead of in a database of episode records. Its authors report 95.0% on LoCoMo with plain RAG over that model, and 77.0% on BEAM-1M with a simple agentic loop, which they say is above Hindsight, Zep and Mem0. These are the authors' own numbers, from a preprint a few days old. For the BEAM 1M score, Hindsight's own figure is 73.9 (see [the leaderboard](/articles/agent-memory-leaderboard/)); the two may not use the same setup, so compare them with care. For now, the episode record you can inspect and delete is still the practical choice.
+Mem-∞ ([arXiv 2612.05129](https://arxiv.org/abs/2612.05129), submitted 3 Dec 2026) keeps an "evolving episodic state" in a learned model instead of in a database of episode records. Its authors report 95.0% on LoCoMo with plain RAG over that model, and 77.0% on BEAM-1M with a simple agentic loop, which they say is above Hindsight, Zep and Mem0. These are the authors' own numbers, from a preprint a few days old. For the BEAM 1M score, Hindsight's own figure is 73.9 (see [agent memory leaderboard](/articles/agent-memory-leaderboard/)); the two may not use the same setup, so compare them with care. For now, the episode record you can inspect and delete is still the practical choice.
 
 ## How ChatGPT and Claude keep past episodes
 
