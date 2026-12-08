@@ -2,7 +2,7 @@
 
 > How OpenAI Codex memory works, checked 7 Dec 2026 against Codex 0.174.0: AGENTS.md 32 KiB limit, memories and their default limits, config keys, Claude Code import, and Hindsight with measured coding results.
 
-Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Codex memory** is two built-in layers. **AGENTS.md files** hold instructions you write, and Codex loads them at the start of every run. **Codex memories**, off by default, turn useful context from past chats into local files under `~/.codex/memories_v2/` (older setups: `memories/`). For memory that is searchable, shared across agents or kept on a server, add a hook-based plugin such as Hindsight.
@@ -61,8 +61,8 @@ The `/memories` command (desktop app and CLI) sets, for the current chat only, w
 | `memories.use_memories` | Whether existing memories are injected into new sessions |
 | `memories.disable_on_external_context` | When `true`, keeps chats that used MCP tools, web search or tool search out of memory. Default `false`. The desktop app's switch for this is Allow memories from tool-assisted chats |
 | `memories.min_rate_limit_remaining_percent` | Minimum rate limit left before generation starts |
-| `memories.extract_model` | Model for per-chat extraction; `gpt-6-luna` by default since 0.167.0 (was `gpt-5.6-luna`) |
-| `memories.consolidation_model` | Model for the global consolidation pass; `gpt-6.1-terra` by default since 0.167.0 (was `gpt-5.6-terra`) |
+| `memories.extract_model` | Model for per-chat extraction; `gpt-6-luna` by default since 0.167.0 (was `gpt-5.6-luna`). OpenAI's config reference names the key but not this default; the default comes from Codex's source |
+| `memories.consolidation_model` | Model for the global consolidation pass; `gpt-6.1-terra` by default since 0.167.0 (was `gpt-5.6-terra`). Same source note as above |
 | `memories.consolidation_service_tier` | Service tier for the consolidation pass, `"default"` (Standard) unless set; since 0.166.0 |
 
 For every other `config.toml` key, with its allowed values and where the file is read from, see the [Codex CLI config reference](/articles/codex-cli-config-reference/).
@@ -147,15 +147,15 @@ Codex CLI supports hooks and MCP servers, so external memory plugs in without ch
 
 What it adds over Codex memories:
 
-- **One memory per repo, across agents.** The default bank is `coding-agent::{gitProject}`, so Codex, Claude Code, Cursor CLI, Copilot CLI and 20 other supported agents share what they learn on the same repo. Linked git worktrees share it too. Unlike Codex 0.165.0's one-time import of Claude Code memory, the bank stays shared as both agents keep working.
+- **One memory per repo, across agents.** The default bank is `coding-agent::{gitProject}`, so Codex, Claude Code, Cursor CLI, Copilot CLI and 20 other supported agents share what they learn on the same repo. Unlike Codex 0.165.0's one-time import of Claude Code memory, the bank stays shared as both agents keep working.
 - **Consolidation with evidence.** Retained sessions become facts with time and entities, then **observations**: beliefs with supporting quotes that are refined as new sessions add evidence.
 - **Reasoned answers.** Before each prompt it runs a low-budget `reflect` by default, and the agent can call `hindsight_reflect` to answer "why did we drop Redis?" from many memories.
 - **Long-history data.** It reports LongMemEval 94.6 and BEAM 10M 64.1; Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. All of these are vendor-run numbers.
-- **Fewer corrections on coding tasks (Vectorize-run).** On AMB's sdebench, 61 real repository tasks with three runs each, Codex CLI (gpt-5.4-mini) needed 1.34 corrections per task without memory and 0.47 with Hindsight. Its agent cost per task fell from $0.577 to $0.276. Every run solved 60 or 61 of the 61 tasks either way, so memory did not change the success rate. The memory model was gemini-2.5-flash-lite. AMB is Vectorize's own benchmark, so this is their result, not an independent one. Source: the Hindsight Coding Agents README (npm 0.9.1, read 7 December 2026).
+- **Fewer corrections on coding tasks (Vectorize-run).** On AMB's sdebench, 61 real repository tasks with three runs each, Codex CLI (gpt-5.4-mini) needed 1.34 corrections per task without memory and 0.47 with Hindsight. Its agent cost per task fell from $0.577 to $0.276. Every run solved 60 or 61 of the 61 tasks either way, so memory did not change the success rate. The memory model was gemini-2.5-flash-lite. AMB is Vectorize's own benchmark, so this is their result, not an independent one. Source: Hindsight's Coding Agents page (read 6 December 2026); figures from Vectorize's AMB results API.
 - **Model freedom.** 25+ LLM providers, including local ones (Ollama, LM Studio, llama.cpp).
 - **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Codex compacts a long chat, the hooks bring the relevant memories back, so the agent does not lose them. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks also stay fast when the server is slow or down, with lower hook time limits. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 
-The limits: each retain calls an LLM, so writes cost more than Codex's built-in pass, and the local daemon needs `uv` and an LLM key. The coding-benchmark dollar figures are agent costs; the benchmark lists memory-model cost on its own line (about $0.003 a task in its Gemma row, with no figure for the setup above), so read the source before you quote a total. Memory did not raise the pass rate in that test. Recall injects context on every prompt, so set a lower `max_tokens` if you want each prompt smaller. For a solo developer whose AGENTS.md already holds what matters, it's more than you need. Comparisons with Mem0 are in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits: each retain calls an LLM, so writes cost more than Codex's built-in pass. The local daemon is used only if you pick that mode at install. The coding-benchmark dollar figures are agent costs; the benchmark lists memory-model cost on its own line (about $0.003 a task in its Gemma row, with no figure for the setup above), so read the source before you quote a total. Memory did not raise the pass rate in that test. Recall injects context on every prompt, so set a lower `max_tokens` if you want each prompt smaller. For a solo developer whose AGENTS.md already holds what matters, it's more than you need. Comparisons with Mem0 are in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## How to choose
 
@@ -186,7 +186,7 @@ By default a chat must sit idle for 6 hours before it can become a memory, and g
 
 ### Can Codex import Claude Code's memory?
 
-Yes, since Codex 0.165.0 (27 October 2026). Codex's import from Claude Code copies the Markdown files in each ~/.claude/projects/<project>/memory/ folder into Codex memories and queues a consolidation pass that turns MEMORY.md into Codex memory entries. Cursor is not a supported memory source. It is a one-time copy, not a live sync.
+Yes, since Codex 0.165.0 (27 October 2026). Codex's import from Claude Code copies the Markdown files in each ~/.claude/projects/<project>/memory/ folder into Codex memories and queues a consolidation pass that turns MEMORY.md into Codex memory entries. Cursor is not a supported memory source. It is a one-time copy, not a live sync. OpenAI's docs do not mention the import; this comes from Codex's own pull request #56414, checked 8 December 2026.
 
 ### Does Codex memory consolidation run on my fast (priority) tier?
 

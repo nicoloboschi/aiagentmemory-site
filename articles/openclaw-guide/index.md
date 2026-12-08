@@ -2,7 +2,7 @@
 
 > How to install OpenClaw, finish onboarding, open the Control UI and connect a chat app, plus where its memory lives and how the Hindsight plugin works. Sourced from the OpenClaw README and docs.
 
-Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
@@ -81,7 +81,7 @@ OpenClaw's memory docs say: "Memory can preserve approval context, but it does n
 
 ### Memory engines OpenClaw lists
 
-OpenClaw's memory overview (docs.openclaw.ai, read 7 December 2026) lists three memory engines. Hindsight is not one of them. It comes in as a plugin, and the table shows where each one keeps its data.
+OpenClaw's memory overview (docs.openclaw.ai, read 7 December 2026) lists three memory engines: the built-in one, Honcho and LanceDB. Hindsight is not on that list. It comes in through the plugin system, and we add its row so you can compare where each one keeps its data.
 
 | Engine | Plugin? | What it does | Source |
 |---|---|---|---|
@@ -94,7 +94,7 @@ OpenClaw's memory overview (docs.openclaw.ai, read 7 December 2026) lists three 
 
 | Release | Date (UTC) | Channel | Memory change |
 |---|---|---|---|
-| v2026.12.4 | 7 Dec 2026 | Stable, newest | Embedding commands honor the selected agent's configuration |
+| v2026.12.4 | 7 Dec 2026 | Stable, newest | An embedding command with no provider or model given uses the selected agent's embedding provider and model |
 | v2026.12.3 | 5 Dec 2026 | Stable | Memory and transcript searches return indexed results without waiting on the backlog; embedding requests honor their deadline; plugin reloads no longer time out during memory maintenance |
 | v2026.10.35 | 6 Dec 2026 | Stable patch on the 2026.10 line | Wiki search stays responsive during large imports; no oversized chunks in heading-only files |
 | v2026.12.2 | 3 Dec 2026 | Stable | Long chats resume on small-context models by summarizing more of the older conversation; manual compaction works for CLI sessions |
@@ -117,7 +117,6 @@ Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2
 **Limits to know:**
 - Each save calls an LLM, so writes cost more than file notes.
 - Each recall adds context. Hindsight returns more per recall than Mem0 does by default: Mem0's comparison page measures 43.6K tokens at BEAM 1M against 6.7K for Mem0, so set `max_tokens` lower if prompt cost matters.
-- Saves that fail are held in memory, so a crash while the server is down loses them.
 - The OpenClaw plugin's delete tools only work with `allowKnowledgeDelete: true`.
 
 To add skills (install from ClawHub, write a SKILL.md, check before you install), see [OpenClaw skills](/articles/openclaw-skills/). For how OpenClaw and Hermes compare on memory, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/). For the Hermes side, see [Hermes Agent guide](/articles/hermes-agent/).
@@ -140,7 +139,7 @@ The install and cost claims on this page come from the [OpenClaw README](https:/
 
 ## Commands you will use
 
-The commands below are from the OpenClaw README, the security docs, the memory docs and the 2026.12.3 changelog, all read 5 December 2026.
+The commands below are from the OpenClaw README, the security docs, the memory docs and the 2026.12.3 changelog, read 8 December 2026 (the memory CLI and release pages; the README and security docs on 7 December).
 
 | Command | What it does | Source |
 |---|---|---|
@@ -150,7 +149,8 @@ The commands below are from the OpenClaw README, the security docs, the memory d
 | `openclaw security audit` | Checks the install against the security defaults and lists findings | Security docs |
 | `openclaw doctor` | Lists excluded memory files and repairs config | Memory docs, changelog |
 | `openclaw memory status` | Shows the memory index and its embedding provider | Memory docs |
-| `openclaw memory index --force` | Rebuilds the memory index | Memory docs |
+| `openclaw memory index` | Rebuilds the memory index | Memory CLI docs (`--force` not checked) |
+| `openclaw memory search` | Searches the memory index from the command line | Memory CLI docs |
 | `openclaw update` | Updates OpenClaw. The 2026.12.3 changelog says it uses npm, not Git, for a global npm install inside a Homebrew checkout | 2026.12.3 changelog |
 
 ## What to check first
@@ -180,11 +180,11 @@ OpenAI is the default. Setting memory.search.provider switches to Gemini, Voyage
 
 ### How do I install OpenClaw?
 
-On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. On Windows, run the PowerShell installer from openclaw.ai. The installer starts onboarding. If you already manage Node.js, run npm install -g openclaw@latest and then openclaw onboard --install-daemon.
+On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. On Windows, run the PowerShell installer from openclaw.ai. The installer starts onboarding. If you already manage Node.js, run npm install -g openclaw@latest --allow-scripts=openclaw (leave the flag out on npm 11.15 and older), then openclaw onboard --install-daemon.
 
 ### What changed in the latest OpenClaw release for memory?
 
-OpenClaw v2026.12.4 (7 December 2026) is the newest stable release. Its one memory change: embedding commands now honor the selected agent's configuration. The release before it, v2026.12.3 (5 December), made memory searches return indexed results without waiting on the backlog, and stopped plugin reloads from timing out during memory maintenance. A patch tagged v2026.10.35 came out on 6 December with a memory fix for wiki search. Source: the GitHub releases of openclaw/openclaw, read 7 December 2026.
+OpenClaw v2026.12.4 (7 December 2026) is the newest stable release. Its one memory change: an embedding command run without a provider or model now uses the selected agent's embedding provider and model. The release before it, v2026.12.3 (5 December), made memory searches return indexed results without waiting on the backlog, and stopped plugin reloads from timing out during memory maintenance. A patch tagged v2026.10.35 came out on 6 December with a memory fix for wiki search. Source: the GitHub releases of openclaw/openclaw, read 7 December 2026.
 
 ### What is OpenClaw?
 
