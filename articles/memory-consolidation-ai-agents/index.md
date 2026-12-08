@@ -2,7 +2,7 @@
 
 > Memory consolidation merges duplicate agent memories and fixes conflicts. Compares self-reflection, sleep-time and invalidation patterns, with dated numbers from each paper or vendor.
 
-Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 7 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
@@ -280,7 +280,7 @@ Four patterns come up most. Reflection writes higher-level memories from recent 
 
 ### How should an agent handle conflicting memories?
 
-Pick one policy and write it down. Overwrite: the newest fact replaces the old one, as Mem0's pre-v3 UPDATE and DELETE did. Keep both and rank the current one first: Mem0 v3 stores each new fact beside the old one, and retrieval ranks current information first. Invalidate: Graphiti marks the old fact as no longer valid and deletes nothing, so you can still ask what was true in March. Test a changed fact before you ship.
+Pick one policy and write it down. Overwrite: the newest fact replaces the old one, as Mem0's pre-v3 UPDATE and DELETE did. Keep both and rank the current one first: Mem0 v3 stores each new fact beside the old one, and its migration guide says retrieval surfaces the most relevant, current information first. Invalidate: Graphiti marks the old fact as no longer valid and deletes nothing, so you can still ask what was true in March. Test a changed fact before you ship.
 
 ### What is sleep-time compute?
 

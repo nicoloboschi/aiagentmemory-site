@@ -2,12 +2,12 @@
 
 > Context window limitations are real: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test, one conversation, GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
 
-Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows. As of 7 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
 
-A 1M-token window, now standard on frontier APIs as of October 2026, doesn't remove these problems. It moves them. Anthropic's docs (read 7 December 2026) give a 1M-token window to Claude Fable 5.x, Claude Mythos, Opus 4.6 and newer, Sonnet 4.6 and newer, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
+A 1M-token window doesn't remove these problems. It moves them. Anthropic's docs (read 8 December 2026) give a 1M-token window to Claude Fable 5.x, Claude Mythos, Opus 4.6 and newer, Sonnet 4.6 and newer, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
 
 ## What are context window limitations?
 
@@ -151,7 +151,7 @@ In all five, the full history is kept outside the prompt and only a part of it i
 
 ## Numbers checked 6 and 7 December 2026
 
-Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
+Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the Anthropic and Claude Code pages were read again on 8 December 2026, and the 1M-model list, the Haiku 5.5 rule, the "context rot" quote, the 400 error and the Claude Code token rows all matched. The rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
 
 | Claim | Value | Source |
 |---|---|---|

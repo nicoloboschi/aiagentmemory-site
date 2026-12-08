@@ -2,7 +2,7 @@
 
 > Agent workflow memory: an LLM agent reuses routines from past runs. AWM paper: 35.5% vs 23.5% on WebArena with GPT-4 (authors' numbers), with limits and code.
 
-Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. As of 7 December 2026, the best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt. Its own WebArena result with GPT-4 is 35.5% task success against 23.5% for BrowserGym; later work found the gain shrinks with newer models.
@@ -26,7 +26,7 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 | Learns from failures | No, failed runs are discarded |
 | Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 490 GitHub stars (7 December 2026, GitHub API), research scripts, last pushed 22 December 2025, not archived |
 
-All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026; both match the figures here. The GitHub API (7 December 2026) gave 490 stars, Apache-2.0, last push 22 December 2025, not archived. Details and sources are in the sections below.
+All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026; both match the figures here. The GitHub API gave 490 stars, Apache-2.0, last push 22 December 2025, not archived, on both 7 and 8 December 2026. Details and sources are in the sections below.
 
 ## What is agent workflow memory?
 
@@ -271,7 +271,7 @@ The official repo (zorazrw/agent-workflow-memory, Apache 2.0) is not archived, b
 
 ### Can Hindsight store Agent Workflow Memory workflows?
 
-Hindsight does not induce workflows the way AWM does, but it can hold them. Retain each workflow text in a bank with the chunks mode, which stores it as-is with no LLM call, and recall by similarity. In the default concise mode an LLM extracts facts from the text, so the exact steps may come back paraphrased. Source: Hindsight's retain docs, read 7 December 2026.
+Hindsight does not induce workflows the way AWM does, but it can hold them. Retain each workflow text in a bank with the chunks mode, which stores it as-is with no LLM call, and recall by similarity. In the default concise mode an LLM extracts facts from the text, so the exact steps may come back paraphrased. Source: Hindsight's retain docs, read 7 and 8 December 2026: the chunks mode is described as storing chunks as-is with no LLM call or extracted metadata.
 
 ### How much does Agent Workflow Memory improve agents?
 
