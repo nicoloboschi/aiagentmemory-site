@@ -211,7 +211,7 @@ Honcho is AGPL-3.0 with 8,402 GitHub stars (6 December 2026, 18:28 UTC). It is b
 
 ### Where does claude-mem fit next to Mem0 and Hindsight?
 
-claude-mem is a memory plugin for coding agents, mainly Claude Code, not a general memory server. It records each session through lifecycle hooks, compresses it with an LLM and stores it in local SQLite with a Chroma index. Mem0 is a per-user fact store. Hindsight is a memory server with recall and reflect, and it covers Claude Code too, through its Coding Agents package. Our claude-mem guide has its install steps and costs.
+claude-mem is a memory plugin for coding agents, mainly Claude Code, not a general memory server. It records each session through lifecycle hooks, compresses it with an LLM and stores it in local SQLite with a Chroma index. Mem0 is a per-user fact store. Hindsight is a memory server with recall and reflect, and it covers Claude Code too, through its Coding Agents package. Our [claude-mem install and cost](/articles/claude-mem/) guide has its install steps and costs.
 
 ### Mem0和Hindsight有什么区别？哪个更好？
 

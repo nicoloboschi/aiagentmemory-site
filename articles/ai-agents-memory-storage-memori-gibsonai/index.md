@@ -43,7 +43,7 @@ Each price below is from the vendor's own pricing page, read on 7 December 2026.
 
 | System | Free or self-hosted | Paid plans named on its pricing page |
 |---|---|---|
-| Mem0 | Free plan for developers building and testing (mem0.ai/pricing) | Custom, by contact; the page lists Free and Custom only |
+| Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key (mem0.ai/pricing, read 8 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom; the page lists Free and Custom only |
 | Graphiti | Free, Apache-2.0 framework you run yourself | None (Zep is the hosted product) |
 | Zep | Free: 10,000 credits a month, no rollover | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, read 8 December 2026) |
 | Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits; Teams Pro $20 a seat |
@@ -152,7 +152,7 @@ Memory, RAG, user profiles, connectors and file processing behind one API. The G
 
 ### Hindsight
 
-Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Everything, including graph and temporal recall, is in the MIT release, with no paid-only features. It works with 25+ LLM providers, local ones included, and 60+ integrations, with one Coding Agents package that covers 22 CLI agents, including Claude Code, Codex and Cursor, plus an MCP server.
+Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Everything, including graph and temporal recall, is in the MIT release, with no paid-only features. It works with 25+ LLM providers, local ones included, and 60+ integrations, with one Coding Agents package that covers 22 CLI agents, including Claude Code, Codex and Cursor, plus an MCP server. Since v1.3.0 (24 November 2026) it also keeps documents, such as PDFs, spreadsheets and audio, in knowledge banks that a memory bank can link to. In Vectorize's own support-agent test (its benchmark, not independent), a memory bank linked to a knowledge bank scored 85%, against 75% with everything in memory and 71% with everything in documents. The limit: a knowledge bank does not learn about people; that is the memory bank's job.
 
 Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 1M and 64.1 vs 48.6 on BEAM 10M, by Mem0's own comparison. The cost: Mem0 measured it returning 24K-44K tokens per retrieval against Mem0's under 7K, so set `max_tokens` lower if prompt size matters. Its README also notes it may be overkill for simple workflows. Every retain also calls an LLM, so writes cost more than in a plain store. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Vectorize's own comparisons, such as [Hindsight vs Mem0](https://vectorize.io/articles/hindsight-vs-mem0), are vendor-written.
 
@@ -181,7 +181,7 @@ Mem0 extracts facts from conversations into a vector store with entity linking a
 
 ### What is OpenViking, and how does it compare?
 
-OpenViking (volcengine/OpenViking, AGPL-3.0, 43,341 GitHub stars on 8 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is in that release. Its own page is /articles/openviking-agent-memory/.
+OpenViking (volcengine/OpenViking, AGPL-3.0, 43,341 GitHub stars on 8 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is open source. Its own page is /articles/openviking-agent-memory/.
 
 ### What is Honcho's memory, and how does it score?
 
