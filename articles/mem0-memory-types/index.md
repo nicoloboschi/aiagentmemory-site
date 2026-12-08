@@ -154,7 +154,7 @@ print(memory.history("<memory-id>"))      # change log for a memory
 
 Mem0's docs list integrations for LangChain, LangGraph, LlamaIndex, CrewAI (the guide calls the Mem0 client directly, since [CrewAI's own memory](/articles/ai-agent-framework-comparison/#crewai-one-unified-memory-class) dropped external providers in 1.10), AutoGen, Agno, the OpenAI Agents SDK, Google ADK, Mastra, the Vercel AI SDK and AWS Strands. Most are written against the Platform. There are also plugins for coding agents: Claude Code, Cursor, Codex, OpenCode and others.
 
-For **Hermes Agent**, Mem0 maintains a standalone memory plugin with three modes: Platform, a self-hosted Mem0 server, or in-process open source. It recalls memories for the current question with a 3-second wait, extracts facts in the background after each turn, and gives the model `mem0_search`, `mem0_add`, `mem0_update` and `mem0_delete` tools. Our Hermes Agent memory guide compares it with other providers.
+For **Hermes Agent**, Mem0 ships a plugin in Hermes's plugin catalog (`hermes plugins install mem0`) with three modes: Platform, a self-hosted Mem0 server, or in-process open source. Per Hermes's memory providers docs (read 8 December 2026), Hermes prefetches memories before each turn, syncs each turn after the response and extracts memories at session end. The model gets `mem0_search`, `mem0_add` (stores facts verbatim), `mem0_update` and `mem0_delete`. Our Hermes Agent memory guide compares it with other providers.
 
 ### Mem0 pricing since 26 October 2026
 
@@ -225,7 +225,7 @@ Yes. The mem0ai library and the self-hosted server are Apache 2.0 on GitHub (mem
 
 ### How much does Mem0 cost?
 
-Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls paid by Mem0; after that you connect your own OpenAI, Anthropic, Azure OpenAI or OpenRouter key and get 50,000 adds and 10,000 retrievals a month, with optional usage-based billing past that. Custom plans are sales-led and include graph memory and Dream. The old Starter ($19) and Pro ($249) plans are no longer sold. The open-source library is free; you pay only for your own LLM, embedder and vector store.
+Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls paid by Mem0; after that you connect your own OpenAI, Anthropic, Azure OpenAI or OpenRouter key and get 50,000 adds and 10,000 retrievals a month, with optional usage-based billing past that. Custom plans are sales-led and include graph memory and Dream. The old Starter, Growth and Pro plans are no longer sold to new accounts (pricing FAQ, read 8 December 2026). The open-source library is free; you pay only for your own LLM, embedder and vector store.
 
 ### Which LLM and embedding model does Mem0 use by default?
 

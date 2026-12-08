@@ -1,4 +1,4 @@
-# Mem0: Building Production-Ready AI Agents, Long-Term Memory
+# Mem0 Paper: Scalable Long-Term Memory for AI Agents
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 

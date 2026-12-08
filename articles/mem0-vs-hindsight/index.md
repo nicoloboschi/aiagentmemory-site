@@ -219,5 +219,9 @@ Short answer in English: Hindsight leads on long histories (BEAM 1M 73.9 vs 64.1
 
 ### Which works better in Chinese or other languages, Mem0 or Hindsight?
 
-We did not test Mem0's language support, so this page cannot say which is better in Chinese. What we can check is Hindsight's side: its self-hosted defaults are English-only (embedding model BAAI/bge-small-en-v1.5, English reranker). Its docs recommend BAAI/bge-m3 and BAAI/bge-reranker-v2-m3 for other languages. Its full-text search handles Chinese on Hindsight Memlake, the Enterprise storage engine (Hindsight facts, checked 7 December 2026).
+We did not test Mem0's language support, so this page cannot say which is better in Chinese. What we can check is Hindsight's side: its self-hosted defaults are English-only (embedding model BAAI/bge-small-en-v1.5, English reranker). Its docs recommend BAAI/bge-m3 and BAAI/bge-reranker-v2-m3 for other languages. Its full-text search handles Chinese on Hindsight Memlake, the Enterprise storage engine (Hindsight's own docs, checked 7 December 2026).
+
+### Which works better as a Hermes Agent memory provider, Mem0 or Hindsight?
+
+Hermes runs one external memory provider at a time, and both are in its plugin catalog. Mem0: hermes plugins install mem0, with Platform, a self-hosted Mem0 server or open source in-process modes, and four tools (mem0_search, mem0_add, mem0_update, mem0_delete). Hindsight: hermes plugins install hindsight, with cloud, local_embedded and local_external modes, and tools hindsight_retain, hindsight_recall and hindsight_reflect. Its local_embedded mode needs an LLM key and stops after 5 minutes idle. Pick Mem0 for a lean per-user store and Hindsight for reflect and long histories. Sources: Hermes memory providers docs (read 8 December 2026) and Hindsight's Hermes plugin doc.
 
