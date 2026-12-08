@@ -2,7 +2,7 @@
 
 > Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Pick by job.** Pick Hindsight for long histories and for a full memory server you can self-host for free under MIT. Pick Graphiti or Cognee for self-hosted graph memory (both Apache 2.0). Pick Zep for managed temporal memory. Pick Letta if the agent should edit its own memory. Pick LangMem if you already run LangGraph. Stay with Mem0 for per-user memory in a chat app, where the prompt stays small.
@@ -124,20 +124,22 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 
 ## Published benchmark scores, and who ran them
 
-Each vendor's own scores, as of 7 December 2026. Vendor-run, different models and judges, so read across rows with care.
+Each vendor's own scores, as of 8 December 2026. Vendor-run, different models and judges, so read across rows with care.
 
 | System | LongMemEval S | LoCoMo | BEAM (long histories) | Who ran it |
 |---|---|---|---|---|
 | Hindsight | 94.6 | 92 | 73.9 at 1M, 64.1 at 10M | Vectorize, on its [benchmark site](https://benchmarks.hindsight.vectorize.io/) |
 | Mem0 Platform | 94.4 | 92.5 | 64.1 at 1M, 48.6 at 10M | Mem0, on its [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) |
 | Supermemory | 85.2 with Gemini-3; 81.6 with GPT-4o | not listed | not listed | Supermemory's report, copied in Hindsight's paper (Table 3) |
-| Zep | 71.2 with GPT-4o | not listed | not listed | Supermemory's report, copied in Hindsight's paper (Table 3) |
+| Zep | 71.2 with GPT-4o (63.8 with gpt-4o-mini) | not listed | not listed | Zep, in its [paper](https://arxiv.org/abs/2501.13956) (Table 2, Jan 2025); Hindsight's paper copies the 71.2 (Table 3) |
+| Letta | not listed | 74.0 with gpt-4o-mini | not listed | Letta, in its [blog](https://www.letta.com/blog/benchmarking-ai-agent-memory) (12 Aug 2025): a file-based agent, not a memory product |
 | Cognee | not listed | not listed | 0.79 at 100K, 0.67 at 10M (0-1 scale) | Cognee's [README](https://github.com/topoteretes/cognee), which calls the runs exploratory |
 
-Letta, LangMem and Graphiti have no score in the sources checked for this table, so none is shown.
+LangMem and Graphiti have no score in the sources checked for this table, so none is shown.
 
 - **Same comparison page:** only the Hindsight and Mem0 rows come from one page, and that page is Mem0's. Its Hindsight figures match Vectorize's.
-- **Copied numbers:** the Zep and Supermemory rows are Supermemory's own report, which Hindsight's paper copies. Its judge is GPT-4o or Gemini-3, not the same judge as the others.
+- **Copied numbers:** the Supermemory row is Supermemory's own report, which Hindsight's paper copies (Table 3). Its judge is GPT-4o or Gemini-3, not the same judge as the others. The Zep row is Zep's own paper, and its LongMemEval setup uses about 1.6k context tokens against 115k for full context (Table 2).
+- **Letta's number is a test of files, not of a memory tool.** Letta's blog gives the 74.0 for an agent that reads the LoCoMo history from files, and says current memory benchmarks "may not be very meaningful."
 - **Other BEAM runs:** past.dev reports 90.65 on BEAM 1M with its own setup (GPT-5.6 Luna answers and judges), so Hindsight does not lead BEAM at every size. Read the [BEAM benchmark notes](/articles/memory-benchmark-statistics/) before you quote a BEAM lead.
 
 ## How to choose a Mem0 alternative

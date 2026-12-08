@@ -256,7 +256,7 @@ with open("hypotheses.jsonl", "w") as out:
         }) + "\n")
 ```
 
-To test a memory system, replace `render_history` with your system's ingest and search calls, and log how many tokens of context it returns per question. Run the same answer model and judge for every system you compare. For a list of systems to try, see [open-source memory systems compared](/articles/open-source-memory-systems-compared/).
+To test a memory system, replace `render_history` with your system's ingest and search calls, and log how many tokens of context it returns per question. Run the same answer model and judge for every system you compare. For a list of systems to try, see [open source agent memory on GitHub](/articles/open-source-memory-systems-compared/).
 
 
 ## FAQ
