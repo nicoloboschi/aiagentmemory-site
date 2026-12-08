@@ -85,7 +85,7 @@ The limits, from Hindsight's own docs:
 - **The Bot's name is its bank ID.** Setup won't start while a Bot is still named "Grok Bot". The docs say the name becomes the bank ID, but not what happens to the old bank if the Bot is renamed later, so name it before setup (Hindsight's Grok Bot docs, read 7 December 2026).
 - **Bots can't delete memory.** You remove things in the Hindsight dashboard.
 - **No marketplace listing yet.** Hindsight's Grok Bot page, read 6 December 2026, says it is "not in the Grok Bot or Cursor marketplace yet", so setup is the pasted prompt, `connect-prompt.md`.
-- **Cost.** Each retain calls an LLM, and Hindsight returns more context per recall than Mem0 by default (about 4x, by Mem0's measurement). Set a lower token budget if that matters.
+- **Cost.** Each retain sends the text to an LLM to extract facts (Hindsight's retain docs, read 8 December 2026), and Hindsight returns more context per recall than Mem0 by default (about 4x, by Mem0's measurement). Set a lower token budget if that matters.
 
 For a wider view of Hindsight's design, see [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
@@ -119,6 +119,10 @@ We found none. The xAI Bots and overview pages, read 8 December 2026, name no Ga
 ### Can I copy a Grok Bot's memory to a new Bot?
 
 No. On iPhone, duplicating a Bot copies its profile, settings, enabled skills, routines and avatar, but not its conversation history, learned memory or attachments. xAI's Bots page states this for iPhone only (re-read 6 December 2026). To carry facts over, save them in a shared place: a file in the shared computer's workspace, or a plugin's shared bank.
+
+### Can I bring my memory from ChatGPT or Claude into a Grok Bot?
+
+Yes, with a prompt. xAI's Bots page (last updated 23 November 2026, read 8 December 2026) says to open Settings, then General, and choose Start import. Copy the prompt into a chat with your other assistant, paste its answer into the second box, and choose Add to memory. Grok Bot sends it to your primary Bot. The docs describe no file import.
 
 ### How do I rebuild a Grok Bot and keep only the important memory?
 
