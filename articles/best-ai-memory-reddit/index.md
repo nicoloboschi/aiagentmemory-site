@@ -177,7 +177,7 @@ Mem0, Graphiti, Letta Code, Cognee and MemOS are Apache-2.0, though Mem0 keeps g
 
 ### How much does AI agent memory cost?
 
-Hosted free tiers on 7 December 2026: Mem0 gives 10,000 adds and 1,000 retrievals a month for 30 days, then you bring your own LLM key; Zep gives 10,000 credits a month; Letta gives 3 stateful agents; Supermemory gives $5 of credits a month; Cognee's Standard plan is $0 with 100M tokens. The cheapest fixed paid plan listed here is Supermemory Pro at $19 a month (Letta Pro is $20; Zep's Flex starts at $125). Hindsight Cloud is pay as you go, with $5 of free credit for new accounts. The open-source systems are free to run yourself, but each write calls a model you pay for. Prices change, so check the vendor page.
+Hosted free tiers on 8 December 2026: Mem0 gives 10,000 adds and 1,000 retrievals a month for 30 days with its model calls, then 50,000 adds and 10,000 retrievals a month if you bring your own LLM key (Mem0 pricing page); Zep gives 10,000 credits a month; Letta gives 3 stateful agents; Supermemory gives $5 of credits a month; Cognee's Standard plan is $0 with 100M tokens. The cheapest fixed paid plan listed here is Supermemory Pro at $19 a month (Letta Pro is $20; Zep's Flex starts at $125). Hindsight Cloud is pay as you go, with $5 of free credit for new accounts. The open-source systems are free to run yourself, but each write calls a model you pay for. Prices change, so check the vendor page.
 
 ### Is Hindsight better than Mem0?
 
