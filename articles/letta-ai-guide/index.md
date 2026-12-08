@@ -2,7 +2,7 @@
 
 > What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), how to use it from Python, and its pricing.
 
-Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Letta** is the open-source platform for stateful agents built by the team behind **MemGPT**. As of 7 December 2026 its main product is **Letta Code**, free under Apache 2.0 and run with your own model keys, with optional Letta Cloud hosting from $20 a month. A Letta agent keeps its memory, identity and conversation history across sessions, and rewrites its own memory as it learns. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
@@ -64,8 +64,9 @@ Letta Code ships several releases a week. These are the memory changes since ear
 | 0.34.19 (Oct 20) | Subagents get a pointer to the parent's memory folder ([PR 5193](https://github.com/letta-ai/letta-code/pull/5193)) | Claude Code and Codex workers launched by Letta can read the user and project context the parent agent keeps |
 | 0.34.81 (Dec 2) | Memory sync and repair failures are shown to the user ([PR 5965](https://github.com/letta-ai/letta-code/pull/5965)) | Persistent memory sync and repair failures now reach the user |
 | 0.34.89 (Dec 4) | Memory sync failures are summarized in user notices ([PR 6115](https://github.com/letta-ai/letta-code/pull/6115)) | The notice about a failed sync is a summary now |
+| 0.34.95 (Dec 7) | Dream workers: the Workflow worker models are locked to an allowlist ([PR 6217](https://github.com/letta-ai/letta-code/pull/6217), commit tagged `dream`) | The background dreaming work can use only the models on that list |
 
-The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. The releases from 0.34.90 to 0.34.94 (5 to 7 December) change no memory or dreaming behaviour in their notes; their fixes cover telemetry, the listener, subagents and packaging. The one reflection item in that range (0.34.91) is a test change.
+The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. The releases from 0.34.90 to 0.34.94 (5 to 7 December) change no memory or dreaming behaviour in their notes; their fixes cover telemetry, the listener, subagents and packaging. The one reflection item in that range (0.34.91) is a test change. The 0.34.95 allowlist is the one dreaming change in the release notes since then. The 0.34.96 and 0.34.97 notes (7 and 8 December) list a sandbox flag for headless runs, a packaging fix and a dependency bump, with no memory change.
 
 On 7 December 2026 (GitHub API, about 21:40 UTC) the `letta-code` repository had 3,977 stars and an Apache 2.0 license. The `letta` server repository had 25,677, and its last push was 18 October 2026; its README says the V1 server is retired.
 

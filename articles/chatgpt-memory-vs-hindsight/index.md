@@ -2,7 +2,7 @@
 
 > ChatGPT memory (saved memories, chat history, memory summary) vs Hindsight, an open-source memory server for your own agent. What OpenAI's Memory FAQ says (read 2026-11-29), what Hindsight stores, the limits of each, and which one fits.
 
-Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Short answer:** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
@@ -46,6 +46,7 @@ The Memory help page is clear on the points that matter for comparison:
 - **Scope.** ChatGPT decides which available information is relevant to each reply. Memory does not keep every detail from every conversation.
 - **Sources.** Memory can draw on past chats, saved memories, custom instructions, files in Library or Space, and connected apps.
 - **Control.** You can correct or delete a saved memory, mark a source as relevant or not, and turn off Reference chat history or Reference saved memories. Turning off Reference chat history schedules the information remembered from past chats for deletion from OpenAI's systems within 30 days; the chats themselves stay in your history.
+- **Sources panel.** When a reply uses personal context, Sources can show the past chat, saved memory, file or email behind it. You can mark a source relevant or not, or pick "Don't mention this again", which cuts future references but does not delete the source. Sources are not shown on a shared link (read 8 December 2026 with the Jina reader).
 - **Two memory styles.** The page describes Improved Memory, which keeps a broader summary of relevant context, and legacy saved memories, which are a list of single items. Where the option exists you can switch between them.
 - **Deletion.** Deleting a chat does not automatically delete the separate saved memory made from it. You have to delete the memory and the chat, and remove the information from other sources too. "Delete and turn off memory" removes what the summary shows and turns Memory off, but it does not delete past chats. OpenAI may keep logs of deleted saved memories for up to 30 days.
 - **Temporary chats.** They do not create or update memories.

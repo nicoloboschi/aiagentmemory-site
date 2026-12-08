@@ -2,7 +2,7 @@
 
 > LLM memory comparison table: Mem0, Zep/Graphiti, Letta, Cognee, LangMem, Supermemory, Hindsight, Honcho: license, storage, retrieval, hosting, benchmarks.
 
-Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Short answer (checked 6 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Hindsight is MIT-licensed with the full server included, and it reports the largest lead over Mem0 on long histories: 73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page. Mem0 returns the fewest tokens per retrieval (under 7K, by its own measure) against Hindsight's 24K to 44K. Zep, a managed temporal graph, and Letta, agents that edit their own memory files, are the picks if you want a hosted service or a different shape of memory.
@@ -37,7 +37,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | [MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | Graph-structured memory "cubes"; server uses Neo4j + Qdrant, local plugin uses SQLite | Hybrid (full-text + vector) | Yes | MemOS Cloud |
 | [Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | Structured state in your own database (BYODB) or Memori Cloud | Automatic recall through a wrapped LLM client | BYODB | Memori Cloud |
 
-### What each system costs to start, 7 December 2026
+### What each system costs to start, 7 and 8 December 2026
 
 Each price below is from the vendor's own pricing page, read on 7 December 2026. Open-source libraries have no hosted price, so the table says so. Prices change; check the page before you budget.
 
@@ -52,7 +52,9 @@ Each price below is from the vendor's own pricing page, read on 7 December 2026.
 | Cognee | Open source, run it yourself | Standard: $0 a month with 100M tokens included, then $0.10 per 1M tokens; Premium $99 a month |
 | Supermemory | Free: $0 with $5 of usage a month; local binary | Pro $19 a month ($20 of usage); Max $100 ($130); Scale $399 ($600) |
 | LangMem | Free library (MIT), runs on LangGraph's store | No hosted price on its page we read |
-| MemOS, Memori, OpenViking | Open source | Not re-read on 7 December; check their pages |
+| MemOS | Open source (Apache-2.0); the free plan is hosted | MemOS Cloud (memos.openmem.net/pricing, read 8 December 2026, prices in CNY): free plan ¥0 a month; the two paid tiers are shown as "limited-time free" with their list price (¥150 and ¥2,000 a month); enterprise by contact |
+| Memori | Open source (Apache-2.0); self-host with your own database (BYODB) | Memori Cloud (memorilabs.ai/pricing, read 8 December 2026): Team from $60K a year, Business from $150K a year, Enterprise custom; no free plan is listed on that page |
+| OpenViking | Open source (AGPL-3.0) | The Volcengine OpenViking Service: the docs page we could open (updated 16 September 2026) lists no price, so none is quoted here |
 
 Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/letta-code/pricing, honcho.dev, hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
 

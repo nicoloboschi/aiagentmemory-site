@@ -2,7 +2,7 @@
 
 > Best AI agent memory in 2026 by use case: Hindsight, Mem0, Zep, Letta, Cognee, Supermemory and LangMem compared on license, self-hosting, price and benchmarks.
 
-Source: https://aiagentmemory.org/articles/best-ai-memory-framework/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/best-ai-memory-framework/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 The **best AI agent memory** in 2026 depends on what your agent must remember and where it has to run. For long histories, coding agents and a memory server you can run yourself under MIT, Hindsight is the strongest pick. Its BEAM scores at 1M and 10M tokens (73.9 and 64.1) are ahead of Mem0's (64.1 and 48.6) on Mem0's own comparison page, though every score here is vendor-run. For chat personalization, Mem0 or Supermemory are the quickest to add, and Mem0 leads DolphinBench, a benchmark its own team ran. For facts that change over time, Zep or Graphiti. For LangGraph apps, LangMem. Test two on your own data before you commit. Checked 7 December 2026.
@@ -52,6 +52,7 @@ Two things to know about this table. First, the DolphinBench rows come from a be
 - Long histories: BEAM 1M and 10M, ahead of Mem0 on Mem0's own comparison page (+9.8 and +15.5 points). Hindsight's own site shows the same Hindsight figures.
 - Documents as well as memory: since v1.3.0 (24 Nov 2026), knowledge banks keep PDFs and Office files as written. In Vectorize's own LegalBench-RAG mini run (776 questions), Hindsight scored 87.2 and ranked first. Vectorize ran it, so it is not independent.
 - Open source: the full server is MIT, with no paid tier needed for graph, reflect or mental models.
+- Fully local: its README (checked 6 December 2026) lists Ollama, LM Studio and llama.cpp as LLM providers, so the whole stack can run on your own machine. Version 1.3.1 (2 December) fixed consolidation stalls with Ollama, per Hindsight's release post.
 - Coding agents: one npm package covers 22 CLI agents, including Claude Code, Codex CLI and Cursor.
 - Agents that learn: observations are beliefs backed by evidence, and `reflect` returns a reasoned answer.
 
