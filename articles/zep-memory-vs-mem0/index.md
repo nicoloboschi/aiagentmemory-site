@@ -130,6 +130,23 @@ Who ran each LoCoMo figure, as checked on 7 December 2026:
 
 Every figure here is vendor-run, with different models, judges and settings. The [Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/) and LLM memory evaluation explain why these numbers don't line up.
 
+## Each vendor's own Zep vs Mem0 page
+
+Both companies publish a head-to-head page that picks the other as the rival. They disagree on Zep's numbers, so read both tables as claims, not as a test.
+
+| | Zep's page (getzep.com/mem0-alternative, read 8 December 2026) | Mem0's page (mem0.ai/compare/mem0-vs-zep, published 8 July 2026) |
+|---|---|---|
+| LoCoMo | Zep **94.7%** vs mem0 91.6% (1,540 questions) | Zep **80.32** (its chart shows 83); Mem0 92.5 |
+| LongMemEval | Zep 90.2% vs mem0 90.4% (top-50 retrieval) | Zep 71.2 (GPT-4o); Mem0 94.4 |
+| Retrieval speed | LoCoMo 87 ms vs 3,060 ms; LongMemEval 104 ms vs 2,470 ms (p50) | Not published |
+| Tokens per retrieval | LoCoMo 5,760 vs 6,956; LongMemEval 4,408 vs 6,787 | Mem0 under 7,000 on average |
+| BEAM 1M / 10M | Not published | Mem0 64.1 / 48.6; Zep "not published" |
+| Price shown | None in the benchmark | Zep "starting from $125/month"; Mem0 "starting from $19/month" |
+
+Zep says both systems ran with the same reader prompts and the same judge, and that Mem0's baseline numbers come from Mem0's own [memory-benchmarks repository](https://github.com/mem0ai/memory-benchmarks). Mem0's page says Zep Community Edition was deprecated in April 2025. Its $19 figure does not match Mem0's own [pricing page](https://mem0.ai/pricing), which lists only Free and Custom (read 8 December 2026). This article follows the pricing page.
+
+Neither page mentions Hindsight. The Hindsight figures in this article come from Mem0's [Mem0 vs Hindsight page](https://mem0.ai/compare/mem0-vs-hindsight), and Hindsight's own benchmark site.
+
 ## The one outside test: MemoryTax (October 2026)
 
 [MemoryTax](https://arxiv.org/abs/2610.29823) (Shanghai Jiao Tong University, not a memory vendor) ran Mem0 OSS 2.1.0 and Zep's open-source engine, Graphiti OSS 0.30.2, with default settings on one LoCoMo conversation: 419 turns and 152 questions, one run per cell. Each model wrote its own memories and answered. Re-read in the paper on 7 December 2026: every figure in the table below matches its text.
@@ -205,4 +222,12 @@ It depends on how many writes and reads your app makes. Zep bills on ingestion a
 ### Does Mem0 still have graph memory in its open-source version?
 
 No. Mem0's migration guide says graph memory 'is removed from the open-source SDK' in its April 2026 algorithm. Graph memory (entity linking), Dream and user profiles are on Mem0's Custom plan, read on its pricing page on 7 December 2026. Graphiti (Apache 2.0) and Hindsight's MIT server both keep a graph in their open-source releases.
+
+### Why do Zep and Mem0 report different LoCoMo scores for Zep?
+
+Each company ran its own setup. Mem0's comparison page shows Zep at 80.32 on LoCoMo, and Zep's own page, read 8 December 2026, reports 94.7% against 91.6% for mem0 on 1,540 questions. Mem0's 2025 paper had Zep at 65.99%, and Zep's May 2025 rebuttal gave 75.14%. Pick the setup that matches your own app before you trust any of these.
+
+### Does Mem0 cost $19 a month?
+
+Mem0's comparison page with Zep says 'starting from $19/month'. Its pricing page, read 8 December 2026, lists only Free and Custom plans, so this article follows the pricing page. Free gives 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals a month with your own LLM key. Custom plans are sales-led.
 

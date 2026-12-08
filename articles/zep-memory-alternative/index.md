@@ -39,7 +39,7 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 
 Prices are published list prices and change often. Check each vendor's page before deciding.
 
-On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8% on DMR against 93.4% for MemGPT (gpt-4-turbo; the MemGPT figure is quoted from MemGPT's paper), and accuracy gains of up to 18.5% on LongMemEval (with gpt-4o). Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists Hindsight at 94.6 and Mem0 at 94.4 on LongMemEval, and Hindsight ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens, 64.1 vs 48.6 at 10M). All of these are vendor-run, with different setups.
+On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8% on DMR against 93.4% for MemGPT (gpt-4-turbo; the MemGPT figure is quoted from MemGPT's paper), and accuracy gains of up to 18.5% on LongMemEval (with gpt-4o). Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists Hindsight at 94.6 and Mem0 at 94.4 on LongMemEval, and Hindsight ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens, 64.1 vs 48.6 at 10M). All of these are vendor-run, with different setups. Zep's own page against Mem0 (read 8 December 2026) claims 94.7% on LoCoMo against 91.6% for mem0, in a run Zep did; Mem0's page shows Zep at 80.32 on the same test. Neither vendor page includes Hindsight, so the two sets of numbers are not comparable with Hindsight's. The side-by-side is in [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
 ## Graphiti: the open-source core of Zep
 

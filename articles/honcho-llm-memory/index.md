@@ -207,7 +207,7 @@ The cost side is where Honcho is cheap. Hindsight Cloud's list price for retain 
 
 ## Honcho benchmark results
 
-Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (re-read 7 and 8 December 2026; the figures in the table match), with configurations in the `plastic-labs/honcho-benchmarks` repo. The evals page says it also measured Mem0 and Zep, but those comparisons sit behind a toggle that we could not read, so this table does not list them. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
+Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (re-read 7 and 8 December 2026; the figures in the table match), with configurations in the `plastic-labs/honcho-benchmarks` repo. The evals page (read in plain HTML on 8 December 2026) names Mem0 and Zep as competitors on LoCoMo, and Zep and Supermemory on LongMemEval. Their numbers load behind a "show competitors" toggle that plain HTML does not show, so this table does not list them. The same page says Honcho uses 52% fewer tokens than the full-context baseline on LoCoMo and 89% fewer on LongMemEval-S. Those token figures are Honcho's own. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
 
 | Benchmark | Honcho (Honcho's run) | Claude Haiku 4.5 with full context | Hindsight (Hindsight's run) |
 |---|---|---|---|
