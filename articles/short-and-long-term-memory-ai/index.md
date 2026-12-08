@@ -126,7 +126,7 @@ Every framework uses its own words. Dates in the table: every row except Hindsig
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
 | [LangGraph / LangMem](https://langchain-ai.github.io/langmem/concepts/conceptual_guide/) | Short-term (thread state); long-term semantic, episodic, procedural | Direct mapping |
-| [Letta](https://docs.letta.com/agent-sdk/memory) (read 7 December 2026) | Memory files in a git-backed MemFS; files under `system/` are in the prompt every turn, others are read on demand; background "dreaming" subagents review recent conversations and consolidate lessons | `system/` files act as working plus semantic memory; the agent can also rewrite its own system prompt (procedural), per Letta's [docs index](https://docs.letta.com/llms.txt) |
+| [Letta](https://docs.letta.com/agent-sdk/memory) (read 8 December 2026) | Memory files in a git-backed MemFS; files under `system/` are in the prompt every turn, others are read on demand; background "dreaming" subagents review recent conversations and consolidate lessons. Dreaming runs after a set number of steps or at context compaction, per its docs | `system/` files act as working plus semantic memory; the agent can also rewrite its own system prompt (procedural), per Letta's [docs index](https://docs.letta.com/llms.txt) |
 | [Mastra](https://mastra.ai/docs/memory/observational-memory) | Message history, "working memory" (persistent structured user data like names and goals), semantic recall, Observational Memory | Mastra's working memory is closer to CoALA semantic memory; Observational Memory compresses history into an observation log |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | World facts, experiences, observations, mental models (plus pages: mental models written as wiki-style documents) | World facts = semantic; experiences = episodic; observations and mental models = consolidated semantic knowledge |
 | [Mem0](https://docs.mem0.ai/platform/features/entity-scoped-memory) | No type names. Separates memories by `user_id`, `agent_id`, `app_id` and `run_id` (session scope), so users, agents, apps and sessions don't mix | A scope split; the pages read name no CoALA type |
@@ -208,6 +208,10 @@ No. A vector database is a place where memory can live, not a type of memory. Th
 ### Does Google use the four memory types (session, semantic, procedural, episodic)?
 
 Not in its agent framework docs. Google's Agent Development Kit (ADK) splits memory in two: a session (its events and state) is the short-term memory of one chat, and long-term knowledge through a MemoryService is a searchable archive that can hold many past chats. The ADK docs do not name episodic, semantic or procedural memory. Checked 7 December 2026 at adk.dev/sessions/memory/ (google.github.io/adk-docs now redirects there).
+
+### What is the difference between episodic and semantic memory in AI agents?
+
+Episodic memory is a record of events, each with its time and context, such as 'the deploy failed last Tuesday because the migration timed out'. Semantic memory is a fact that stays true until it changes, such as 'the user is vegetarian'. The two often feed each other: Generative Agents (Park et al., 2023) store events as episodic memories, reflect on them, and save the conclusions as higher-level memories that work like facts.
 
 ### What is the difference between short-term and long-term memory in AI agents?
 
