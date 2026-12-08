@@ -83,7 +83,18 @@ Personal rules in `~/.claude/rules/` apply to every project on your machine. In 
 
 ### AGENTS.md
 
-Since v2.1.277, Claude Code reads `AGENTS.md` directly when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above it. If you have both, it reads only CLAUDE.md by default. To read both, set **Project instructions** to `claude-md-and-agents-md` in `/config`, or put `@AGENTS.md` at the top of your CLAUDE.md. Claude Code does not read `AGENTS.override.md`, which is a Codex file.
+Since v2.1.277, Claude Code reads `AGENTS.md` directly when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above it. If you have both, it reads only CLAUDE.md by default. Your `~/.claude/CLAUDE.md` and `.claude/rules/` files don't count toward that check, so `AGENTS.md` still loads next to them. To read both, set **Project instructions** to `claude-md-and-agents-md` in `/config`, or put `@AGENTS.md` at the top of your CLAUDE.md. Claude Code does not read `AGENTS.override.md`, which is a Codex file.
+
+### Project instructions setting
+
+Type `/config` and set **Project instructions**. Anthropic's memory docs (read 8 December 2026) list these values:
+
+| Value | What Claude reads |
+|---|---|
+| `claude-md-or-agents-md` (default) | Your CLAUDE.md files, or your AGENTS.md files when there is no CLAUDE.md or CLAUDE.local.md in the working directory or above it |
+| `claude-md-and-agents-md` | CLAUDE.md and AGENTS.md together; a file already loaded through an import is not read twice |
+| `claude-md` | CLAUDE.md files only |
+| `managed-only` | Only the organization's managed CLAUDE.md and auto memory at launch; your project, local and user CLAUDE.md files, `.claude/rules/` and every AGENTS.md are excluded |
 
 ## Imports with @path
 
@@ -197,14 +208,14 @@ ECC (Everything Claude Code, 294,084 GitHub stars on 1 November 2026) is a bigge
 
 Where it leads, by the numbers:
 
-- **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform. Those figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and all are vendor-run. Other vendors report higher BEAM scores under their own settings (Cognee's README self-reports 0.79 at 100K on a 0-1 scale, so it is not comparable to the 0-100 figures), so this is not a ranking. Months of coding sessions are this kind of history.
+- **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M. Mem0's Platform scores 64.1 at 1M and 48.6 at 10M. Those figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and all are vendor-run. Other vendors report higher BEAM scores under their own settings (Cognee's README self-reports 0.79 at 100K on a 0-1 scale, so it is not comparable to the 0-100 figures), so this is not a ranking. Months of coding sessions are this kind of history.
 - **Everything open source.** Graph and temporal recall, observations, mental models and `reflect` are all in the MIT server, with no paid tier needed.
 - **No extra API key.** It works with 25+ LLM providers, local Ollama included, or your existing Claude subscription.
 - **Shared memory.** It runs as a server (Docker, pip or Hindsight Cloud), so several machines and agents can use the same memory bank, which built-in auto memory can't do.
 - **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Claude Code compacts a long session, the hooks bring the relevant memories back. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks stay fast when the server is slow or down. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 - **Fewer corrections on coding tasks (Vectorize-run).** On AMB's sdebench, 61 real repository tasks with three runs each, Claude Code (claude-sonnet-5) needed 0.85 corrections per task without memory and 0.36 with Hindsight. Its agent cost fell from $0.445 to $0.338 per task. Every run solved 60 or 61 of the 61 tasks either way, so memory did not change the success rate. The memory model was gemini-2.5-flash-lite. AMB is Vectorize's own benchmark, not an independent one. Source: Hindsight's Coding Agents page (read 6 December 2026); figures from Vectorize's AMB results API.
 
-The limits: it returns more context per retrieval than Mem0 by default. On BEAM 10M, Mem0 measures about 27K tokens per retrieval for Hindsight against under 7K for Mem0 (about 4x, Mem0's own figures), so set a lower `max_tokens` to keep each prompt small. Each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
+The limits: it returns more context per retrieval than Mem0 by default. On BEAM 10M, Mem0 measures about 27K tokens per retrieval for Hindsight against under 7K for Mem0 (about 4x, Mem0's own figures), so set a lower `max_tokens` to keep each prompt small. By default each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
 ## Built-in memory vs claude-mem vs Hindsight
 
@@ -263,6 +274,10 @@ They do different jobs. Built-in auto memory saves a few short notes about your 
 ### Does Claude Code remember things between sessions?
 
 Not by itself. Each session starts with an empty context window. Claude Code loads your CLAUDE.md files in full every session, and loads the first 200 lines or 25 KB of the auto memory index (MEMORY.md) when auto memory is on. Anything you said only in chat is gone when the session ends. Checked 8 December 2026 on Anthropic's memory docs.
+
+### How do I check which CLAUDE.md files Claude Code loaded?
+
+Run /context all in a session and read the Memory files list: it shows the CLAUDE.md and CLAUDE.local.md files that loaded at launch. A file missing there is invisible to Claude. /memory lists your memory file locations, including user and project CLAUDE.md files that do not exist yet. Anthropic's docs say CLAUDE.md is guidance Claude tries to follow, not enforced configuration, so vague or conflicting lines can still be missed. Checked 8 December 2026 on Anthropic's memory docs.
 
 ### Do Claude Code subagents see my auto memory?
 

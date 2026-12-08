@@ -147,15 +147,15 @@ Codex CLI supports hooks and MCP servers, so external memory plugs in without ch
 
 What it adds over Codex memories:
 
-- **One memory per repo, across agents.** The default bank is `coding-agent::{gitProject}`, so Codex, Claude Code, Cursor CLI, Copilot CLI and 20 other supported agents share what they learn on the same repo. Unlike Codex 0.165.0's one-time import of Claude Code memory, the bank stays shared as both agents keep working.
+- **One memory per repo, across agents.** The default bank is `coding-agent::{gitProject}`, so Codex, Claude Code, Cursor CLI, Copilot CLI and 18 other supported agents share what they learn on the same repo. Unlike Codex 0.165.0's one-time import of Claude Code memory, the bank stays shared as both agents keep working.
 - **Consolidation with evidence.** Retained sessions become facts with time and entities, then **observations**: beliefs with supporting quotes that are refined as new sessions add evidence.
-- **Reasoned answers.** Before each prompt it runs a low-budget `reflect` by default, and the agent can call `hindsight_reflect` to answer "why did we drop Redis?" from many memories.
+- **Reasoned answers.** The package can inject a `reflect` answer before each prompt (its docs list an automatic session reflect with a 15-second default timeout), and the agent can call `hindsight_reflect` to answer "why did we drop Redis?" from many memories.
 - **Long-history data.** It reports LongMemEval 94.6 and BEAM 10M 64.1; Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. All of these are vendor-run numbers.
 - **Fewer corrections on coding tasks (Vectorize-run).** On AMB's sdebench, 61 real repository tasks with three runs each, Codex CLI (gpt-5.4-mini) needed 1.34 corrections per task without memory and 0.47 with Hindsight. Its agent cost per task fell from $0.577 to $0.276. Every run solved 60 or 61 of the 61 tasks either way, so memory did not change the success rate. The memory model was gemini-2.5-flash-lite. AMB is Vectorize's own benchmark, so this is their result, not an independent one. Source: Hindsight's Coding Agents page (read 6 December 2026); figures from Vectorize's AMB results API.
 - **Model freedom.** 25+ LLM providers, including local ones (Ollama, LM Studio, llama.cpp).
 - **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Codex compacts a long chat, the hooks bring the relevant memories back, so the agent does not lose them. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks also stay fast when the server is slow or down, with lower hook time limits. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 
-The limits: each retain calls an LLM, so writes cost more than Codex's built-in pass. The local daemon is used only if you pick that mode at install. The coding-benchmark dollar figures are agent costs; the benchmark lists memory-model cost on its own line (about $0.003 a task in its Gemma row, with no figure for the setup above), so read the source before you quote a total. Memory did not raise the pass rate in that test. Recall injects context on every prompt, so set a lower `max_tokens` if you want each prompt smaller. For a solo developer whose AGENTS.md already holds what matters, it's more than you need. Comparisons with Mem0 are in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits: by default each retain calls an LLM, so writes cost more than Codex's built-in pass. The local daemon is used only if you pick that mode at install. The coding-benchmark dollar figures are agent costs; the benchmark lists memory-model cost on its own line (about $0.003 a task in its Gemma row, with no figure for the setup above), so read the source before you quote a total. Memory did not raise the pass rate in that test. Recall injects context on every prompt, so set a lower `max_tokens` if you want each prompt smaller. For a solo developer whose AGENTS.md already holds what matters, it's more than you need. Comparisons with Mem0 are in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## How to choose
 
@@ -227,6 +227,10 @@ It controls memory for the current chat only: whether that chat can use existing
 ### How big can Codex AGENTS.md be?
 
 Codex stops adding AGENTS.md files once their combined size reaches project_doc_max_bytes, which is 32 KiB (32,768 bytes) by default. To allow more, raise that key in config.toml. Files are joined from the root down, with blank lines between them. Source: OpenAI's AGENTS.md guide, read 6 December 2026.
+
+### How do I check which AGENTS.md files Codex loaded?
+
+Start Codex in the folder you work in and ask it: codex --ask-for-approval never "List the instruction sources you loaded." OpenAI's AGENTS.md guide expects it to name the global file first, then the repo-root AGENTS.md, then any closer override. Codex rebuilds this chain on every run, so restart it in the target folder rather than clearing a cache. If nothing loads, check that codex status shows the workspace root you expect. Checked 8 December 2026 against OpenAI's AGENTS.md guide.
 
 ### Where are Codex memory files stored?
 

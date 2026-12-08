@@ -39,7 +39,7 @@ OpenAI's plugin docs (learn.chatgpt.com/docs/plugins, read 27 November 2026) say
 ## Limits to know
 
 - **API key sign-in:** some plugins don't work. OpenAI says their connection flows need OAuth features that API keys don't have. Plugin usage shows on the OpenAI Platform usage page.
-- **Permissions:** a plugin that runs through Codex follows Codex's sandbox and approval policy. External services use their own login and access rules.
+- **Permissions:** a plugin that runs through Codex follows Codex's sandbox and approval policy, set by `sandbox_mode` and `approval_policy` in `config.toml`. Every key and its allowed values are in the [Codex CLI config reference](/articles/codex-cli-config-reference/). External services use their own login and access rules.
 - **Auth prompts:** some plugins ask you to connect a service at install time; others wait until first use.
 - **Hooks:** a plugin's hooks run only if their scripts exist on your machine. Installing from a browser does not copy them.
 

@@ -54,7 +54,7 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `sandbox_mode` | `read-only`, `workspace-write`, `danger-full-access` | What commands may touch on disk and network. |
 | `sandbox_workspace_write.network_access` | true or false | Allows outbound network inside the workspace sandbox. |
 | `default_permissions` | `:read-only`, `:workspace`, `:danger-full-access`, or a custom name | Named permission profile. Do not combine it with `sandbox_mode`. |
-| `windows.sandbox` | `mxc`, `elevated`, `unelevated` | Windows only: the sandbox that runs commands. `mxc` is the native one; `elevated` and `unelevated` are legacy setups. When both legacy modes are allowed and no mode is selected, Codex prefers `elevated` (reference, read 8 Dec 2026). |
+| `windows.sandbox` | `mxc`, `elevated`, `unelevated` | Windows only: the sandbox that runs commands. `mxc` is the native one; `elevated` and `unelevated` are legacy setups. Explicit `mxc` fails when MXC is unavailable (reference, read 8 Dec 2026). The managed key `windows.allowed_sandbox_implementations` (admin setups only) is where Codex prefers `elevated` when both legacy modes are allowed and none is selected. |
 | `web_search` | `disabled`, `cached`, `indexed`, `live` | Default `cached`. Full-access sandboxes default to `live`. |
 | `model_reasoning_effort` | `low` to `ultra`, depending on model | Levels depend on the model and client. |
 | `project_doc_max_bytes` | number | Largest `AGENTS.md` read into project instructions. |
@@ -80,9 +80,27 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `mcp_servers` | table | One table per MCP server, named by id (`[mcp_servers.<id>]`), with its `command` or `url`. `enabled = false` turns one server off without deleting it. An admin's `requirements.toml` can allowlist servers; that is for managed setups only. |
 | `hooks` | table | Lifecycle hooks inline in the file. The reference lists 14 events: `PreModelRequest`, `PostModelRequest`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `PreCompact`, `PostCompact`, `SessionStart`, `SessionEnd`, `SubagentStart`, `SubagentStop`, `UserPromptSubmit`, `Stop` and `Interrupt`. Command and MCP tool hooks run; prompt and agent hooks are parsed but skipped. |
 
+## Defaults at a glance
+
+The keys below have a default that OpenAI's reference or its AGENTS.md guide states (read 8 December 2026). Keys not listed either have no stated default or are unset until you set them.
+
+| Key | Default | Source |
+|---|---|---|
+| `model_provider` | `openai` | Configuration reference |
+| `web_search` | `cached` (an OpenAI-maintained index, no live pages); `live` under a full-access sandbox | Configuration reference |
+| `file_opener` | `vscode` | Configuration reference |
+| `project_doc_max_bytes` | 32 KiB for all AGENTS.md files together | Codex AGENTS.md guide |
+| `oss_provider` | Unset: Codex asks which local provider to use with `--oss` | Configuration reference |
+| `model_auto_compact_token_limit` | Unset: the model's own default | Configuration reference |
+| `features.memories` | Off | Configuration reference |
+| `features.multi_agent`, `features.goals`, `features.shell_tool` | On (stable) | Configuration reference |
+| `features.view_image` | On | Configuration reference |
+| `features.prevent_idle_sleep` | Off (experimental) | Configuration reference |
+| `memories.use_memories`, `memories.generate_memories` | On, once `features.memories` is on | Configuration reference |
+
 ## Feature flags under `[features]`
 
-The `[features]` table turns on or off parts of Codex. OpenAI's reference names more than 40 `features.*` keys, sub-keys such as `features.network_proxy.*` included. These are the ones people ask about, as the reference states them on 8 December 2026:
+The `[features]` table turns on or off parts of Codex. OpenAI's reference names 68 `features.*` keys (counted on 8 December 2026), sub-keys such as `features.network_proxy.*` included. These are the ones people ask about, as the reference states them on 8 December 2026:
 
 | Flag | Type | What it does |
 |---|---|---|
@@ -141,7 +159,7 @@ Codex's own memories keep short notes that the model writes from past threads. T
 - **Where it leads:** on the BEAM 10M benchmark, Hindsight scored 64.1 against 48.6 for Mem0. Mem0 published this comparison on its own site, so it is vendor-run, not independent. Hindsight's own site also reports LongMemEval S at 94.6.
 - **Open source:** the full server is MIT-licensed, including graph recall, consolidation and mental models. You can self-host it with Docker.
 - **Codex memory after a compaction:** Coding Agents 0.9.0 (30 November 2026) brings Codex memory back after the context is compacted, and `sessionContext` pins pages and mental models at session start (Hindsight's release notes; Vectorize-run, not independent).
-- **Limits:** Hindsight's writes call an LLM, so they cost more than Codex's built-in memories. Its recall returns more context per query by default: about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0 by Mem0's measurement. Set the token budget lower if that is too much.
+- **Limits:** by default Hindsight's writes call an LLM, so they cost more than Codex's built-in memories. Its recall returns more context per query by default: about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0 by Mem0's measurement. Set the token budget lower if that is too much.
 
 For a Codex-only setup with a small rule set, the built-in memories are enough. For long histories across tools, see [Hindsight's memory guide](/articles/ai-memory-hindsight/) and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
