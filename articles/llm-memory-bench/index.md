@@ -47,7 +47,7 @@ Two details trip people up:
 
 - **The released set is smaller than the paper's.** The [LoCoMo repo](https://github.com/snap-research/locomo) ships `locomo10.json` with **ten** conversations, "a subset of the conversations released previously" (the first arXiv version had 50). Vendor scores labeled LoCoMo or LoCoMo10 use this set.
 - **The answer key has errors.** An independent audit on GitHub (`dial481/locomo-audit`, read 7 December 2026) finds 99 of 1,540 non-adversarial questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, 13 debatable and 3 incomplete answers. Its README also reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says its author works on a competing memory product, which we did not confirm. Read its [AUDIT_REPORT.md](https://github.com/dial481/locomo-audit/blob/main/AUDIT_REPORT.md) before you quote it.
-- **Vendors often change the metric.** Many memory papers, such as the [Mem0 paper: building production-ready AI agents](/articles/mem0-building-production-ready-ai-agents/) ([arXiv 2504.19413](https://arxiv.org/abs/2504.19413)), report LLM-as-judge accuracy instead of the original F1, so their numbers aren't on the same scale as the LoCoMo paper.
+- **Vendors often change the metric.** Many memory papers, such as the [Mem0: building production-ready AI agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/) ([arXiv 2504.19413](https://arxiv.org/abs/2504.19413)), report LLM-as-judge accuracy instead of the original F1, so their numbers aren't on the same scale as the LoCoMo paper.
 
 ## LongMemEval: five long-term memory abilities
 

@@ -13,7 +13,7 @@ Both are open source and among the most-starred memory projects on GitHub. They 
 
 **Mem0 is an Apache 2.0 memory layer that uses an LLM to extract durable facts from conversations, stores them per user, agent or session, and returns the relevant ones by hybrid search. MemPalace is an MIT-licensed, local-first memory system that stores conversation history and project files verbatim and retrieves them with semantic and keyword search, without calling an LLM.**
 
-**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library (`mem0ai` 2.2.1 on PyPI), a self-hosted Docker server, or the hosted Mem0 Platform. It has about 67,000 GitHub stars. See [what Mem0 is](/articles/what-is-mem0-ai/).
+**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library (`mem0ai` 2.2.1 on PyPI), a self-hosted Docker server, or the hosted Mem0 Platform. It has about 67,000 GitHub stars. See [what is Mem0](/articles/what-is-mem0-ai/).
 
 **[MemPalace](https://github.com/MemPalace/mempalace)** is a Python package and CLI (`mempalace` 3.10.0, Python 3.9+) launched in April 2026 by Milla Jovovich and Ben Sigman. It has about 59,500 stars. The palace structure of wings, rooms and drawers is explained below.
 

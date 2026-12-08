@@ -13,7 +13,7 @@ Both are open source and both have a managed service. They differ in license (Ap
 
 **Mem0 is an Apache 2.0 memory layer that uses an LLM to extract durable facts from conversations, stores them per user, agent or run, and returns the relevant ones by hybrid search. Honcho is an AGPL-3.0 memory service from Plastic Labs that stores messages on sessions, reasons over them asynchronously, and keeps a queryable representation of every participant.**
 
-**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It has about 68,000 GitHub stars, the most of any agent memory project. See [what Mem0 is](/articles/what-is-mem0-ai/).
+**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It has about 68,000 GitHub stars, the most of any agent memory project. See [what is Mem0](/articles/what-is-mem0-ai/).
 
 **[Honcho](https://github.com/plastic-labs/honcho)** is a FastAPI server (version 3.8.0, 4 December 2026) with Python (`honcho-ai`) and TypeScript SDKs, 8,400 stars (GitHub API, 6 December 2026), and a managed service at api.honcho.dev. Our [honcho memory](/articles/honcho-llm-memory/) guide covers its data model, pricing and setup in depth.
 

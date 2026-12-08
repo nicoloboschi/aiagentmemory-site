@@ -1,13 +1,13 @@
-# Mem0: Building Production-Ready AI Agents, Scalable Memory
+# Mem0: Building Production-Ready AI Agents, Long-Term Memory
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
-Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day), the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide.
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -115,7 +115,7 @@ Mem0 now reports 92.5 on LoCoMo and 94.4 on LongMemEval for the new algorithm, m
 
 ## Mem0's LoCoMo scores, by who ran them
 
-Mem0 has published several LoCoMo numbers. They use different algorithms, judges and models, so compare a score with the one next to it in the same row group. Checked 7 December 2026 (the Mem0 comparison page still shows "Starting from $19/month" and the same benchmark rows):
+Mem0 has published several LoCoMo numbers. They use different algorithms, judges and models, so compare a score with the one next to it in the same row group. Checked 7 December 2026, and the Mem0 comparison page again on 8 December (it still shows "Starting from $19/month" and the same benchmark rows):
 
 | Score | System | Who ran it | Source |
 |---|---|---|---|
@@ -228,7 +228,7 @@ Mem0g is the graph variant in the 2025 Mem0 paper. It stores entities and relati
 
 LoCoMo is a set of 10 long conversations, each about 600 dialogue turns and 26,000 tokens, with about 200 questions per conversation (arXiv 2402.17753). The Mem0 paper dropped its adversarial category and judged answers with an LLM. In the paper's own run, passing the full conversation scored 72.90%, the highest of any method.
 
-### How does Mem0 retrieve memories?
+### How does Mem0 retrieve key memories as users interact?
 
 In the 2025 paper, the update step retrieves the 10 most similar stored memories for each new fact, by embedding search. The April 2026 SDK fuses semantic search, BM25 keyword and entity matching, but its migration guide says BM25 only boosts results that semantic search already found.
 

@@ -13,7 +13,7 @@ Both have a free tier (since 26 October 2026 Mem0's needs your own LLM key after
 
 **Mem0 is an Apache 2.0 memory layer that uses an LLM to pull durable facts from conversations, stores them per user, agent or session, and returns the relevant ones on search. Supermemory is a managed memory and context API that extracts facts, keeps a static and dynamic profile per user, and searches memories and document chunks in one call.**
 
-**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It's the most-starred agent memory project, with about 66,900 GitHub stars in October 2026. See [what Mem0 is](/articles/what-is-mem0-ai/) for the details.
+**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It's the most-starred agent memory project, with about 66,900 GitHub stars in October 2026. See [what is Mem0](/articles/what-is-mem0-ai/) for the details.
 
 **[Supermemory](https://github.com/supermemoryai/supermemory)** runs mainly as a hosted API, with a local single-binary server for individual developers. Its repository (MIT, about 31,000 stars) holds the apps, SDKs and plugins. Our [Supermemory explainer](/articles/supermemory-long-term-ai-memory-as-a-service/) covers how it works.
 
