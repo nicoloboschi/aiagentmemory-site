@@ -2,12 +2,12 @@
 
 > GitHub stars, forks, licenses and monthly npm and PyPI downloads for 12 AI coding agents, including Claude Code, Codex CLI and OpenClaw. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,807 on 2026-12-07. Codex CLI has the most npm downloads: 115,771,003 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
 
-These numbers were pulled by aiagentmemory.org on 2026-12-07 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. Memory data for the same tools is on [Claude Code memory](/articles/claude-code-memory/) and [Codex memory](/articles/codex-memory/).
+These numbers were pulled by aiagentmemory.org on 2026-12-07 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. How each agent keeps its instruction files and memory is in the [AI coding agent memory](/articles/ai-coding-agent-memory/) table. Memory data for Claude Code and Codex is on [Claude Code memory](/articles/claude-code-memory/) and [Codex memory](/articles/codex-memory/). For the memory tools that run alongside these agents, see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
 
 ## What is an AI coding agent?
 
@@ -46,7 +46,7 @@ Downloads can rise from CI runs, not only from people using the tool. Treat a ga
 
 ## Where Hindsight fits
 
-Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, covers 22 CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 7 December 2026 (the page lists 22 install commands). Its docs then described one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (30 November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in Claude Code, Codex and Cursor, among others. These are Hindsight's own release claims.
+Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 8 December 2026 (the page lists 22 install commands; opencode and opencode2 are two of them). Its docs then described one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (30 November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in Claude Code, Codex and Cursor, among others. These are Hindsight's own release claims.
 
 **Coding benchmark (SDE-Bench, Vectorize-run).** Hindsight's docs cite one coding benchmark: [SDE-Bench on Agent Memory Benchmark](https://agentmemorybenchmark.ai/dataset/sdebench), read 2026-12-06. It gives a coding agent 61 bug-fix tasks, where the obvious fix fails a hidden test, three runs each, with and without Hindsight. Vectorize runs Agent Memory Benchmark, so these numbers are Vectorize's, not independent ones. Every row solved 99% or 100% of the tasks, with or without memory. What moved is how often the agent had to be corrected, and what each task cost.
 
@@ -75,7 +75,7 @@ Limits to know:
 
 **Which AI coding agent has the most npm downloads?** Codex CLI, with 115,771,003 in the last month. Claude Code had 68,031,453.
 
-**Does Hindsight work with these coding agents?** Its Coding Agents package covers 22 CLI agents, including Claude Code, Codex CLI, Cline and opencode. Gemini CLI is not on that list.
+**Does Hindsight work with these coding agents?** Its Coding Agents package lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode. Gemini CLI is not on that list.
 
 **Does Hindsight cut how often a coding agent needs correcting?** In Vectorize's own SDE-Bench run, corrections per task fell in every row above. Vectorize runs the benchmark, so treat the numbers as its claim, not an independent test.
 
@@ -124,7 +124,7 @@ Codex CLI (@openai/codex) had 115,771,003 npm downloads in the last month on 202
 
 ### Does Hindsight work with these coding agents?
 
-Hindsight's Coding Agents package (@vectorize-io/hindsight-coding-agents) covers 22 CLI agents, including Claude Code, Codex CLI, Cline and opencode, as of its coding-agents page, checked on 7 December 2026. Gemini CLI is not on that list, so do not assume it works with Gemini CLI.
+Hindsight's Coding Agents package (@vectorize-io/hindsight-coding-agents) lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, on its coding-agents page, checked on 8 December 2026. Gemini CLI is not on that list, so do not assume it works with Gemini CLI.
 
 ### Does Hindsight cut how often a coding agent needs correcting?
 

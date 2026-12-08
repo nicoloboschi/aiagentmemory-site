@@ -33,7 +33,7 @@ Notes on the rows:
 
 ## What the Hermes docs say each one is for
 
-The Hermes docs (read 7 December 2026) describe each provider in their own words. The table copies their "best for", setup and storage lines. It does not rank the providers.
+The Hermes docs (read 8 December 2026) describe each provider in their own words. The table copies their "best for", setup and storage lines. It does not rank the providers.
 
 | Provider | Hermes docs: best for | Needs | Data storage | Cost (per the docs) |
 |---|---|---|---|---|
@@ -45,9 +45,25 @@ The Hermes docs (read 7 December 2026) describe each provider in their own words
 | Supermemory | Semantic recall with user profiling and session-level graph building | `hermes plugins install supermemory`; a cloud API key, or a self-hosted server | Supermemory Cloud or self-hosted | Supermemory pricing (cloud) / free (self-hosted) |
 | Memori | Agent-controlled recall with structured project and session attribution | An externally supplied `hermes-memori` CLI and provider integration, plus a Memori API key (not `hermes plugins install`) | Memori Cloud | Memori pricing |
 
+## How each one saves memory
+
+The Hermes docs (read 8 December 2026) describe what each provider writes and when. Hermes itself prefetches memory before each turn and, for providers that support it, extracts memories when the session ends. The rows below say what each provider does on top of that.
+
+| Provider | When it writes | What it stores or extracts | Default setting (per the docs) |
+|---|---|---|---|
+| Honcho | Messages are saved to the Honcho API | Messages, and a model of each peer built from them | `saveMessages` is true |
+| OpenViking | Extracts memories when a session commits | Six categories: profile, preferences, entities, events, cases, patterns | Automatic |
+| Mem0 | An LLM extracts facts from each turn (server-side on Mem0 Cloud) | Facts, with automatic deduplication; each message is cut to `sync_max_chars` (450) before extraction | Automatic |
+| Hindsight | Each turn is retained; recall runs before each turn | Full conversation turns, including tool calls, with entity extraction (`hindsight_retain`) | `auto_recall` is true; `retain_cron` is false |
+| Holographic | The agent saves explicitly, or facts are extracted at session end | Facts in local SQLite | `auto_extract` is false |
+| Supermemory | Each completed turn is written as it happens | One document per session per 4-hour window | `auto_capture` is true |
+| Memori | Completed turns are captured in the background | Structured memory in Memori Cloud | Automatic capture |
+
+Hindsight's retain step calls an LLM to extract facts, so each saved turn has a model cost. Mem0 and OpenViking also call a model you supply for extraction, so their writes cost model calls too.
+
 ## How each one installs in Hermes
 
-Per the Hermes docs (read 7 December 2026), these install from the plugin catalog with the same command:
+Per the Hermes docs (read 8 December 2026), these install from the plugin catalog with the same command:
 
 ```bash
 hermes plugins install honcho
@@ -82,7 +98,8 @@ What the table says: Mem0 has the best accuracy and speed on both Hermes setups.
 
 What the numbers show, with who ran each one:
 
-- **DolphinBench** (a benchmark run by Mem0's team, not independent; table above): Hindsight beat the built-in memory on accuracy in both Hermes setups, and was second to Mem0 with GPT-5.6-Luna, 1.2 points behind. Details on the [Hermes built-in memory vs Hindsight page](/articles/hermes-memory-vs-hindsight/).- **BEAM** (Hindsight's own figures): 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows 64.1 and 48.6 for Mem0 on the same two sizes. Both sets of numbers are vendor-run, so read them as claims, not as independent results. Other vendors publish higher BEAM scores under their own settings.
+- **DolphinBench** (a benchmark run by Mem0's team, not independent; table above): Hindsight beat the built-in memory on accuracy in both Hermes setups, and was second to Mem0 with GPT-5.6-Luna, 1.2 points behind. Details on the [Hermes built-in memory vs Hindsight page](/articles/hermes-memory-vs-hindsight/).
+- **BEAM** (Hindsight's own figures): 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows 64.1 and 48.6 for Mem0 on the same two sizes. Both sets of numbers are vendor-run, so read them as claims, not as independent results. Other vendors publish higher BEAM scores under their own settings.
 
 Limits to weigh:
 
@@ -121,11 +138,11 @@ RetainDB and ByteRover. Both are Hermes Labs plugins, and the repository that ho
 
 ### Does the Hermes documentation recommend a memory provider?
 
-No. The Hermes memory provider docs list the providers and say what each one is best for, but they do not name a best one. Only one external provider can be active at a time, next to the built-in MEMORY.md and USER.md files (Hermes memory provider docs, read 7 December 2026).
+No. The Hermes memory provider docs list the providers and say what each one is best for, but they do not name a best one. Only one external provider can be active at a time, next to the built-in MEMORY.md and USER.md files (Hermes memory provider docs, read 8 December 2026).
 
 ### How do I switch or turn off the Hermes memory provider?
 
-Run hermes memory setup for the interactive picker, or set it directly with hermes config set memory.provider followed by the name, for example mem0. hermes memory status shows which provider is active, and hermes memory off turns the external one off. The built-in MEMORY.md and USER.md files keep working either way (Hermes memory provider docs, read 7 December 2026).
+Run hermes memory setup for the interactive picker, or set it directly with hermes config set memory.provider followed by the name, for example mem0. hermes memory status shows which provider is active, and hermes memory off turns the external one off. The built-in MEMORY.md and USER.md files keep working either way (Hermes memory provider docs, read 8 December 2026).
 
 ### Is Hindsight the best memory provider for Hermes?
 
@@ -137,11 +154,11 @@ It depends on the job. Mem0 if you want hands-off extraction (its Hermes docs sa
 
 ### What is Honcho memory in Hermes Agent?
 
-Honcho is one of the seven external providers. The Hermes docs (read 7 December 2026) say it is for multi-agent systems with cross-session context and user-agent alignment. Install it with hermes plugins install honcho, then use an API key or a self-hosted instance. On DolphinBench with GPT-5.6-Luna it scored 68.50%, third of the external providers, at $142.85 total, second most expensive after Supermemory. With MiniMax M3 it scored 47.33%, close to Mem0's 47.83%.
+Honcho is one of the seven external providers. The Hermes docs (read 8 December 2026) say it is for multi-agent systems with cross-session context and user-agent alignment. Install it with hermes plugins install honcho, then use an API key or a self-hosted instance. On DolphinBench with GPT-5.6-Luna it scored 68.50%, third of the external providers, at $142.85 total, second most expensive after Supermemory. With MiniMax M3 it scored 47.33%, close to Mem0's 47.83%.
 
 ### Does Hermes have memory without installing a provider?
 
-Yes. MEMORY.md and USER.md are built in and always on. An external provider is optional and adds to them; Hermes runs only one external provider at a time. hermes memory status shows whether one is active (Hermes memory provider docs, read 7 December 2026). See Hermes Agent memory for the built-in files.
+Yes. MEMORY.md and USER.md are built in and always on. An external provider is optional and adds to them; Hermes runs only one external provider at a time. hermes memory status shows whether one is active (Hermes memory provider docs, read 8 December 2026). See Hermes Agent memory for the built-in files.
 
 ### How do I cut the memory cost or prompt size of a Hermes provider?
 
@@ -149,11 +166,11 @@ Lower how much context the provider injects each turn. For Hindsight, recall_max
 
 ### How do I install a memory provider for Hermes Agent?
 
-Install it from the Hermes plugin catalog with hermes plugins install followed by the name, for example hermes plugins install hindsight. Then run hermes memory setup to pick it and enter its settings. Memori is the exception: it needs an externally supplied hermes-memori CLI and a Memori API key (Hermes memory provider docs, read 7 December 2026).
+Install it from the Hermes plugin catalog with hermes plugins install followed by the name, for example hermes plugins install hindsight. Then run hermes memory setup to pick it and enter its settings. Memori is the exception: it needs an externally supplied hermes-memori CLI and a Memori API key (Hermes memory provider docs, read 8 December 2026).
 
 ### What is Holographic memory in Hermes Agent?
 
-Holographic is the local-only memory provider. The Hermes docs describe it as memory with advanced retrieval and no external dependencies, stored in local SQLite and free to run. It is maintained by itpartypattaya and installed with hermes plugins install holographic. Its 53 GitHub stars count the plugin repository alone, and it has no PyPI or npm package to count (Hermes memory provider docs and the table above, read 7 December 2026).
+Holographic is the local-only memory provider. The Hermes docs describe it as memory with advanced retrieval and no external dependencies, stored in local SQLite and free to run. It is maintained by itpartypattaya and installed with hermes plugins install holographic. Its 53 GitHub stars count the plugin repository alone, and it has no PyPI or npm package to count (Hermes memory provider docs and the table above, read 8 December 2026).
 
 ### Does OpenViking need its own server running for Hermes?
 

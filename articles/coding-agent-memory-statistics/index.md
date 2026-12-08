@@ -2,7 +2,7 @@
 
 > Statistics for 10 memory tools for coding agents: claude-mem, agentmemory, MemPalace, OpenViking, TencentDB Agent Memory, Mnemosyne, Basic Memory, Everything Claude Code, Mem0 and Hindsight. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,048 on 2026-12-07).** Everything Claude Code has more (317,824), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,145) and Hindsight (65,282, fourth overall). Hindsight's PyPI client is second on downloads (1,046,754 last month, after Mem0's 2,173,253). These coding agent memory statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 05:49 UTC. We did not run any of these tools ourselves.
@@ -58,6 +58,27 @@ The PyPI counts for `mem0ai`, `hindsight-client`, `mempalace`, `openviking`, `ba
 
 Download counts include CI runs and packages installed as dependencies, so they are not user counts. Monthly counts also swing from one month to the next. Read a change of a few tens of percent as a signal, not a trend.
 
+## How the memory tools capture and store memory
+
+The table below comes from each project's README or docs page, read on 8 December 2026. It covers six of the ten tools in Table 1. Mem0, TencentDB Agent Memory, Mnemosyne and Everything Claude Code are not in it, because we did not read their READMEs in this pass.
+
+| Tool | How memory is captured | Where it is kept | Install (from its README) | License |
+|---|---|---|---|---|
+| claude-mem | Nine Claude Code hook events (session start, prompts, tool use, stop, session end) send activity to a local worker | `~/.claude-mem/claude-mem.db` (SQLite), with Chroma for semantic search | `npx claude-mem install` or `/plugin install claude-mem` | Apache-2.0 |
+| agentmemory | 12 automatic hooks in its Claude Code plugin, plus MCP; other agents connect by MCP or REST | A data folder on your machine (macOS: `~/Library/Application Support/agentmemory`) | `npx -y @agentmemory/agentmemory@latest` | Apache-2.0 |
+| MemPalace | Auto-save hooks for Claude Code, Codex CLI and Cursor; `mempalace mine` imports old transcripts | A local palace; ChromaDB by default, SQLite or pgvector as options | `uv tool install mempalace` or `pip install mempalace` | MIT |
+| OpenViking | The agent reads and writes a virtual filesystem (`viking://`); its Hermes docs say memories are extracted when a session commits | A server you run (`openviking-server`), settings in `~/.openviking/ov.conf`; or hosted by Volcengine or BytePlus | `uv tool install openviking --upgrade`, then `openviking-server init` | AGPLv3 server; SDKs and CLI Apache 2.0 |
+| Basic Memory | Markdown notes the agent reads and writes over MCP; its Claude Code plugin adds hooks and skills | Plain Markdown files on your disk; cloud sync is optional | `uv tool install basic-memory`, then `bm install claude-code` | AGPL-3.0 |
+| Hindsight Coding Agents | Three hooks for Claude Code (in `~/.claude/settings.json`), plus an MCP server and a skill | Hindsight Cloud (the default), a Hindsight server you run, or a local daemon on 127.0.0.1:9077 | `npx @vectorize-io/hindsight-coding-agents install claude-code` (22 agent targets) | MIT |
+
+Notes from the READMEs:
+
+- **Five of the six capture without a command.** OpenViking's README lists hooks and MCP for some agents; we did not check which ones.
+- **MemPalace's README warns** that Claude Code sessions expire after 30 days without its auto-save hooks.
+- **claude-mem** keeps anonymous usage analytics on by default. Its README says `npx claude-mem telemetry disable` turns them off. Cloud sync is opt-in.
+- **MemPalace's own number:** its README reports 96.6% R@5 on LongMemEval in raw mode, with no LLM at any stage. That is MemPalace's run, not an independent test.
+- **Hindsight's coding benchmark and its limits** are in the sections below.
+
 ## Memory: where Hindsight fits
 
 Hindsight is an open-source memory server, made by Vectorize, under the MIT license. The full server is in the open-source version, so you can self-host it without a paid tier. Its numbers below come from its [README](https://github.com/vectorize-io/hindsight) and from Mem0's own comparison page.
@@ -97,6 +118,10 @@ On 2026-12-07, Mem0's `mem0ai` package had the most PyPI downloads (2,173,253 in
 ### Does Hindsight's coding agent memory cost anything?
 
 Self-hosting is free. Hindsight's server is MIT licensed with the full feature set, and one `docker run` starts it. Hindsight Cloud bills per token, and new accounts get $5 of free credit (hindsight.ai/pricing, read 7 December 2026). The coding agent package, `@vectorize-io/hindsight-coding-agents`, is the same install whichever memory backend you choose: Hindsight Cloud, a server you run, or a local daemon.
+
+### Do coding agent memory tools save memories automatically?
+
+Five of the six tools we read on 2026-12-08 do, through hooks the agent runs: claude-mem (nine Claude Code hook events), agentmemory (12 hooks in its Claude Code plugin), MemPalace (Claude Code, Codex CLI and Cursor), Basic Memory (its Claude Code plugin) and Hindsight's Coding Agents package (three hooks for Claude Code). OpenViking's README lists hooks for some agents; we did not check which. MemPalace warns that Claude Code sessions expire after 30 days without its hooks.
 
 ### Are these download counts like for like?
 
