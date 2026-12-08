@@ -87,7 +87,7 @@ Our [Cognee alternatives page](/articles/cognee-alternatives/) compares it in de
 
 In the background it consolidates facts into **observations** that keep their supporting evidence and get refined, not overwritten, when new facts arrive. It stores data in PostgreSQL with pgvector, ships an MCP server, and runs as Docker, pip, Helm or embedded in a Python process.
 
-Unlike Mem0, it keeps graph recall, temporal recall, consolidation and `reflect` in the open-source release, so self-hosting doesn't lose features. It works with 25+ LLM providers, including local ones like Ollama, and has 60+ integrations, including one Coding Agents package for 22 CLI agents (Claude Code, Codex, Cursor, Copilot and more).
+Unlike Mem0, it keeps graph recall, temporal recall, consolidation and `reflect` in the open-source release, so self-hosting doesn't lose features. It works with 25+ LLM providers, including local ones like Ollama, and has 60+ integrations, including one Coding Agents package for 22 CLI agents (Claude Code, Codex, Cursor, Copilot and more). Its 0.9.0 release (30 November 2026) also brings memory back after a context compaction.
 
 Head to head with Mem0 Platform, from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight) (vendor-run numbers):
 

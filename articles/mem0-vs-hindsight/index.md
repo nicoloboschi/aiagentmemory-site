@@ -55,7 +55,7 @@ The open-source SDK and the hosted Platform share these calls, but several featu
 
 Hindsight does more work at write time. `retain` sends content to an LLM that extracts facts, dates, entities and relationships into an isolated **memory bank** (often one per user or agent). Entities attach to the memories they appear in, and memories link through shared entities, semantic neighbors and causal links.
 
-A background step merges related facts into **observations**: deduplicated beliefs with supporting evidence that get refined as new facts arrive. **Mental models** are standing answers you define, refreshed in the background and read without an LLM call.
+A background step merges related facts into **observations**: deduplicated beliefs with supporting evidence that get refined as new facts arrive. **Mental models** are standing answers you define, refreshed in the background and read without an LLM call. Since 1.3.1 (2 December 2026), recall also returns a `proof_count` for each observation: how many facts back it.
 
 `recall` runs **four strategies in parallel**: semantic, BM25 keyword, graph and temporal. Results are merged with reciprocal rank fusion, reranked with a cross-encoder and cut to a token budget. `reflect` is an agent loop that reads mental models, observations and facts and returns a reasoned answer.
 All of this ships in the open-source build; Hindsight Cloud is the managed option.
