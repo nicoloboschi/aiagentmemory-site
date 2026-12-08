@@ -101,6 +101,10 @@ Graph and temporal memory answers "what was true in March?", which flat vector s
 
 The simplest approach stores raw messages and searches them later. Most memory frameworks go further and use an LLM to **extract** facts, entities and events from each conversation. Mem0's [paper](https://arxiv.org/abs/2504.19413) describes this as "dynamically extracting, consolidating, and retrieving salient information." Hindsight's `retain` call uses an LLM to pull out facts, time data, entities and relationships before storing them. Extraction costs an LLM call per write, but it makes later retrieval far more precise.
 
+Is extraction worth it? Hindsight's own team tested that against a raw event log with SQL and full-text search, the approach Hatchery argued for. Hindsight published the result on 7 December 2026 ([Hindsight blog](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson)). This is a vendor-run test, not an independent one. On DolphinBench (600 tests, run in Hermes with Claude Haiku 5.5), Hindsight at its 4,096-token recall default scored 71.3% and the raw log 70.3%, a tie. Hindsight's median reply was 15.2 s against 22.9 s. On a 500-ticket help-desk test, the raw log's cost per ticket grew 2.3 times, while Hindsight's stayed flat. The post says its 10,000-ticket figures are a projection, not a measurement.
+
+Hindsight also has a raw mode. Its `chunks` retain mode stores the text as-is, with no LLM call and no extracted entities or dates, and you set it per bank ([Hindsight retain docs](https://hindsight.ai/oss/developer/retain), checked 8 December 2026). The default `concise` mode is the extraction path. On the same post's CL Bench test, Hindsight cost more per question than the raw log ($0.024 against $0.004), so the cheaper path depends on the test.
+
 ### When to write: hot path vs background
 
 LangGraph's docs name two patterns:
