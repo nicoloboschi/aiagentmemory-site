@@ -2,7 +2,7 @@
 
 > Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 7 December 2026.
 
-Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 7 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
@@ -60,6 +60,8 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `project_doc_max_bytes` | number | Largest `AGENTS.md` read into project instructions. |
 | `project_doc_fallback_filenames` | array of strings | Other file names to try when `AGENTS.md` is missing. |
 | `model_auto_compact_token_limit` | number | Token count that triggers automatic history compaction. Unset uses the model's own default. |
+| `model_auto_compact_token_limit_scope` | `total` or `body_after_prefix` | Whether the auto-compaction limit counts the full active context (`total`, the default) or only growth after the carried compaction-window prefix (`body_after_prefix`). |
+| `model_post_turn_compact_threshold_percent` | integer, 0 to 100 | Compacts history after a final response once active context reaches this share of the usable context window. Unset or 0 turns turn-end compaction off. The usual auto-compaction limits still apply. |
 | `sandbox_workspace_write.writable_roots` | array of strings | Extra folders the agent may write to when `sandbox_mode` is `workspace-write`. |
 | `oss_provider` | `lmstudio` or `ollama` | Local provider used by `--oss`. Unset, Codex asks. |
 | `analytics.enabled` | true or false | `false` turns off the built-in metrics exporter for this machine or profile. |
@@ -119,7 +121,7 @@ Codex memories are on a separate switch. `features.memories` must be true first.
 | `memories.consolidation_service_tier` | default (Standard) | Service tier for the global pass |
 | `memories.dual_write` | not stated | With v1 selected, writes both stores; with v2 selected, only v2 is written |
 
-Checked against OpenAI's config reference on 4, 5, 6 and 7 December 2026: the defaults above still match, and the reference's own text (7 December) confirms that `memories.dual_write` only writes `v1` and `v2` as described.
+Checked against OpenAI's config reference on 4, 5, 6, 7 and 8 December 2026: the defaults above still match (8 December: `web_search`, `analytics.enabled`, `oss_provider`, `history.persistence` and the memory keys re-read), and the two compaction keys added to the table are from the 8 December read, and the reference's own text (7 December) confirms that `memories.dual_write` only writes `v1` and `v2` as described.
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
 
 ## Custom model providers
