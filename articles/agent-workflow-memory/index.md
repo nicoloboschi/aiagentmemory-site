@@ -21,12 +21,12 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 | Modes | Offline (from training examples) and online (from the agent's own successful test runs) |
 | WebArena, GPT-4 | 35.5% task success vs 23.5% BrowserGym, 5.9 steps per task |
 | Mind2Web, GPT-4 | 45.1% step success vs 36.2% MindAct; task success 4.8% vs 2.0% |
-| Extra compute | 10.8% on top of action generation (ICML version) |
+| Extra compute | 10.8% on top of action generation (ICML version, Table 11, checked 8 Dec) |
 | With newer models | ReasoningBank's re-run: +3.6 points on Gemini 2.5 Flash, -0.9 on Claude 3.7 Sonnet |
 | Learns from failures | No, failed runs are discarded |
 | Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 491 GitHub stars (8 December 2026, GitHub API), research scripts, last pushed 22 December 2025, not archived |
 
-All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026; both match the figures here. The GitHub API gave 490 stars on 7 December 2026 and 491 on 8 December 2026 (Apache-2.0, last push 22 December 2025, not archived). Details and sources are in the sections below.
+All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026. On 8 December 2026 the ICML PDF's Tables 3 to 6 and Table 11 were re-read; all match the figures here. The GitHub API gave 490 stars on 7 December 2026 and 491 on 8 December 2026 (Apache-2.0, last push 22 December 2025, not archived). Details and sources are in the sections below.
 
 ## What is agent workflow memory?
 
@@ -100,7 +100,7 @@ WebArena has 812 tasks across five self-hosted websites. It has no training set,
 
 The 51.1% relative gain is 35.5 against BrowserGym's 23.5. Against BrowserGym with the same page input as AWM (accessibility tree only), the gap is wider: 15.0 to 35.5. AWM also beat SteP, which uses human-written workflows, though SteP stays ahead on Shopping and Reddit. On a cross-template subset (one task per template, so workflows can't just copy a twin task) AWM scored 33.2% against 32.1% for SteP and 20.5% for BrowserGym.
 
-The ICML version adds a cost breakdown: trajectory evaluation and workflow induction add **10.8%** compute on top of action generation (about 3,600 extra tokens on a ~33,700-token task). The arXiv text we re-read on 6 December 2026 does not include this figure, so it is the paper's claim, not one we re-checked.
+The ICML version's Section D and Table 11 give the cost breakdown, checked on the PMLR PDF on 8 December 2026. Trajectory evaluation and workflow induction add **10.8%** on top of action generation: about 3,640 extra tokens against 33,718 for the action step, with per-task counts that match WebArena's 5.9 steps. The same section gives the accuracy gain as 51.5%, while the abstract and Table 1 give 51.1%; this page uses 51.1%.
 
 ### Mind2Web
 
