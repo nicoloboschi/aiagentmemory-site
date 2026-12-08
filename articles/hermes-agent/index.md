@@ -104,7 +104,7 @@ For the details of the built-in files and how to tune them, see [Hermes Agent me
 
 Hindsight is a separate memory system. Hermes has a plugin for it, and the plugin is in Hermes's plugin catalog.
 
-1. Install it: `hermes plugins install hindsight`. Update Hermes first (v0.23.1 or later; the latest is v1.0.0, 8 December 2026). On v0.23.0 and older, the plugin catalog was too large for the client's 2 MiB cap, so the install could fall back to an older pinned copy of a plugin added after your last update. v0.23.1 raised that cap to 16 MiB.
+1. Install it: `hermes plugins install hindsight`. Hermes removed its bundled copy on 23 September 2026, so install it from the catalog by name; the catalog plugin reads the same config and your memories stay in the bank (Hindsight's Hermes doc, read 21 October 2026). Update Hermes first (v0.23.1 or later; the latest is v1.0.0, 8 December 2026). On v0.23.0 and older, the plugin catalog was too large for the client's 2 MiB cap, so the install could fall back to an older pinned copy of a plugin added after your last update. v0.23.1 raised that cap to 16 MiB.
 2. Choose a mode in `~/.hermes/hindsight/config.json`:
    - `cloud` (the default) uses a Hindsight cloud account.
    - `local_embedded` runs a local daemon with its own Postgres. It needs an LLM key and stops after 5 minutes idle.
@@ -192,6 +192,10 @@ Yes. Hermes has a Hindsight plugin, installed with hermes plugins install hindsi
 
 Hermes has four plugin kinds: general plugins (tools, hooks, slash commands), memory providers (one active at a time), context engines (one active at a time) and model providers. A user plugin lives in ~/.hermes/plugins/ or comes from hermes plugins install. Third-party code stays off until its name is in plugins.enabled in ~/.hermes/config.yaml, or you run hermes plugins enable <name>. Source: the Hermes plugin docs, read 7 December 2026.
 
+### Is there a memory.md plugin for Hermes Agent?
+
+No plugin has that name. Hermes's built-in memory is the file ~/.hermes/memories/MEMORY.md, which the agent writes itself, plus USER.md. The plugins folder in the Hermes repo at v1.0.0 has no memory.md plugin (checked on GitHub, 8 December 2026). For an external store, install a memory provider by name, for example hermes plugins install hindsight. Your built-in files stay in place when you do.
+
 ### How do I connect Hermes Agent to Telegram or Discord?
 
 Run hermes gateway setup, then hermes gateway install (a user service on Linux, a launchd agent on macOS) and hermes gateway start. Unknown senders get a one-time pairing code, and you approve one with hermes pairing approve telegram <CODE>. Checked on the Hermes messaging docs, 5 December 2026.
@@ -212,7 +216,7 @@ hermes setup asks one question first: How do you want to power Hermes? The choic
 
 Yes, in the docs at v0.23.6: display.memory_notifications takes off, on (the default, which shows a short 💾 Memory updated line in chat) or verbose (which adds a preview of the change). The example config.yaml at that tag does not list the key, and we did not confirm it in the code, so check your version before you rely on it. Read 7 December 2026. The example's memory section has nudge_interval, which reminds the agent to consider saving memory every N user turns (the example sets 10; 0 turns it off). Its display section has suppress_warning_notifications, which hides automatic warnings such as compression and retry notices.
 
-### Can I run Hermes Agent from a second computer?
+### How do I run Hermes Agent on a second computer or set up a remote gateway?
 
 Yes, through a gateway. Hermes Desktop can drive a gateway on another machine if you give it the URL of a hermes serve backend that runs there, per the Hermes docs (read 5 December 2026). The v0.23.0 release notes say one gateway owns each profile's sessions, so the CLI, Desktop, bots and cron attach to it instead of each running its own agent.
 

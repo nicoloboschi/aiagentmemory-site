@@ -74,7 +74,7 @@ Hermes 第一次设置时会问你想怎样为它提供模型。Nous Portal 是�
 
 Hindsight 是一个独立的记忆系统。Hermes 有对应的插件，这个插件在 Hermes 的插件目录里。
 
-1. 安装插件：`hermes plugins install hindsight`。请先把 Hermes 更新到 v0.23.1（2026 年 11 月 10 日）。在 v0.23.0 及更早版本上，插件目录超过了客户端 2 MiB 的上限，所以安装可能会退回到某个插件的旧固定版本，而这个插件是在你上次更新后才新增的。v0.23.1 把这个上限提高到了 16 MiB。
+1. 安装插件：`hermes plugins install hindsight`。Hermes 已于 2026 年 9 月 23 日移除其自带的副本，因此请按名字从插件目录安装；目录里的插件读取同一份配置，你的记忆仍保存在记忆库中（Hindsight 的 Hermes 文档，2026 年 10 月 21 日读取）。请先把 Hermes 更新到 v0.23.1（2026 年 11 月 10 日）。在 v0.23.0 及更早版本上，插件目录超过了客户端 2 MiB 的上限，所以安装可能会退回到某个插件的旧固定版本，而这个插件是在你上次更新后才新增的。v0.23.1 把这个上限提高到了 16 MiB。
 2. 在 `~/.hermes/hindsight/config.json` 中选择模式：
    - `cloud`（默认）使用 Hindsight 云账号。
    - `local_embedded` 运行一个本地守护进程，带自己的 Postgres。它需要一个 LLM 密钥，闲置 5 分钟后停止。
@@ -131,7 +131,7 @@ Hermes Agent 是 Nous Research 开发的开源（MIT）智能体，运行在你�
 
 有。v0.23.6 的记忆文档（2026 年 12 月 7 日读取）描述了 display.memory_notifications，可设为 off、on（默认，在聊天中显示一行简短的 💾 Memory updated）或 verbose（附带变更预览）。但该版本的示例 config.yaml 没有列出这个配置项，我们也没有在代码中确认，所以依赖前请先核对你的版本。示例的 memory 部分有 nudge_interval，示例设为 10，表示每 10 个用户回合提醒 agent 考虑保存记忆，设为 0 关闭。display 部分有 suppress_warning_notifications，用来隐藏压缩、重试等自动警告。
 
-### 我能从第二台电脑运行 Hermes Agent 吗？
+### 如何在第二台电脑上运行 Hermes Agent，或设置远程 gateway？
 
 可以，通过 gateway。按 Hermes 文档（2026 年 12 月 5 日读取），如果你把那台机器上运行的 `hermes serve` 后端 URL 告诉 Hermes Desktop，它就能驱动另一台机器上的 gateway。v0.23.0 的发行说明写道，一个 gateway 负责每个 profile 的会话，所以 CLI、Desktop、机器人和定时任务都接入它，而不是各自运行一个 agent。
 
@@ -146,6 +146,10 @@ Hermes Agent 是 Nous Research 开发的开源（MIT）智能体，运行在你�
 ### hermes setup 第一步问什么？以后怎么换模型？
 
 hermes setup 第一步会问：你想怎样为 Hermes 提供模型？选项有：免费立即开始（无需账号或 API key，仅在可用时显示）、用 OAuth 登录 Nous Portal（300 多个模型，加上 Tool Gateway 工具）、用自己的 API key 或订阅（通过 hermes model 选择）、完整设置（每个选项都问），以及 Blank Slate。Blank Slate 会关闭记忆保存，以及网页、浏览器和代码工具，所以如果你要记忆，请选其他选项。以后用 hermes model 换模型，用 hermes setup gateway 添加消息网关。来源：Hermes 快速开始文档，2026 年 12 月 8 日核对。
+
+### Hermes Agent 有 memory.md 插件吗？
+
+没有这个名字的插件。Hermes 的内置记忆是文件 ~/.hermes/memories/MEMORY.md，由 agent 自己写入，另有 USER.md。Hermes 仓库在 v1.0.0 的 plugins 目录里没有 memory.md 插件（2026 年 12 月 8 日在 GitHub 上核对）。要接外部存储，请按名字安装记忆提供方，例如 hermes plugins install hindsight。这样做时，内置文件保持不变。
 
 ### Hermes Agent 能和 Hindsight 一起用吗？
 

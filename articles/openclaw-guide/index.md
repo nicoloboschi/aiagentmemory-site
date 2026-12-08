@@ -17,7 +17,7 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
-| GitHub stars, openclaw/openclaw | 395,807 (22:10 UTC push) | 7 Dec 2026 | GitHub API (repos endpoint), read 22:11 UTC |
+| GitHub stars, openclaw/openclaw | 395,864 (last push 20:24 UTC) | 8 Dec 2026 | GitHub API (repos endpoint), read 8 Dec 2026 |
 | Hindsight plugin on npm, latest version | 1.2.3 | 25 Nov 2026 | npm registry, @vectorize-io/hindsight-openclaw |
 
 ## What is OpenClaw?
@@ -73,7 +73,7 @@ Dreaming is OpenClaw's built-in background consolidation (docs: concepts/dreamin
 
 To bring in memory from another assistant, open **Settings → Import Memory** in the Control UI and pick Codex, Claude Code or Hermes. OpenClaw copies only the Markdown memory files, into `memory/imports/` and not into `MEMORY.md`, and leaves the source files as they were.
 
-OpenClaw also bundles a Memory Wiki. It is a vault next to the memory plugin that keeps claims with their evidence and tracks contradictions and freshness; it does not replace the plugin. The 2026.12.6 beta (released 5 December 2026) adds search and browsing for what the Memory Wiki has learned, according to its release notes. It is a beta, so check the release notes before you rely on it. The release notes are on [GitHub](https://github.com/openclaw/openclaw/releases).
+OpenClaw also bundles a Memory Wiki. It is a vault next to the memory plugin that keeps claims with their evidence and tracks contradictions and freshness; it does not replace the plugin. The first 2026.12.6 prerelease (beta.1, 5 December 2026) adds search and browsing of Knowledge records from Memory Wiki, according to its release notes. It is a beta, not a stable release, so check the notes before you rely on it. The release notes are on [GitHub](https://github.com/openclaw/openclaw/releases).
 
 The search over daily notes combines vector similarity with keyword matching when an embedding provider is set. OpenClaw uses OpenAI embeddings by default. Setting `memory.search.provider` switches to Gemini, Voyage, Mistral, Bedrock, DeepInfra, a local GGUF model, Ollama, LM Studio, GitHub Copilot or an OpenAI-compatible endpoint. Its memory docs also describe a keyword-only mode, set with `memory.search.provider: "none"`. The details are in [OpenClaw memory: files, search and embedding models](/articles/openclaw-ai-agent-memory/).
 
@@ -81,7 +81,7 @@ OpenClaw's memory docs say: "Memory can preserve approval context, but it does n
 
 ### Memory engines OpenClaw lists
 
-OpenClaw's memory overview (docs.openclaw.ai, read 7 December 2026) lists three memory engines: the built-in one, Honcho and LanceDB. Hindsight is not on that list. It comes in through the plugin system, and we add its row so you can compare where each one keeps its data.
+OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three memory engines: the built-in one, Honcho and LanceDB. Its docs also cover Knowledge, a plugin that takes the memory slot in place of the built-in engine (`plugins.slots.memory: "knowledge"`), and Active memory, a recall step that runs before a reply. Hindsight is not on any of those lists. It comes in through the plugin system, and we add its row so you can compare where each one keeps its data.
 
 | Engine | Plugin? | What it does | Source |
 |---|---|---|---|
@@ -99,7 +99,7 @@ OpenClaw's memory overview (docs.openclaw.ai, read 7 December 2026) lists three 
 | v2026.12.3 | 5 Dec 2026 | Stable | Memory and transcript searches return indexed results without waiting on the backlog; embedding requests honor their deadline; plugin reloads no longer time out during memory maintenance |
 | v2026.10.35 | 6 Dec 2026 | Stable patch on the 2026.10 line | Wiki search stays responsive during large imports; no oversized chunks in heading-only files |
 | v2026.12.2 | 3 Dec 2026 | Stable | Long chats resume on small-context models by summarizing more of the older conversation; manual compaction works for CLI sessions |
-| v2026.12.6-beta.1 | 5 Dec 2026 | Prerelease | Search and browse what Knowledge has learned, from Memory Wiki |
+| v2026.12.6-beta.1 | 5 Dec 2026 | Prerelease (beta.3 came on 8 Dec) | Search and browse Knowledge records from Memory Wiki |
 
 Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2026.12.4.md, read 7 December 2026, and v2026.12.2), read 6 to 7 December 2026.
 
@@ -152,6 +152,7 @@ The commands below are from the OpenClaw README, the security docs, the memory d
 | `openclaw memory status` | Shows the memory index and its embedding provider | Memory docs |
 | `openclaw memory index` | Rebuilds the memory index | Memory CLI docs (`--force` not checked) |
 | `openclaw memory search` | Searches the memory index from the command line | Memory CLI docs |
+| `openclaw memory forget` | Removes memory from selected sessions; use `--dry-run` first | Memory provenance and deletion docs, read 8 Dec 2026 |
 | `openclaw update` | Updates OpenClaw. The 2026.12.3 changelog says it uses npm, not Git, for a global npm install inside a Homebrew checkout | 2026.12.3 changelog |
 
 ## What to check first
@@ -185,7 +186,11 @@ On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. O
 
 ### What changed in the latest OpenClaw release for memory?
 
-OpenClaw v2026.12.4 (7 December 2026) is the newest stable release. Its one memory change: an embedding command run without a provider or model now uses the selected agent's embedding provider and model. The release before it, v2026.12.3 (5 December), made memory searches return indexed results without waiting on the backlog, and stopped plugin reloads from timing out during memory maintenance. A patch tagged v2026.10.35 came out on 6 December with a memory fix for wiki search. Source: the GitHub releases of openclaw/openclaw, read 7 December 2026.
+OpenClaw v2026.12.5 (8 December 2026, 10:31 UTC) is the newest stable release, and its notes name no memory change. The release before it, v2026.12.4 (7 December), changed one memory thing: an embedding command run without a provider or model now uses the selected agent's embedding provider and model. v2026.12.3 (5 December) made memory searches return indexed results without waiting on the backlog, and stopped plugin reloads from timing out during memory maintenance. A patch tagged v2026.10.35 came out on 6 December with a memory fix for wiki search. Source: the GitHub releases of openclaw/openclaw, read 8 December 2026.
+
+### How do I delete what OpenClaw remembers from a session?
+
+Use openclaw memory forget. It removes the memory entries that came from the sessions you select, plus related artifacts, and records those sessions as forgotten so later ingestion does not restore them. Run it with --dry-run first, because without that flag it deletes at once. It does not delete the original session transcripts, every freeform memory edit, or copies outside the memory stores it scans. Admission policy is a separate control: it keeps matching sessions out of future dreaming and backfill. Both belong to the bundled memory-core plugin. Source: OpenClaw's memory provenance and deletion docs (docs.openclaw.ai/concepts/memory-provenance), read 8 December 2026.
 
 ### What is OpenClaw?
 

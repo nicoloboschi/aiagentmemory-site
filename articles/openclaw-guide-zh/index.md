@@ -62,7 +62,7 @@ Dreaming 是 OpenClaw 内置的后台整理功能（文档 concepts/dreaming，2
 
 要导入其他助手的记忆，在控制界面打开 **Settings → Import Memory**，选择 Codex、Claude Code 或 Hermes。OpenClaw 只复制 Markdown 记忆文件，放进 `memory/imports/`，不并入 `MEMORY.md`，源文件保持不变。
 
-OpenClaw 还自带一个 Memory Wiki。它是放在记忆插件旁边的知识库，会为每条论断保存依据，并追踪相互矛盾的内容和信息是否过时；它不能替代记忆插件。2026.12.6 测试版（2026 年 12 月 5 日发布）根据其发行说明，新增了对 Memory Wiki 所学内容的搜索和浏览功能。这是测试版，依赖前请先查看发行说明。发行说明在 [GitHub](https://github.com/openclaw/openclaw/releases)（英文）。
+OpenClaw 还自带一个 Memory Wiki。它是放在记忆插件旁边的知识库，会为每条论断保存依据，并追踪相互矛盾的内容和信息是否过时；它不能替代记忆插件。2026.12.6 的第一个预发布版 beta.1（2026 年 12 月 5 日）根据其发行说明，新增了对 Knowledge 记录（来自 Memory Wiki）的搜索和浏览功能。这是测试版，不是稳定版，依赖前请先查看发行说明。发行说明在 [GitHub](https://github.com/openclaw/openclaw/releases)（英文）。
 
 搜索每日笔记时可以使用嵌入模型。设置了嵌入提供商时，搜索会把向量相似度和关键词匹配结合起来。OpenClaw 默认使用 OpenAI 的嵌入；设置 `memory.search.provider` 可以换成其他提供商或本地模型。它的记忆文档还说明了只用关键词的模式，设置 `memory.search.provider: "none"` 即可。详细内容请看 [OpenClaw 记忆：文件、搜索与嵌入模型](/articles/openclaw-ai-agent-memory/)（英文）。
 
@@ -70,7 +70,7 @@ OpenClaw 的文档也说明，这些文件里的记忆只是给模型的参考�
 
 ### OpenClaw 文档列出的记忆引擎
 
-OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 7 日读取）列出了三个记忆引擎。Hindsight 不在其中，它是以插件形式接入的。下表说明每个引擎把数据存在哪里。
+OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列出了三个记忆引擎。其文档还介绍了 Knowledge（一个占用记忆插槽、替代内置引擎的插件，`plugins.slots.memory: "knowledge"`）和 Active memory（回复前运行的召回步骤）。Hindsight 不在这些列表里，它是以插件形式接入的。下表说明每个引擎把数据存在哪里。
 
 | 引擎 | 是否为插件 | 作用 | 来源 |
 |---|---|---|---|
@@ -147,6 +147,10 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 7 日读取）列�
 ### OpenClaw 把记忆存在哪里？
 
 存在 agent 工作区里，默认是 ~/.openclaw/workspace。MEMORY.md 和 USER.md 会在每次会话开始时加载，memory/ 下按日期命名的每日笔记则通过 memory_search 工具搜索。默认开启的 Dreaming 每天 03:00 运行一次，把持久事实从每日笔记提升到 MEMORY.md。除非模型提供商或聊天平台收到你的提示词，所有内容都留在你自己的机器上。2026 年 12 月 7 日对照 OpenClaw 记忆和 Dreaming 文档核对。
+
+### 如何删除 OpenClaw 记住的内容？
+
+使用 openclaw memory forget。它会删除所选会话产生的记忆条目及相关产物，并把这些会话记为已遗忘，之后的摄入不会再把它们恢复。请先加 --dry-run 预览，因为不加该参数时会立即删除。它不会删除原始会话记录、所有手动编辑过的记忆，也不会删除记忆存储之外的副本。准入策略是另一个控制项：它把匹配的会话挡在之后的 dreaming 和回填之外。两者都属于自带的 memory-core 插件。来源：OpenClaw 的记忆来源与删除文档（docs.openclaw.ai/concepts/memory-provenance），2026 年 12 月 8 日读取。
 
 ### OpenClaw 能和 Hindsight 一起用吗？
 

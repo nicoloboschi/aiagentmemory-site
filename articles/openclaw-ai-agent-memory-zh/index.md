@@ -91,9 +91,11 @@ Dreaming 是 OpenClaw 版的[记忆巩固](/articles/memory-consolidation-ai-age
 | Memory Wiki（自带） | 记忆旁边 | Wiki 库 | 带证据的论断，跟踪矛盾和时效；不替代记忆插件 |
 | OpenViking | 上下文引擎 | OpenViking 服务器（`viking://` 树） | 会话归档和摘要，每次回复前召回，接管压缩 |
 | Mem0 | 记忆（插件） | Mem0 平台或自托管 | 提取出的事实，而不是文件搜索 |
+| Knowledge | 记忆（插件，占用插槽） | 它自己的存储，带只读的 Control UI | Knowledge 记录和证据文件、自动召回、压缩前的记忆刷新 |
 | Hindsight | 记忆（插件） | Hindsight Cloud、你自己的服务器，或本地嵌入式守护进程 | 提取出的事实、巩固后的 observations、`reflect` |
+| Active memory | 并存于记忆之外 | 你前面选定的任一后端 | 回复前运行阻塞式召回子 agent；默认 escalate 模式只对问过去的问题运行 |
 
-来源：前五行来自 [OpenClaw 记忆文档](https://docs.openclaw.ai/concepts/memory)（2026 年 12 月 6 日重新读取，前五行仍然一致）；OpenViking 的 [OpenClaw 集成指南](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md)；以及各厂商的插件页面。
+来源：前五行来自 [OpenClaw 记忆文档](https://docs.openclaw.ai/concepts/memory)（2026 年 12 月 8 日重新读取，前五行仍然一致）；Knowledge 来自其[记忆提供方页面](https://docs.openclaw.ai/plugins/knowledge/memory-provider)，Active memory 来自其[页面](https://docs.openclaw.ai/concepts/active-memory)（均为 2026 年 12 月 8 日读取）；OpenViking 的 [OpenClaw 集成指南](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md)；以及各厂商的插件页面。
 
 **PostgreSQL 选项**是最新的内置选择。SQLite 仍然是默认，但 memory-core 也可以索引并搜索 PostgreSQL 里的 agent 数据库。使用 `memory.search.provider: "none"` 即可只做关键词搜索，此时不需要 `vector` 扩展。
 
@@ -192,5 +194,9 @@ memory.search.fallback 可以指定备用提供方（默认 "none"）。如果�
 
 ### 哪些记忆插件可以用于 OpenClaw？
 
-除了默认的 SQLite memory-core（也可以用 PostgreSQL），OpenClaw 文档列出的还有 Honcho、LanceDB 和自带的 Memory Wiki。Mem0 和 Hindsight 也发布了记忆插件。OpenViking 的插件占用的是 OpenClaw 的 contextEngine 插槽，负责召回、会话摘要和压缩。
+除了默认的 SQLite memory-core（也可以用 PostgreSQL），OpenClaw 文档列出的还有 Honcho、LanceDB、Knowledge 和自带的 Memory Wiki。Knowledge 占用记忆插槽（plugins.slots.memory: "knowledge"），会替代默认的 memory-core，而不是和它并存。Mem0 和 Hindsight 也发布了记忆插件。OpenViking 的插件占用的是 OpenClaw 的 contextEngine 插槽，负责召回、会话摘要和压缩。
+
+### OpenClaw 的 Active Memory 是什么？
+
+Active Memory 是 OpenClaw 的深度召回通道。它的默认 escalate 模式只在消息问到过去的事、且基于规则的记忆通道没有找到强触发匹配时，才运行一个阻塞式的召回子 agent，所以普通回复保持快速。它读取你选定的记忆后端（内置记忆、LanceDB 或 Lossless Claw）。来源：OpenClaw 的 Active Memory 文档（docs.openclaw.ai/concepts/active-memory），2026 年 12 月 8 日读取。
 

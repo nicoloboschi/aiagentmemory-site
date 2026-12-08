@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/openclaw-docker/ · Updated 2026-11-2
 
 Run `./scripts/docker/setup.sh` from the root of the OpenClaw repository. The script builds the Gateway image as `openclaw:local`, asks for your model provider API keys, writes a Gateway token to `.env`, and starts the Gateway with Docker Compose. Then open `http://127.0.0.1:18789/` and paste the token into Settings. The steps come from the [OpenClaw Docker docs](https://docs.openclaw.ai/install/docker), read 2026-11-21.
 
-Docker is optional. The docs suggest it for a throwaway Gateway or a machine where you do not want local installs. If you develop on your own computer, the normal install is simpler.
+Docker is optional. The docs suggest it for a throwaway Gateway or a machine where you do not want local installs. If you develop on your own computer, the normal install is simpler. For the non-Docker install and where memory lives, see the [OpenClaw guide](/articles/openclaw-guide/).
 
 ## What do you need before you start?
 

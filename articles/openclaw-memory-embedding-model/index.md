@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 
 
 **OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
 
-[OpenClaw](https://github.com/openclaw/openclaw) is an open-source (MIT) personal AI assistant built by Peter Steinberger and contributors and now stewarded by the OpenClaw Foundation. It runs on your own machine and talks to you through WhatsApp, Telegram, Slack, Discord, iMessage and 20+ other channels. Facts on this page come from the official [memory docs](https://docs.openclaw.ai/concepts/memory) and [memory search docs](https://docs.openclaw.ai/concepts/memory-search), re-read on 6 December 2026. The memory docs changed since October: dreaming can now merge and replace entries, and untrusted memory files are kept out of context. New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/) for install, onboarding and the Gateway.
+[OpenClaw](https://github.com/openclaw/openclaw) is an open-source (MIT) personal AI assistant built by Peter Steinberger and contributors and now stewarded by the OpenClaw Foundation. It runs on your own machine and talks to you through WhatsApp, Telegram, Slack, Discord, iMessage and 20+ other channels. Facts on this page come from the official [memory docs](https://docs.openclaw.ai/concepts/memory) and [memory search docs](https://docs.openclaw.ai/concepts/memory-search), re-read on 8 December 2026. The memory docs changed since October: dreaming can now merge and replace entries, and untrusted memory files are kept out of context. New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/) for install, onboarding and the Gateway.
 
 ## What is OpenClaw memory?
 
@@ -104,9 +104,11 @@ The memory slot is pluggable, and since some plugins also take over context asse
 | Memory Wiki (bundled) | Beside memory | Wiki vault | Claims with evidence, contradiction and freshness tracking; doesn't replace the memory plugin |
 | OpenViking | Context engine | OpenViking server (`viking://` tree) | Session archiving and summaries, recall before every reply, owns compaction |
 | Mem0 | Memory (plugin) | Mem0 Platform or self-hosted | Extracted facts instead of file search |
+| Knowledge | Memory (plugin, takes the slot) | Its own store, with a read-only Control UI | Knowledge records and evidence files, automatic recall, a memory flush before compaction |
 | Hindsight | Memory (plugin) | Hindsight Cloud, your server, or a local embedded daemon | Extracted facts, consolidated observations, `reflect` |
+| Active memory | Beside memory | Whichever backend you picked above | A blocking recall sub-agent before a reply; default escalate mode runs only for questions about the past |
 
-Sources: the [OpenClaw memory docs](https://docs.openclaw.ai/concepts/memory) for the first five rows (re-read 6 December 2026; the rows still match), OpenViking's [OpenClaw integration guide](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md), and each vendor's plugin listing.
+Sources: the [OpenClaw memory docs](https://docs.openclaw.ai/concepts/memory) for the first five rows (re-read 8 December 2026; the rows still match), the [Knowledge memory provider page](https://docs.openclaw.ai/plugins/knowledge/memory-provider) and the [Active Memory page](https://docs.openclaw.ai/concepts/active-memory) for the last two (read 8 December 2026), OpenViking's [OpenClaw integration guide](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md), and each vendor's plugin listing.
 
 The **PostgreSQL option** is the newest built-in choice. SQLite stays the default, but memory-core can index and search a PostgreSQL agent database instead. Keyword-only search works with `memory.search.provider: "none"` and then doesn't need the `vector` extension.
 
@@ -246,11 +248,15 @@ The fallback key (memory.search.fallback, default "none") names a second provide
 
 Yes, for what is written to disk. MEMORY.md and USER.md load at the start of every new session, so facts there reach every chat. Daily notes are found with memory_search after a restart. Whether the agent can use notes from your other private chats is the rememberAcrossConversations setting, on for personal installs; groups and channels are never used as sources.
 
-### Can OpenClaw memory run 24/7 on a server?
+### Does memory.md persist when OpenClaw runs 24/7 on a server or in the cloud?
 
 Yes. The memory files live in the workspace on the machine that runs the Gateway, so they persist across restarts. The README says onboarding can install the Gateway as a daemon (openclaw onboard --install-daemon). The security docs say container images bind to the network by default, so pair the Gateway with auth before you expose it. Checked 5 December 2026.
 
 ### Which memory plugins work with OpenClaw?
 
-Besides the default SQLite memory-core (which can also use PostgreSQL), OpenClaw's docs list Honcho, LanceDB and the bundled Memory Wiki. Mem0 and Hindsight publish memory plugins, and OpenViking's plugin takes OpenClaw's contextEngine slot, handling recall, session summaries and compaction.
+Besides the default SQLite memory-core (which can also use PostgreSQL), OpenClaw's docs list Honcho, LanceDB, Knowledge and the bundled Memory Wiki. Knowledge takes the memory slot (plugins.slots.memory: "knowledge"), so it replaces the default memory-core rather than running beside it. Mem0 and Hindsight publish memory plugins, and OpenViking's plugin takes OpenClaw's contextEngine slot, handling recall, session summaries and compaction.
+
+### What is OpenClaw Active Memory?
+
+Active Memory is OpenClaw's deep-recall lane. Its default escalate mode runs a blocking recall sub-agent only when the message asks about the past and the rule-based memory lane finds no strong trigger match, so ordinary replies stay fast. It reads the memory backend you pick (built-in memory, LanceDB or Lossless Claw). Source: OpenClaw's Active Memory docs (docs.openclaw.ai/concepts/active-memory), read 8 December 2026.
 
