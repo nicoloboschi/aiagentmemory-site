@@ -2,7 +2,7 @@
 
 > Zep vs Mem0 compared (Oct 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
 
-Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Short answer (checked 7 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
@@ -91,16 +91,16 @@ This is where the two diverge most.
 
 **Mem0** you can run yourself completely: the library, or the Docker server with Postgres and pgvector, a dashboard and API keys. You supply the LLM and embedder.
 
-**Zep** you can't, unless you buy Enterprise. Zep stopped maintaining and releasing **Community Edition** in April 2025, [per its announcement](https://www.getzep.com/blog/announcing-a-new-direction-for-zeps-open-source-strategy/) (updated June 2026, read 7 December). The repository stays open under Apache 2.0, with no updates or active support. The getzep/zep README, re-read the same day, says the repo is "not Zep's product or service" and points to Graphiti as the open-source framework. The [Zep pricing page](https://www.getzep.com/pricing) lists Bring Your Own Cloud (deploy in your VPC) under Enterprise, with contact sales. The open-source path is **Graphiti**: the same temporal graph engine, but you run Neo4j, FalkorDB, Neptune or embedded Relate and build users, threads and context assembly yourself. Our [Zep Docker guide](/articles/zep-memory-docker/) covers what self-hosting looks like now.
+**Zep** you can't, unless you buy Enterprise. Zep stopped maintaining and releasing **Community Edition** in April 2025, [per its announcement](https://www.getzep.com/blog/announcing-a-new-direction-for-zeps-open-source-strategy/) (updated June 2026, read 7 December). The repository stays open under Apache 2.0, with no updates or active support. The getzep/zep README, re-read the same day, says the repo is "not Zep's product or service" and points to Graphiti as the open-source framework. The [Zep pricing page](https://www.getzep.com/pricing) lists Bring Your Own Cloud (deploy in your VPC) under Enterprise, with contact sales. The open-source path is **Graphiti**: the same temporal graph engine, but you run Neo4j, FalkorDB, Neptune or embedded Relate and build users, threads and context assembly yourself. The Graphiti README (read 8 December 2026) draws the same line: Zep runs its own graph database service, Konig, while with Graphiti you bring one of those four stores. Our [Zep Docker guide](/articles/zep-memory-docker/) covers what self-hosting looks like now.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 7 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page was re-read on 7 December 2026 and lists only Free and Custom.
+Zep's prices below were re-read on getzep.com/pricing on 8 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page was re-read on 8 December 2026 and lists only Free and Custom.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
 | Free | 10,000 credits/month | First 30 days: 10,000 adds and 1,000 retrievals a month; then free with your own LLM key | Open source free to self-host; Cloud starts with $5 of free credit for new accounts |
-| First paid plan | Flex: $125/month, 50,000 credits, then $25 per 10,000 | None. Mem0's pricing page lists only Free and Custom | Cloud: usage-based, no seat fee |
+| First paid plan | Flex: $125/month, 50,000 credits (30-day rollover), then $25 per 10,000 | None. Mem0's pricing page lists only Free and Custom | Cloud: usage-based, no seat fee |
 | Next tier | Flex Plus: $375/month, 200,000 credits, then $75 per 40,000 | Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
 | Billing unit | 1 credit per 350 bytes ingested; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
 | Enterprise | Custom; BYOC, BYOK, SLA | Custom; on-prem, SSO, SLA | Self-host anywhere (Docker, Helm) |
@@ -192,7 +192,7 @@ It depends on who ran the test. Mem0's 2025 paper scored Zep at 65.99% and Mem0'
 
 ### Is there a free, open-source version of Zep's graph?
 
-Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,367 stars on 7 December 2026 (GitHub API).
+Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,381 stars on 8 December 2026 (GitHub API, 04:03 UTC).
 
 ### Which is better, Zep or Mem0?
 

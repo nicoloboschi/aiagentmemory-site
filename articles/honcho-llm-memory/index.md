@@ -2,14 +2,14 @@
 
 > Honcho memory from Plastic Labs: a peer model under AGPL-3.0. Price ($2 per 1M tokens), self-hosting, the LLM it needs, and the 3.8.0 release (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.
 
 In short: Honcho memory is a peer model, not a fact list. It is AGPL-3.0, self-hostable on Postgres with pgvector, priced at $2 per million ingested tokens on the managed service, and built into Hermes Agent as a memory provider. The latest server is **3.8.0** (4 December 2026). It needs an LLM key to start; by default that is OpenAI's gpt-5.4-mini.
 
-This page covers Honcho's data model, how its reasoning pipeline works, the Python SDK, self-hosting, what changed in 3.4, 3.4.1 and 3.5.0, pricing and its benchmark claims. Sources are the [Honcho GitHub README](https://github.com/plastic-labs/honcho), the [Honcho docs](https://honcho.dev/docs/v3), [honcho.dev](https://honcho.dev/) and the [v3.4.0](https://github.com/plastic-labs/honcho/releases/tag/v3.4.0) [v3.4.1](https://github.com/plastic-labs/honcho/releases/tag/v3.4.1) and [v3.5.0](https://github.com/plastic-labs/honcho/releases/tag/v3.5.0) release notes, checked on 2 November 2026. The 3.8.0 facts, the LLM defaults (the `.env.template` at the v3.8.0 tag), the stars and the PyPI version were read on 5 December 2026.
+This page covers Honcho's data model, how its reasoning pipeline works, the Python SDK, self-hosting, what changed in 3.4, 3.4.1 and 3.5.0, pricing and its benchmark claims. Sources are the [Honcho GitHub README](https://github.com/plastic-labs/honcho), the [Honcho docs](https://honcho.dev/docs/v3), [honcho.dev](https://honcho.dev/) and the [v3.4.0](https://github.com/plastic-labs/honcho/releases/tag/v3.4.0) [v3.4.1](https://github.com/plastic-labs/honcho/releases/tag/v3.4.1) and [v3.5.0](https://github.com/plastic-labs/honcho/releases/tag/v3.5.0) release notes, checked on 2 November 2026. The 3.8.0 facts, the LLM defaults (the `.env.template` at the v3.8.0 tag), the stars and the PyPI version were read on 5 December 2026. The stars, the latest release, the home page prices and the evals figures were checked again on 8 December 2026.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 7 December 2026 per the GitHub API), with 8,418 GitHub stars on 7 December 2026 (GitHub API, about 21:40 UTC). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 8 December 2026 per the GitHub API), with 8,424 GitHub stars on 8 December 2026 (GitHub API, 04:03 UTC). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
@@ -207,7 +207,7 @@ The cost side is where Honcho is cheap. Hindsight Cloud's list price for retain 
 
 ## Honcho benchmark results
 
-Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (re-read 7 December 2026; the headline figures match), with configurations in the `plastic-labs/honcho-benchmarks` repo. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
+Plastic Labs publishes evals at [honcho.dev/evals](https://honcho.dev/evals/) (re-read 7 and 8 December 2026; the figures in the table match), with configurations in the `plastic-labs/honcho-benchmarks` repo. The evals page says it also measured Mem0 and Zep, but those comparisons sit behind a toggle that we could not read, so this table does not list them. Its own run uses gemini-2.5-flash-lite as deriver and claude-haiku-4.5 as dreamer and chat. Honcho reports BEAM on a 0 to 1 scale; we multiply by 100 so both columns read the same way.
 
 | Benchmark | Honcho (Honcho's run) | Claude Haiku 4.5 with full context | Hindsight (Hindsight's run) |
 |---|---|---|---|
@@ -260,9 +260,9 @@ Hindsight is the closest match if you like Honcho's background reasoning but wan
 
 ## FAQ
 
-### What is Honcho?
+### What is Honcho memory?
 
-Honcho is an open-source memory service for LLM agents from Plastic Labs. You store conversations as messages on sessions; Honcho reasons over them in the background and builds a representation of each participant (a peer), which you can query in natural language or pull as prompt-ready context.
+Honcho memory is an open-source memory service for LLM agents from Plastic Labs. You store conversations as messages on sessions; Honcho reasons over them in the background and builds a representation of each participant (a peer), which you can query in natural language or pull as prompt-ready context. Its home page (read 8 December 2026) says it remembers each user across sessions, tools and machines, so no session starts cold.
 
 ### Is Honcho an AI model?
 

@@ -2,7 +2,7 @@
 
 > Zep alternatives compared, including open-source options after Zep Community Edition: Graphiti, Mem0, Letta, Cognee, Hindsight and Supermemory (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-08 · aiagentmemory.org
 
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is a full open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
@@ -47,7 +47,7 @@ On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8
 
 It builds a **context graph**: entities as nodes, facts as edges, and **episodes** (the raw ingested data) as provenance. Each fact has a validity window. When something changes, the old fact is invalidated, not deleted, so you can query what's true now or what was true last March. Retrieval is hybrid: embeddings, BM25 and graph traversal. You can define custom entity and edge types with Pydantic models.
 
-The tradeoff is scope. Graphiti's own README compares it to Zep: with Graphiti you bring your own graph database (Neo4j, FalkorDB or Amazon Neptune), build your own user and conversation management, and tune retrieval performance yourself. It defaults to OpenAI for LLM extraction and embeddings, and works best with models that support structured output.
+The tradeoff is scope. Graphiti's own README compares it to Zep: with Graphiti you bring your own graph database (Neo4j, FalkorDB or Amazon Neptune), build your own user and conversation management, and tune retrieval performance yourself. Zep runs its own graph database service, Konig, so it needs none of that from you (Graphiti README, Zep vs Graphiti table, read 8 December 2026). It defaults to OpenAI for LLM extraction and embeddings, and works best with models that support structured output.
 
 - **Pick Graphiti** if you liked Zep's temporal model and can operate a graph database.
 - **Look elsewhere** if you wanted Zep's turnkey users, threads and dashboard without building them.
@@ -165,6 +165,10 @@ Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay on
 ### How much does Zep cost?
 
 As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Zep's pricing page, read 7 December 2026.
+
+### Is Graphiti the same as Zep?
+
+No. Graphiti is an Apache 2.0 open-source framework for temporal graphs; Zep is a managed context service. The Graphiti README's Zep vs Graphiti table (read 8 December 2026) says Zep runs its own graph database service, Konig, while with Graphiti you bring Neo4j, FalkorDB, Amazon Neptune or Relate. Both give facts validity windows.
 
 ### Which Zep alternative keeps the history of a changed fact?
 
