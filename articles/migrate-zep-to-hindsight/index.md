@@ -139,7 +139,7 @@ If you want a tool that does the Zep load for you, Cognee's docs describe one. I
 
 - **Open source.** Hindsight's server includes its graph, temporal recall, consolidation and mental models, under MIT.
 - **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
-- **LongMemEval S, not like-for-like.** Zep scores 71.2 with GPT-4o. That number was copied from Supermemory's report, and it was judged with a GPT-4o judge. Hindsight's paper reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by a different model. Read the gap with that in mind.
+- **LongMemEval S, not like-for-like.** Zep reports 71.2 with GPT-4o in its own paper (Table 2, arXiv 2501.13956). Hindsight's paper copies that number and reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Read the gap with that in mind.
 
 The limits: Hindsight returns more context per retrieval by default, so check your token budget and set `max_tokens` lower if your prompt is small. Every write calls an LLM, so the import and each new memory cost model calls. Zep's own fact validity dates do not move over.
 
@@ -174,7 +174,7 @@ Zep uses the ingestion time, the day you import, to date the facts it extracts f
 
 ### Is Hindsight better than Zep for the memories I move?
 
-On LongMemEval S, the numbers are not like-for-like. Zep's score of 71.2 with GPT-4o was copied from Supermemory's report, and Hindsight's paper reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by a different model. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
+On LongMemEval S, the numbers are not like-for-like. Zep reports 71.2 with GPT-4o in its own paper (Table 2), and Hindsight's paper copies that number. Hindsight's paper reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
 
 ### Can a big Zep import run in the background?
 
