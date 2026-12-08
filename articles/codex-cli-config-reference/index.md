@@ -1,11 +1,11 @@
 # Codex CLI Config Reference: config.toml Keys (2026)
 
-> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 7 December 2026.
+> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 8 December 2026.
 
 Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 7 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
+**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 8 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
 
 ## What is the Codex CLI config file?
 
@@ -54,7 +54,7 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 | `sandbox_mode` | `read-only`, `workspace-write`, `danger-full-access` | What commands may touch on disk and network. |
 | `sandbox_workspace_write.network_access` | true or false | Allows outbound network inside the workspace sandbox. |
 | `default_permissions` | `:read-only`, `:workspace`, `:danger-full-access`, or a custom name | Named permission profile. Do not combine it with `sandbox_mode`. |
-| `windows.sandbox` | `mxc`, `elevated`, `unelevated` | Windows only: the sandbox that runs commands. `mxc` is the native one; `elevated` and `unelevated` are legacy setups. When neither is set and both legacy modes are allowed, Codex prefers `elevated` (reference, read 7 Dec 2026). |
+| `windows.sandbox` | `mxc`, `elevated`, `unelevated` | Windows only: the sandbox that runs commands. `mxc` is the native one; `elevated` and `unelevated` are legacy setups. When both legacy modes are allowed and no mode is selected, Codex prefers `elevated` (reference, read 8 Dec 2026). |
 | `web_search` | `disabled`, `cached`, `indexed`, `live` | Default `cached`. Full-access sandboxes default to `live`. |
 | `model_reasoning_effort` | `low` to `ultra`, depending on model | Levels depend on the model and client. |
 | `project_doc_max_bytes` | number | Largest `AGENTS.md` read into project instructions. |
@@ -82,7 +82,7 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 
 ## Feature flags under `[features]`
 
-The `[features]` table turns on or off parts of Codex. OpenAI's reference lists 41 `features.*` keys, sub-keys such as `features.network_proxy.*` included. These are the ones people ask about, as the reference states them on 7 December 2026:
+The `[features]` table turns on or off parts of Codex. OpenAI's reference names more than 40 `features.*` keys, sub-keys such as `features.network_proxy.*` included. These are the ones people ask about, as the reference states them on 8 December 2026:
 
 | Flag | Type | What it does |
 |---|---|---|
@@ -94,7 +94,7 @@ The `[features]` table turns on or off parts of Codex. OpenAI's reference lists 
 | `features.unified_exec` | true or false | Resumable command execution. Stable on all platforms; user opt-outs are ignored. |
 | `features.fast_mode` | true or false | Fast mode controls that the active model advertises. Stable, on by default. |
 | `features.ultrafast_mode` | true or false | Ultrafast mode controls that the active model advertises. Stable, on by default. Separate from `features.fast_mode`. |
-| `features.prefer_mxc` | true or false | Windows: use MXC for local commands when the device and policy allow it, otherwise keep your legacy `windows.sandbox` setup. Off by default in the standalone CLI (reference, 7 Dec 2026). |
+| `features.prefer_mxc` | true or false | Windows: use MXC for local commands when the device and policy allow it, otherwise keep your legacy `windows.sandbox` setup. Off by default in the standalone CLI (reference, 8 Dec 2026). |
 | `features.view_image` | true or false | Built-in `view_image` tool for opening local images. Defaults to true. |
 | `features.prevent_idle_sleep` | true or false | Keeps the machine awake while a turn runs. Experimental, off by default. |
 | `features.web_search` | true or false | Deprecated legacy toggle. Use the top-level `web_search` key. |
@@ -106,7 +106,7 @@ Memories have their own flag, `features.memories`, covered below.
 
 Codex memories are on a separate switch. `features.memories` must be true first. The `memories` table then sets how they work. The reference lists these defaults:
 
-| Key | Default in the reference (read 6 Dec 2026) | What it does |
+| Key | Default in the reference (read 8 Dec 2026) | What it does |
 |---|---|---|
 | `memories.version` | `v2` for a new home; `v1` if `$CODEX_HOME/memories/` exists | Which local memory store runs |
 | `memories.generate_memories` | true | When false, new threads are not stored as memory inputs |
@@ -121,16 +121,16 @@ Codex memories are on a separate switch. `features.memories` must be true first.
 | `memories.consolidation_service_tier` | default (Standard) | Service tier for the global pass |
 | `memories.dual_write` | not stated | With v1 selected, writes both stores; with v2 selected, only v2 is written |
 
-Checked against OpenAI's config reference on 4, 5, 6, 7 and 8 December 2026: the defaults above still match (8 December: `web_search`, `analytics.enabled`, `oss_provider`, `history.persistence` and the memory keys re-read), and the two compaction keys added to the table are from the 8 December read, and the reference's own text (7 December) confirms that `memories.dual_write` only writes `v1` and `v2` as described.
+Checked against OpenAI's config reference on 4, 5, 6, 7 and 8 December 2026: the defaults above still match. The 8 December read re-checked `web_search`, `analytics.enabled`, `oss_provider`, `history.persistence` and the memory keys, and added the two compaction keys. The reference text confirms that with v1 selected, `memories.dual_write` writes both stores, and with v2 selected only v2 is written.
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
 
 ## Custom model providers
 
-Use `[model_providers.<id>]` to point Codex at another API. The main fields are `base_url`, `env_key` (the variable that holds the key), `wire_api` (only `responses` is supported), and retry settings. `request_max_retries` defaults to 4 and `stream_idle_timeout_ms` to 300000. A custom entry replaces the whole provider with that id; fields are not merged.
+Use `[model_providers.<id>]` to point Codex at another API. The main fields are `base_url`, `env_key` (the variable that holds the key), `wire_api` (only `responses` is supported), and retry settings. `request_max_retries` defaults to 4 and `stream_idle_timeout_ms` to 300000.
 
 ## Limits of this reference
 
-- The reference is long (its Markdown copy is about 155,000 characters, read 7 December 2026). This page covers only the keys above. Search the full page for anything else.
+- The reference is long (read as one page on 8 December 2026). This page covers only the keys above. Search the full page for anything else.
 - Some keys are for managed or enterprise setups (`requirements.toml`, Work Cloud). They are not part of a personal config.
 - Earlier third-party guides list keys that OpenAI's reference no longer names. Trust the reference.
 
@@ -153,9 +153,9 @@ For a Codex-only setup with a small rule set, the built-in memories are enough. 
 
 ## Sources
 
-- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-07 (Markdown copy).
-- OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list and Windows sandbox section (`[windows]`, `prefer_mxc`) re-read 2026-12-07.
-- OpenAI, [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), read 2026-12-06 (32 KiB default).
+- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-08.
+- OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list and Windows sandbox section (`[windows]`, `prefer_mxc`) re-read 2026-12-08.
+- OpenAI, [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), read 2026-12-08 (32 KiB default).
 - Hindsight: [Coding Agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) read 2026-11-12, and the Coding Agents 0.9.0 release (30 November 2026) from Hindsight's blog. BEAM and token figures from Mem0's [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight), re-read 2026-12-04.
 
 
@@ -179,23 +179,23 @@ approval_policy accepts on-request or never, plus a granular table. sandbox_mode
 
 ### What is the default web search setting in Codex?
 
-web_search defaults to cached: an OpenAI-maintained index with no live web access. live allows unrestricted retrieval, indexed allows outside access only when the search index gates it, and disabled removes the tool. A full-access sandbox such as --yolo defaults to live (OpenAI's configuration reference, read 6 December 2026).
+web_search defaults to cached: an OpenAI-maintained index with no live web access. live allows unrestricted retrieval, indexed allows outside access only when the search index gates it, and disabled removes the tool. A full-access sandbox such as --yolo defaults to live (OpenAI's configuration reference, read 8 December 2026).
 
 ### How long can an AGENTS.md file be in Codex?
 
-All the AGENTS.md files Codex reads together are capped at project_doc_max_bytes, which is 32 KiB by default. Codex stops adding files once the total reaches the cap. Raise the limit in config.toml or split the guidance into nested folders (OpenAI's AGENTS.md guide, read 6 December 2026).
+All the AGENTS.md files Codex reads together are capped at project_doc_max_bytes, which is 32 KiB by default. Codex stops adding files once the total reaches the cap. Raise the limit in config.toml or split the guidance into nested folders (OpenAI's AGENTS.md guide, read 8 December 2026).
 
 ### Which config.toml keys make Codex CLI use Ollama?
 
-Set oss_provider = "ollama" to make codex --oss use a local Ollama server. The reference reserves the built-in provider ids openai, ollama and lmstudio, so you cannot redefine them under [model_providers]. Full setup steps are in Codex with Ollama (OpenAI's configuration reference, read 7 December 2026).
+Set oss_provider = "ollama" to make codex --oss use a local Ollama server. The reference reserves the built-in provider ids openai, ollama and lmstudio, so you cannot redefine them under [model_providers]. Full setup steps are in Codex with Ollama (OpenAI's configuration reference, read 8 December 2026).
 
 ### What are the default Codex memory limits in config.toml?
 
-In OpenAI's config reference (read 7 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.167.0 sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
+In OpenAI's config reference (read 8 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.167.0 sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
 
 ### How do I pick the Windows sandbox in Codex CLI?
 
-Set windows.sandbox under [windows] in config.toml to mxc, elevated or unelevated. OpenAI's config basics page (read 7 December 2026) suggests `[windows] sandbox = "elevated"` as the legacy fallback, with `[features] prefer_mxc = true` so Codex picks MXC when it is available. Use unelevated only when elevated setup is unavailable and your organization's policy allows it.
+Set windows.sandbox under [windows] in config.toml to mxc, elevated or unelevated. OpenAI's config basics page (read 8 December 2026) suggests `[windows] sandbox = "elevated"` as the legacy fallback, with `[features] prefer_mxc = true` so Codex picks MXC when it is available. Use unelevated only when elevated setup is unavailable and your organization's policy allows it.
 
 ### Does Hindsight work with Codex CLI memory?
 

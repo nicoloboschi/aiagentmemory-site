@@ -5,19 +5,19 @@
 Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 7 December 2026 against Anthropic's memory docs.
+**Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 8 December 2026 against Anthropic's memory docs.
 
-| Number (checked 7 Dec 2026) | Value | Source |
+| Number (checked 8 Dec 2026) | Value | Source |
 |---|---|---|
 | Advised length of one CLAUDE.md | Under 200 lines | Claude Code memory docs |
 | Largest CLAUDE.md file read | Files over 4 MiB are skipped | Claude Code memory docs |
 | CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window | Claude Code memory docs, "Claude isn't following my CLAUDE.md" |
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
-| Latest Claude Code release read | 2.1.339 (7 Dec 2026, 21:23 UTC) | Claude Code GitHub releases |
-| claude-mem GitHub stars | 122,143 (7 Dec 2026, 22:11 UTC); 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| Latest Claude Code release read | 2.1.339 (7 Dec 2026, 21:23 UTC); still the newest on 8 Dec | Claude Code GitHub releases |
+| claude-mem GitHub stars | 122,217 (8 Dec 2026, GitHub API); 122,143 on 7 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
-Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 7 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
+Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 8 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
 ## What is Claude Code memory?
 
@@ -126,7 +126,7 @@ Each project gets `~/.claude/projects/<project>/memory/`. The `<project>` name c
 
 At session start Claude Code loads the first **200 lines or 25 KB** of `MEMORY.md`, whichever comes first. Topic files are not loaded at start; Claude opens them when it needs them. If `MEMORY.md` grows past the limit, Claude Code tells Claude to shorten it, because anything past the limit is dropped on the next load. Anthropic's November 2026 research post on agent memory cites this limit as the reason the top layer of a memory hierarchy must stay small; its offline "dreaming" pass for Managed Agents does that pruning, see [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
-Auto memory is **machine-local**. It is not shared across machines or cloud sessions. Subagents don't load it either, except a fork, which inherits the whole conversation (Anthropic's [memory docs](https://code.claude.com/docs/en/memory), read 7 December 2026). Memory files are kept when Claude Code cleans up old session transcripts. To move the folder, set `autoMemoryDirectory` in `settings.json` (an absolute path or one starting with `~/`).
+Auto memory is **machine-local**. It is not shared across machines or cloud sessions. Subagents don't load it either, except a fork, which inherits the whole conversation (Anthropic's [memory docs](https://code.claude.com/docs/en/memory), read 8 December 2026). Memory files are kept when Claude Code cleans up old session transcripts. To move the folder, set `autoMemoryDirectory` in `settings.json` (an absolute path or one starting with `~/`). That setting needs Claude Code v2.1.234 or later, and Claude Code reads it from any settings scope.
 
 ### How to turn auto memory on or off
 
@@ -155,7 +155,7 @@ Recent memory fixes, from the release notes (checked 7 Dec 2026): in Claude Code
 
 ## Memory from other folders, and checking what loaded
 
-Claude Code's docs (read 7 December 2026) add three things to the load rules:
+Claude Code's docs (read 8 December 2026) add three things to the load rules:
 
 - **Folders added with `--add-dir` do not bring their CLAUDE.md along by default.** To load them too, set `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`, for example `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 claude --add-dir ../shared-config`.
 - **An `@path` import of a file outside your working folder** needs your approval the first time. Claude Code asks; the file loads only after you say yes.
@@ -178,7 +178,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,143 GitHub stars on 7 December 2026 (22:11 UTC; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,217 GitHub stars on 8 December 2026 (GitHub API; 122,143 on 7 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
 
 How it works, per the README:
 
@@ -233,13 +233,13 @@ OpenAI's Codex uses the same two-layer idea with different files:
 |---|---|---|
 | Instruction file | `CLAUDE.md` (reads `AGENTS.md` if no CLAUDE.md) | `AGENTS.md`, `AGENTS.override.md`, fallback names |
 | Global file | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` (or `AGENTS.override.md`) |
-| Size limit | Under 200 lines advised; files over 4 MiB skipped | Stops at 32 KiB combined (`project_doc_max_bytes`) |
+| Size limit | Under 200 lines advised; files over 4 MiB skipped | Capped by `project_doc_max_bytes`: 32 KiB in an earlier read; today's config reference gives no default |
 | Automatic memory | Auto memory, **on** by default | Memories, **off** by default |
 | Stored in | `~/.claude/projects/<project>/memory/` | `~/.codex/memories_v2/` (older setups: `memories/`) |
 | When it writes | During the session | In the background, after a chat has been idle |
 | Per-chat control | `/memory` toggle | `/memories` |
 
-Per OpenAI's [Codex memories docs](https://learn.chatgpt.com/docs/customization/memories), you turn memories on with `memories = true` under `[features]` in `config.toml`, or in **Settings > Personalization**. Codex skips short sessions, redacts secrets, and calls its memory files "generated state" that you shouldn't edit by hand. Claude Code's auto memory files, by contrast, are plain Markdown you are invited to edit. Both vendors give the same advice: put rules that must always apply in the instruction file, not in automatic memory. Codex's instruction chain is described in its [AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md). The full breakdown is on [Codex memory](/articles/codex-memory/).
+Per OpenAI's [Codex memories docs](https://learn.chatgpt.com/docs/customization/memories), you turn memories on with `memories = true` under `[features]` in `config.toml`, or in **Settings > Personalization**. Codex skips short sessions, redacts secrets, and calls its memory files "generated state" that you shouldn't edit by hand. Claude Code's auto memory files, by contrast, are plain Markdown you are invited to edit. Codex's memory docs call its memory files generated state, so don't edit them by hand. Keep rules that must always apply in the instruction file, not in automatic memory. Codex's instruction chain is described in its [AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md). The full breakdown is on [Codex memory](/articles/codex-memory/).
 
 If your team uses both tools, keep one `AGENTS.md` and let Claude Code read it, or import it with `@AGENTS.md`. The two tools' auto memories, by contrast, can't read each other: there is [no standard format for agent memory](/articles/open-agent-memory-format/) yet, so notes both must see belong in a shared file or a shared memory server. Memory files are also an attack surface: a bad instruction committed to a shared CLAUDE.md loads into every session. See [AI memory injection](/articles/ai-memory-injection/).
 
@@ -262,7 +262,7 @@ They do different jobs. Built-in auto memory saves a few short notes about your 
 
 ### Does Claude Code remember things between sessions?
 
-Not by itself. Each session starts with an empty context window. Claude Code loads your CLAUDE.md files in full every session, and loads the first 200 lines or 25 KB of the auto memory index (MEMORY.md) when auto memory is on. Anything you said only in chat is gone when the session ends. Checked 7 December 2026 on Anthropic's memory docs.
+Not by itself. Each session starts with an empty context window. Claude Code loads your CLAUDE.md files in full every session, and loads the first 200 lines or 25 KB of the auto memory index (MEMORY.md) when auto memory is on. Anything you said only in chat is gone when the session ends. Checked 8 December 2026 on Anthropic's memory docs.
 
 ### Do Claude Code subagents see my auto memory?
 
