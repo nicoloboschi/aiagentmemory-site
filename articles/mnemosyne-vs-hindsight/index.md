@@ -18,7 +18,7 @@ The project lives at [mnemosyne-oss/mnemosyne](https://github.com/mnemosyne-oss/
 Its memory design, which the README calls **BEAM** (Bilevel Episodic-Associative Memory, not to be confused with the BEAM benchmark), has three tiers:
 
 - **Working memory:** hot context injected before each LLM call, evicted by TTL.
-- **Episodic memory:** long-term storage searched with sqlite-vec plus FTS5.
+- **Episodic memory:** long-term storage searched with sqlite-vec plus FTS5. For what the episodic type means in general, see [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/).
 - **TripleStore:** a temporal knowledge graph with `valid_from` dates and version chains, so you can ask what was true on a given day.
 
 A `mnemosyne sleep` command runs consolidation. Mnemosyne Sync copies memories between your own machines (say, laptop and VPS) and can encrypt content on the client, so the sync server sees only event IDs, timestamps, operation types and device IDs.

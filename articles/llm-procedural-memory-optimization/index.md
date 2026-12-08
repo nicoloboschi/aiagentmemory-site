@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-As of 7 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
+As of 8 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
 
 It's the memory type agents use on every single step, and the one developers change most carefully. This page covers what counts as procedural memory, how research agents learn new procedures, and how to optimize prompts from feedback. For the full set of memory types, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -90,8 +90,8 @@ Each row comes from the vendor's own docs, opened 5 to 7 December 2026 (Hindsigh
 
 | System | Where the procedure lives | Who writes it | When it reaches the model |
 |---|---|---|---|
-| [Claude Code skills](https://code.claude.com/docs/en/skills) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always; the full file when Claude invokes the skill (chosen by its description), or when the user types `/<name>` |
-| [Codex skills](https://learn.chatgpt.com/docs/build-skills) (read 7 December 2026) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown); the full file when Codex uses the skill |
+| [Claude Code skills](https://code.claude.com/docs/en/skills) (re-read 8 December 2026) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always, with the description and `when_to_use` cut at 1,536 characters; the full file when Claude invokes the skill (chosen by its description), or when the user types `/<name>` |
+| [Codex skills](https://learn.chatgpt.com/docs/build-skills) (re-read 8 December 2026) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown); the full file when Codex uses the skill |
 | [Hindsight mental models](https://github.com/hindsightai/hindsight) | Stored in the memory bank | Hindsight, in the background, from retained memories | Read as a database lookup, with no retrieval or LLM call at read time |
 | [Azure AI Foundry memory stores](/articles/azure-ai-foundry-long-term-memory/) (preview; the API needs the `MemoryStores=V1Preview` flag) | A memory item with kind `procedural`: "a procedure extracted from conversations", per the API reference | The create-item call takes `content` and `kind`; the reference does not say when a procedure is extracted | Not stated in the create-item reference (Azure API reference read 6 December 2026) |
 | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 6 December 2026) | The agent's system prompt, kept in the store | The agent, or the developer; the docs say it is "more common for agents to modify their own prompts" | Read as the current prompt on each run |
@@ -189,7 +189,7 @@ Mostly by editing text, not weights. Agents rewrite their own instructions from 
 
 ### Can an agent learn new procedures from feedback without retraining?
 
-Yes, in the tests published so far, by writing text rules rather than changing weights. ARISE (Zhang et al., arXiv 2611.23588, 17 November 2026) keeps corrections from failed enterprise tasks, consolidates them into rules, and accepts a rule only if held-out accuracy rises. Its authors report 10.9 points over baseline on SOP-Bench with Claude Opus 4.6 as teacher; these are their own numbers, abstract read 6 December 2026.
+Yes, in the tests published so far, by writing text rules rather than changing weights. ARISE (Zhang et al., arXiv 2611.23588, 17 November 2026) keeps corrections from failed enterprise tasks, consolidates them into rules, and accepts a rule only if held-out accuracy rises. Its authors report 10.9 points over baseline on SOP-Bench with Claude Opus 4.6 as teacher; these are their own numbers, abstract read 6 December 2026. MOV-Evol (arXiv 2612.01258, 1 December 2026, one author) stores procedures the agent writes from its own runs: 130 of 134 unseen ALFWorld games solved with GLM-5.3, against 123 with Qwen3.8, and 101 for Qwen3.8 with no memory. The authors say only the no-memory comparison passes their significance test after correction, so treat it as one early result.
 
 ### Who defined procedural memory for AI agents?
 
@@ -197,7 +197,7 @@ The CoALA paper, 'Cognitive Architectures for Language Agents' by Theodore Sumer
 
 ### Do Claude Code and Codex load all their skills at startup?
 
-No. Both use progressive disclosure. Claude Code loads each skill's name and description, and the full SKILL.md only when Claude invokes the skill (it picks skills by their description) or the user types its name (Claude Code skills docs, read 7 December 2026). Codex lists each skill's name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown), and reads the full SKILL.md when it uses the skill (OpenAI Codex skills docs, read 7 December 2026).
+No. Both use progressive disclosure. Claude Code loads each skill's name and description, and the full SKILL.md only when Claude invokes the skill (it picks skills by their description) or the user types its name. The description and any when_to_use text are cut at 1,536 characters in that list, so put the key use case first (Claude Code skills docs, read 8 December 2026). Codex lists each skill's name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown), and reads the full SKILL.md when it uses the skill (OpenAI Codex skills docs, re-read 8 December 2026).
 
 ### Where do Claude Code and Codex keep skill files?
 

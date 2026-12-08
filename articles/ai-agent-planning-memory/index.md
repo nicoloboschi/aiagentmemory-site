@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/ai-agent-planning-memory/ · Updated 
 
 **AI agent planning memory** is the memory an agent uses to make, follow and reuse plans. It has three parts: the **active plan** kept in working memory (usually a to-do list), **past plans and outcomes** stored as episodes, and **reusable plan templates** extracted from earlier runs. The first keeps long tasks on track; the others make the next plan cheaper.
 
-"Planning memory" isn't a separate store in the standard taxonomy. It's a job that working, episodic and procedural memory do together. This page shows how each one supports planning, with research results and a working example. For the memory types themselves, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
+"Planning memory" isn't a separate store in the standard taxonomy. It's a job that working, episodic and procedural memory do together. For the four types, see [types of memory in AI agents](/articles/ai-agents-memory-types/). This page shows how each one supports planning, with research results and a working example. For the memory types themselves, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
 ## What is planning memory in AI agents?
 

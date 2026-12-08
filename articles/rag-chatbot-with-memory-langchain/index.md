@@ -166,7 +166,7 @@ You build a personal **email assistant** with a router that triages incoming mai
 
 - **Semantic memory**: facts about the user, saved in the LangGraph store.
 - **Episodic memory**: past examples of how emails were handled, used as few-shot examples.
-- **Procedural memory**: the system prompt itself, rewritten from user feedback.
+- **Procedural memory**: the system prompt itself, rewritten from user feedback. More on this in [procedural memory in AI agents](/articles/ai-agent-procedural-memory/).
 
 It also covers the hot path versus background tradeoff. The code uses the [LangMem](https://github.com/langchain-ai/langmem) library on top of the store. LangMem's last PyPI release (0.0.30) dates from October 2025, so expect to adjust imports, for example from the deprecated `create_react_agent` to `create_agent`. The concepts carry over unchanged; our page on [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/) goes deeper on one of them.
 

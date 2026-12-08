@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-As of 7 December 2026, the **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023. LangGraph and LangMem use these names directly. Most other tools map onto them loosely, and several (Mem0, Google ADK, CrewAI, the OpenAI Agents SDK) use none of the labels. LangGraph's memory overview, re-read on 7 December 2026, still splits long-term memory into semantic, episodic and procedural.
+As of 8 December 2026, the **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023. LangGraph and LangMem use these names directly. Most other tools map onto them loosely, and several (Mem0, Google ADK, CrewAI, the OpenAI Agents SDK) use none of the labels. LangGraph's memory overview, re-read on 7 December 2026, still splits long-term memory into semantic, episodic and procedural.
 
 That four-way split is not the only useful one. You can also sort memory by where it lives (model weights, the prompt, or an external store) and by scope (one thread or many). This page covers all three views and shows how real frameworks name their memory types. For the bigger picture of how memory systems store and retrieve data, see the pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -148,7 +148,7 @@ Hindsight's **observations** solve a related problem differently. Instead of rep
 
 Hindsight also has **knowledge banks** (v1.3.0, 24 November 2026). They hold documents such as PDFs as written and search them by meaning and keyword, with no LLM reading them at ingest. They are not a memory type: a knowledge bank does not learn about people, so the agent's own memories stay in a memory bank. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
-**Where Hindsight fits.** Its sourced lead is on long histories: BEAM 10M, 64.1 against Mem0's 48.6, on Mem0's own comparison page (vendor-run numbers, not independent). Cognee's README reports 0.67 on BEAM 10M, on a 0-1 scale from its own exploratory run, so the two figures are not directly comparable. It also keeps the kinds apart: world facts (semantic), experiences (episodic), and observations and mental models (consolidated semantic knowledge). The limit: retain and consolidation both call an LLM, so storing a memory costs more than appending it to a list.
+**Where Hindsight fits.** Its sourced lead is on long histories: BEAM 10M, 64.1 against Mem0's 48.6, on Mem0's own comparison page (vendor-run numbers, not independent). Cognee's README reports 0.67 on BEAM 10M, on a 0-1 scale from its own exploratory run, so the two figures are not directly comparable. It also keeps the kinds apart: world facts (semantic), experiences (episodic), and observations and mental models (consolidated semantic knowledge). The limit: by default retain and consolidation both call an LLM, so storing a memory costs more than appending it to a list. Its `chunks` retain mode makes no LLM call. Hindsight's own 7 December 2026 raw-log test (vendor-run, not independent) is the fair check here: a raw log with search tied it on DolphinBench (70.3% against 71.3%), while on the CL Bench test Hindsight scored higher and cost more per question ($0.024 against $0.004). Its post says a searchable log is enough for answering questions, and that agents which must learn, answer fast or run at volume need more.
 
 ## How to choose which memory types your agent needs
 
@@ -220,6 +220,10 @@ Short-term memory is what the agent keeps inside one thread or conversation. Lan
 ### Does TencentDB Agent Memory use working, episodic, semantic and procedural memory?
 
 Not by name. Its README (read 7 December 2026) describes four layers: L0 conversation, L1 atom, L2 scenario and L3 core and persona. None of the four CoALA type names appears in it. Any mapping to CoALA is our reading: L1 atoms are closest to semantic facts and L0 to raw episodes.
+
+### Which memory types does Hindsight use?
+
+Hindsight's memory types are world facts (general knowledge, the semantic kind), experiences (the agent's own episodes, the episodic kind), observations (beliefs built from facts in the background, with the evidence kept) and mental models (standing answers kept up to date). Its list has no procedural type; the closest are mental models and pages, which the bank writes itself from its memories. Source: the Hindsight README on GitHub, read 8 December 2026 (its memory types section); the mapping to CoALA is ours.
 
 ### What is an example of each type of AI agent memory?
 
