@@ -131,8 +131,10 @@ Turning dreaming off stops future runs but does not undo its edits, close its pu
 | **GitHub Copilot** | Copilot Memory: repository facts + user preferences, citation-checked and voted | On for Pro, Pro+ and Max; admin policy for orgs; VS Code off until enabled | Server-side, shared per repository | 90 days without an upvote (7 to 180 for repository facts) |
 | **Claude Code** | Auto memory in `~/.claude/projects/<project>/memory/` | On for local sessions | Machine-local | None; you prune it |
 | **Codex** | Memories in `~/.codex/memories_v2/` (older setups: `memories/`) | Opt-in: `[features] memories = true` | Machine-local | Not stated on OpenAI's memories page (6 Dec 2026) |
+| **Kiro** | Memory: notes carried from one chat session to the next | "Don't use" (the docs' default level; read 8 Dec 2026) | Machine-local (`~/.kiro/memories/`), or synced to your identity | Not stated |
+| **Devin** | Memory: Markdown notes Devin saves as it works | Saves as it works (default not stated) | Personal, per organization | Not stated |
 
-Copilot is the only one of the three whose automatic memory is **shared across a team by default**, **validated against the code** and, with dreaming on, curated by a scheduled job. Its limits are different ones: the editor needs an opt-in setting, user preferences follow your billing entity rather than you, and the notes are short facts, not a searchable history of how a feature was built. Details per tool are in [Claude Code memory](/articles/claude-code-memory/) and [Codex memory](/articles/codex-memory/).
+Copilot is the only one of these five whose automatic memory is **shared across a team by default**, **validated against the code** and, with dreaming on, curated by a scheduled job. Its limits are different ones: the editor needs an opt-in setting, user preferences follow your billing entity rather than you, and the notes are short facts, not a searchable history of how a feature was built. Details per tool are in [Claude Code memory](/articles/claude-code-memory/), [Codex memory](/articles/codex-memory/), [Kiro memory](/articles/kiro-memory/) and [Devin memory](/articles/devin-memory/).
 
 ## When to add an external memory server
 

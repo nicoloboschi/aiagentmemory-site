@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 6 December 2026.)
+**Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 8 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7 and 8 December 2026 and matches what is written here (the text fetched on 8 December carries no date; an earlier read saw "last updated November 23, 2026"). On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). Star counts are from the GitHub API on 7 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7 and 8 December 2026 and matches what is written here (the text fetched on 8 December carries no date; an earlier read saw "last updated November 23, 2026"). On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). Star counts are from the GitHub API on 8 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -50,6 +50,22 @@ Two lifecycle rules follow from this. On iPhone, duplicating a Bot copies its pr
 
 To see, correct or remove a memory, the Bots page says to ask the Bot in chat, because a personal Bot has no memory screen. Examples from the page: "What do you remember about me?", "That's out of date. I moved to Denver." and "Forget that I'm on the launch team." To remove a shared fact completely, ask the Bot that saved it. A [Cursor forum request](https://forum.cursor.com/t/grok-bot-desktop-ios-memory-management/168066) from launch day complained that no settings screen lists memories. That complaint predates the chat-based steps above.
 
+## How the other agent tools keep memory
+
+People compare Grok Bot with the coding and chat tools they already use. Here is how each one handles memory, from its own docs read on 8 December 2026:
+
+| Tool | Writes memory itself | Default | How you see or delete it |
+|---|---|---|---|
+| **Grok Bot** | Yes: "stable preferences, important facts, and summaries from its work", plus a dated log | Not stated | Ask the Bot in chat; deleting a Bot erases its memory |
+| **Claude Code** | Yes, auto memory. Only the first 200 lines or 25 KB of its index load | On in local sessions | The `/memory` toggle |
+| **Codex** | Yes, from past chats, after they have been idle | Off: "Local Codex memories are off by default." | `/memories` for the current chat; `memories = true` in config turns it on |
+| **GitHub Copilot** | Yes: repository facts and user preferences | On for Pro, Pro+ and Max; Business and Enterprise need an admin to turn it on | Settings > Copilot > Memory on GitHub; `/memory` in the Copilot CLI |
+| **Kiro** | Yes: notes carried from one chat session to the next | "Don't use" | The Memories view in the IDE; right-click a memory and choose Delete |
+
+Sources: [xAI Bots page](https://docs.grok.com/grok-bot/bots); [Claude Code memory](https://code.claude.com/docs/en/memory), read only in part this run, so only the lines above were checked; [Codex memories](https://learn.chatgpt.com/docs/customization/memories?surface=app), the page that developers.openai.com/codex/memories redirects to; [GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory); [Kiro memory](https://kiro.dev/docs/memory/).
+
+xAI's Bots docs do not say how or where Grok Bot memory is stored or searched. For the same comparison across coding agents, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
+
 ## Memory plugins for Grok Bot
 
 Three memory tools document a Grok Bot integration. All three work around the same limit: Grok Bot runs no plugin lifecycle hooks. Hindsight's docs say "a plugin's hooks never run", and claude-mem's docs say Grok Bot "has no session-start, file-read, or tool-use hooks". So a plugin can't force a recall before every task. It either gives the Bot skills it has to choose to use, or watches its transcripts from outside.
@@ -62,7 +78,7 @@ Three memory tools document a Grok Bot integration. All three work around the sa
 | Shared memory across Bots | Yes, shared bank and Bot-to-Bot handoffs | Same account, scoping not documented | One local store, tagged by Bot |
 | Reads other tools' memory | Yes: Claude Code, ChatGPT, Hermes, OpenClaw banks (read only) | Not documented | Same worker as its other installs, if you run them |
 | Where data lives | Hindsight Cloud, or self-hosted (needs public HTTPS MCP with OAuth 2.1) | Supermemory cloud | Storage on your machine (`127.0.0.1`), or a remote worker. The default observer sends observation extraction to cmem.ai; `--provider host` keeps it on your Grok login |
-| Open source | Yes, MIT (65,370 GitHub stars, 7 Dec 2026) | Server source not public | Yes (122,143 GitHub stars, 7 Dec 2026) |
+| Open source | Yes, MIT (66,828 GitHub stars, 8 Dec 2026) | Server source not public | Yes (122,244 GitHub stars, 8 Dec 2026) |
 
 Sources: [Hindsight Grok Bot docs](https://hindsight.ai/oss/sdks/integrations/grok-bot) and [launch post](https://hindsight.vectorize.io/blog/2026/10/09/grok-bot-agent-memory) (October 9, 2026); [Supermemory Grok Bot docs](https://supermemory.ai/docs/integrations/grok-bot); [claude-mem Grok Bot docs](https://docs.claude-mem.ai/grok-bot). Star counts from the GitHub API. We found no Grok Bot plugin from Mem0.
 
@@ -85,7 +101,7 @@ The limits, from Hindsight's own docs:
 - **The Bot's name is its bank ID.** Setup won't start while a Bot is still named "Grok Bot". The docs say the name becomes the bank ID, but not what happens to the old bank if the Bot is renamed later, so name it before setup (Hindsight's Grok Bot docs, read 7 December 2026).
 - **Bots can't delete memory.** You remove things in the Hindsight dashboard.
 - **No marketplace listing yet.** Hindsight's Grok Bot page, read 6 December 2026, says it is "not in the Grok Bot or Cursor marketplace yet", so setup is the pasted prompt, `connect-prompt.md`.
-- **Cost.** Each retain sends the text to an LLM to extract facts (Hindsight's retain docs, read 8 December 2026), and Hindsight returns more context per recall than Mem0 by default (about 4x, by Mem0's measurement). Set a lower token budget if that matters.
+- **Cost.** Each retain sends the text to an LLM to extract facts (Hindsight's retain docs, read 8 December 2026), and Hindsight returns more context per recall than Mem0 by default (by Mem0's own figures, 3.6x to 6.5x: 23.9K to 43.6K tokens against 6.7K). Set a lower token budget if that matters.
 
 For a wider view of Hindsight's design, see [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
@@ -167,6 +183,10 @@ Tell the Bot a lasting rule in chat and ask it to remember, for example 'From no
 ### Does claude-mem send Grok Bot memories to a server?
 
 By default, partly. The default install (`npx claude-mem install --ide grok-bot`, claude-mem 13.24 or later) pre-selects CMEM Pro, so the step that turns transcripts into observations runs on cmem.ai's inference endpoint. Storage stays on your machine (127.0.0.1) unless you choose a remote worker. Add `--provider host` to keep the observation step on your own Grok login, with no API key (claude-mem's Grok Bot docs, read 7 December 2026).
+
+### Does Grok Bot memory work in Chinese?
+
+The Bots and overview pages we read on 8 December 2026 are in English and say nothing about memory in Chinese or any other language. They also do not say which language a Bot writes its saved notes in. To see what a Bot kept, ask it in chat, as the docs show: 'What do you remember about me?'
 
 ### Does Grok have memories?
 
