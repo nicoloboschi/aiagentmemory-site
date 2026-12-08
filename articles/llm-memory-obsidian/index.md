@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-08 · aiagentmemory.org
 
 
-**As of 7 December 2026, yes: Obsidian can be an AI agent's memory.** Using Obsidian as LLM memory means letting an AI agent write and maintain a folder of linked Markdown notes that you browse in Obsidian. The best-known version is **Andrej Karpathy's LLM Wiki**, published as a gist in April 2026. You drop sources into a folder, the agent compiles them into wiki pages, and both of you read the wiki instead of re-searching raw documents.
+**As of 8 December 2026, yes: Obsidian can be an AI agent's memory.** Using Obsidian as LLM memory means letting an AI agent write and maintain a folder of linked Markdown notes that you browse in Obsidian. The best-known version is **Andrej Karpathy's LLM Wiki**, published as a gist in April 2026. You drop sources into a folder, the agent compiles them into wiki pages, and both of you read the wiki instead of re-searching raw documents.
 
 This page explains what Karpathy actually proposed, how to set it up with Obsidian, the tools that help it scale, and when a memory server fits better. The main source is Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), created April 4, 2026. We re-read it on 7 December 2026, along with Basic Memory's latest release (v1.1.0, 6 December 2026), the Hindsight Obsidian plugin's README (latest plugin release 0.4.1, 24 November 2026) and Hindsight's latest release (v1.3.1, 2 December 2026).
 
@@ -78,19 +78,19 @@ if __name__ == "__main__":
     lint(sys.argv[1] if len(sys.argv) > 1 else "wiki")
 ```
 
-## How the options compare (checked 6 December 2026)
+## How the options compare (checked 8 December 2026)
 
-Each row comes from that project's own README, docs or release page, opened on 6 December 2026. Stars are from the GitHub API that day.
+Each row comes from that project's own README, docs or release page, opened on 8 December 2026. Stars are from the GitHub API that day.
 
 | Option | Who writes the notes | How it finds notes | License, latest release, stars |
 |---|---|---|---|
 | Karpathy's LLM Wiki (the pattern) | The agent, from sources you put in `raw/` | `index.md` first; a search tool such as qmd past moderate scale | No code: an "idea file" in the gist |
-| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,873 stars (7 Dec 2026) |
-| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,910 stars (7 Dec 2026) |
-| [Obsidian CLI](https://obsidian.md/cli) | Any agent that can run a shell command | `obsidian search query="..."` on the running app | Obsidian's own; needs the current Obsidian installer, the Command line interface switch in Settings → General, and the app running (Obsidian's CLI page, read 7 Dec 2026) |
+| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,881 stars (8 Dec 2026) |
+| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,920 stars (8 Dec 2026) |
+| [Obsidian CLI](https://obsidian.md/cli) | Any agent that can run a shell command | `obsidian search query="..."` on the running app | Obsidian's own; needs the current Obsidian installer, the Command line interface switch in Settings → General, and the app running (Obsidian's CLI page, read 8 Dec 2026) |
 | [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight-obsidian) | You. The vault stays the source; the plugin syncs one way into a Hindsight bank | A chat panel answers with `reflect` and cites the notes it used; beta | Hindsight; plugin release 0.4.1 (24 Nov 2026) |
 
-**Where Hindsight leads here:** its README lists Ollama, LM Studio and llama.cpp as fully local LLM providers, so the server and its LLM calls can stay on your own machine (README, checked 6 December 2026). Its chat answers cite the source notes.
+**Where Hindsight leads here:** its README lists Ollama, LM Studio and llama.cpp as fully local LLM providers, so the server and its LLM calls can stay on your own machine (README, checked 8 December 2026). Its chat answers cite the source notes.
 
 **Its limits for a vault:** the plugin is in beta; chat conversations are not stored by default, and turning that on creates memory outside your vault; each note goes through an LLM extraction step when it is retained, so a large vault costs LLM calls. We have not tested it on a local model.
 
@@ -133,17 +133,17 @@ The wiki pattern shines for one person or a small team building up understanding
 
 Anthropic tested the same pattern at scale in November 2026: a wiki that Claude built over 128 offline "dreaming" sessions on a 420M-token corpus took its answers from 13% to 48% of graded criteria on its own, and search plus wiki reached 61% against 53% for search alone, while on a single-document task the wiki gave no gain and grew larger than the sources. The numbers and the limits are in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
-## What the sources say, checked 6 December 2026
+## What the sources say, checked 8 December 2026
 
 | Claim | Where it comes from | Checked |
 |---|---|---|
-| The pattern is an "idea file" with no code; the agent builds your version | Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (created 4 April 2026) | 7 Dec 2026 |
-| The schema file is `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex | The same gist | 7 Dec 2026 |
-| One source may touch 10 to 15 wiki pages on ingest | The same gist | 7 Dec 2026 |
-| The index works at moderate scale, about 100 sources and hundreds of pages | The same gist | 7 Dec 2026 |
-| The latest Basic Memory release is v1.1.0 (6 Dec 2026). It has breaking changes from 1.0: `bm_project` and `bm_schema` are split into one tool per operation, and `bm_move` is marked destructive | Its GitHub releases API, `releases/latest` (tag v1.1.0, published 18:01 UTC on 6 Dec), and its "Breaking changes from 1.0.0" list | 7 Dec 2026 |
-| Hindsight's latest release is 1.3.1 (2 December 2026) | [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1) and its GitHub releases page | 6 Dec 2026 |
-| The Obsidian plugin is in beta, one-way sync, chat not stored by default, headless `hindsight-obsidian-sync` command | [Plugin README](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) | 7 Dec 2026 |
+| The pattern is an "idea file" with no code; the agent builds your version | Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (created 4 April 2026) | 8 Dec 2026 |
+| The schema file is `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex | The same gist | 8 Dec 2026 |
+| One source may touch 10 to 15 wiki pages on ingest | The same gist | 8 Dec 2026 |
+| The index works at moderate scale, about 100 sources and hundreds of pages | The same gist | 8 Dec 2026 |
+| The latest Basic Memory release is v1.1.0 (6 Dec 2026). It has breaking changes from 1.0: `bm_project` and `bm_schema` are split into one tool per operation, and `bm_move` is marked destructive | Its GitHub releases API, `releases/latest` (tag v1.1.0, published 18:01 UTC on 6 Dec), and its "Breaking changes from 1.0.0" list | 8 Dec 2026 |
+| Hindsight's latest release is 1.3.1 (2 December 2026) | [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1) and its GitHub releases page | 8 Dec 2026 |
+| The Obsidian plugin is in beta, one-way sync, chat not stored by default, headless `hindsight-obsidian-sync` command | [Plugin README](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) | 8 Dec 2026 |
 
 The gist is an idea, not a tool, so none of these rows is a benchmark. The Claude wiki test in the section above is the only measured result on this page.
 

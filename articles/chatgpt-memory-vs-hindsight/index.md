@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updat
 
 **Short answer:** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
 
-Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 7 December 2026 via its text copy; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
+Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 8 December 2026 via the Jina reader; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -22,13 +22,13 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | **How it is read back** | ChatGPT chooses what is relevant to each reply | Your agent calls `recall` (semantic, keyword, graph and time search) or `reflect` (a reasoned answer) |
 | **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
 | **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
-| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 7 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 7 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
+| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 8 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 8 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
 
-## Checked numbers (7 December 2026)
+## Checked numbers (8 December 2026)
 
-| Item | Value | Source, read 7 Dec 2026 |
+| Item | Value | Source, read 8 Dec 2026 |
 |---|---|---|
-| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing, read 7 Dec 2026 |
+| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing, read 8 Dec 2026 |
 | Hindsight retain | $10 per 1M tokens | hindsight.ai/pricing |
 | Hindsight recall | $0.75 per 1M tokens | hindsight.ai/pricing |
 | Hindsight reflect | $0.05 per call | hindsight.ai/pricing |
@@ -58,9 +58,10 @@ The page does not describe an API that lets your own program read or write ChatG
 ## What Hindsight does that ChatGPT memory does not
 
 - **Your own agent.** Hindsight has Python, Node/TypeScript, Go and CLI clients, an MCP server, and an LLM wrapper (`pip install hindsight-litellm`). `wrap_openai()` and `wrap_anthropic()` recall before each call and retain after it, so an app that calls the OpenAI or Anthropic API gets memory without rewriting its calls.
-- **Models you already pay for.** Its README (checked October 2026) lists 25+ LLM providers, including local Ollama, LM Studio and llama.cpp, and existing ChatGPT, Claude, Cursor and Copilot subscriptions that work without an API key. ChatGPT memory works only inside ChatGPT.
+- **Models you already pay for.** Its README (checked 8 December 2026) lists 25+ LLM providers, including local Ollama, LM Studio and llama.cpp, and existing ChatGPT, Claude, Cursor and Copilot subscriptions that work without an API key. ChatGPT memory works only inside ChatGPT.
 - **Your data.** The server is MIT-licensed and the full server is in the open-source release. You can run it with Docker or pip, on local models through Ollama, LM Studio or llama.cpp.
 - **Export.** Hindsight can export a whole bank (facts, observations, mental models, bank settings) to a transfer archive and import it on another server. Import re-embeds the facts with no LLM extraction. The archive is Hindsight's own format, not a standard. The ChatGPT memory help page describes no export.
+- **Coding agents.** One npm package, `@vectorize-io/hindsight-coding-agents`, installs memory into 22 CLI agents, Codex CLI and Claude Code among them (Hindsight's coding-agents page, read 12 Nov 2026). OpenAI's Memory help page describes no link between ChatGPT memory and those tools.
 - **Structure you can query.** Hindsight extracts facts, times, entities and relations, and builds observations and mental models. `reflect` answers a question by reasoning over the bank.
 - **Memory defense.** An opt-in scan checks each retained item against 45 secret and PII patterns and redacts or blocks a match before it is stored.
 
@@ -119,9 +120,9 @@ When your own agent or app needs memory it controls: its own data store, its own
 
 ### Does ChatGPT update old memories when facts change?
 
-Yes, in OpenAI's view. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) (4 June 2026) lists three memory goals, one of them 'stay current over time', and says the new system (Dreaming V3) is built to tackle staleness. It is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. The post does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept. Read 7 December 2026.
+Yes, in OpenAI's view. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) lists three memory goals, one of them 'stay current over time', and says the new system is built to tackle staleness. The post's text shows no date. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. It does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept. Read 8 December 2026.
 
 ### Does ChatGPT memory train OpenAI's models?
 
-Only if you leave 'Improve the model for everyone' on. For personal accounts, OpenAI may use chats and remembered information to improve its models while that setting is on, and you can turn it off in Data controls. By default OpenAI does not use content from ChatGPT Business, Enterprise, Edu or ChatGPT for Healthcare workspaces for training. OpenAI's Memory help page, read 7 December 2026.
+Only if you leave 'Improve the model for everyone' on. For personal accounts, OpenAI may use chats and remembered information to improve its models while that setting is on, and you can turn it off in Data controls. By default OpenAI does not use content from ChatGPT Business, Enterprise, Edu or ChatGPT for Healthcare workspaces for training. OpenAI's Memory help page, read 8 December 2026.
 
