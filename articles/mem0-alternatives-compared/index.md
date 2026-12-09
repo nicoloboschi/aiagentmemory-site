@@ -51,6 +51,8 @@ Sources for the prices: each vendor's pricing page. Zep, Letta, Cognee and Super
 
 **Honcho** is not in the table. It is the alternative for peer-centric modelling: AGPL-3.0 (GitHub API, 9 December 2026), self-hosted on PostgreSQL with the pgvector extension (its README). Under the AGPL, a modified copy run as a network service must publish its changes. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/).
 
+For all eleven systems in one table, with the license, storage, hosting and benchmark each vendor states, see the [LLM memory comparison](/articles/llm-memory-comparison/).
+
 ## Zep and Graphiti
 
 **Zep** is now a managed service. Its README (read 6 December 2026) calls it "the enterprise context layer for reliable agents". Context Lake unifies business data into governed context graphs, and Zep Agent Skills turns agent tasks into skills. Its pricing page (read 9 December 2026) lists connectors for Google Drive, Slack, Notion, Gmail and Granola from the Flex plan ($125 a month) up; Hindsight has no such connectors. Official SDKs exist for Python, TypeScript and Go. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).

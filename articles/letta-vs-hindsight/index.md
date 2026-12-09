@@ -9,6 +9,8 @@ Source: https://aiagentmemory.org/articles/letta-vs-hindsight/ · Updated 2026-1
 
 Letta and Hindsight solve different parts of the same job. Letta builds the agent around memory. Hindsight is one memory layer that many agents share. Facts for Letta come from its README, its pricing page, its blog and its benchmark post, read on 26 November 2026. Hindsight facts come from its README, benchmarks site and pricing page.
 
+For a full answer to what Letta is and how its memory works, read the [Letta AI guide](/articles/letta-ai-guide/).
+
 ## Quick comparison
 
 | | **Letta** | **Hindsight** |

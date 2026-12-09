@@ -13,6 +13,8 @@ This page covers what Letta does today, the common reasons to look elsewhere, a 
 
 **Letta is an open-source platform for stateful agents that edit their own memory, built by the team behind the MemGPT paper.** Its current product, the **Letta Harness** (formerly Letta Code), runs the agent, stores its memory as files in a git repository, and adds background "dreaming" that reviews conversations and updates memory. It's available as a CLI, desktop app, web app and SDK.
 
+For what Letta is and how its memory works, read the [Letta AI guide](/articles/letta-ai-guide/).
+
 Some history helps here. The [MemGPT paper](https://arxiv.org/abs/2310.08560) (Packer et al., 2023) proposed "virtual context management": treat the LLM's context window like an operating system treats RAM, and page information in and out of slower storage. Letta grew out of that work.
 
 The product has changed a lot since. According to the [letta-ai/letta README](https://github.com/letta-ai/letta), the old Letta V1 API server is retired and lives on an `archive` branch; active development is in `letta-ai/letta-code`. Per the [Letta docs](https://docs.letta.com/):

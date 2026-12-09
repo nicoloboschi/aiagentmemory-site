@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**Letta** is the open-source platform for stateful agents built by the team behind **MemGPT**. As of 9 December 2026 its main product is **Letta Code**, free under Apache 2.0 and run with your own model keys, with optional Letta Cloud hosting from $20 a month. A Letta agent keeps its memory, identity and conversation history across sessions, and rewrites its own memory as it learns. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
+**Letta** is an open-source platform for stateful AI agents, built by the team behind **MemGPT**. As of 9 December 2026, its memory is a set of Markdown files kept in a git repository (MemFS). The agent rewrites those files as it learns, and background "dreaming" subagents review recent conversations and update them. Its main product, **Letta Code**, is free under Apache 2.0 and runs on your own model keys. Letta Cloud hosting starts at $20 a month. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
 
 That's a big change from the Letta most tutorials describe. The old Python API server is retired, and a lot of guides online now point at code paths Letta no longer supports. This page sticks to what the current [Letta Code repository](https://github.com/letta-ai/letta-code) and [docs](https://docs.letta.com) say as of 9 December 2026. Letta Code's newest release is v0.34.98 (GitHub API, published 8 December 2026 at 18:56 UTC). v0.34.97 came out at 00:17 UTC that day, and v0.34.94 on 7 December 2026 at 20:18 UTC (GitHub API), and v0.34.93 on 6 December 2026 at 09:18 UTC.
 
@@ -20,9 +20,10 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Letta Code stars | 3,990 (9 Dec 2026, about 13:27 UTC) | GitHub API (9 Dec); 3,989 at about 07:58 UTC that day |
 | `letta` server repository | 25,691 stars (9 Dec, about 13:27 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (9 Dec) and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
-| Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | Letta pricing page (read 7 Dec) |
-| Database engine | Not named in the Letta Code README or the self-hosting docs; the App Server Docker setup persists `/root/.letta` | Letta Code README and self-hosting docs (read 8 Dec) |
-| Docker setup | `letta-ai/letta-app-server-deployment`: a container with a Letta computer that connects to Letta Cloud; Docker Compose and a Railway button; no inbound port | The repo's README (read 8 Dec) |
+| Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | docs.letta.com/pricing (re-read 9 Dec; no self-hosting fee listed) |
+| npm package | `@letta-ai/letta-code`, dist-tag `latest` = 0.34.98 | npm registry (9 Dec) |
+| Database engine | Not named in the Letta Code README, the MemFS page or the self-hosting docs. Local state is files under `~/.letta/lc-local-backend` | Letta self-hosting and MemFS docs (9 Dec) |
+| Docker setup | `letta-ai/letta-app-server-deployment`: Docker Compose and a Railway button. The self-hosting docs say Compose exposes port 4500 and needs `LETTA_APP_SERVER_TOKEN`; the repo README says the container connects out to Letta Cloud | Repo README (read 8 Dec); self-hosting docs (9 Dec) |
 
 ## What is Letta AI?
 
@@ -179,7 +180,7 @@ Letta fits when the agent itself is the product: a long-lived assistant or codin
 
 It fits less well when you want a memory layer to bolt onto an agent you already built in another framework, or a Python-first SDK. Tools like Mem0, Zep, Cognee and [Hindsight](https://github.com/vectorize-io/hindsight) are built as memory services that sit beside your agent rather than as the agent runtime.
 
-Hindsight is the closest match to Letta's "learns over time" idea for teams that want to keep their own agent loop. Like dreaming, it consolidates in the background: related facts merge into **observations** that keep their evidence, and **mental models** hold standing answers that stay up to date. It has Python, Node/TypeScript, Go and CLI clients. Its server is MIT-licensed with every feature in the open-source version. Its Coding Agents package installs one memory setup into 22 CLI agents, including Claude Code, Codex and Cursor, so existing coding agents get memory without switching harness. On the long-history BEAM benchmark it reports 73.9 at 1M tokens and 64.1 at 10M, where Mem0's own comparison page shows Mem0 at 64.1 on 1M and 48.6 on 10M. Those are Vectorize's own runs, not independent ones; the [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists them next to other published scores.
+If you want Letta's "learns over time" idea but keep your own agent loop, look at Hindsight. Like dreaming, it consolidates in the background: related facts merge into **observations** that keep their evidence, and **mental models** hold standing answers that stay up to date. It has Python, Node/TypeScript, Go and CLI clients. Its server is MIT-licensed with every feature in the open-source version. Its Coding Agents package installs one memory setup into 22 CLI agents, including Claude Code, Codex and Cursor, so existing coding agents get memory without switching harness. On the long-history BEAM benchmark it reports 73.9 at 1M tokens and 64.1 at 10M, where Mem0's own comparison page shows Mem0 at 64.1 on 1M and 48.6 on 10M. Those are Vectorize's own runs, not independent ones; the [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists them next to other published scores.
 
 | | Letta (Letta's docs) | Hindsight (its README and pricing page) |
 |---|---|---|
@@ -192,7 +193,7 @@ Hindsight is the closest match to Letta's "learns over time" idea for teams that
 | Documents (PDFs, spreadsheets, audio) | Not covered in the Letta pages we read (7 and 8 Dec); its memory is Markdown files and skills | Knowledge banks (v1.3.0, 24 Nov 2026): stored as written and searched next to memory; Hindsight Cloud or self-hosted |
 | BEAM 1M and 10M | Not in the Letta pages we read for this update (7 Dec) | 73.9 and 64.1 (Hindsight's runs) |
 
-Three limits of Hindsight to weigh: it does not run the agent or its schedule, which Letta does; its default retain modes call an LLM on every write, and consolidation runs after each write (its `chunks` retain mode makes no LLM call), so its write costs are higher than a plain store; and it returns more context per retrieval than Mem0 by default (Mem0's own figures: 23.9K to 43.6K tokens against under 7K, or 3.6x to 6.5x), so set `max_tokens` lower.
+The main limit of Hindsight: it does not run the agent or its schedule, which Letta does. It is a memory layer you call from your own agent. Its BEAM numbers above are Vectorize's own runs, so check them against the leaderboard before you rely on them.
 
 Those tradeoffs are covered in our guides to [Letta alternatives](/articles/letta-alternatives/), [Mem0 alternatives](/articles/mem0-alternatives-compared/), [Zep alternatives](/articles/zep-alternatives/) and [Cognee alternatives](/articles/cognee-alternatives/). If you're choosing between Letta and an agent framework's built-in memory, see [Letta vs LangChain memory](/articles/letta-vs-langchain-memory/). For the idea Letta started from, see [MemoryOS explained](/articles/memory-os-ai-agent/), which compares MemGPT with the other tiered designs.
 
@@ -213,7 +214,7 @@ In the classic Letta API, core memory was a set of memory blocks, each with a la
 
 ### Which database does Letta store agents in?
 
-Letta's docs do not name a database engine (Letta Code README and self-hosting docs, read 8 December 2026). Local agents keep their memory as a git repository on disk, and message search on a local backend is full-text only. Letta Cloud holds agent state, memory and conversations in its hosted service. The Docker deployment keeps its settings and cron files under /root/.letta.
+Letta's docs do not name a database engine (self-hosting docs, read 9 December 2026). Local state is files: by default ~/.letta/lc-local-backend, with each agent's memory in memfs/<agent-id>/memory. Set LETTA_LOCAL_BACKEND_DIR to move it. Message search on a local backend is full-text only. Letta Cloud holds agent state, memory and conversations in its hosted service. The Docker deployment keeps its settings and cron files under /root/.letta.
 
 ### What is MemFS?
 
@@ -277,17 +278,21 @@ The model you pick with /model, using your own keys from /connect. Background dr
 
 ### Is there a Letta Code 2.0?
 
-Not as of 8 December 2026. Letta Code's newest release is v0.34.98, published 8 December 2026 at 18:56 UTC (GitHub releases API, read 9 December at about 07:56 UTC). The 100 most recent releases, back to v0.32.19 in late September, are all 0.3x tags, so searches for '2.0' most likely mean the memory and dreaming changes listed in this guide. Letta's deprecation notes say AgentFile (.af) import and export were removed.
+Not as of 9 December 2026. Letta Code's newest release is v0.34.98, published 8 December 2026 at 18:56 UTC (GitHub releases API, read 9 December 2026). The npm package @letta-ai/letta-code has the same latest tag, 0.34.98. The 100 most recent releases, back to v0.32.19 in late September, are all 0.3x tags, so searches for '2.0' most likely mean the memory and dreaming changes listed in this guide. Letta's deprecation notes say AgentFile (.af) import and export were removed.
 
 ### How much does it cost to run Letta yourself?
 
 Nothing from Letta. Letta Code is Apache 2.0 and free to run, and its pricing page (read 7 December 2026) says you pay your own model provider. Hosted plans are the only ones with fees: Pro is $20 a month, and cloud sandboxes bill $0.24 to $0.70 per running hour. The page lists no separate fee for the self-hosted App Server.
 
+### Where is the Letta pricing page?
+
+Use docs.letta.com/pricing. The address site.letta.com did not resolve when we checked on 9 December 2026, so links to it are dead. The page lists Free ($0), Pro ($20 a month), Teams Pro ($20 per seat a month) and custom Enterprise pricing, plus sandbox rates of $0.24, $0.47 and $0.70 an hour. It lists no fee for self-hosting.
+
 ### Can I self-host Letta?
 
-Yes. Run letta server --listen ws://127.0.0.1:4500 to start the App Server on your own machine. Add --openai-api for an OpenAI-compatible endpoint (the Letta FAQ, read 8 December 2026). If you are coming from an older setup, note that Letta's deprecation notes say the open-source Docker image is no longer supported as a backend for Letta Code, and AgentFile (.af) import and export were removed.
+Yes. Run letta server --backend local --listen ws://127.0.0.1:4500 to start the App Server on your own machine (Letta self-hosting docs, read 9 December 2026). Add --openai-api for an OpenAI-compatible endpoint (the Letta FAQ, read 8 December 2026). If you are coming from an older setup, note that Letta's deprecation notes say the open-source Docker image is no longer supported as a backend for Letta Code, and AgentFile (.af) import and export were removed.
 
 ### How do I run Letta in Docker?
 
-Letta's deployment repo, letta-ai/letta-app-server-deployment, runs a Letta computer in a container. The computer connects out to Letta Cloud and needs no inbound port. Its README (read 8 December 2026) lists Docker Compose and a Railway button, not Fly.io: copy .env.example to .env, then run docker compose up --build -d. Set LETTA_API_KEY to skip the sign-in link the logs print. Settings and cron files live under /root/.letta. This container is not a full local server; for that, run letta server on your own machine (see the self-hosting question).
+Letta's deployment repo, letta-ai/letta-app-server-deployment, runs a Letta computer in a container. Its README (read 8 December 2026) lists Docker Compose and a Railway button, not Fly.io, and says the container connects out to Letta Cloud. The self-hosting docs (read 9 December 2026) say the Compose file exposes port 4500, creates volumes for /root/.letta and /workspace, and needs LETTA_APP_SERVER_TOKEN and a model key in .env. Copy .env.example to .env, then run docker compose up --build -d. Set LETTA_API_KEY to skip the sign-in link the logs print. This container is not a full local server; for that, run letta server on your own machine (see the self-hosting question).
 

@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/zep-vs-letta/ Â· Updated 2026-11-29 Â
 
 **Short answer:** Zep and Letta solve different problems. **Zep** stores and retrieves memory for an agent you already run, through its SDKs or MCP. **Letta** is the agent itself: a runtime with its own harness, terminal UI and app server, where memory is part of the agent. If you have an agent and want memory, Zep fits. If you want to build a stateful agent on a platform, Letta fits. [Hindsight](https://github.com/vectorize-io/hindsight) is a third option for the first case: a memory server your own agent calls.
 
-Sources, read 2026-11-29: the [Zep examples README](https://github.com/getzep/zep) and the [Letta README](https://github.com/letta-ai/letta). Stars, license and last push from the GitHub API on 2026-11-29: `getzep/zep` 5,026 stars, Apache-2.0, last push 2026-11-17; `letta-ai/letta` 25,579 stars, Apache-2.0, last push 2026-10-18. For Letta's setup, pricing and dreaming, see the [letta ai guide](/articles/letta-ai-guide/).
+Sources, read 2026-11-29: the [Zep examples README](https://github.com/getzep/zep) and the [Letta README](https://github.com/letta-ai/letta). Stars, license and last push from the GitHub API on 2026-11-29: `getzep/zep` 5,026 stars, Apache-2.0, last push 2026-11-17; `letta-ai/letta` 25,579 stars, Apache-2.0, last push 2026-10-18. For Letta's setup, pricing and dreaming, see the [Letta AI guide](/articles/letta-ai-guide/).
 
 ## What each one is
 
