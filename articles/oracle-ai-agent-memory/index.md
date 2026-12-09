@@ -2,7 +2,7 @@
 
 > Oracle AI Agent Memory (oracleagentmemory) explained: threads, context cards, long-term memory, search modes, TTL, setup in Python, and how it compares to Hindsight and Mem0.
 
-Source: https://aiagentmemory.org/articles/oracle-ai-agent-memory/ · Updated 2026-10-13 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/oracle-ai-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Oracle AI Agent Memory** is Oracle's memory SDK for AI agents, installed with `pip install oracleagentmemory`. It stores conversation threads, summaries and long-term memories inside Oracle AI Database, extracts memories from chats with an LLM, and retrieves them with vector, keyword or hybrid search. It suits teams that already run Oracle and want agent memory under the same governance.
@@ -17,7 +17,7 @@ Release history on [PyPI](https://pypi.org/project/oracleagentmemory/): 26.4.0 (
 
 ## How Oracle AI Agent Memory works
 
-Oracle's developer blog describes four memory types: **working** (state the agent reasons over now), **semantic** (facts about users and the world), **episodic** (specific past experiences) and **procedural** (rules and learned procedures). In the SDK they map to a few objects:
+Oracle's developer blog describes four memory types: **working** (state the agent reasons over now), **semantic** (facts about users and the world), **episodic** (specific past experiences) and **procedural** (rules and learned procedures). For the other types, see [types of memory in AI agents](/articles/ai-agents-memory-types/), [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/) and [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). In the SDK they map to a few objects:
 
 - **Threads.** `memory.create_thread(user_id=...)` opens a conversation. `thread.add_messages(...)` stores messages and extracts memories from them automatically.
 - **Memories.** `thread.add_memory(...)` stores a fact directly. Records carry user, agent, thread and timestamp fields.

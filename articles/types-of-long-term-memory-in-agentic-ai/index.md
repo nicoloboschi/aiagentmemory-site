@@ -121,7 +121,7 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Dates in the table: every row except Hindsight was re-read on 7 December 2026 (Hindsight's README was checked 5 December 2026):
+Every framework uses its own words. Dates in the table: every row except Hindsight was re-read on 7 December 2026 (Hindsight's README was checked 5 December 2026). On 9 December 2026, LangGraph's overview (semantic, episodic and procedural long-term types) and Mem0's scope identifiers (user_id, agent_id, app_id, run_id) were read again and match:
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|

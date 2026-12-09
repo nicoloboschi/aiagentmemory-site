@@ -130,18 +130,18 @@ for ep in memory.recall("Why did the last deploy break?"):
 
 Two simplifications to know about. Generative Agents decays from the time a memory was last *accessed*, not created, and it normalizes all three scores before summing. `IndexFlatIP` does exact search, scanning every vector per query; for large stores FAISS also offers approximate indexes such as HNSW.
 
-## How the real systems store episodes (checked 6 and 7 December 2026)
+## How the real systems store episodes (checked 6, 7 and 9 December 2026)
 
-Four shipped memory systems, read from their own docs on 6 and 7 December 2026. The ChatGPT and Claude rows are in the section above.
+Four shipped memory systems, read from their own docs on 6, 7 and 9 December 2026. The ChatGPT and Claude rows are in the section above.
 
 | System | What it keeps from an event | Time and outcome | Source |
 |---|---|---|---|
 | [Hindsight](https://hindsight.ai/oss/developer/retain) | Retained text becomes facts. Hindsight tracks when each fact was told and, for events, when they occurred. The retain mode sets how much original text stays: `concise` (default) keeps extracted facts; `verbose` adds richer facts with context; `custom` uses your own extraction rules; `verbatim` keeps the original chunk text plus extracted entities and dates; `chunks` stores the text as-is with no LLM call | For events, the time it occurred ("married in June 2024"); for general facts, no occurrence time. It also keeps when it was told. Time-range search over those times; since 1.3.1, hs-date-1 reads dates in questions | Hindsight retain docs ("Understanding Time"), read 8 Dec 2026 |
-| [Mem0](https://docs.mem0.ai/core-concepts/how-it-works) (the old memory-types URL now redirects here) | Memories, with time metadata extracted at write time. Memories are kept apart by `user_id`, `agent_id` and `run_id` (session scope), per [entity-scoped memory](https://docs.mem0.ai/platform/features/entity-scoped-memory) | A temporal signal scored at retrieval; the pages read name no outcome per event | Mem0 docs, read 7 Dec 2026 |
+| [Mem0](https://docs.mem0.ai/core-concepts/how-it-works) (the old memory-types URL now redirects here) | Memories, with time metadata extracted at write time. Memories are kept apart by `user_id`, `agent_id`, `app_id` and `run_id` (session scope), per [entity-scoped memory](https://docs.mem0.ai/platform/features/entity-scoped-memory) | A temporal signal scored at retrieval; the pages read name no outcome per event | Mem0 docs, read 7 and 9 Dec 2026 |
 | [Letta](https://docs.letta.com/agent-sdk/memory) | Each memory is a Markdown file in a git-backed repository the agent owns; `system/` files go in the prompt every turn, and other files are read on demand. Background "dreaming" subagents review recent conversations | The memory page states no timestamp for each entry; no outcome field | Letta memory docs, read 8 Dec 2026 |
 | [Zep](https://help.getzep.com/concepts) | Raw "episodes" are the input: chat messages or business data. Facts and relationships are derived from them in a temporal graph, and each fact links back to the episodes it came from | When new data contradicts a fact, Zep stores the time the fact became invalid | Zep concepts page, read 8 Dec 2026 |
 
-Hindsight and Zep describe the keep-the-source idea this page recommends: a record of what happened, plus a way to get back to the original text. Mem0 and Letta describe memory files and extracted memories, not a record of each event's outcome. None of these docs is an independent test. The question to ask any system: does it keep the event's own text, and does each event carry a time and an outcome?
+Hindsight and Zep describe the keep-the-source idea this page recommends: a record of what happened, plus a way to get back to the original text. Mem0 and Letta describe memory files and extracted memories, not a record of each event's outcome. On 9 December 2026 the Zep fact-invalidation line, the Mem0 scope identifiers (Mem0's entity page lists `app_id` too) and Letta's dreaming section were read again, and they match the rows above. None of these docs is an independent test. The question to ask any system: does it keep the event's own text, and does each event carry a time and an outcome?
 
 ## Episodic vs semantic memory
 
