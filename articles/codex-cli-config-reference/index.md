@@ -2,7 +2,7 @@
 
 > Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 8 December 2026.
 
-Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 8 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
@@ -122,7 +122,7 @@ Memories have their own flag, `features.memories`, covered below.
 
 ## Memory keys
 
-Codex memories are on a separate switch. `features.memories` must be true first. The `memories` table then sets how they work. The reference lists these defaults:
+Codex memories are on a separate switch, `features.memories`, which is off by default. The `memories` table sets how they work. The reference does not say in so many words that these keys do nothing while the switch is off; test that on your own install. The reference lists these defaults:
 
 | Key | Default in the reference (read 8 Dec 2026) | What it does |
 |---|---|---|
@@ -171,7 +171,7 @@ For a Codex-only setup with a small rule set, the built-in memories are enough. 
 
 ## Sources
 
-- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-08.
+- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-08. On 2026-12-09 that URL redirects to [learn.chatgpt.com/docs/config-file/config-reference](https://learn.chatgpt.com/docs/config-file/config-reference), Re-read 9 December: the memory defaults above match its values; the `features.*` defaults were read from a page summary, not verbatim, so re-check them before you quote one.
 - OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list and Windows sandbox section (`[windows]`, `prefer_mxc`) re-read 2026-12-08.
 - OpenAI, [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), read 2026-12-08 (32 KiB default).
 - Hindsight: [Coding Agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) read 2026-11-12, and the Coding Agents 0.9.0 release (30 November 2026) from Hindsight's blog. BEAM and token figures from Mem0's [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight), re-read 2026-12-04.

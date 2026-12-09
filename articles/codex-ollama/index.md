@@ -159,7 +159,7 @@ Yes, if the model supports tool calls. Run ollama pull <model> before you launch
 
 ### What context window does Codex need with Ollama?
 
-Ollama's Codex page says to use a context window of at least 64k tokens for Codex. Ollama's context-length page, read 6 December 2026, says its default is 4k when the GPU has under 24 GiB of VRAM, so a local model is usually too small until you raise it. Set it in the Ollama app settings, or start the server with OLLAMA_CONTEXT_LENGTH=64000 ollama serve.
+Ollama's Codex page says to use a context window of at least 64k tokens for Codex. Ollama's context-length page, re-read 9 December 2026, sets the default by GPU memory: 4k under 24 GiB of VRAM, 32k at 24 to 48 GiB, and 256k at 48 GiB or more. Its own advice is at least 64000 tokens for coding tools, so a card under 24 GiB is usually too small until you raise it. Set it in the Ollama app settings, or start the server with OLLAMA_CONTEXT_LENGTH=64000 ollama serve.
 
 ### How do I switch models inside Codex with Ollama?
 

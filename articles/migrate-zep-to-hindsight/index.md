@@ -2,7 +2,7 @@
 
 > Move Zep episodes to Hindsight (Dec 2026): export with Zep's list episodes API, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost.
 
-Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **There is no official tool to migrate Zep to Hindsight (checked 8 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. By default, Hindsight re-reads each episode with an LLM and stores the facts it extracts. Its `chunks` mode stores the text as-is with no LLM call (see the FAQ). Either way it does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
@@ -146,7 +146,7 @@ Zep's own README (the Graphiti repository, "Zep vs Graphiti" table, read 8 Decem
 
 - **Open source.** Hindsight's server includes its graph, temporal recall, consolidation and mental models, under MIT.
 - **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
-- **LongMemEval S, not like-for-like.** Zep reports 71.2 with GPT-4o in its own paper (Table 2, arXiv 2501.13956). Hindsight's paper copies that number and reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Read the gap with that in mind.
+- **LongMemEval S, not like-for-like.** Zep reports 71.2 with GPT-4o in its own paper (Table 2, arXiv 2501.13956, re-read 9 December 2026), against 60.2 for a full-context GPT-4o baseline in the same table. Hindsight's paper copies that number and reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Read the gap with that in mind.
 
 The limits: Hindsight returns more context per retrieval by default, so check your token budget and set `max_tokens` lower if your prompt is small. Every write calls an LLM, so the import and each new memory cost model calls. Zep's own fact validity dates do not move over.
 
