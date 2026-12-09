@@ -2,7 +2,7 @@
 
 > Memory consolidation merges duplicate agent memories and fixes conflicts. Compares self-reflection, sleep-time and invalidation patterns, with dated numbers from each paper or vendor.
 
-Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 7 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
@@ -225,7 +225,7 @@ Consolidation is a lossy, LLM-driven rewrite of your data. These are the failure
 
 **Destructive updates.** An UPDATE or DELETE based on a misread message removes correct data for good. That risk is one reason Graphiti invalidates instead of deleting, and why Mem0 v3 switched to ADD-only. If your system overwrites, keep the raw source.
 
-**Wrong order.** When an amendment and the rule it amends are stated on the same day, a consolidation step can let the older rule overwrite the newer one. Hindsight's issue #5938 describes this: the older same-day decision arrived second, and consolidation with `gemini-3.1-flash-lite` got it wrong in 6 of 6 replays. The prompt carried both timestamps, and the rule said recency is the stated date, not arrival order. The fix, PR #5966, is listed in Hindsight's v1.2.0 release notes (the issue closed on 22 October 2026; the PR page shows no merge date, so we cite the release notes). We found no independent test of it. Check the order of your timestamps before you trust a merge.
+**Wrong order.** When an amendment and the rule it amends are stated on the same day, a consolidation step can let the older rule overwrite the newer one. Hindsight's [issue #5938](https://github.com/hindsightai/hindsight/issues/5938) describes this: the older same-day decision arrived second, and consolidation with `gemini-3.1-flash-lite` got the rule wrong in 6 of 6 replays of the same prompt, while `gemini-3.8-flash` got it right with the identical prompt. The prompt carried both timestamps, and the rule said recency is the stated date, not arrival order. The fix is [PR #5966](https://github.com/hindsightai/hindsight/pull/5966), merged on 22 October 2026 (GitHub API, read 9 December 2026) and listed in the v1.2.0 release notes. We found no independent test of it. Check the order of your timestamps before you trust a merge.
 
 **Compounding drift.** Summaries of summaries lose detail at each level. Reflections built on reflections can move far from what was actually said. Keep raw episodes as the ground truth and rebuild derived layers when needed.
 

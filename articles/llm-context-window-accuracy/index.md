@@ -2,7 +2,7 @@
 
 > Context window limitations are real: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test, one conversation, GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
 
-Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows. As of 8 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
@@ -157,14 +157,15 @@ Each row is from that system's own page, opened on 4 December 2026; the Letta an
 | Hindsight | Recall returns only the memories that fit a token budget you set (`max_tokens`), so each call sends a bounded amount of memory | [Hindsight README](https://github.com/vectorize-io/hindsight) |
 | Mem0 | At query time it returns only the most relevant memories; its own comparison page puts a retrieval at under 7K tokens on BEAM 10M | [Mem0 platform overview](https://docs.mem0.ai/overview) |
 | Letta | Core memory blocks are injected into the context window; messages stay in a database, so they are not lost when they leave the window | [Letta memory guide](https://docs.letta.com/guides/agents/memory) |
+| Zep | Returns one prompt-ready Context Block per turn from the user's graph. The default can hold a user summary, facts, entities, episodes, observations and thread summaries, and it favors recall, so it includes more facts and some noise. A context template sets the types and item limits (its examples use `limit=10`); the docs name no token budget | [Zep Context Block docs](https://help.getzep.com/v4/retrieving-context) |
 | ChatGPT | Saved memories are stored separately from chat history; OpenAI states no separate storage limit for what ChatGPT can reference from chat history, and gives no number | [ChatGPT Memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq) |
 | Claude (chat app) | Saves memory as separate topics while you chat, and loads past chats by search (RAG), not by summary | [Claude chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) |
 
-In all five, the full history is kept outside the prompt and only a part of it is pulled back per call. A bigger window does not change that design.
+In all six, the full history is kept outside the prompt and only a part of it is pulled back per call. A bigger window does not change that design.
 
-## Numbers checked 6 to 8 December 2026
+## Numbers checked 6 to 9 December 2026
 
-Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the Anthropic and Claude Code pages were read again on 8 December 2026, and the 1M-model list, the Haiku 5.5 rule, the "context rot" quote, the 400 error and the Claude Code token rows all matched. The Mem0 comparison page and the Letta memory guide were re-opened on 8 December 2026; their figures matched. The RULER and NoLiMa abstracts were also re-opened on 8 December 2026, and their figures match. The rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
+Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the Anthropic and Claude Code pages were read again on 8 December 2026, and the 1M-model list, the Haiku 5.5 rule, the "context rot" quote, the 400 error and the Claude Code token rows all matched. The Mem0 comparison page and the Letta memory guide were re-opened on 8 December 2026; their figures matched. The RULER and NoLiMa abstracts were also re-opened on 8 December 2026, and their figures match. The Zep row was read on 9 December 2026. The rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
 
 | Claim | Value | Source |
 |---|---|---|
@@ -183,6 +184,7 @@ Each number was read from the source named in its row. Rows for Anthropic, Claud
 | Gemini 3.1 Pro (paid, preview) | $2 input and $12 output up to 200K prompt tokens; $4 and $18 above | [Google AI Studio pricing](https://aistudio.google.com/docs/pricing) |
 | grok-4.3 | $1.25 input and $2.50 output under 200K prompt tokens; $2.50 and $5.00 at 200K and above | [xAI pricing docs](https://docs.grok.com/developers/pricing.md) |
 | OpenAI GPT-6.2 Sol, long-context tier | Above 272K input tokens: 2x input and cache rates, 1.5x output, for the full request (the pricing page itself does not show it; the model page does) | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol) |
+| Zep Context Block (read 9 December 2026) | Default types: user summary, facts, entities, episodes, observations, thread summaries; recall-first, so more facts and some noise; template examples use item limits such as `limit=10`; no token budget named | [Zep Context Block docs](https://help.getzep.com/v4/retrieving-context) |
 
 ## How to measure your effective context window
 
