@@ -36,7 +36,7 @@ Read these with care:
 
 - **Hindsight's numbers are its own.** Its README says Virginia Tech and The Washington Post collaborators reproduced its results. That is a reproduction by collaborators, not an independent audit. The Agent Memory Benchmark is run by Vectorize, so it is not independent either.
 - **Supermemory's LongMemEval number is its own report.** Its README headline, "#1" on three benchmarks and 95% Recall@15 with about 720 tokens of context, is a retrieval figure. It is not an answer score, so it does not compare with the 94.6 or 85.2 above.
-- **DolphinBench is Mem0's benchmark.** Mem0 leads its main table. In that run Hindsight is second on accuracy and costs less than Mem0 or Honcho. Hindsight is also the slowest of the five memory setups, at 55.31 seconds median. The full table is in the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
+- **DolphinBench is Mem0's benchmark.** Mem0 leads its main table. In that run Hindsight is second on accuracy and costs less than Mem0 or Honcho. Hindsight is also the slowest of the five memory setups, at 55.31 seconds median. Hindsight's team disputes its 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run). The full table is in the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
 
 ## Context per question
 

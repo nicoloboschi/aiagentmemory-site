@@ -63,7 +63,7 @@ The BEAM rows use a different scale from Cognee's. Cognee's 0.79 (100K) and 0.67
 
 ## Hindsight and memory benchmarks
 
-Hindsight's reported BEAM 1M and BEAM 10M scores are higher than Mem0's on Mem0's comparison page. It is close to Mem0 on LongMemEval and LoCoMo, and the other vendors' own BEAM runs (see the table) report scores that are higher still. On DolphinBench, Mem0's own run ranks Hindsight second on accuracy, 1.2 points behind Mem0. Hindsight is the cheapest of the external memory systems in that run, and the slowest on median latency.
+Hindsight's reported BEAM 1M and BEAM 10M scores are higher than Mem0's on Mem0's comparison page. It is close to Mem0 on LongMemEval and LoCoMo, and the other vendors' own BEAM runs (see the table) report scores that are higher still. On DolphinBench, Mem0's own run ranks Hindsight second on accuracy, 1.2 points behind Mem0. Hindsight's team disputes that 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run). Hindsight is the cheapest of the external memory systems in that run, and the slowest on median latency.
 
 Its limits: by default it returns more context per retrieval than Mem0 does (lower `max_tokens` to cut it), and every number above comes from a run that Hindsight or Mem0 set up. Its code is MIT licensed and it runs as a full server you host. See [Hindsight and Mem0 compared](/articles/mem0-vs-hindsight/).
 

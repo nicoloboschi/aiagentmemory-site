@@ -42,7 +42,7 @@ Read these with care:
 
 ### One shared test: DolphinBench
 
-The only head-to-head we found is DolphinBench (arXiv 2609.24971, Table 2). Mem0's team made and ran it, so Mem0 leads it. Hermes with GPT-5.6-Luna, 600 tasks:
+The only head-to-head we found is DolphinBench (arXiv 2609.24971, Table 2). Mem0's team made and ran it, so Mem0 leads it. Hindsight's team disputes its 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run). Hermes with GPT-5.6-Luna, 600 tasks:
 
 | System | Accuracy % | Total cost $ | Median latency s |
 |---|---|---|---|

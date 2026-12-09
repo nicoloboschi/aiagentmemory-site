@@ -111,7 +111,7 @@ Hindsight stores facts outside the two small files and recalls them with search 
 
 ### How much better is Hindsight than Hermes built-in memory?
 
-On DolphinBench, a benchmark run by Mem0's team, with Hermes and GPT-5.6-Luna, Hindsight scored 69.50% and built-in memory 65.67%. Total cost was $84.65 vs $61.48, and median task time was 55.31 s vs 44.35 s. The gap is about 4 points, and Hindsight costs more and is slower.
+On DolphinBench, a benchmark run by Mem0's team, with Hermes and GPT-5.6-Luna, Hindsight scored 69.50% and built-in memory 65.67%. Total cost was $84.65 vs $61.48, and median task time was 55.31 s vs 44.35 s. The gap is about 4 points, and Hindsight costs more and is slower. Hindsight's team disputes the 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run).
 
 ### How do I install Hindsight in Hermes?
 

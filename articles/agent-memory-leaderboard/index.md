@@ -147,6 +147,8 @@ Table 2 of the paper, Hermes harness with GPT-5.6-Luna as the agent model (all f
 | Hindsight | 69.50 | **84.65** | 55.31 |
 | Supermemory | 59.17 | 345.64 | 52.68 |
 
+Hindsight's team disputes the 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run on the same tests with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run).
+
 Total cost is ingestion, testing and memory processing together. Latency includes tool use. Read the table this way:
 
 - **Mem0 is first on accuracy and speed** in this setup.

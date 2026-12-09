@@ -88,7 +88,7 @@ DolphinBench is a benchmark made and run by Mem0's team, so it is not an indepen
 | Hindsight | 69.50 | 84.65 | 55.31 | 41.00 | 158.33 | 144.28 |
 | Supermemory | 59.17 | 345.64 | 52.68 | 20.00 | 497.70 | 137.52 |
 
-Bold marks the best value in each column. With Claude Code and Claude Sonnet 5 (a different harness), the paper reports the built-in files at 26.33%, Mem0 at 32.33% and Honcho at 35.83%, the best of the three. Hindsight was not run on that setup.
+Bold marks the best value in each column. Hindsight's team disputes the 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run on the same tests with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run). With Claude Code and Claude Sonnet 5 (a different harness), the paper reports the built-in files at 26.33%, Mem0 at 32.33% and Honcho at 35.83%, the best of the three. Hindsight was not run on that setup.
 
 What the table says: Mem0 has the best accuracy and speed on both Hermes setups. Hindsight beats the built-in files on accuracy in both, and it is the cheapest external provider with GPT-5.6-Luna. On MiniMax M3 it costs more than the built-in files and is the slowest external provider.
 
