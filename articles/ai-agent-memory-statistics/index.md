@@ -350,18 +350,18 @@ What the downloads show:
 
 ## Agent memory benchmark statistics
 
-These scores are not data we collected. Each one was published by the party named in the sentence, and we checked them on the source pages on 2026-10-12. On 6 December 2026 Mem0's research page still states 92.5 on LoCoMo and 94.4 on LongMemEval. The Hindsight benchmarks site and Zep's research page load their numbers with scripts, so a plain fetch on 6 December showed no figures for them; their rows below keep the October check. Almost every score is vendor-run or competitor-run; none of the main ones comes from a neutral third party. Full tables, models and settings are on the [agent memory leaderboard](/articles/agent-memory-leaderboard/). Stars, last pushes and licences of the eight benchmark repositories are on [memory benchmark statistics](/articles/memory-benchmark-statistics/).
+These scores are not data we collected. Each one was published by the party named in the sentence, and we checked them on the source pages on 2026-10-12. On 9 December 2026 Mem0's compare page still shows 94.4 on LongMemEval and 64.1 / 48.6 and 73.9 / 64.1 on BEAM (re-read that day). Mem0's research page still states 92.5 on LoCoMo and 94.4 on LongMemEval (6 December). The Hindsight benchmarks site and Zep's research page load their numbers with scripts, so a plain fetch on 6 December showed no figures for them; their rows below keep the October check. Almost every score is vendor-run or competitor-run; none of the main ones comes from a neutral third party. Full tables, models and settings are on the [agent memory leaderboard](/articles/agent-memory-leaderboard/). Stars, last pushes and licences of the eight benchmark repositories are on [memory benchmark statistics](/articles/memory-benchmark-statistics/).
 
 - Hindsight scored 94.6 on LongMemEval S and 92 on LoCoMo on Vectorize's own Hindsight benchmarks site (Vectorize-run, checked 2026-10-12).
 - Hindsight scored 73.9 on BEAM 1M and 64.1 on BEAM 10M on Vectorize's benchmarks site (Vectorize-run, checked 2026-10-12), and Mem0's own comparison page lists the same Hindsight figures.
 - Mem0 Platform scored 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M on Mem0's research page (Mem0-run, checked 2026-10-12).
 - Zep scored 94.7 on LoCoMo and 90.2 on LongMemEval on Zep's research page, with GPT-5.4 as reader and judge (Zep-run, checked 2026-10-12).
 - In MemTensor's OmniMemEval, where one answer model and one judge were used for every system, Maasv (65.09) and LCM-X (63.32) lead BEAM 10M in the full snapshot (MemTensor-run, re-read 2026-12-04). This page does not quote Hindsight's OmniMemEval scores, for the same reason.
-- In the same OmniMemEval run, MemOS scored 88.83 on LoCoMo and 89.20 on LongMemEval S; MemTensor makes MemOS. Four contributor-run rows score higher on one of those two (snapshot re-read 2026-12-08).
-- past.dev reported 90.65 on BEAM 1M and 85.03 on BEAM 10M from a run where one model both answered and judged (past.dev-run, checked 2026-12-08); no other source has reproduced those scores.
+- In the same OmniMemEval run, MemOS scored 88.83 on LoCoMo and 89.20 on LongMemEval S; MemTensor makes MemOS. Four contributor-run rows score higher on one of those two (snapshot re-read 2026-12-09).
+- past.dev reported 90.65 on BEAM 1M and 85.03 on BEAM 10M (and 92.08 on BEAM 100K) from a run where one model both answered and judged (past.dev-run, checked 2026-12-09); no other source has reproduced those scores.
 - Hindsight's own paper, "Hindsight is 20/20" (arXiv 2512.12818, December 2025), reports 83.6% with an open 20B model, up from 39% for a full-context baseline on the same model. Scaled up, it reports 91.4% on LongMemEval and up to 89.61% on LoCoMo, against 75.78% for the strongest earlier open system on LoCoMo. These are Vectorize-run numbers from the authors, older than the table below.
 
-**Table 4. Headline self-reported benchmark scores, as published by each vendor and checked 2026-10-12 (past.dev, Graphon and Exabase M-1 rows checked 2026-12-08).** Not collected by us; "Ran it" names who produced the number.
+**Table 4. Headline self-reported benchmark scores, as published by each vendor and checked 2026-10-12 (past.dev row re-read 2026-12-09; Graphon and Exabase M-1 rows checked 2026-12-08).** Not collected by us; "Ran it" names who produced the number.
 
 | System | LongMemEval S | LoCoMo | BEAM 1M | BEAM 10M | Ran it |
 |---|---|---|---|---|---|
@@ -371,7 +371,7 @@ These scores are not data we collected. Each one was published by the party name
 | Honcho | 90.4 | 89.9 | 61.8 | 40.9 | Plastic Labs (maker of Honcho) |
 | MemOS | 89.2 | 88.8 | not listed | 56.8 | MemTensor (maker of MemOS) |
 | Supermemory | 85.2 | not listed | not listed | not listed | Supermemory |
-| past.dev | not listed | not listed | **90.65** | **85.03** | past.dev (BEAM page, checked 8 Dec 2026) |
+| past.dev | not listed | not listed | **90.65** | **85.03** | past.dev (BEAM page, checked 9 Dec 2026) |
 | Cognee (self-reported; 0-1 scale) | not listed | not listed | not listed | 0.67 (exploratory); 0.79 on BEAM 100K | Cognee, own report |
 | Graphon | not listed | not listed | 80.7 (per past.dev) | 73.0 | Graphon, graphonlabs.ai (checked 8 Dec 2026) |
 | Exabase M-1 | not listed | not listed | 75.0 | 68.0 | Exabase, its blog (checked 8 Dec 2026) |
