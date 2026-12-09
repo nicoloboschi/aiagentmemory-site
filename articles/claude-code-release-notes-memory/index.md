@@ -1,8 +1,8 @@
 # Claude Code Release Notes: Memory and Context Changes (2026)
 
-> Claude Code releases 2.1.311 to 2.1.339 (Oct 26 to Dec 7, 2026) and the changes to CLAUDE.md, MEMORY.md, compaction, transcripts and /context. Updated with each release.
+> Claude Code releases 2.1.311 to 2.1.340 (Oct 26 to Dec 8, 2026) and the changes to CLAUDE.md, MEMORY.md, compaction, transcripts and /context. Updated with each release.
 
-Source: https://aiagentmemory.org/articles/claude-code-release-notes-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-release-notes-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 ## What are the Claude Code release notes for memory?
@@ -10,12 +10,13 @@ Source: https://aiagentmemory.org/articles/claude-code-release-notes-memory/ · 
 Claude Code's memory is made of files (CLAUDE.md, MEMORY.md, rules) plus compaction, which shortens a long
 conversation when it nears the context limit. This page tracks the release notes that change how those parts
 behave. It covers the 11 newest GitHub releases, read on 2026-11-13, and skips releases that touch no memory
-or context behavior. Read again on 2026-12-05 for v2.1.335 to v2.1.337, and on 2026-12-08 for v2.1.339.
+or context behavior. Read again on 2026-12-05 for v2.1.335 to v2.1.337, on 2026-12-08 for v2.1.339, and on 2026-12-09 for v2.1.340.
 
 ## Memory-related changes by version
 
 | Version | Date | Change that matters for memory |
 |---|---|---|
+| 2.1.340 | 2026-12-08 | Added a warning when `claude -p` can't save its transcript. Skills, commands and agents from a project or plugin no longer load when their frontmatter is over 64 KB; `/status` names the file. "Improved memory use" in this release means RAM, not the memory files |
 | 2.1.339 | 2026-12-07 | Windows: a worktree in VS Code now uses the main checkout's trust, auto memory and MCP servers, so servers added in a worktree must be added again. Fixed `CLAUDE.md` imports of Markdown files not loading when a comma or period follows them. Improved memory use in folders with very many files, such as a home folder |
 | 2.1.337 | 2026-12-04 | Fixed Claude losing the git branch and status after a compaction in folders where `git status` is slow. Fixed messages from before a compaction disappearing in fullscreen mode after returning from the agents view, `/tui` or a resume. Fixed read-only side chats in the desktop app's Code tab telling Claude that CLAUDE.md and rules files were gone. Fixed cloud sessions losing the messages since the last compaction after an earlier message ran again on a restart |
 | 2.1.336 | 2026-12-03 | Added a line that says when automatic compaction gives up. Fixed CLAUDE.md edits being missed by the next message after a `/btw` asked right after resuming in VS Code or Desktop. Fixed the status line's `used_percentage` to count against the auto-compact window, like `/context`. Fixed the one-time auto-compact prompt coming back at each launch when `~/.claude.json` is read-only. Fixed a resumed conversation sometimes missing its last messages after a crash or kill (Anthropic API sessions with no feature flags). Other "memory" lines in the notes are about RAM use, not Claude's memory. |

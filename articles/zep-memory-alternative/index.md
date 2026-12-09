@@ -2,7 +2,7 @@
 
 > Zep alternatives compared, including open-source options after Zep Community Edition: Graphiti, Mem0, Letta, Cognee, Hindsight and Supermemory (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is a full open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
@@ -31,7 +31,7 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 |---|---|---|---|---|---|
 | **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune, or embedded Relate | Yes, bi-temporal with validity windows | None (library) |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 7 Dec 2026) |
-| **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Hobby free (10,000 adds, 1,000 retrievals a month); Starter $19/mo; Pro $249/mo; Custom (mem0.ai/pricing, curl read 8 Dec 2026) |
+| **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals); Custom (mem0.ai/pricing, read 9 Dec 2026) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 agents); Pro $20/mo in credits |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with 100M tokens, then $0.10 per 1M; Premium $99/mo |
 | **Supermemory** | Memory, RAG and user-profile API | Repo and plugins MIT; SDKs Apache 2.0; memory engine not open source | Free local binary (up to 10,000 documents, not open source); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry (its README) | Free: $5 of credits a month; Pro $19/mo; Max $100/mo; Scale $399/mo (supermemory.ai/pricing, read 7 Dec 2026) |

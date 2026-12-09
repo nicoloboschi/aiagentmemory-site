@@ -2,7 +2,7 @@
 
 > Zep vs Mem0 compared (Oct 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
 
-Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Short answer (checked 7 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
@@ -34,7 +34,7 @@ Mem0's design is described in [arXiv 2504.19413](https://arxiv.org/abs/2504.1941
 | Graph in open source | Yes, via Graphiti (bring Neo4j, FalkorDB or Neptune; or embedded Relate) | No; removed in April 2026, now Platform-only | Yes, on PostgreSQL + pgvector; no graph DB to run |
 | SDKs | Python, TypeScript, Go | Python, TypeScript, REST, CLI | Python, TypeScript, Go, REST, CLI |
 | Self-host the full product | Enterprise BYOC only | Yes, Docker server | Yes: Docker, pip, Helm or embedded |
-| Hosted pricing | Free 10,000 credits/mo; Flex $125/mo | Hobby free; Starter $19/mo; Pro $249/mo; Custom | Usage-based, free credits, no seat fee |
+| Hosted pricing | Free 10,000 credits/mo; Flex $125/mo | Free (30 days, then your own LLM key); Custom | Usage-based, free credits, no seat fee |
 
 Sources: the [Graphiti README](https://github.com/getzep/graphiti), the [Mem0 README](https://github.com/mem0ai/mem0), the [Hindsight README](https://github.com/vectorize-io/hindsight) and each vendor's pricing page.
 
@@ -95,13 +95,13 @@ This is where the two diverge most.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 8 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page, read with curl on 8 December 2026, lists Hobby (free), Starter ($19 a month), Pro ($249 a month) and Custom. An earlier read said only Free and Custom; that is no longer what the page shows.
+Zep's prices below were re-read on getzep.com/pricing on 9 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page, read on 9 December 2026, shows a Free plan and Custom plans.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
-| Free | 10,000 credits/month | Hobby: 10,000 adds and 1,000 retrievals a month, free | Open source free to self-host; Cloud starts with $5 of free credit for new accounts |
-| First paid plan | Flex: $125/month, 50,000 credits (30-day rollover), then $25 per 10,000 | Starter: $19/month (its FAQ says paid plans start there) | Cloud: usage-based, no seat fee |
-| Next tier | Flex Plus: $375/month, 200,000 credits, then $75 per 40,000 | Pro: $249/month (500,000 adds, 50,000 retrievals); Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
+| Free | 10,000 credits/month | Free: 10,000 adds and 1,000 retrievals a month for 30 days | Open source free to self-host; Cloud starts with $5 of free credit for new accounts |
+| First paid plan | Flex: $125/month, 50,000 credits (30-day rollover), then $25 per 10,000 | Custom (sales-led) | Cloud: usage-based, no seat fee |
+| Next tier | Flex Plus: $375/month, 200,000 credits, then $75 per 40,000 | Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
 | Billing unit | 1 credit per 350 bytes ingested; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
 | Enterprise | Custom; BYOC, BYOK, SLA | Custom; on-prem, SSO, SLA | Self-host anywhere (Docker, Helm) |
 
@@ -217,7 +217,7 @@ Neither wins on every test. Pick Mem0 for simple per-user preference memory that
 
 ### Is Zep cheaper than Mem0?
 
-It depends on how many writes and reads your app makes. Zep bills on ingestion and does not charge for searches: Free gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits, then $25 per 10,000. Mem0 bills every add and every retrieval. Its pricing page, read with curl on 8 December 2026, lists a Hobby plan free (10,000 adds and 1,000 retrievals a month), Starter at $19 a month and Pro at $249 a month (500,000 adds and 50,000 retrievals), plus Custom. You pay your LLM provider for extraction. Zep's prices were read on 8 December 2026.
+It depends on how many writes and reads your app makes. Zep bills on ingestion and does not charge for searches: Free gives 10,000 credits a month, and Flex is $125 a month for 50,000 credits, then $25 per 10,000. Mem0 bills every add and every retrieval. Its pricing page, read on 9 December 2026, lists a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals) and Custom plans. You pay your LLM provider for extraction. Zep's prices were read on 9 December 2026.
 
 ### Does Mem0 still have graph memory in its open-source version?
 
@@ -229,5 +229,5 @@ Each company ran its own setup. Mem0's comparison page shows Zep at 80.32 on LoC
 
 ### What does Mem0 cost?
 
-Mem0's pricing page, read with curl on 8 December 2026, lists Hobby (free: 10,000 adds and 1,000 retrievals a month), Starter ($19 a month), Pro ($249 a month: 500,000 adds and 50,000 retrievals) and Custom plans. Earlier reads, including its comparison page's 'starting from $19/month', said only Free and Custom; the page changed or the earlier read was wrong, so check the live page before you budget. Custom plans are sales-led.
+Mem0's pricing page, read on 9 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans. Custom plans are sales-led, so check the live page before you budget.
 
