@@ -59,7 +59,7 @@ Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory s
 | opencode (gemini-3.5-flash) | gemini-2.5-flash-lite | 100% → 99% | 1.20 → 0.80 (−33%) | $0.63 → $0.55 |
 | opencode (gemini-3.5-flash) | gemma-4-26b-a4b | 100% → 100% | 1.20 → 0.07 (−95%) | $0.63 → $0.30, plus $0.003 memory |
 
-Mean of 3 runs per task, from the table on the SDE-Bench page. A correction is a time you had to stop the agent and explain a project decision it got wrong. Agent Memory Benchmark shows no memory cost for the flash-lite rows, so those cost cells are the agent's own cost. The gemma-4 setup also has a one-time load of $0.13 per task to seed the bank from the repo's history. We re-computed every correction, solved and cost cell from the AMB results API on 8 December 2026; all match the table.
+Mean of 3 runs per task, from the table on the SDE-Bench page. A correction is a time you had to stop the agent and explain a project decision it got wrong. Agent Memory Benchmark shows no memory cost for the flash-lite rows, so those cost cells are the agent's own cost. The gemma-4 setup also has a one-time load of $0.13 per task to seed the bank from the repo's history. The solved rates in the table were re-computed from the AMB results API on 9 December 2026 (mean of three runs per row); all six match. That API summary has no correction or cost field, so those cells are as shown on the SDE-Bench page, read 6 December 2026.
 
 Limits to know:
 
