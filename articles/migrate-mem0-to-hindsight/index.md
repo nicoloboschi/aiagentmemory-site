@@ -136,11 +136,12 @@ Both columns are on [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hin
 | LoCoMo | 92 | 92.5 |
 | BEAM 1M | **73.9** | 64.1 |
 | BEAM 10M | **64.1** | 48.6 |
+| Tokens per retrieval, LongMemEval | 23.9K | 6.7K |
 | Tokens per retrieval, BEAM 1M | 43.6K | 6.7K |
 | Tokens per retrieval, BEAM 10M | about 27K | under 7K |
 | Compliance | not publicly disclosed | SOC 2 Type 1, HIPAA |
 
-Re-read on 8 December 2026: the BEAM and token figures and the LongMemEval pair are on Mem0's comparison page, and its compliance cell reads "Not publicly disclosed" for Hindsight.
+Re-read on 9 December 2026: the LongMemEval, BEAM and token figures and the compliance cell are on Mem0's comparison page, unchanged. The LongMemEval token row (23.9K against 6.7K) is new on this page; the page had only the BEAM rows.
 
 Mem0's page says its memory algorithm "leads across three major memory evaluations: LongMemEval, LoCoMo, and BEAM." Its own table does not show that. Mem0 is ahead only on LoCoMo (92.5 against 92). Hindsight is ahead on LongMemEval (94.6 against 94.4) and on both BEAM scales. Use the table, not the headline.
 

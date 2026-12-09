@@ -146,9 +146,18 @@ Zep's own README (the Graphiti repository, "Zep vs Graphiti" table, read 8 Decem
 
 - **Open source.** Hindsight's server includes its graph, temporal recall, consolidation and mental models, under MIT.
 - **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
-- **LongMemEval S, not like-for-like.** Zep reports 71.2 with GPT-4o in its own paper (arXiv 2501.13956, re-read 9 December 2026). The paper's text gives an 18.5% gain over the baseline with gpt-4o, which is close to 71.2 against 60.2 for that baseline (18.3%). Table 2 did not come through our text read, so check the figures in the PDF before you quote them. Hindsight's paper copies that number and reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Read the gap with that in mind.
+- **LongMemEval S, not like-for-like.** Zep's own paper (arXiv 2501.13956, Table 2, read 9 December 2026) gives the Zep rows below, from Zep's own setup. Hindsight's paper copies the Zep GPT-4o and full-context scores into its Table 3, then reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. The judges differ, so read the gap with that in mind.
 
-The limits: Hindsight returns more context per retrieval by default, so check your token budget and set `max_tokens` lower if your prompt is small. Every write calls an LLM, so the import and each new memory cost model calls. Zep's own fact validity dates do not move over.
+| Zep's paper, Table 2 (LongMemEval S) | Accuracy | Avg. context tokens | Latency (IQR) |
+|---|---|---|---|
+| Zep, gpt-4o | 71.2% | 1.6k | 2.58 s (0.684 s) |
+| Full context, gpt-4o | 60.2% | 115k | 28.9 s (6.01 s) |
+| Zep, gpt-4o-mini | 63.8% | 1.6k | 3.20 s (1.31 s) |
+| Full context, gpt-4o-mini | 55.4% | 115k | 31.3 s (8.76 s) |
+
+These are Zep's numbers from Zep's run. We did not run either setup.
+
+The limits: Hindsight returns more context per retrieval by default, so check your token budget and set `max_tokens` lower if your prompt is small. Mem0's comparison page (read 9 December 2026) measures Hindsight at 23.9K tokens per retrieval on LongMemEval, against the 1.6k in Zep's table; that is Mem0's measurement, not ours. Every write calls an LLM, so the import and each new memory cost model calls. Zep's own fact validity dates do not move over.
 
 For the full comparison, read [Zep vs Hindsight](/articles/zep-vs-hindsight/) and [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
@@ -181,7 +190,7 @@ Zep uses the ingestion time, the day you import, to date the facts it extracts f
 
 ### Is Hindsight better than Zep for the memories I move?
 
-On LongMemEval S, the numbers are not like-for-like. Zep's paper reports 71.2 with GPT-4o (Table 2; its text gives an 18.5% gain over the baseline, close to that pair), and Hindsight's paper copies that number. Hindsight's paper reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
+On LongMemEval S, the numbers are not like-for-like. Zep's own paper (arXiv 2501.13956, Table 2, read 9 December 2026) reports 71.2% for Zep with GPT-4o against 60.2% for full context with GPT-4o. Hindsight's paper copies both into its Table 3 and reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
 
 ### Can I keep the Zep episode wording as it is in Hindsight?
 
