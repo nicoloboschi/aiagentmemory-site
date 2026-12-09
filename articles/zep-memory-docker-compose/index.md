@@ -126,7 +126,7 @@ Zep Cloud bills in **credits**. Per the pricing page, an episode up to 350 bytes
 
 | Plan | Price | Credits per month | Notable limits |
 |---|---|---|---|
-| **Free** | $0 | 10,000 | 2 projects, variable rate limits, no rollover |
+| **Free** | $0 | 10,000 | 2 projects, variable rate limits |
 | **Flex** | $125/month | 50,000 | 5 projects, 600 requests/min, $25 per extra 10,000 credits |
 | **Flex Plus** | $375/month | 200,000 | 10 projects, 1,000 requests/min, $75 per extra 40,000 credits |
 | **Enterprise** | Custom | Custom | SLA, BYOK, BYOC (deploy in your VPC) |

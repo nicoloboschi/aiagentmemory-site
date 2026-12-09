@@ -45,7 +45,7 @@ Each price below is from the vendor's own pricing page, read on 7 to 9 December 
 |---|---|---|
 | Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key. For the first 30 days the free plan gives 10,000 adds and 1,000 retrievals with Mem0's model calls (mem0.ai/pricing, read 9 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom; the page lists Free and Custom only |
 | Graphiti | Free, Apache-2.0 framework you run yourself | None (Zep is the hosted product) |
-| Zep | Free: 10,000 credits a month, no rollover | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, read 9 December 2026) |
+| Zep | Free: "Start free with 10,000 credits a month. Limits apply" (the pricing page does not say about rollover) | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, re-read 9 December 2026) |
 | Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits; Teams Pro $20 a seat (Letta pricing page, read 9 December 2026) |
 | Honcho | Self-hosting is free apart from your own LLM and database | Managed: $2.00 per 1M tokens stored (ingestion, storage and reasoning); context() reads free; every new account gets $5 of credits, and adding a card adds $5 a month (honcho.dev, read 9 December 2026) |
 | Hindsight | Self-hosting is free, MIT | Cloud: retain $10 per 1M tokens, recall $0.75 per 1M; $5 of free credit for new accounts |

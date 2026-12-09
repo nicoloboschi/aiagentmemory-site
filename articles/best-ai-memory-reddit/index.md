@@ -134,7 +134,7 @@ Prices from each vendor's own pricing page, read between 7 and 9 December 2026 (
 | Service | Free tier | Paid entry | Billing basis |
 |---|---|---|---|
 | [Mem0 Platform](https://mem0.ai/pricing) | 10,000 adds, 1,000 retrievals/month for 30 days, model calls on Mem0; then your own LLM key, 50,000 / 10,000 | Custom plans only (graph memory, Dream and user profiles on Custom); usage-based billing past free limits, with a monthly cap you set | Requests per month |
-| [Zep Cloud](https://www.getzep.com/pricing) | 10,000 credits/month, no rollover | Flex $125/mo (50,000 credits, then $25 per 10,000); Flex Plus $375/mo (200,000 credits) | Credits: 1 per 350-byte episode, memory and retrieval unmetered |
+| [Zep Cloud](https://www.getzep.com/pricing) | 10,000 credits/month to start (limits apply) | Flex $125/mo (50,000 credits, then $25 per 10,000); Flex Plus $375/mo (200,000 credits) | Credits: 1 per 350-byte episode, memory and retrieval unmetered |
 | [Supermemory](https://supermemory.ai/pricing) | $5 of credits every month | Pro $19/mo ($20 of credits); Max $100/mo ($130); Scale $399/mo ($600) | Credit balance |
 | [Letta](https://docs.letta.com/letta-code/pricing) | Up to 3 stateful agents, bring your own keys | Pro $20/mo with $20 of credits per month, up to 20 agents; Teams Pro $20 per seat/mo | Plan + credits (free accounts can buy runtime credits, 1,000 = $1) |
 | [Cognee](https://www.cognee.ai/pricing) | Standard $0/mo with $10 of free usage to start, no card | Premium $99/mo and Business $499/mo, both with token usage at the Standard rate ($0.10 per 1M tokens over the included amount) | Tokens |
