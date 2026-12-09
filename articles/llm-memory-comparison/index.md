@@ -2,12 +2,12 @@
 
 > LLM memory comparison table: Mem0, Zep/Graphiti, Letta, Cognee, LangMem, Supermemory, Hindsight, Honcho: license, storage, retrieval, hosting, benchmarks.
 
-Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Short answer (checked 6 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Hindsight is MIT-licensed with the full server included, and it reports the largest lead over Mem0 on long histories: 73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page. Mem0 returns the fewest tokens per retrieval (under 7K, by its own measure) against Hindsight's 24K to 44K. Zep, a managed temporal graph, and Letta, agents that edit their own memory files, are the picks if you want a hosted service or a different shape of memory.
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 8 December: the GitHub stars of all eleven repos (read from each repo's GitHub page, about 04:14 UTC), and on 7 December their licences and last push dates (one API pull, about 21:40 UTC); also the Honcho home page and evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Mem0, Zep, Letta, Honcho, Hindsight, Cognee and Supermemory (table in the section on cost). On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 9 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 02:50 UTC). On 8 December: the Honcho home page and evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Mem0, Zep, Letta, Honcho, Hindsight, Cognee and Supermemory (table in the section on cost). On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
 
 This page is the reference table. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -58,23 +58,23 @@ Each price below is from the vendor's own pricing page, read on 7 December 2026.
 
 Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/letta-code/pricing, honcho.dev, hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
 
-### Repo check, 8 December 2026
+### Repo check, 9 December 2026
 
-Stars were read on 8 December 2026 at about 04:14 UTC from each repo's GitHub page, for all eleven repos. Licences and last-push dates are from the GitHub API pull on 7 December 2026, about 21:40 UTC; we did not re-read them on 8 December. Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch.
+Stars, licences and last-push dates were read on 9 December 2026 from the GitHub API for all eleven repos (about 02:50 UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. The 8 December pull had LangMem's last push as 16 November; the API now shows 8 December, so the table is corrected.
 
-| Project (GitHub repo) | Stars (8 Dec) | License | Last push (7 Dec pull) |
+| Project (GitHub repo) | Stars (9 Dec) | License | Last push (9 Dec pull) |
 |---|---|---|---|
-| mem0ai/mem0 | 70,184 | Apache-2.0 | 4 Dec 2026 |
-| getzep/graphiti | 33,381 | Apache-2.0 | 7 Dec 2026 |
-| letta-ai/letta-code | 3,979 | Apache-2.0 | 7 Dec 2026 |
-| topoteretes/cognee | 33,889 | Apache-2.0 | 7 Dec 2026 |
-| langchain-ai/langmem | 1,818 | MIT | 16 Nov 2026 |
-| supermemoryai/supermemory | 32,130 | MIT | 7 Dec 2026 |
-| hindsightai/hindsight (old vectorize-io link redirects) | 65,401 | MIT | 7 Dec 2026 |
-| plastic-labs/honcho | 8,424 | AGPL-3.0 | 7 Dec 2026 |
-| MemTensor/MemOS | 12,598 | Apache-2.0 | 7 Dec 2026 |
-| MemoriLabs/Memori | 18,215 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
-| volcengine/OpenViking | 43,341 | AGPL-3.0 | 7 Dec 2026 |
+| mem0ai/mem0 | 70,239 | Apache-2.0 | 8 Dec 2026 |
+| getzep/graphiti | 33,404 | Apache-2.0 | 8 Dec 2026 |
+| letta-ai/letta-code | 3,988 | Apache-2.0 | 8 Dec 2026 |
+| topoteretes/cognee | 33,900 | Apache-2.0 | 8 Dec 2026 |
+| langchain-ai/langmem | 1,818 | MIT | 8 Dec 2026 |
+| supermemoryai/supermemory | 32,142 | MIT | 8 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 66,859 | MIT | 9 Dec 2026 |
+| plastic-labs/honcho | 8,435 | AGPL-3.0 | 8 Dec 2026 |
+| MemTensor/MemOS | 12,606 | Apache-2.0 | 8 Dec 2026 |
+| MemoriLabs/Memori | 18,271 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
+| volcengine/OpenViking | 43,396 | AGPL-3.0 | 9 Dec 2026 |
 
 Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026). For download counts of the memory libraries in this table, see [memory library statistics](/articles/memory-library-statistics/).
 

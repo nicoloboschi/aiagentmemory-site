@@ -2,7 +2,7 @@
 
 > What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), how to use it from Python, and its pricing.
 
-Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Letta** is the open-source platform for stateful agents built by the team behind **MemGPT**. As of 7 December 2026 its main product is **Letta Code**, free under Apache 2.0 and run with your own model keys, with optional Letta Cloud hosting from $20 a month. A Letta agent keeps its memory, identity and conversation history across sessions, and rewrites its own memory as it learns. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
@@ -70,7 +70,7 @@ Letta Code ships several releases a week. These are the memory changes since ear
 
 The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. The releases from 0.34.90 to 0.34.94 (5 to 7 December) change no memory or dreaming behaviour in their notes; their fixes cover telemetry, the listener, subagents and packaging. The one reflection item in that range (0.34.91) is a test change. The 0.34.95 allowlist is the one dreaming change in the release notes since then. The 0.34.96 and 0.34.97 notes (7 and 8 December) list a sandbox flag for headless runs, a packaging fix and a dependency bump, with no memory change. The 0.34.98 notes (8 December, 18:56 UTC) list sandbox, subagent report and worker fixes; none touches memory or dreaming.
 
-On 8 December 2026 (GitHub repo page, about 04:14 UTC) the `letta-code` repository had 3,979 stars and an Apache 2.0 license. The `letta` server repository had 25,679, and its last push was 18 October 2026; its README says the V1 server is retired.
+On 9 December 2026 (GitHub API, about 02:50 UTC) the `letta-code` repository had 3,988 stars, an Apache 2.0 license and a last push on 8 December. The `letta` server repository had 25,687 stars, and its last push was 18 October 2026; its README says the V1 server is retired.
 
 ### Archival memory and recall memory
 
@@ -216,6 +216,10 @@ Not by default. The MemFS page says it has no semantic or vector index: agents r
 ### How do I set up memory in Letta?
 
 Install Letta Code with npm install -g @letta-ai/letta-code, or uv tool install letta. Run letta in your project folder and choose Letta Cloud or local mode. Run /connect to add your model keys, then /init so the agent inspects the repository and writes its first memory. Teach it durable facts with /remember, and review what it saved with /palace (Letta Code README, read 7 December 2026).
+
+### Как настроить память в Letta AI?
+
+Установите Letta Code командой npm install -g @letta-ai/letta-code (или uv tool install letta). Запустите letta в папке проекта, выберите Letta Cloud или локальный режим, выполните /connect, чтобы добавить ключи модели, и /init, чтобы агент изучил репозиторий и записал первую память. Факт, который нужно запомнить, сохраняется командой /remember, а /palace показывает, что уже сохранено (README Letta Code, проверено 9 декабря 2026). Полная инструкция на английском: раздел «How to get started with Letta».
 
 ### When does Letta's dreaming run?
 

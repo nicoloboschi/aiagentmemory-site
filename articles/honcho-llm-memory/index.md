@@ -192,7 +192,7 @@ Ingest suggestions for merging accounts that are one person, and bot detection i
 
 ## Honcho pricing
 
-From the [honcho.dev home page](https://honcho.dev/), checked 8 December 2026 (same prices as 5, 6 and 7 December). Its `/pricing` address still returns 404, so the table follows the home page's own price list:
+From the [honcho.dev home page](https://honcho.dev/), read 9 December 2026 (same prices as 5 to 8 December). Its `/pricing` address still returns 404, so the table follows the home page's own price list:
 
 | Item | Price |
 |---|---|
@@ -294,7 +294,7 @@ Honcho 3.8.0 needs one LLM provider to start. Set LLM_OPENAI_API_KEY and it uses
 
 ### Is Honcho AI memory the same as Honcho?
 
-On this page, yes. 'Honcho AI memory' is how many people search for Honcho, the memory service from Plastic Labs. Its Python package is honcho-ai (2.11.0 on PyPI, 5 December 2026), its server is at github.com/plastic-labs/honcho (v3.8.0, 4 December 2026), and its managed service is at honcho.dev. The Honcho home page (read 8 December 2026) prices it the same way as before.
+On this page, yes. 'Honcho AI memory' is how many people search for Honcho, the memory service from Plastic Labs. Its Python package is honcho-ai (2.11.0 on PyPI, uploaded 4 December 2026, read 9 December 2026), its server is at github.com/plastic-labs/honcho (v3.8.0, released 4 December 2026), and its managed service is at honcho.dev. The Honcho home page (read 9 December 2026) prices it the same way as before.
 
 ### How do I run Honcho locally?
 
