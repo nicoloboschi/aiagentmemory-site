@@ -265,7 +265,7 @@ For one user, SQLite: it is one file with no server, and Example 1 in this artic
 
 ### Does Ollama have usage limits?
 
-Not on your own hardware. Ollama's pricing page, checked 7 December 2026, says 'Running models on your own hardware is always unlimited.' Only its cloud models are metered, in usage credits on the Pro, Max, Team and pay-as-you-go plans.
+Not on your own hardware. Ollama's pricing page, checked 9 December 2026, says 'Running models on your own hardware is always unlimited.' Only its cloud models are metered, in usage credits on the Pro, Max, Team and pay-as-you-go plans.
 
 ### How do I add a memory function to a local model in Python?
 

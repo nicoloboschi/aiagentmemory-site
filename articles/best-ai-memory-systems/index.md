@@ -36,7 +36,7 @@ One row per system. Stars and licenses come from each GitHub repo's API: pulled 
 
 | System | Stars (9 Dec) | License | Self-hosting | Hosted price | Benchmark scores, and who ran them |
 |---|---|---|---|---|---|
-| Hindsight (repo `hindsightai/hindsight`) | 66,899 | MIT | Yes, free. The full server is open: graph, temporal recall, reflect, mental models | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories free to store for 30 days, then $0.25 per 1M tokens a month. $5 of free credit for new accounts; knowledge storage $0.10 per 1M tokens a month after 30 days | LongMemEval 94.6, LoCoMo 92, BEAM 1M 73.9, BEAM 10M 64.1. Run by Hindsight; Mem0's comparison page shows the same figures. DolphinBench (Mem0's team): 69.50 |
+| Hindsight (repo `hindsightai/hindsight`) | 66,899 | MIT | Yes, free. The full server is open: graph, temporal recall, reflect, mental models | Pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call; memories free to store for 30 days, then $0.25 per 1M tokens a month. $5 of free credit for new accounts; knowledge storage $0.10 per 1M tokens a month after 30 days | LongMemEval 94.6, LoCoMo 92, BEAM 1M 73.9, BEAM 10M 64.1. Run by Hindsight; Mem0's comparison page shows the same figures. DolphinBench (Mem0's team): 69.50, which Hindsight disputes (its own Haiku 5.5 run: 71.3%) |
 | Mem0 | 70,245 | Apache-2.0 | Yes. Graph memory, Dream and user profiles are Custom-plan features on its platform | Free: 10,000 adds and 1,000 retrievals a month for 30 days, model calls on Mem0; then your own LLM key, 50,000 adds and 10,000 retrievals. Custom for more | LongMemEval 94.4, LoCoMo 92.5, BEAM 1M 64.1, BEAM 10M 48.6, on Mem0's comparison page (the page does not say who ran them). DolphinBench (Mem0's team): 70.67, first |
 | Zep (Graphiti repo: 33,412) | 5,042 | Zep Cloud is closed; Graphiti, its open-source engine, is Apache-2.0 | Graphiti is self-hosted; its 0.32.0 release (November 2026) removed the Kuzu graph driver, so use Neo4j, FalkorDB or Neptune. The Zep docs and README we read on 7 Dec describe no self-hosted Zep edition | Free: 10,000 credits a month. Flex $125 a month for 50,000 credits, then $25 per 10,000 | None on Zep's own pages. LongMemEval S answer accuracy 71.2 with GPT-4o, from Supermemory's report as copied in Hindsight's arXiv paper (Table 3); not a Zep run |
 | Letta (`letta-ai/letta-code`, the active repo) | 3,989 | Apache-2.0 | Yes | Free: 3 stateful agents, bring your own keys. Pro $20 a month with $20 of credits | None found in the letta-code README |
@@ -45,7 +45,7 @@ One row per system. Stars and licenses come from each GitHub repo's API: pulled 
 | LangMem | 1,818 | MIT | Yes, a library that uses LangGraph's store | No hosted price | None found in its README |
 | Honcho | 8,437 | AGPL-3.0 | Yes; AGPL has network-use obligations | Managed: $2.00 per 1M ingested tokens (honcho.dev home page, read 9 Dec 2026) | DolphinBench (Mem0's team): 68.50. Its README gives no benchmark number |
 
-Two things to know about this table. First, the DolphinBench rows come from a benchmark Mem0's team made, so Mem0 is first there by design; Hindsight is second on accuracy and cheapest of the external systems. Second, the BEAM scores for Cognee are on a 0-1 scale, so they are not directly comparable to the 0-100 scores above. Third, Hindsight's arXiv paper reports 91.4 on LongMemEval S (Gemini-3, judged with GPT-OSS-120B); the 94.6 in the table is the figure on Hindsight's site and on Mem0's comparison page. The Supermemory and Zep answer scores use a GPT-4o judge, so they are not strictly like-for-like with either.
+Two things to know about this table. First, the DolphinBench rows come from a benchmark Mem0's team made, so Mem0 is first there by design; Hindsight is second on accuracy and cheapest of the external systems. Hindsight says its 69.50 understates it (see "Does not lead" below). Second, the BEAM scores for Cognee are on a 0-1 scale, so they are not directly comparable to the 0-100 scores above. Third, Hindsight's arXiv paper reports 91.4 on LongMemEval S (Gemini-3, judged with GPT-OSS-120B); the 94.6 in the table is the figure on Hindsight's site and on Mem0's comparison page. The Supermemory and Zep answer scores use a GPT-4o judge, so they are not strictly like-for-like with either.
 
 ## Where Hindsight leads, and where it does not
 
@@ -58,8 +58,8 @@ Two things to know about this table. First, the DolphinBench rows come from a be
 - Agents that learn: observations are beliefs backed by evidence, and `reflect` returns a reasoned answer.
 
 **Does not lead:**
-- Accuracy in DolphinBench: Mem0 70.67, Hindsight 69.50. Hindsight is also the slowest external system there (median 55.31 s against Mem0's 37.69 s).
-- Context per retrieval: about 27K tokens on BEAM 10M against under 7K for Mem0, by Mem0's measurement. Set `max_tokens` lower if prompt size matters.
+- Accuracy in DolphinBench: Mem0 70.67, Hindsight 69.50. Hindsight says 69.50 is wrong: Mem0's setup never let recalled memory reach the agent. Its own run on Claude Haiku 5.5 scores 71.3% on the same 600 tasks. That is a different model, so it does not settle the ranking. Hindsight is also the slowest external system in the table (median 55.31 s against Mem0's 37.69 s).
+- Context per retrieval: about 27K tokens on BEAM 10M against under 7K for Mem0, by Mem0's measurement (3.6 to 6.5 times more across Mem0's benchmarks). Set `max_tokens` lower if prompt size matters.
 - Writes cost LLM calls: retain and consolidation both call a model.
 - Compliance: no published SOC 2 or HIPAA certification (Mem0 lists SOC 2 Type 1 and HIPAA).
 - A plain log can match it on some tests. Hindsight's own 7 December post (its team's run, not independent) found a raw event log with search tied with Hindsight on DolphinBench accuracy in Hermes (71.3% vs 70.3%) and on a 500-ticket help-desk test (92.0% vs 91.8%). Its benchmarks mostly test single answers, and the post says so.
@@ -171,7 +171,7 @@ It depends on the job, so use the table in this guide. Hindsight's BEAM scores b
 
 ### Which AI agent memory has the best benchmark scores?
 
-No single benchmark settles it. Hindsight's numbers on BEAM beat Mem0's at 1M and 10M tokens, but Cognee's README reports 0.79 at BEAM 100K and 0.67 at 10M on a 0-1 scale, with different settings, so Hindsight does not top BEAM at every size. Mem0's team ran DolphinBench, where Mem0 scores 70.67 and Hindsight 69.50. Read each score with its source and run your own test.
+No single benchmark settles it. Hindsight's numbers on BEAM beat Mem0's at 1M and 10M tokens, but Cognee's README reports 0.79 at BEAM 100K and 0.67 at 10M on a 0-1 scale, with different settings, so Hindsight does not top BEAM at every size. Mem0's team ran DolphinBench, where Mem0 scores 70.67 and Hindsight 69.50. Hindsight says 69.50 is wrong, because Mem0's setup let no recalled memory reach the agent; its own Claude Haiku 5.5 run scores 71.3% (its 7 December 2026 blog post). Read each score with its source and run your own test.
 
 ### Which AI memory frameworks can I self-host for free?
 
@@ -183,7 +183,7 @@ Hosted free tiers on 8 December 2026: Mem0 gives 10,000 adds and 1,000 retrieval
 
 ### Is Hindsight better than Mem0?
 
-It depends on the test. On Mem0's own comparison page (read 9 December 2026), Hindsight scores higher on LongMemEval (94.6 vs 94.4) and BEAM at 1M and 10M tokens (73.9 vs 64.1, and 64.1 vs 48.6). Mem0 scores higher on LoCoMo (92.5 vs 92) and leads DolphinBench, a benchmark its own team ran (70.67 vs Hindsight's 69.50). Hindsight also sends more context per retrieval: about 27K tokens against under 7K on BEAM 10M, by Mem0's measurement. Every score is vendor-run.
+It depends on the test. On Mem0's own comparison page (read 9 December 2026), Hindsight scores higher on LongMemEval (94.6 vs 94.4) and BEAM at 1M and 10M tokens (73.9 vs 64.1, and 64.1 vs 48.6). Mem0 scores higher on LoCoMo (92.5 vs 92) and leads DolphinBench, a benchmark its own team ran (70.67 vs Hindsight's 69.50, a figure Hindsight disputes: its own Claude Haiku 5.5 run scores 71.3%). Hindsight also sends more context per retrieval: about 27K tokens against under 7K on BEAM 10M, by Mem0's measurement. Every score is vendor-run.
 
 ### Which AI memory should a coding agent use?
 

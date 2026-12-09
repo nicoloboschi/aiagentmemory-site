@@ -20,7 +20,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | **Setup** | Turn it on in Settings, Personalization, Memory | Run a server (one `docker run` from the README) or sign up for Hindsight Cloud, then connect your agent |
 | **What it remembers from** | Past chats, saved memories, custom instructions, saved files, connected apps such as Gmail (depends on plan and region) | Whatever your agent sends it with `retain`: facts, experiences, observations, mental models |
 | **How it is read back** | ChatGPT chooses what is relevant to each reply | Your agent calls `recall` (semantic, keyword, graph and time search) or `reflect` (a reasoned answer) |
-| **Documents** | Files in Library or Space can feed memory, per OpenAI's Memory help page | Knowledge banks (since Hindsight v1.3.0, 24 November 2026) keep PDFs and Office files as written and are kept apart from memory; ingest $0.25 per 1M tokens and search $0.0045 per search on Cloud (hindsight.ai/pricing, read 9 Dec 2026) |
+| **Documents** | Files in Library or Space can feed memory, per OpenAI's Memory help page | Knowledge banks (since Hindsight v1.3.0, 24 November 2026) keep PDFs and Office files as written and are kept apart from memory; on Cloud, knowledge ingest $0.25 per 1M tokens, search $0.002 per search or $0.0045 with reranking (hindsight.ai/pricing, read 9 Dec 2026) |
 | **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
 | **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
 | **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 9 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 9 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
@@ -34,6 +34,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Hindsight recall | $0.75 per 1M tokens | hindsight.ai/pricing |
 | Hindsight reflect | $0.05 per call | hindsight.ai/pricing |
 | Hindsight storage | Memories free for 30 days, then $0.25 per 1M tokens a month | hindsight.ai/pricing |
+| Hindsight knowledge banks (documents) | Ingest $0.25 per 1M tokens; search $0.002 per search, $0.0045 with reranking; storage $0.10 per 1M tokens a month after 30 days | hindsight.ai/pricing, read 9 Dec 2026 |
 | Hindsight self-hosting | Free, MIT, no usage limits and no telemetry, per its pricing FAQ | hindsight.ai/pricing |
 | ChatGPT memory price | No separate price on the help page; features depend on plan and region | OpenAI Memory help page |
 | Deleted saved memories | OpenAI may keep logs for up to 30 days for safety and debugging | OpenAI Memory help page |
