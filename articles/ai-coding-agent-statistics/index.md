@@ -46,7 +46,7 @@ Downloads can rise from CI runs, not only from people using the tool. Treat a ga
 
 ## Where Hindsight fits
 
-Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 8 December 2026 (the page lists 22 install commands; opencode and opencode2 are two of them). Its docs then described one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (30 November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in Claude Code, Codex and Cursor, among others. These are Hindsight's own release claims.
+Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 8 December 2026 (the page lists 22 install commands; opencode and opencode2 are two of them). Its docs then described one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in Claude Code, Codex and Cursor, among others. These are Hindsight's own release claims.
 
 **Coding benchmark (SDE-Bench, Vectorize-run).** Hindsight's docs cite one coding benchmark: [SDE-Bench on Agent Memory Benchmark](https://agentmemorybenchmark.ai/dataset/sdebench), read 2026-12-06. It gives a coding agent 61 bug-fix tasks, where the obvious fix fails a hidden test, three runs each, with and without Hindsight. Vectorize runs Agent Memory Benchmark, so these numbers are Vectorize's, not independent ones. Every row solved 99% or 100% of the tasks, with or without memory. What moved is how often the agent had to be corrected, and what each task cost.
 
@@ -81,7 +81,7 @@ Limits to know:
 
 **Does Hermes Agent have an npm package?** An npm package named `hermes-agent` exists, but its repository is a third-party wrapper, so we did not count it. See the methodology below.
 
-**What is the newest release of the big three?** On 7 December 2026, from each project's GitHub releases page: Claude Code v2.1.339 (7 December 2026, 21:23 UTC), Codex CLI rust-v0.174.0 (4 December 2026) and Gemini CLI v0.72.1 (7 December 2026, 09:17 UTC; a patch on v0.72.0 of 2 December). Codex's newer tags were alpha builds, so rust-v0.174.0 was the newest stable release until rust-v0.175.0 came out on 9 December 2026 at 01:53 UTC (GitHub releases API, read 9 December). Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
+**What is the newest release of the big three?** On 9 December 2026, from each project's GitHub releases API: Claude Code v2.1.340 (8 December 2026, 22:05 UTC), Codex CLI rust-v0.175.0 (9 December 2026, 01:53 UTC; its newer tags are alpha builds) and Gemini CLI v0.73.0 (8 December 2026, 22:45 UTC). Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
 
 ## Methodology
 
