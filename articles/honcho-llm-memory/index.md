@@ -2,7 +2,7 @@
 
 > Honcho memory from Plastic Labs: a peer model under AGPL-3.0. Price ($2 per 1M tokens), self-hosting, the LLM it needs, and the 3.8.0 release (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.
@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 8 December 2026 per the GitHub API), with 8,432 GitHub stars on 8 December 2026 (GitHub API, about 20:20 UTC). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 9 December 2026 per the GitHub API), with 8,435 GitHub stars on 9 December 2026 (GitHub API, read 9 December 2026). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 

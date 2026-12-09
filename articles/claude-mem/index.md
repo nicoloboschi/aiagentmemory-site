@@ -2,7 +2,7 @@
 
 > What claude-mem is, how its hooks and local worker store and search your coding sessions, how to install it on Claude Code and other agents, what it costs, and when to pick something else.
 
-Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **claude-mem (also written claude mem) is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 8 December 2026 the latest release is **v17.3.1** (published 18:41 UTC that day, per the GitHub releases API; v17.3.0 came out at 05:07 UTC the same day) and the repo has **122,244 stars** (GitHub API, 8 December 2026, about 20:10 UTC; 122,216 at about 14:37 UTC that day, 122,160 at about 04:14 UTC, 122,142 at 21:51 UTC on 7 December, 121,989 on 6 December, 114,617 on 8 November, 103,771 on 28 October).
@@ -15,7 +15,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 122,244 (8 Dec 2026, about 20:10 UTC) | GitHub API, `thedotmack/claude-mem` (122,216 at about 14:37 UTC the same day) |
+| Stars | 122,268 (9 Dec 2026, read 01:22 UTC) | GitHub API, `thedotmack/claude-mem` (122,244 at about 20:10 UTC on 8 Dec) |
 | Open issues and pull requests | 78 (8 Dec 2026, about 20:10 UTC; the API count includes pull requests) | GitHub API |
 | License | Apache-2.0 | GitHub API and README |
 | Latest release | v17.3.1, published 8 Dec 2026 (18:41 UTC); v17.3.0 was out at 05:07 UTC the same day | GitHub releases/latest (8 Dec, about 20:10 UTC) |
@@ -141,7 +141,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.5 (7 Dec, 15:06 UTC) | A 30-day **Cloud Sync** trial that needs no card, started on its own. The notes say nothing about the observer trial, which the README (read 7 Dec) still describes with a checkout page that asks for a payment method | Two trials, two different terms. Read the checkout page for the one you pick |
 | 17.2.6 (7 Dec, 19:10 UTC) | Observations were failing to save on databases created before the observation types grew (`security_alert`, `security_note`, `sensitive`); migration v79 fixes the table. Hooks read the local API token from the worker's own settings when `CLAUDE_MEM_DATA_DIR` is set in settings (before, every request got 401). Tunable fact granularity for Chroma indexing (#6819) | If you upgraded from 17.2.x before 7 Dec, check that new observations are being saved. The Chroma change is the one aimed at the memory-use report above |
 
-Stars: 122,244 on 8 December 2026 (GitHub API, about 20:10 UTC), up from 122,216 at about 14:37 UTC that day, 122,160 on the repo page at about 04:14 UTC, 122,142 on 7 December (GitHub API, 21:51 UTC), 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC and 121,989 on 6 December. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
+Stars: 122,268 on 9 December 2026 (GitHub API, read 01:22 UTC), up from 122,244 on 8 December 2026 (GitHub API, about 20:10 UTC), up from 122,216 at about 14:37 UTC that day, 122,160 on the repo page at about 04:14 UTC, 122,142 on 7 December (GitHub API, 21:51 UTC), 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC and 121,989 on 6 December. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
