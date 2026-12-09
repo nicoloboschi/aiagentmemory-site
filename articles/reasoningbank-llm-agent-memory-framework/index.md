@@ -2,7 +2,7 @@
 
 > Procedural memory in AI agents and LLMs: weights, code, prompts and skill files, how Voyager, AWM, Memp and Claude's memory folder learn rules, and LangMem prompt optimization.
 
-Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 As of 9 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
@@ -225,6 +225,10 @@ Procedural memory controls behavior on every future task. CoALA notes that writi
 ### Is there a 2026 paper on procedural memory for language agents?
 
 Yes, a position paper: Leung, 'Procedural Memory for Language Agents: A Neurosymbolic Perspective on Explicit Goal Structure' (arXiv 2610.25996, 19 October 2026, one author). It argues that LLM agents fail long tasks partly because they have no explicit, editable record of how a task is done, and proposes Goal-Oriented Graphs, which encode goals and the steps that must come first. Its abstract reports no benchmark results, so treat it as a design argument, not a measured gain.
+
+### Which 2026 benchmark tests procedural memory in agents?
+
+AFTER (arXiv 2606.23127, 'Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation', 22 June 2026): 382 enterprise tasks across six roles and 22 procedural skills. Its authors report that one refinement round raises aggregate performance by 3.7 to 6.7 points, that skills built from several models' traces reach 73.1% cross-model test accuracy, and that some skills generalize across tasks and models while others stay tied to one role's workflow. These are the authors' numbers. A related method, Skill-Pro (arXiv 2602.01869, 2 February 2026), learns reusable skills from experience without updating model weights. Sources: arXiv abstracts, read 10 December 2026.
 
 ### Does Mem0 have procedural memory?
 

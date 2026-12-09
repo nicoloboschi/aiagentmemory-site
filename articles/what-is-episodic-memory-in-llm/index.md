@@ -2,7 +2,7 @@
 
 > Episodic memory in AI agents stores past events with their time and context. Covers what an episode holds, Reflexion and Generative Agents, and a FAISS build.
 
-Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 As of 9 December 2026, **episodic memory in AI agents** (also called episodic memory in agentic AI) is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in: the agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The systems compared below differ on how each event keeps its time and outcome. Hindsight and Mem0 store a time with each memory; Zep keeps each source episode and stores the time a fact became invalid. Their docs were checked on 6, 7, 8 and 9 December 2026; Hindsight's retain docs were re-read on 9 December.
@@ -212,6 +212,10 @@ Hindsight keeps a separate type for the agent's own experiences, next to world f
 ### Which benchmarks test episodic memory in agents?
 
 The usual ones test recall of past conversations: LongMemEval (Wu et al., arXiv 2410.10813, 'Benchmarking Chat Assistants on Long-Term Interactive Memory') and LoCoMo (Maharana et al., arXiv 2402.17753, 'Evaluating Very Long-Term Conversational Memory of LLM Agents'). Hindsight's own site reports 94.6 on LongMemEval S and 92 on LoCoMo; these are vendor-run numbers. The leaderboard page lists other systems' scores and who ran each.
+
+### Is there a 2026 benchmark for episodic memory in agents?
+
+Yes: EMemBench (arXiv 2601.16690, 23 January 2026, 'Interactive Benchmarking of Episodic Memory for VLM Agents'). It generates questions from game trajectories, with checkable answers, across 15 text games and visual game settings. Its authors report that persistent memory gives clear gains for open models on text games, but the gains are less consistent for vision agents, and that induction and spatial reasoning remain bottlenecks. These are the authors' results. Source: the arXiv abstract, read 10 December 2026.
 
 ### What is the difference between episodic memory, external memory and a cache?
 

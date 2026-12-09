@@ -2,7 +2,7 @@
 
 > AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 9 Dec 2026.
 
-Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
@@ -344,6 +344,10 @@ Make seven choices: scope (per user, agent or team, and refuse a call with no ID
 ### Is there a limit to long-term memory in AI?
 
 Storage is rarely the limit; a database can hold millions of memories. The practical limits are retrieval quality, how well the system handles changed or conflicting facts, extraction errors, and the token budget for memories in each prompt. Accuracy on long-term memory benchmarks still falls well short of perfect.
+
+### What do 2026 surveys say holds agent long-term memory back?
+
+The February 2026 survey 'Anatomy of Agentic Memory' (arXiv 2602.19320) names four pain points: benchmarks that are often too small or saturated, metrics that do not track real usefulness, accuracy that varies a lot with the model behind the memory, and the latency and throughput cost of keeping memory up to date. Its authors say these explain why current systems often underperform their promise. It is a survey with an empirical analysis, not a new benchmark result. Source: the arXiv abstract, read 10 December 2026.
 
 ### How do coding agents keep long-term memory across sessions?
 

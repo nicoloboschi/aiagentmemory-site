@@ -2,7 +2,7 @@
 
 > Context window limitations are real: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test, one conversation, GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
 
-Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows. As of 8 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
@@ -224,6 +224,10 @@ Not always. In the October 2026 MemoryTax study (one LoCoMo conversation), Mem0 
 ### Is the context window still a limitation for LLMs today?
 
 Yes. A 1M-token window is large, but accuracy still drops well before the advertised size, facts in the middle of a long prompt still get missed, and every token is paid for again on each call. A bigger window moves the limit; it does not remove it.
+
+### Is there a length where accuracy falls off a cliff?
+
+A January 2026 study says yes, for one open model family. Its authors (arXiv 2601.15300, 'Intelligence Degradation in Long-Context LLMs') found that Qwen2.5-7B holds up to a critical point at 40 to 50% of its maximum context length, then its F1 score falls from about 0.55 to 0.3, a 45.5% drop. They define degradation as a drop of over 30%. The study tests only Qwen models, so read the threshold as that model's, not a rule for every model. Source: the arXiv abstract, read 10 December 2026.
 
 ### How do you keep context from getting lost in a long conversation?
 

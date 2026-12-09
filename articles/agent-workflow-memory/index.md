@@ -2,7 +2,7 @@
 
 > Agent workflow memory: an LLM agent reuses routines from past runs. AWM paper: 35.5% vs 23.5% on WebArena with GPT-4 (authors' numbers), with limits and code.
 
-Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. As of 8 December 2026, the best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt. Its own WebArena result with GPT-4 is 35.5% task success against 23.5% for BrowserGym; later work found the gain shrinks with newer models.
@@ -287,5 +287,5 @@ With GPT-4, the paper reports WebArena success of 35.5% versus 23.5% for Browser
 
 ### What came after Agent Workflow Memory?
 
-Two 2026 papers build on it, each with its own test. Hierarchical Memory Tree (arXiv 2603.07024, March 2026) splits workflows into intent, stage and action levels, and reports gains over AWM on Mind2Web and WebArena (see the limits list). SKILL.nb (arXiv 2606.08049, June 2026) stores workflows as versioned notebooks with executable steps and gates, and reports 53.7% single-round success on WebArena-Verified. That is a different benchmark from AWM's WebArena, so the two numbers are not comparable. Both are the authors' own results.
+Two 2026 papers build on it, each with its own test. Hierarchical Memory Tree (arXiv 2603.07024, March 2026) splits workflows into intent, stage and action levels, and reports gains over AWM on Mind2Web and WebArena (see the limits list). LEGOMem (arXiv 2510.04851, October 2025) is a separate procedural memory framework for multi-agent teams; its abstract tests it on OfficeBench only, not on AWM's web benchmarks. SKILL.nb (arXiv 2606.08049, June 2026) stores workflows as versioned notebooks with executable steps and gates, and reports 53.7% single-round success on WebArena-Verified. That is a different benchmark from AWM's WebArena, so the two numbers are not comparable. Both are the authors' own results.
 
