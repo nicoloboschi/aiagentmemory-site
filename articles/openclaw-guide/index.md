@@ -139,6 +139,14 @@ The install and cost claims on this page come from the [OpenClaw README](https:/
 | License | MIT (the LICENSE file, © OpenClaw Foundation) | 7 Dec 2026 |
 | Update check | On by default; `update.checkOnStart: false` stops update telemetry and automatic updates | 7 Dec 2026 |
 
+## How do you update OpenClaw?
+
+Run `openclaw update`, then `openclaw update status` to see the release it selected. The updater prepares the new version beside the one that is running, rather than over it. After the update, run `openclaw gateway restart` and `openclaw health`.
+
+Before a significant update, create a verified backup. The updating docs say automatic config copies are not a full-state backup. To go back to an older release, run `openclaw update --tag <version>`; the docs describe this as an explicit downgrade. Read the release notes first: the 2026.12.6 notes (9 December 2026) changed memory search and `USER.md`, as listed above.
+
+Source: OpenClaw's updating docs (docs.openclaw.ai/install/updating), read 9 December 2026. The docs also cover a Linux system service run by another account and background command notifications after an update, which this guide doesn't repeat.
+
 ## Commands you will use
 
 The commands below are from the OpenClaw README, the security docs, the memory docs and the 2026.12.3 changelog, read 8 December 2026 (the memory CLI and release pages; the README and security docs on 7 December).
@@ -154,7 +162,10 @@ The commands below are from the OpenClaw README, the security docs, the memory d
 | `openclaw memory index [--agent <id>] [--force]` | Rebuilds the memory index, for one agent with `--agent` | Memory CLI docs, read 9 Dec 2026 |
 | `openclaw memory search` | Searches the memory index from the command line | Memory CLI docs |
 | `openclaw memory forget` | Removes memory from selected sessions; use `--dry-run` first | Memory provenance and deletion docs, read 8 Dec 2026 |
-| `openclaw update` | Updates OpenClaw. The 2026.12.3 changelog says it uses npm, not Git, for a global npm install inside a Homebrew checkout | 2026.12.3 changelog |
+| `openclaw update` | Updates a Git or npm, pnpm or Bun global install; the new version is prepared beside the running one | Updating docs, read 9 Dec 2026 |
+| `openclaw update status` | Shows the selected release and the state of the update | Updating docs, read 9 Dec 2026 |
+| `openclaw update --tag <version>` | Moves to an older version (an explicit downgrade) | Updating docs, read 9 Dec 2026 |
+| `openclaw health` | Checks the Gateway after a restart | Updating docs, read 9 Dec 2026 |
 | `openclaw uninstall --dry-run --all` | Shows what an uninstall would remove, without removing anything | Uninstall docs, read 9 Dec 2026 |
 | `openclaw uninstall --all` | Removes the service, state, workspace and app; add `--yes --non-interactive` to run it without prompts | Uninstall docs, read 9 Dec 2026 |
 
@@ -190,6 +201,10 @@ On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. O
 ### What changed in the latest OpenClaw release for memory?
 
 OpenClaw v2026.12.6 (9 December 2026, 05:44 UTC) is the newest stable release. Its memory changes: Active Memory recognizes Italian and Portuguese questions about the past; memory search through ClawRouter can use Voyage, Cohere, Google and Bedrock embedding offers; USER.md can be shared between agents with sharedUserDir; and MEMORY.md or USER.md that were held out of context after an untrusted write come back once you edit them. v2026.12.5 (8 December) names no memory change. v2026.12.4 (7 December) changed one memory thing: an embedding command run without a provider or model now uses the selected agent's embedding provider and model. Source: the GitHub releases of openclaw/openclaw and the 2026.12.6 changelog, read 9 December 2026.
+
+### How do I update OpenClaw, and can I go back to an older version?
+
+Run openclaw update, then openclaw update status. For Git checkouts and npm, pnpm or Bun global installs, the new version is prepared beside the one that is running. Before a significant update, create a verified backup: the docs say automatic config copies are not a full-state backup. To move to an older version, run openclaw update --tag <version>. Afterwards, check with openclaw gateway restart and openclaw health. Source: OpenClaw's updating docs (docs.openclaw.ai/install/updating), read 9 December 2026.
 
 ### How do I uninstall OpenClaw?
 

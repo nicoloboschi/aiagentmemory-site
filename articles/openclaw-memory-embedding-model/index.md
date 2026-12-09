@@ -43,7 +43,7 @@ The default memory-core plugin gives the agent three tools:
 
 With an embedding provider configured, search is **hybrid**. A vector search (meaning) and a BM25 keyword search (exact tokens like IDs, env vars and code symbols) run in parallel, plus a filename search. If one path fails, the other runs alone.
 
-The final score multiplies three things: hybrid relevance, a **recency decay** and an importance score set at write time. Decay has a 30-day half-life, so a note from last month counts half as much. `MEMORY.md`, `USER.md` and undated files never decay. A fixed MMR step (lambda 0.7) then removes near-duplicate snippets so results aren't five copies of one note. The memory-search docs, read 6 December 2026, give these two values (the half-life line says a note from last month scores at 50%, and the MMR lambda is `0.7`), and the default source list is `["memory"]`, so transcripts stay out unless you add them.
+The final score multiplies three things: hybrid relevance, a **recency decay** and an importance score set at write time. Decay has a 30-day half-life, so a note from last month counts half as much. `MEMORY.md`, `USER.md` and undated files never decay. A fixed MMR step (lambda 0.7) then removes near-duplicate snippets so results aren't five copies of one note. The memory-search docs (read 6 December 2026) give the 30-day half-life and an MMR lambda of `0.7`. The default source list is `["memory"]`, so transcripts stay out unless you add them.
 
 Transcripts are opt-in: add `"sessions"` to `sources` and set `experimental.sessionMemory: true`. For more on how ranking by time works in memory systems, see [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/).
 
@@ -171,7 +171,7 @@ The 2026.12.4 changelog has one memory line, checked 7 December 2026 against [CH
 
 ### OpenClaw 2026.12.3 (5 December 2026)
 
-The previous stable release is [2026.12.3](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3), published 5 December 2026 and not a prerelease. Its changelog has few memory changes, but two affect search and maintenance. Checked 5 December 2026 against [CHANGELOG/2026.12.3.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.3.md).
+An earlier stable release is [2026.12.3](https://github.com/openclaw/openclaw/releases/tag/v2026.12.3), published 5 December 2026 and not a prerelease. Its changelog has few memory changes, but two affect search and maintenance. Checked 5 December 2026 against [CHANGELOG/2026.12.3.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.3.md).
 
 | Change | What you notice | Source |
 |---|---|---|
@@ -204,7 +204,7 @@ None of these change ranking or what gets saved, so there is nothing to re-test 
 
 ### OpenClaw 2026.10.35 (extended-stable patch, 6 December 2026)
 
-OpenClaw 2026.10.35 is a patch on the October line, marked extended-stable (its release notes call that OpenClaw's equivalent of LTS). It is not the newest release; 2026.12.4 is. Its one memory fix: memory wiki search stays responsive during large imports, and heading-only files no longer produce oversized chunks ([#188256](https://github.com/openclaw/openclaw/pull/188256), [#198996](https://github.com/openclaw/openclaw/pull/198996)). The GitHub release feed shows it on 6 December 2026. Source: [release notes](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35).
+OpenClaw 2026.10.35 is a patch on the October line, marked extended-stable (its release notes call that OpenClaw's equivalent of LTS). It is not the newest release; 2026.12.6 is. Its one memory fix: memory wiki search stays responsive during large imports, and heading-only files no longer produce oversized chunks ([#188256](https://github.com/openclaw/openclaw/pull/188256), [#198996](https://github.com/openclaw/openclaw/pull/198996)). The GitHub release feed shows it on 6 December 2026. Source: [release notes](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35).
 
 ### OpenClaw 2026.10.33 (18 November 2026) and 2026.11.7 (23 November 2026)
 

@@ -115,6 +115,14 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列�
 | 许可证 | MIT（LICENSE 文件，© OpenClaw Foundation） | 2026 年 12 月 6 日 |
 | 更新检查 | 默认开启；`update.checkOnStart: false` 会停止更新遥测和自动更新 | 2026 年 12 月 6 日 |
 
+## 如何更新 OpenClaw？
+
+运行 `openclaw update`，然后运行 `openclaw update status`，查看它选中的版本。更新程序会把新版本准备在正在运行的版本旁边，而不是覆盖它。更新后，运行 `openclaw gateway restart` 和 `openclaw health`。
+
+做重大更新前，先创建经过验证的备份。更新文档说，自动的配置副本不是完整状态备份。要退回较旧的版本，运行 `openclaw update --tag <version>`；文档把它称为明确的降级。先读发行说明：2026.12.6 的说明（2026 年 12 月 9 日）改动了记忆搜索和 `USER.md`，见上文。
+
+来源：OpenClaw 的更新文档（docs.openclaw.ai/install/updating），2026 年 12 月 9 日阅读。该文档还涵盖由其他账户运行的 Linux 系统服务，以及更新后的后台命令通知，本指南不重复这些内容。
+
 ## 先检查什么
 
 1. 运行 `openclaw gateway status`，然后在控制界面发一条消息。
@@ -147,6 +155,10 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列�
 ### OpenClaw 把记忆存在哪里？
 
 存在 agent 工作区里，默认是 ~/.openclaw/workspace。MEMORY.md 和 USER.md 会在每次会话开始时加载，memory/ 下按日期命名的每日笔记则通过 memory_search 工具搜索。默认开启的 Dreaming 每天 03:00 运行一次，把持久事实从每日笔记提升到 MEMORY.md。除非模型提供商或聊天平台收到你的提示词，所有内容都留在你自己的机器上。2026 年 12 月 7 日对照 OpenClaw 记忆和 Dreaming 文档核对。
+
+### 如何更新 OpenClaw，能退回旧版本吗？
+
+运行 openclaw update，然后运行 openclaw update status。对于 Git 安装，以及 npm、pnpm 或 Bun 全局安装，新版本会准备在正在运行的版本旁边，而不是覆盖它。做重大更新前，先创建经过验证的备份：更新文档说，自动的配置副本不是完整状态备份。要退回较旧的版本，运行 openclaw update --tag <version>。之后用 openclaw gateway restart 和 openclaw health 检查。来源：OpenClaw 的更新文档（docs.openclaw.ai/install/updating），2026 年 12 月 9 日阅读。
 
 ### 如何删除 OpenClaw 记住的内容？
 
