@@ -271,16 +271,16 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 
 | Tool | How it stores long-term memory | Notes |
 |---|---|---|
-| Mem0 | LLM-extracted facts in a vector store, with entity linking | Library or hosted platform |
+| [Mem0](https://docs.mem0.ai/core-concepts/how-it-works) | LLM-extracted facts in a vector store, with entity linking | Library, self-hosted server or hosted platform (Mem0's README, read 9 Dec 2026) |
 | LangGraph store | JSON documents under a namespace and key, which your code writes and searches | Your code decides what to write and when; read 7 Dec 2026 in [LangGraph's memory docs](https://docs.langchain.com/oss/python/langgraph/memory) |
 | Zep / Graphiti | Temporal knowledge graph; facts carry validity windows | Graphiti is open source; Zep is the managed service |
 | Letta | Agent-editable memory files in a git-backed filesystem | A full agent runtime, not a plug-in library |
 | LangMem | Any LangGraph store; hot-path tools or background extraction | Best fit if you already use LangGraph |
 | [Claude memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) | Claude writes what it learns to files under `/memories`, and reads them back in later conversations; your app runs each file operation and stores the files | Read 9 Dec 2026 from Anthropic's API docs. You choose where the files live, so you also own deletion |
-| Cognee | Knowledge graph plus vector and relational stores | Strong on turning documents into a graph |
+| [Cognee](https://github.com/topoteretes/cognee) | Knowledge graph plus vector and relational stores | Apache-2.0; self-hosted, or Cognee Cloud. Its README (read 9 Dec 2026) says Postgres as the graph store is a demo feature |
 | [OpenViking](/articles/openviking-agent-memory/) | Memories, documents and skills as Markdown files in one `viking://` tree, extracted after each session commit | AGPL-3.0 server; needs an embedding model and a VLM |
 | [AWS AgentCore Memory](/articles/building-smarter-ai-agents-agentcore-long-term-memory-deep-dive/) | Records extracted from events by semantic, preference, summary or episodic strategies; `IngestData` writes to long-term memory directly | Managed AWS service, priced per stored record |
-| [Hindsight](https://github.com/vectorize-io/hindsight) | Facts and experiences on Postgres, consolidated into observations and mental models; 4-way recall (semantic, BM25, graph, temporal) | MIT, every feature self-hostable; `reflect` reasons over memories; BEAM 1M 73.9 and 10M 64.1 (vendor-run) |
+| [Hindsight](https://github.com/vectorize-io/hindsight) | Facts and experiences on Postgres, consolidated into observations and mental models; 4-way recall (semantic, BM25, graph, temporal) | MIT, every feature self-hostable; `reflect` reasons over memories; BEAM 1M 73.9 and 10M 64.1 (vendor-run). Since v1.3.0 (24 Nov 2026) its knowledge banks keep documents as written, with no LLM reading them at ingest, apart from the memory bank ([Hindsight blog](https://hindsight.ai/oss/blog/2026/11/24/knowledge-banks)) |
 
 History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval (its benchmark cards, read 4 December 2026; the 8 December read confirmed the 27K BEAM 10M and 23.9K LongMemEval figures) against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
