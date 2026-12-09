@@ -186,6 +186,10 @@ Mnemosyne ships as one SQLite file and one pip install, with no server. Basic Me
 
 Hindsight, Graphiti, LangMem, MemPalace, Letta Code and Cognee's core can all be self-hosted from source under Apache-2.0 or MIT. Hindsight is the most complete of these: graph, temporal recall, consolidation and reflect are all in its MIT server. Watch for open-core limits: Mem0 moved graph memory to its paid platform, Cognee's Postgres graph backend is a demo with a licensed production version, and Supermemory's local server is a free binary whose source isn't public.
 
+### Is there one GitHub repo that holds the whole AI memory?
+
+No single open-source project covers every job. Each row in the table above covers part: Mem0 stores facts about users (Apache-2.0, 70,235 stars, 9 December 2026), Cognee builds graphs from documents and chats, Basic Memory keeps Markdown files. Hindsight (MIT, 66,849 stars) is the widest of the set in one server: agent memory, a knowledge bank for files (v1.3.0) and a Coding Agents package for 22 CLI agents. Its limits: it has no Google Drive, Gmail or Notion connectors, and each write calls an LLM.
+
 ### What is an LLM memory bank?
 
 A memory bank is an isolated store of memories for one user, agent or project. The term comes from the MemoryBank paper (Zhong et al., 2023) and is used by Hindsight (memory banks), Google's Vertex AI Agent Engine (Memory Bank) and several coding-agent setups that keep project notes in markdown files.

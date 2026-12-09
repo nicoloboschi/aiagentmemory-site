@@ -100,6 +100,8 @@ Each row comes from the vendor's own docs, opened 5 to 7 December 2026 (Hindsigh
 
 The first two are files people version and review, the same guardrails as code. The Hindsight row is written by the memory system, so it needs the review step in the guardrails below.
 
+Mem0 is not in the table because its docs describe no procedure store. Its docs index (docs.mem0.ai/llms.txt, read 9 December 2026) has no procedural-memory page; the nearest are Custom Instructions and Memory Operations: Add.
+
 ## Where Hindsight fits for procedures, and where it doesn't
 
 - **Win: MIT, free to self-host.** The full server is MIT-licensed. Mental models and consolidation, the parts that write procedures, are in the open-source version, so you can run them on your own machine.
@@ -222,4 +224,8 @@ Procedural memory controls behavior on every future task. CoALA notes that writi
 ### Is there a 2026 paper on procedural memory for language agents?
 
 Yes, a position paper: Leung, 'Procedural Memory for Language Agents: A Neurosymbolic Perspective on Explicit Goal Structure' (arXiv 2610.25996, 19 October 2026, one author). It argues that LLM agents fail long tasks partly because they have no explicit, editable record of how a task is done, and proposes Goal-Oriented Graphs, which encode goals and the steps that must come first. Its abstract reports no benchmark results, so treat it as a design argument, not a measured gain.
+
+### Does Mem0 have procedural memory?
+
+Not as a named memory type in its docs. Mem0's docs index (docs.mem0.ai/llms.txt, read 9 December 2026) has no procedural-memory page; the nearest pages are Custom Instructions and Memory Operations: Add. Mem0 is built to extract facts and preferences about users, so a procedure has to be saved as text you write yourself, or stored with the agent's own rules.
 

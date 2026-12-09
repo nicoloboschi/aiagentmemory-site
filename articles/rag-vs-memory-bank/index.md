@@ -90,6 +90,8 @@ Every figure in the table matches the paper's Table 3 (both LoCoMo columns and t
 
 Why it won, per the authors: raw history keeps more of the evidence a question needs, and extraction throws some away. Even given full access to their own stores, the memory systems trailed raw evidence. So **keep the raw messages** next to whatever you extract.
 
+The other side of the argument is a 2026 benchmark that blames plain retrieval. AMA-Bench (arXiv 2602.22769, submitted 26 February 2026, revised 27 May 2026) says existing memory systems "rely heavily on lossy similarity-based retrieval" and "fail to capture causal and objective information." Its authors' system, AMA-Agent, builds a causality graph and scores 57.22% on AMA-Bench, 11.16 points above the strongest baseline; the abstract does not say whether that gap is in points or relative. It is the authors' own benchmark and system, read 9 December 2026. Read the two papers together: retrieval over raw history wins on conversation tests, and cause-and-effect tasks are where similarity search is said to fail.
+
 How far this goes:
 
 - **Short histories.** LoCoMo conversations and LongMemEval's S set fit in a large context window. The authors list longer histories as future work, and say their evidence is "limited to offline conversation on public benchmarks."
