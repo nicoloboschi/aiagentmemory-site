@@ -183,7 +183,7 @@ In the ChatGPT desktop app, open Settings > Personalization and turn on Enable C
 
 ### Why don't my Codex memories update right away?
 
-By default a chat must sit idle for 6 hours before it can become a memory, and generation pauses when less than 25% of your rate limit is left. Each pass takes up to 16 chats, according to OpenAI's config reference (max_rollouts_per_startup), but only 2 in the Codex source at rust-v0.175.0 (the newest stable release, read 9 December). Chats older than 30 days are skipped by the reference, 10 days in the source (max_rollout_age_days). We could not tell which one a running Codex uses, so measure it on your own chats. You can change all of these with the memories keys in config.toml. Checked 6 December 2026.
+By default a chat must sit idle for 6 hours before it can become a memory, and generation pauses when less than 25% of your rate limit is left. Each pass takes up to 16 chats, according to OpenAI's config reference (max_rollouts_per_startup), but only 2 in the Codex source at rust-v0.175.0 (the newest stable release, read 9 December; the 0.177.0 alpha builds posted the same day are not stable and are not used here). Chats older than 30 days are skipped by the reference, 10 days in the source (max_rollout_age_days). We could not tell which one a running Codex uses, so measure it on your own chats. You can change all of these with the memories keys in config.toml. Checked 6 December 2026.
 
 ### Can Codex import Claude Code's memory?
 

@@ -144,7 +144,7 @@ The memory extraction and consolidation models can be set with `memories.extract
 
 ## Config changes in recent releases
 
-Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.175.0, read from the GitHub release list on 9 December 2026. None of these keys is in OpenAI's configuration reference copy read that day, so check the reference again before you rely on one.
+Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.175.0, read from the GitHub release list on 9 December 2026. Pre-release builds such as 0.177.0-alpha.2 (9 December) are left out. None of these keys is in OpenAI's configuration reference copy read that day, so check the reference again before you rely on one.
 
 | Release (date) | Change | Where |
 |---|---|---|
