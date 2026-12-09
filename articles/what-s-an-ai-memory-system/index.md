@@ -124,7 +124,17 @@ The same loop, as five widely used tools build it, per their own docs:
 | Inject | Your app decides which returned memories go in the prompt | Your app (or Zep's context block) | Root memory files go into the system prompt every turn | Your app, or Hindsight's plugins and LLM wrapper | Your app adds the results to the prompt |
 | Update | Each add runs a context lookup, then ADD-only: the new fact sits beside the old one, and retrieval ranks current facts first | Old fact is invalidated, not deleted, so history stays queryable | The agent edits its files | Related facts merge into observations that get refined | A profile is rewritten: pass the old one to the model and save a new one, which the docs say gets error-prone as it grows |
 
-Sources, re-read 5 to 7 December 2026: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) (7 December: its stores and its four retrieval signals, which the managed platform fuses) and its [v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [MemFS docs](https://docs.letta.com/concepts/memfs), LangGraph's [memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 7 December), and Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight), the agent itself (Letta), or your own code, which picks the hot-path or background timing (LangGraph).
+Two more, from their own docs (read 9 December 2026): Anthropic's memory tool for the Claude API, and the sessions feature of the OpenAI Agents SDK.
+
+| Step | [Claude memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) | [OpenAI Agents SDK sessions](https://openai.github.io/openai-agents-python/sessions/) |
+|---|---|---|
+| Write | Claude decides what to note and asks for a file write; your app runs it | Automatic: the SDK keeps the conversation history for one session ID across runs |
+| Store | Files under `/memories`, in storage your application controls | A session store per session ID; SQLite in the SDK's example |
+| Retrieve | Before a task starts, Claude checks `/memories` and reads the files it needs | Before each run, the runner loads that session's history |
+| Inject | The file contents go back to the model as tool results | The loaded history is put in front of the new input |
+| Update | Claude writes the changed notes back to the same files | Not named: the store holds conversation history, not extracted facts |
+
+Sources, re-read 5 to 9 December 2026: Mem0's [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-works) (7 December: its stores and its four retrieval signals, which the managed platform fuses) and its [v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3), the [Graphiti README](https://github.com/getzep/graphiti), Letta's [MemFS docs](https://docs.letta.com/concepts/memfs), LangGraph's [memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 7 December), and Hindsight's [README](https://github.com/vectorize-io/hindsight). The big split is **who decides what to save**: an extractor model (Mem0, Graphiti, Hindsight), the agent itself (Letta), or your own code, which picks the hot-path or background timing (LangGraph).
 
 Cloud platforms now ship the same parts as a managed service. [Azure AI Foundry memory](/articles/azure-ai-foundry-long-term-memory/) is in public preview; Microsoft says you pay for the chat and embedding models the store uses, and its pages list no separate memory meter (Microsoft Learn, read 2026-11-29).
 
@@ -197,7 +207,7 @@ The four steps of write, store, retrieve and inject each need a part. The extrac
 
 ### Who decides what gets saved, the model or the app?
 
-Either. In Mem0 and Hindsight an extractor model reads each exchange and picks the facts to keep; Mem0's add call makes one LLM call per write, and Hindsight's retain uses an LLM to pull out facts, dates and entities. In Letta the agent itself decides: it edits its memory files with file tools, and its MemFS docs describe the memory as a git repo the agent edits. The extractor route costs a model call per write; the agent-edits route depends on the agent making good choices about what to keep.
+Either. In Mem0 and Hindsight an extractor model reads each exchange and picks the facts to keep; Mem0's add call makes one LLM call per write, and Hindsight's retain uses an LLM to pull out facts, dates and entities. In Letta the agent itself decides: it edits its memory files with file tools, and its MemFS docs describe the memory as a git repo the agent edits. The extractor route costs a model call per write; the agent-edits route depends on the agent making good choices about what to keep. Anthropic's memory tool is the agent-edits route for the Claude API: Claude writes notes to files under /memories, and your app only runs the file operations (Claude API docs, read 9 December 2026).
 
 ### Can you see and change what ChatGPT remembers?
 

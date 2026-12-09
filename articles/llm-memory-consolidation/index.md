@@ -245,6 +245,8 @@ Consolidation is a lossy, LLM-driven rewrite of your data. These are the failure
 6. **Search both layers.** Retrieve consolidated memories for breadth and recent raw ones for freshness.
 7. **Test changed facts.** Build a few cases where a user changes a preference, then check which version the agent uses. The knowledge-update questions in LongMemEval are a good template.
 
+For the full design of long-term memory for a conversational AI, see [long term memory design for conversational AI](/articles/ai-agent-long-term-memory/).
+
 
 ## FAQ
 

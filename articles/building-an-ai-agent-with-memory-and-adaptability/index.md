@@ -1,6 +1,6 @@
 # AI Agent Long-Term Memory: Design for Conversational AI
 
-> AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 5 Dec 2026.
+> AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 9 Dec 2026.
 
 Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
@@ -276,6 +276,7 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 | Zep / Graphiti | Temporal knowledge graph; facts carry validity windows | Graphiti is open source; Zep is the managed service |
 | Letta | Agent-editable memory files in a git-backed filesystem | A full agent runtime, not a plug-in library |
 | LangMem | Any LangGraph store; hot-path tools or background extraction | Best fit if you already use LangGraph |
+| [Claude memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) | Claude writes what it learns to files under `/memories`, and reads them back in later conversations; your app runs each file operation and stores the files | Read 9 Dec 2026 from Anthropic's API docs. You choose where the files live, so you also own deletion |
 | Cognee | Knowledge graph plus vector and relational stores | Strong on turning documents into a graph |
 | [OpenViking](/articles/openviking-agent-memory/) | Memories, documents and skills as Markdown files in one `viking://` tree, extracted after each session commit | AGPL-3.0 server; needs an embedding model and a VLM |
 | [AWS AgentCore Memory](/articles/building-smarter-ai-agents-agentcore-long-term-memory-deep-dive/) | Records extracted from events by semantic, preference, summary or episodic strategies; `IngestData` writes to long-term memory directly | Managed AWS service, priced per stored record |

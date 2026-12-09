@@ -199,6 +199,8 @@ Published benchmarks won't match your task. A quick in-house test:
 
 Re-run the test when you switch models. Effective context differs a lot between models with the same advertised size.
 
+Memory that lives outside the window is covered in [AI agent memory](/articles/ai-agent-memory-explained/).
+
 
 ## FAQ
 

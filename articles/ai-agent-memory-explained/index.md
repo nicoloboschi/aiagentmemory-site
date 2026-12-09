@@ -66,7 +66,7 @@ The common split comes from cognitive psychology. The [CoALA paper](https://arxi
 
 **Procedural memory** stores how to act. For most agents this is the system prompt and a set of skills or rules. Some systems let the agent rewrite its own instructions after feedback; LangMem, for example, includes prompt optimization for this. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). One research form of it, learned routines from past web runs, is [agent workflow memory](/articles/agent-workflow-memory/).
 
-The real systems use their own names for these parts. The table maps six of them, using only what each system's README or docs say (opened 6 to 9 December 2026). "Not named" means the docs do not use a term for that part. The mapping to our four types is ours.
+The real systems use their own names for these parts. The table maps eight of them, using only what each system's README or docs say (opened 6 to 9 December 2026). "Not named" means the docs do not use a term for that part. The mapping to our four types is ours.
 
 | System | Working memory | Past events | Facts | How to act |
 |---|---|---|---|---|
@@ -76,6 +76,8 @@ The real systems use their own names for these parts. The table maps six of them
 | [Mem0](https://docs.mem0.ai/core-concepts/how-it-works) | Not a session buffer: by default it stores extracted memories, not a transcript | Not named as a type; memories are scoped by `user_id`, `agent_id` or `run_id` | Extracted facts, scoped by user | Not named |
 | [Hindsight](https://github.com/hindsightai/hindsight) | Not named | "Experiences": the agent's own experiences | "World facts", and "observations": evidence-backed beliefs built from many facts | Not named; its "mental models" are standing answers kept up to date, not rules |
 | [Graphiti](https://github.com/getzep/graphiti) (the engine in Zep) | Not named | "Episodes": the raw data each fact traces back to | Entities and facts, each with a validity window | Not named |
+| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/sessions/) (sessions, read 9 Dec 2026) | "Session" memory: the conversation history for one session ID, kept in a store (SQLite in its example) | Not named | Not named | Not named |
+| [Claude memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) (Claude API docs, read 9 Dec 2026) | Not named | Not named | Files under `/memories` that Claude writes and reads back in later conversations; your app runs each file operation and keeps the files | Not named |
 
 These categories overlap in practice. One stored item can be both an episode and a source of facts. The full taxonomy, with more examples, is in [types of memory in AI agents](/articles/ai-agents-memory-types/), and the cross-session side is covered in [AI agent long-term memory](/articles/ai-agent-long-term-memory/).
 

@@ -248,6 +248,8 @@ You can also store your induced AWM workflows in a bank and recall them by simil
 
 Hindsight's lead on long histories is real: on its own benchmark site it scores 94.6 on LongMemEval, and Mem0's comparison page shows it ahead of Mem0 by 9.8 and 15.5 points on BEAM 1M and 10M. Those are conversation-memory benchmarks, not web-agent tests, and they're vendor-run. The limits for this use: in its default modes every `retain` and consolidation calls an LLM, so log once per task, not per click, and it returns more context per retrieval than Mem0 by default, so set `max_tokens`. For a single agent on one website, a JSON file of workflows like the one above may be all you need. More in [Hindsight explained](/articles/ai-memory-hindsight/).
 
+For the general picture of agent memory, see [AI agent memory](/articles/ai-agent-memory-explained/), which covers the four memory types and where each tool keeps them.
+
 
 ## FAQ
 
