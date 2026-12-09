@@ -52,6 +52,10 @@ Stars measure attention, not quality. LangMem has few stars because it ships as 
 
 **Check the last commit, not only the star count.** Three of the repos above are quiet: [Memobase](https://github.com/memodb-io/memobase) has had no push since 11 January 2026, Microsoft's Kernel Memory none since 8 June 2026, and [MemoryOS](https://github.com/BAI-LAB/MemoryOS) none since 7 July 2026. The old `letta-ai/letta` repo moves rarely (last push 18 October 2026), but that is deliberate: work happens in `letta-code`. [Memori](https://github.com/MemoriLabs/Memori) has had no push since 3 October 2026. Everything else in the table was pushed within the last month. One project with a familiar name, [Memary](https://github.com/kingjulio8238/Memary), hasn't had a commit since October 2024.
 
+## Verbatim text or extracted facts: what the tests show
+
+Several projects in the table keep text as written (MemPalace, agent-memory, Basic Memory, OKF Agent Memory). Others, such as Mem0, Cognee and Hindsight, extract facts with an LLM when they write. Which works better is still open. In Hindsight's 7 December 2026 test on one model (Claude Haiku 5.5, Vectorize-run), its extraction memory and a raw log with search tied on accuracy, and the raw log was slower on chat questions. Bao et al. (arXiv 2610.30755) reached a similar result on short conversation benchmarks. The case for extraction is long histories and cost that grows with the log. The full comparison, with the numbers, is in [RAG vs agent memory](/articles/rag-vs-agent-memory/#is-a-raw-log-with-search-enough).
+
 ## How open is "open source"? Read the fine print
 
 Several projects are **open core**: the repo is open, but some features or the best-performing version are paid. Check these before you build on one.
@@ -216,7 +220,11 @@ It depends on the job. For user memory in a chat app, Mem0 (Apache-2.0, 70,244 s
 
 ### Which open-source memory system has the best benchmark scores?
 
-No single system wins every test, and every score here is vendor-run. Mem0's team made and ran DolphinBench (arXiv 2609.24971). In its Hermes setup with GPT-5.6-Luna, Mem0 scores 70.67% task accuracy, 1.2 points ahead of Hindsight at 69.50%. On its own pages, Hindsight reports 94.6 on LongMemEval S and 73.9 on BEAM 1M. Mem0's comparison page lists Mem0 at 94.4 on LongMemEval and 64.1 on BEAM 1M. Cognee's README self-reports 0.79 on BEAM 100K and 0.67 on BEAM 10M, on a 0-1 scale. Read the agent memory leaderboard before you trust one table.
+No single system wins every test, and every score here is vendor-run. Mem0's team made and ran DolphinBench (arXiv 2609.24971). In its Hermes setup with GPT-5.6-Luna, Mem0 scores 70.67% task accuracy, 1.2 points ahead of Hindsight at 69.50%. Hindsight's team says that 69.50 is wrong, because the setup never let recalled memory reach the agent; its own run on Claude Haiku 5.5 scores 71.3%, a different model, so the two don't compare. On its own pages, Hindsight reports 94.6 on LongMemEval S and 73.9 on BEAM 1M. Mem0's comparison page lists Mem0 at 94.4 on LongMemEval and 64.1 on BEAM 1M. Cognee's README self-reports 0.79 on BEAM 100K and 0.67 on BEAM 10M, on a 0-1 scale. Read the agent memory leaderboard before you trust one table.
+
+### Is a verbatim or file-based memory better than one that extracts facts?
+
+It depends on the test. Hindsight's 7 December 2026 post (run by its team) found its fact-extracting memory tied a raw log with search: 71.3% against 70.3% on 600 chat-recall questions, and 91.8% against 92.0% on help-desk tickets. The raw log's cost per ticket grew with history until it was 40% above Hindsight's. An October 2026 arXiv paper (Bao et al.) found plain RAG over raw chat history ranked first against several memory systems on short conversation tests. Verbatim tools such as MemPalace, agent-memory and Basic Memory keep the text as written; run both styles on your own questions.
 
 ### Which open-source memory works with Ollama and SQLite?
 

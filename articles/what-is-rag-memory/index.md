@@ -101,6 +101,22 @@ How far this goes:
 
 The takeaway for builders: start with RAG over raw history as your baseline, and measure. Add a memory system when the histories outgrow it, or when you need what plain RAG lacks: facts that update, per-user scope, and time-aware recall.
 
+## Is a raw log with search enough?
+
+A growing view says a log of every message, plus search over it, beats any memory layer. Hatchery's post "The bitter lesson for agent memory" makes that case. Hindsight's team ran the same comparison on one model and one harness (Claude Haiku 5.5). The figures below are from its [7 December 2026 post](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson), checked 9 December 2026. They are Vectorize-run, not independent.
+
+| Test | Hindsight | Raw log with search | What it measures |
+|---|---|---|---|
+| DolphinBench, 600 chat-recall questions, accuracy | 71.3% | 70.3% | Facts and preferences from months of chat. A tie. |
+| DolphinBench, median reply | 15.2 s | 22.9 s | Server-side times; Hindsight's end-to-end figure is 16.2 s |
+| TriageBench, 500 help-desk tickets, accuracy | 91.8% | 92.0% | A tie |
+| TriageBench, cost per ticket as history grows | flat | 40% above Hindsight's | The raw log pays on every read, so its cost follows the history it reads |
+| CL Bench, score before and after a schema migration | .581, then .449 | .451, then .215 | Learning a database across linked questions. Hindsight costs more per question here ($0.024 against $0.004) |
+
+What the post concedes: on questions about a user's past, the raw log was as accurate as Hindsight but slower, and most of its extra time went to the model calls that read the search results. It also says most benchmarks test single answers, and that Hatchery's CL Bench comparison had no memory system in it.
+
+The practical reading: a raw log with search is a strong baseline, so measure it first on your own questions, as the paper above suggests. Memory earns its write cost when the agent has to learn across a long run, or when reading the raw history gets more expensive as it grows.
+
 ## RAG vs long-term memory vs long context
 
 There's a third option people weigh: skip retrieval and put everything in a large context window.
@@ -125,7 +141,7 @@ Both differ from RAG the same way: they write and update per-user memories, whil
 
 ## Which memory products also store documents?
 
-Most memory products store only what the agent learns from chats. Hindsight, Supermemory, Zep and Cognee also take documents, each in its own way. Here is what each product's docs say, read 7 December 2026:
+Most memory products store only what the agent learns from chats. Hindsight, Supermemory, Zep and Cognee also take documents, each in its own way. Here is what each product's docs say, read 7 December 2026 (the Mem0, Zep and Supermemory rows were re-opened on 9 December 2026: Mem0's llms.txt lists "Multimodal Support", Zep's "Adding Business Data" page uses `graph.episode.add`, and Supermemory's llms.txt describes `superrag` as chunk-and-embed only, 5x cheaper):
 
 | Product | Documents and files | Chats and facts | Kept apart from memory? |
 |---|---|---|---|
@@ -228,6 +244,10 @@ Use RAG when answers come from a fixed knowledge base like docs or policies. Add
 ### Is naive RAG better than agent memory systems?
 
 On today's benchmarks, often. An October 2026 arXiv paper (Bao et al.) found plain RAG over raw chat history ranked first against the memory systems it tested, including Mem0, EverMemOS and MemMachine, in six of seven LoCoMo, LongMemEval, MEME and MemoryAgentBench settings, by 0.13 to 5.53 points. The authors limit the claim to offline conversation benchmarks and leave longer histories to future work, so treat it as the baseline to beat.
+
+### Is a raw message log with search enough, without a memory system?
+
+For simple recall, often yes. Hindsight's own 7 December 2026 test (run by its team, Claude Haiku 5.5) found a tie on 600 chat-recall questions: 71.3% for Hindsight, 70.3% for a raw log with search. The raw log lost on cost over time: in a help-desk test its cost per ticket grew until it was 40% above Hindsight's, which stayed flat. The same post says most benchmarks test single answers, so treat it as one vendor's view.
 
 ### Does agent memory replace RAG?
 

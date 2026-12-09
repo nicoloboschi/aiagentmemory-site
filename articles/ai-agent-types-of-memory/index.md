@@ -66,7 +66,7 @@ A second view sorts memory by its physical home. This is the split most LLM pape
 | **In-context** | Tokens in the current prompt (and their KV cache) | Every call; gone when the call ends | The chat history you resend |
 | **External (non-parametric)** | A database the app reads and writes | Any time, per user | A vector store, a knowledge graph, memory files |
 
-The RAG paper (Lewis et al., 2020) introduced the parametric vs non-parametric naming: a seq2seq model as parametric memory, a dense Wikipedia index as non-parametric memory. Weights hold general knowledge, but they can't be updated per user or per conversation.
+The RAG paper (Lewis et al., 2020) introduced the parametric vs non-parametric naming: a seq2seq model as parametric memory, a dense Wikipedia index as non-parametric memory. Weights hold general knowledge, but they can't be updated per user or per conversation. For how plain retrieval compares with agent memory, see [RAG vs agent memory](/articles/rag-vs-agent-memory/).
 
 The two views line up. Working memory is in-context. Episodic and semantic memory for agents are almost always external. Procedural memory spans all three: weights (implicit skill), code and prompts (explicit rules), and sometimes external skill files loaded on demand.
 

@@ -27,7 +27,7 @@ In April 2026 Mem0 shipped a new algorithm, described in its [README](https://gi
 
 The same release changed the open-source SDK in ways that push some users to look elsewhere. The [v2-to-v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) states "Graph memory is removed from the open-source SDK," the `enable_graph` and `graph_store` options are gone, and "OSS has no graph memory replacement." Graph memory now lives on the Platform, where the [pricing page](https://mem0.ai/pricing) lists it only on the Custom plan (checked 9 December 2026).
 
-Mem0 is still a solid default for user-preference memory in chat apps. For how the library works, see [what is Mem0](/articles/what-is-mem0-ai/). The common reasons to switch are:
+Mem0 is still a solid default for user-preference memory in chat apps. It also still leads on two measures in this article: the smallest context per retrieval (under 7K tokens on BEAM 10M, by its own measurement) and the top accuracy in DolphinBench, a test its team ran (see the table below). For how the library works, see [what is Mem0](/articles/what-is-mem0-ai/). The common reasons to switch are:
 
 1. You need **graph or temporal memory you can self-host**.
 2. You want facts that are **invalidated over time**, not only appended.
@@ -48,6 +48,8 @@ Mem0 is still a solid default for user-preference memory in chat apps. For how t
 | **LangMem** | Memory library for LangGraph | MIT | Yes (library) | Extracted memories in LangGraph's store | None (library) |
 
 Sources for the prices: each vendor's pricing page. Zep, Letta, Cognee and Supermemory were re-read on 9 December 2026 (Supermemory's licence and self-hosting cells were corrected on 7 December); Hindsight's prices are from its pricing page, re-read 9 December 2026. Prices change often, so check the linked pricing page before you commit.
+
+**Honcho** is not in the table. It is the alternative for peer-centric modelling: AGPL-3.0 (GitHub API, 9 December 2026), self-hosted on PostgreSQL with the pgvector extension (its README). Under the AGPL, a modified copy run as a network service must publish its changes. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/).
 
 ## Zep and Graphiti
 
@@ -142,6 +144,20 @@ LangMem and Graphiti have no score in the sources checked for this table, so non
 - **Letta's number is a test of files, not of a memory tool.** Letta's blog gives the 74.0 for an agent that reads the LoCoMo history from files, and says current memory benchmarks "may not be very meaningful."
 - **Other BEAM runs:** past.dev reports 90.65 on BEAM 1M with its own setup (GPT-5.6 Luna answers and judges), so Hindsight does not lead BEAM at every size. Read the [BEAM benchmark notes](/articles/memory-benchmark-statistics/) before you quote a BEAM lead.
 
+### DolphinBench: the one test run by Mem0's team
+
+DolphinBench (arXiv 2609.24971) has a Hermes agent answer 600 questions from months of chat. Mem0's team made and ran it, so Mem0 leads this table. Figures are Table 2 of the paper, read 9 December 2026, for the Hermes agent with GPT-5.6-Luna:
+
+| Memory system | Accuracy (%) | Total cost | Median latency |
+|---|---|---|---|
+| Mem0 | **70.67** | $96.21 | **37.69 s** |
+| Hindsight | 69.50 (disputed, see below) | **$84.65** | 55.31 s |
+| Honcho | 68.50 | $142.85 | 44.66 s |
+| Built-in Hermes memory | 65.67 | $61.48 | 44.35 s |
+| Supermemory | 59.17 | $345.64 | 52.68 s |
+
+Hindsight's team says the 69.50 is wrong: in this setup, it says, no recalled memory reached the agent. Its own run, on Claude Haiku 5.5 with its default recall of 4,096 tokens, scores 71.3% on the same 600 questions (its post of 7 December 2026, Vectorize-run). That is a different model from the table, so the two are not comparable. The fair summary: Mem0 leads this test, and Hindsight is close and cheaper, but slower.
+
 ## How active each project is
 
 Stars and the last push, from the GitHub API on 9 December 2026 (about 07:45 UTC). Stars show attention, not quality. The last-push column shows whether the code is moving.
@@ -196,11 +212,15 @@ No. Mem0's v2-to-v3 migration guide says 'Graph memory is removed from the open-
 
 ### Is Mem0 free?
 
-The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan: 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 and 10,000 once you connect your own LLM key, which pays for extraction. Higher limits and graph memory are on sales-led Custom plans. Mem0's pricing page, checked 9 December 2026, lists only these two plans: Free and Custom.
+The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan: 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 and 10,000 once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Higher limits and graph memory are on sales-led Custom plans. Mem0's pricing page (re-opened 9 December 2026) is titled 'Free and custom plans' and lists only those two.
 
 ### Which Mem0 alternative is cheapest?
 
 Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 6 and 7 December 2026.
+
+### Is Hindsight's benchmark lead over Mem0 fair?
+
+Read it with care. The BEAM and LongMemEval rows come from Mem0's own comparison page (Mem0 Platform) and from Hindsight's own site, so neither is independent. In DolphinBench, a test run by Mem0's team (arXiv 2609.24971, read 9 December 2026), Mem0 scores 70.67% and Hindsight 69.50%, with Hindsight cheaper ($84.65 against $96.21) but slower (55.31 s against 37.69 s median). Hindsight's team says its 69.50 is wrong, because that setup never let recalled memory reach the agent. Its own run on Claude Haiku 5.5 scores 71.3%, a different model, so it doesn't compare with the table.
 
 ### Which Mem0 alternative can run fully on a local model?
 
