@@ -9,7 +9,7 @@ On 2026-12-07, Ollama had the most GitHub stars of the 10 local LLM projects we 
 
 Local runners do not keep memory. Ollama, LM Studio and llama.cpp process each request on its own. If you want a local model to remember past chats, see [how to give a local LLM memory](/articles/how-to-give-local-llm-memory/), [Claude Code with Ollama](/articles/claude-code-ollama/) and [codex ollama](/articles/codex-ollama/).
 
-For the same kind of numbers on agent memory projects, see [agent memory statistics](/articles/agent-memory-statistics/). For coding agents, see [AI coding agent statistics](/articles/ai-coding-agent-statistics/).
+For the same kind of numbers on agent memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/). For coding agents, see [AI coding agent statistics](/articles/ai-coding-agent-statistics/).
 
 ## Local LLM GitHub statistics
 

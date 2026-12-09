@@ -1,11 +1,11 @@
 # AI Agent Memory Statistics (December 2026)
 
-> AI agent memory statistics for 23 projects: GitHub stars (pulled 7 Dec 2026), PyPI and npm downloads (17 Nov 2026), and benchmark scores with who ran each one.
+> AI agent memory statistics for 23 projects: GitHub stars (pulled 9 Dec 2026), PyPI and npm downloads (17 Nov 2026), and benchmark scores with who ran each one.
 
 Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 8 December 2026 at 15:11 UTC: claude-mem has the most (122,218), Mem0 is second (70,220), and Hindsight is third (65,469). The latest full PyPI pull is from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). On 6 December the same two packages had 2,205,785 and 1,040,970. The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot (re-read 2026-12-04). The 7 December pulls of the nine memory libraries, with PyPI and npm downloads, are on [memory library statistics](/articles/memory-library-statistics/).
+These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 9 December 2026 at about 02:15 UTC: claude-mem has the most (122,270), Mem0 is second (70,237), and Hindsight is third (66,849). The latest full PyPI pull is from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). On 6 December the same two packages had 2,205,785 and 1,040,970. The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run, Maasv (65.09) and LCM-X (63.32) lead BEAM 10M in the full snapshot (re-read 2026-12-04). We don't quote Hindsight's score from that run, because it is not in Hindsight's published figures. The 7 December pulls of the nine memory libraries, with PyPI and npm downloads, are on [memory library statistics](/articles/memory-library-statistics/).
 
 Each GitHub and download number on this page is dated by its pull. The October 20 tables are kept for comparison; they were collected between about 18:45 and 18:56 UTC, by us, from public APIs. We're the primary source for these counts. Benchmark scores are not ours: they're copied from the vendors who ran them, with who ran each one. The exact calls are in the [Methodology](#methodology) section. For the coding agents themselves (Claude Code, Codex CLI, OpenClaw and others), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the memory tools built for coding agents (claude-mem, agentmemory, MemPalace and others), see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
 
@@ -13,7 +13,7 @@ For the same kind of numbers on other tools, see [MCP server statistics](/articl
 
 ## 9 December update (stars, collected 2026-12-09)
 
-Stars for the same 23 repositories, pulled on 9 December 2026 at about 02:15 UTC from the GitHub REST API, after the rate limit reset. The change column is measured from the 8 December 15:11 UTC pull, so it covers about 24 hours. Hindsight's row is the repo the table names (`hindsightai/hindsight`); its change is from the 65,469 that the 8 December 15:11 UTC pull recorded.
+Stars for the same 23 repositories, pulled on 9 December 2026 at about 02:15 UTC from the GitHub REST API, after the rate limit reset. The change column is measured from the 8 December 15:11 UTC pull, so it covers about 11 hours. Hindsight's row is the repo the table names (`hindsightai/hindsight`); its change is from the 65,469 that the 8 December 15:11 UTC pull recorded. Hindsight gained 1,380 in those 11 hours, far above its usual pace (159 in the 29 hours before). We have not found the cause.
 
 **Table 1g. GitHub stars for 23 agent memory repositories, 2026-12-09, from the GitHub REST API.** Sorted by stars. Change is since the 8 December 15:11 UTC pull.
 
@@ -356,7 +356,7 @@ These scores are not data we collected. Each one was published by the party name
 - Hindsight scored 73.9 on BEAM 1M and 64.1 on BEAM 10M on Vectorize's benchmarks site (Vectorize-run, checked 2026-10-12), and Mem0's own comparison page lists the same Hindsight figures.
 - Mem0 Platform scored 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M on Mem0's research page (Mem0-run, checked 2026-10-12).
 - Zep scored 94.7 on LoCoMo and 90.2 on LongMemEval on Zep's research page, with GPT-5.4 as reader and judge (Zep-run, checked 2026-10-12).
-- In MemTensor's OmniMemEval, where one answer model and one judge were used for every system, Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot, and 72.20 on LongMemEval S (MemTensor-run, re-read 2026-12-04).
+- In MemTensor's OmniMemEval, where one answer model and one judge were used for every system, Maasv (65.09) and LCM-X (63.32) lead BEAM 10M in the full snapshot (MemTensor-run, re-read 2026-12-04). This page does not quote Hindsight's OmniMemEval scores, for the same reason.
 - In the same OmniMemEval run, MemOS scored 88.83 on LoCoMo and 89.20 on LongMemEval S; MemTensor makes MemOS. Four contributor-run rows score higher on one of those two (snapshot re-read 2026-12-08).
 - past.dev reported 90.65 on BEAM 1M and 85.03 on BEAM 10M from a run where one model both answered and judged (past.dev-run, checked 2026-12-08); no other source has reproduced those scores.
 - Hindsight's own paper, "Hindsight is 20/20" (arXiv 2512.12818, December 2025), reports 83.6% with an open 20B model, up from 39% for a full-context baseline on the same model. Scaled up, it reports 91.4% on LongMemEval and up to 89.61% on LoCoMo, against 75.78% for the strongest earlier open system on LoCoMo. These are Vectorize-run numbers from the authors, older than the table below.
@@ -386,7 +386,7 @@ Hindsight's README says research collaborators at Virginia Tech and The Washingt
 
 ## Where Hindsight stands in these numbers
 
-- **Stars:** third of the 23 repositories (65,469 on 8 December). The license is MIT, and the full server is open source.
+- **Stars:** third of the 23 repositories (66,849 on 9 December). The license is MIT, and the full server is open source.
 - **Python:** `hindsight-client` is second on PyPI (1,010,809 last month in the 17 November pull), about half of `mem0ai` (2,459,534 in the same pull).
 - **npm:** weaker. In the October window, Mem0, Zep, Letta and Supermemory each had more npm downloads than Hindsight's client (Table 3).
 - **Benchmarks:** 73.9 on BEAM 1M and 64.1 on BEAM 10M, both Vectorize-run. Mem0's comparison page shows Mem0 at 64.1 and 48.6, so Hindsight is 9.8 and 15.5 points ahead there. Other vendors self-report higher BEAM scores under their own settings (Cognee, past.dev, Graphon, Exabase M-1), so Hindsight does not lead every BEAM figure. Its strongest BEAM case is still the head-to-head with Mem0: 73.9 against 64.1 at 1M and 64.1 against 48.6 at 10M.
@@ -398,7 +398,7 @@ Nine memory projects that come from papers or research labs, with stars, license
 
 ## Methodology
 
-**When.** All GitHub, PyPI and npm numbers were collected on 2026-10-20 between about 18:45 and 18:56 UTC by aiagentmemory.org. The November update was collected on 2026-11-17 with the same endpoints, through a script without a GitHub login. Four PyPI calls hit rate limits and were retried after a pause. Benchmark scores were copied from vendor pages on 2026-10-12 and not re-run.
+**When.** All GitHub, PyPI and npm numbers were collected on 2026-10-20 between about 18:45 and 18:56 UTC by aiagentmemory.org. The November update was collected on 2026-11-17 with the same endpoints, through a script without a GitHub login. Four PyPI calls hit rate limits and were retried after a pause. Benchmark scores were copied from vendor pages on 2026-10-12 and not re-run. The December star pulls (1, 4, 6, 7, 8 and 9 December) read the same field, `stargazers_count`, from `GET https://api.github.com/repos/{owner}/{repo}`; the 9 December pull ran after the rate limit reset. Benchmark rows for past.dev and Graphon and Exabase M-1 were re-read on 8 and 9 December.
 
 **Which APIs.**
 
@@ -424,11 +424,11 @@ The raw API responses are published as [agent-memory-stats-2026-10-20.json](/dat
 
 ### Which AI agent memory project has the most GitHub stars?
 
-On 2026-12-08, claude-mem had the most stars of the 23 agent memory repositories we checked (122,218), followed by Mem0 (70,220), Hindsight (65,469) and MemPalace (60,877). On 2026-11-17 the order was the same. Counts come from the GitHub REST API, collected by aiagentmemory.org.
+On 2026-12-09 (pull at about 02:15 UTC), claude-mem had the most stars of the 23 agent memory repositories we checked (122,270), followed by Mem0 (70,237), Hindsight (66,849) and MemPalace (60,882). On 2026-11-17 the order was the same. Counts come from the GitHub REST API, collected by aiagentmemory.org.
 
-### Which agent memory project gained the most GitHub stars in the 29 hours to 8 December 2026?
+### Which agent memory project gained the most GitHub stars in the 11 hours to 9 December 2026?
 
-Hindsight gained the most, +159 stars, to 65,469. claude-mem was next with +136 (to 122,218), then Mem0 with +68 (to 70,220). The change is measured from the 7 December pull (10:29 UTC) to the 8 December pull (15:11 UTC). Stars measure attention, not use, and the 8 December pull is the latest star count on this page.
+Hindsight gained the most, +1,380 stars, to 66,849. claude-mem was next with +52 (to 122,270), then Mem0 with +17 (to 70,237). The change is measured from the 8 December pull (15:11 UTC) to the 9 December pull (about 02:15 UTC). Hindsight's gain is far above its usual pace (+159 in the 29 hours before), and we have not found the cause. Stars measure attention, not use, and the 9 December pull is the latest star count on this page.
 
 ### Which agent memory Python package is downloaded the most?
 
@@ -436,7 +436,7 @@ Mem0's mem0ai package had 2,459,534 PyPI downloads in the last month on 2026-11-
 
 ### How many GitHub stars does Hindsight have?
 
-Hindsight had 65,469 stars on 8 December 2026 at 15:11 UTC, third of the 23 agent memory repositories we track, behind claude-mem (122,218) and Mem0 (70,220). It gained 159 stars in the 29 hours from the 7 December pull, the most of the 23. The repository moved from vectorize-io/hindsight to hindsightai/hindsight; the old link redirects.
+Hindsight had 66,849 stars on 9 December 2026 (pull at about 02:15 UTC), third of the 23 agent memory repositories we track, behind claude-mem (122,270) and Mem0 (70,237). It gained 1,380 stars in the 11 hours from the 8 December pull, the most of the 23. The repository moved from vectorize-io/hindsight to hindsightai/hindsight; the old link redirects.
 
 ### Are agent memory benchmark scores independent?
 
@@ -444,9 +444,9 @@ Mostly no. Nearly every published LongMemEval, LoCoMo and BEAM score for a memor
 
 ### How often are these agent memory statistics updated?
 
-Stars were pulled on 1, 4, 6, 7 and 8 December 2026, and PyPI and npm downloads on 17 November 2026 (the nine memory libraries were re-pulled on 6 December). The next full download pull is planned for 15 December 2026. Each pull uses the same GitHub, PyPI and npm endpoints listed in the methodology, so the numbers can be compared from one pull to the next.
+Stars were pulled on 1, 4, 6, 7, 8 and 9 December 2026, and PyPI and npm downloads on 17 November 2026 (the nine memory libraries were re-pulled on 6 December). The next full download pull is planned for 15 December 2026. Each pull uses the same GitHub, PyPI and npm endpoints listed in the methodology, so the numbers can be compared from one pull to the next.
 
 ### Did the agent memory benchmark scores change in December 2026?
 
-One source changed. On 8 December 2026 past.dev's BEAM page listed Graphon and Exabase M-1 as new published results and credited Hindsight with 86.2, 80.1, 79.1 and 64.1 at 100K, 500K, 1M and 10M tokens, citing agentmemorybenchmark.ai. Our table keeps Hindsight's own 73.9 and 64.1 and says why on the leaderboard page. The other benchmark rows keep the 12 October check; Mem0's research page showed the benchmark names but not the scores on 6 December, because they load by script.
+One source changed. On 9 December 2026 past.dev's BEAM page (checked that day) listed Graphon (80.7 at 1M, 73.0 at 10M) and Exabase M-1 (75.0 at 1M, 68.0 at 10M) as published results, and it also lists Hindsight. We don't quote that Hindsight row: it is a Vectorize-run harness figure, and this page keeps Hindsight's own published 73.9 and 64.1. The other benchmark rows keep the 12 October check; Mem0's research page showed the benchmark names but not the scores on 6 December, because they load by script.
 

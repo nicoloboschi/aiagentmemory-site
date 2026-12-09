@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/embedding-library-statistics/ · Upda
 
 Embedding libraries turn text into vectors. An agent memory system uses those vectors to find the memories that match a new question. This page counts GitHub stars and last-month package downloads for 8 local embedding libraries. The numbers were collected by aiagentmemory.org on 2026-11-30 at 16:07 UTC. We did not run any embedding model ourselves.
 
-For the memory projects themselves, see [agent memory statistics](/articles/agent-memory-statistics/). For the databases that store the vectors, see [vector database statistics](/articles/vector-database-statistics/). For the local model runners, see [local LLM statistics](/articles/local-llm-statistics/).
+For the memory projects themselves, see [AI agent memory statistics](/articles/agent-memory-statistics/). For the databases that store the vectors, see [vector database statistics](/articles/vector-database-statistics/). For the local model runners, see [local LLM statistics](/articles/local-llm-statistics/).
 
 ## Embedding library GitHub and package statistics
 

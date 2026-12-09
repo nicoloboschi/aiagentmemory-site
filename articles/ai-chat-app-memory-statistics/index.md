@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/ai-chat-app-memory-statistics/ · Upd
 
 **Short answer:** on 28 November 2026, **Open WebUI** is the most-starred of eight open-source AI chat apps we checked, at 159,730 stars. Five of the eight describe a memory feature in their own docs or README: **Open WebUI**, **LibreChat**, **LobeChat**, **AnythingLLM** and **Jan**. We did not confirm one for **Cherry Studio**, **SillyTavern** or **Khoj** from their own docs.
 
-These are the chat apps people run themselves, not agent frameworks. Their memory is usually a short list of facts about the user, not a full memory server. For the wider market, see [agent memory statistics](/articles/agent-memory-statistics/). For agents that run on a server, see [open-source personal AI agent statistics](/articles/personal-ai-agent-statistics/).
+These are the chat apps people run themselves, not agent frameworks. Their memory is usually a short list of facts about the user, not a full memory server. For the wider market, see [AI agent memory statistics](/articles/agent-memory-statistics/). For agents that run on a server, see [open-source personal AI agent statistics](/articles/personal-ai-agent-statistics/).
 
 ## Apps, with stars and license
 
