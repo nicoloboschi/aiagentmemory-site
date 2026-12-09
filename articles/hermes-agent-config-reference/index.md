@@ -1,8 +1,8 @@
 # Hermes Agent config.yaml Reference: Main Sections and Keys (2026)
 
-> The main sections and keys of Hermes Agent's config.yaml, with the example value and a one-line meaning for each. Covers model, memory, compression, terminal, agent and delegation. Checked against the Hermes docs and its example config on 2026-11-26, and against the example config at the v1.0.0 tag on 2026-12-08.
+> The main sections and keys of Hermes Agent's config.yaml, with the example value and a one-line meaning for each. Covers model, memory, compression, terminal, agent and delegation. Checked against the Hermes docs and its example config on 2026-11-26, against the example config at the v1.0.0 tag on 2026-12-08, and against the example config on the main branch on 2026-12-09.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-config-reference/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-config-reference/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 Hermes Agent keeps its settings in `~/.hermes/config.yaml`. Secrets (API keys, bot tokens) go in `~/.hermes/.env`. The config file wins for every non-secret setting when both are set.
@@ -54,7 +54,7 @@ Useful commands, from the Hermes docs:
 | `code_execution` | Limits for code run through the agent |
 | `delegation` | Limits for sub-agents |
 | `display` | What the interface shows: busy-input mode, streaming, skin, bell |
-| `telemetry` | Telemetry settings |
+| `telemetry` | Telemetry settings (commented out in the example) |
 | `auth` | Login flow for provider accounts |
 | `updates` | Update checks and backups |
 
@@ -82,9 +82,9 @@ Example values are from `cli-config.yaml.example` in the Hermes repo. Where that
 | `memory.memory_char_limit` | `2200` | Size limit for MEMORY.md, about 800 tokens |
 | `memory.user_char_limit` | `1375` | Size limit for USER.md, about 500 tokens |
 | `memory.nudge_interval` | `10` | Reminds the agent to save memories every N user turns. `0` turns it off |
-| `agent.max_turns` | `500` | Maximum tool-calling steps in one conversation |
+| `agent.max_turns` | `500` (commented) | Caps tool-calling steps in one conversation. The example's default is unlimited; the 500 is a sample |
 | `agent.reasoning_effort` | `"medium"` | How hard the model thinks, for models that support it |
-| `delegation.max_iterations` | `250` | Maximum tool-calling turns for each sub-agent |
+| `delegation.max_iterations` | `null` (commented) | Tool-calling turns for each sub-agent. `null` means unlimited, like `agent.max_turns`; a positive number caps each child |
 | `cron.catch_up_missed` | `true` | Runs recurring jobs missed during planned downtime. `false` skips past-grace misses |
 | `display.busy_input_mode` | `interrupt` | What happens when you type while the agent is busy: `interrupt` (default), `queue` or `steer` |
 | `display.streaming` | `true` | Shows the reply as it is written |
@@ -125,7 +125,7 @@ These are second-level keys from the same example file, read on 2026-11-26. Valu
 | `code_execution.timeout` | `300` | Seconds a script may run before it is stopped |
 | `code_execution.max_tool_calls` | `50` | Tool calls a single script may make |
 | `delegation.max_concurrent_children` | `10` (commented) | Sub-agents that may run in parallel in one batch |
-| `delegation.max_spawn_depth` | `1` (commented) | How many levels of sub-agents may start sub-agents. Allowed range 1 to 3 |
+| `delegation.max_spawn_depth` | `1` (commented) | How many levels of sub-agents may start sub-agents. Default 1 (flat). The file gives a floor of 1 and no ceiling |
 | `stt.provider` | `"local"` (commented) | Speech-to-text engine. Auto-detected if omitted |
 | `display.show_reasoning` | `true` (commented) | Shows the model's thinking above each response |
 | `display.bell_on_complete` | `false` | Terminal bell when the agent finishes. Works over SSH |
