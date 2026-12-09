@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes below were re-checked on 8 December 2026, and the settings paths on 7 December 2026.
+**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes below were re-checked on 8 and 9 December 2026, and the settings paths on 7 December 2026.
 
 ## What is AI memory?
 
@@ -37,6 +37,8 @@ Every AI memory system, from a consumer chatbot to a custom agent, runs the same
 2. **Store.** The saved items go into a database tied to your account. That might be a list of short text notes, your full chat log, or vector embeddings that allow search by meaning.
 3. **Retrieve.** When you send a new message, the app looks up what's relevant. It may load a fixed set of notes every time, or search past chats for anything related to your question.
 4. **Inject.** The app adds the retrieved items to the model's input, usually in the hidden system prompt, then sends everything to the model.
+
+For the same loop written as code, with the memory calls an agent makes, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
 The model never touches the database. It only reads the text the app chose to include. That's why memory can feel patchy: if retrieval misses something, the model can't know it ever existed.
 
@@ -172,10 +174,6 @@ The language model itself forgets everything after each reply. Memory is a featu
 ### What is AI memory called?
 
 It goes by several names. Apps call it memory, saved memories, personal context or chat history reference. Researchers split it into parametric memory (knowledge in the model's weights), working or short-term memory (the context window), and long-term or external memory (stored outside the model). Agent builders often use episodic, semantic and procedural memory.
-
-### How does AI agent memory work?
-
-An agent memory layer runs in four steps around the model: it extracts facts from each exchange, stores them with their dates and links, searches them before the next model call, and puts the results in the prompt. Hindsight exposes these as retain, recall and reflect; Mem0 exposes add, search, update and delete. The model itself keeps nothing between calls.
 
 ### Does ChatGPT remember everything I say?
 

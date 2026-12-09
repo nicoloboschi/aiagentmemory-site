@@ -2,7 +2,7 @@
 
 > AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 5 Dec 2026.
 
-Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
@@ -136,6 +136,8 @@ Yang et al. ([arXiv 2611.03930](https://arxiv.org/abs/2611.03930), November 2026
 **The most common leak isn't a missing filter. It's a filter that passes when the key is empty.** CrewAI's memory had this bug until a fix was merged on 23 October 2026 (GitHub PR #8400, checked 6 Dec 2026). A record saved with `private=True` but no `source` was returned to every caller, because `None == None` was true in the filter. [PR #8400](https://github.com/crewAIInc/crewAI/pull/8400) fixed it. The details are on [AI agent framework comparison](/articles/ai-agent-framework-comparison/#crewai-one-unified-memory-class).
 
 The same thing happens in a from-scratch store. A `WHERE user_id = ?` with an empty string matches every row saved with an empty string. Three rules prevent it: refuse reads and writes with no scope key; never use "no key" as a shared bucket (give shared memory its own explicit key, such as `"shared:team-a"`); and test across users. Save a fact as user A, then search as user B and as an empty key, and check that both get nothing. Run this test in CI. It is the cheapest check here and catches the bug that does the most harm.
+
+Some servers add a second guard on the write side. Hindsight's README says its banks are isolated from each other, and its opt-in Memory Defense scans every retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage (checked 9 December 2026). That limits what gets stored; it does not replace the scope key, so a call with no bank or user ID should still fail. Memory Defense is off until you turn it on per bank.
 
 ### Mistakes that show up after weeks of use
 
@@ -281,7 +283,7 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 
 History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval (its benchmark cards, read 4 December 2026; the 8 December read confirmed the 27K BEAM 10M and 23.9K LongMemEval figures) against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
-Checked numbers for long-term memory, re-read 8 December 2026 from Mem0's comparison page, which lists both systems (every figure below matches the page on 8 December). All of them are vendor-run:
+Checked numbers for long-term memory, re-read 9 December 2026 from Mem0's comparison page, which lists both systems (every figure below matches the page on 9 December; the 8 December read agreed). All of them are vendor-run:
 
 | Test | Hindsight | Mem0 Platform |
 |---|---|---|

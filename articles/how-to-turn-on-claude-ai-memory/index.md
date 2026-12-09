@@ -13,7 +13,7 @@ That covers the chat apps. Developers building on the Claude API get a different
 
 **Yes. Claude has two ways to remember across conversations. Memory saves facts and context as topics you can read and edit, and Claude uses them in new chats. Chat search lets Claude look up relevant past conversations with a retrieval tool call when you refer to earlier work. Both are optional and adjustable in Settings.**
 
-The details, per Anthropic's [chat search and memory article](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context):
+For how any AI memory feature moves facts from a chat into the next prompt, see [how does memory work in AI](/articles/how-ai-memory-works/). The details, per Anthropic's [chat search and memory article](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context):
 
 - **Memory** "saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end." You can also ask Claude directly to remember something.
 - **Chat search** works across non-project chats, and within a project for that project's chats. It uses RAG and shows up as a tool call in the conversation. It's on Pro, Max, Ultra, Team and Enterprise, not Free.

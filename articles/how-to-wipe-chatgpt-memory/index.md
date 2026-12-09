@@ -11,7 +11,7 @@ To **find ChatGPT memory**, open **Settings > Personalization > Memory**. There 
 
 **ChatGPT memory is the feature that lets ChatGPT reuse details from earlier chats to personalize new ones.** Depending on plan and region, OpenAI says it can draw on past chats, saved memories, custom instructions, files in your Library or Space, and connected apps such as Gmail ([Memory in ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt), OpenAI's help page, re-checked November 2, 2026).
 
-It isn't a full transcript. OpenAI states that memory "does not retain every detail from every conversation" and that ChatGPT picks what seems relevant to each answer. It's also separate from your **chat history** in the sidebar, which is just the list of past conversations.
+It isn't a full transcript. OpenAI states that memory "does not retain every detail from every conversation" and that ChatGPT picks what seems relevant to each answer. It's also separate from your **chat history** in the sidebar, which is just the list of past conversations. For the write, store, retrieve and inject steps behind any memory feature, including this one, see [how does memory work in AI](/articles/how-ai-memory-works/).
 
 Memory is available on Free as well as paid plans. Free users got saved memories first and, from June 2025, references to recent conversations ([ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)).
 

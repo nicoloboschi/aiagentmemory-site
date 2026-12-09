@@ -2,12 +2,12 @@
 
 > Agents forget between calls by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
 
-Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
 
-This guide covers what agent memory is, the four memory types, how memory systems write and retrieve data, how they're evaluated, and the main tools you can use today. The numbers and quotes in its dated tables were re-read between 5 and 8 December 2026, and each says where it came from.
+This guide covers what agent memory is, the four memory types, how memory systems write and retrieve data, how they're evaluated, and the main tools you can use today. The numbers and quotes in its dated tables were re-read between 5 and 9 December 2026, and each says where it came from.
 
 ## What is AI agent memory?
 
@@ -66,10 +66,11 @@ The common split comes from cognitive psychology. The [CoALA paper](https://arxi
 
 **Procedural memory** stores how to act. For most agents this is the system prompt and a set of skills or rules. Some systems let the agent rewrite its own instructions after feedback; LangMem, for example, includes prompt optimization for this. See [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). One research form of it, learned routines from past web runs, is [agent workflow memory](/articles/agent-workflow-memory/).
 
-The real systems use their own names for these parts. The table maps five of them, using only what each system's README or docs say (opened 6 and 7 December 2026). "Not named" means the docs do not use a term for that part. The mapping to our four types is ours.
+The real systems use their own names for these parts. The table maps six of them, using only what each system's README or docs say (opened 6 to 9 December 2026). "Not named" means the docs do not use a term for that part. The mapping to our four types is ours.
 
 | System | Working memory | Past events | Facts | How to act |
 |---|---|---|---|---|
+| [ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) | Not named in its memory help page | "Reference chat history": past chats it can draw on | "Saved memories", stored separately from chat history | Custom instructions, a separate setting (not part of memory) |
 | [LangGraph](https://docs.langchain.com/oss/python/langgraph/memory) | Short-term memory: message history within one session | "Experiences": past agent actions | "Facts about a user", saved under a namespace | "Agent system prompt", which the agent can refine with reflection |
 | [Letta](https://docs.letta.com/concepts/memfs) | The context window; files at the memory root load into the system prompt every turn | Not named; folders with their own index stay out of context until needed | `human.md` and `persona.md`, loaded every turn | A `skills/` folder, one `SKILL.md` per skill |
 | [Mem0](https://docs.mem0.ai/core-concepts/how-it-works) | Not a session buffer: by default it stores extracted memories, not a transcript | Not named as a type; memories are scoped by `user_id`, `agent_id` or `run_id` | Extracted facts, scoped by user | Not named |
@@ -183,14 +184,16 @@ A few short notes on where each one fits, based on what the projects say about t
 - **Supermemory** bundles memory with RAG, file processing and connectors (Google Drive, Notion, Gmail).
 - **Hindsight** (built by Vectorize) is aimed at agents that should learn from experience: it consolidates facts into observations and mental models, and its `reflect` operation reasons over stored memories. On the long-history BEAM tests it reports 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6 (vendor-run), ships every feature in the MIT server, and one Coding Agents package covers 22 CLI agents, Claude Code, Codex, Cursor and Copilot among them, on top of 60+ integrations. Other vendors self-report higher BEAM scores under their own settings, so the BEAM figures are not a ranking. The costs: each write calls an LLM, it returns more context per retrieval than Mem0 unless you lower `max_tokens`, and its README says it "may be overkill" for simple n8n-style workflows. On DolphinBench, a test of over 600 agent tasks that Mem0's own team ran (arXiv 2609.24971, Table 2, read 8 December 2026), Hindsight came second on accuracy with Hermes and GPT-5.6-Luna: 69.50% against Mem0's 70.67%. It cost less in total ($84.65 against $96.21) and answered more slowly (median 55.31 s against 37.69 s). Mem0 leads that test.
 
-Numbers and quotes re-read on 5 to 8 December 2026:
+Numbers and quotes re-read on 5 to 9 December 2026:
 
 | Claim | Value | Where it was read |
 |---|---|---|
 | Mem0 GitHub stars | 70,220; license Apache-2.0 | [GitHub API](https://api.github.com/repos/mem0ai/mem0), 8 Dec 2026 |
-| Mem0 retrieval signals | Platform: semantic, keyword, entity, temporal. Open-source library: depends on your vector store; entity boost only | [Mem0 how it works](https://docs.mem0.ai/core-concepts/how-it-works), 7 Dec 2026 |
-| Mem0 vs Hindsight BEAM 1M / 10M | Hindsight 73.9 / 64.1; Mem0 64.1 / 48.6 (Mem0 ran the comparison) | [Mem0 comparison page](https://mem0.ai/compare/mem0-vs-hindsight), 7 Dec 2026 |
-| LangGraph short-term memory | "tracks the ongoing conversation by maintaining message history within a session" | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) |
+| Mem0 retrieval signals | Platform: semantic, keyword, entity, temporal. Open-source library: depends on your vector store and optional reranker; entity boost only | [Mem0 how it works](https://docs.mem0.ai/core-concepts/how-it-works), 9 Dec 2026 |
+| Mem0 vs Hindsight BEAM 1M / 10M | Hindsight 73.9 / 64.1; Mem0 64.1 / 48.6 (Mem0 ran the comparison) | [Mem0 comparison page](https://mem0.ai/compare/mem0-vs-hindsight), 9 Dec 2026 |
+| LangGraph short-term memory | "tracks the ongoing conversation by maintaining message history within a session" | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory), 9 Dec 2026 |
+| ChatGPT saved memories | "Saved memories are stored separately from chat history. Deleting the original chat does not automatically delete a separate saved memory." | [OpenAI Help Center, memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt), 9 Dec 2026 |
+| Letta memory root | "Files at the memory root are loaded into the agent's system prompt on every turn" | [Letta MemFS docs](https://docs.letta.com/concepts/memfs), 9 Dec 2026 |
 | Mem0 v3 extraction | "Single-pass ADD-only (one LLM call, no UPDATE/DELETE)" | [Mem0 v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) |
 | Plain search over raw chat, LoCoMo / LongMemEval-S, GPT-4.1-mini | 93.70 / 87.53 (Mem0: 64.20 / 66.40) | [Bao et al., arXiv 2610.30755](https://arxiv.org/html/2610.30755), main table |
 | Raw-RAG vs strongest memory system | ahead by 0.13 to 5.53 points; first in six of seven settings | [arXiv 2610.30755 abstract](https://arxiv.org/abs/2610.30755) |
