@@ -138,7 +138,7 @@ No. On iPhone, duplicating a Bot copies its profile, settings, enabled skills, r
 
 ### Can I bring my memory from ChatGPT or Claude into a Grok Bot?
 
-Yes, with a prompt. xAI's Bots page (last updated 23 November 2026, read 8 December 2026) says to open Settings, then General, and choose Start import. Copy the prompt into a chat with your other assistant, paste its answer into the second box, and choose Add to memory. Grok Bot sends it to your primary Bot. The docs describe no file import.
+Yes, with a prompt. xAI's Bots page (last updated 23 November 2026, read 9 December 2026) says to open Settings, then General, and choose Start import. Copy the prompt into a chat with your other assistant, paste its answer into the second box, and choose Add to memory. Grok Bot sends it to your primary Bot. The docs describe no file import.
 
 ### How do I rebuild a Grok Bot and keep only the important memory?
 
@@ -170,7 +170,7 @@ xAI's docs don't say how memory affects token use or cost. They do say the point
 
 ### Does resetting a Grok Bot or deleting it erase its memory?
 
-Resetting a conversation does not. xAI's docs (Bots page, read 8 December 2026) say the conversation history starts over while the Bot's memory, files, routines and settings are kept. Deleting a Bot erases its memory, and it also removes the shared facts that Bot saved for your other Bots. Deleting your whole account deletes the memory of all your Bots. To take a Bot off your list without deleting it, the docs suggest Hide from sidebar. That step removes the Bot from the list without deleting its work; the page does not name memory for it.
+Resetting a conversation does not. xAI's docs (Bots page, read 9 December 2026) say the conversation history starts over while the Bot's memory, files, routines and settings are kept. Deleting a Bot erases its memory, and it also removes the shared facts that Bot saved for your other Bots. Deleting your whole account deletes the memory of all your Bots. To take a Bot off your list without deleting it, the docs suggest Hide from sidebar. That step removes the Bot from the list without deleting its work; the page does not name memory for it.
 
 ### Can a Grok Team Bot remember things for the whole team?
 
