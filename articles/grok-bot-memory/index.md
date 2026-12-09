@@ -2,7 +2,7 @@
 
 > How Grok Bot memory works: what each Bot remembers, what all Bots share, what xAI hasn't documented, and the Hindsight, Supermemory and claude-mem plugins.
 
-Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 8 December 2026.)
@@ -15,7 +15,7 @@ Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot
 
 The launch post describes the memory goal in plain terms: Bots "remember conversations, learn how you like things done, and get sharper the more you work together." The current docs list desktop apps for macOS, Windows and Linux, and mobile apps for iPhone, iPad and Android. The computers the Bots use run in Cursor's cloud.
 
-Grok Bot is a different product from Grok on grok.com. The consumer chatbot's memory feature, launched in April 2025, is a separate thing. Grok Build is a coding agent, and also a separate thing.
+Grok Bot is a different product from Grok on grok.com. The consumer chatbot's memory feature is a separate thing. Grok Build is a coding agent, and also a separate thing.
 
 ## How Grok Bot memory works
 
@@ -29,6 +29,21 @@ What xAI does not publish is how memory is stored or searched. The docs don't sa
 
 - **claude-mem's Grok Bot docs** say each Bot has a local data folder under `$HOME/.grok-bot` by default, with a `memory/log/` folder holding monthly `YYYY-MM.md` logs and a `profile.md` that the app owns.
 - **RuntimeWire** reverse-engineered Grok Bot desktop 0.39.0 on September 4, 2026. It [found server methods](https://runtimewire.com/article/grok-bot-is-building-server-synced-memory-for-its-ai-coworkers) for storing versioned per-Bot "memory shards" (a profile plus keyed logs) behind a rollout flag named `grok_bot_server_memories`. The report says there's no confirmed call site, and xAI hasn't announced the feature.
+
+## Numbers and gaps, checked 9 December 2026
+
+xAI publishes no memory size, expiry or price. This is what the sources do and do not give.
+
+| What | Figure | Source |
+|---|---|---|
+| Grok Bot beta launch | 11 August 2026 | xAI's launch post (read 7 December 2026) |
+| Memory size limit | None published | xAI's Bots page (read 9 December 2026) |
+| How long a memory is kept | None published | same |
+| Export of memory | None documented | same |
+| Token cost of memory | None published | same |
+| Dated work log | Kept; the page gives no limit on how far back | Bots page (read 6 December 2026) |
+| Hindsight and claude-mem GitHub stars | 66,849 and 122,268 | GitHub API, 9 December 2026 |
+| Hindsight BEAM 1M and 10M | 73.9 and 64.1 | Hindsight's own site: vendor-run, not a Grok Bot test |
 
 ## What each Bot keeps, and what all Bots share
 
@@ -190,5 +205,5 @@ The Bots and overview pages we read on 8 December 2026 are in English and say no
 
 ### Does Grok have memories?
 
-Grok on grok.com and in its apps has a separate memory feature. xAI added it in April 2025, as news coverage from that month reports. Grok Bot is a different product, and its memory is per Bot, as this page describes. We did not open xAI's help pages for the consumer feature, so this page gives no steps for it.
+Grok on grok.com and in its apps has a separate memory feature. Grok Bot is a different product, and its memory is per Bot, as this page describes. We did not open xAI's help pages for the consumer feature, so this page gives no steps or launch date for it.
 
