@@ -2,7 +2,7 @@
 
 > Episodic memory in AI agents stores past events with their time and context. Covers what an episode holds, Reflexion and Generative Agents, and a FAISS build.
 
-Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 As of 8 December 2026, **episodic memory in AI agents** (also called episodic memory in agentic AI) is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in: the agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The systems compared below differ on how each event keeps its time and outcome. Hindsight and Mem0 store a time with each memory; Zep keeps each source episode and stores the time a fact became invalid. Their docs were checked on 6, 7 and 8 December 2026.
@@ -203,7 +203,7 @@ Not in the model itself. The model keeps nothing between calls, so the episodic 
 
 ### Is episodic memory just the chat history?
 
-Not quite. Chat history is the raw log of every message, in order, and it grows until it fills the context window. Episodic memory is a set of records of specific events, each with a time and context, that the agent can search and bring back. You can build episodic memory from chat history: write one record per event (what happened, when, and the outcome), and keep the raw log behind it for checks. A searchable raw log can be enough for some jobs. Hindsight's 7 December 2026 post (vendor-run, not independent) says: 'For answering questions, a searchable log of past messages and a good model are enough. For agents that need to learn, answer fast or run at volume, they aren't.' Its DolphinBench test had a raw log with search at 70.3% against Hindsight's 71.3%, which the post calls a tie. Storing the raw log alone is not episodic memory, because the agent has to find the right event later.
+Not quite. Chat history is the raw log of every message, in order, and it grows until it fills the context window. Episodic memory is a set of records of specific events, each with a time and context, that the agent can search and bring back. You can build episodic memory from chat history: write one record per event (what happened, when, and the outcome), and keep the raw log behind it for checks. A searchable raw log can be enough for some jobs. Hindsight's 7 December 2026 post (vendor-run, not independent) says: 'For answering questions, a searchable log of past messages and a good model are enough. For agents that need to learn, answer fast or run at volume, they aren't.' Its DolphinBench test had a raw log at 70.3% against Hindsight's 71.3%, which the post calls a tie. On CL Bench, the database the agent learned changes halfway through; over the 20 questions after the change, the raw log's score fell from .451 to .215, and Hindsight's went from .581 to .449 (before the change the raw log had .451 and Hindsight .581). Hindsight cost more per question there ($0.024 against $0.004). These are Hindsight's own runs, 5 runs of 40 questions, read 9 December 2026. Storing the raw log alone is not episodic memory, because the agent has to find the right event later.
 
 ### Does Hindsight have episodic memory?
 
