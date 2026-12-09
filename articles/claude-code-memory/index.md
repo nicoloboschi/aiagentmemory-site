@@ -2,7 +2,7 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 9 December 2026 against Anthropic's memory docs.
@@ -63,6 +63,7 @@ How the files load:
 - **Files in subdirectories load later**, the first time Claude reads, writes or edits a file in that folder.
 - **HTML comments are removed.** A block-level `<!-- note -->` costs no tokens, so you can leave notes for people.
 - **Project-root CLAUDE.md survives `/compact`.** Claude Code reads it again from disk after compaction.
+- **Compaction writes its summary directly (v2.1.341, 9 December 2026).** `/compact`, auto-compact and `/rewind` no longer write a draft summary first, per the GitHub release notes for v2.1.341 (read 10 December 2026). The same release fixes compaction failing in sessions with many large images.
 
 The docs suggest keeping each file under 200 lines. A file can be up to 4 MiB; anything larger is skipped. CLAUDE.md files in subfolders load later and have a smaller limit of their own: 40,000 characters in a 200K context window (docs, read 7 December 2026). Run `/init` to generate a first CLAUDE.md from your codebase, and `/context` to see which files loaded under **Memory files**. To have Claude check these files for outdated or conflicting lines, run `/doctor prompt-audit` (Claude Code v2.1.283 or later). It proposes edits and changes nothing until you say so.
 
