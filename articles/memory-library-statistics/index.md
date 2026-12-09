@@ -43,7 +43,7 @@ The packages counted are: `mem0ai` (PyPI and npm), `graphiti-core` (PyPI), `cogn
 - **Mem0 leads on stars and on PyPI downloads.** It has the most stars (70,235) and the most PyPI downloads (2,204,216) of the 9 projects. On npm, Supermemory's package is first, with Mem0's close behind.
 - **Hindsight is second on stars and on PyPI downloads.** Its repository was created on 2025-10-30, so 66,849 stars came in about 13 months. Its PyPI client had 1,084,087 downloads last month, about 49 percent of Mem0's count.
 - **Supermemory's and Zep's npm counts are high.** Supermemory's `supermemory` npm package had 988,539 downloads, the most on npm. Zep's `@getzep/zep-cloud` had 723,251, third, while its repository `getzep/zep` has 5,042 stars and was last pushed on 4 December. Supermemory's server source is not in its public repository; you can self-host it with a free, closed-source local binary or Docker image.
-- **Stars grew fastest for Hindsight.** Between our 4 December and 9 December pulls, Hindsight went from 64,677 to 66,849 stars (+2,172) and Mem0 went from 70,030 to 70,235 (+205). Those are the only two projects in our 4 December pull, and two pulls are not a trend.
+- **Hindsight gained the most stars between pulls.** Between our 4 December and 9 December pulls, Hindsight went from 64,677 to 66,849 stars (+2,172) and Mem0 went from 70,030 to 70,235 (+205). Those are the only two projects in our 4 December pull, and two pulls are not a trend.
 - **Letta's last push was 2026-10-18.** It is still listed as active on this table, but it has not pushed for about seven weeks as of this collection.
 - **Download counts are not like for like.** Mem0's `mem0ai` and Cognee's `cognee` are full libraries. Hindsight, Letta, Honcho and Zep count client or SDK packages. Compare the trend within a row more than the numbers across rows.
 
@@ -66,6 +66,8 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 **When.** All star and download numbers in the tables were collected on 2026-12-09 at 01:28 UTC by aiagentmemory.org, with the same script used for [agent memory statistics](/articles/agent-memory-statistics/). Earlier pulls: 2026-12-07 (22:26 UTC, which replaced 10:28 UTC), 2026-12-06 (19:31 UTC) and 2026-12-04 (03:49 UTC), which had Mem0 at 70,030 stars and Hindsight at 64,677. Earlier runs used the same packages (the 2026-11-23 run was the first with Zep, which was added after its repository and client package names were checked). Hindsight's repository moved from vectorize-io/hindsight to hindsightai/hindsight; the counts follow the new name.
 
 **Re-check, 9 December 07:25 UTC.** The same GitHub API was read again to see how much the counts had moved. Mem0 70,244 stars (+9), Hindsight 66,894 (+45), Cognee 33,901 (+3), Graphiti 33,411 (+10), Supermemory 32,144 (+1), Letta 25,688 (+2), Honcho 8,437 (+2), Zep 5,042 (no change), LangMem 1,818 (no change). Fork counts and last-push dates were not re-read. The tables are not changed: they keep one pull, at 01:28 UTC.
+
+**Second re-check, 9 December 18:17 UTC.** Stars from the same API: Mem0 70,272 (+28 since 07:25), Hindsight 68,194 (+1,300), Cognee 33,903 (+2), Graphiti 33,430 (+19), Supermemory 32,152 (+8), Letta 25,693 (+5), Honcho 8,441 (+4), Zep 5,041 (-1), LangMem 1,818 (no change). Hindsight's forks were 8,204 (7,883 at 01:28 UTC). Hindsight's rise is the largest on the page and is not a rate we can trust over a day; the cause is not known.
 
 **Which APIs.**
 
@@ -100,7 +102,7 @@ No. On 2026-12-09, Hindsight's `hindsight-client` had 1,084,087 PyPI downloads l
 
 On 2026-12-09, Zep's `zep-cloud` Python package had 381,251 PyPI downloads last month, and `@getzep/zep-cloud` had 723,251 on npm. Both are SDKs for the hosted Zep Cloud service. Graphiti, Zep's open-source library, is counted separately: `graphiti-core` had 953,654 on PyPI.
 
-### Which memory library is gaining GitHub stars fastest?
+### Which memory library gained the most GitHub stars between our pulls?
 
 Between our pulls on 4 December (03:49 UTC) and 9 December (01:28 UTC), Hindsight's count rose from 64,677 to 66,849 and Mem0's from 70,030 to 70,235. The 4 December pull had only these two projects, so two pulls are too few for a trend. Our 8 December pull (15:11 UTC) showed 65,469 for Hindsight, below the counts our other pages recorded that day, so this page does not use it for a rate. Star counts come from the GitHub REST API.
 
@@ -110,7 +112,7 @@ Yes. Self-hosting is free under the MIT license with no restrictions, according 
 
 ### Did the memory library star counts change after the 9 December pull?
 
-A little. We re-read the GitHub API at 07:25 UTC on 9 December, about six hours after the 01:28 UTC pull in the tables. Mem0 rose from 70,235 to 70,244 stars, Hindsight from 66,849 to 66,894 (about 8 an hour), Cognee from 33,898 to 33,901 and Supermemory from 32,143 to 32,144. Zep and LangMem did not move. The tables keep the 01:28 UTC pull so that every row comes from one run. The 1,380 stars Hindsight gained in its earlier 11-hour spike did not repeat.
+Yes, and Hindsight kept rising. The GitHub API showed 66,894 stars for Hindsight at 07:25 UTC on 9 December and 68,194 at 18:17 UTC, about 1,300 more in 11 hours. Hindsight had already gained 1,380 between the 8 December 15:11 UTC and 9 December 01:28 UTC pulls. Its forks rose from 7,883 to 8,204 over the same day. Mem0 went from 70,235 to 70,272 stars. We have not found the cause. The tables keep the 01:28 UTC pull so that every row comes from one run.
 
 ### How can I reproduce these counts myself?
 
