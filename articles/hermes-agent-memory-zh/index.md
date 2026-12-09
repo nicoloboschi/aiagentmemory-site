@@ -148,7 +148,7 @@ hermes memory off               # disable the external provider
 | 仅内置文件 | 65.67 | 61.48 | 44.35 |
 | Supermemory | 59.17 | 345.64 | 52.68 |
 
-同一次测试中，只用内置文件的成本最低，而 Hindsight 的准确率比它高 3.8 个百分点。换成 MiniMax M3 作为 agent 时，Hindsight 得 41.00，Mem0 得 47.83，内置文件得 26.50。DolphinBench 没有在 Claude Code 上跑过 Hindsight。
+同一次测试中，只用内置文件的成本最低，而 Hindsight 的准确率比它高 3.8 个百分点。换成 MiniMax M3 作为 agent 时，Hindsight 得 41.00，Mem0 得 47.83，内置文件得 26.50。DolphinBench 没有在 Claude Code 上跑过 Hindsight。Hindsight 在 2026 年 12 月 7 日的文章《The bitter lesson of the bitter lesson for agent memory》中对 69.50 这个数字提出异议，并给出它自己用 Claude Haiku 5.5 跑出的 DolphinBench 结果：71.3%。模型不同，所以上面的表格不是同条件的重跑。
 
 [Hindsight v1.2.0](https://github.com/vectorize-io/hindsight/releases/tag/v1.2.0)（2026 年 11 月 3 日）根据其 PR 修复了 Hermes 插件的主要缺口：
 
@@ -248,7 +248,7 @@ Hermes 在 ~/.hermes/memories/ 里保存两个小文件：MEMORY.md 存 agent �
 
 ### Hermes Agent 最好的记忆插件是哪个？
 
-取决于你的需求，Hermes 的文档没有指定一个。需要几个月的历史时选 Hindsight，因为它的 hindsight_reflect 工具提供跨记忆综合，文档称其他插件都没有这个功能。需要建模用户时选 Honcho，想要托管的自动抽取时选 Mem0，想要完全本地且不依赖额外服务时选 Holographic。在 DolphinBench（由 Mem0 团队运行的 600 项任务基准）中，Hermes 配合 GPT-5.6-Luna 时，Mem0 得分 70.67%，Hindsight 得分 69.50%。如果两个内置文件已经够用，就不用装插件。
+取决于你的需求，Hermes 的文档没有指定一个。需要几个月的历史时选 Hindsight，因为它的 hindsight_reflect 工具提供跨记忆综合，文档称其他插件都没有这个功能。需要建模用户时选 Honcho，想要托管的自动抽取时选 Mem0，想要完全本地且不依赖额外服务时选 Holographic。在 DolphinBench（由 Mem0 团队运行的 600 项任务基准）中，Hermes 配合 GPT-5.6-Luna 时，Mem0 得分 70.67%，Hindsight 得分 69.50%。Hindsight 对 69.50 这个数字提出异议，并报告它自己用 Claude Haiku 5.5 跑出的结果为 71.3%（2026 年 12 月 7 日的文章）。如果两个内置文件已经够用，就不用装插件。
 
 ### Hermes 提示记忆已满，怎么优化？
 

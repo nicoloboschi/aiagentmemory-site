@@ -128,7 +128,7 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
 | Hindsight | 69.50% | $84.65 | 55.31 s |
 | Hermes built-in memory | 65.67% | $61.48 | 44.35 s |
 
-In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% against 65.67%) and costs less than Mem0 ($84.65 against $96.21). The limits: the built-in memory was cheaper ($61.48) and faster (44.35 s median), Hindsight was the slowest of the three (55.31 s), and Mem0 leads on accuracy. With MiniMax M3 instead, Hindsight scored 41.00% against Mem0's 47.83% and the built-in memory's 26.50%.
+In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% against 65.67%) and costs less than Mem0 ($84.65 against $96.21). The limits: the built-in memory was cheaper ($61.48) and faster (44.35 s median), Hindsight was the slowest of the three (55.31 s), and Mem0 leads on accuracy. With MiniMax M3 instead, Hindsight scored 41.00% against Mem0's 47.83% and the built-in memory's 26.50%. Hindsight disputes the 69.50% figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory", and gives its own DolphinBench run with Claude Haiku 5.5 as 71.3%. That is a different model, so the table above is not a like-for-like rerun.
 
 **Limits to know:**
 - Plugin 2.0.0 (26 November 2026) changed some defaults: cron runs no longer recall memory automatically, kanban workers no longer write to memory, and cloud mode needs an API key.

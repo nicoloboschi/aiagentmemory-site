@@ -165,7 +165,7 @@ Of the nine, Hindsight and Mem0 are the two with published head-to-head numbers.
 | Built-in files only | 65.67 | 61.48 | 44.35 |
 | Supermemory | 59.17 | 345.64 | 52.68 |
 
-The built-in files alone were the cheapest run here, and Hindsight was 3.8 points above them. With MiniMax M3 as the agent, Hindsight scored 41.00, Mem0 47.83 and the built-in files 26.50. DolphinBench has no Hindsight run with Claude Code.
+The built-in files alone were the cheapest run here, and Hindsight was 3.8 points above them. Hindsight disputes the 69.50 figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory", and gives its own DolphinBench run with Claude Haiku 5.5 as 71.3%. That is a different model, so the table above is not a like-for-like rerun. With MiniMax M3 as the agent, Hindsight scored 41.00, Mem0 47.83 and the built-in files 26.50. DolphinBench has no Hindsight run with Claude Code.
 
 For a side-by-side of the built-in files alone against Hindsight, with the DolphinBench rows and when the built-in files are enough, see [Hermes built-in memory vs Hindsight](/articles/hermes-memory-vs-hindsight/).
 
@@ -271,7 +271,7 @@ As of 7 December 2026 the docs list Honcho, OpenViking, Mem0, Hindsight, Hologra
 
 ### What is the best memory provider for Hermes Agent?
 
-It depends on the need; Hermes's docs don't name one. Hindsight for months of history, since its hindsight_reflect tool gives cross-memory synthesis that, per the docs, no other provider offers. Honcho for modeling the user, Mem0 for hands-off hosted extraction, Holographic for local-only memory with no extra services. On DolphinBench, a 600-task benchmark run by Mem0's team, Mem0 scored 70.67% and Hindsight 69.50% in Hermes with GPT-5.6-Luna. Skip providers if the two built-in files are enough.
+It depends on the need; Hermes's docs don't name one. Hindsight for months of history, since its hindsight_reflect tool gives cross-memory synthesis that, per the docs, no other provider offers. Honcho for modeling the user, Mem0 for hands-off hosted extraction, Holographic for local-only memory with no extra services. On DolphinBench, a 600-task benchmark run by Mem0's team, Mem0 scored 70.67% and Hindsight 69.50% in Hermes with GPT-5.6-Luna. Hindsight disputes the 69.50 figure and reports 71.3% on its own Claude Haiku 5.5 run (7 December 2026 post). Skip providers if the two built-in files are enough.
 
 ### Can Hermes Agent remember across sessions?
 
