@@ -81,6 +81,22 @@ Hindsight is not a chat app. You build the agent that calls it, so it does not r
 - **ChatGPT memory:** no export or API to your own code in the help page; memory is decided by ChatGPT; deleting a chat is not enough to forget something.
 - **Hindsight:** you run the server or pay for Cloud; each write calls an LLM, which costs money, and reflect does too; recall returns more context by default (Mem0's own measurement: 23.9K to 43.6K tokens against under 7K, so set `max_tokens` lower if prompts grow); it publishes no compliance certifications, so ask Vectorize for a BAA or SOC 2 report before you put regulated data in it; we found no benchmark that compares the two, so there is no accuracy number to set side by side.
 
+## Use both: copy facts from ChatGPT into a Hindsight bank
+
+If you chat in ChatGPT and your own agent should also know the same facts, the two do not sync. Copy the facts yourself. The Python SDK (`pip install hindsight-client`; its docs, read 9 December 2026) has a `retain` call to store a fact and a `recall` call to read it back:
+
+```python
+from hindsight_client import Hindsight
+
+client = Hindsight(base_url="http://localhost:8888")  # self-hosted server, default port
+client.retain(bank_id="my-agent", content="Ana is allergic to peanuts and lives in Lisbon.")
+result = client.recall(bank_id="my-agent", query="What should I avoid in a snack?")
+for item in result.results:
+    print(item.text)
+```
+
+We did not run this snippet. Two things to know before you use it. Retain's default mode (concise) extracts facts with an LLM, so one line can become several stored facts, and each call costs model tokens. Recall returns up to a token budget you can set with `max_tokens`. For a one-time copy of many facts, Hindsight's batch retain is the path its docs recommend (retain docs, read 9 December 2026).
+
 ## Verdict
 
 - **Use ChatGPT memory** if you use ChatGPT yourself and want it to know your preferences.
@@ -124,6 +140,10 @@ When your own agent or app needs memory it controls: its own data store, its own
 ### Does ChatGPT update old memories when facts change?
 
 Yes, in OpenAI's view. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) lists three memory goals, one of them 'stay current over time', and says the new system is built to tackle staleness. The post's text shows no date. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. It does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept. Read 9 December 2026.
+
+### Can I move my ChatGPT memory into Hindsight?
+
+No import tool exists for it, and OpenAI's Memory help page describes no export. You copy the facts you want by hand, with Hindsight's retain call (Python SDK, pip install hindsight-client). Retain uses an LLM to extract facts by default, so each copied item costs model tokens. The section 'Use both' below has the code. We did not run that code here.
 
 ### Does ChatGPT memory train OpenAI's models?
 
