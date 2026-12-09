@@ -169,7 +169,7 @@ Type /model inside Codex. It lists your installed, tool-capable Ollama models an
 
 Run ollama launch codex --restore. It removes the Ollama launch profile and the model catalog Ollama generated for Codex. To set the profile up again without starting Codex, run ollama launch codex --config.
 
-### Where does ollama launch codex save its config?
+### Where is the codex ollama config saved, and how do I set it up?
 
 In ~/.codex/ollama-launch.config.toml. Ollama's Codex page, read 7 December 2026, says the file sets the model, the model_provider (ollama-launch), the model catalog file, and a base_url of http://localhost:11434/v1/ with wire_api = "responses". Start Codex on it with codex --profile ollama-launch. ollama launch codex --config writes the setup without starting Codex, and --restore removes the launch profile.
 

@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-0
 
 **Hermes Agent** 是 Nous Research 开发的开源 AI Agent。它在终端里运行，也能接入 Telegram、Discord、Slack 等聊天应用。你可以用一条命令切换模型，它还会把过去工作中的技能和笔记保存下来。它的内置记忆是两个很小的文本文件，加上一份可以搜索的历史会话记录。如果需要更大的记忆层，可以再接入外部提供商，比如 [Hindsight](https://github.com/vectorize-io/hindsight)。
 
-本指南介绍安装、首次运行、消息网关和记忆。官方文档在 [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)。内容于 2026 年 12 月 8 日核对，最新稳定版本为 v1.0.0（2026 年 12 月 8 日发布）。英文版有更完整的版本表，这里只同步了部分内容。
+本指南介绍安装、首次运行、消息网关和记忆。官方文档在 [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)。内容于 2026 年 12 月 9 日核对，最新稳定版本为 v1.0.0（2026 年 12 月 8 日发布）。英文版有更完整的版本表，这里只同步了部分内容。
 
 ## 什么是 Hermes Agent？
 
@@ -129,7 +129,7 @@ Hermes Agent 是 Nous Research 开发的开源（MIT）智能体，运行在你�
 
 ### Hermes Agent 有 memory_notifications 设置吗？
 
-有。v0.23.6 的记忆文档（2026 年 12 月 7 日读取）描述了 display.memory_notifications，可设为 off、on（默认，在聊天中显示一行简短的 💾 Memory updated）或 verbose（附带变更预览）。但该版本的示例 config.yaml 没有列出这个配置项，我们也没有在代码中确认，所以依赖前请先核对你的版本。示例的 memory 部分有 nudge_interval，示例设为 10，表示每 10 个用户回合提醒 agent 考虑保存记忆，设为 0 关闭。display 部分有 suppress_warning_notifications，用来隐藏压缩、重试等自动警告。
+有。Hermes 记忆文档（2026 年 12 月 9 日读取）说明 display.memory_notifications 可设为 off（不显示提示，记忆仍会写入）、on（默认，在聊天中显示一行简短的 💾 Memory updated）或 verbose（附带变更预览）。示例的 memory 部分有 nudge_interval，示例设为 10，表示每 10 个用户回合提醒 agent 考虑保存记忆，设为 0 关闭。display 部分有 suppress_warning_notifications，用来隐藏压缩、重试等自动警告。
 
 ### 如何在第二台电脑上运行 Hermes Agent，或设置远程 gateway？
 

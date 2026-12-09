@@ -63,7 +63,7 @@ sessions:
 
 ### 后台审查和写入审批
 
-一次对话结束后，后台审查可以更新记忆和技能。它默认开启（`auxiliary.background_review.enabled`），默认使用主模型，输入上限为模型上下文窗口的 75%（最多 600,000 个 token）。如果你想审批写入，设置 `memory.write_approval: true`；待写入的内容会出现在 `/memory pending` 下，可以批准或拒绝。默认情况下，Hermes 会在聊天里显示一行简短的 `💾 Memory updated`。v0.23.6 的文档用 `display.memory_notifications`（`off`、`on` 或 `verbose`）设置它；该版本的示例 config.yaml 没有列出这个配置项，请先核对你的版本。
+一次对话结束后，后台审查可以更新记忆和技能。它默认开启（`auxiliary.background_review.enabled`），默认使用主模型，输入上限为模型上下文窗口的 75%（最多 600,000 个 token）。如果你想审批写入，设置 `memory.write_approval: true`；待写入的内容会出现在 `/memory pending` 下，可以批准或拒绝。默认情况下，Hermes 会在聊天里显示一行简短的 `💾 Memory updated`。用 `display.memory_notifications` 设置它：`off` 隐藏这一行，`on`（默认）显示，`verbose` 额外给出变更预览（Hermes 记忆文档，2026 年 12 月 9 日读取）。
 
 从 v0.22.6 起，审查只保存对话支持的事实：每条事实都必须有用户消息或工具结果作为依据。之前，一次性的"把那个改短一点"会在 3 次测试中 3 次变成长期的"用户偏好简洁的回答"；现在是 3 次中 0 次，而你明确说出的事实（"始终用摄氏度，记住这个"）和调试时发现的环境事实仍会保存（[PR #80788](https://github.com/NousResearch/hermes-agent/pull/80788)，作者用一个故意较弱的模型做的 A/B 测试）。明确说出的长期喜好或厌恶（"不要再做 Y"）仍会保存。
 
