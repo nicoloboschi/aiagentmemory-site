@@ -175,7 +175,7 @@ Accuracy without token counts hides the cost. Every retrieved token is paid agai
 | System | Tokens per retrieval | Source |
 |---|---|---|
 | Mem0 Platform | about 6.7K-7K (6,956 mean on LoCoMo) | Mem0 research and compare page |
-| Zep | 5,760 median on LoCoMo, 4,408 on LongMemEval | Zep memory benchmarks page |
+| Zep | 5,760 median on LoCoMo, 4,408 on LongMemEval; its auto search mode (LoCoMo only, 86.5% accuracy) uses 2,680 median | Zep memory benchmarks page (read 9 Dec 2026) |
 | Hindsight | 23.9K-43.6K depending on benchmark, about 27K on BEAM 10M | Mem0's compare page |
 
 By default Hindsight returns 3.6 to 6.5 times the tokens per retrieval that Mem0 does (Mem0's own figures: 6.7K to 7K, against 23.9K to 43.6K for Hindsight). The budget is a setting (`max_tokens` on recall), so you can trade some accuracy for fewer tokens, but the published scores were run at the larger budget. Compare accuracy and tokens together, not one alone.

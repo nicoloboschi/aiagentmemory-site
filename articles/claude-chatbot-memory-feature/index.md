@@ -16,7 +16,7 @@ That covers the chat apps. Developers building on the Claude API get a different
 For how any AI memory feature moves facts from a chat into the next prompt, see [how does memory work in AI](/articles/how-ai-memory-works/). The details, per Anthropic's [chat search and memory article](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context):
 
 - **Memory** "saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end." You can also ask Claude directly to remember something.
-- **Chat search** works across non-project chats, and within a project for that project's chats. It uses RAG and shows up as a tool call in the conversation. It's on Pro, Max, Ultra, Team and Enterprise, not Free.
+- **Chat search** works across non-project chats, and within a project for that project's chats. It uses RAG and shows up as a tool call in the conversation. It's on Pro, Max, Ultra, Team and Enterprise, not Free. Once it is rolled out to your account, it is on by default (the same article, read 9 December 2026).
 - **Projects** each have their own memory, but it is no longer fully walled off. Inside a project, Claude uses that project's memory *plus* your memory from regular chats (never another project's). New memory is saved to the project, and Claude can reference it outside projects too. To keep a project fully separate, turn off **Use account memory** under Memory on the project's page.
 - **Cowork** shares memory with chat when Cowork runs in the cloud. Cowork sessions that run locally on your computer don't use memory (help article, read 8 December 2026).
 
@@ -32,7 +32,7 @@ Anthropic's help article shows "Updated this week" as of 1 November 2026. The ch
 | Not in our 8 October check | The chat search toggle also controls whether **Claude Duet** (a research preview on Pro, Max and Ultra) can search past chats; Duet also uses and adds to your memory |
 | Not in our 8 October check | With a custom retention period, it applies to memory (except project memory) when the new unified Claude experience is on |
 
-The new memory experience isn't available to organizations with HIPAA or public-sector agreements.
+The new memory experience isn't available to organizations with HIPAA or public-sector agreements, and Claude for Teachers organizations don't start with memory on (the article, read 9 December 2026).
 
 ### When memory came to each plan
 
@@ -41,6 +41,7 @@ The new memory experience isn't available to organizations with HIPAA or public-
 | 11 Sep 2025 | Memory for Team and Enterprise; incognito chat for all users | [Anthropic](https://claude.com/blog/memory) |
 | 23 Oct 2025 | Memory for Pro and Max | Anthropic |
 | 2 Mar 2026 | Memory for the Free plan, plus easier import from other chatbots | [Engadget](https://engadget.com/ai/anthropic-brings-memory-to-claudes-free-plan-220729070.html) |
+| 25 Aug 2026 | Memory works across chat and Cowork in the cloud; memory items listed under Settings > Your Claude > Topics | [Anthropic changelog](https://claude.com/changelog/memory-across-chat-and-cowork) (read 9 Dec 2026) |
 
 On Team and Enterprise, owners decide whether memory is available. In most organizations created on or after 31 October 2026 (Pacific Time), memory starts on for each member unless they turned it off before. In older organizations it starts off for each member until they turn it on.
 
@@ -93,10 +94,10 @@ Memory and the context window are different things. The **context window** is ho
 
 Anthropic's [context window article](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans) for paid plans (Pro, Max, Ultra, Team, Enterprise; read 9 December 2026) lists sizes by model in chat:
 
-| Context window | Models (Claude chat, read 8 and 9 Dec 2026; the 9 Dec copy matches) |
+| Context window | Models (Claude chat, read 9 Dec 2026; the 9 Dec copy changed Haiku 5.5 and Sonnet 4.6 from the 8 Dec copy) |
 |---|---|
-| 1M tokens | Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5; Haiku 5.5 on Team and Enterprise plans only |
-| 500K tokens | Fable 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6 |
+| 1M tokens | Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5 |
+| 500K tokens | Fable 5, Opus 4.8, Opus 4.7, Opus 4.6; Sonnet 4.6 on Team and Enterprise plans only |
 | 200K tokens | Other models |
 
 Claude Code and Cowork have their own per-model limits. On paid plans with code execution enabled, Claude **automatically summarizes earlier messages** when a chat nears its limit, which "allows conversations to continue indefinitely in most cases" ([Anthropic's context window article](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans), read 9 December 2026). The full history stays available to reference, but these long chats use more of your usage limit.
@@ -182,7 +183,7 @@ Open Settings > Your Claude and switch off Generate memory from chats. To stop n
 
 ### How large is Claude's context window?
 
-In the Claude apps on paid plans it depends on the model. Per Anthropic's context window article (read 8 and 9 December 2026), Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5 and Sonnet 5 have 1M tokens (Haiku 5.5 also has 1M, but only on Team and Enterprise plans); Fable 5, Opus 4.8, 4.7 and 4.6 and Sonnet 4.6 have 500K; other models have 200K. With code execution on, Claude summarizes older messages in long chats so they can continue.
+In the Claude apps on paid plans it depends on the model. Per Anthropic's context window article (re-read 9 December 2026), Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5 and Haiku 5.5 have 1M tokens; Fable 5, Opus 4.8, 4.7 and 4.6 have 500K, and Sonnet 4.6 has 500K on Team and Enterprise plans only; other models have 200K. With code execution on, Claude summarizes older messages in long chats so they can continue.
 
 ### Does Claude's memory carry into Cowork and Claude Code?
 
