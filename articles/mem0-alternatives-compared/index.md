@@ -2,7 +2,7 @@
 
 > Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Pick by job.** Pick Hindsight for long histories and for a full memory server you can self-host for free under MIT. Pick Graphiti or Cognee for self-hosted graph memory (both Apache 2.0). Pick Zep for managed temporal memory. Pick Letta if the agent should edit its own memory. Pick LangMem if you already run LangGraph. Stay with Mem0 for per-user memory in a chat app, where the prompt stays small.
@@ -141,6 +141,22 @@ LangMem and Graphiti have no score in the sources checked for this table, so non
 - **Copied numbers:** the Supermemory row is Supermemory's own report, which Hindsight's paper copies (Table 3). Its judge is GPT-4o or Gemini-3, not the same judge as the others. The Zep row is Zep's own paper, and its LongMemEval setup uses about 1.6k context tokens against 115k for full context (Table 2).
 - **Letta's number is a test of files, not of a memory tool.** Letta's blog gives the 74.0 for an agent that reads the LoCoMo history from files, and says current memory benchmarks "may not be very meaningful."
 - **Other BEAM runs:** past.dev reports 90.65 on BEAM 1M with its own setup (GPT-5.6 Luna answers and judges), so Hindsight does not lead BEAM at every size. Read the [BEAM benchmark notes](/articles/memory-benchmark-statistics/) before you quote a BEAM lead.
+
+## How active each project is
+
+Stars and the last push, from the GitHub API on 9 December 2026 (about 02:32 UTC). Stars show attention, not quality. The last-push column shows whether the code is moving.
+
+| Project | Repository | Stars | Last push (UTC) | What the repo holds |
+|---|---|---|---|---|
+| Mem0 | mem0ai/mem0 | 70,238 | 8 Dec 2026, 15:35 | Apache 2.0 library and server |
+| Hindsight | hindsightai/hindsight (was vectorize-io/hindsight) | 66,858 | 9 Dec 2026, 00:22 | MIT memory server |
+| Cognee | topoteretes/cognee | 33,899 | 8 Dec 2026, 19:25 | Apache 2.0 engine |
+| Graphiti | getzep/graphiti | 33,402 | 8 Dec 2026, 17:16 | Apache 2.0 graph framework |
+| Supermemory | supermemoryai/supermemory | 32,142 | 8 Dec 2026, 19:08 | Plugins and SDKs; the engine is not in this repo |
+| Letta | letta-ai/letta | 25,687 | 18 Oct 2026, 22:28 | Apache 2.0 agent runtime; no push for seven weeks |
+| LangMem | langchain-ai/langmem | 1,818 | 8 Dec 2026, 03:30 | MIT library; last PyPI release 27 Oct 2025 |
+
+Letta's repo has had no push since 18 October, so check its activity before you build on it. Supermemory's stars belong to its public plugin and SDK repo, not to the closed engine behind its hosted API. Zep's own repo (getzep/zep) now holds examples only, so it is left out.
 
 ## How to choose a Mem0 alternative
 
