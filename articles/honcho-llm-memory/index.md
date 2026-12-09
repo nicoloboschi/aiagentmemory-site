@@ -233,7 +233,7 @@ The only run here that both systems took part in is DolphinBench (arXiv 2609.249
 
 With Hermes + MiniMax M3, the order changes: Mem0 47.83, Honcho 47.33, Hindsight 41.00. So Honcho beat Hindsight on that row. Hindsight was not run in the Claude Code row.
 
-Hindsight disputes its 69.50 in the first table. Its [7 December post](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson) says that figure is wrong, because Mem0 published it with a setup where no recall reached the agent. Its own run with Claude Haiku 5.5 on all 600 tests scored 71.3%, against 70.3% for a raw log. The post is Hindsight's own, so read these rows as claims, not a test.
+Hindsight disputes its 69.50 in the first table. Its [7 December post](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson) disputes that figure, saying Mem0 published it with a setup where no recall reached the agent. Its own run with Claude Haiku 5.5 on all 600 tests scored 71.3%, against 70.3% for a raw log. The post is Hindsight's own, so read these rows as claims, not a test.
 
 ## Where Hindsight wins, and where it doesn't
 

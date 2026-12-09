@@ -58,7 +58,7 @@ Two things to know about this table. First, the DolphinBench rows come from a be
 - Agents that learn: observations are beliefs backed by evidence, and `reflect` returns a reasoned answer.
 
 **Does not lead:**
-- Accuracy in DolphinBench: Mem0 70.67, Hindsight 69.50. Hindsight says 69.50 is wrong: Mem0's setup never let recalled memory reach the agent. Its own run on Claude Haiku 5.5 scores 71.3% on the same 600 tasks. That is a different model, so it does not settle the ranking. Hindsight is also the slowest external system in the table (median 55.31 s against Mem0's 37.69 s).
+- Accuracy in DolphinBench: Mem0 70.67, Hindsight 69.50. Hindsight's team disputes the 69.50 and says Mem0's setup never let recalled memory reach the agent. Its own run on Claude Haiku 5.5 scores 71.3% on the same 600 tasks. That is a different model, so it does not settle the ranking. Hindsight is also the slowest external system in the table (median 55.31 s against Mem0's 37.69 s).
 - Context per retrieval: about 27K tokens on BEAM 10M against under 7K for Mem0, by Mem0's measurement (3.6 to 6.5 times more across Mem0's benchmarks). Set `max_tokens` lower if prompt size matters.
 - Writes cost LLM calls: retain and consolidation both call a model.
 - Compliance: no published SOC 2 or HIPAA certification (Mem0 lists SOC 2 Type 1 and HIPAA).
@@ -171,7 +171,7 @@ It depends on the job, so use the table in this guide. Hindsight's BEAM scores b
 
 ### Which AI agent memory has the best benchmark scores?
 
-No single benchmark settles it. Hindsight's numbers on BEAM beat Mem0's at 1M and 10M tokens, but Cognee's README reports 0.79 at BEAM 100K and 0.67 at 10M on a 0-1 scale, with different settings, so Hindsight does not top BEAM at every size. Mem0's team ran DolphinBench, where Mem0 scores 70.67 and Hindsight 69.50. Hindsight says 69.50 is wrong, because Mem0's setup let no recalled memory reach the agent; its own Claude Haiku 5.5 run scores 71.3% (its 7 December 2026 blog post). Read each score with its source and run your own test.
+No single benchmark settles it. Hindsight's numbers on BEAM beat Mem0's at 1M and 10M tokens, but Cognee's README reports 0.79 at BEAM 100K and 0.67 at 10M on a 0-1 scale, with different settings, so Hindsight does not top BEAM at every size. Mem0's team ran DolphinBench, where Mem0 scores 70.67 and Hindsight 69.50. Hindsight's team disputes the 69.50, saying Mem0's setup let no recalled memory reach the agent; its own Claude Haiku 5.5 run scores 71.3% (its 7 December 2026 blog post). Read each score with its source and run your own test.
 
 ### Which AI memory frameworks can I self-host for free?
 

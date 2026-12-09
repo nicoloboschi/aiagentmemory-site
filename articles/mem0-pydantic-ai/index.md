@@ -241,7 +241,7 @@ Yes. Your code calls Mem0: add after a turn, search before the next model call. 
 
 ### Does Mem0 store the whole conversation?
 
-Not by default. On each add, Mem0 uses an LLM to pull out short facts, such as a preference or a decision, and stores those with embeddings. Search returns those facts. Mem0's How It Works docs (read 7 December 2026) say the default stores extracted memories, not a verbatim transcript. Pass infer=False if you need the raw content stored as given, and keep your own transcript if you need the full history.
+Not by default. On each add, Mem0 uses an LLM to pull out short facts, such as a preference or a decision, and stores those with embeddings. Search returns those facts. Mem0's How It Works docs (read 7 December 2026) say the default stores extracted memories, not a verbatim transcript. Its expiration docs (read 9 December 2026) say a memory with an expiration date stops showing in search after that date, on both Platform and open source. Pass infer=False if you need the raw content stored as given, and keep your own transcript if you need the full history.
 
 ### How do I implement Mem0 in my app?
 

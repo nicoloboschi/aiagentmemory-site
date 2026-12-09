@@ -1,4 +1,4 @@
-# Mem0: Building Production-Ready AI Agents (2025 Paper)
+# Mem0: Production-Ready AI Agents, Scalable Long-Term Memory
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-age
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read. On 9 December 2026 the README, the migration guide (91.6, 93.4) and the pricing page were re-read again: all matched, and the pricing page lists only Free and Custom.
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read. On 9 December 2026 the README, the migration guide (91.6, 93.4) and the pricing page were re-read again: all matched, and the pricing page lists only Free and Custom. On 9 December 2026 Zep's rebuttal (75.14% ± 0.17) and Letta's benchmark post (74.0% on LoCoMo with GPT-4o-mini) were re-read too; both match the rows below.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -128,7 +128,7 @@ Mem0 has published several LoCoMo numbers. They use different algorithms, judges
 | 92.5 | Mem0 Platform, April 2026 algorithm | Mem0, on its managed platform | README |
 | 92 | Hindsight | Not stated on Mem0's comparison page | mem0.ai/compare/mem0-vs-hindsight |
 | 78%, 80%, 95% | Mem0 OSS 2.1.0, with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5 | MemoryTax study (Shanghai Jiao Tong, not a memory vendor) | arXiv 2610.29823 |
-| 75.14% ± 0.17 | Zep, its own corrected run | Zep (May 2025 post, revised later) | Zep blog; not re-read this pass |
+| 75.14% ± 0.17 | Zep, its own corrected run | Zep (May 2025 post, revised later) | Zep blog, read 9 Dec 2026 |
 
 The 91.6 and 92.5 rows are the same April 2026 algorithm in two Mem0 documents, 0.9 point apart. The MemoryTax row tested one of the ten LoCoMo conversations, with one run per model. Every other row is the vendor's own run.
 
@@ -175,7 +175,7 @@ Read it with three caveats. The version is **0.1.118**, the paper's original alg
 
 [Hindsight](https://github.com/vectorize-io/hindsight) is an MIT-licensed memory server. Its clearest lead over Mem0 is long history: on Mem0's own comparison page it scores 73.9 on BEAM at 1M tokens against Mem0's 64.1, and 64.1 against 48.6 at 10M. Its open-source release keeps the graph, temporal recall and consolidation that Mem0's SDK no longer has.
 
-The limits are real. On Mem0's measurement, Hindsight returns 23.9K to 43.6K tokens per retrieval, against under 7K for Mem0. Its default retain modes call an LLM on every write; the `chunks` mode stores text with no LLM call (Hindsight retain docs, read 8 December 2026). In DolphinBench, a task benchmark made by Mem0's team, Mem0 leads with 70.67% accuracy against Hindsight's 69.50%, and Hindsight's median latency is slower. Hindsight's team says its 69.50 is wrong, because that setup never let recalled memory reach the agent; its own run on Claude Haiku 5.5 scores 71.3%, a different model (its 7 December 2026 post, read 9 December). Neither the MemoryTax nor the Memorilla study tested Hindsight. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits are real. On Mem0's measurement, Hindsight returns 23.9K to 43.6K tokens per retrieval, against under 7K for Mem0. Its default retain modes call an LLM on every write; the `chunks` mode stores text with no LLM call (Hindsight retain docs, read 8 December 2026). In DolphinBench, a task benchmark made by Mem0's team, Mem0 leads with 70.67% accuracy against Hindsight's 69.50%, and Hindsight's median latency is slower. Hindsight's team disputes the 69.50, because it says that setup never let recalled memory reach the agent; its own run on Claude Haiku 5.5 scores 71.3%, a different model (its 7 December 2026 post, read 9 December). Neither the MemoryTax nor the Memorilla study tested Hindsight. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## What the paper still teaches
 
