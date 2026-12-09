@@ -234,7 +234,7 @@ The limits: it returns more context per retrieval than Mem0 by default. On BEAM 
 
 Sources: [Claude Code memory docs](https://code.claude.com/docs/en/memory), the [claude-mem README](https://github.com/thedotmack/claude-mem), the [Hindsight README](https://github.com/vectorize-io/hindsight).
 
-These layers stack. Keep build commands and hard conventions in CLAUDE.md in every case. Add claude-mem if you mostly want to look back at what happened in past sessions on one machine. Add Hindsight if the history runs to months, if several people or agents should share what was learned, or if you want the agent to answer "why" questions over that history.
+These layers stack. Keep build commands and hard conventions in CLAUDE.md in every case. Add [claude-mem](/articles/claude-mem/) (install and cost) if you mostly want to look back at what happened in past sessions on one machine. Add Hindsight if the history runs to months, if several people or agents should share what was learned, or if you want the agent to answer "why" questions over that history.
 
 ## Claude Code memory vs Codex memory
 
