@@ -85,12 +85,12 @@ Each row comes from that project's own README, docs or release page. The date in
 | Option | Who writes the notes | How it finds notes | License, latest release, stars |
 |---|---|---|---|
 | Karpathy's LLM Wiki (the pattern) | The agent, from sources you put in `raw/` | `index.md` first; a search tool such as qmd past moderate scale | No code: an "idea file" in the gist |
-| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,890 stars (9 Dec 2026) |
-| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,945 stars (9 Dec 2026) |
+| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,892 stars (9 Dec 2026) |
+| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,960 stars (9 Dec 2026) |
 | [Obsidian CLI](https://obsidian.md/cli) | Any agent that can run a shell command | `obsidian search query="..."` on the running app | Obsidian's own; needs the current Obsidian installer, the Command line interface switch in Settings → General, and the app running (Obsidian's CLI page, read 8 Dec 2026) |
 | [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight-obsidian) | You. The vault stays the source; the plugin syncs one way into a Hindsight bank | A chat panel answers with `reflect` and cites the notes it used; beta | Hindsight; plugin release 0.4.1 (24 Nov 2026); repo has 50 stars, last push 24 Nov 2026 (GitHub API, 9 Dec) |
 
-**Where Hindsight leads here:** its README lists Ollama, LM Studio and llama.cpp as fully local LLM providers, so the server and its LLM calls can stay on your own machine (README, checked 8 December 2026). Its chat answers cite the source notes.
+**Where Hindsight leads here:** the Hindsight server's README says it works with 25+ LLM providers and names Ollama, LM Studio and llama.cpp as fully local ones, so the server and its LLM calls can stay on your own machine (server README, checked 9 December 2026). The plugin's own README names no local provider. Its chat answers cite the source notes.
 
 **Its limits for a vault:** the plugin is in beta; chat conversations are not stored by default, and turning that on creates memory outside your vault; by default each note goes through an LLM extraction step when it is retained, so a large vault costs LLM calls. We have not tested it on a local model.
 
@@ -199,5 +199,5 @@ Not by default. The plugin syncs your vault one way into a Hindsight bank, and i
 
 ### Can Obsidian LLM memory run fully local with Ollama?
 
-The wiki pattern can. Any agent that reads and writes files in your vault works with a local model, and the notes never leave your disk. Hindsight's Obsidian plugin needs a Hindsight server, and that server can use local LLM providers: its README lists Ollama, LM Studio and llama.cpp (checked 7 December 2026). We have not tested the plugin on a local model, so check its note extraction quality on your own vault before you rely on it.
+The wiki pattern can. Any agent that reads and writes files in your vault works with a local model, and the notes never leave your disk. Hindsight's Obsidian plugin needs a Hindsight server, and that server can use local LLM providers: its README says it works with 25+ providers and names Ollama, LM Studio and llama.cpp as fully local (checked 9 December 2026). The plugin's own README names none. We have not tested the plugin on a local model, so check its note extraction quality on your own vault before you rely on it.
 

@@ -19,7 +19,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 |---|---|---|
 | Read raw memories out | `get_all`, paginated with `page` (from 1) and `page_size` (1 to 200, default 100). Returns `count`, `next`, `previous` and `results`. | No export to other products. `transfer/export` moves a whole bank between two Hindsight servers. |
 | Expired memories | Hidden by default. `show_expired=True` includes them. | No expiry field on a retain item. Keep the date in `metadata`. |
-| Corrected (superseded) memories | Returned by default on `get`, labelled as history. `latest_only: true` returns only the current ones (Mem0 reference, read 9 December 2026). | Hindsight would receive the old text as well as the new. Load only the current ones. |
+| Corrected (superseded) memories | Returned by default on `get`, labelled as history. `latest_only: true` returns only the current ones (Mem0 reference, read 9 December 2026). Each memory carries `replaced_by`, the id of the memory that superseded it (the reference's schema). | Hindsight would receive the old text as well as the new. Load only the current ones. |
 | Structured export | Memory Export builds data from a Pydantic schema. That is a generated view, not a copy of each memory. | Not offered. |
 | Write memories in | Not covered on this page. | `retain_batch(bank_id, items=[...])`, which Hindsight's docs call "the recommended approach". |
 | Store text as written | `add(messages, infer=False)` stores each message verbatim, with no LLM step (Direct Import doc, read 8 Dec 2026). | Default mode never stores the text as-is: "The content itself is never stored verbatim" (API reference, read 8 Dec 2026). A bank setting, `retain_extraction_mode`, changes that: `verbatim` keeps the chunk text plus LLM-extracted entities and dates; `chunks` stores chunks as-is with no LLM call and no extracted metadata (retain modes page, read 8 Dec 2026). |
@@ -116,7 +116,7 @@ Hindsight has no import tool. Cognee's docs describe one for Mem0. You hand a Me
 - **Mem0's search scores and ranking.** Hindsight ranks results with its own recall, which runs four strategies in parallel and reranks them. The scores do not match.
 - **Mem0's filters.** Mem0 filters by `user_id`, `agent_id`, `run_id` and metadata. In this layout, the bank is the scope. Filter on metadata in recall, or rebuild the filter.
 - **Expiry dates.** Mem0 returns `expiration_date` on each memory and hides expired ones unless you pass `show_expired=True` (the code above does). The retain item fields in Hindsight's docs have no expiry field, so keep the date in metadata or in your own code.
-- **Corrected memories.** Mem0's `get` returns superseded (corrected) memories by default, labelled as history. If you load everything, Hindsight gets the old fact and the new one side by side, which is the stale-fact failure. Mem0's get-memories reference (read 9 December 2026) gives `latest_only: true` to return only the current memories. The export code above does not pass it yet: check that your SDK version accepts the parameter, then add it to the `get_all` call.
+- **Corrected memories.** Mem0's `get` returns superseded (corrected) memories by default, labelled as history. If you load everything, Hindsight gets the old fact and the new one side by side, which is the stale-fact failure. Mem0's get-memories reference (read 9 December 2026) gives `latest_only: true` to return only the current memories. The export code above does not pass it yet: check that your SDK version accepts the parameter, then add it to the `get_all` call. Until you test it, skip any memory whose `replaced_by` is set. The schema lists that field on each memory, with the id of the memory that superseded it.
 - **Graph links.** The `get_all` reference shows memory text, dates and expiry only, with no relations field. Mem0's graph relations are not in this export. Hindsight's retain extracts entities and relationships from the text it loads, so it builds its own links.
 - **Compliance claims.** Mem0's comparison page lists SOC 2 Type 1 and HIPAA for Mem0. It lists Hindsight's compliance as "not publicly disclosed". If you need those certifications, check them before you move data.
 
@@ -166,7 +166,7 @@ Yes, with a bank setting. Set retain_extraction_mode to chunks for the bank, or 
 
 ### Does a Mem0 export include expired memories?
 
-Not by default. Mem0's get-memories reference, read 6 December 2026, hides memories whose expiration_date has passed. Pass show_expired=True to include them, as the export code on this page does. Keep the expiration_date in metadata, because Hindsight has no expiry field.
+Not by default. Mem0's get-memories reference, read 9 December 2026, hides memories whose expiration_date has passed. Pass show_expired=True to include them, as the export code on this page does. Keep the expiration_date in metadata, because Hindsight has no expiry field.
 
 ### Can I re-run a Mem0 to Hindsight import without duplicates?
 

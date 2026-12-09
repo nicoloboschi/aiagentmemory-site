@@ -17,7 +17,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 
 | Step | Zep (its docs) | Hindsight (its docs) |
 |---|---|---|
-| List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (1 to 100, default 50) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
+| List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (default 50; the reference gives no maximum) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids (up to 256). | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
 | Chat threads | Episodes added to a thread carry `thread_uuid` (Zep's episode reference, read 6 Dec 2026). | Not applicable. Put the speaker's name in the text. |
 | Expired items | The list can return `expired_at` and `wait_status` on an episode. Zep's episode reference shows both as sample fields and does not say when they are set. | Not described in the retain docs we read. |
 | Bulk load | `zep-ingest` is "the recommended path for backfills and other bulk imports" (its docs, read 8 Dec 2026). Zep's Mem0-migration guide points to the Batch API, directly or through `zep-ingest`. The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call (Zep's batch docs, read 6 Dec 2026). | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
@@ -146,7 +146,7 @@ Zep's own README (the Graphiti repository, "Zep vs Graphiti" table, read 8 Decem
 
 - **Open source.** Hindsight's server includes its graph, temporal recall, consolidation and mental models, under MIT.
 - **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
-- **LongMemEval S, not like-for-like.** Zep's own paper (arXiv 2501.13956, Table 2, read 9 December 2026) gives the Zep rows below, from Zep's own setup. Hindsight's paper copies the Zep GPT-4o and full-context scores into its Table 3, then reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. The judges differ, so read the gap with that in mind.
+- **LongMemEval S, not like-for-like.** Zep's own paper (arXiv 2501.13956, Table 2, read 9 December 2026) gives the Zep rows below, from Zep's own setup. Hindsight's paper lists the Zep GPT-4o and full-context scores in its Table 3, copied from Supermemory's report, which used a GPT-4o judge. Hindsight's own rows, judged by GPT-OSS-120B, are 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3 (arXiv 2512.12818, Table 3). The judges differ, so read the gap with that in mind. Hindsight's paper is its own report, not an independent test.
 
 | Zep's paper, Table 2 (LongMemEval S) | Accuracy | Avg. context tokens | Latency (IQR) |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Zep uses the ingestion time, the day you import, to date the facts it extracts f
 
 ### Is Hindsight better than Zep for the memories I move?
 
-On LongMemEval S, the numbers are not like-for-like. Zep's own paper (arXiv 2501.13956, Table 2, read 9 December 2026) reports 71.2% for Zep with GPT-4o against 60.2% for full context with GPT-4o. Hindsight's paper copies both into its Table 3 and reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
+On LongMemEval S, the numbers are not like-for-like. Zep's own paper (arXiv 2501.13956, Table 2, read 9 December 2026) reports 71.2% for Zep with GPT-4o against 60.2% for full context with GPT-4o. Hindsight's paper lists both in its Table 3, copied from Supermemory's report (GPT-4o judge), and reports its own 83.6 with an open 20B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
 
 ### Can I keep the Zep episode wording as it is in Hindsight?
 
