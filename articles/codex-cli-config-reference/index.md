@@ -1,11 +1,11 @@
 # Codex CLI Config Reference: config.toml Keys (2026)
 
-> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 8 December 2026.
+> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 9 December 2026, with the config changes in releases 0.171.0 to 0.175.0.
 
 Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 8 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
+**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 9 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
 
 ## What is the Codex CLI config file?
 
@@ -139,8 +139,24 @@ Codex memories are on a separate switch, `features.memories`, which is off by de
 | `memories.consolidation_service_tier` | default (Standard) | Service tier for the global pass |
 | `memories.dual_write` | not stated | With v1 selected, writes both stores; with v2 selected, only v2 is written |
 
-Checked against OpenAI's config reference on 4, 5, 6, 7 and 8 December 2026: the defaults above still match. The 8 December read re-checked `web_search`, `analytics.enabled`, `oss_provider`, `history.persistence` and the memory keys, and added the two compaction keys. The reference text confirms that with v1 selected, `memories.dual_write` writes both stores, and with v2 selected only v2 is written.
+Checked against OpenAI's config reference on 4, 5, 6, 7, 8 and 9 December 2026: the defaults above still match. The 8 December read re-checked `web_search`, `analytics.enabled`, `oss_provider`, `history.persistence` and the memory keys, and added the two compaction keys. The reference text confirms that with v1 selected, `memories.dual_write` writes both stores, and with v2 selected only v2 is written.
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
+
+## Config changes in recent releases
+
+Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.175.0, read from the GitHub release list on 9 December 2026. None of these keys is in OpenAI's configuration reference copy read that day, so check the reference again before you rely on one.
+
+| Release (date) | Change | Where |
+|---|---|---|
+| 0.175.0 (9 Dec 2026) | `tui.max_conversation_width` limits the width of conversations and the prompt box on wide terminals | `config.toml` (#65216) |
+| 0.175.0 (9 Dec 2026) | `-c` / `--config` is deprecated and limited to legacy keys; other settings need a dedicated flag or `config.toml` | Command line (#65357) |
+| 0.175.0 (9 Dec 2026) | Agent plugins can declare hooks in `plugin.json`, using the same approval flow as other hooks | `plugin.json` (#65316) |
+| 0.174.0 (4 Dec 2026) | `features.tui_workspace` docks the task list beside a full-screen conversation on wide terminals | `[features]` |
+| 0.173.0 (2 Dec 2026) | `features.daemon_updates = false` blocks scheduled and manual daemon updates | Managed `requirements.toml` or MDM policy (admins) |
+| 0.172.0 (24 Nov 2026) | An approval reviewer can be set for each connected app tool | `config.toml` |
+| 0.171.0 (20 Nov 2026) | The bundled Memory session hook is trusted without saved hashes; the notes do not say what the hook does | Memory (#62112) |
+
+Older changes to the memory keys, such as the default memory models and the consolidation service tier, are in [Codex memory](/articles/codex-memory/#what-changed-in-october-and-november-2026).
 
 ## Custom model providers
 
@@ -174,6 +190,7 @@ For a Codex-only setup with a small rule set, the built-in memories are enough. 
 - OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-08. On 2026-12-09 that URL redirects to [learn.chatgpt.com/docs/config-file/config-reference](https://learn.chatgpt.com/docs/config-file/config-reference), Re-read 9 December: the memory defaults above match its values; the `features.*` defaults were read from a page summary, not verbatim, so re-check them before you quote one.
 - OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list and Windows sandbox section (`[windows]`, `prefer_mxc`) re-read 2026-12-08.
 - OpenAI, [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), read 2026-12-08 (32 KiB default).
+- OpenAI, [Codex release notes](https://github.com/openai/codex/releases), stable releases 0.171.0 to 0.175.0, read 9 December 2026 (GitHub release list). The config lines in the table above are quoted from those notes.
 - Hindsight: [Coding Agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents) read 2026-11-12, and the Coding Agents 0.9.0 release (30 November 2026) from Hindsight's blog. BEAM and token figures from Mem0's [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight), re-read 2026-12-04.
 
 
@@ -199,6 +216,10 @@ approval_policy accepts on-request or never, plus a granular table. sandbox_mode
 
 web_search defaults to cached: an OpenAI-maintained index with no live web access. live allows unrestricted retrieval, indexed allows outside access only when the search index gates it, and disabled removes the tool. A full-access sandbox such as --yolo defaults to live (OpenAI's configuration reference, read 8 December 2026).
 
+### Which Codex config keys changed in the latest releases?
+
+In Codex 0.175.0 (9 December 2026), tui.max_conversation_width sets the width of the conversation on wide terminals, and -c / --config is deprecated for every key except the legacy ones, so put other settings in config.toml. Release 0.174.0 (4 December) added features.tui_workspace, and 0.173.0 (2 December) added features.daemon_updates = false for managed setups. None of these keys is in OpenAI's config reference copy read 9 December, so they come from the release notes. The full dated list is below.
+
 ### How long can an AGENTS.md file be in Codex?
 
 All the AGENTS.md files Codex reads together are capped at project_doc_max_bytes, which is 32 KiB by default. Codex stops adding files once the total reaches the cap. Raise the limit in config.toml or split the guidance into nested folders (OpenAI's AGENTS.md guide, read 8 December 2026).
@@ -209,7 +230,7 @@ Set oss_provider = "ollama" to make codex --oss use a local Ollama server. The r
 
 ### What are the default Codex memory limits in config.toml?
 
-In OpenAI's config reference (read 8 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.167.0 sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
+In OpenAI's config reference (read 9 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.175.0 (the newest stable release, read 9 December) sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
 
 ### How do I pick the Windows sandbox in Codex CLI?
 
