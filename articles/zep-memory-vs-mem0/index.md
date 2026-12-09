@@ -159,6 +159,19 @@ Neither page mentions Hindsight. The Hindsight figures in this article come from
 
 Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti marked Kuzu deprecated in v0.29.2 (8 June 2026) and removed the driver in 0.32.0 (its release notes; the 0.32.1 patch came on 24 November 2026), so that exact setup is no longer one Graphiti ships. The paper's own summary: Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
 
+## Temporal questions in LongMemEval
+
+Zep's selling point is answering "what was true then?", so the question-type split matters more than the overall score. The table below is from Hindsight's paper, "Hindsight is 20/20" (arXiv 2512.12818, Table 3, LongMemEval S, 500 questions; read 9 December 2026). Its authors ran the Hindsight columns; the paper says its Zep and full-context GPT-4o numbers are "taken directly from the Supermemory technical report" and are "reported reference points rather than our independently reproduced baselines."
+
+| LongMemEval S (score, %) | Full context GPT-4o | Zep (GPT-4o) | Hindsight (GPT-OSS-20B) | Hindsight (GPT-OSS-120B) | Hindsight (Gemini-3) |
+|---|---|---|---|---|---|
+| Temporal reasoning | 45.1 | 62.4 | 79.7 | 85.7 | 91.0 |
+| Knowledge update | 78.2 | 83.3 | 84.6 | 92.3 | 94.9 |
+| Multi-session | 44.3 | 57.9 | 79.7 | 81.2 | 87.2 |
+| Overall | 60.2 | 71.2 | 83.6 | 89.0 | 91.4 |
+
+Two cautions. The judges differ: Zep's column uses a GPT-4o judge, and the Hindsight columns use GPT-OSS-120B. And the paper's overall 91.4 is lower than the 94.6 on Hindsight's benchmark site, which is a newer run with another setup. Mem0 is not in this table because we did not find its scores by question type. The same paper's own limit applies: its Zep column is not Zep's run.
+
 ## Where Hindsight fits
 
 Hindsight sits between the two designs. Like Zep, it extracts entities, relationships and time data and can search by time range, so "what changed in June?" works. Like Mem0, you can run all of it yourself. Like Graphiti, its open-source release keeps a graph. Unlike Mem0's open-source SDK, which dropped graph memory in April 2026, it also includes temporal recall, consolidation and `reflect` with no paid tier.
@@ -234,4 +247,8 @@ Each vendor's own numbers favour itself. Zep's page, read 8 December 2026, repor
 ### What does Mem0 cost?
 
 Mem0's pricing page, read on 9 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans. Custom plans are sales-led, so check the live page before you budget.
+
+### Which does better on temporal questions, Zep or Hindsight?
+
+In Hindsight's own LongMemEval run (arXiv 2512.12818, Table 3, read 9 December 2026), temporal-reasoning questions scored 62.4 for Zep with GPT-4o and 85.7 for Hindsight with GPT-OSS-120B (91.0 with Gemini-3). Knowledge-update questions scored 83.3 for Zep and 92.3 for Hindsight with GPT-OSS-120B. Zep's column is copied from Supermemory's report, and the two sides used different judges, so it is not a like-for-like test. The paper does not test Zep's validity windows, and we did not find Mem0's scores by question type.
 
