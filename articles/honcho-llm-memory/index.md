@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.
 
-In short: Honcho memory is a peer model, not a fact list. It is AGPL-3.0, self-hostable on Postgres with pgvector, priced at $2 per million ingested tokens on the managed service, and built into Hermes Agent as a memory provider. The latest server is **3.8.0** (4 December 2026). It needs an LLM key to start; by default that is OpenAI's gpt-5.4-mini.
+In short: Honcho memory is a peer model, not a fact list. It is AGPL-3.0, self-hostable on Postgres with pgvector, priced at $2 per million ingested tokens on the managed service, and built into Hermes Agent as a memory provider. The latest server is **3.8.0** (4 December 2026). It needs an LLM key to start; by default that is OpenAI's gpt-5.4-mini. If you want a permissive license, Hindsight (MIT) is the closest alternative: it reports 73.9 on BEAM 1M against Honcho's 61.8, both self-reported, and its whole server is open source.
 
 This page covers Honcho's data model, how its reasoning pipeline works, the Python SDK, self-hosting, what changed in 3.4, 3.4.1 and 3.5.0, pricing and its benchmark claims. Sources are the [Honcho GitHub README](https://github.com/plastic-labs/honcho), the [Honcho docs](https://honcho.dev/docs/v3), [honcho.dev](https://honcho.dev/) and the [v3.4.0](https://github.com/plastic-labs/honcho/releases/tag/v3.4.0) [v3.4.1](https://github.com/plastic-labs/honcho/releases/tag/v3.4.1) and [v3.5.0](https://github.com/plastic-labs/honcho/releases/tag/v3.5.0) release notes, checked on 2 November 2026. The 3.8.0 facts, the LLM defaults (the `.env.template` at the v3.8.0 tag), the stars and the PyPI version were read on 5 December 2026. The stars, the latest release, the home page prices and the evals figures were checked again on 8 December 2026. On 9 December 2026 the evals page was re-read (every figure in the benchmark table matches it), the GitHub release list still ends at 3.8.0 (4 December), PyPI still has honcho-ai 2.11.0, and honcho.dev/pricing still returns 404.
 
@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 9 December 2026 per the GitHub API), with 8,435 GitHub stars on 9 December 2026 (GitHub API, read 9 December 2026). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 9 December 2026 per the GitHub API), with 8,438 GitHub stars on 9 December 2026 (GitHub API, read 9 December 2026). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
@@ -233,12 +233,14 @@ The only run here that both systems took part in is DolphinBench (arXiv 2609.249
 
 With Hermes + MiniMax M3, the order changes: Mem0 47.83, Honcho 47.33, Hindsight 41.00. So Honcho beat Hindsight on that row. Hindsight was not run in the Claude Code row.
 
+Hindsight disputes its 69.50 in the first table. Its [7 December post](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson) says that figure is wrong, because Mem0 published it with a setup where no recall reached the agent. Its own run with Claude Haiku 5.5 on all 600 tests scored 71.3%, against 70.3% for a raw log. The post is Hindsight's own, so read these rows as claims, not a test.
+
 ## Where Hindsight wins, and where it doesn't
 
 **Wins, sourced:**
 
 - **Long histories.** Hindsight reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, against Honcho's 61.8 and 40.9 in their own runs.
-- **Cheaper and more accurate than Honcho on DolphinBench's GPT-5.6-Luna row.** It scored 69.50 against Honcho's 68.50, at $84.65 against $142.85. It was 1.2 points behind Mem0 on accuracy.
+- **Cheaper and more accurate than Honcho on DolphinBench's GPT-5.6-Luna row.** It scored 69.50 against Honcho's 68.50, at $84.65 against $142.85. It was 1.2 points behind Mem0 on accuracy. Hindsight disputes that 69.50 (see above), so this is weak evidence either way.
 - **Everything open source under MIT.** Observations, mental models and `reflect` are in the open server. Honcho is AGPL-3.0, which asks you to publish changes if you run a modified copy as a network service.
 - **Model freedom.** Hindsight lists 25+ LLM providers, including fully local ones.
 

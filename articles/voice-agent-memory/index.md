@@ -2,7 +2,7 @@
 
 > How to give a voice agent long-term memory: the latency budget, recall per turn vs per call, and the options (VoiceMem, Mem0, Zep, Hindsight) for Pipecat, LiveKit and Vapi.
 
-Source: https://aiagentmemory.org/articles/voice-agent-memory/ · Updated 2026-10-22 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/voice-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 ## How does voice agent memory work?
@@ -80,7 +80,7 @@ Its strengths for voice are the ones it has everywhere. Retain extracts facts, t
 The limits matter more in voice than in text:
 
 - **No published latency figures.** Vectorize hasn't published recall latency for voice. Measure it on your own setup before going live.
-- **Bigger context by default.** Mem0's own comparison measured Hindsight returning about 4x more tokens per retrieval than Mem0. The Pipecat default is 4,096 tokens; Hindsight's voice guide suggests `recall_budget="low"` and a lower `recall_max_tokens` for live calls.
+- **Bigger context by default.** Mem0's own comparison measured Hindsight returning 3.6x to 6.5x more tokens per retrieval than Mem0. The Pipecat default is 4,096 tokens; Hindsight's voice guide suggests `recall_budget="low"` and a lower `recall_max_tokens` for live calls.
 - **Reflect is too slow for a live turn.** Use plain recall on the hot path. Mental models (standing summaries Hindsight keeps up to date) are a database read with no LLM call, which suits a caller profile loaded at call start.
 - **No emotion store.** Hindsight records what was said, not a separate model of the caller's mood, which VoiceMem does.
 

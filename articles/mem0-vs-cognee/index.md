@@ -2,7 +2,7 @@
 
 > Mem0 vs Cognee compared (Oct 2026): fact extraction vs knowledge graphs, open-source graph memory, local models, APIs, pricing and when to use each.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-cognee/ · Updated 2026-10-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-cognee/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Mem0 vs Cognee** is a choice between two memory shapes. **Mem0** extracts short facts from conversations and stores them per user for personalization. **Cognee** turns documents, code and conversations into a knowledge graph plus vector index that agents search. Both are Apache 2.0 and self-hostable, but only Cognee keeps graph memory in its open-source version.
@@ -122,7 +122,7 @@ It's the stronger pick when:
 - **You don't want a separate graph database.** It runs on PostgreSQL with pgvector, or an embedded Postgres for small setups.
 - **The agent should learn.** Facts get consolidated into **observations**, evidence-backed beliefs that are refined as new facts arrive, and `reflect` answers questions that need reasoning across memories.
 
-Its limits: it's a memory system, not a document knowledge graph, so for company docs and code Cognee is the better fit. Retain and consolidation both call an LLM, so writes cost more than Mem0's single pass, and by Mem0's measurement it returns about 4x more context per retrieval unless you set `max_tokens` lower. Details in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its limits: it's a memory system, not a document knowledge graph, so for company docs and code Cognee is the better fit. Retain and consolidation both call an LLM, so writes cost more than Mem0's single pass, and by Mem0's measurement it returns 3.6x to 6.5x more context per retrieval unless you set `max_tokens` lower. Details in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## Mem0, Cognee or Hindsight: how to choose
 

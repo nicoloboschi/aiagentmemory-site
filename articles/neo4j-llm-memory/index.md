@@ -2,7 +2,7 @@
 
 > How knowledge graph memory works for AI agents: extraction, entity resolution, temporal edges, Graphiti, Neo4j, Cognee and GraphRAG, versus vector memory.
 
-Source: https://aiagentmemory.org/articles/ai-memory-knowledge-graph/ · Updated 2026-11-22 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-knowledge-graph/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **A knowledge graph memory** stores what an AI agent learns as **entities** (a user, a company, a product) connected by **relationships** ("works at", "prefers", "reported bug in"). An LLM extracts those entities and relationships from conversations and documents, and the agent later retrieves facts by searching the graph and following its links. The graph makes connections and changes explicit, which flat vector memory can't do.

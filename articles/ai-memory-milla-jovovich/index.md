@@ -2,7 +2,7 @@
 
 > Mem0 vs MemPalace compared (Oct 2026): extracted facts vs verbatim local storage, LLM and API needs, coding agent hooks, benchmarks, and which one to choose.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-mempalace/ · Updated 2026-11-14 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-mempalace/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Mem0 vs MemPalace** is a choice between keeping facts and keeping everything. **Mem0** sends each conversation to an LLM, pulls out short facts like "prefers Go," and returns the matching ones on search. **MemPalace** saves conversations and files word for word on your machine and finds them later with local search, with no LLM and no API key.
@@ -112,7 +112,7 @@ Hindsight is an extraction-based system like Mem0, with the coding-agent focus a
 - **You want local but also multi-user.** It runs fully local with Ollama, LM Studio or llama.cpp, and keeps strict per-bank isolation for apps with many users.
 - **You want everything open.** Graph, temporal recall, consolidation and mental models are all in the MIT release; Mem0 keeps graph and temporal features on its paid Platform.
 
-Its limits for this reader: unlike MemPalace, it calls an LLM on every write and again for consolidation, so it costs more to run and needs a model, local or hosted. It doesn't keep a verbatim archive as its main output. And it returns more context per retrieval than Mem0, about 4x by Mem0's numbers (set `max_tokens` lower). More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its limits for this reader: unlike MemPalace, it calls an LLM on every write and again for consolidation, so it costs more to run and needs a model, local or hosted. It doesn't keep a verbatim archive as its main output. And it returns more context per retrieval than Mem0, 3.6x to 6.5x by Mem0's numbers (set `max_tokens` lower). More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## Mem0, MemPalace or Hindsight: how to choose
 

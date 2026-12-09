@@ -2,7 +2,7 @@
 
 > How memory works in ECC (Everything Claude Code, affaan-m/ECC): session hooks, instincts with confidence scores, the Memory Vault, defaults, limits, and where Hindsight fits.
 
-Source: https://aiagentmemory.org/articles/everything-claude-code-memory/ · Updated 2026-11-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/everything-claude-code-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **ECC (Everything Claude Code)** gives Claude Code memory through three local layers: hooks that save a session summary and reload it next time, **instincts** (small learned habits with confidence scores) built from your sessions, and a **Memory Vault** of Markdown handoffs shared across agents. Instinct learning is off by default, and ECC publishes no memory benchmarks.
@@ -100,7 +100,7 @@ How Claude Code's own memory works, with its exact load order and limits, is in 
 - **It holds long histories.** Hindsight reports LongMemEval 94.6 and BEAM 10M 64.1 on its own benchmark site, and Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. These are vendor-run numbers, and ECC has no memory benchmark to set beside them.
 - **It works across coding agents.** A Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, plus an MCP server, and the full server, including graph, consolidation, reflect and mental models, is open source with 25+ LLM providers, local ones included.
 
-The limits: every retain calls an LLM, so writes cost money where ECC's session files and vault are free. Recall returns more context per call than Mem0 by default (about 4x by Mem0's measurement), so set `max_tokens` lower if ECC's start-of-session injection already takes room. And Hindsight is a server to run or a cloud service to pay for, where ECC is files in your home folder. More detail in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits: every retain calls an LLM, so writes cost money where ECC's session files and vault are free. Recall returns more context per call than Mem0 by default (3.6x to 6.5x by Mem0's measurement), so set `max_tokens` lower if ECC's start-of-session injection already takes room. And Hindsight is a server to run or a cloud service to pay for, where ECC is files in your home folder. More detail in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## Should you use ECC for memory?
 

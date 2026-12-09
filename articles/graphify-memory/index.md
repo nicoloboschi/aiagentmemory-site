@@ -2,7 +2,7 @@
 
 > What Graphify does for Claude Code, Codex and Cursor: a local tree-sitter knowledge graph of your repo, its memory benchmarks, limits, and when to add Hindsight.
 
-Source: https://aiagentmemory.org/articles/graphify-memory/ · Updated 2026-10-15 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/graphify-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Graphify** is an open-source skill and CLI that maps a codebase, with its docs, PDFs and media, into a **knowledge graph** that a coding agent queries instead of grepping files. Code is parsed locally with tree-sitter, with no LLM. It works with Claude Code, Codex, Cursor and 20+ other assistants. It remembers the code's structure, not what happened in past sessions.
@@ -103,7 +103,7 @@ Graphicle's distinct idea is **memory tied to code symbols**: a reviewed memory 
 - **Long histories.** Hindsight reports LongMemEval 94.6 and BEAM 10M 64.1; Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. These are vendor-run numbers on a different setup from Graphify's harness, so don't compare them with the table above.
 - **Fully open.** Graph, temporal recall, consolidation, reflect and mental models are all in the open-source server; it runs with 25+ LLM providers, including local ones.
 
-The limits: every retain calls an LLM, so writes cost more than Graphify's free AST build. Recall returns more context per call than Mem0 by default (about 4x by Mem0's measurement), so set `max_tokens` lower. And Hindsight doesn't parse your code: it won't tell you who calls `charge()`. For a small repo where CLAUDE.md or AGENTS.md already holds the rules, neither tool may be needed. More on the head-to-head with Mem0 in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits: every retain calls an LLM, so writes cost more than Graphify's free AST build. Recall returns more context per call than Mem0 by default (3.6x to 6.5x by Mem0's measurement), so set `max_tokens` lower. And Hindsight doesn't parse your code: it won't tell you who calls `charge()`. For a small repo where CLAUDE.md or AGENTS.md already holds the rules, neither tool may be needed. More on the head-to-head with Mem0 in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## How to choose
 

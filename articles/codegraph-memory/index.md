@@ -2,7 +2,7 @@
 
 > What CodeGraph (colbymchenry/codegraph) does for Claude Code, Codex and Cursor: a local code graph over MCP, its benchmark numbers, limits, and when to add Hindsight.
 
-Source: https://aiagentmemory.org/articles/codegraph-memory/ · Updated 2026-10-31 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codegraph-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **CodeGraph** is an open-source CLI and MCP server that turns a codebase into a local **code knowledge graph**, so a coding agent asks one question and gets back the relevant source and call paths instead of grepping and reading files one by one. It works with Claude Code, Codex, Cursor, Copilot, Hermes Agent and more. It remembers the code's structure, not what happened in past sessions.
@@ -98,7 +98,7 @@ The practical difference between CodeGraph and Graphify: CodeGraph is code-only 
 - **Long histories.** Hindsight reports LongMemEval 94.6 and BEAM 10M 64.1; Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. These are vendor-run memory benchmarks, a different kind of test from CodeGraph's table, so don't compare the two.
 - **Fully open.** Graph, temporal recall, consolidation, reflect and mental models are all in the open-source server; it runs with 25+ LLM providers, including local ones.
 
-The limits: every retain calls an LLM, so writes cost money where CodeGraph's index is free to build. Recall returns more context per call than Mem0 by default (about 4x by Mem0's measurement), so set `max_tokens` lower, especially if CodeGraph is already filling the window. And Hindsight doesn't parse your code: it won't tell you who calls `charge()`. More on the head-to-head with Mem0 in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits: every retain calls an LLM, so writes cost money where CodeGraph's index is free to build. Recall returns more context per call than Mem0 by default (3.6x to 6.5x by Mem0's measurement), so set `max_tokens` lower, especially if CodeGraph is already filling the window. And Hindsight doesn't parse your code: it won't tell you who calls `charge()`. More on the head-to-head with Mem0 in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## How to choose
 

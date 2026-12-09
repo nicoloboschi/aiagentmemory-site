@@ -2,7 +2,7 @@
 
 > Mnemosyne vs Hindsight (Oct 2026): what Mnemosyne AI memory is, SQLite vs Postgres, recall, Hermes and MCP setup, BEAM scores from Mnemosyne's own README, and which fits.
 
-Source: https://aiagentmemory.org/articles/mnemosyne-vs-hindsight/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mnemosyne-vs-hindsight/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Mnemosyne vs Hindsight** is a choice between a small local library and a full memory server. Mnemosyne is one `pip install` and one SQLite file, built first for Hermes Agent, and runs on a Raspberry Pi. Hindsight runs as a server on PostgreSQL, searches four ways at once, and consolidates facts into observations it can reason over with `reflect`.
@@ -106,7 +106,7 @@ For a Hermes user on a small VPS who wants nothing extra running, Mnemosyne is t
 - You use coding agents or frameworks: native Claude Code, Codex, Cursor and Copilot plugins, plus LangGraph, CrewAI, n8n and 60+ other integrations, with clients beyond Python.
 - Several agents or machines share one memory through a server.
 
-**Hindsight's limits that matter here:** each write calls an LLM, so writes cost more than Mnemosyne's default store. Recall returns more context than lean systems unless you set `max_tokens` lower (Mem0 measured about 4x more tokens per retrieval than its own; see [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/)). And its README says it "may be overkill" for simple workflows.
+**Hindsight's limits that matter here:** each write calls an LLM, so writes cost more than Mnemosyne's default store. Recall returns more context than lean systems unless you set `max_tokens` lower (Mem0 measured 3.6x to 6.5x more tokens per retrieval than its own; see [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/)). And its README says it "may be overkill" for simple workflows.
 
 For more options side by side, see the [LLM memory comparison](/articles/llm-memory-comparison/) and [open source memory systems](/articles/open-source-memory-systems-compared/), or [how to give a local LLM memory](/articles/how-to-give-local-llm-memory/) if staying offline is the main goal.
 

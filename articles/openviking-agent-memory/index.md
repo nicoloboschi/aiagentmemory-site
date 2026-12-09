@@ -2,7 +2,7 @@
 
 > OpenViking is ByteDance's open-source context database: a viking:// filesystem for agent memory. Setup with Hermes, the L0/L1/L2 layers, benchmarks, and how it compares to Hindsight.
 
-Source: https://aiagentmemory.org/articles/openviking-agent-memory/ · Updated 2026-11-14 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openviking-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **OpenViking** is an open-source **context database for AI agents** from the Viking team at ByteDance's Volcengine. It keeps everything an agent knows (documents, long-term memories and skills) in one virtual filesystem under `viking://`, writes a short summary for every directory, and lets agents read context with file commands like `ls`, `tree`, `find` and `grep`. Memories come from sessions: when a chat is committed, OpenViking extracts them in the background as Markdown files you can open and edit.
@@ -111,7 +111,7 @@ Pick **Hindsight** over OpenViking when histories get long, the license matters,
 - **Agents that learn:** Hindsight's observations are consolidated beliefs with evidence and a proof count, and mental models are standing answers refreshed in the background; reading one is a database read.
 - **Same agents:** Hindsight also ships plugins for Claude Code, Codex, Cursor, OpenClaw and Hermes (`hermes plugins install hindsight`), so switching doesn't mean switching agents.
 
-Its limits: Hindsight returns more context per retrieval than Mem0 by default (Mem0 measured about 4x; set `max_tokens` lower), its writes cost LLM calls, and it has no document connectors. If your agent needs one browsable store for a codebase, its docs and its memories, OpenViking covers more of that in one system. The [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) page has the full head-to-head.
+Its limits: Hindsight returns more context per retrieval than Mem0 by default (Mem0 measured 3.6x to 6.5x; set `max_tokens` lower), its writes cost LLM calls, and it has no document connectors. If your agent needs one browsable store for a codebase, its docs and its memories, OpenViking covers more of that in one system. The [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) page has the full head-to-head.
 
 ## When to choose OpenViking
 

@@ -2,7 +2,7 @@
 
 > What Letta (formerly MemGPT) does now, why teams look for Letta alternatives, and how Mem0, Zep, Graphiti, Cognee, LangMem, Hindsight and Supermemory compare.
 
-Source: https://aiagentmemory.org/articles/letta-alternatives/ · Updated 2026-12-01 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-alternatives/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Letta alternatives** are memory systems you can use instead of Letta (formerly MemGPT) to give agents long-term memory. The main ones are Mem0, Zep, Graphiti, Cognee, LangMem, Hindsight and Supermemory. Most teams switch because they want a memory layer for their own agent, while Letta is now a full agent runtime that owns the loop.
@@ -75,7 +75,7 @@ Why it ranks first here:
 - **Python-first teams.** Python, TypeScript and Go clients, a REST API and an MCP endpoint per bank, a direct answer to reason 2 above.
 - **Coding agents and frameworks.** Plugins for Claude Code, Codex, Cursor and [Copilot](/articles/github-copilot-memory/) (whose own server-side memory went GA in October 2026 with a 90-day expiry), plus LangGraph, CrewAI, Pydantic AI, the OpenAI Agents SDK, [Microsoft Agent Framework](/articles/ai-agent-framework-comparison/) and n8n among 60+ integrations. How each coding tool keeps its own memory files is in [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
-It runs on Postgres with pgvector (or an embedded Postgres) via Docker, pip or Helm, with 25+ LLM providers including local ones. The limits: writes cost more than Mem0's, since retain and consolidation both call an LLM, and by Mem0's measurement it returns about 4x more context per retrieval, so set `max_tokens`. The design is described in a [December 2025 paper](https://arxiv.org/abs/2512.12818); code and docs are on [GitHub](https://github.com/vectorize-io/hindsight).
+It runs on Postgres with pgvector (or an embedded Postgres) via Docker, pip or Helm, with 25+ LLM providers including local ones. The limits: writes cost more than Mem0's, since retain and consolidation both call an LLM, and by Mem0's measurement it returns 3.6x to 6.5x more context per retrieval, so set `max_tokens`. The design is described in a [December 2025 paper](https://arxiv.org/abs/2512.12818); code and docs are on [GitHub](https://github.com/vectorize-io/hindsight).
 
 ### Mem0
 

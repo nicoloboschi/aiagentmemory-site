@@ -2,7 +2,7 @@
 
 > Hindsight is an MIT-licensed agent memory server with retain, recall and reflect. How it works, its BEAM benchmark lead, its limits, and when to pick another tool.
 
-Source: https://aiagentmemory.org/articles/ai-memory-hindsight/ · Updated 2026-12-03 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-hindsight/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Hindsight** is an open-source agent memory server from Vectorize, released under the MIT license with the full server included. It gives an AI agent three operations: **retain** (store and extract facts), **recall** (search memories) and **reflect** (reason over them to answer a question). It runs on PostgreSQL with pgvector, self-hosted or as the managed Hindsight Cloud.
@@ -173,7 +173,7 @@ Hindsight is a heavier system than a vector store or a markdown file. Its real c
 - **No direct entity-to-entity graph.** If your use case is ontology queries ("all suppliers two hops from X"), a property graph fits better.
 - **Cross-bank queries are client-side.** The docs note multi-bank queries need your own orchestration.
 - **Reflect is slow for hot paths.** At 1-10 seconds, it suits background work or answers a user waits for, not every turn of a voice agent. For calls, use plain recall with a low budget (see [voice agent memory](/articles/voice-agent-memory/)).
-- **Bigger reads than Mem0.** By Mem0's measurement, a Hindsight recall returns 24K-44K tokens against under 7K for Mem0, about 4x. The budget is yours: set `max_tokens` lower if prompt cost matters.
+- **Bigger reads than Mem0.** By Mem0's measurement, a Hindsight recall returns 24K-44K tokens against under 7K for Mem0, 3.6x to 6.5x. The budget is yours: set `max_tokens` lower if prompt cost matters.
 - **No document connectors.** There's no Drive, Gmail or Notion sync in the integration list. It's a memory system, not a RAG platform.
 - **Smaller community than Mem0.** About 48,600 GitHub stars against Mem0's 67,000 (12 October 2026), so fewer third-party examples.
 - **Overkill for simple flows.** The README itself says Hindsight "may be overkill" for simple workflows like those built in n8n.

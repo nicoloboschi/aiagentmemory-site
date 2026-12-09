@@ -2,7 +2,7 @@
 
 > OpenClaw vs Hermes Agent memory compared: file layout, size limits, search, consolidation, external providers and migration, from each project's docs (Oct 2026).
 
-Source: https://aiagentmemory.org/articles/openclaw-vs-hermes-agent-memory/ · Updated 2026-11-04 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-vs-hermes-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **OpenClaw vs Hermes Agent memory** comes down to two philosophies. **Hermes** keeps memory tiny and fixed: two hard-capped files loaded as a frozen snapshot, plus full-text search over old sessions. **OpenClaw** keeps memory open-ended: Markdown files and daily notes, indexed for hybrid search, with a background job that promotes the best notes into `MEMORY.md`.
@@ -78,7 +78,7 @@ Since [Hindsight v1.2.0](https://github.com/vectorize-io/hindsight/releases/tag/
 | **Background runs** | Cron runs, kanban workers and `delegate_task` sub-agents are not saved to the bank ([#6000](https://github.com/vectorize-io/hindsight/pull/6000)) | Cron, heartbeat and sub-agent sessions skipped by default; `skipOperationalSessions: false` lets them use memory, and session patterns can make them read-only ([#5963](https://github.com/vectorize-io/hindsight/pull/5963)) |
 | **When a save fails** | Automatic saves are kept and re-sent, up to 5 tries, without storing twice; held in memory, so a crash while the server is down still loses them ([#6013](https://github.com/vectorize-io/hindsight/pull/6013)) | No such change in the v1.2.0 notes |
 
-The limit that matters here: it costs more tokens than Hermes's fixed ~1,300. Each `retain` calls an LLM, and recall returns more context than Mem0 does by default (about 4x, by Mem0's measurement), so set `max_tokens` low if prompt cost matters. More in [Hindsight explained](/articles/ai-memory-hindsight/).
+The limit that matters here: it costs more tokens than Hermes's fixed ~1,300. Each `retain` calls an LLM, and recall returns more context than Mem0 does by default (3.6x to 6.5x, by Mem0's measurement), so set `max_tokens` low if prompt cost matters. More in [Hindsight explained](/articles/ai-memory-hindsight/).
 
 ## Migrating between them
 

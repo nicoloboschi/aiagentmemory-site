@@ -2,7 +2,7 @@
 
 > Mem0 vs Honcho (Oct 2026): facts vs peer reasoning, a self-hosting table (containers, LLM keys, auth defaults, telemetry), AGPL vs Apache 2.0, benchmarks, pricing.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-honcho/ · Updated 2026-10-30 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-honcho/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Mem0 vs Honcho** is a choice between remembering facts and understanding people. Mem0 pulls short facts out of conversations and returns the ones that match a query. Honcho keeps the full messages, runs background reasoning over them, and builds a model of each participant that your agent can ask questions about in plain language.
@@ -136,7 +136,7 @@ Hindsight sits closer to Honcho than to Mem0 in design: it does background reaso
 - **You want standing answers about a user.** **Mental models** are answers you define, kept up to date in the background and read without a retrieval or LLM call. **Observations** merge facts into evidence-backed beliefs, refined as new facts arrive.
 - **You want everything open.** Graph links, temporal recall, consolidation and `reflect` all ship in the open-source server; Mem0 keeps graph and temporal features on its paid Platform.
 
-Its limits for this reader: it has no per-observer peer model like Honcho's, so "what agent X knows about agent Y" means separate banks. It returns about 4x more context per retrieval than Mem0 by Mem0's numbers (set `max_tokens` lower), and writes cost more than Mem0's single pass. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its limits for this reader: it has no per-observer peer model like Honcho's, so "what agent X knows about agent Y" means separate banks. It returns 3.6x to 6.5x more context per retrieval than Mem0 by Mem0's numbers (set `max_tokens` lower), and writes cost more than Mem0's single pass. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## Mem0, Honcho or Hindsight: how to choose
 

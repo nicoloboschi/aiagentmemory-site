@@ -30,7 +30,7 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 | Tool | What it is | License | Self-host | Temporal facts | Hosted pricing (checked 9 Dec 2026) |
 |---|---|---|---|---|---|
 | **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune, or embedded Relate | Yes, bi-temporal with validity windows | None (library) |
-| **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 7 Dec 2026) |
+| **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 9 Dec 2026) |
 | **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals); Custom (mem0.ai/pricing, read 9 Dec 2026) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 stateful agents); Pro $20/mo with $20 of credits (letta.com/pricing, read 9 Dec 2026) |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with $10 of free usage to start, then $0.10 per 1M; Premium $99/mo |
@@ -63,7 +63,7 @@ It also consolidates facts into **observations**, beliefs that keep their suppor
 On Mem0's own comparison page it scores 94.6 on LongMemEval and leads Mem0 by 9.8 and 15.5 points on BEAM at 1M and 10M tokens, which matters if your users build up long histories. On LongMemEval's temporal-reasoning questions, Hindsight's own paper (Table 3) reports 85.7 with GPT-OSS-120B against Zep's 62.4 with GPT-4o. The judges differ and Zep's column is copied from Supermemory's report, so read it as a claim; the table is in [Zep vs Mem0](/articles/zep-memory-vs-mem0/#temporal-questions-in-longmemeval). Its README says research collaborators at Virginia Tech and The Washington Post reproduced its results. That is a reproduction by partners, not an independent audit.
 
 - **Pick Hindsight** if you want self-hosted, time-aware memory with every feature open source and no graph DB, long user histories, or memory for coding agents.
-- **Look elsewhere** if you need Zep's strict per-fact validity windows, or a document knowledge graph. Its default retain modes call an LLM on every write (the `chunks` mode does not), it returns more context per retrieval than Mem0 (about 4x by Mem0's measurement, tunable with `max_tokens`), and the README says it "may be overkill" for simple automation workflows.
+- **Look elsewhere** if you need Zep's strict per-fact validity windows, or a document knowledge graph. Its default retain modes call an LLM on every write (the `chunks` mode does not), it returns more context per retrieval than Mem0 (3.6x to 6.5x by Mem0's measurement, tunable with `max_tokens`), and the README says it "may be overkill" for simple automation workflows.
 
 ## Mem0
 

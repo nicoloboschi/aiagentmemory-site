@@ -2,7 +2,7 @@
 
 > Where Claude Code settings live (user, shared project, project local, managed), which file wins, the main settings.json keys and their env variables, and how auto memory and Hindsight are switched on.
 
-Source: https://aiagentmemory.org/articles/claude-code-settings/ · Updated 2026-11-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-settings/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Claude Code settings are JSON keys in a few files. Put a key in the file that matches who should get it, and the higher-ranked file wins when two files set the same key.** This page covers where the files are, which one wins, the keys people change most, and how memory settings fit in. Facts come from the Claude Code settings docs (code.claude.com/docs/en/settings and /settings-reference), read on 10 November 2026.
@@ -96,7 +96,7 @@ Claude Code's memory has its own settings, but it is not one switch:
 [Hindsight](https://github.com/vectorize-io/hindsight) is an open-source memory server (MIT license, full server included) with a Claude Code integration. It stores facts across sessions, and its `reflect` call answers a question by reasoning over them. Three limits to plan for:
 
 - **Writes cost tokens.** Saving facts calls an LLM, so a plugin that saves every turn costs more than one that saves rarely.
-- **Recall returns more text.** Hindsight returns more context per recall than Mem0 by default, by Mem0's own measurement (about 4x). Set the token budget lower if sessions get crowded.
+- **Recall returns more text.** Hindsight returns more context per recall than Mem0 by default, by Mem0's own measurement (3.6x to 6.5x). Set the token budget lower if sessions get crowded.
 - **Overkill for small rule sets.** A few fixed rules fit in CLAUDE.md. Add Hindsight when the history is too large to read by hand.
 
 Hindsight's own benchmark numbers are vendor-reported, not independent. The long-history lead is on BEAM 10M: Hindsight 64.1 against Mem0's 48.6, both figures from Mem0's comparison page.

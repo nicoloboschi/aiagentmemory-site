@@ -2,7 +2,7 @@
 
 > Mem0 vs Letta (MemGPT) compared in 2026: memory model, who decides what to store, Python support, self-hosting, pricing, and which one fits your agent.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-letta/ · Updated 2026-11-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-letta/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Mem0 vs Letta** comes down to one question: do you want a memory service for an agent you already have, or a runtime where the agent manages its own memory? Mem0 is a memory layer your code calls with `add` and `search`. Letta (formerly MemGPT) is a stateful agent harness whose agents read, edit and consolidate their own memory files.
@@ -97,7 +97,7 @@ There's no clean head-to-head. Mem0 reports 92.5 on LoCoMo and 94.4 on LongMemEv
 
 The one direct comparison is Letta's August 2025 [filesystem experiment](https://www.letta.com/blog/benchmarking-ai-agent-memory): an agent with plain file tools reached 74.0% on LoCoMo with GPT-4o-mini, above the 68.5% that Mem0's 2025 paper reported for its best graph variant. That compared against Mem0's older algorithm and was run by Letta. See [Mem0: building production-ready ai agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/) for the full context.
 
-Hindsight reports 94.6 on LongMemEval and 92 on LoCoMo, and on the long-history BEAM test leads Mem0 73.9 to 64.1 at 1M tokens and 64.1 to 48.6 at 10M. Mem0's own [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight) lists the same scores, and notes that Mem0 returns about 4x fewer tokens per retrieval. All of these are vendor-run.
+Hindsight reports 94.6 on LongMemEval and 92 on LoCoMo, and on the long-history BEAM test leads Mem0 73.9 to 64.1 at 1M tokens and 64.1 to 48.6 at 10M. Mem0's own [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight) lists the same scores, and notes that Mem0 returns 3.6x to 6.5x fewer tokens per retrieval. All of these are vendor-run.
 
 ## Where Hindsight fits
 
@@ -108,7 +108,7 @@ Hindsight is a memory layer, so it fits the same place as Mem0: next to an agent
 - **You want graph and temporal recall in open source.** Mem0 moved graph memory to its Platform; Hindsight ships graph, temporal recall, consolidation and `reflect` in the MIT release.
 - **You're on Python.** It has Python, TypeScript and Go clients, plus integrations for LangGraph, CrewAI, Pydantic AI and the OpenAI Agents SDK.
 
-Its limits: writes cost more than Mem0's single pass, since retain and consolidation both call an LLM, and it returns more context per retrieval (about 4x Mem0's, by Mem0's numbers; `max_tokens` is yours to set). Memory lives in a database, not in files you can diff like Letta's MemFS. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its limits: writes cost more than Mem0's single pass, since retain and consolidation both call an LLM, and it returns more context per retrieval (3.6x to 6.5x Mem0's, by Mem0's numbers; `max_tokens` is yours to set). Memory lives in a database, not in files you can diff like Letta's MemFS. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## Mem0, Letta or Hindsight: how to choose
 

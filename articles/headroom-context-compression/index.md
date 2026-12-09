@@ -2,7 +2,7 @@
 
 > What Headroom (headroomlabs-ai/headroom) does for Claude Code, Codex and other agents: local context compression, its token numbers, its memory features and limits.
 
-Source: https://aiagentmemory.org/articles/headroom-context-compression/ · Updated 2026-10-31 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/headroom-context-compression/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Headroom** is an open-source tool that shrinks what an AI coding agent reads (tool outputs, logs, files, RAG chunks and history) before it reaches the model, so the same work uses fewer tokens and less of the context window. It runs locally as a proxy, library or MCP server and wraps Claude Code, Codex, Copilot, Aider and others in one command.
@@ -99,7 +99,7 @@ These stack rather than compete. Headroom's README recommends Serena alongside i
 - **Recall built for long histories.** Four strategies in parallel (semantic, BM25, graph, time range), reranked and cut to a token budget you set. Hindsight reports LongMemEval 94.6 and BEAM 10M 64.1; Mem0's own comparison page lists Mem0 at 48.6 on BEAM 10M. These are vendor-run memory benchmarks, a different test from Headroom's token counts.
 - **Same "wrap the client" idea.** `hindsight-litellm` wraps an OpenAI or Anthropic client to recall before each call and retain after it.
 
-The limits: every retain calls an LLM, where Headroom's inline extraction costs no extra call. Recall returns more context than Mem0 by default (about 4x by Mem0's measurement), so set `max_tokens` lower if you're also fighting for window space. And Hindsight doesn't compress tool output at all; it's not a replacement for Headroom. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+The limits: every retain calls an LLM, where Headroom's inline extraction costs no extra call. Recall returns more context than Mem0 by default (3.6x to 6.5x by Mem0's measurement), so set `max_tokens` lower if you're also fighting for window space. And Hindsight doesn't compress tool output at all; it's not a replacement for Headroom. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 ## How to choose
 

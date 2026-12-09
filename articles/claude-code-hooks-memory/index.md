@@ -2,7 +2,7 @@
 
 > The Claude Code hook events (SessionStart, UserPromptSubmit, Stop, PreCompact and 28 more: 33 in all), the four hook types, exit code rules, where hooks live in settings.json, and how hooks feed memory tools such as claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-hooks-memory/ · Updated 2026-11-12 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-hooks-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 ## What are Claude Code hooks?
@@ -110,7 +110,7 @@ Hindsight's numbers come from Vectorize and are not independent. On the BEAM ben
 
 The limits:
 
-- **More text per recall.** Hindsight returns more context than Mem0 by default, about 4x by Mem0's measurement. Set a lower token budget if prompts get crowded.
+- **More text per recall.** Hindsight returns more context than Mem0 by default, 3.6x to 6.5x by Mem0's measurement. Set a lower token budget if prompts get crowded.
 - **Writes cost model calls.** Hindsight calls an LLM when it stores memories, so a Stop hook that saves every session costs more than a plain text log.
 - **Overkill for short projects.** A few rules fit in CLAUDE.md. Use a memory server when the history is too long to read.
 

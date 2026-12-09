@@ -2,7 +2,7 @@
 
 > TencentDB Agent Memory explained (v2.0.3, Oct 2026): what 2.0.3 changes, L0-L3 memory layers, Team Memory and Memory Hub, proxy setup for Claude Code and OpenClaw, and how it compares to Hindsight and Mem0.
 
-Source: https://aiagentmemory.org/articles/tencentdb-agent-memory/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/tencentdb-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **TencentDB Agent Memory** (repo `TencentDB-Agent-Memory`) is an open-source memory hub for AI agents from Tencent Cloud Database. It sits as a proxy between a coding agent and its LLM, saves each conversation, distills it into four layers (L0 to L3), and injects the right memory, skills, docs and code knowledge into every request. Its Team Memory release lets several agents and people share those assets with access control.
@@ -179,7 +179,7 @@ Hindsight is the stronger option when:
 - **You don't want a proxy in the LLM path.** Hindsight has a Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, an MCP server, and 60+ integrations, so your agent keeps talking to its LLM directly.
 - **You want model freedom or a managed service.** It supports 25+ LLM providers, including local ones, and Hindsight Cloud exists if you don't want to run it yourself.
 
-Its limits: it returns more context per retrieval than Mem0 by default (about 4x, by Mem0's numbers), writes cost LLM calls for extraction and consolidation, and it is a memory system only, with no built-in document wiki or code graph. Mem0 remains the leanest choice for a simple per-user memory API. For a wider view, see [open-source AI memory systems compared](/articles/open-source-memory-systems-compared/).
+Its limits: it returns more context per retrieval than Mem0 by default (3.6x to 6.5x, by Mem0's numbers), writes cost LLM calls for extraction and consolidation, and it is a memory system only, with no built-in document wiki or code graph. Mem0 remains the leanest choice for a simple per-user memory API. For a wider view, see [open-source AI memory systems compared](/articles/open-source-memory-systems-compared/).
 
 
 ## FAQ
