@@ -2,7 +2,7 @@
 
 > AI agent memory statistics for 23 projects: GitHub stars (pulled 7 Dec 2026), PyPI and npm downloads (17 Nov 2026), and benchmark scores with who ran each one.
 
-Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 8 December 2026 at 15:11 UTC: claude-mem has the most (122,218), Mem0 is second (70,220), and Hindsight is third (65,469). The latest full PyPI pull is from 17 November 2026: Mem0's `mem0ai` has the most (2,459,534 last month), and Hindsight's `hindsight-client` is second (1,010,809). On 6 December the same two packages had 2,205,785 and 1,040,970. The October 20 snapshot is kept below so the change can be checked. In MemTensor's same-model OmniMemEval run Hindsight scored 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32) in the full snapshot (re-read 2026-12-04). The 7 December pulls of the nine memory libraries, with PyPI and npm downloads, are on [memory library statistics](/articles/memory-library-statistics/).
@@ -10,6 +10,38 @@ These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collec
 Each GitHub and download number on this page is dated by its pull. The October 20 tables are kept for comparison; they were collected between about 18:45 and 18:56 UTC, by us, from public APIs. We're the primary source for these counts. Benchmark scores are not ours: they're copied from the vendors who ran them, with who ran each one. The exact calls are in the [Methodology](#methodology) section. For the coding agents themselves (Claude Code, Codex CLI, OpenClaw and others), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the memory tools built for coding agents (claude-mem, agentmemory, MemPalace and others), see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
 
 For the same kind of numbers on other tools, see [MCP server statistics](/articles/mcp-server-statistics/) (MCP servers and SDKs), [AI coding agent statistics](/articles/ai-coding-agent-statistics/), [vector database statistics](/articles/vector-database-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [local LLM statistics](/articles/local-llm-statistics/), [graph database statistics](/articles/graph-database-statistics/) and [memory library statistics](/articles/memory-library-statistics/) (the memory projects' own packages).
+
+## 9 December update (stars, collected 2026-12-09)
+
+Stars for the same 23 repositories, pulled on 9 December 2026 at about 02:15 UTC from the GitHub REST API, after the rate limit reset. The change column is measured from the 8 December 15:11 UTC pull, so it covers about 24 hours. Hindsight's row is the repo the table names (`hindsightai/hindsight`); its change is from the 65,469 that the 8 December 15:11 UTC pull recorded.
+
+**Table 1g. GitHub stars for 23 agent memory repositories, 2026-12-09, from the GitHub REST API.** Sorted by stars. Change is since the 8 December 15:11 UTC pull.
+
+| # | Project | Repository | Stars 2026-12-09 | Change since 12-08 | Forks 2026-12-09 |
+|---|---|---|---|---|---|
+| 1 | claude-mem | thedotmack/claude-mem | 122,270 | +52 | 10,679 |
+| 2 | Mem0 | mem0ai/mem0 | 70,237 | +17 | 8,390 |
+| 3 | Hindsight | hindsightai/hindsight | 66,849 | +1,380 | 7,883 |
+| 4 | MemPalace | MemPalace/mempalace | 60,882 | +5 | 7,690 |
+| 5 | Cognee | topoteretes/cognee | 33,898 | +5 | 3,611 |
+| 6 | Graphiti | getzep/graphiti | 33,402 | +8 | 3,454 |
+| 7 | Supermemory | supermemoryai/supermemory | 32,142 | +8 | 2,816 |
+| 8 | agentmemory | rohitg00/agentmemory | 30,832 | +9 | 2,757 |
+| 9 | Letta | letta-ai/letta | 25,687 | +4 | 2,705 |
+| 10 | Memori | MemoriLabs/Memori | 18,269 | +29 | 4,363 |
+| 11 | memvid | memvid/memvid | 17,461 | +1 | 1,463 |
+| 12 | memU | NevaMind-AI/memU | 14,671 | +1 | 1,113 |
+| 13 | EverOS | EverMind-AI/EverOS | 14,078 | +5 | 996 |
+| 14 | MemOS | MemTensor/MemOS | 12,605 | +4 | 1,143 |
+| 15 | Honcho | plastic-labs/honcho | 8,435 | +7 | 1,026 |
+| 16 | Zep | getzep/zep | 5,042 | -1 | 658 |
+| 17 | Basic Memory | basicmachines-co/basic-memory | 4,888 | +3 | 400 |
+| 18 | Mnemosyne | mnemosyne-oss/mnemosyne | 3,778 | +2 | 351 |
+| 19 | MemMachine | MemMachine/MemMachine | 3,102 | +0 | 232 |
+| 20 | Memary | kingjulio8238/Memary | 2,663 | +0 | 207 |
+| 21 | LangMem | langchain-ai/langmem | 1,818 | +0 | 213 |
+| 22 | MemoryOS | BAI-LAB/MemoryOS | 1,637 | +0 | 176 |
+| 23 | A-MEM | agiresearch/A-mem | 1,240 | +0 | 125 |
 
 ## 8 December update (stars, collected 2026-12-08)
 
