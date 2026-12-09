@@ -2,7 +2,7 @@
 
 > Statistics for 10 memory tools for coding agents: claude-mem, agentmemory, MemPalace, OpenViking, TencentDB Agent Memory, Mnemosyne, Basic Memory, Everything Claude Code, Mem0 and Hindsight. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,048 on 2026-12-07).** Everything Claude Code has more (317,824), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,145) and Hindsight (65,282, fourth overall). Hindsight's PyPI client is second on downloads (1,046,754 last month, after Mem0's 2,173,253). These coding agent memory statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 05:49 UTC. We did not run any of these tools ourselves.
@@ -27,6 +27,14 @@ For the same kind of numbers on other groups, see [agent memory statistics](/art
 | 10 | Mnemosyne | mnemosyne-oss/mnemosyne | 3,771 | 345 | 2026-04-05 | 2026-12-07 | MIT | 51,418 | - |
 
 The Hindsight repository was renamed from vectorize-io/hindsight to hindsightai/hindsight; the count follows the new name. The packages counted are: `mempalace` (PyPI), `openviking` (PyPI), `@tencentdb-agent-memory/memory-tencentdb` (npm), `@agentmemory/agentmemory` (npm), `mnemosyne-memory` (PyPI), `basic-memory` (PyPI), `ecc-universal` (npm), `claude-mem` (npm), `mem0ai` (PyPI and npm), `hindsight-client` (PyPI) and `@vectorize-io/hindsight-client` (npm). "-" means the project's README names no package on that registry, so there is no count. Hindsight's PyPI count is its client, `hindsight-client`, not its server package `hindsight-api`.
+
+## Re-check at 01:33 UTC on 9 December
+
+The same script, about 27 hours after Table 1 and one pull, run with the list in `stats-lists/coding-agent-memory.tsv`. Table 1 stays as collected at 05:49 UTC on 7 December.
+
+- **Stars:** Everything Claude Code 319,562; claude-mem 122,268; Mem0 70,236; Hindsight 66,849; MemPalace 60,882; OpenViking 43,393; TencentDB Agent Memory 31,407; agentmemory 30,832; Basic Memory 4,887; Mnemosyne 3,778.
+- **Last month, npm:** Everything Claude Code 68,630; claude-mem 669,954; Mem0 967,690; Hindsight (`@vectorize-io/hindsight-client`) 289,366; agentmemory 86,059; TencentDB Agent Memory 7,683.
+- **Last month, PyPI:** Mem0 2,244,065; Hindsight (`hindsight-client`) 1,116,576; OpenViking 422,306; MemPalace 78,278; Basic Memory 57,907; Mnemosyne 50,230.
 
 ## Re-check at 11:43 UTC on 7 December
 

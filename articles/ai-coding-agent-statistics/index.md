@@ -2,7 +2,7 @@
 
 > GitHub stars, forks, licenses and monthly npm and PyPI downloads for 12 AI coding agents, including Claude Code, Codex CLI and OpenClaw. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,807 on 2026-12-07. Codex CLI has the most npm downloads: 115,771,003 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
@@ -112,6 +112,8 @@ Limits to know:
 Compared with the 11:54 UTC pull earlier on 7 December, the order by stars did not change. In about ten hours OpenClaw gained 46 stars, Hermes Agent 113, OpenCode 96, Claude Code 34, Codex CLI 28 and Gemini CLI 21. The npm and PyPI counts were the same in both pulls. The monthly count is a rolling 30-day window, so old days drop out. Read these as the latest pull, not as a trend. The 5:50 UTC, 6 December, 1 December, 4 December and 20 November numbers are in the git history of this page.
 
 **Re-check at 15:24 UTC on 8 December.** The same script, four hours after the pull in the table. Stars: OpenClaw 395,859, Hermes Agent 269,206, OpenCode 231,796, Claude Code 158,500, Codex CLI 137,632, Gemini CLI 109,770. Last-month npm downloads: Codex CLI 117,007,173, Claude Code 68,451,134, OpenClaw 13,594,788, Gemini CLI 2,231,081. PyPI: OpenHands 237,337 and Aider 317,788. The table above keeps the 7 December numbers.
+
+**Re-check at 01:32 UTC on 9 December.** The same script, about 27 hours after the table. Stars: OpenClaw 395,878, Hermes Agent 269,375, OpenCode 231,869, Claude Code 158,541, Codex CLI 137,672, Gemini CLI 109,790. Last-month npm downloads: Codex CLI 117,007,173, Claude Code 68,451,134, OpenClaw 13,594,788, Gemini CLI 2,231,081, OpenCode 4,197,155, Cline 328,096. PyPI: OpenHands 249,513 and Aider 314,075. The table above keeps the 7 December numbers.
 
 **Hermes Agent's license changed in GitHub's data.** The table shows MIT, from the 7 December pull. On 8 December GitHub's license detector reported no standard license (NOASSERTION). We read the repository's LICENSE file that day: it is the MIT text, followed by a notice that forks need their own Google Cloud OAuth client. Read that file before you reuse the code.
 

@@ -2,7 +2,7 @@
 
 > How AI coding agents remember projects: Claude Code CLAUDE.md and auto memory, Codex AGENTS.md and memories, Cursor rules, Copilot Memory, and external memory tools.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Short answer (checked 7 December 2026):** coding agents remember a project in three ways. Instruction files (CLAUDE.md, AGENTS.md, Cursor rules) load at the start of every session. Some agents also write their own notes (Claude Code auto memory, Codex memories, Copilot Memory). A memory server adds history that several agents and people can share. Start with instruction files, and add a server when the same lessons keep getting lost.
@@ -57,7 +57,7 @@ Codex builds an instruction chain from [AGENTS.md files](https://agents.md/). It
 
 Codex **memories** are separate and off by default. Turn them on in settings or with `memories = true` under `[features]`. Codex then turns eligible past chats into files under `~/.codex/memories_v2/` (older setups: `memories/`) in the background, after a chat has been idle, skipping short sessions and redacting secrets. `/memories` controls whether the current chat uses or produces memories. OpenAI's docs say to "keep required team guidance in `AGENTS.md`," treating memories as a recall layer, not the source of rules that must always apply. Config keys and add-ons are in [Codex memory](/articles/codex-memory/).
 
-Two more tools follow the same pattern. [OpenCode memory](/articles/opencode-memory/) loads AGENTS.md files and compacts long chats, and [Qwen Code memory](/articles/qwen-code-memory/) adds QWEN.md files and an automatic notes layer. [Kimi Code memory](/articles/kimi-code-memory/) reads AGENTS.md files from `~/.kimi-code` and the project, and compacts long chats. [Factory Droid memory](/articles/factory-droid-memory/) reads `.factory/` and AGENTS.md files, and [Antigravity CLI memory](/articles/antigravity-memory/) reads AGENTS.md and GEMINI.md rule files. [Devin memory](/articles/devin-memory/) keeps a Git drive of Markdown notes that Devin edits and a daily dreaming session tidies. [Strands Stash](/articles/strands-stash-memory/), released 1 December 2026, mounts memory as files that Claude Code, Codex and Kiro read with `ls` and `grep`; its Hindsight plugin mounts one bank that way.
+Two more tools follow the same pattern. [OpenCode memory](/articles/opencode-memory/) loads AGENTS.md files, and its rules docs (read 9 December 2026) say an instruction file can load again after a compaction or revert, and [Qwen Code memory](/articles/qwen-code-memory/) adds QWEN.md files and an automatic notes layer. [Kimi Code memory](/articles/kimi-code-memory/) reads AGENTS.md files from `~/.kimi-code` and the project, and compacts long chats. [Factory Droid memory](/articles/factory-droid-memory/) reads `.factory/` and AGENTS.md files, and [Antigravity CLI memory](/articles/antigravity-memory/) reads AGENTS.md and GEMINI.md rule files. [Devin memory](/articles/devin-memory/) keeps a Git drive of Markdown notes that Devin edits and a daily dreaming session tidies. [Strands Stash](/articles/strands-stash-memory/), released 1 December 2026, mounts memory as files that Claude Code, Codex and Kiro read with `ls` and `grep`; its Hindsight plugin mounts one bank that way.
 
 ### Cursor: rules
 
