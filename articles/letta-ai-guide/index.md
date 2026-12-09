@@ -107,7 +107,7 @@ Letta Code agents also learn **skills**: reusable instruction files stored in Me
 
 ## How to get started with Letta
 
-The supported path is the Letta Code CLI. Here's the shortest route from the README:
+The supported path is the Letta Code CLI. Here's the shortest route, from the README and Letta's slash-command docs (read 9 December 2026):
 
 1. Install it: `npm install -g @letta-ai/letta-code`, or `uv tool install letta` (the PyPI `letta` package now ships the Letta Code CLI with a bundled Node runtime).
 2. Run `letta` in your project directory.
@@ -229,7 +229,7 @@ Not by default. The MemFS page says it has no semantic or vector index: agents r
 
 ### How do I set up memory in Letta?
 
-Install Letta Code with npm install -g @letta-ai/letta-code, or uv tool install letta. Run letta in your project folder and choose Letta Cloud or local mode. Run /connect to add your model keys, then /init so the agent inspects the repository and writes its first memory. Teach it durable facts with /remember, and review what it saved with /palace (Letta Code README, read 7 December 2026).
+Install Letta Code with npm install -g @letta-ai/letta-code, or uv tool install letta. Run letta in your project folder and choose Letta Cloud or local mode. Run /connect to add your model keys, then /init so the agent inspects the repository and writes its first memory. Teach it durable facts with /remember, and review what it saved with /palace. The Letta Code README (read 9 December 2026) covers /connect, /model and /palace; /init and /remember are in Letta's slash-command docs (read 9 December 2026).
 
 ### Как настроить память в Letta AI?
 
