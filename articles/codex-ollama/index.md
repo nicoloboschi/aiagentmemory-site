@@ -2,7 +2,7 @@
 
 > ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama's Codex and context pages read 8 December 2026.
 
-Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 8 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
@@ -144,6 +144,10 @@ ollama launch codex refreshes Ollama's model list and starts Codex on its own Ol
 ### How do I run Codex CLI with Ollama?
 
 Run ollama launch codex to start Codex against Ollama's models, or run codex --oss to use the local Ollama provider directly. Pick a model with -m, for example codex --oss -m gpt-oss:120b. Ollama's Codex page, read 2026-12-06, gives these commands.
+
+### Is there an ollama launch codex-app command?
+
+Not in Ollama's Codex page, read 9 December 2026. It documents ollama launch codex, codex --oss, -m for a model and ollama launch codex --restore, and it names no codex-app option. Its only desktop link is for the ChatGPT desktop app, a separate page. Use ollama launch codex for the terminal version.
 
 ### How do I install Codex CLI before ollama launch codex?
 
