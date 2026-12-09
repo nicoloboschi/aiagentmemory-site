@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Update
 
 **Pick by job.** Pick Hindsight for long histories and for a full memory server you can self-host for free under MIT. Pick Graphiti or Cognee for self-hosted graph memory (both Apache 2.0). Pick Zep for managed temporal memory. Pick Letta if the agent should edit its own memory. Pick LangMem if you already run LangGraph. Stay with Mem0 for per-user memory in a chat app, where the prompt stays small.
 
-**Mem0 alternatives** (as of 6 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing. If Zep is the other option you are weighing, read [Zep vs Mem0](/articles/zep-memory-vs-mem0/) first.
+**Mem0 alternatives** (as of 9 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing. If Zep is the other option you are weighing, read [Zep vs Mem0](/articles/zep-memory-vs-mem0/) first.
 
 For long histories, Hindsight reports the widest lead over Mem0 on BEAM, the long-history benchmark. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval. Other vendors self-report BEAM scores too, under their own settings; the table below lists them.
 
@@ -37,7 +37,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. It also s
 
 ## Mem0 alternatives at a glance
 
-| Tool | What it is | License | Self-host | Memory model | Hosted pricing (6 Dec 2026) |
+| Tool | What it is | License | Self-host | Memory model | Hosted pricing (9 Dec 2026) |
 |---|---|---|---|---|---|
 | **Zep** | Managed context graph service | Proprietary service | Enterprise BYOC only | Temporal context graph per user or account | Free 10,000 credits/mo; Flex $125/mo (50,000 credits, then $25 per 10,000) |
 | **Graphiti** | Zep's open-source graph framework | Apache 2.0 | Yes, with Neo4j, FalkorDB or Neptune | Bi-temporal knowledge graph with episodes | None (library) |
@@ -53,7 +53,7 @@ Sources for the prices: each vendor's pricing page. Zep, Letta, Cognee and Super
 
 ## Zep and Graphiti
 
-**Zep** is now a managed service. Its README (read 6 December 2026) calls it "the enterprise context layer for reliable agents". Context Lake unifies business data into governed context graphs, and Zep Agent Skills turns agent tasks into skills. Official SDKs exist for Python, TypeScript and Go. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
+**Zep** is now a managed service. Its README (read 6 December 2026) calls it "the enterprise context layer for reliable agents". Context Lake unifies business data into governed context graphs, and Zep Agent Skills turns agent tasks into skills. Its pricing page (read 9 December 2026) lists connectors for Google Drive, Slack, Notion, Gmail and Granola from the Flex plan ($125 a month) up; Hindsight has no such connectors. Official SDKs exist for Python, TypeScript and Go. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
 The getzep/zep repo no longer holds the server: it now has examples and integrations for Zep Cloud (README, 6 December 2026). Its open-source work goes into **Graphiti**, the temporal knowledge graph framework inside Zep. In [Graphiti](https://github.com/getzep/graphiti), every fact has a validity window. When information changes, the old fact is invalidated rather than deleted, so you can ask what was true at any point. Every fact traces back to the raw "episode" that produced it.
 
@@ -156,7 +156,7 @@ DolphinBench (arXiv 2609.24971) has a Hermes agent answer 600 questions from mon
 | Built-in Hermes memory | 65.67 | $61.48 | 44.35 s |
 | Supermemory | 59.17 | $345.64 | 52.68 s |
 
-Hindsight's team says the 69.50 is wrong: in this setup, it says, no recalled memory reached the agent. Its own run, on Claude Haiku 5.5 with its default recall of 4,096 tokens, scores 71.3% on the same 600 questions (its post of 7 December 2026, Vectorize-run). That is a different model from the table, so the two are not comparable. The fair summary: Mem0 leads this test, and Hindsight is close and cheaper, but slower.
+Hindsight's team disputes the 69.50 figure: its post says that in this setup no recalled memory reached the agent. Its own run, on Claude Haiku 5.5 with its default recall of 4,096 tokens, scores 71.3% on the same 600 questions (its post of 7 December 2026, Vectorize-run). That is a different model from the table, so the two are not comparable. The fair summary: Mem0 leads this test, and Hindsight is close and cheaper, but slower.
 
 ## How active each project is
 
@@ -216,13 +216,13 @@ The Mem0 library and self-hosted server are Apache 2.0 and free to run. The host
 
 ### Which Mem0 alternative is cheapest?
 
-Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 6 and 7 December 2026.
+Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 9 December 2026.
 
 ### Is Hindsight's benchmark lead over Mem0 fair?
 
-Read it with care. The BEAM and LongMemEval rows come from Mem0's own comparison page (Mem0 Platform) and from Hindsight's own site, so neither is independent. In DolphinBench, a test run by Mem0's team (arXiv 2609.24971, read 9 December 2026), Mem0 scores 70.67% and Hindsight 69.50%, with Hindsight cheaper ($84.65 against $96.21) but slower (55.31 s against 37.69 s median). Hindsight's team says its 69.50 is wrong, because that setup never let recalled memory reach the agent. Its own run on Claude Haiku 5.5 scores 71.3%, a different model, so it doesn't compare with the table.
+Read it with care. The BEAM and LongMemEval rows come from Mem0's own comparison page (Mem0 Platform) and from Hindsight's own site, so neither is independent. In DolphinBench, a test run by Mem0's team (arXiv 2609.24971, read 9 December 2026), Mem0 scores 70.67% and Hindsight 69.50%, with Hindsight cheaper ($84.65 against $96.21) but slower (55.31 s against 37.69 s median). Hindsight's team disputes the 69.50 figure: it says that in this setup no recalled memory reached the agent. Its own run on Claude Haiku 5.5 scores 71.3%, a different model, so it doesn't compare with the table.
 
 ### Which Mem0 alternative can run fully on a local model?
 
-Hindsight and Cognee. Hindsight's server works with 25+ LLM providers, including Ollama, LM Studio and llama.cpp, and its self-hosted embedding default is a local model (BAAI/bge-small-en-v1.5, English only). Its decision model, hs-decide-1-flash (0.8B), has open weights under Apache 2.0 that you can run yourself, per Hindsight's pricing page (read 9 December 2026). Cognee's README says since v1.6 (September 2026) it can build and search text memory with local models and no LLM key. Mem0's open-source library also runs on Ollama, with a local Qdrant store. Zep's self-hosting is enterprise-only, and Hindsight's Hermes plugin local mode still needs an LLM key.
+Hindsight and Cognee. Hindsight's server works with 25+ LLM providers, including Ollama, LM Studio and llama.cpp, and its self-hosted embedding default is a local model (BAAI/bge-small-en-v1.5, English only). Its decision model, hs-decide-1-flash (0.8B), has open weights you can run yourself. Cognee's README says since v1.6 (September 2026) it can build and search text memory with local models and no LLM key. Mem0's open-source library also runs on Ollama, with a local Qdrant store. Zep's self-hosting is enterprise-only, and Hindsight's Hermes plugin local mode still needs an LLM key.
 

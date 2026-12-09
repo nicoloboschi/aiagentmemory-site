@@ -220,7 +220,7 @@ It depends on the job. For user memory in a chat app, Mem0 (Apache-2.0, 70,244 s
 
 ### Which open-source memory system has the best benchmark scores?
 
-No single system wins every test, and every score here is vendor-run. Mem0's team made and ran DolphinBench (arXiv 2609.24971). In its Hermes setup with GPT-5.6-Luna, Mem0 scores 70.67% task accuracy, 1.2 points ahead of Hindsight at 69.50%. Hindsight's team says that 69.50 is wrong, because the setup never let recalled memory reach the agent; its own run on Claude Haiku 5.5 scores 71.3%, a different model, so the two don't compare. On its own pages, Hindsight reports 94.6 on LongMemEval S and 73.9 on BEAM 1M. Mem0's comparison page lists Mem0 at 94.4 on LongMemEval and 64.1 on BEAM 1M. Cognee's README self-reports 0.79 on BEAM 100K and 0.67 on BEAM 10M, on a 0-1 scale. Read the agent memory leaderboard before you trust one table.
+No single system wins every test, and every score here is vendor-run. Mem0's team made and ran DolphinBench (arXiv 2609.24971). In its Hermes setup with GPT-5.6-Luna, Mem0 scores 70.67% task accuracy, 1.2 points ahead of Hindsight at 69.50%. Hindsight's team disputes the 69.50 figure: it says the setup never let recalled memory reach the agent. Its own run on Claude Haiku 5.5 scores 71.3%, a different model, so the two don't compare. On its own pages, Hindsight reports 94.6 on LongMemEval S and 73.9 on BEAM 1M. Mem0's comparison page lists Mem0 at 94.4 on LongMemEval and 64.1 on BEAM 1M. Cognee's README self-reports 0.79 on BEAM 100K and 0.67 on BEAM 10M, on a 0-1 scale. Read the agent memory leaderboard before you trust one table.
 
 ### Is a verbatim or file-based memory better than one that extracts facts?
 
