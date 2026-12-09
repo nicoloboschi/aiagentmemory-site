@@ -71,7 +71,7 @@ Stars, licences and last-push dates were read on 9 December 2026 from the GitHub
 | langchain-ai/langmem | 1,818 | MIT | 8 Dec 2026 |
 | supermemoryai/supermemory | 32,149 | MIT | 9 Dec 2026 |
 | hindsightai/hindsight (old vectorize-io link redirects) | 66,975 | MIT | 9 Dec 2026 |
-| plastic-labs/honcho | 8,438 | AGPL-3.0 | 8 Dec 2026 |
+| plastic-labs/honcho | 8,441 | AGPL-3.0 | 9 Dec 2026 |
 | MemTensor/MemOS | 12,607 | Apache-2.0 | 9 Dec 2026 |
 | MemoriLabs/Memori | 18,304 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
 | volcengine/OpenViking | 43,419 | AGPL-3.0 | 9 Dec 2026 |

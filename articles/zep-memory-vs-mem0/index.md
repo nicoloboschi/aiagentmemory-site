@@ -95,7 +95,7 @@ This is where the two diverge most.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 9 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page, read on 9 December 2026, shows a Free plan and Custom plans.
+Zep's prices below were re-read on getzep.com/pricing on 9 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Zep's page also lists Agent Skills as free on every plan until 4 January 2027; that does not change the credit prices in the table. Mem0's pricing page, read on 9 December 2026, shows a Free plan and Custom plans.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
