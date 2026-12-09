@@ -99,7 +99,7 @@ Anthropic's [context window article](https://support.claude.com/en/articles/8606
 | 500K tokens | Fable 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6 |
 | 200K tokens | Other models |
 
-Claude Code and Cowork have their own per-model limits. On paid plans with code execution enabled, Claude **automatically summarizes earlier messages** when a chat nears its limit, which "allows conversations to continue indefinitely in most cases." The full history stays available to reference, but these long chats use more of your usage limit.
+Claude Code and Cowork have their own per-model limits. On paid plans with code execution enabled, Claude **automatically summarizes earlier messages** when a chat nears its limit, which "allows conversations to continue indefinitely in most cases" ([Anthropic's context window article](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans), read 9 December 2026). The full history stays available to reference, but these long chats use more of your usage limit.
 
 ## Memory for developers: the Claude API and Claude Code
 
