@@ -2,7 +2,7 @@
 
 > AI agent memory comes in four types: working, episodic, semantic and procedural (the CoALA split). The page also covers parametric vs external memory and how LangGraph, Letta and Mastra name them.
 
-Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 As of 8 December 2026, the **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023. LangGraph and LangMem use these names directly. Most other tools map onto them loosely, and several (Mem0, Google ADK, CrewAI, the OpenAI Agents SDK) use none of the labels. LangGraph's memory overview, re-read on 7 December 2026, still splits long-term memory into semantic, episodic and procedural.
@@ -228,4 +228,8 @@ Hindsight's memory types are world facts (general knowledge, the semantic kind),
 ### What is an example of each type of AI agent memory?
 
 Working memory is the current messages and plan, and episodic memory is a past event, such as 'the deploy failed last Tuesday because the migration timed out'. Semantic memory is a fact, such as 'the user is vegetarian', and procedural memory is how to act, such as the system prompt and tool code. CoALA's own retail assistant example gives the agent write access to episodic memory (each customer interaction) and read-only access to semantic and procedural memory.
+
+### Does the CoALA split of memory types hold up?
+
+A 2026 position paper says it leaves out a layer. Roynard, 'The Missing Knowledge Layer in Cognitive Architectures for AI Agents' (arXiv 2604.11364, 13 April 2026, one author), argues that CoALA has no layer with its own rules for facts, so systems either let facts decay like memories or update facts and experiences the same way. It proposes four layers with their own rules: Knowledge (kept until replaced), Memory (decays over time), Wisdom (changed only on evidence) and Intelligence (not stored). It ships Python and Rust code for the split and reports no benchmark results.
 

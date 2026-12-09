@@ -2,7 +2,7 @@
 
 > How does memory work in AI? The model forgets, so the app saves notes, searches them and adds them to the prompt. ChatGPT, Claude, Gemini, Mem0, Letta and Hindsight compared step by step.
 
-Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes below were re-checked on 8 December 2026, and the settings paths on 7 December 2026.
@@ -149,6 +149,8 @@ The model-level side (weights, context window, the KV cache) is explained in [ho
 
 Accuracy %, from the paper's main table (numbers re-read in the paper's HTML on 5 December 2026). The reason, per the authors: extraction throws away some of the evidence a question needs. Two limits: these test histories are short enough to fit in a large context window, and scores don't carry across papers (Mem0 reports 94.4 on LongMemEval with its current platform). Where extraction and smarter retrieval pay off is long histories: on BEAM 10M (10 million tokens), Mem0's own comparison page shows Hindsight at 64.1 and Mem0 at 48.6, both vendor-run numbers. The practical rule: keep the raw messages next to whatever you extract. More in [RAG vs agent memory](/articles/rag-vs-agent-memory/).
 
+**A second test, from a memory vendor (7 December 2026).** Hindsight's team ran its memory against a raw event log with search, in a real agent, and wrote up the result in ["The bitter lesson of the bitter lesson for agent memory"](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson). On all 600 DolphinBench tests (Claude Haiku 5.5, high effort), Hindsight passed 428 (71.3%) and the raw log 422 (70.3%). Each passed tests the other missed (67 and 61), and the post calls the result a tie for finding facts. It is Hindsight's own run, not an independent one. The post's own limits: most of these benchmarks test one question at a time, and its 10,000-ticket cost figures are a projection. On a help-desk test, raw-log cost per ticket grew 2.3 times over the run while Hindsight's stayed flat. Keeping the raw log, the post says, is "correct".
+
 ## Why AI memory still fails
 
 Knowing the four steps makes the failures easy to place:
@@ -181,7 +183,7 @@ No. ChatGPT keeps saved memories you or it chose to store, and it can draw on pa
 
 ### Is a memory system better than searching old chats?
 
-Not always. In an October 2026 paper (Bao et al.), plain search over the raw chat history ranked first against the memory systems it tested on LoCoMo and LongMemEval, 0.13 to 5.53 points ahead of the strongest, because extracting facts drops some evidence. Those histories are short; memory systems make their case on much longer ones. Keep the raw messages next to whatever you extract.
+Not always. In an October 2026 paper (Bao et al.), plain search over the raw chat history ranked first against the memory systems it tested on LoCoMo and LongMemEval, 0.13 to 5.53 points ahead of the strongest, because extracting facts drops some evidence. Those histories are short; memory systems make their case on much longer ones. In a 7 December 2026 test run by Hindsight's own team, Hindsight passed 71.3% of 600 DolphinBench tests and a raw log with search passed 70.3%, a tie. Keep the raw messages next to whatever you extract.
 
 ### What apps keep long-term memory for AI?
 

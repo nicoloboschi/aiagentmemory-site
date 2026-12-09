@@ -2,7 +2,7 @@
 
 > Hermes Agent 用 MEMORY.md（2,200 字符）和 USER.md（1,375 字符）记住内容，每次会话开始时加载一次，并用 SQLite 搜索历史会话。说明它的 9 个外部记忆插件怎么选，以及 Hermes 为什么会忘事。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Hermes Agent 的记忆由两个小文件加一份可搜索的历史组成。** 这两个文件都由 agent 自己管理：`MEMORY.md`（2,200 字符）存 agent 的笔记，`USER.md`（1,375 字符）存你的资料。两者在会话开始时加载进系统提示词。较早的对话存在 SQLite 里，需要时再搜索。还可以再加一个外部插件。
@@ -224,7 +224,7 @@ Hindsight 插件读取 `~/.hermes/hindsight/config.json`。它不读取 `config.
 4. **写入在等待审批。** 设置了 `write_approval: true` 时，在你于 `/memory pending` 下批准之前，什么都不会写入。
 5. **profile 不对。** 每个 profile 有自己的记忆目录。
 6. **这个细节本来就不是记忆。** 长的任务历史属于会话搜索，所以让 agent 搜索过去的会话。如果开启了自动清理，超过 `retention_days` 的会话已经没了。
-7. **插件出问题。** 运行 `hermes memory status`。同一时间只能启用一个插件，云端插件需要它们的凭据（例如 RetainDB 从 `~/.hermes/.env` 读取 `RETAINDB_API_KEY`）。从 v0.22.6 起，那里显示的 `Plugin: turned off` 表示某次更新停用了该插件；启动提示会给出原因，`hermes plugins enable <name>` 可以重新开启。
+7. **插件出问题。** 运行 `hermes memory status`。同一时间只能启用一个插件，云端插件需要它们的凭据（例如 RetainDB 从 `~/.hermes/.env` 读取 `RETAINDB_API_KEY`）。从 v0.22.6 起，那里显示的 `Plugin: turned off` 表示某次更新停用了该插件；启动提示会给出原因，`hermes plugins enable <name>` 可以重新开启。v1.0.0（2026 年 12 月 8 日）之前，模块已移动的插件（OpenViking、Honcho、Holographic）可能会悄悄退回内置记忆而不给出任何提示；v1.0.0 修复了这一点（发布说明，PR #157478 和 #157837），所以更新后请运行 `hermes memory status` 检查。
 
 ## Hermes 与其他 agent 的比较
 

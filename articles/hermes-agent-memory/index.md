@@ -2,7 +2,7 @@
 
 > Hermes agent memory uses MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its 9 memory providers and why Hermes forgets.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Hermes Agent memory** is, as of 8 December 2026, two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
@@ -246,7 +246,7 @@ Most "Hermes forgot" reports come from a handful of causes:
 4. **Writes are staged.** With `write_approval: true`, nothing lands until you approve it under `/memory pending`.
 5. **Wrong profile.** Each profile has its own memory directory.
 6. **The detail was never memory.** Long task history belongs in session search, so ask the agent to search past sessions. If auto-prune is on, sessions older than `retention_days` are gone.
-7. **Provider problems.** Run `hermes memory status`. Only one provider can be active, and cloud providers need their credentials. Hindsight's settings go in its own `~/.hermes/hindsight/config.json`, so a `memory.hindsight` block in `config.yaml` does nothing (RetainDB, for example, reads `RETAINDB_API_KEY` from `~/.hermes/.env`). Since v0.22.6, `Plugin: turned off` there means an update parked the provider's plugin; the startup notice gives the reason, and `hermes plugins enable <name>` turns it back on.
+7. **Provider problems.** Run `hermes memory status`. Only one provider can be active, and cloud providers need their credentials. Hindsight's settings go in its own `~/.hermes/hindsight/config.json`, so a `memory.hindsight` block in `config.yaml` does nothing (RetainDB, for example, reads `RETAINDB_API_KEY` from `~/.hermes/.env`). Since v0.22.6, `Plugin: turned off` there means an update parked the provider's plugin; the startup notice gives the reason, and `hermes plugins enable <name>` turns it back on. Before v1.0.0 (8 December 2026), a provider plugin whose module had moved (OpenViking, Honcho, Holographic) could fall back to built-in memory without a message; v1.0.0 fixed that (release notes, PRs #157478 and #157837), so check `hermes memory status` after you update.
 
 ## Hermes compared with other agents
 
