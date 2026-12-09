@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**There is no official tool to migrate Zep to Hindsight (checked 8 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. By default, Hindsight re-reads each episode with an LLM and stores the facts it extracts. Its `chunks` mode stores the text as-is with no LLM call (see the FAQ). Either way it does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
+**There is no official tool to migrate Zep to Hindsight (checked 9 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. By default, Hindsight re-reads each episode with an LLM and stores the facts it extracts. Its `chunks` mode stores the text as-is with no LLM call (see the FAQ). Either way it does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
 
 ## What is Hindsight?
 
@@ -17,7 +17,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 
 | Step | Zep (its docs) | Hindsight (its docs) |
 |---|---|---|
-| List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (default 50; the reference gives no maximum) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
+| List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (1 to 100, default 50) and `cursor`. The response has `items` and `next_cursor`. Filters can match mentioned node ids, metadata or `document_id`. | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
 | Chat threads | Episodes added to a thread carry `thread_uuid` (Zep's episode reference, read 6 Dec 2026). | Not applicable. Put the speaker's name in the text. |
 | Expired items | The list can return `expired_at` and `wait_status` on an episode. Zep's episode reference shows both as sample fields and does not say when they are set. | Not described in the retain docs we read. |
 | Bulk load | `zep-ingest` is "the recommended path for backfills and other bulk imports" (its docs, read 8 Dec 2026). Zep's Mem0-migration guide points to the Batch API, directly or through `zep-ingest`. The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call (Zep's batch docs, read 6 Dec 2026). | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
@@ -146,7 +146,7 @@ Zep's own README (the Graphiti repository, "Zep vs Graphiti" table, read 8 Decem
 
 - **Open source.** Hindsight's server includes its graph, temporal recall, consolidation and mental models, under MIT.
 - **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
-- **LongMemEval S, not like-for-like.** Zep reports 71.2 with GPT-4o in its own paper (Table 2, arXiv 2501.13956, re-read 9 December 2026), against 60.2 for a full-context GPT-4o baseline in the same table. Hindsight's paper copies that number and reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Read the gap with that in mind.
+- **LongMemEval S, not like-for-like.** Zep reports 71.2 with GPT-4o in its own paper (arXiv 2501.13956, re-read 9 December 2026). The paper's text gives an 18.5% gain over the baseline with gpt-4o, which is close to 71.2 against 60.2 for that baseline (18.3%). Table 2 did not come through our text read, so check the figures in the PDF before you quote them. Hindsight's paper copies that number and reports 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Read the gap with that in mind.
 
 The limits: Hindsight returns more context per retrieval by default, so check your token budget and set `max_tokens` lower if your prompt is small. Every write calls an LLM, so the import and each new memory cost model calls. Zep's own fact validity dates do not move over.
 
@@ -181,7 +181,7 @@ Zep uses the ingestion time, the day you import, to date the facts it extracts f
 
 ### Is Hindsight better than Zep for the memories I move?
 
-On LongMemEval S, the numbers are not like-for-like. Zep reports 71.2 with GPT-4o in its own paper (Table 2), and Hindsight's paper copies that number. Hindsight's paper reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
+On LongMemEval S, the numbers are not like-for-like. Zep's paper reports 71.2 with GPT-4o (Table 2; its text gives an 18.5% gain over the baseline, close to that pair), and Hindsight's paper copies that number. Hindsight's paper reports 83.6 with an open 20B model and 91.4 with Gemini-3, judged by GPT-OSS-120B. Hindsight's strongest claim is long histories, where it leads Mem0 on BEAM. Test both on your own episodes before you switch.
 
 ### Can I keep the Zep episode wording as it is in Hindsight?
 

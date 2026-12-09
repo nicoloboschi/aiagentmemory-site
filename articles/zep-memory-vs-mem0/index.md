@@ -205,6 +205,8 @@ For GitHub stars and package downloads of Zep, Mem0 and seven other memory libra
 
 If facts in your domain change often (addresses, plans, account status), Zep's validity windows are the stronger model; see [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/). If you mostly store stable preferences and want to own the stack, Mem0 is the easier fit. If histories run long or you want every feature self-hosted, start with Hindsight. Other options, including Letta and Cognee, are compared in [Zep alternatives](/articles/zep-alternatives/) and [Mem0 alternatives](/articles/mem0-alternatives-compared/). Vectorize also publishes a [Mem0 vs Zep comparison](https://vectorize.io/articles/mem0-vs-zep).
 
+Already on Zep and deciding whether to move? See [how to move from Zep to Hindsight](/articles/migrate-zep-to-hindsight/): the episode export, the field map and what does not carry over.
+
 
 ## FAQ
 
