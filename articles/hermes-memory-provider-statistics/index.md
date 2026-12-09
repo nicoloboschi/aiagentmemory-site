@@ -99,12 +99,14 @@ What the table says: Mem0 has the best accuracy and speed on both Hermes setups.
 What the numbers show, with who ran each one:
 
 - **DolphinBench** (a benchmark run by Mem0's team, not independent; table above): Hindsight beat the built-in memory on accuracy in both Hermes setups, and was second to Mem0 with GPT-5.6-Luna, 1.2 points behind. Details on the [Hermes built-in memory vs Hindsight page](/articles/hermes-memory-vs-hindsight/).
+- **Raw event log test** (Hindsight's own run, not independent; its blog post of 7 December 2026, [The bitter lesson of the bitter lesson](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson)): on DolphinBench in Hermes with Claude Haiku 5.5 (high effort), Hindsight scored 71.3% and a raw log with SQL and full-text search scored 70.3%. That is a tie, and it is a different model from the table above, so the numbers do not compare with it. The post says the raw log's cost per ticket grew with history until it was 40% above Hindsight's, which stayed flat, on a separate help-desk test.
 - **BEAM** (Hindsight's own figures): 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows 64.1 and 48.6 for Mem0 on the same two sizes. Both sets of numbers are vendor-run, so read them as claims, not as independent results. Other vendors publish higher BEAM scores under their own settings.
 
 Limits to weigh:
 
 - Hindsight's Hermes plugin adds recalled memory to every turn. It caps recall at 4,096 tokens by default (`recall_max_tokens`, and `recall_types` defaults to `observation`; Hindsight's Hermes page, checked 7 December 2026). We did not measure how that compares with the size of your built-in files. Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
 - Each write calls an LLM to extract facts, so writes cost more than a local file store.
+- On a plain event log, the same memory test was a tie: a raw log with SQL search matched Hindsight within 1 point on Hindsight's own run (Claude Haiku 5.5). The benchmarks mostly test single answers, which the post itself says.
 - On DolphinBench, Mem0 scored 1.2 points higher on accuracy with GPT-5.6-Luna and was faster (37.69 s median per task against Hindsight's 55.31 s).
 - With MiniMax M3, Hindsight costs more than the built-in files ($158.33 against $107.03) and takes longer (144.28 s median against 51.40 s). It still scored higher on accuracy (41.00% against 26.50%).
 - Built-in memory is enough for many setups. If `MEMORY.md` and `USER.md` already hold what the agent needs, skip the provider.
@@ -189,4 +191,8 @@ Holographic is the local-only memory provider. The Hermes docs describe it as me
 ### Does OpenViking need its own server running for Hermes?
 
 Not always. If the OpenViking endpoint is local and nothing is listening, the Hermes plugin starts openviking-server in the background. The Hermes memory provider docs (read 8 December 2026) say that server inherits the full Hermes environment, minus PYTHONPATH, including any bot, gateway or relay tokens set there. If that matters to you, start openviking-server yourself before Hermes, so the plugin never launches one. The docs say the fix is tracked upstream in volcengine/OpenViking#5553.
+
+### What is OpenViking and how does it store memory for Hermes?
+
+OpenViking is an open-source context database under AGPL-3.0 that you host yourself, locally or in the cloud. It keeps memory in a filesystem-style layout you can browse like folders. The Hermes docs (read 8 December 2026) say it is for self-hosted knowledge management with structured browsing, and that it extracts memories when a session commits, into six categories: profile, preferences, entities, events, cases and patterns. DolphinBench Table 2 has no OpenViking row, so there is no benchmark number for it.
 
