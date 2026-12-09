@@ -89,7 +89,7 @@ Already on Zep and thinking about switching? The [Zep to Hindsight migration ste
 
 **Can I use Zep and Hindsight together?** Nothing in the sources we read connects them. Each is a separate memory store with its own API.
 
-**Where does Mem0 fit?** Mem0 is the other memory option most teams compare with Zep. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/), [Zep alternatives](/articles/zep-alternatives/) and [Zep vs Letta](/articles/zep-vs-letta/).
+**Where does Mem0 fit?** Mem0 is the other memory option most teams compare with Zep. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/), [Zep vs Mem0](/articles/zep-memory-vs-mem0/), [Zep alternatives](/articles/zep-alternatives/) and [Zep vs Letta](/articles/zep-vs-letta/).
 
 
 ## FAQ

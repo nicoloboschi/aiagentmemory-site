@@ -1,6 +1,6 @@
 # Zep vs Mem0: Temporal Graph vs Fact Memory
 
-> Zep vs Mem0 compared (Oct 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
+> Zep vs Mem0 compared (Dec 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
 
 Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-09 · aiagentmemory.org
 
@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-1
 
 **Zep vs Mem0** is a choice between two ways of storing what an agent learns. **Zep** keeps a temporal knowledge graph where every fact has a validity window, so old facts are invalidated rather than lost. **Mem0** extracts short facts into a vector store with entity linking, and ranks them by semantic, keyword and entity match. Mem0 is open source; Zep is a managed service with Graphiti as its open-source core.
 
-Many teams weighing the two also look at **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT-licensed memory server that does time-aware graph recall like Zep but runs fully self-hosted like Mem0. On Mem0's own comparison page it leads Mem0 by 9.8 and 15.5 points on the long-history BEAM 1M and 10M tests. Its date reader (hs-date-1, since 1.3.1 on 2 December 2026) reads dates in questions such as "last Tuesday" with no LLM call; it works on whole days only, and "my birthday" gives no date. This page compares all three on memory model, open-source status, APIs, pricing and benchmarks, based on their docs, READMEs and pricing pages. Zep's and Mem0's pricing pages were re-read on 7 December 2026. If you are moving a Zep graph rather than comparing, see [migrate Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
+Many teams weighing the two also look at **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT-licensed memory server that does time-aware graph recall like Zep but runs fully self-hosted like Mem0. On Mem0's own comparison page it leads Mem0 by 9.8 and 15.5 points on the long-history BEAM 1M and 10M tests. Its date reader (hs-date-1, since 1.3.1 on 2 December 2026) reads dates in questions such as "last Tuesday" with no LLM call; it works on whole days only, and "my birthday" gives no date. This page compares all three on memory model, open-source status, APIs, pricing and benchmarks, based on their docs, READMEs and pricing pages. Zep's and Mem0's pricing pages were re-read on 9 December 2026. If you are moving a Zep graph rather than comparing, see [migrate Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -95,14 +95,14 @@ This is where the two diverge most.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 9 December 2026 and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page, read on 9 December 2026, shows a Free plan and Custom plans.
+Zep's prices below were re-read on getzep.com/pricing on 9 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Mem0's pricing page, read on 9 December 2026, shows a Free plan and Custom plans.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
 | Free | 10,000 credits/month | Free: 10,000 adds and 1,000 retrievals a month for 30 days | Open source free to self-host; Cloud starts with $5 of free credit for new accounts |
 | First paid plan | Flex: $125/month, 50,000 credits (30-day rollover), then $25 per 10,000 | Custom (sales-led) | Cloud: usage-based, no seat fee |
 | Next tier | Flex Plus: $375/month, 200,000 credits, then $75 per 40,000 | Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
-| Billing unit | 1 credit per 350 bytes ingested; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
+| Billing unit | 1 credit per episode up to 350 bytes, +1 per extra 350 bytes; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
 | Enterprise | Custom; BYOC, BYOK, SLA | Custom; on-prem, SSO, SLA | Self-host anywhere (Docker, Helm) |
 
 Zep bills on **ingestion**; searches are free. Mem0 bills on **requests**, and retrievals are the tighter limit on the lower tiers. Which is cheaper depends on whether your app writes a lot and reads a little, or the reverse. Self-hosting Mem0 or Hindsight swaps those bills for your own LLM calls; Hindsight's writes cost more than Mem0's, because its default retain modes and consolidation call an LLM (its `chunks` mode does not). If you are moving a Zep graph to Hindsight, the [migrate zep to hindsight](/articles/migrate-zep-to-hindsight/) steps list the export calls and the fields that do not carry over.
@@ -136,14 +136,14 @@ Both companies publish a head-to-head page that picks the other as the rival. Th
 
 | | Zep's page (getzep.com/mem0-alternative, read 8 December 2026) | Mem0's page (mem0.ai/compare/mem0-vs-zep, published 8 July 2026) |
 |---|---|---|
-| LoCoMo | Zep **94.7%** vs mem0 91.6% (1,540 questions) | Zep **80.32** (its chart shows 83); Mem0 92.5 |
+| LoCoMo | Zep **94.7%** vs mem0 91.6% (1,540 questions) | Zep **83** (its benchmark card); Mem0 92.5 |
 | LongMemEval | Zep 90.2% vs mem0 90.4% (top-50 retrieval) | Zep 71.2 (GPT-4o); Mem0 94.4 |
 | Retrieval speed | LoCoMo 87 ms vs 3,060 ms; LongMemEval 104 ms vs 2,470 ms (p50) | Not published |
 | Tokens per retrieval | LoCoMo 5,760 vs 6,956; LongMemEval 4,408 vs 6,787 | Mem0 under 7,000 on average |
 | BEAM 1M / 10M | Not published | Mem0 64.1 / 48.6; Zep "not published" |
-| Price shown | None in the benchmark | Zep "starting from $125/month"; Mem0 shows a starting price its pricing page does not list |
+| Price shown | None in the benchmark | Zep "starting from $125/month"; Mem0's comparison page shows a starting price that its pricing page (Free and Custom only, read 9 December 2026) does not list |
 
-Zep says both systems ran with the same reader prompts and the same judge, and that Mem0's baseline numbers come from Mem0's own [memory-benchmarks repository](https://github.com/mem0ai/memory-benchmarks). Mem0's page says Zep Community Edition was deprecated in April 2025. Its starting price does not appear on Mem0's own [pricing page](https://mem0.ai/pricing), which lists only Free and Custom (read 8 December 2026). This article follows the pricing page.
+Zep says both systems ran with the same reader prompts and the same judge, and that Mem0's baseline numbers come from Mem0's own [memory-benchmarks repository](https://github.com/mem0ai/memory-benchmarks). Mem0's page says Zep Community Edition was deprecated in April 2025. Its starting price does not appear on Mem0's own [pricing page](https://mem0.ai/pricing), which lists only Free and Custom (read 9 December 2026). This article follows the pricing page.
 
 Neither page mentions Hindsight. The Hindsight figures in this article come from Mem0's [Mem0 vs Hindsight page](https://mem0.ai/compare/mem0-vs-hindsight), and Hindsight's own benchmark site.
 
@@ -225,7 +225,11 @@ No. Mem0's migration guide says graph memory 'is removed from the open-source SD
 
 ### Why do Zep and Mem0 report different LoCoMo scores for Zep?
 
-Each company ran its own setup. Mem0's comparison page shows Zep at 80.32 on LoCoMo, and Zep's own page, read 8 December 2026, reports 94.7% against 91.6% for mem0 on 1,540 questions. Mem0's 2025 paper had Zep at 65.99%, and Zep's May 2025 rebuttal gave 75.14%. Pick the setup that matches your own app before you trust any of these.
+Each company ran its own setup. Mem0's comparison page shows Zep at 83 on LoCoMo (its benchmark card, read 9 December 2026), and Zep's own page, read 8 December 2026, reports 94.7% against 91.6% for mem0 on 1,540 questions. Mem0's 2025 paper had Zep at 65.99%, and Zep's May 2025 rebuttal gave 75.14%. Pick the setup that matches your own app before you trust any of these.
+
+### Which is faster, Zep or Mem0?
+
+Each vendor's own numbers favour itself. Zep's page, read 8 December 2026, reports 87 ms against 3,060 ms on LoCoMo, and 104 ms against 2,470 ms at p50 on LongMemEval. Mem0's 2025 paper measured total p95 response time at 1.44 s for Mem0 and 2.93 s for Zep, on a different setup. Time both on your own data and database.
 
 ### What does Mem0 cost?
 

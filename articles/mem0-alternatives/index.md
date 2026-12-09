@@ -51,7 +51,7 @@ Sources for the prices: each vendor's pricing page. Zep, Letta, Cognee and Super
 
 ## Zep and Graphiti
 
-**Zep** is now a managed service. Its README (read 6 December 2026) calls it "the enterprise context layer for reliable agents". Context Lake unifies business data into governed context graphs, and Zep Agent Skills turns agent tasks into skills. Official SDKs exist for Python, TypeScript and Go.
+**Zep** is now a managed service. Its README (read 6 December 2026) calls it "the enterprise context layer for reliable agents". Context Lake unifies business data into governed context graphs, and Zep Agent Skills turns agent tasks into skills. Official SDKs exist for Python, TypeScript and Go. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
 The getzep/zep repo no longer holds the server: it now has examples and integrations for Zep Cloud (README, 6 December 2026). Its open-source work goes into **Graphiti**, the temporal knowledge graph framework inside Zep. In [Graphiti](https://github.com/getzep/graphiti), every fact has a validity window. When information changes, the old fact is invalidated rather than deleted, so you can ask what was true at any point. Every fact traces back to the raw "episode" that produced it.
 

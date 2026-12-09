@@ -2,12 +2,12 @@
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
-Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read.
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read. On 9 December 2026 the README, the migration guide (91.6, 93.4) and the pricing page were re-read again: all matched, and the pricing page lists only Free and Custom.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -111,11 +111,13 @@ The open-source Mem0 SDK, as of 7 December 2026, differs from the paper in the w
 
 The two Mem0 sources disagree by about a point on the new algorithm's scores. The README's "old" algorithm scored 71.4 on LoCoMo, which is a different measure from the paper's 66.88. Treat every row above as Mem0's own figures.
 
+The README also says where its numbers come from: they "reflect Mem0's managed platform, which includes proprietary optimizations not available in the open-source SDK," and open-source users "should expect directionally similar gains but not identical numbers." So no README score is a score for the open-source SDK alone.
+
 Mem0 now reports 92.5 on LoCoMo and 94.4 on LongMemEval for the new algorithm, measured on its managed platform. Those figures aren't comparable with the paper's 66.88, since the judge setup, retrieval budget and models differ. On the same comparison pages, Mem0 lists [Hindsight](https://github.com/vectorize-io/hindsight), an MIT-licensed memory server, level on LongMemEval and LoCoMo but ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens), while returning several times more tokens per retrieval. Our [what is Mem0 guide](/articles/what-is-mem0-ai/) covers the current system.
 
 ## Mem0's LoCoMo scores, by who ran them
 
-Mem0 has published several LoCoMo numbers. They use different algorithms, judges and models, so compare a score with the one next to it in the same row group. Checked 7 December 2026, and the Mem0 comparison page again on 8 December (it still shows "Starting from $19/month" and the same benchmark rows):
+Mem0 has published several LoCoMo numbers. They use different algorithms, judges and models, so compare a score with the one next to it in the same row group. Checked 9 December 2026. The Mem0 comparison page still shows the same benchmark rows and a starting price that its pricing page does not list (the pricing page lists only Free and Custom):
 
 | Score | System | Who ran it | Source |
 |---|---|---|---|
@@ -132,7 +134,7 @@ The 91.6 and 92.5 rows are the same April 2026 algorithm in two Mem0 documents, 
 
 ## How today's Mem0 did in an outside test
 
-The paper's cost argument got an independent check in October 2026. [MemoryTax](https://arxiv.org/abs/2610.29823) (Zedong Peng, Shanghai Jiao Tong University, not a memory vendor) ran **Mem0 OSS 2.1.0** with default extraction and retrieval (top 200 facts, no reranking) on one LoCoMo conversation: 419 turns, 152 questions. The same model wrote the memories and answered.
+The paper's cost argument got an independent check in October 2026. [MemoryTax](https://arxiv.org/abs/2610.29823) (Zedong Peng, Shanghai Jiao Tong University, not a memory vendor) ran **Mem0 OSS 2.1.0** with default extraction and retrieval (top 200 facts, no reranking) on one LoCoMo conversation: 419 turns, 152 questions. The same model wrote the memories and answered. Re-read on 9 December 2026 from the arXiv HTML: every accuracy and cost figure below matches.
 
 | Model | Full context | Mem0 OSS 2.1.0 | Mem0 build cost | Full-context cost, whole run |
 |---|---|---|---|---|
@@ -165,7 +167,7 @@ The setup, from the paper's Table 6: **`mem0ai` 0.1.118** with its stock prompts
 | LaMP-4 news headlines (ROUGE-L) | 15.09 | 14.21 | 12.70 | 18.15 |
 | LaMP-7 tweet paraphrase (ROUGE-L) | 43.77 | 43.71 | 43.68 | 48.37 |
 
-Source: Table 11 of the paper (v3). Across all benchmarks the paper reports averages of 38.02 for Mem0, 41.92 for xRAG, 40.75 for LLMLingua-2 and 49.68 for Memorilla. The point for Mem0 readers: **with a small writer model, extracted facts lost to plain top-50 chunk retrieval on seven of eight benchmarks**, and collapsed on PubMedQA (24 vs 67), where the answer sits in a few short abstracts that RAG hands over whole and fact extraction strips.
+Source: Table 11 of the paper (v3); the averages and the PubMedQA row were checked again on 9 December 2026, and the version string is from the paper's Table 6 (read 8 December). Across all benchmarks the paper reports averages of 38.02 for Mem0, 41.92 for xRAG, 40.75 for LLMLingua-2 and 49.68 for Memorilla. The point for Mem0 readers: **with a small writer model, extracted facts lost to plain top-50 chunk retrieval on seven of eight benchmarks**, and collapsed on PubMedQA (24 vs 67), where the answer sits in a few short abstracts that RAG hands over whole and fact extraction strips.
 
 Read it with three caveats. The version is **0.1.118**, the paper's original algorithm, not the April 2026 single-pass extractor or the managed Platform. The benchmarks are document QA and personalization over text collections, not multi-session chat like LoCoMo, which is what Mem0 was built for. And the memory writer was a 4B model; MemoryTax above found the writer sets Mem0's ceiling. Memorilla itself needs training per benchmark and isn't something you can install today. Still, it is the second academic group in a month to find that Mem0's extraction step, run on a cheap model, does not beat straightforward retrieval. It echoes the paper's own finding that full context beat Mem0 on accuracy: the case for fact extraction is tokens and latency, and only holds if the extractor is good enough. Memory servers that keep more than one layer, like [Hindsight](https://github.com/vectorize-io/hindsight), which stores world facts and experiences alongside the consolidated observations built from them and lets recall return either, hedge against a single extraction pass losing the detail an answer needs.
 
@@ -203,6 +205,10 @@ Not as far as arXiv shows. The arXiv page for 2504.19413, read on 7 December 202
 ### What did the Mem0 paper find?
 
 On LoCoMo, Mem0 scored 66.88% and Mem0g 68.44% on an LLM-as-a-judge metric, versus 52.90% for OpenAI's ChatGPT memory and 72.90% for passing the full conversation. Mem0 cut p95 latency by about 91% and used about 1,800 tokens per query versus 26,000 for full context. These are the authors' own results.
+
+### Did the Mem0 paper beat Zep?
+
+Only just, and only on LoCoMo. In the paper's Table 2 (Mem0's team, GPT-4o-mini for every call), Mem0 scored 66.88% and Zep 65.99%; Mem0g scored 68.44%. Zep's May 2025 rebuttal reports 75.14% for Zep under its own setup. The gap is small and the setup is disputed, so read both numbers as the vendors' own.
 
 ### Does Mem0 still work the way the paper describes?
 

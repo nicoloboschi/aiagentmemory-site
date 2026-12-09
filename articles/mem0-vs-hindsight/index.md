@@ -46,7 +46,7 @@ Sources: the two READMEs, Mem0's [Mem0 vs Hindsight page](https://mem0.ai/compar
 
 ## How Mem0 stores and retrieves memory
 
-Mem0 is built to be cheap per call. After an exchange, your code sends the messages to `add`. Since the April 2026 algorithm, an LLM extracts facts in a **single pass** and Mem0 only adds: "Memories accumulate; nothing is overwritten," in the README's words. A changed fact sits next to the old one, and you call `update` or `delete` for corrections.
+For the paper's design and its LoCoMo numbers, read the [Mem0 paper: building production-ready AI agents](/articles/mem0-building-production-ready-ai-agents/), which lists who ran each score. Mem0 is built to be cheap per call. After an exchange, your code sends the messages to `add`. Since the April 2026 algorithm, an LLM extracts facts in a **single pass** and Mem0 only adds: "Memories accumulate; nothing is overwritten," in the README's words. A changed fact sits next to the old one, and you call `update` or `delete` for corrections.
 
 On `search`, Mem0 scores semantic similarity, BM25 keyword match and entity overlap and fuses them, in a single retrieval call with no agentic loop. Two installs decide whether all three run: the Python `nlp` extra (spaCy, for entities and keyword lemmas; without it search is semantic-only) and, for Qdrant, `fastembed` (without it BM25 is silently off). Its migration guide states both. You put the top results in your prompt.
 

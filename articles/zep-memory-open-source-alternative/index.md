@@ -34,12 +34,12 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 | **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals); Custom (mem0.ai/pricing, read 9 Dec 2026) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 agents); Pro $20/mo in credits |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with 100M tokens, then $0.10 per 1M; Premium $99/mo |
-| **Supermemory** | Memory, RAG and user-profile API | Repo and plugins MIT; SDKs Apache 2.0; memory engine not open source | Free local binary (up to 10,000 documents, not open source); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry (its README) | Free: $5 of credits a month; Pro $19/mo; Max $100/mo; Scale $399/mo (supermemory.ai/pricing, read 7 Dec 2026) |
-| **[Honcho](/articles/honcho-llm-memory/)** | Memory service that models each user or agent as a peer (background reasoning) | AGPL-3.0 | Yes, `honcho start --setup` or Docker Compose; needs Postgres with pgvector and an LLM key | Conclusions cite their source messages (since 3.5.0); its docs describe no validity windows | Managed: $2 per 1M ingested tokens, context() reads free, $5 free credit (honcho.dev, read 7 Dec 2026) |
+| **Supermemory** | Memory, RAG and user-profile API | Repo and plugins MIT; SDKs Apache 2.0; memory engine not open source | Free local binary (up to 10,000 documents, not open source); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry (its README) | Free: $5 of credits a month; Pro $19/mo; Max $100/mo; Scale $399/mo (supermemory.ai/pricing, read 9 Dec 2026; page dated 30 Sep 2026) |
+| **[Honcho](/articles/honcho-llm-memory/)** | Memory service that models each user or agent as a peer (background reasoning) | AGPL-3.0 (repo README, read 9 Dec 2026) | Yes, `honcho start --setup` or Docker Compose; needs Postgres with pgvector and an LLM key | Conclusions cite their source messages (since 3.5.0); its docs describe no validity windows | Managed: $2 per 1M ingested tokens, context() reads free, $5 free credit (honcho.dev, read 7 Dec 2026; that pricing URL returned 404 on 9 Dec, so recheck) |
 
 Prices are published list prices and change often. Check each vendor's page before deciding.
 
-On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8% on DMR against 93.4% for MemGPT (gpt-4-turbo; the MemGPT figure is quoted from MemGPT's paper), and accuracy gains of up to 18.5% on LongMemEval (with gpt-4o). Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists Hindsight at 94.6 and Mem0 at 94.4 on LongMemEval, and Hindsight ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens, 64.1 vs 48.6 at 10M). All of these are vendor-run, with different setups. Zep's own page against Mem0 (read 8 December 2026) claims 94.7% on LoCoMo against 91.6% for mem0, in a run Zep did; Mem0's page shows Zep at 80.32 on the same test. Neither vendor page includes Hindsight, so the two sets of numbers are not comparable with Hindsight's. The side-by-side is in [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
+On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8% on DMR against 93.4% for MemGPT (gpt-4-turbo; the MemGPT figure is quoted from MemGPT's paper), and accuracy gains of up to 18.5% on LongMemEval (with gpt-4o). Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists Hindsight at 94.6 and Mem0 at 94.4 on LongMemEval, and Hindsight ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens, 64.1 vs 48.6 at 10M). All of these are vendor-run, with different setups. Zep's own page against Mem0 (read 8 December 2026) claims 94.7% on LoCoMo against 91.6% for mem0, in a run Zep did; Mem0's comparison page (its benchmark card, read 9 December 2026) shows Zep at 83 on LoCoMo. Neither vendor page includes Hindsight, so the two sets of numbers are not comparable with Hindsight's. The side-by-side is in [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
 ## Graphiti: the open-source core of Zep
 
@@ -83,13 +83,13 @@ More in our [Mem0 alternatives comparison](/articles/mem0-alternatives-compared/
 - **Pick Letta** if you're building the agent itself and want it to own and edit its memory.
 - **Look elsewhere** if you need memory for an agent built in another framework, or a Python SDK. Letta's own README describes its Agent SDK as one for TypeScript applications.
 
-See the [letta ai guide](/articles/letta-ai-guide/) for how its memory works and what it costs.
+See the [letta ai guide](/articles/letta-ai-guide/) for how its memory works and what it costs, or [Zep vs Letta](/articles/zep-vs-letta/) for the head-to-head.
 
 ## Cognee
 
 **Cognee** builds a knowledge graph and vector index from documents, code and conversations, with `remember`, `recall`, `improve` and `forget` operations. It's Apache 2.0, self-hostable with pip or Docker, and since v1.6 can run text memory on local models without an LLM key.
 
-Its pricing page (re-read 7 December 2026) lists a free Standard plan, Premium at $99 a month and a Business plan at $499, plus Enterprise as a deployment in your own cloud. It does not list bi-temporal fact tracking, so check the docs before you rely on it for fact history.
+Its pricing page (re-read 9 December 2026) lists a free Standard plan, Premium at $99 a month and a Business plan at $499, plus Enterprise as a deployment in your own cloud. It does not list bi-temporal fact tracking, so check the docs before you rely on it for fact history.
 
 - **Pick Cognee** if your memory is mostly company knowledge, documents and code.
 - **Look elsewhere** if the main job is per-user facts that change over time.
@@ -160,7 +160,11 @@ Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for
 
 ### Is there a free Zep alternative?
 
-Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan includes 100M tokens at $0 a month, Letta's Free plan runs up to 3 stateful agents, and Zep's own free tier gives 10,000 credits a month. Prices from each vendor's pricing page, read 7 December 2026.
+Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan includes 100M tokens at $0 a month, Supermemory's Free plan gives $5 of credits a month, and Zep's own free tier gives 10,000 credits a month. Pricing pages read 9 December 2026 (Cognee, Supermemory, Zep); Letta's plan page moved, so its Free plan is from 7 December.
+
+### What is the cheapest hosted Zep alternative?
+
+It depends on how much you write and read. Zep bills per ingested episode, with 10,000 free credits a month and Flex at $125 for 50,000 credits; retrieval is not metered. Cognee's Standard plan is $0 with 100M tokens, then $0.10 per 1M. Supermemory's Free plan gives $5 of credits, and its Pro plan is $19 a month with $20 of credits. Mem0's Free plan runs for 30 days, then you bring your own LLM key. Check each pricing page before you commit; they change.
 
 ### How much does Zep cost?
 
