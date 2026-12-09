@@ -195,6 +195,7 @@ The Hindsight plugin reads `~/.hermes/hindsight/config.json`. It does not read a
 | `bank_id_template` | not set | Gives each profile, project, chat or thread its own bank, for example with `{project}` |
 | `recall_types` | `observation` | Only consolidated observations come back. Set `observation,world,experience` to get raw facts too |
 | `recall_max_tokens` | `4096` | Most tokens one recall can return |
+| `recall_max_tokens_mode` | `per_bank` | With several recall banks, each bank gets the full `recall_max_tokens`; `split` shares that budget out between them (Hindsight's Hermes doc, read 9 Dec 2026) |
 | `auto_retain` | `true` | Saves each conversation turn |
 | `retain_cron` | `false` | Output of scheduled (cron) jobs is not saved |
 | `recall_cron` | `false` | Scheduled jobs do not recall memory automatically |
@@ -246,7 +247,7 @@ Most "Hermes forgot" reports come from a handful of causes:
 4. **Writes are staged.** With `write_approval: true`, nothing lands until you approve it under `/memory pending`.
 5. **Wrong profile.** Each profile has its own memory directory.
 6. **The detail was never memory.** Long task history belongs in session search, so ask the agent to search past sessions. If auto-prune is on, sessions older than `retention_days` are gone.
-7. **Provider problems.** Run `hermes memory status`. Only one provider can be active, and cloud providers need their credentials. Hindsight's settings go in its own `~/.hermes/hindsight/config.json`, so a `memory.hindsight` block in `config.yaml` does nothing (RetainDB, for example, reads `RETAINDB_API_KEY` from `~/.hermes/.env`). Since v0.22.6, `Plugin: turned off` there means an update parked the provider's plugin; the startup notice gives the reason, and `hermes plugins enable <name>` turns it back on. Before v1.0.0 (8 December 2026), a provider plugin whose module had moved (OpenViking, Honcho, Holographic) could fall back to built-in memory without a message; v1.0.0 fixed that (release notes, PRs #157478 and #157837), so check `hermes memory status` after you update.
+7. **Provider problems.** Run `hermes memory status`. Only one provider can be active, and cloud providers need their credentials. Hindsight's settings go in its own `~/.hermes/hindsight/config.json`, so a `memory.hindsight` block in `config.yaml` does nothing (RetainDB, for example, reads `RETAINDB_API_KEY` from `~/.hermes/.env`). Since v0.22.6, `Plugin: turned off` there means an update parked the provider's plugin; the startup notice gives the reason, and `hermes plugins enable <name>` turns it back on. Before v0.23.6, a provider plugin whose module had moved (OpenViking, Honcho, Holographic) could fall back to built-in memory without a message. The fix is PRs #157478 and #157837, merged 18 and 19 November 2026. Both are in the v0.23.6 tag (2 December), which is earlier than v1.0.0; the v1.0.0 release notes do not list them (checked on GitHub, 9 December 2026). So check `hermes memory status` after you update to v0.23.6 or later.
 
 ## Hermes compared with other agents
 

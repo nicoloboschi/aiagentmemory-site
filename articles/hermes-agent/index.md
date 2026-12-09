@@ -2,7 +2,7 @@
 
 > Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-08.
 
-Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 8 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
@@ -19,7 +19,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
 | GitHub stars, NousResearch/hermes-agent | 269,124 | 8 Dec 2026 | GitHub API (repos endpoint) |
-| Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 8 Dec 2026 | Hermes installation docs, Windows (native) section |
+| Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 9 Dec 2026 | Hermes README; the installation docs give `https://hermesagent.com/install.ps1`, and both addresses returned the script on 9 Dec 2026 |
 | License | MIT text, plus a notice on Google OAuth client credentials for forks (GitHub's license field shows none as of 8 Dec 2026) | 8 Dec 2026 | LICENSE file in the repo, read 8 Dec 2026 |
 
 ## What is Hermes Agent?
@@ -37,7 +37,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 
 Run one command. The installer sets up Python, Node.js and the other tools Hermes needs.
 
-1. **Linux, macOS or WSL2:** `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`. A copy of the script is also in the repo at `scripts/install.sh` on the main branch (checked 6 December 2026). The nousresearch.com address is the one the docs give.
+1. **Linux, macOS or WSL2:** `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`. A copy of the script is also in the repo at `scripts/install.sh` on the main branch (checked 6 December 2026). The README gives the `hermes-agent.nousresearch.com` address above. The installation docs (read 9 December 2026) give `https://hermesagent.com/install.sh` instead. Both returned the installer on 9 December, so either works.
 2. **Native Windows:** run this in PowerShell: `iex (irm https://hermes-agent.nousresearch.com/install.ps1)`. It is the same script as `irm ... | iex`. Files go under `%LOCALAPPDATA%\hermes`. WSL2 installs use `~/.hermes`, as on Linux.
 3. **Android (Termux):** use the Termux guide and the APT package, not the desktop script.
 4. **Run the setup wizard:** `hermes setup` configures everything at once. To change only the model, run `hermes model`. The docs' faster path is `hermes setup --portal`, which uses one Nous Portal sign-in.
@@ -170,7 +170,7 @@ Hermes Agent is an open-source (MIT) agent from Nous Research that you run on yo
 
 ### How do I install Hermes Agent?
 
-On Linux, macOS or WSL2, run curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash. On native Windows, run `irm https://hermes-agent.nousresearch.com/install.ps1 | iex` in PowerShell (same as `iex (irm ...)`). Then run hermes setup for the full setup wizard, or hermes model to pick a provider. Install commands checked on the Hermes installation docs, 7 December 2026.
+On Linux, macOS or WSL2, run curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash. On native Windows, run `irm https://hermes-agent.nousresearch.com/install.ps1 | iex` in PowerShell (same as `iex (irm ...)`). Then run hermes setup for the full setup wizard, or hermes model to pick a provider. The README uses the nousresearch.com addresses; the installation docs, read 9 December 2026, use hermesagent.com. Both returned the installer on 9 December.
 
 ### Which Windows install should I use for Hermes Agent?
 

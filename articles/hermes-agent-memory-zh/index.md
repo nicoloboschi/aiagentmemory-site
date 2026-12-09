@@ -175,6 +175,7 @@ Hindsight 插件读取 `~/.hermes/hindsight/config.json`。它不读取 `config.
 | `bank_id_template` | 未设置 | 为每个 profile、项目、聊天或线程分配各自的 bank，例如用 `{project}` |
 | `recall_types` | `observation` | 只返回整合后的 observation。设为 `observation,world,experience` 才会同时返回原始事实 |
 | `recall_max_tokens` | `4096` | 一次召回最多返回的 token 数 |
+| `recall_max_tokens_mode` | `per_bank` | 有多个召回 bank 时，每个 bank 都拿到完整的 `recall_max_tokens`；`split` 则在它们之间分配这个预算（Hindsight 的 Hermes 文档，2026 年 12 月 9 日读取） |
 | `auto_retain` | `true` | 保存每一轮对话 |
 | `retain_cron` | `false` | 定时（cron）任务的输出不保存 |
 | `recall_cron` | `false` | 定时任务不自动召回记忆 |
@@ -224,7 +225,7 @@ Hindsight 插件读取 `~/.hermes/hindsight/config.json`。它不读取 `config.
 4. **写入在等待审批。** 设置了 `write_approval: true` 时，在你于 `/memory pending` 下批准之前，什么都不会写入。
 5. **profile 不对。** 每个 profile 有自己的记忆目录。
 6. **这个细节本来就不是记忆。** 长的任务历史属于会话搜索，所以让 agent 搜索过去的会话。如果开启了自动清理，超过 `retention_days` 的会话已经没了。
-7. **插件出问题。** 运行 `hermes memory status`。同一时间只能启用一个插件，云端插件需要它们的凭据（例如 RetainDB 从 `~/.hermes/.env` 读取 `RETAINDB_API_KEY`）。从 v0.22.6 起，那里显示的 `Plugin: turned off` 表示某次更新停用了该插件；启动提示会给出原因，`hermes plugins enable <name>` 可以重新开启。v1.0.0（2026 年 12 月 8 日）之前，模块已移动的插件（OpenViking、Honcho、Holographic）可能会悄悄退回内置记忆而不给出任何提示；v1.0.0 修复了这一点（发布说明，PR #157478 和 #157837），所以更新后请运行 `hermes memory status` 检查。
+7. **插件出问题。** 运行 `hermes memory status`。同一时间只能启用一个插件，云端插件需要它们的凭据（例如 RetainDB 从 `~/.hermes/.env` 读取 `RETAINDB_API_KEY`）。从 v0.22.6 起，那里显示的 `Plugin: turned off` 表示某次更新停用了该插件；启动提示会给出原因，`hermes plugins enable <name>` 可以重新开启。v0.23.6（2026 年 12 月 2 日）之前，模块已移动的插件（OpenViking、Honcho、Holographic）可能会悄悄退回内置记忆而不给出任何提示。修复是 PR #157478 和 #157837（2026 年 11 月 18 和 19 日合并），它们已经包含在 v0.23.6 标签中，早于 v1.0.0；v1.0.0 的发布说明没有列出它们（2026 年 12 月 9 日在 GitHub 上核对）。所以升级到 v0.23.6 或更高版本后，请运行 `hermes memory status` 检查。
 
 ## Hermes 与其他 agent 的比较
 

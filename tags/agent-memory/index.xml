@@ -684,7 +684,7 @@ your own. A skill is not memory. It does not store what the agent learns. For th
 &lt;h2 id="如何安装-hermes-agent"&gt;如何安装 Hermes Agent？&lt;/h2&gt;
 &lt;p&gt;只需运行一条命令。安装程序会装好 Hermes 需要的 Python、Node.js 和其他工具。&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Linux、macOS 或 WSL2：&lt;/strong&gt; &lt;code&gt;curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux、macOS 或 WSL2：&lt;/strong&gt; &lt;code&gt;curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash&lt;/code&gt;。README 用的是这个地址；安装文档（2026 年 12 月 9 日读取）给的是 &lt;code&gt;https://hermesagent.com/install.sh&lt;/code&gt;。两个地址当天都能返回安装脚本。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;原生 Windows：&lt;/strong&gt; 运行安装页面上的 PowerShell 一行命令。文件放在 &lt;code&gt;%LOCALAPPDATA%\hermes&lt;/code&gt; 下。WSL2 安装使用 &lt;code&gt;~/.hermes&lt;/code&gt;，和 Linux 相同。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Android（Termux）：&lt;/strong&gt; 使用 Termux 指南和 APT 包，不用桌面脚本。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;运行设置向导：&lt;/strong&gt; &lt;code&gt;hermes setup&lt;/code&gt; 一次完成所有配置。如果只想改模型，运行 &lt;code&gt;hermes model&lt;/code&gt;。&lt;/li&gt;

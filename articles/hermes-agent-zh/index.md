@@ -2,7 +2,7 @@
 
 > 用一条 curl 命令在 Linux、macOS 或 WSL2 上安装 Hermes Agent，运行 hermes setup，然后设置它的内置记忆和 Hindsight 插件。内容来自官方文档，2026-11-10 核对。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **Hermes Agent** 是 Nous Research 开发的开源 AI Agent。它在终端里运行，也能接入 Telegram、Discord、Slack 等聊天应用。你可以用一条命令切换模型，它还会把过去工作中的技能和笔记保存下来。它的内置记忆是两个很小的文本文件，加上一份可以搜索的历史会话记录。如果需要更大的记忆层，可以再接入外部提供商，比如 [Hindsight](https://github.com/vectorize-io/hindsight)。
@@ -24,7 +24,7 @@ Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-0
 
 只需运行一条命令。安装程序会装好 Hermes 需要的 Python、Node.js 和其他工具。
 
-1. **Linux、macOS 或 WSL2：** `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`
+1. **Linux、macOS 或 WSL2：** `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`。README 用的是这个地址；安装文档（2026 年 12 月 9 日读取）给的是 `https://hermesagent.com/install.sh`。两个地址当天都能返回安装脚本。
 2. **原生 Windows：** 运行安装页面上的 PowerShell 一行命令。文件放在 `%LOCALAPPDATA%\hermes` 下。WSL2 安装使用 `~/.hermes`，和 Linux 相同。
 3. **Android（Termux）：** 使用 Termux 指南和 APT 包，不用桌面脚本。
 4. **运行设置向导：** `hermes setup` 一次完成所有配置。如果只想改模型，运行 `hermes model`。
