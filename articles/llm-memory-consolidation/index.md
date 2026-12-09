@@ -2,7 +2,7 @@
 
 > Memory consolidation merges duplicate agent memories and fixes conflicts. Compares self-reflection, sleep-time and invalidation patterns, with dated numbers from each paper or vendor.
 
-Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 7 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
@@ -96,7 +96,7 @@ Each row is the system's own description, read 5 to 7 December 2026. The last tw
 |---|---|---|---|---|
 | Mem0 (open-source v3) | On each `add()`, one LLM pass | Stores the new fact next to the old one; retrieval ranks current facts first | No at write time (ADD-only) | [Mem0 v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) |
 | Graphiti (engine inside Zep) | As each episode is added | An LLM compares a new edge with related ones; on a conflict the old edge gets `t_invalid` | No; old facts are invalidated | [Zep paper](https://arxiv.org/abs/2501.13956), [Graphiti README](https://github.com/getzep/graphiti) |
-| Letta | Background sleep-time agents, called "dreaming" in Letta Code | Subagents "review recent conversations, consolidate useful lessons, and update memory" | Not stated in the sources we read | [Letta sleep-time paper](https://arxiv.org/abs/2504.13171) |
+| Letta | Background sleep-time agents, called "dreaming" in Letta Code | Subagents "review recent conversations, consolidate useful lessons, and update memory"; optional "Agent reviews before applying" step, where the agent checks proposed updates in a second background conversation (Memory & dreaming docs, read 10 December 2026) | Not stated in the sources we read | [Letta sleep-time paper](https://arxiv.org/abs/2504.13171) |
 | LangMem | Background memory manager | Its extraction prompt says "Consolidate and compress redundant memories" | Depends on the class: `create_memory_manager` and `create_memory_store_manager` have deletes off; `MemoryStoreManager` defaults to on | [LangMem source](https://github.com/langchain-ai/langmem/blob/main/src/langmem/knowledge/extraction.py) |
 | Hindsight | Automatically after each retain() completes (observations docs, read 8 Dec) | Merges related facts into observations with quotes and a proof count | Not described for consolidation; raw facts stay searchable | [Hindsight README](https://github.com/hindsightai/hindsight) |
 | Claude Managed Agents (Dreams) | On demand: a job over a store and 1 to 100 past sessions | Writes a new store with duplicates merged and contradicted entries replaced | No: the input store is never modified | [Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview |

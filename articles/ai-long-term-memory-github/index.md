@@ -2,7 +2,7 @@
 
 > GitHub projects that give an AI assistant persistent memory, compared by license, stars and free self-hosting: Hindsight (MIT), Mem0, MemPalace, Graphiti, Cognee.
 
-Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer (9 December 2026):** for GitHub projects that give an AI assistant persistent memory, start with Hindsight if you want every feature open source (MIT, 66,897 stars). Start with Mem0 for per-user memory in a chat app (Apache-2.0, 70,244 stars), and with MemPalace for a local, verbatim archive of coding-agent sessions (MIT, 60,884 stars). Stars show attention, not quality. The table below lists the open-source projects we checked, with license and last push.
@@ -63,7 +63,7 @@ Several projects are **open core**: the repo is open, but some features or the b
 - **Mem0:** its v3 migration guide says graph memory "is removed from the open-source SDK" and "is not being replaced by an OSS equivalent". It is now a Mem0 Platform feature (read 7 December 2026). The open-source SDK is Apache-2.0 and is the version this table counts.
 - **Zep:** the getzep/zep repo now holds examples and integrations for Zep Cloud, not the server (README, 6 December 2026). **Graphiti** is the open-source part; Zep itself is a managed service.
 - **Supermemory:** the repo is MIT, but its self-hosting docs say the local server's "source is not in the public repository." It's a free binary under a "lite license," not code you can build.
-- **Cognee:** the core is Apache-2.0, but running the graph store on Postgres is a demo; "the production-ready version is available as a licensed product."
+- **Cognee:** the core is Apache-2.0, but running the graph store on Postgres is a demo; "the production-ready version is available as a licensed product." Its changelog's newest release, v1.6.12 (4 December 2026), moves SQLite and Ladybug off object stores and adds Azure Blob Storage (docs.cognee.ai/changelog, read 10 December 2026).
 - **Letta:** the Letta V1 API server is retired to an `archive` branch. Current development is the Letta Code harness, which defaults to Letta Cloud but has a local backend.
 - **Hindsight:** MIT, with no open-core split: graph, temporal recall, consolidation, `reflect` and mental models are all in the open-source server. Its pricing page lists self-hosting as free with no usage limits. The paid part is the managed cloud. Its date reader, hs-date-1 (Hindsight 1.3.1, 2 December 2026), is MIT too: weights, training data and code are public (Vectorize's blog, 4 December 2026).
 - **AGPL projects (Honcho, Basic Memory):** free to self-host, but if you modify them and offer them as a network service, AGPL-3.0 requires you to publish your changes. Many companies' legal teams treat AGPL differently from MIT or Apache.

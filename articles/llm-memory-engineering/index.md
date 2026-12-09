@@ -2,7 +2,7 @@
 
 > Agents forget between calls by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
 
-Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
@@ -186,7 +186,9 @@ A few short notes on where each one fits, based on what the projects say about t
 - **Supermemory** bundles memory with RAG, file processing and connectors (Google Drive, Notion, Gmail).
 - **Hindsight** (built by Vectorize) is aimed at agents that should learn from experience: it consolidates facts into observations and mental models, and its `reflect` operation reasons over stored memories. On the long-history BEAM tests it reports 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6 (vendor-run), ships every feature in the MIT server, and one Coding Agents package covers 22 CLI agents, Claude Code, Codex, Cursor and Copilot among them, on top of 60+ integrations. Other vendors self-report higher BEAM scores under their own settings, so the BEAM figures are not a ranking. The costs: each write calls an LLM, it returns more context per retrieval than Mem0 unless you lower `max_tokens`, and its README says it "may be overkill" for simple n8n-style workflows. On DolphinBench, a test of over 600 agent tasks that Mem0's own team ran (arXiv 2609.24971, Table 2, read 8 December 2026), Hindsight came second on accuracy with Hermes and GPT-5.6-Luna: 69.50% against Mem0's 70.67%. It cost less in total ($84.65 against $96.21) and answered more slowly (median 55.31 s against 37.69 s). Mem0 leads that test. Hindsight's team disputes the 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run on the same tests with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run, checked 9 December 2026).
 
-Numbers and quotes re-read on 5 to 9 December 2026:
+- **Anthropic** is not in the table because it has two memory APIs, not one library. The client-side memory tool (type `memory_20250818`) keeps files under `/memories`, which your app maps to real storage; it needs no beta header, and your handler must reject paths outside `/memories`. Memory Stores is a server-side beta (header `agent-memory-2026-07-22`) with a 100 kB limit per memory. Both read 10 December 2026 in the [Claude memory tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) and [Memory Stores reference](https://platform.claude.com/docs/en/api/beta/memory_stores/memories.md).
+
+Numbers and quotes re-read on 5 to 10 December 2026:
 
 | Claim | Value | Where it was read |
 |---|---|---|

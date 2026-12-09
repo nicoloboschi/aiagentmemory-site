@@ -2,7 +2,7 @@
 
 > How does memory work in AI? The model forgets, so the app saves notes, searches them and adds them to the prompt. ChatGPT, Claude, Gemini, Mem0, Letta and Hindsight compared step by step.
 
-Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes below were re-checked on 8 and 9 December 2026, and the settings paths on 7 December 2026.
@@ -212,6 +212,10 @@ Either. In Mem0 and Hindsight an extractor model reads each exchange and picks t
 ### Can you see and change what ChatGPT remembers?
 
 Yes. OpenAI's memory help pages describe a memory summary that shows what ChatGPT has remembered and refreshes as you chat. It is a partial view: OpenAI says it may leave out less relevant items, and you can ask in chat whether something was remembered. Deleting a memory stops it being used for personalization, but past chats can still mention it, so delete the chat too (OpenAI Help Center, memory FAQ, quotes re-checked 8 December 2026). The help pages are undated, so we cannot give a rollout date.
+
+### Does deleting a chat also delete what ChatGPT saved from it?
+
+Not necessarily. OpenAI's help page on saved memories says deleting a chat alone does not necessarily delete a separate saved memory made from that chat. Delete the memory in Memory settings too, and the chat as well if you want the text gone. OpenAI may keep logs of deleted memories for up to 30 days for safety and debugging (OpenAI Help Center, article 11146739, read 10 December 2026).
 
 ### Does AI load things into memory on its own?
 
