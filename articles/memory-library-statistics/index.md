@@ -53,7 +53,7 @@ Download counts include CI runs, container builds and packages installed as depe
 
 ## Memory: where Hindsight fits
 
-Hindsight is an open-source memory server, made by Vectorize, under the MIT license. The full server is in the open-source version, so you can self-host it without a paid tier. Its numbers below come from its [README](https://github.com/vectorize-io/hindsight) and from Mem0's own comparison page.
+Hindsight is an open-source memory server, made by Vectorize, under the MIT license. The full server is in the open-source version, so you can self-host it without a paid tier. The self-hosting facts come from its [README](https://github.com/vectorize-io/hindsight); its benchmark figures come from its [benchmark page](https://benchmarks.hindsight.ai/benchmarks) and from Mem0's own comparison page.
 
 - **Self-hosting is free.** One `docker run` starts the server with a built-in Postgres saved to a volume. Storage is PostgreSQL with pgvector. The pricing page says "MIT licensed, no restrictions" (read 9 December 2026).
 - **Everything is in the open-source server.** Graph memory, temporal recall, consolidation, reflect and mental models are free to self-host. Mem0's pricing page (read 9 December 2026) lists graph memory and Dream (memory consolidation) on its Custom plan only.

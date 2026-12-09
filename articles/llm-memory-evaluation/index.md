@@ -33,6 +33,10 @@ For background on what's being tested, see our guide to [AI agent memory](/artic
 | **Bemula** | 2026, arXiv | 50 multi-session dialogues, 135 forget requests, 1,742 questions | Deleting a memory on request, and whether unrelated memories survive | Pass rate across five test suites |
 | **SciValidityBench** | 2026, arXiv | 64 task specs across 6 scientific domains | Whether a remembered result is valid to use in a decision | Valid-decision rate |
 | **BehaviorMemBench** | 2026, arXiv | Real e-commerce logs, 1,194 users over 3+ years | Remembering user behavior vs inferring preferences, scored apart | Remember and infer scores against future-behavior labels |
+| **EvolMem** | 2026, arXiv 2601.03543 | Multi-session dialogues built from a cognitive-psychology taxonomy (declarative and non-declarative memory) | Multi-session memory across many fine-grained abilities | Per-dimension scores (the abstract names no single metric) |
+| **AMA-Bench** | 2026, arXiv 2602.22769 | Agent-environment trajectories (states, actions, tool outputs), real and synthetic | Long-horizon memory for agents, not dialogue | QA accuracy |
+| **Memora** | 2026, arXiv 2604.20006 | User conversations spanning weeks to months | Remembering, reasoning and recommending, with updated facts | FAMA: accuracy that penalizes reuse of obsolete memories |
+| **MERIT** | 2026, arXiv 2609.05441 | Episodic tool-use tasks in three domains, leak-checked | Whether remembered facts change what a task-running agent does | Task success, plus token and dollar cost of every memory operation |
 
 The sections below describe each one from its paper. FEB-30 and Bemula are the newest, and they test
 two things the older benchmarks never scored: the contents of the store, and deletion.
@@ -172,6 +176,17 @@ see which step failed.
 
 **Deep Memory Retrieval (DMR)** comes from the [MemGPT paper](https://arxiv.org/abs/2310.08560). It adds a sixth session to MSC with a question answerable only from the first five, and scores the answer with GPT-4-judged accuracy and ROUGE-L. MemGPT reported raising GPT-4 accuracy from 32.1% to 92.5%. Zep later reported 94.8% on DMR. With histories this short, DMR is now close to saturated.
 
+## Four 2026 agent-memory benchmarks: trajectories, forgetting and cost
+
+These four arXiv papers were read from their abstracts on 9 December 2026. We have not read the full texts, so the claims below are what each abstract says, and the abstracts name no memory product.
+
+- **EvolMem** ([arXiv 2601.03543](https://arxiv.org/abs/2601.03543), January 2026) builds multi-session dialogues from a cognitive-psychology view of memory. Its finding: no LLM wins on every memory dimension, and agent memory mechanisms do not always improve the LLM.
+- **AMA-Bench** ([arXiv 2602.22769](https://arxiv.org/abs/2602.22769), February 2026) tests agents on their own trajectories of actions and tool outputs, not on chat. Its authors say existing memory systems underperform because they miss causal and objective facts and rely on similarity search. Their own system, AMA-Agent, reaches 57.22% accuracy on it, a number the authors report for their own method.
+- **Memora** ([arXiv 2604.20006](https://arxiv.org/abs/2604.20006), April 2026) uses conversations that run for weeks to months. Its FAMA metric penalizes answers that reuse obsolete or invalidated memories. The abstract reports frequent reuse of invalid memories across four LLMs and six memory agents.
+- **MERIT** ([arXiv 2609.05441](https://arxiv.org/abs/2609.05441)) asks whether a memory changes what a tool-using agent does, and meters the tokens and dollars of every memory operation. Its abstract reports 23,440 scored episodes for $42.57, and memory lifting task success from a leak-checked floor of 0.00 to 0.55-1.00. On updated facts, embedding retrieval ranged from 0.30 to 0.95 across models. The agent used a correctly retrieved value only 55% of the time. Update-on-write stores (a structured fact store, and LLM summarization) stayed at 0.70-1.00, and the hybrid did worse than the fact store alone.
+
+What they add for your own test: score the task result and the memory's cost, and check whether an updated fact is used rather than the old one. The abstracts do not say whether Hindsight or any other named product was scored, so do not read a product ranking into them.
+
 ## How to read published memory benchmark scores
 
 Nearly every memory vendor publishes LoCoMo or LongMemEval numbers. **Treat them as self-reported.** The [LLM memory comparison](/articles/llm-memory-comparison/) collects the published scores for Mem0, Zep, Hindsight, Supermemory, MemOS, Cognee and others, with who ran each one. For the vendor leaderboards and who runs each, see the [agent memory leaderboard](/articles/agent-memory-leaderboard/). For star counts, last pushes and licences of the benchmark repositories, see [memory benchmark statistics](/articles/memory-benchmark-statistics/).
@@ -291,7 +306,7 @@ Extrinsic evaluation asks the agent a question and scores the answer, which is w
 
 ### What are the newest agent memory benchmarks?
 
-In late October 2026, three arXiv papers added domain tests: SciValidityBench (whether a remembered scientific result is valid to act on), BehaviorMemBench (memory built from 3+ years of real e-commerce logs, scoring remembering and inferring apart) and a social re-entry test (finding, returning to and rebuilding an old conversation). Earlier in October, FEB-30 scored the memory store itself and Bemula tested deletion.
+In late October 2026, three arXiv papers added domain tests: SciValidityBench (whether a remembered scientific result is valid to act on), BehaviorMemBench (memory built from 3+ years of real e-commerce logs, scoring remembering and inferring apart) and a social re-entry test (finding, returning to and rebuilding an old conversation). Earlier in October, FEB-30 scored the memory store itself and Bemula tested deletion. Earlier in 2026, EvolMem (January), AMA-Bench (February) and Memora (April) added multi-session, agent-trajectory and forgetting tests, and MERIT (arXiv 2609.05441) prices each memory operation in tokens and dollars (abstracts read 9 December 2026).
 
 ### Can I trust memory benchmark scores published by vendors?
 
