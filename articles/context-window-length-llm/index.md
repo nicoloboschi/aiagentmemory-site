@@ -1,11 +1,11 @@
 # LLM Context Window Comparison: Largest Models (2026)
 
-> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 8 December 2026, with long-context pricing.
+> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 9 December 2026, with long-context pricing.
 
-Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**Which LLM has the largest context window?** As of 8 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x, DeepSeek V4 and Grok 4.3 models list 1M. Max output ranges from 64K to 384K.
+**Which LLM has the largest context window?** As of 9 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x, DeepSeek V4 and Grok 4.3 models list 1M. Max output ranges from 64K to 384K.
 
 The rest of this page is a sourced LLM context window comparison: hosted models, open-weight models, what long prompts cost, and why the biggest number isn't always the one to pick. If you want the basics first, read [what the context window of an LLM is](/articles/context-window-of-an-llm/).
 
@@ -33,7 +33,7 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | Anthropic | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
 | Anthropic | Claude Haiku 5.5 (`claude-haiku-5-5`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
 | Google | Gemini 3.1 Pro (`gemini-3.1-pro-preview`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview) |
-| Google | Gemini 3.8 Flash (`gemini-3.8-flash`) | 1,048,576 | 65,536 | Gemini model page |
+| Google | Gemini 3.8 Flash (`gemini-3.8-flash`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) |
 | Google | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | 1,048,576 | 65,536 | Gemini model page |
 | DeepSeek | `deepseek-v4-pro` | 1M | 384K | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
 | DeepSeek | `deepseek-flash` | 1M | 384K | DeepSeek pricing |
@@ -41,6 +41,8 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | xAI | `grok-4.7` | 500K | not stated | [xAI models](https://docs.grok.com/docs/models) |
 
 *OpenAI rows: checked 6 December 2026 and re-read 8 December (window, max output and prices unchanged). Google rows: window checked 6 December; Gemini 3.1 Pro's long-prompt price and the 3.8 Flash prices re-read 8 December. Anthropic, DeepSeek and xAI rows: checked 7 December 2026 and the Anthropic models page and DeepSeek and xAI prices re-read 8 December; all match. Model lineups change every few months; confirm on the provider page before you depend on a number.*
+
+*Re-read 9 December 2026: GPT-6.2 Astra's window, output limit and prices; the Anthropic models overview (1M window and prices for Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5); Gemini 3.1 Pro's limits and long-prompt price; Gemini 3.8 Flash's limits and price change on 1 January 2027; DeepSeek's 1M context and 384K output; and xAI's grok-4.7 at 500K and $2 / $6. All match the table.*
 
 A few things stand out:
 

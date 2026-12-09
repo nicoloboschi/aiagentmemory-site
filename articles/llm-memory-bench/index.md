@@ -1,11 +1,11 @@
-# LLM Memory Evaluation: Benchmarks for Agent Memory
+# LLM Memory Evaluation: Benchmarks and How to Run One
 
 > How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
 
-Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**Short answer (checked 8 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
+**Short answer (checked 9 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
 
 **LLM memory evaluation** means testing whether a model or agent can recall, update and reason over information from earlier sessions. The standard benchmarks are **LoCoMo** and **LongMemEval**, with **MemoryAgentBench** and **BEAM** as harder, newer tests. Each feeds a long chat history to the system, then asks questions only that history can answer.
 
@@ -189,7 +189,7 @@ Before comparing two numbers, check:
 
 ## Where Hindsight fits
 
-Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 8 December 2026; the figures match) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
+Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 9 December 2026; the figures match, and the page still names no judge or answer model) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
 
 Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, read 8 December 2026): **91.4** with Gemini-3 and **89.0** with GPT-OSS-120B, judged by GPT-OSS-120B. The site's 94.6 is newer and has no judge named in the sources we checked, so do not put the two in one column. Mem0's comparison page does not name its judge or answer model either. Ask for both before you compare the rows.
 
@@ -202,9 +202,21 @@ Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12
 
 Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 8 December 2026. Mem0 says its token figures are "mean tokens per retrieval call." Both sets of scores are vendor-run, with different settings.
 
+**How each LongMemEval S number was judged** (sources read 9 December 2026 unless marked):
+
+| Score | Who ran it | Judge | Answer model |
+|---|---|---|---|
+| Hindsight 94.6 | Vectorize, on its benchmark site | not named on the site | not named |
+| Mem0 94.4 | Mem0, on its comparison page | not named on the page | not named |
+| Hindsight 91.4 and 89.0 | Hindsight authors, arXiv 2512.12818, Table 3 (last read 8 December) | GPT-OSS-120B | Gemini-3 and GPT-OSS-120B, one per column |
+| Supermemory 81.6 and 85.2; Zep 71.2 | Their own report, copied into Table 3 | GPT-4o | the model named in each column |
+| Any run of the official script | LongMemEval authors, README | GPT-4o, through `evaluate_qa.py` | the one you pass in the command |
+
+Only the Supermemory, Zep and script rows use GPT-4o as judge; Hindsight's arXiv row uses GPT-OSS-120B, so do not put it in the same column. Compare a score only with another from the same judge and answer model.
+
 Other vendors' LongMemEval S answer scores, as copied in Hindsight's arXiv paper (Table 3, read 8 December 2026; they come from Supermemory's report, with a GPT-4o judge): Zep 71.2 and Supermemory 81.6 with GPT-4o, and Supermemory 85.2 with Gemini-3. Supermemory's README also gives 95% Recall@15 on LongMemEval. That is a retrieval score, so it can't be set beside an answer score.
 
-The two systems are close on LongMemEval and LoCoMo. The gap shows on BEAM, where the lead over Mem0 is 9.8 points at 1M and 15.5 at 10M. Cognee's README also reports a BEAM 10M score (0.67, on a 0 to 1 scale, marked exploratory), so Hindsight is not the top BEAM score at every size.
+The two systems are close on LongMemEval and LoCoMo, where Mem0 leads 92.5 to 92. The gap shows on BEAM, where the lead over Mem0 is 9.8 points at 1M and 15.5 at 10M. Cognee's README also reports a BEAM 10M score (0.67, on a 0 to 1 scale, marked exploratory), so Hindsight is not the top BEAM score at every size.
 
 Three points for your own tests:
 
@@ -315,5 +327,5 @@ Test it two ways. First, score the final answers on a public benchmark such as L
 
 ### Is there a LongMemEval leaderboard?
 
-No official one. The LongMemEval README (read 8 December 2026) lists the data, the evaluation scripts and the retrieval scripts, with no ranking. Scores you see on leaderboards come from vendors or third parties, each with its own answer model, judge and token budget. The [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists who ran each one.
+No official one. The LongMemEval README (read 9 December 2026) lists the data, the evaluation scripts and the retrieval scripts, with no ranking. Scores you see on leaderboards come from vendors or third parties, each with its own answer model, judge and token budget. The [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists who ran each one.
 

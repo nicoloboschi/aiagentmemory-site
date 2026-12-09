@@ -65,6 +65,8 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 
 **When.** All star and download numbers in the tables were collected on 2026-12-09 at 01:28 UTC by aiagentmemory.org, with the same script used for [agent memory statistics](/articles/agent-memory-statistics/). Earlier pulls: 2026-12-07 (22:26 UTC, which replaced 10:28 UTC), 2026-12-06 (19:31 UTC) and 2026-12-04 (03:49 UTC), which had Mem0 at 70,030 stars and Hindsight at 64,677. Earlier runs used the same packages (the 2026-11-23 run was the first with Zep, which was added after its repository and client package names were checked). Hindsight's repository moved from vectorize-io/hindsight to hindsightai/hindsight; the counts follow the new name.
 
+**Re-check, 9 December 07:25 UTC.** The same GitHub API was read again to see how much the counts had moved. Mem0 70,244 stars (+9), Hindsight 66,894 (+45), Cognee 33,901 (+3), Graphiti 33,411 (+10), Supermemory 32,144 (+1), Letta 25,688 (+2), Honcho 8,437 (+2), Zep 5,042 (no change), LangMem 1,818 (no change). Fork counts and last-push dates were not re-read. The tables are not changed: they keep one pull, at 01:28 UTC.
+
 **Which APIs.**
 
 1. **GitHub:** `GET https://api.github.com/repos/{owner}/{repo}`. Fields used: `stargazers_count`, `forks_count`, `created_at`, `pushed_at`, `license.spdx_id`.
@@ -105,4 +107,8 @@ Between our pulls on 4 December (03:49 UTC) and 9 December (01:28 UTC), Hindsigh
 ### Can I run Hindsight for free on my own machine?
 
 Yes. Self-hosting is free under the MIT license with no restrictions, according to Hindsight's pricing page (read 7 December 2026). One docker run starts the server with a built-in Postgres saved to a volume; the API listens on port 8888 and the web UI on 9999. By default each write calls an LLM to extract facts, and that model call is separate from the free server. The `chunks` retain mode stores the text with no LLM call.
+
+### Did the memory library star counts change after the 9 December pull?
+
+A little. We re-read the GitHub API at 07:25 UTC on 9 December, about six hours after the 01:28 UTC pull in the tables. Mem0 rose from 70,235 to 70,244 stars, Hindsight from 66,849 to 66,894 (about 8 an hour), Cognee from 33,898 to 33,901 and Supermemory from 32,143 to 32,144. Zep and LangMem did not move. The tables keep the 01:28 UTC pull so that every row comes from one run. The 1,380 stars Hindsight gained in its earlier 11-hour spike did not repeat.
 
