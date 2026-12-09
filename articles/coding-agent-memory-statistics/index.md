@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,048 on 2026-12-07).** Everything Claude Code has more (317,824), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,145) and Hindsight (65,282, fourth overall). Hindsight's PyPI client is second on downloads (1,046,754 last month, after Mem0's 2,173,253). These coding agent memory statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 05:49 UTC. We did not run any of these tools ourselves.
+**Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,332 on 2026-12-09; 122,048 in Table 1 on 2026-12-07).** Everything Claude Code has more (317,824), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,145) and Hindsight (65,282, fourth overall). Hindsight's PyPI client is second on downloads (1,046,754 last month, after Mem0's 2,173,253). These coding agent memory statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 05:49 UTC. We did not run any of these tools ourselves.
 
 For the same kind of numbers on other groups, see [agent memory statistics](/articles/agent-memory-statistics/), [memory library statistics](/articles/memory-library-statistics/) and [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the guide to memory in coding agents, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
@@ -73,6 +73,25 @@ A third pull, about four hours after the 11:43 UTC one, with the same script. St
 | Mnemosyne | 3,771 | 3,776 | 51,072 | - | - |
 
 Table 1 stays as collected at 05:49 UTC on 7 December, and the 11:43 UTC table is kept as it was.
+
+## Re-check at 18:21 UTC on 9 December
+
+The same script, with the list in `stats-lists/coding-agent-memory.tsv`, run on 9 December at 18:21 UTC (`repo_stats.py`). Table 1 is still the 7 December collection. Stars and npm counts move hour to hour, so read this as one more snapshot.
+
+| Project | Stars | Forks | PyPI/month | npm/month |
+|---|---|---|---|---|
+| Everything Claude Code | 320,091 | 46,875 | - | 68,935 |
+| claude-mem | 122,332 | 10,680 | - | 699,659 |
+| Mem0 | 70,272 | 8,395 | 2,244,065 | 977,665 |
+| Hindsight (`hindsight-client`, `@vectorize-io/hindsight-client`) | 68,199 | 8,204 | 1,116,576 | 295,130 |
+| MemPalace | 60,888 | 7,683 | 78,278 | - |
+| OpenViking | 43,434 | 3,661 | 422,306 | - |
+| TencentDB Agent Memory | 31,424 | 3,087 | - | 7,716 |
+| agentmemory | 30,843 | 2,758 | - | 87,762 |
+| Basic Memory | 4,892 | 400 | 57,907 | - |
+| Mnemosyne | 3,779 | 351 | 50,230 | - |
+
+Hindsight is still fourth on stars and second on PyPI (after Mem0's `mem0ai`). On npm it is third, after Mem0 and claude-mem. Its star count rose from 65,282 on 7 December to 68,199 on 9 December. The order of the top four has not changed.
 
 ## What the numbers show
 

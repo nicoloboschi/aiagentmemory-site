@@ -13,7 +13,7 @@ Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Update
 
 - **Try it for free:** Mem0 Free (30 days, model calls included), Zep Free (10,000 credits a month), Supermemory Free ($5 of usage), Cognee Standard ($10 of free usage to start), Letta Free (3 stateful agents), Hindsight Cloud ($5 of free credit for new accounts).
 - **A fixed monthly bill:** Supermemory Pro at $19, Cognee Premium at $99, Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0.
-- **Run it yourself with no plan fee:** Hindsight (MIT server, full feature set) and Cognee (Apache 2.0 server). Mem0 keeps graph memory and Dream on its Custom plan.
+- **Run it yourself with no plan fee:** Hindsight (MIT server, full feature set), Cognee (Apache 2.0 server) and Mem0's open-source library (Apache 2.0). Mem0 keeps graph memory and Dream on its Custom plan.
 
 Agent memory pricing comes in three shapes: a free tier with monthly limits, a fixed monthly plan with credits, and pay-per-use billing. On 9 December 2026, Hindsight is still the only product in this table with no fixed plan at all. You pay for what you use on its Cloud, or nothing beyond your own servers if you self-host.
 
@@ -24,7 +24,7 @@ Prices and limits as shown on each vendor's pricing page. Read on 11 November 20
 | Product | Free tier | Paid plans | Usage prices | Self-hosting |
 |---|---|---|---|---|
 | Hindsight (Vectorize) | Self-hosting is free. Cloud gives new accounts $5 of free credit to start ([Hindsight pricing](https://hindsight.ai/pricing), read 9 December 2026). | None. Pay as you go. | Retain $10.00 per 1M tokens. Recall $0.75 per 1M tokens. Reflect $0.05 per call. Storage $0.25 per 1M tokens per month, first 30 days free. Knowledge storage $0.10 per 1M tokens per month. Knowledge-bank search $4.50 per 1,000 with reranking. Iris Extract $7.50 per 1M tokens. | Yes, free. MIT license, full server. |
-| Mem0 | Free: 10,000 adds and 1,000 retrievals a month for the first 30 days, model calls included. With your own LLM key: 50,000 adds and 10,000 retrievals a month. | Custom, priced by Mem0. Includes graph memory, user profiles, Dream consolidation, SSO and an SLA. | Usage past the free limits, with a monthly cap you set. | Only as on-prem deployment, on the Custom plan. |
+| Mem0 | Free: 10,000 adds and 1,000 retrievals a month for the first 30 days, model calls included. With your own LLM key: 50,000 adds and 10,000 retrievals a month. | Custom, priced by Mem0. Includes graph memory, user profiles, Dream consolidation, SSO and an SLA. | Usage past the free limits, with a monthly cap you set. | Yes for the open-source library, mem0ai (Apache 2.0): you run it and pay for your own vector store and LLM. The managed Platform's on-prem deployment is on the Custom plan ([Mem0 pricing page](https://mem0.ai/pricing), read 9 December 2026). |
 | Zep ([pricing page](https://www.getzep.com/pricing), read 9 December 2026) | Free: $0, 10,000 credits a month, 2 projects. | Flex: $125 a month, 50,000 credits, 5 projects. Flex Plus: $375 a month, 200,000 credits, 10 projects. Enterprise: custom. | Overage $25 per 10,000 credits on Flex. $75 per 40,000 credits on Flex Plus. | Flex is cloud only. Enterprise can run inside your own VPC. |
 | Supermemory ([pricing page](https://supermemory.ai/pricing), read 9 December 2026) | Free: $0 a month, $5 of usage each month, all plugins, one team seat. | Pro: $19 a month, $20 of usage. Max: $100 a month, $130. Scale: $399 a month, $600. Enterprise: custom. | Memory $5 per 1M tokens (plain text) or $10 (rich content). Search $5 per 1M queries. Included usage resets each month. | Free self-hosted binary up to 10,000 stored documents ([docs](https://supermemory.ai/docs/self-hosting/local-vs-enterprise)). Scale lists a "self-hosted option" without details. The pricing page's FAQ says running it in your own cloud or on a dedicated instance is on Scale and Enterprise. |
 | Cognee ([pricing page](https://cognee.ai/pricing), read 9 December 2026) | Standard: $0, $10 of free usage to start, no card needed. The page does not say whether that renews, so check before you budget. | Premium: $99 a month, with the same $10 to start. Business: $499 a month, with $250 of free usage every month. Enterprise: custom, on request. | $0.10 per 1M tokens after the included tokens. Premium and Business charge tokens at the Standard rate. | Open-source server, Apache 2.0, runs with pip or Docker (checked 5 December 2026). Enterprise is a fixed-scope engagement that runs in your own cloud (BYOC). |
@@ -36,7 +36,7 @@ Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same
 
 - **Zep:** Agent Skills are free on every plan until 4 January 2027. The Flex ($125) and Flex Plus ($375) prices did not change.
 - **Hindsight:** the pricing page read on 9 December says "New accounts start with $5 of free credit" and "Memories are free to store for their first 30 days". The rates match the table. Three rates from an earlier draft (knowledge-bank ingest, a per-search price and a reranker model) were removed, because the facts we check against do not show them.
-- **Mem0:** the free limits (10,000 adds and 1,000 retrievals for 30 days; 50,000 and 10,000 with your own LLM key) match the table; the pricing page lists only Free and Custom (read 9 December).
+- **Mem0:** the free limits (10,000 adds and 1,000 retrievals for 30 days; 50,000 and 10,000 with your own LLM key) match the table; the pricing page lists only Free and Custom (read 9 December). Its FAQ says the open-source library (Apache 2.0) is self-hosted, so the self-hosting cell now says that (the earlier cell said on-prem only).
 - **Supermemory, Cognee and Letta:** the plan prices in the table match the pages read on 9 December. Letta's page also lists its credit price and sandbox rate, now in the table.
 
 Mem0's pricing page lists only Free and Custom plans, with no Mem0 plan price (read 9 December 2026), so this table gives none. Prices change, so check the vendor page before you budget.
@@ -71,7 +71,15 @@ Each product has a free tier. The lowest paid plans are Supermemory Pro at $19 a
 
 ### Which agent memory tool can I self-host for free?
 
-Hindsight and Cognee both have open-source servers you can run for free. Hindsight's is MIT licensed and includes its graph, temporal recall, consolidation, reflect and mental models. Mem0 keeps graph memory on its Custom plan, Zep runs in your own cloud only on Enterprise, and Supermemory has a free self-hosted binary up to 10,000 stored documents; its $399 Scale plan lists a self-hosted option, and its pricing page puts running it in your own cloud on Scale and Enterprise.
+Hindsight and Cognee both have open-source servers you can run for free. Hindsight's is MIT licensed and includes its graph, temporal recall, consolidation, reflect and mental models. Mem0's open-source library (Apache 2.0) also runs free on your own infrastructure, but its graph memory is on the Custom plan. Zep runs in your own cloud only on Enterprise, and Supermemory has a free self-hosted binary up to 10,000 stored documents; its $399 Scale plan lists a self-hosted option, and its pricing page puts running it in your own cloud on Scale and Enterprise.
+
+### Is Hindsight free?
+
+Self-hosting is free. The Hindsight server is MIT licensed, with no usage limits and no telemetry, and one Docker command starts it (Hindsight pricing page, FAQ read 9 December 2026). Hindsight Cloud bills per token with no seat fee, and new accounts get $5 of free credit. Its limit on cost: by default, every write (retain) calls an LLM, and on Cloud that is billed at $10.00 per 1M tokens. The LLM is your choice, local models included.
+
+### Can I self-host Mem0 for free?
+
+Its open-source library, mem0ai, is Apache 2.0 and runs on your own infrastructure. You pay for your own vector store, LLM and hosting. Mem0's managed Platform bills by usage on its Free plan, and its graph memory, user profiles, Dream consolidation and on-prem deployment are on the Custom plan (Mem0 pricing page and FAQ, read 9 December 2026).
 
 ### Is Mem0 free?
 
