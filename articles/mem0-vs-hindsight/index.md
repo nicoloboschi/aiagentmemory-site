@@ -124,7 +124,9 @@ Read it this way: Hindsight's clearest win is on the very long BEAM sets, where 
 | Mem0 | **70.67%** | $96.21 | **37.69 s** |
 | Hindsight | 69.50% | **$84.65** | 55.31 s |
 
-Mem0 leads on accuracy by 1.2 points. Hindsight is the cheaper of the two and the slower one. Other vendors also self-report BEAM scores under their own settings: past.dev reports 90.65 on BEAM 1M (GPT-5.6 Luna answers and judges), and Cognee's README reports 0.79 at BEAM 100K and 0.67 at 10M on a 0-1 scale that it calls exploratory. So the BEAM lead on this page is over Mem0 only.
+Mem0 leads on accuracy by 1.2 points. Hindsight is the cheaper of the two and the slower one.
+
+Hindsight's team disputes the 69.50% figure (its post of 7 December 2026, read 9 December). It says Mem0's setup never let recalled memory reach the agent, so the score measured no recall. Its own run, on Claude Haiku 5.5 with the default 4,096-token recall, scores 71.3% on the same 600 tasks. That is a different model from the table, so the two runs are not comparable. The table stays as Mem0's team published it. Other vendors also self-report BEAM scores under their own settings: past.dev reports 90.65 on BEAM 1M (GPT-5.6 Luna answers and judges), and Cognee's README reports 0.79 at BEAM 100K and 0.67 at 10M on a 0-1 scale that it calls exploratory. So the BEAM lead on this page is over Mem0 only.
 
 Older comparisons quote much lower Mem0 numbers, from before its April 2026 algorithm. The [LLM memory evaluation guide](/articles/llm-memory-evaluation/) explains what these benchmarks test and why a small test on your own data matters more than vendor tables.
 
@@ -184,7 +186,11 @@ Both are memory layers your agent calls to store and fetch memories. Mem0 extrac
 
 ### Is Hindsight more accurate than Mem0?
 
-On long histories, yes, by Mem0's own comparison page: Hindsight leads on BEAM 1M (73.9 vs 64.1) and BEAM 10M (64.1 vs 48.6). On the shorter tests they're close: Hindsight 94.6 vs 94.4 on LongMemEval, Mem0 92.5 vs 92 on LoCoMo. Mem0 returns 3.6 to 6.5 times fewer tokens per retrieval. In DolphinBench, a benchmark made by Mem0's team, Mem0 is 1.2 points ahead on accuracy. All scores are vendor-run.
+On long histories, yes, by Mem0's own comparison page: Hindsight leads on BEAM 1M (73.9 vs 64.1) and BEAM 10M (64.1 vs 48.6). On the shorter tests they're close: Hindsight 94.6 vs 94.4 on LongMemEval, Mem0 92.5 vs 92 on LoCoMo. Mem0 returns 3.6 to 6.5 times fewer tokens per retrieval. In DolphinBench, a benchmark made by Mem0's team, Mem0 is 1.2 points ahead on accuracy, but Hindsight's team says its 69.50 there is wrong: that setup never let recalled memory reach the agent (its 7 December 2026 post, read 9 December). All scores are vendor-run.
+
+### What is memt-01, and is it a Hindsight alternative?
+
+Not quite. MemT-1.0 (people type it as memt-01) is a family of memory models from MemTensor, the team behind MemOS. Its memory sits inside the model: its README says it keeps history without re-reading the original context at inference. You run it as a model, not as a memory server next to your agent, which is how Mem0 and Hindsight work. Its README lists three sizes: Nano (Qwen3.6 backbone), Flash (DeepSeek-V4-Flash) and Pro (NVIDIA Nemotron). We found no published comparison with Hindsight, so this page makes none. Do not confuse it with Mem-T (arXiv 2601.23014), a different memory agent. Source: the MemT-1.0 README on GitHub, read 9 December 2026.
 
 ### Which is free to run at home, Mem0 or Hindsight?
 

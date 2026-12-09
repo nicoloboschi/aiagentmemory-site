@@ -55,7 +55,7 @@ Per the docs page [How Mem0 Works](https://docs.mem0.ai/core-concepts/how-it-wor
 
 Since the April 2026 algorithm, extraction is **single-pass and ADD-only**: one LLM call, and no automatic UPDATE or DELETE. If a user says "I moved from Austin to Seattle," Mem0 stores the new fact next to the old one. Retrieval is supposed to rank the current fact higher. When you need a correction, you call `update` or `delete` yourself. Most other systems still resolve the conflict at write time; see [how each system handles a changed fact](/articles/semantic-memory-ai-agents/#how-each-system-handles-a-changed-fact).
 
-That's a change from the design in the [Mem0 research paper](/articles/mem0-building-production-ready-ai-agents/), where an LLM chose ADD, UPDATE, DELETE or NOOP for every new fact. That older loop was recently measured by an outside group: Stanford's Memorilla paper ran Mem0 0.1.118 with a 4B extractor and found it [behind plain top-50 retrieval on seven of eight QA benchmarks](/articles/mem0-building-production-ready-ai-agents/#mem0-as-a-baseline-in-stanfords-memorilla-paper), which is part of why the extraction step's quality matters more than its design.
+That's a change from the design in the [Mem0: building production-ready AI agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/) paper, where an LLM chose ADD, UPDATE, DELETE or NOOP for every new fact. That older loop was recently measured by an outside group: Stanford's Memorilla paper ran Mem0 0.1.118 with a 4B extractor and found it [behind plain top-50 retrieval on seven of eight QA benchmarks](/articles/mem0-building-production-ready-ai-agents/#mem0-as-a-baseline-in-stanfords-memorilla-paper), which is part of why the extraction step's quality matters more than its design.
 
 ### The read path
 
@@ -250,4 +250,8 @@ Install mem0ai, call memory.add with the messages and a user_id after each turn,
 ### Is Mem0 the same as the mem0ai package?
 
 Mem0 is the project and the company. mem0ai is the Python package on PyPI: version 2.2.1, described as 'Long-term memory for AI Agents' (PyPI, read 7 December 2026). Install it with pip install mem0ai.
+
+### Mem0 or Hindsight: which should I pick?
+
+Pick Mem0 for the smallest prompt per call, the cheapest writes and hosted SOC 2 and HIPAA. Pick Hindsight for long histories (73.9 vs 64.1 on BEAM 1M, and 64.1 vs 48.6 on BEAM 10M, both from Mem0's own comparison page) and for graph links, temporal recall and reflect, all free to self-host under MIT. Hindsight returns more tokens per retrieval, about 24K to 44K against under 7K on Mem0's measurement, and its default writes call an LLM. All scores are vendor-run. See the Mem0 vs Hindsight page for the full comparison.
 
