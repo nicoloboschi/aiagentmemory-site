@@ -18,7 +18,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
-| GitHub stars, NousResearch/hermes-agent | 269,465 | 9 Dec 2026 | GitHub API (repos endpoint, 9 Dec 2026) |
+| GitHub stars, NousResearch/hermes-agent | 269,550 | 9 Dec 2026 | GitHub API (repos endpoint, read 9 Dec 2026 afternoon) |
 | Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 9 Dec 2026 | Hermes README; the installation docs give `https://hermesagent.com/install.ps1`, and both addresses returned the script on 9 Dec 2026 |
 | License | MIT text, plus a notice on Google OAuth client credentials for forks (GitHub's license field shows none as of 8 Dec 2026) | 8 Dec 2026 | LICENSE file in the repo, read 8 Dec 2026 |
 
@@ -118,6 +118,8 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
 
 **Where Hindsight fits:** the built-in memory is small and always loaded, so it suits a few key facts. Hindsight keeps a larger store that the agent searches on demand, which suits long histories across many projects. Its server is MIT-licensed and can run on your own machine (`local_external` or `local_embedded` mode), so the memory does not have to leave your hardware. Its own docs and README list the full server as open source. The plugin's `recall_max_tokens` default is 4,096 tokens, so each recall adds prompt cost. Set a lower limit if you care about token use.
 
+**What Hindsight wins on, from its own and Mem0's pages (both vendor-run):** Hermes's provider docs (read 9 December 2026) say the `hindsight_reflect` tool "provides cross-memory synthesis that no other provider offers". On BEAM, a long-history test, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page gives Mem0 64.1 and 48.6 on the same two tests.
+
 **A test with Hermes as the agent (DolphinBench, arXiv 2609.24971, Table 2; Mem0's team ran it, so it is not independent).** Task completion over 600 tasks, Hermes with GPT-5.6-Luna:
 
 | Memory | Accuracy | Total cost | Median latency |
@@ -133,6 +135,7 @@ In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% agains
 - In the v1.2.0 plugin release notes, retries for failed saves live only in memory. If the Hindsight server is down and Hermes crashes, those saves are lost.
 - Kanban workers and sub-agents created by `delegate_task` are not saved to memory, per the same release notes.
 - Hindsight does not replace the built-in files. Both run side by side.
+- More context per retrieval: by Mem0's measurement, Hindsight returns 23.9K tokens on LongMemEval and 43.6K on BEAM 1M, against under 7K for Mem0 at BEAM 10M. Lower `recall_max_tokens` if that is too much for your prompt.
 
 For a full comparison of how Hermes and OpenClaw handle memory, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/). New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/). For the plugin, see [Hermes Agent plugins](/articles/hermes-agent-plugins/).
 

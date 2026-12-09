@@ -17,7 +17,7 @@ The design is small on purpose. Together the two files are about 1,300 tokens, a
 
 ## Hermes memory numbers, checked 6-7 December 2026
 
-Each number below was read from its source on 6 December 2026. The memory docs are Hermes's own page for the memory feature.
+Each number below was read from its source on 6 December 2026, and the memory-file rows were re-read on 9 December 2026 and still match. The memory docs are Hermes's own page for the memory feature.
 
 | Number | Value | Source |
 |---|---|---|
@@ -28,6 +28,7 @@ Each number below was read from its source on 6 December 2026. The memory docs a
 | Background review input budget | 75% of the model's context window, capped at 600,000 tokens | same page, review settings |
 | Latest stable Hermes release | v1.0.0, published 8 December 2026 (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 8 December 2026 |
 | Hindsight recall cap per turn in Hermes | 4,096 tokens (`recall_max_tokens`) | [Hindsight's Hermes integration docs](https://github.com/vectorize-io/hindsight/blob/main/hindsight-docs/docs-integrations/hermes.md), read 7 December 2026; default 4096 and `recall_types` default `observation` both confirmed |
+| Old session pruning | Off by default (`sessions.auto_prune`). When on, ended sessions idle for `sessions.retention_days` (default 90, at least 24 hours) are pruned at startup | [Hermes sessions docs](https://hermes-agent.nousresearch.com/docs/user-guide/sessions), read 9 December 2026 |
 
 The cap is the number that decides most "memory is full" reports. The 80% rule is a docs suggestion, not a hard limit: Hermes refuses a write that goes over the cap and never trims memory by itself.
 
@@ -279,6 +280,10 @@ Yes, in two ways. MEMORY.md and USER.md load into every new session. Older conve
 ### Why does Hermes say memory is full, and how do I optimize it?
 
 Hermes's two memory files have hard caps: MEMORY.md at 2,200 characters and USER.md at 1,375. A write over the cap is refused with an error. The docs' example reads 'Memory at 2,100/2,200 chars; adding this entry (250 chars) would exceed the limit by 153 chars', and the agent then has to send one batch that removes or shortens entries to free that room. Per the docs Hermes never compacts memory on its own. Consolidate once usage passes 80%, which the memory header shows. Keep entries short, run one external provider at most, and turn on sessions.auto_prune only if you accept deleting ended sessions past retention_days (default 90).
+
+### Are old Hermes sessions deleted automatically?
+
+No. The Hermes sessions docs, read 9 December 2026, say auto-pruning is off by default. Old session archives stay on disk unless you turn on sessions.auto_prune. With it on, ended sessions that have been inactive for sessions.retention_days (default 90, never less than 24 hours) are pruned at CLI, gateway or cron startup. Pruning removes the sessions; it does not by itself say how much disk space comes back, so check state.db size after a run.
 
 ### Does Hermes Agent memory use a lot of RAM or leak?
 

@@ -254,6 +254,10 @@ Hermes 在 ~/.hermes/memories/ 里保存两个小文件：MEMORY.md 存 agent �
 
 Hermes 的两个记忆文件有硬性上限：MEMORY.md 为 2,200 字符，USER.md 为 1,375 字符。超过上限的写入会被拒绝并返回错误。文档示例的报错是：“Memory at 2,100/2,200 chars; adding this entry (250 chars) would exceed the limit by 153 chars”，然后 agent 需要在一个批次里删除或缩短条目，腾出这些空间。按文档，Hermes 从不自动压缩记忆。用量超过 80% 时就该整理一次，用量显示在记忆标题里。条目要短，外部插件最多只开一个；只有在你接受删除超过 retention_days（默认 90 天）的已结束会话时，才打开 sessions.auto_prune。
 
+### 旧的 Hermes 会话会被自动删除吗？
+
+不会。Hermes 会话文档（2026 年 12 月 9 日读取）说，自动清理默认关闭。除非你开启 sessions.auto_prune，否则旧会话存档会一直留在磁盘上。开启后，闲置超过 sessions.retention_days（默认 90 天，最少 24 小时）的已结束会话，会在 CLI、网关或定时任务启动时被清理。清理会删除这些会话，但它本身不会说明能释放多少磁盘空间，所以运行后请检查 state.db 的大小。
+
 ### Hermes Agent 记忆会占用大量内存（RAM）或泄漏吗？
 
 两个记忆文件都保持在上限之内，所以它们不是增长的来源。Hermes 文档描述的增长发生在磁盘上：在网关和定时任务的安装中，如果不开启清理，state.db 可以达到几个 GB。关于 RAM，我们找到的最接近的报告是 Hermes 的开放 issue 150518（2026 年 11 月 7 日提交，v0.22.5，macOS）：在大而部分换出到磁盘的堆上运行完整的垃圾回收时，网关会卡住几分钟。这是附有线程采样的错误报告，不是文档中的修复方案。我们没有找到 Hermes 关于堆快照或可达内存泄漏的文档。

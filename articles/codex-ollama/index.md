@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/codex-ollama/ Â· Updated 2026-12-09 Â
 
 ## Quick setup
 
-Ollama's Codex integration page (docs.ollama.com/integrations/codex, read 2026-12-08) gives two ways in. Install the Codex CLI first; the page uses `npm install -g @openai/codex`.
+Ollama's Codex integration page (docs.ollama.com/integrations/codex, re-read 9 December 2026: the commands, the 64k note, web search and the profile file all match) gives two ways in. Install the Codex CLI first; the page uses `npm install -g @openai/codex`.
 
 The launch command sets up Codex for you:
 
@@ -121,9 +121,9 @@ Where Hindsight fits, with its sourced strengths:
 
 - **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M. Mem0's Platform scores 64.1 at 1M and 48.6 at 10M. Mem0's figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight). Hindsight's are its own Vectorize runs. Both are vendor-run, so check them on your own data. Other vendors self-report higher BEAM scores under their own settings, so this is not a ranking across the field.
 - **Open source.** The Hindsight server is MIT-licensed with the full feature set, so you can run the whole stack on your own machine.
-- **Coding sessions with Codex CLI.** In Hindsight's own coding-agent test (sdebench, run by Vectorize, so not independent), Codex CLI needed fewer corrections per task with Hindsight: 1.34 to 0.47. Agent cost per task went from $0.577 to $0.276. The memory model there was a cloud model, gemini-2.5-flash-lite, not a local one. Memory did not change how many of the 61 tasks were solved: 60 or 61 either way.
+- **Coding sessions with Codex CLI.** In Hindsight's own coding-agent test (sdebench, run by Vectorize, so not independent), Codex CLI needed fewer corrections per task with Hindsight: 1.34 to 0.47. Agent cost per task went from $0.577 to $0.276. The memory model there was gemini-2.5-flash-lite, not a local model, and the Codex runs used gpt-5.4-mini. Memory did not change how many of the 61 tasks were solved: 60 or 61 either way.
 
-The limits: each memory write calls an LLM, so a local model makes every save slower. Recall also returns more context than a simple file, so set a lower `max_tokens` if your local context is tight. For one small project, Codex's own memory and an AGENTS.md file may be enough.
+The limits: each memory write calls an LLM, so a local model makes every save slower. Recall also returns more context than a simple file. Mem0's comparison page (its own measurement, not ours) puts Hindsight at 3.6 to 6.5 times the tokens per retrieval of Mem0, for example 23.9K against 6.7K on LongMemEval. Set a lower `max_tokens` if your local context is tight. For one small project, Codex's own memory and an AGENTS.md file may be enough.
 
 ## Which setup to start with
 

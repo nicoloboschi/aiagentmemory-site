@@ -84,12 +84,13 @@ Hindsight 是一个独立的记忆系统。Hermes 有对应的插件，这个插
 5. 要为每个项目或 profile 设置单独的记忆库，使用 `bank_id_template`，例如加上 `{profile}` 或 `{project}`。插件选择记忆库的顺序是：`chats` 设置里每个聊天的 `bank_id`，然后是受信任仓库里的 `.hindsight/config.toml`，然后是 `bank_id_template`，最后是 `HINDSIGHT_BANK_ID` 或 `bank_id`。Hindsight 的 Hermes 文档（2026 年 12 月 7 日查阅）列出了这个顺序；读取多个记忆库时结果会合并，但 reflect 只用主记忆库。
 6. 以后更新插件，运行 `hermes plugins update hindsight`。再次运行安装命令并不会更新它。
 
-**Hindsight 适合什么场景：** 内置记忆很小，并且每次都会加载，所以适合放几条关键事实。Hindsight 保存的是更大的记忆库，Agent 按需搜索，适合跨多个项目、时间很长的历史。插件的 `recall_max_tokens` 默认值是 4,096 个 token，所以每次回忆都会增加提示词成本。如果你在意 token 用量，请把这个值调低。
+**Hindsight 适合什么场景：** 内置记忆很小，并且每次都会加载，所以适合放几条关键事实。Hindsight 保存的是更大的记忆库，Agent 按需搜索，适合跨多个项目、时间很长的历史。插件的 `recall_max_tokens` 默认值是 4,096 个 token，所以每次回忆都会增加提示词成本。如果你在意 token 用量，请把这个值调低。**Hindsight 的优势（来自它自己和 Mem0 的页面，都是厂商测试）：** Hermes 提供方文档（2026 年 12 月 9 日读取）说，`hindsight_reflect` 工具“提供其他提供方都没有的跨记忆综合”。在长历史的 BEAM 测试中，Hindsight 报告 1M token 时为 73.9、10M 时为 64.1；Mem0 对比页给出 Mem0 同两项测试为 64.1 和 48.6。
 
 **需要注意的限制：**
 - 根据 v1.2.0 插件的发布说明，保存失败后的重试只保存在内存里。如果 Hindsight 服务器宕机，同时 Hermes 崩溃，这些内容会丢失。
 - 同一份发布说明指出，看板工作进程（kanban workers）和 `delegate_task` 创建的子 Agent 不会被保存到记忆中。
 - Hindsight 不会替代内置文件，两者并行运行。
+- 返回的上下文更多：按 Mem0 的测量，Hindsight 在 LongMemEval 上返回 23.9K token，在 BEAM 1M 上返回 43.6K token；Mem0 在 BEAM 10M 上不到 7K。如果提示词放不下，请调低 `recall_max_tokens`。
 - Hindsight 的设置放在它自己的文件里：`~/.hermes/hindsight/config.json`（以及 `.env` 里的 `HINDSIGHT_*` 变量）。它不读取 `config.yaml` 里的 `memory.hindsight` 段，写在那里的键会被忽略。来源：Hermes 提供方文档，2026 年 12 月 6 日读取。
 
 关于 Hermes 和 OpenClaw 在记忆上的完整对比，见 [OpenClaw 与 Hermes Agent 记忆对比](/articles/openclaw-vs-hermes-agent-memory/)。关于插件，见 [Hermes Agent 插件](/articles/hermes-agent-plugins/)。
