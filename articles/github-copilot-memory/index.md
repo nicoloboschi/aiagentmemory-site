@@ -155,13 +155,17 @@ Three honest limits before you add it. It returns more context per retrieval tha
 
 ## FAQ
 
+### What is GitHub Copilot memory?
+
+GitHub's automatic memory for Copilot's agent features. It saves two kinds of note as Copilot works: repository facts (for example, a build command or a layering rule) and your personal preferences. A note expires after 90 days unless Copilot upvotes it. It became generally available on paid plans on 28 October 2026 (GitHub's changelog, read 9 December 2026).
+
 ### Does GitHub Copilot remember previous sessions?
 
 Yes, on paid plans. Copilot Memory, generally available since 28 October 2026, saves repository facts and personal preferences automatically and reuses them in the Copilot app, Copilot CLI, Copilot Chat, VS Code, Copilot cloud agent, code review, agentic autofix, GitHub Mobile, Slack and Teams. The VS Code default is disputed: GitHub's docs say the chat.copilot.memory.enabled setting is off until you turn it on, while VS Code's own memory page says Copilot Memory is on by default there (both read 7 December 2026). Check the setting in your version.
 
 ### Is Copilot Memory on in VS Code by default?
 
-The two vendor pages disagree. GitHub's Copilot Memory docs (read 8 December 2026) list Visual Studio Code as Off until you enable the local setting in their per-surface table. VS Code's own memory page (read 8 December 2026) says Copilot Memory is on by default in VS Code and only asks you to check that the setting is on, and that a setting you turned off stays off. Look at the setting in your own VS Code. VS Code's separate local store, chat.copilot.memory.local.enabled, is off by default.
+The two vendor pages disagree. GitHub's Copilot Memory docs (read 8 December 2026) list Visual Studio Code as Off until you enable the local setting in their per-surface table. VS Code's own memory page (read 8 December 2026) says Copilot Memory is on by default in VS Code and only asks you to check that the setting is on, and that a setting you turned off stays off. Look at the setting in your own VS Code. VS Code's separate local store, chat.copilot.memory.local.enabled, is off by default: VS Code's settings reference (read 9 December 2026) lists it as experimental with default false. That reference does not list chat.copilot.memory.enabled, and VS Code's own Copilot Memory page could not be opened that day, so the cloud default stays open.
 
 ### What is repository memory in GitHub Copilot?
 
@@ -201,7 +205,7 @@ GitHub's docs give these examples. A repository fact: 'this repository uses Vite
 
 ### What changed in Copilot Memory in 2026?
 
-The default expiry is now 90 days; the public-preview docs said 28. GitHub's 26 May 2026 changelog added better deletion, a repository-level off switch, more Copilot CLI controls, and an approval prompt that says whether an entry is personal or shared. On 28 October 2026 it became generally available on paid plans, with public-preview dreaming. The docs read on 6 December 2026 list ten surfaces, including Copilot Chat and Visual Studio Code.
+The default expiry is now 90 days; the public-preview docs said 28. GitHub's 26 May 2026 changelog added better deletion, a repository-level off switch, more Copilot CLI controls, and an approval prompt that says whether an entry is personal or shared. On 28 October 2026 it became generally available on paid plans, with public-preview dreaming. The docs read on 6 December 2026 list ten surfaces, including Copilot Chat and Visual Studio Code. Two earlier entries in GitHub's changelog (read 9 December 2026): on 11 August 2026 Copilot memory came to GitHub Copilot for JetBrains across agent chat sessions, with a toggle in the Copilot settings portal; on 25 September 2026 agentic autofix began to use Copilot Memory for customers who had enabled it, storing each fix pattern as a memory (public preview).
 
 ### Does Copilot CLI have memories?
 

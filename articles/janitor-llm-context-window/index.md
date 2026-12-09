@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-1
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
 
-The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Checked 9 December 2026: the help center's tokens article and chat memory guide (both updated 8 November 2026) still give 8,000 to 9,000 tokens and "under 1,500" permanent tokens; the subscription FAQ (updated 25 June 2026) still says "5x more context" with no token figure; and the changelog's newest entry is 4 December (custom bio layouts, no memory change).
+The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Checked 9 December 2026: the help center's tokens article and chat memory guide (both dated 11 August 2026; the help center writes dates day first, as in its "25/06/2026") still give 8,000 to 9,000 tokens and "under 1,500" permanent tokens; the subscription FAQ (updated 25 June 2026) still says "5x more context" with no token figure; and the changelog's newest entry is 4 December (custom bio layouts, no memory change).
 
 ## What is Janitor LLM memory?
 
@@ -111,7 +111,7 @@ In January 2026 Janitor's changelog said a new FP8 version of JLLM would be test
 
 ## Why Janitor bots forget, compared with other apps
 
-Janitor's model is the simplest kind of chatbot memory: a fixed window plus one note you manage yourself. Other roleplay apps add automation. [AI Dungeon's memory system](/articles/best-chatbot-for-memory/#ai-dungeon-summaries-and-a-memory-bank) summarizes every six actions and retrieves memories by embedding similarity. [Character.AI](/articles/what-is-character-ai-memory-limit/) uses pinned messages and a short chat memory field. All of them hit the same limit described in the [context window guide](/articles/context-window-of-an-llm/): what doesn't fit in the prompt doesn't exist for the model. For the general reasons chatbots lose track, see [why AI memory is so bad](/articles/why-is-ai-memory-so-bad/).
+Janitor's model is the simplest kind of chatbot memory: a fixed window plus one note you manage yourself. The limit is the one in the [context window guide](/articles/context-window-of-an-llm/): what doesn't fit in the prompt doesn't exist for the model. For the general reasons chatbots lose track, see [why AI memory is so bad](/articles/why-is-ai-memory-so-bad/). We did not compare other roleplay apps here: on 9 December 2026 the memory help pages of AI Dungeon and Character.AI could not be opened, so we found no official text on how either one summarizes or pins memory. Our [best chatbot for memory](/articles/best-chatbot-for-memory/) page covers those apps.
 
 If you build your own roleplay bot instead, [Hindsight](https://github.com/vectorize-io/hindsight), an MIT-licensed open-source memory server, can do the note-keeping for you. Its strengths for this job:
 
@@ -122,13 +122,17 @@ If you build your own roleplay bot instead, [Hindsight](https://github.com/vecto
 Its limits:
 
 - By default, every write calls an LLM: fact extraction on retain, then background consolidation. Two settings change that. Retain's `chunks` mode stores the text as-is with no LLM call, and consolidation can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`. Even so, it costs more per message than a note you type yourself.
-- By default it returns more context per retrieval than Mem0 does. Set `max_tokens` lower to keep recall short.
+- By default it returns more context per retrieval than Mem0 does: by Mem0's own figures, 23.9K tokens against 6.7K on LongMemEval, or 3.6x to 6.5x across its benchmark cards (Mem0's comparison page, vendor-run). Set `max_tokens` lower to keep recall short.
 - We found no Janitor AI integration in Hindsight's README (read 8 December 2026). You would wire it into your own bot with its client libraries (Python, Node/TS, Go or CLI).
 
 The build is covered in [how to add memory to a chatbot](/articles/how-to-add-memory-to-chatbot/).
 
 
 ## FAQ
+
+### What is Janitor LLM memory?
+
+It is the context window of the model Janitor AI runs for a chat: the fixed number of tokens it reads for each reply. On the free JanitorLLM (JLLM) that is about 8,000 to 9,000 tokens, shared by the bot's permanent definition, your Chat Memory note and the newest messages. The oldest messages drop out first, with no warning (Janitor's tokens article, dated 11 August 2026, read 9 December 2026).
 
 ### What is JLLM on Janitor AI?
 
@@ -156,7 +160,7 @@ It depends on the model. On the free JanitorLLM the window is about 8,000 to 9,0
 
 ### How many words should Janitor AI Chat Memory be?
 
-Janitor gives no word count. It gives a token budget instead: keep the bot's permanent part, including Chat Memory, under about 1,500 tokens. Past 2,000, the help center says you are 'already skating on thin ice' (article updated 8 November 2026, read 7 December 2026). Its help center asks for a few short bullets under six headings, not prose, and says Chat Memory should be like 'your best set of post-it notes, not a giant wiki.'
+Janitor gives no word count. It gives a token budget instead: keep the bot's permanent part, including Chat Memory, under about 1,500 tokens. Past 2,000, the help center says you are 'already skating on thin ice' (article dated 11 August 2026, read 9 December 2026). Its help center asks for a few short bullets under six headings, not prose, and says Chat Memory should be like 'your best set of post-it notes, not a giant wiki.'
 
 ### How do I cut the tokens a Janitor AI bot uses?
 

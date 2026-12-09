@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-0
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 8 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7 and 8 December 2026 and matches what is written here (the text fetched on 8 December carries no date; an earlier read saw "last updated November 23, 2026"). On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). Star counts are from the GitHub API on 8 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7, 8 and 9 December 2026 and matches what is written here (the text fetched on 9 December carries no date; an earlier read saw "last updated November 23, 2026"). On 9 December we checked the retention sentence, the iPhone duplicate rule, Hide from sidebar, the import steps, the Team Bot and group-chat lines, and the overview's app list (no Garmin or fitness app): all match. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). Star counts are from the GitHub API on 8 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -134,6 +134,10 @@ For the same question in another agent app, see [Codex memory](/articles/codex-m
 
 
 ## FAQ
+
+### What is Grok Bot memory?
+
+Each Bot's own memory. xAI's Bots page (re-read 9 December 2026) says a Bot 'retains stable preferences, important facts, and summaries from its work'. It also says each Bot has its own memory, but a few facts about you, such as your name and time zone, are shared by all your Bots. Memory is not shared natively across Bots; a plugin such as Hindsight adds a shared bank.
 
 ### Does Grok Bot have memory?
 
