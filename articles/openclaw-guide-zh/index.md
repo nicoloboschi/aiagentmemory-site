@@ -84,9 +84,9 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列�
 [Hindsight](https://github.com/vectorize-io/hindsight) 是一个开源记忆服务器，使用 MIT 许可证。完整的服务器都在开源版本中，包括图召回、整合和 reflect。
 
 1. 安装插件：在 OpenClaw 2026.11 及更新版本上运行 `openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force`。插件的 README 使用这种写法；`npm:` 前缀会阻止 OpenClaw 去 ClawHub 查找这个名字。旧版本请用 `openclaw plugins install @vectorize-io/hindsight-openclaw`。
-2. 选择它的运行位置：Hindsight 云服务、你自己的 Hindsight 服务器，或本地嵌入式守护进程。嵌入式守护进程可以运行 Ollama 这样的本地模型。
+2. 选择它的运行位置：Hindsight 云服务、你自己的 Hindsight 服务器，或本地嵌入式守护进程。守护进程的 LLM 可以是 Ollama（npm 上的插件 README，2026 年 12 月 9 日读取）。
 3. 选择 `memoryMode`：`hybrid`（默认）会自动加入记忆上下文，并给 agent 提供工具；`context` 只加入上下文；`tools` 只提供工具。
-4. Agent 会获得 `hindsight_retain`、`hindsight_recall` 和 `hindsight_reflect`。从 v1.2.0（2026 年 11 月 3 日）起，它们的名称和参数与 Hermes 插件相同，所以同一个 bank 可以在两个 agent 之间迁移。
+4. Agent 会获得 `hindsight_retain`、`hindsight_recall` 和 `hindsight_reflect`。从 v1.2.0（2026 年 11 月 3 日）起，它们的名称和参数与 Hermes 插件相同。
 5. 默认会跳过定时任务、心跳和子 agent 会话。如果你希望它们也使用记忆，请设置 `skipOperationalSessions: false`。
 
 **Hindsight 适合哪里：** OpenClaw 的文件记忆容易阅读，但搜索效果取决于嵌入设置。当 agent 运行几个月、笔记装不下时，Hindsight 会保存一个更大的存储，agent 需要时再去搜索。在长历史基准 BEAM 上，Hindsight 报告的分数是：1M token 时 73.9（Mem0 为 64.1），10M token 时 64.1（Mem0 为 48.6）。这些对比来自 Mem0 自己的网站，所以请把它当作厂商自己跑出的结果。其他厂商在各自的设置下报告了更高的 BEAM 分数（Cognee 的 README，以及 past.dev 的 1M 测试），因此这并不表示 Hindsight 在 BEAM 的每个规模上都第一。

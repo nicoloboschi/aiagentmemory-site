@@ -2,7 +2,7 @@
 
 > How to install OpenClaw, finish onboarding, open the Control UI and connect a chat app, plus where its memory lives and how the Hindsight plugin works. Sourced from the OpenClaw README and docs.
 
-Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
@@ -17,7 +17,7 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
-| GitHub stars, openclaw/openclaw | 395,888 (last push 07:06 UTC) | 9 Dec 2026 | GitHub API (repos endpoint), read 9 Dec 2026 |
+| GitHub stars, openclaw/openclaw | 395,895 (last push 08:17 UTC) | 9 Dec 2026 | GitHub API (repos endpoint), read 9 Dec 2026, about 08:18 UTC |
 | Hindsight plugin on npm, latest version | 1.2.3 (still the latest) | 9 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
 
 ## What is OpenClaw?
@@ -109,9 +109,9 @@ Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2
 [Hindsight](https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is in the open-source version, including graph recall, consolidation and reflect.
 
 1. Install the plugin: `openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force` on OpenClaw 2026.11 and later. The plugin's README gives this form; the `npm:` prefix stops OpenClaw from looking the name up on ClawHub. On older versions use `openclaw plugins install @vectorize-io/hindsight-openclaw`.
-2. Choose where it runs: Hindsight Cloud, your own Hindsight server, or a local embedded daemon. The embedded daemon can run on a local model such as Ollama.
+2. Choose where it runs: Hindsight Cloud, your own Hindsight server, or a local embedded daemon. The daemon's LLM can be Ollama (plugin README on npm, read 9 Dec 2026).
 3. Pick a `memoryMode`: `hybrid` (the default) adds memory context automatically and gives the agent tools; `context` only adds context; `tools` only gives the tools.
-4. The agent gets `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`. Since v1.2.0 (3 November 2026) these have the same names and parameters as the Hermes plugin, so one bank can move between the two agents.
+4. The agent gets `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`. Since v1.2.0 (3 November 2026) these have the same names and parameters as the Hermes plugin.
 5. Cron, heartbeat and sub-agent sessions are skipped by default. Set `skipOperationalSessions: false` if you want them to use memory.
 
 **Where Hindsight fits:** OpenClaw's file memory is easy to read but search depends on the embedding setup. When an agent runs for months and the notes stop fitting, Hindsight keeps a larger store that the agent searches on demand. On the long-history BEAM benchmark, Hindsight reports 73.9 at 1M tokens against 64.1 for Mem0, and 64.1 at 10M against 48.6. Those figures are from Mem0's own comparison page, and Hindsight's site gives the same numbers, so treat them as vendor-run. Other vendors report higher BEAM scores under their own settings (Cognee's README, and past.dev's 1M run), so this is not a claim that Hindsight leads BEAM.
@@ -151,7 +151,7 @@ The commands below are from the OpenClaw README, the security docs, the memory d
 | `openclaw security audit` | Checks the install against the security defaults and lists findings | Security docs |
 | `openclaw doctor` | Lists excluded memory files and repairs config | Memory docs, changelog |
 | `openclaw memory status` | Shows the memory index and its embedding provider | Memory docs |
-| `openclaw memory index` | Rebuilds the memory index | Memory CLI docs (`--force` not checked) |
+| `openclaw memory index [--agent <id>] [--force]` | Rebuilds the memory index, for one agent with `--agent` | Memory CLI docs, read 9 Dec 2026 |
 | `openclaw memory search` | Searches the memory index from the command line | Memory CLI docs |
 | `openclaw memory forget` | Removes memory from selected sessions; use `--dry-run` first | Memory provenance and deletion docs, read 8 Dec 2026 |
 | `openclaw update` | Updates OpenClaw. The 2026.12.3 changelog says it uses npm, not Git, for a global npm install inside a Homebrew checkout | 2026.12.3 changelog |

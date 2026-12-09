@@ -2,22 +2,22 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 8 December 2026 against Anthropic's memory docs.
+**Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 9 December 2026 against Anthropic's memory docs.
 
-| Number (checked 8 Dec 2026) | Value | Source |
+| Number (checked 9 Dec 2026) | Value | Source |
 |---|---|---|
 | Advised length of one CLAUDE.md | Under 200 lines | Claude Code memory docs |
 | Largest CLAUDE.md file read | Files over 4 MiB are skipped | Claude Code memory docs |
 | CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window | Claude Code memory docs, "Claude isn't following my CLAUDE.md" |
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
-| Latest Claude Code release read | 2.1.339 (7 Dec 2026, 21:23 UTC); still the newest on 8 Dec | Claude Code GitHub releases |
+| Latest Claude Code release read | 2.1.340 (8 Dec 2026, 22:05 UTC), still the newest on 9 Dec; 2.1.339 was 7 Dec 2026, 21:23 UTC | Claude Code GitHub releases, read 9 Dec 2026 |
 | claude-mem GitHub stars | 122,217 (8 Dec 2026, GitHub API); 122,143 on 7 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
-Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 8 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
+Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 9 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
 ## What is Claude Code memory?
 
@@ -162,7 +162,7 @@ The toggle can turn memory off, but not back on, in background sessions or in a 
 
 If you say "remember that the API tests need a local Redis," Claude saves it to auto memory. To put it in CLAUDE.md instead, say "add this to CLAUDE.md," or edit the file through `/memory`. To check what loaded at launch, use `/context`. For the other commands that affect memory and context, such as `/compact` and `/clear`, see [Claude Code commands](/articles/claude-code-commands/).
 
-Recent memory fixes, from the release notes (checked 7 Dec 2026): in Claude Code 2.1.339 (7 Dec) a `CLAUDE.md` import of a Markdown file now loads when a comma or period follows it (before, it was skipped), and in VS Code on Windows a worktree uses the main checkout's auto memory and MCP servers, so servers added in a worktree must be added again. In Claude Code 2.1.335 (3 Dec) the VS Code `/memory` dialog got an Instructions row that opens CLAUDE.md files, and 2.1.336 (3 Dec) fixed CLAUDE.md edits being missed by the next message after a `/btw` in VS Code or Desktop. Version 2.1.337 (4 Dec) fixed read-only side chats in the desktop app telling Claude that CLAUDE.md and rules files were gone. The full version-by-version table is in [Claude Code release notes: memory and context changes](/articles/claude-code-release-notes-memory/).
+Recent memory fixes, from the release notes (checked 9 Dec 2026): Claude Code 2.1.340 (8 Dec) has no change to CLAUDE.md, auto memory or compaction in its notes; its only "memory" lines are about RAM use. In Claude Code 2.1.339 (7 Dec) a `CLAUDE.md` import of a Markdown file now loads when a comma or period follows it (before, it was skipped), and in VS Code on Windows a worktree uses the main checkout's auto memory and MCP servers, so servers added in a worktree must be added again. In Claude Code 2.1.335 (3 Dec) the VS Code `/memory` dialog got an Instructions row that opens CLAUDE.md files, and 2.1.336 (3 Dec) fixed CLAUDE.md edits being missed by the next message after a `/btw` in VS Code or Desktop. Version 2.1.337 (4 Dec) fixed read-only side chats in the desktop app telling Claude that CLAUDE.md and rules files were gone. The full version-by-version table is in [Claude Code release notes: memory and context changes](/articles/claude-code-release-notes-memory/).
 
 ## Memory from other folders, and checking what loaded
 
@@ -215,7 +215,7 @@ Where it leads, by the numbers:
 - **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Claude Code compacts a long session, the hooks bring the relevant memories back. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks stay fast when the server is slow or down. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 - **Fewer corrections on coding tasks (Vectorize-run).** On AMB's sdebench, 61 real repository tasks with three runs each, Claude Code (claude-sonnet-5) needed 0.85 corrections per task without memory and 0.36 with Hindsight. Its agent cost fell from $0.445 to $0.338 per task. Every run solved 60 or 61 of the 61 tasks either way, so memory did not change the success rate. The memory model was gemini-2.5-flash-lite. AMB is Vectorize's own benchmark, not an independent one. Source: Hindsight's Coding Agents page (read 6 December 2026); figures from Vectorize's AMB results API.
 
-The limits: it returns more context per retrieval than Mem0 by default. On BEAM 10M, Mem0 measures about 27K tokens per retrieval for Hindsight against under 7K for Mem0 (about 4x, Mem0's own figures), so set a lower `max_tokens` to keep each prompt small. By default each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
+The limits: it returns more context per retrieval than Mem0 by default. On BEAM 10M, Mem0 measures about 27K tokens per retrieval for Hindsight against under 7K for Mem0 (Mem0's own figures; across its benchmarks the gap is 3.6x to 6.5x), so set a lower `max_tokens` to keep each prompt small. By default each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
 ## Built-in memory vs claude-mem vs Hindsight
 
@@ -273,11 +273,11 @@ They do different jobs. Built-in auto memory saves a few short notes about your 
 
 ### Does Claude Code remember things between sessions?
 
-Not by itself. Each session starts with an empty context window. Claude Code loads your CLAUDE.md files in full every session, and loads the first 200 lines or 25 KB of the auto memory index (MEMORY.md) when auto memory is on. Anything you said only in chat is gone when the session ends. Checked 8 December 2026 on Anthropic's memory docs.
+Not by itself. Each session starts with an empty context window. Claude Code loads your CLAUDE.md files in full every session, and loads the first 200 lines or 25 KB of the auto memory index (MEMORY.md) when auto memory is on. Anything you said only in chat is gone when the session ends. Checked 9 December 2026 on Anthropic's memory docs.
 
 ### How do I check which CLAUDE.md files Claude Code loaded?
 
-Run /context all in a session and read the Memory files list: it shows the CLAUDE.md and CLAUDE.local.md files that loaded at launch. A file missing there is invisible to Claude. /memory lists your memory file locations, including user and project CLAUDE.md files that do not exist yet. Anthropic's docs say CLAUDE.md is guidance Claude tries to follow, not enforced configuration, so vague or conflicting lines can still be missed. Checked 8 December 2026 on Anthropic's memory docs.
+Run /context all in a session and read the Memory files list: it shows the CLAUDE.md and CLAUDE.local.md files that loaded at launch. A file missing there is invisible to Claude. /memory lists your memory file locations, including user and project CLAUDE.md files that do not exist yet. Anthropic's docs say CLAUDE.md is guidance Claude tries to follow, not enforced configuration, so vague or conflicting lines can still be missed. Checked 9 December 2026 on Anthropic's memory docs.
 
 ### Do Claude Code subagents see my auto memory?
 

@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updat
 
 **OpenClaw 的记忆是一组文件。** agent 写下它要记住的内容，再读回来。`MEMORY.md` 存持久的事实和决定，`USER.md` 存你的偏好，按日期命名的每日笔记存正在进行的上下文。前两个文件在会话开始时加载。所有内容都会被存入 SQLite 建立索引，agent 通过 `memory_search`（向量搜索和关键词搜索的混合）找回更早的笔记。
 
-[OpenClaw](https://github.com/openclaw/openclaw) 是开源（MIT）的个人 AI 助手，由 Peter Steinberger 和社区贡献者构建，现在由 OpenClaw Foundation 维护。它运行在你自己的电脑上，通过 WhatsApp、Telegram、Slack、Discord、iMessage 以及 20 多个其他渠道与你交流。本页内容来自官方[记忆文档](https://docs.openclaw.ai/concepts/memory)和[记忆搜索文档](https://docs.openclaw.ai/concepts/memory-search)，2026 年 10 月核对。第一次使用 OpenClaw？请先看 [OpenClaw 指南](/articles/openclaw-guide-zh/)，里面有安装、入门引导和 Gateway。
+[OpenClaw](https://github.com/openclaw/openclaw) 是开源（MIT）的个人 AI 助手，由 Peter Steinberger 和社区贡献者构建，现在由 OpenClaw Foundation 维护。它运行在你自己的电脑上，通过 WhatsApp、Telegram、Slack、Discord、iMessage 以及 20 多个其他渠道与你交流。本页内容来自官方[记忆文档](https://docs.openclaw.ai/concepts/memory)和[记忆搜索文档](https://docs.openclaw.ai/concepts/memory-search)，2026 年 12 月 9 日核对。第一次使用 OpenClaw？请先看 [OpenClaw 指南](/articles/openclaw-guide-zh/)，里面有安装、入门引导和 Gateway。
 
 ## 什么是 OpenClaw 记忆？
 
@@ -105,7 +105,7 @@ OpenViking 自己在 2026 年 5 月发布的基准文章称，OpenClaw 在 LoCoM
 
 Mem0（[ClawHub](https://clawhub.ai/mem0/plugins/openclaw-mem0) 上的 `@mem0/openclaw-mem0`）和 Hindsight（`@vectorize-io/hindsight-openclaw`）用基于提取的存储取代了文件搜索。和 OpenViking 一样，它们每轮都会增加 LLM 调用，所以主要在 agent 积累了数月历史、每日笔记和 `MEMORY.md` 已经覆盖不了的时候才值得使用。
 
-对于这种数月历史的情况，[Hindsight](https://github.com/vectorize-io/hindsight) 有最强的已公开数据：在长历史基准 BEAM 上，Hindsight 报告的分数是 1M token 时 73.9（Mem0 为 64.1），10M token 时 64.1（Mem0 为 48.6），数据来自 [Mem0 自己的对比页](https://mem0.ai/compare/mem0-vs-hindsight)（由厂商自己运行）。其他厂商在各自的设置下报告了更高的 BEAM 分数（Cognee 的 README，以及 past.dev 的 1M 测试），因此 Hindsight 并非在 BEAM 每个规模上都第一。它也像 dreaming 那样在后台工作：相关事实合并成有证据支持、会被不断完善而不是覆盖的 **observations**。它的插件设置向导（OpenClaw 2026.11 及更新版本上为 `openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force`）提供 Hindsight Cloud、你自己的服务器，或嵌入式本地守护进程；后者可以跑在 Ollama 上，让所有内容都留在本机。代价是每次写入都会产生更多 LLM 调用，每次召回返回的上下文也比 Mem0 多。另外，记忆会从你能读写的 Markdown 文件，转移到数据库里。
+对于这种数月历史的情况，[Hindsight](https://github.com/vectorize-io/hindsight) 有最强的已公开数据：在长历史基准 BEAM 上，Hindsight 报告的分数是 1M token 时 73.9（Mem0 为 64.1），10M token 时 64.1（Mem0 为 48.6），数据来自 [Mem0 自己的对比页](https://mem0.ai/compare/mem0-vs-hindsight)（由厂商自己运行）。其他厂商在各自的设置下报告了更高的 BEAM 分数（Cognee 的 README，以及 past.dev 的 1M 测试），因此 Hindsight 并非在 BEAM 每个规模上都第一。Hindsight 使用 MIT 许可证，完整服务器都是开源的，包括图召回、整合和 reflect。它也像 dreaming 那样在后台工作：相关事实合并成有证据支持、会被不断完善而不是覆盖的 **observations**。安装插件用 `openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force`（OpenClaw 2026.11 及更新版本）。它的设置向导提供 Hindsight Cloud、你自己的服务器，或嵌入式本地守护进程；守护进程的 LLM 可以是 Ollama，让提取过程留在本机（npm 上的插件 README，2026 年 12 月 9 日读取）。限制：每次写入都会调用 LLM，每次召回返回的上下文比 Mem0 多（Mem0 的测量：BEAM 1M 时为 43.6K token，Mem0 为 6.7K；在它的各项基准中相差 3.6 到 6.5 倍），所以如果在意提示词成本，请把 `max_tokens` 调低。另外，记忆会从你能读写的 Markdown 文件，转移到数据库里。
 
 **OpenClaw 插件的变化（Hindsight v1.2.0，2026 年 11 月 3 日）。** 插件现在给 OpenClaw 提供与 Hermes 插件相同的三个工具：`hindsight_retain`、`hindsight_recall` 和 `hindsight_reflect`，名称和参数一致（[#5965](https://github.com/vectorize-io/hindsight/pull/5965)）。`memoryMode` 设置可以选 `hybrid`（默认：自动召回加工具）、`context`（只自动召回）或 `tools`（只用工具）。新增了七个知识库工具，删除需要设置 `allowKnowledgeDelete: true`（[#6004](https://github.com/vectorize-io/hindsight/pull/6004)）。除非把 `skipOperationalSessions` 设为 `false`，否则 cron、心跳和子 agent 会话不进入记忆（[#5963](https://github.com/vectorize-io/hindsight/pull/5963)）。来源：[Hindsight v1.2.0 发布说明](https://github.com/vectorize-io/hindsight/releases/tag/v1.2.0)，2026-11-05 读取。同一版本的重试改动（保存失败后最多重发 5 次，且只保存在内存中）写在 Hermes 插件的说明里；OpenClaw 插件的重试行为不在这些说明中，依赖之前请先确认。
 
@@ -164,7 +164,7 @@ OpenClaw 2026.10.35 是 10 月系列的一个补丁，标为扩展稳定版（�
 ```bash
 openclaw memory status          # 索引状态和当前提供商
 openclaw memory search "query"  # 在命令行中搜索
-openclaw memory index --force   # 重建索引
+openclaw memory index --force --agent <id>   # 为某一个 agent 重建索引（memory index 文档，2026 年 12 月 9 日读取）
 ```
 
 如果搜索没有结果，先检查文件是否为空、提供商是否已设置，然后强制重建索引。文档还建议，如果中文文本搜不到，也要重建索引。如果 agent 忽略了你知道在 `MEMORY.md` 里的内容，用 `/context detail` 检查是否被截断。要比较 OpenClaw 和 Nous Research 的 agent，参见 [OpenClaw 与 Hermes Agent 的记忆对比](/articles/openclaw-vs-hermes-agent-memory/)。

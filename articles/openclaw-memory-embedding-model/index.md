@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
-**OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
+**OpenClaw memory** (checked 9 December 2026) is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search. The default embedding provider is OpenAI, and `memory.search.provider: "none"` turns embeddings off for keyword-only search.
 
 [OpenClaw](https://github.com/openclaw/openclaw) is an open-source (MIT) personal AI assistant built by Peter Steinberger and contributors and now stewarded by the OpenClaw Foundation. It runs on your own machine and talks to you through WhatsApp, Telegram, Slack, Discord, iMessage and 20+ other channels. Facts on this page come from the official [memory docs](https://docs.openclaw.ai/concepts/memory) and [memory search docs](https://docs.openclaw.ai/concepts/memory-search), re-read on 9 December 2026. The memory docs changed since October: dreaming can now merge and replace entries, and untrusted memory files are kept out of context. New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/) for install, onboarding and the Gateway.
 
@@ -71,14 +71,15 @@ How to pick: stay on the default if you already use OpenAI. Use **local** or **O
 
 ## Memory settings and their defaults
 
-The memory keys live under the top-level `memory` block in `openclaw.json`. The memory reference lists these defaults (read 2026-11-25):
+The memory keys live under the top-level `memory` block in `openclaw.json`. The memory config reference lists these defaults (re-read 9 December 2026):
 
 | Key | Default | What it does |
 |---|---|---|
 | `memory.search.enabled` | `true` | Turns memory search on or off |
-| `memory.search.provider` | `"openai"` when not set | The embedding provider from the table above |
-| `memory.search.fallback` | `"none"` (memory config reference, 8 Dec 2026) | Provider to try if the main one fails |
-| `memory.search.rememberAcrossConversations` | on for personal installs | Lets the agent use its other private chats. Off when DM isolation is configured. Groups and channels are never used as sources |
+| `memory.search.provider` | `"openai"` | The embedding provider from the table above |
+| `memory.search.fallback` | `"none"` | Provider to try if the main one fails |
+| `memory.search.sources` | `["memory"]` | Add `"sessions"` to also search transcripts (also needs `experimental.sessionMemory: true`) |
+| `memory.search.rememberAcrossConversations` | on for personal installs; off with configured DM isolation | Lets the agent use its other private chats. Groups and channels are never used as sources |
 
 For every key, including the agent-level ones, see the [OpenClaw config file reference](/articles/openclaw-config-reference/).
 
@@ -118,7 +119,7 @@ OpenViking's own May 2026 benchmark post reports OpenClaw going from 24.20% on L
 
 Mem0 (`@mem0/openclaw-mem0` on [ClawHub](https://clawhub.ai/mem0/plugins/openclaw-mem0)) and Hindsight (`@vectorize-io/hindsight-openclaw`) replace file search with an extraction-based store. Like OpenViking, they add LLM calls per turn, so they're worth it mainly when the agent has months of history that daily notes and `MEMORY.md` no longer cover. Mem0's comparison page gives the context each system returns per retrieval (its own measurement): Hindsight 43.6K tokens at BEAM 1M against 6.7K for Mem0.
 
-For that months-of-history case, [Hindsight](https://github.com/vectorize-io/hindsight) reports 73.9 against Mem0's 64.1 at 1M tokens and 64.1 against 48.6 at 10M, per [Mem0's own comparison](https://mem0.ai/compare/mem0-vs-hindsight) (vendor-run). Other vendors report higher BEAM scores under their own settings (Cognee's README, and past.dev's 1M run), so Hindsight does not top BEAM at every size. It also does what dreaming does, in the background: related facts merge into evidence-backed **observations** that get refined rather than overwritten. Its plugin's setup wizard (`openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force` on OpenClaw 2026.11 and later) offers Hindsight Cloud, your own server, or an embedded local daemon, which can run on Ollama to keep everything on the machine. The cost is more LLM calls on every write and more context per recall than Mem0. Memory also moves out of Markdown files you can read and edit into a database.
+For that months-of-history case, [Hindsight](https://github.com/vectorize-io/hindsight) reports 73.9 against Mem0's 64.1 at 1M tokens and 64.1 against 48.6 at 10M, per [Mem0's own comparison](https://mem0.ai/compare/mem0-vs-hindsight) (vendor-run). Other vendors report higher BEAM scores under their own settings (Cognee's README, and past.dev's 1M run), so Hindsight does not top BEAM at every size. Hindsight is MIT-licensed, and its full server is open source, including graph recall, consolidation and reflect. It also does what dreaming does, in the background: related facts merge into evidence-backed **observations** that get refined rather than overwritten. The plugin is installed with `openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force` on OpenClaw 2026.11 and later. Its setup wizard offers Hindsight Cloud, your own server, or an embedded local daemon, and the daemon's LLM can be Ollama, so extraction can stay on your machine (plugin README on npm, read 9 December 2026). The limits: each write calls an LLM, and each recall returns more context than Mem0 (Mem0's measurement: 43.6K tokens against 6.7K at BEAM 1M; 3.6x to 6.5x across its benchmarks), so set `max_tokens` lower if prompt cost matters. Memory also moves out of Markdown files you can read and edit into a database.
 
 For a side-by-side of the built-in files and the plugin, including what the plugin takes over from `memory_search`, see [OpenClaw built-in memory vs Hindsight](/articles/openclaw-memory-vs-hindsight/).
 
@@ -224,7 +225,7 @@ If you point OpenClaw at a local Ollama server, check the 2026.11.7 hostname lin
 ```bash
 openclaw memory status          # index status and active provider
 openclaw memory search "query"  # search from the command line
-openclaw memory index --force   # rebuild the index
+openclaw memory index --force --agent <id>   # rebuild the index for one agent (memory index docs, read 9 Dec 2026)
 ```
 
 If search returns nothing, check that the files aren't empty, that the provider is set, then force a reindex. The docs also suggest a reindex when CJK text isn't found. If the agent ignores something you know is in `MEMORY.md`, check for truncation with `/context detail`. To compare OpenClaw with Nous Research's agent, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/).
