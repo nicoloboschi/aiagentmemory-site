@@ -7,6 +7,8 @@ Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-09
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
+**Short answer, install:** on macOS, Linux or WSL2, run `curl -fsSL https://openclaw.ai/install.sh | bash`. On Windows, run the PowerShell installer from openclaw.ai. Onboarding starts after it. If you already manage Node.js, install the package and then run `openclaw onboard --install-daemon`. The README's install lines were checked on 9 December 2026.
+
 This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 9 December 2026, with the latest stable release at v2026.12.6 (9 December 2026, 05:44 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
 
 **Short answer:** OpenClaw keeps its memory as Markdown files in `~/.openclaw/workspace` (MEMORY.md, USER.md and dated daily notes). Its search over those notes uses an embedding model, OpenAI by default. For months of history, add the Hindsight plugin.
@@ -17,7 +19,7 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
-| GitHub stars, openclaw/openclaw | 395,895 (last push 08:17 UTC) | 9 Dec 2026 | GitHub API (repos endpoint), read 9 Dec 2026, about 08:18 UTC |
+| GitHub stars, openclaw/openclaw | 395,924 (last push 19:18 UTC) | 9 Dec 2026 | GitHub API (repos endpoint), read 9 Dec 2026, about 19:18 UTC |
 | Hindsight plugin on npm, latest version | 1.2.3 (still the latest) | 9 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
 
 ## What is OpenClaw?

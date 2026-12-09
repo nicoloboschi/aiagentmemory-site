@@ -43,7 +43,7 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updat
 
 配置了嵌入提供商之后，搜索是**混合**的。向量搜索（语义）和 BM25 关键词搜索（ID、环境变量、代码符号等精确词）并行运行，另外还有文件名搜索。如果其中一条路径失败，其余的照常运行。
 
-最终得分是三项相乘：混合相关度、**时间衰减**和写入时设定的重要性分数。衰减的半衰期是 30 天，所以一个上个月的笔记只算一半。`MEMORY.md`、`USER.md` 和没有日期的文件不衰减。之后有一个固定的 MMR 步骤（lambda 0.7），去掉近似重复的片段，让结果不会是同一条笔记的五份副本。
+最终得分是三项相乘：混合相关度、**时间衰减**和写入时设定的重要性分数。衰减的半衰期是 30 天，所以一个上个月的笔记只算一半。`MEMORY.md`、`USER.md` 和没有日期的文件不衰减。之后有一个固定的 MMR 步骤（lambda 0.7），去掉近似重复的片段，让结果不会是同一条笔记的五份副本。普通默认设置下，每个检索通道请求 200 个候选，MMR 之前最多 400 个不重复候选（memory-search 文档，2026 年 12 月 9 日读取）。
 
 会话记录是可选的：在 `sources` 里加上 `"sessions"`，并设置 `experimental.sessionMemory: true`。关于记忆系统如何按时间排序，参见[AI 记忆中的时间推理](/articles/temporal-reasoning-ai-memory/)。
 
@@ -74,7 +74,7 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updat
 有两个后台进程让记忆保持最新：
 
 1. **记忆刷新。** 在[压缩](https://docs.openclaw.ai/concepts/compaction)缩短对话之前，OpenClaw 会运行一轮静默的对话，让 agent 保存所有重要内容。这个功能默认开启。你可以用 `agents.defaults.compaction.memoryFlush.enabled: false` 关闭它。只读沙箱会话会跳过它。记忆文档（2026 年 12 月 6 日核对）说，刷新使用当前会话的模型及其回退链；如果想让记忆提取留在本机，请让会话使用本地模型，并配置本地回退。刷新期间的写入只能追加到当天的笔记中，重复的整段笔记会被拒绝。
-2. **Dreaming。** 一个定期运行的任务会给短期召回信号打分，只有通过分数、频率和查询多样性阈值的条目才会晋升到 `MEMORY.md`。不可信的和系统生成的候选会被排除。摘要写入 `DREAMS.md`，供你审阅。用 `plugins.entries.memory-core.config.dreaming.enabled: false` 关闭它。
+2. **Dreaming。** 默认开启，每天 03:00 运行一次完整扫描（cron `0 3 * * *`，OpenClaw dreaming 文档，2026 年 12 月 9 日读取）。一个定期运行的任务会给短期召回信号打分，只有通过分数、频率和查询多样性阈值的条目才会晋升到 `MEMORY.md`。不可信的和系统生成的候选会被排除。摘要写入 `DREAMS.md`，供你审阅。用 `plugins.entries.memory-core.config.dreaming.enabled: false` 关闭它。
 
 Dreaming 是 OpenClaw 版的[记忆巩固](/articles/memory-consolidation-ai-agents/)：把一堆每日笔记变成一小组持久的事实。
 
@@ -106,6 +106,8 @@ OpenViking 自己在 2026 年 5 月发布的基准文章称，OpenClaw 在 LoCoM
 Mem0（[ClawHub](https://clawhub.ai/mem0/plugins/openclaw-mem0) 上的 `@mem0/openclaw-mem0`）和 Hindsight（`@vectorize-io/hindsight-openclaw`）用基于提取的存储取代了文件搜索。和 OpenViking 一样，它们每轮都会增加 LLM 调用，所以主要在 agent 积累了数月历史、每日笔记和 `MEMORY.md` 已经覆盖不了的时候才值得使用。
 
 对于这种数月历史的情况，[Hindsight](https://github.com/vectorize-io/hindsight) 有最强的已公开数据：在长历史基准 BEAM 上，Hindsight 报告的分数是 1M token 时 73.9（Mem0 为 64.1），10M token 时 64.1（Mem0 为 48.6），数据来自 [Mem0 自己的对比页](https://mem0.ai/compare/mem0-vs-hindsight)（由厂商自己运行）。其他厂商在各自的设置下报告了更高的 BEAM 分数（Cognee 的 README，以及 past.dev 的 1M 测试），因此 Hindsight 并非在 BEAM 每个规模上都第一。Hindsight 使用 MIT 许可证，完整服务器都是开源的，包括图召回、整合和 reflect。它也像 dreaming 那样在后台工作：相关事实合并成有证据支持、会被不断完善而不是覆盖的 **observations**。安装插件用 `openclaw plugins install npm:@vectorize-io/hindsight-openclaw --force`（OpenClaw 2026.11 及更新版本）。它的设置向导提供 Hindsight Cloud、你自己的服务器，或嵌入式本地守护进程；守护进程的 LLM 可以是 Ollama，让提取过程留在本机（npm 上的插件 README，2026 年 12 月 9 日读取）。限制：每次写入都会调用 LLM，每次召回返回的上下文比 Mem0 多（Mem0 的测量：BEAM 1M 时为 43.6K token，Mem0 为 6.7K；在它的各项基准中相差 3.6 到 6.5 倍），所以如果在意提示词成本，请把 `max_tokens` 调低。另外，记忆会从你能读写的 Markdown 文件，转移到数据库里。
+
+npm 上该插件的最新版本是 1.2.3，发布于 2026 年 11 月 25 日（npm 注册表，2026 年 12 月 9 日读取）；本节讲的是 1.2.0。
 
 **OpenClaw 插件的变化（Hindsight v1.2.0，2026 年 11 月 3 日）。** 插件现在给 OpenClaw 提供与 Hermes 插件相同的三个工具：`hindsight_retain`、`hindsight_recall` 和 `hindsight_reflect`，名称和参数一致（[#5965](https://github.com/vectorize-io/hindsight/pull/5965)）。`memoryMode` 设置可以选 `hybrid`（默认：自动召回加工具）、`context`（只自动召回）或 `tools`（只用工具）。新增了七个知识库工具，删除需要设置 `allowKnowledgeDelete: true`（[#6004](https://github.com/vectorize-io/hindsight/pull/6004)）。除非把 `skipOperationalSessions` 设为 `false`，否则 cron、心跳和子 agent 会话不进入记忆（[#5963](https://github.com/vectorize-io/hindsight/pull/5963)）。来源：[Hindsight v1.2.0 发布说明](https://github.com/vectorize-io/hindsight/releases/tag/v1.2.0)，2026-11-05 读取。同一版本的重试改动（保存失败后最多重发 5 次，且只保存在内存中）写在 Hermes 插件的说明里；OpenClaw 插件的重试行为不在这些说明中，依赖之前请先确认。
 

@@ -15,7 +15,7 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
 | Latest Claude Code release read | 2.1.340 (8 Dec 2026, 22:05 UTC), still the newest on 9 Dec; 2.1.339 was 7 Dec 2026, 21:23 UTC | Claude Code GitHub releases, read 9 Dec 2026 |
-| claude-mem GitHub stars | 122,308 (9 Dec 2026, GitHub API); 122,217 on 8 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| claude-mem GitHub stars | 122,338 (9 Dec 2026, 19:17 UTC, GitHub API); 122,217 on 8 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 9 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -64,7 +64,7 @@ How the files load:
 - **HTML comments are removed.** A block-level `<!-- note -->` costs no tokens, so you can leave notes for people.
 - **Project-root CLAUDE.md survives `/compact`.** Claude Code reads it again from disk after compaction.
 
-The docs suggest keeping each file under 200 lines. A file can be up to 4 MiB; anything larger is skipped. CLAUDE.md files in subfolders load later and have a smaller limit of their own: 40,000 characters in a 200K context window (docs, read 7 December 2026). Run `/init` to generate a first CLAUDE.md from your codebase, and `/context` to see which files loaded under **Memory files**.
+The docs suggest keeping each file under 200 lines. A file can be up to 4 MiB; anything larger is skipped. CLAUDE.md files in subfolders load later and have a smaller limit of their own: 40,000 characters in a 200K context window (docs, read 7 December 2026). Run `/init` to generate a first CLAUDE.md from your codebase, and `/context` to see which files loaded under **Memory files**. To have Claude check these files for outdated or conflicting lines, run `/doctor prompt-audit` (Claude Code v2.1.283 or later). It proposes edits and changes nothing until you say so.
 
 ### Rules in .claude/rules/
 
@@ -189,7 +189,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,308 GitHub stars on 9 December 2026 (GitHub API; 122,217 on 8 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,338 GitHub stars on 9 December 2026 at 19:17 UTC (GitHub API; 122,217 on 8 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
 
 How it works, per the README:
 
@@ -294,4 +294,8 @@ Yes, since the Hindsight Coding Agents package 0.9.0 (30 November 2026). When Cl
 ### Do Claude Code git worktrees share auto memory?
 
 Yes. The memory folder belongs to the git repository, so all worktrees and subdirectories of one repo use one folder under ~/.claude/projects/. Claude Code 2.1.339 (7 December 2026) fixed a Windows case: in VS Code, a worktree now uses the main checkout's auto memory and MCP servers, so an MCP server you added in a worktree has to be added again. A gitignored CLAUDE.local.md exists only in the worktree where you created it.
+
+### How do I check my CLAUDE.md for outdated or conflicting instructions?
+
+Run /doctor prompt-audit in a session (Claude Code v2.1.283 or later). Claude checks your CLAUDE.md, CLAUDE.local.md and AGENTS.md files, plus the rules, skills, commands and subagents under .claude/ and ~/.claude/, for instructions written for older models, references to files or commands that don't exist, and files that contradict each other. It returns findings with proposed edits and changes nothing until you ask. Checked 9 December 2026 on Anthropic's memory docs.
 
