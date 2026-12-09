@@ -128,7 +128,7 @@ Its limits for this reader: unlike MemPalace, it calls an LLM on every write and
 | Have long histories and need correct answers, not just retrieved passages | Hindsight |
 | Want graph, temporal recall and consolidation self-hosted, free | Hindsight |
 
-They can also sit side by side: MemPalace as a personal archive of your coding sessions, Mem0 or Hindsight as the user memory inside the product you ship. Zep and Graphiti track how facts change over time. See [Mem0 alternatives](/articles/mem0-alternatives-compared/) and the [open-source memory systems comparison](/articles/open-source-memory-systems-compared/).
+They can also sit side by side: MemPalace as a personal archive of your coding sessions, Mem0 or Hindsight as the user memory inside the product you ship. Zep and Graphiti track how facts change over time. See [Mem0 alternatives](/articles/mem0-alternatives-compared/) and the [open source memory systems](/articles/open-source-memory-systems-compared/).
 
 
 ## FAQ
