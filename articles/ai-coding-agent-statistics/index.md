@@ -81,7 +81,7 @@ Limits to know:
 
 **Does Hermes Agent have an npm package?** An npm package named `hermes-agent` exists, but its repository is a third-party wrapper, so we did not count it. See the methodology below.
 
-**What is the newest release of the big three?** On 7 December 2026, from each project's GitHub releases page: Claude Code v2.1.339 (7 December 2026, 21:23 UTC), Codex CLI rust-v0.174.0 (4 December 2026) and Gemini CLI v0.72.1 (7 December 2026, 09:17 UTC; a patch on v0.72.0 of 2 December). Codex's newer tags are alpha builds, so the newest stable release is still rust-v0.174.0. Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
+**What is the newest release of the big three?** On 7 December 2026, from each project's GitHub releases page: Claude Code v2.1.339 (7 December 2026, 21:23 UTC), Codex CLI rust-v0.174.0 (4 December 2026) and Gemini CLI v0.72.1 (7 December 2026, 09:17 UTC; a patch on v0.72.0 of 2 December). Codex's newer tags were alpha builds, so rust-v0.174.0 was the newest stable release until rust-v0.175.0 came out on 9 December 2026 at 01:53 UTC (GitHub releases API, read 9 December). Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
 
 ## Methodology
 

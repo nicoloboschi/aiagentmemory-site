@@ -2,7 +2,7 @@
 
 > OpenClaw 记忆如何工作：MEMORY.md 与每日笔记、混合 memory_search、嵌入模型、dreaming，以及 8 个记忆插件的对比（OpenViking、Hindsight）。
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **OpenClaw 的记忆是一组文件。** agent 写下它要记住的内容，再读回来。`MEMORY.md` 存持久的事实和决定，`USER.md` 存你的偏好，按日期命名的每日笔记存正在进行的上下文。前两个文件在会话开始时加载。所有内容都会被存入 SQLite 建立索引，agent 通过 `memory_search`（向量搜索和关键词搜索的混合）找回更早的笔记。
@@ -143,7 +143,7 @@ OpenClaw 2026.10.10 于 2026 年 11 月 3 日发布。它的[更新日志](https
 
 ### OpenClaw 2026.10.35（扩展稳定版补丁，2026 年 12 月 6 日）
 
-OpenClaw 2026.10.35 是 10 月系列的一个补丁，标为扩展稳定版（发行说明称它相当于 OpenClaw 的 LTS）。它不是最新版本，最新稳定版是 2026.12.5（2026 年 12 月 8 日，其发行说明没有记忆相关改动）。它的记忆修复只有一条：大批量导入时，记忆 wiki 的搜索保持响应；只有标题的文件不再产生超大分块（[#188256](https://github.com/openclaw/openclaw/pull/188256)、[#198996](https://github.com/openclaw/openclaw/pull/198996)）。GitHub 发布列表显示它在 2026 年 12 月 6 日出现。来源：[发行说明](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35)。
+OpenClaw 2026.10.35 是 10 月系列的一个补丁，标为扩展稳定版（发行说明称它相当于 OpenClaw 的 LTS）。它不是最新版本，最新稳定版是 2026.12.6（2026 年 12 月 9 日 05:44 UTC 发布；其记忆改动列在英文页面的 2026.12.6 一节）。2026.12.5（2026 年 12 月 8 日）的发行说明没有记忆相关改动。它的记忆修复只有一条：大批量导入时，记忆 wiki 的搜索保持响应；只有标题的文件不再产生超大分块（[#188256](https://github.com/openclaw/openclaw/pull/188256)、[#198996](https://github.com/openclaw/openclaw/pull/198996)）。GitHub 发布列表显示它在 2026 年 12 月 6 日出现。来源：[发行说明](https://github.com/openclaw/openclaw/releases/tag/v2026.10.35)。
 
 ### OpenClaw 2026.10.33（2026 年 11 月 18 日）和 2026.11.7（2026 年 11 月 23 日）
 

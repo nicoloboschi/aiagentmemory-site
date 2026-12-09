@@ -2,12 +2,12 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
 
 
 **OpenClaw memory** is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search.
 
-[OpenClaw](https://github.com/openclaw/openclaw) is an open-source (MIT) personal AI assistant built by Peter Steinberger and contributors and now stewarded by the OpenClaw Foundation. It runs on your own machine and talks to you through WhatsApp, Telegram, Slack, Discord, iMessage and 20+ other channels. Facts on this page come from the official [memory docs](https://docs.openclaw.ai/concepts/memory) and [memory search docs](https://docs.openclaw.ai/concepts/memory-search), re-read on 8 December 2026. The memory docs changed since October: dreaming can now merge and replace entries, and untrusted memory files are kept out of context. New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/) for install, onboarding and the Gateway.
+[OpenClaw](https://github.com/openclaw/openclaw) is an open-source (MIT) personal AI assistant built by Peter Steinberger and contributors and now stewarded by the OpenClaw Foundation. It runs on your own machine and talks to you through WhatsApp, Telegram, Slack, Discord, iMessage and 20+ other channels. Facts on this page come from the official [memory docs](https://docs.openclaw.ai/concepts/memory) and [memory search docs](https://docs.openclaw.ai/concepts/memory-search), re-read on 9 December 2026. The memory docs changed since October: dreaming can now merge and replace entries, and untrusted memory files are kept out of context. New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/) for install, onboarding and the Gateway.
 
 ## What is OpenClaw memory?
 
@@ -144,9 +144,25 @@ OpenClaw 2026.10.10 shipped on 3 November 2026. Its [changelog](https://github.c
 
 The changelog is careful to say the ranking change is "not a guarantee that every exact match comes first". The [report on exact recall](https://github.com/openclaw/openclaw/issues/162764) is still open. If your agent looks up exact tokens such as ticket numbers or env var names, test those queries after upgrading.
 
+### OpenClaw 2026.12.6 (9 December 2026)
+
+The newest stable release is [2026.12.6](https://github.com/openclaw/openclaw/releases/tag/v2026.12.6), published 9 December 2026 at 05:44 UTC and not a prerelease (GitHub releases API, read 9 December 2026). Its changelog has a Memory section with the changes below. Checked 9 December 2026 against [CHANGELOG/2026.12.6.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.6.md).
+
+| Change | What you notice | Source |
+|---|---|---|
+| `MEMORY.md` and `USER.md` that were kept out of automatic context after an untrusted write become eligible again once you edit them in the Control UI or an editor | Saving identical content does not count; daily memory files stay excluded | [#206005](https://github.com/openclaw/openclaw/pull/206005) |
+| `USER.md` can be shared by several agents through the `sharedUserDir` setting | Edits apply on the next turn; a missing shared file shows a warning and does not fall back to the workspace copy | [#206090](https://github.com/openclaw/openclaw/pull/206090) |
+| `memory.search.multimodal.allowPartial: true` indexes only the media types the embedding model supports | Without the setting, an unsupported media type still stops indexing | [#206615](https://github.com/openclaw/openclaw/pull/206615) |
+| Memory search through ClawRouter can use Voyage, Cohere, Google and Amazon Bedrock embedding offers | Google Embedding 2 offers can embed images and other media; Bedrock is used only for nine qualified models | [#191874](https://github.com/openclaw/openclaw/pull/191874), [#192301](https://github.com/openclaw/openclaw/pull/192301) |
+| Active Memory recognizes Italian and Portuguese requests about past habits and earlier decisions | Those questions can start a deeper memory search; questions about future reminders stay quiet | [#191806](https://github.com/openclaw/openclaw/pull/191806), [#195859](https://github.com/openclaw/openclaw/pull/195859) |
+
+### OpenClaw 2026.12.5 (8 December 2026)
+
+The stable release before 2026.12.6. Its notes name no memory change (GitHub releases API, read 8 December 2026).
+
 ### OpenClaw 2026.12.4 (7 December 2026)
 
-The newest stable release is [2026.12.5](https://github.com/openclaw/openclaw/releases/tag/v2026.12.5), published 8 December 2026 at 10:31 UTC and not a prerelease. Its notes name no memory change (GitHub releases API, read 8 December 2026). The 2026.12.6 tags on 8 December are prereleases, so they are not the stable version. The 2026.12.4 changelog has one memory line, checked 7 December 2026 against [CHANGELOG/2026.12.4.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.4.md).
+The 2026.12.4 changelog has one memory line, checked 7 December 2026 against [CHANGELOG/2026.12.4.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.4.md).
 
 | Change | What you notice | Source |
 |---|---|---|
@@ -259,4 +275,8 @@ Besides the default SQLite memory-core (which can also use PostgreSQL), OpenClaw
 ### What is OpenClaw Active Memory?
 
 Active Memory is OpenClaw's deep-recall lane. Its default escalate mode runs a blocking recall sub-agent only when the message asks about the past and the rule-based memory lane finds no strong trigger match, so ordinary replies stay fast. It reads the memory backend you pick (built-in memory, LanceDB or Lossless Claw). Source: OpenClaw's Active Memory docs (docs.openclaw.ai/concepts/active-memory), read 8 December 2026.
+
+### How do I delete what OpenClaw remembers from a chat?
+
+Run openclaw memory forget with the agent and session, first with --dry-run to see what would go. Without that flag it deletes at once. It removes the memory entries that came from the selected sessions and records those sessions as forgotten, so later ingestion does not bring them back. It does not delete the original session transcripts, any freeform memory edit you made, or copies outside the memory stores it scans. Admission policy is a separate setting: it keeps matching sessions out of future dreaming. Source: OpenClaw's memory provenance docs (docs.openclaw.ai/concepts/memory-provenance), read 9 December 2026.
 
