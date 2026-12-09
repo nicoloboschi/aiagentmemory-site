@@ -281,6 +281,10 @@ Hindsight does not induce workflows the way AWM does, but it can hold them. Reta
 
 With GPT-4, the paper reports WebArena success of 35.5% versus 23.5% for BrowserGym (51.1% relative) and Mind2Web step success of 45.1% versus 36.2% for MindAct (24.6% relative), and about 2 fewer steps per task than BrowserGym with the same page input (5.9 against 7.9 in the paper's Table 1). These are the authors' own numbers. Later work (ReasoningBank) found smaller or negative gains with newer models.
 
+### Agent Workflow Memory（AWM）是什么？它是 ICML 2025 的论文吗？
+
+是。AWM 是 CMU 和 MIT 的研究方法（Zora Zhiruo Wang、Jiayuan Mao、Daniel Fried、Graham Neubig，ICML 2025，PMLR 第 267 卷）。LLM 智能体从过去的操作轨迹中提取可复用的工作流，把具体值换成变量，然后把相关工作流放进之后任务的提示词里。论文在 WebArena 上用 GPT-4 报告任务成功率 35.5%，BrowserGym 为 23.5%（作者自己的数字，WebArena 与 BrowserGym 的设置见上文）。官方代码是 github.com/zorazrw/agent-workflow-memory，Apache-2.0，是研究脚本，不是可安装的库。
+
 ### What came after Agent Workflow Memory?
 
 Two 2026 papers build on it, each with its own test. Hierarchical Memory Tree (arXiv 2603.07024, March 2026) splits workflows into intent, stage and action levels, and reports gains over AWM on Mind2Web and WebArena (see the limits list). SKILL.nb (arXiv 2606.08049, June 2026) stores workflows as versioned notebooks with executable steps and gates, and reports 53.7% single-round success on WebArena-Verified. That is a different benchmark from AWM's WebArena, so the two numbers are not comparable. Both are the authors' own results.
