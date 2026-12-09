@@ -33,7 +33,7 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 7 Dec 2026) |
 | **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals); Custom (mem0.ai/pricing, read 9 Dec 2026) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 stateful agents); Pro $20/mo with $20 of credits (letta.com/pricing, read 9 Dec 2026) |
-| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with 100M tokens, then $0.10 per 1M; Premium $99/mo |
+| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with $10 of free usage to start, then $0.10 per 1M; Premium $99/mo |
 | **Supermemory** | Memory, RAG and user-profile API | Repo and plugins MIT; SDKs Apache 2.0; memory engine not open source | Free local binary (up to 10,000 documents, not open source); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry (its README) | Free: $5 of credits a month; Pro $19/mo; Max $100/mo; Scale $399/mo (supermemory.ai/pricing, read 9 Dec 2026; page dated 30 Sep 2026) |
 | **[Honcho](/articles/honcho-llm-memory/)** | Memory service that models each user or agent as a peer (background reasoning) | AGPL-3.0 (repo README, read 9 Dec 2026) | Yes, `honcho start --setup` or Docker Compose; needs Postgres with pgvector and an LLM key | Conclusions cite their source messages (since 3.5.0); its docs describe no validity windows | Managed: $2 per 1M ingested tokens, context() reads free, $5 free credit (honcho.dev, read 7 Dec 2026; that pricing URL returned 404 on 9 Dec, so recheck) |
 
@@ -141,7 +141,7 @@ Two checks before you migrate:
 1. **Do you rely on fact history?** If your agent answers "what was true before?", you need explicit time handling. Graphiti does it with validity windows; Hindsight with time-aware recall and evidence-backed observations. Read more on [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/).
 2. **Who pays for extraction?** Self-hosting removes Zep's credits but not the LLM calls. Graphiti and Mem0 call an LLM on writes; Hindsight does by default, unless a bank uses its `chunks` retain mode. Estimate tokens per message before you compare bills.
 
-**See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, and [how to move from Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
+**See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, [ai memory pricing](/articles/ai-memory-pricing-compared/) for every product's plans side by side, and [how to move from Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
 
 
 ## FAQ
@@ -160,11 +160,11 @@ Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for
 
 ### Is there a free Zep alternative?
 
-Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan includes 100M tokens at $0 a month, Supermemory's Free plan gives $5 of credits a month, and Zep's own free tier gives 10,000 credits a month. Pricing pages read 9 December 2026 (Cognee, Supermemory, Zep); Letta's pricing page (letta.com/pricing, read 9 December) lists the same Free plan with 3 stateful agents.
+Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan is $0 with $10 of free usage to start, Supermemory's Free plan gives $5 of credits a month, and Zep's own free tier gives 10,000 credits a month. Pricing pages read 9 December 2026 (Cognee, Supermemory, Zep); Letta's pricing page (letta.com/pricing, read 9 December) lists the same Free plan with 3 stateful agents.
 
 ### What is the cheapest hosted Zep alternative?
 
-It depends on how much you write and read. Zep bills per ingested episode, with 10,000 free credits a month and Flex at $125 for 50,000 credits; retrieval is not metered. Cognee's Standard plan is $0 with 100M tokens, then $0.10 per 1M. Supermemory's Free plan gives $5 of credits, and its Pro plan is $19 a month with $20 of credits. Mem0's Free plan runs for 30 days, then you bring your own LLM key. Check each pricing page before you commit; they change.
+It depends on how much you write and read. Zep bills per ingested episode, with 10,000 free credits a month and Flex at $125 for 50,000 credits; retrieval is not metered. Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M. Supermemory's Free plan gives $5 of credits, and its Pro plan is $19 a month with $20 of credits. Mem0's Free plan runs for 30 days, then you bring your own LLM key. Check each pricing page before you commit; they change.
 
 ### How much does Zep cost?
 

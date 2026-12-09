@@ -189,9 +189,9 @@ Before comparing two numbers, check:
 
 ## Where Hindsight fits
 
-Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its own benchmark site reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. Vectorize ran all four, so treat them as the vendor's numbers. Mem0's comparison page (re-checked 9 December 2026; the figures match, and the page still names no judge or answer model) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
+Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its [benchmark page](https://benchmarks.hindsight.ai/benchmarks) (read 9 December 2026) reports 94.6 on LongMemEval S, 92.0 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. The rows are headed "Run on AMB", the Agent Memory Benchmark that Vectorize runs, and the page says the system published them itself: treat them as the vendor's numbers, not an independent test. Unlike Mem0's page, it names its models in the notes: answers by Gemini 3.1 Pro, graded by Gemini 2.5 Flash-Lite. It gives no run date. Mem0's comparison page (re-checked 9 December 2026; the figures match, and the page names no judge or answer model) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
 
-Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, read 8 December 2026): **91.4** with Gemini-3 and **89.0** with GPT-OSS-120B, judged by GPT-OSS-120B. The site's 94.6 is newer and has no judge named in the sources we checked, so do not put the two in one column. Mem0's comparison page does not name its judge or answer model either. Ask for both before you compare the rows.
+Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, read 8 December 2026): **91.4** with Gemini-3 and **89.0** with GPT-OSS-120B, judged by GPT-OSS-120B. The site's 94.6 is newer and is graded by a different judge (Gemini 2.5 Flash-Lite), so do not put the two in one column. Mem0's comparison page does not name its judge or answer model either. Ask for both before you compare the rows.
 
 | Benchmark (answer accuracy) | Hindsight, Vectorize's run | Mem0, Mem0's run | Tokens per retrieval, Hindsight / Mem0 |
 |---|---|---|---|
@@ -206,13 +206,13 @@ Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), rea
 
 | Score | Who ran it | Judge | Answer model |
 |---|---|---|---|
-| Hindsight 94.6 | Vectorize, on its benchmark site | not named on the site | not named |
-| Mem0 94.4 | Mem0, on its comparison page | not named on the page | not named |
+| Hindsight 94.6 | Vectorize, on AMB; the page says the system published it ([benchmark page](https://benchmarks.hindsight.ai/benchmarks), read 9 December 2026) | Gemini 2.5 Flash-Lite | Gemini 3.1 Pro |
+| Mem0 94.4 | Mem0, on its comparison page (read 9 December 2026) | not named on the page | not named |
 | Hindsight 91.4 and 89.0 | Hindsight authors, arXiv 2512.12818, Table 3 (last read 8 December) | GPT-OSS-120B | Gemini-3 and GPT-OSS-120B, one per column |
 | Supermemory 81.6 and 85.2; Zep 71.2 | Their own report, copied into Table 3 | GPT-4o | the model named in each column |
 | Any run of the official script | LongMemEval authors, README | GPT-4o, through `evaluate_qa.py` | the one you pass in the command |
 
-Only the Supermemory, Zep and script rows use GPT-4o as judge; Hindsight's arXiv row uses GPT-OSS-120B, so do not put it in the same column. Compare a score only with another from the same judge and answer model.
+Only the Supermemory, Zep and script rows use GPT-4o as judge; Hindsight's arXiv row uses GPT-OSS-120B and its benchmark-page row uses Gemini 2.5 Flash-Lite, so do not put them in the same column. Compare a score only with another from the same judge and answer model.
 
 Other vendors' LongMemEval S answer scores, as copied in Hindsight's arXiv paper (Table 3, read 8 December 2026; they come from Supermemory's report, with a GPT-4o judge): Zep 71.2 and Supermemory 81.6 with GPT-4o, and Supermemory 85.2 with Gemini-3. Supermemory's README also gives 95% Recall@15 on LongMemEval. That is a retrieval score, so it can't be set beside an answer score.
 
@@ -295,7 +295,7 @@ In late October 2026, three arXiv papers added domain tests: SciValidityBench (w
 
 ### Can I trust memory benchmark scores published by vendors?
 
-Treat them as self-reported claims. Each vendor picks its own answer model, judge model, prompts and retrieval budget, so scores from different vendors aren't directly comparable. Rerun the benchmark yourself with fixed settings before choosing a system.
+Treat them as self-reported claims. Each vendor picks its own answer model, judge model, prompts and retrieval budget, so scores from different vendors aren't directly comparable. Some name their models and some don't: Hindsight's benchmark page names Gemini 2.5 Flash-Lite as judge, while Mem0's comparison page names none (both read 9 December 2026). Rerun the benchmark yourself with fixed settings before choosing a system.
 
 ### Are the LoCoMo scores reliable?
 

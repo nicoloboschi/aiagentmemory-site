@@ -204,7 +204,7 @@ Both keep the source you give them. Mem0 stores the metadata you send with each 
 
 ### Where does Cognee fit next to Mem0 and Hindsight?
 
-Cognee is a different shape. Its repo, read 5 December 2026, is Apache 2.0 and calls itself 'the open-source AI memory platform for agents'; it builds a knowledge graph and vector index from documents, code and conversations. Mem0 is a per-user fact store and Hindsight a memory server with recall and reflect. Cognee's pricing page starts at $0 with 100M tokens a month. See Mem0 vs Cognee and Cognee vs Hindsight for head-to-heads.
+Cognee is a different shape. Its repo, read 5 December 2026, is Apache 2.0 and calls itself 'the open-source AI memory platform for agents'; it builds a knowledge graph and vector index from documents, code and conversations. Mem0 is a per-user fact store and Hindsight a memory server with recall and reflect. Cognee's pricing page starts at $0 with $10 of free usage, then $0.10 per 1M tokens. See Mem0 vs Cognee and Cognee vs Hindsight for head-to-heads.
 
 ### Where does Honcho fit next to Mem0 and Hindsight?
 

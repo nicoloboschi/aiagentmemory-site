@@ -42,7 +42,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. For how t
 | **Zep** | Managed context graph service | Proprietary service | Enterprise BYOC only | Temporal context graph per user or account | Free 10,000 credits/mo; Flex $125/mo (50,000 credits, then $25 per 10,000) |
 | **Graphiti** | Zep's open-source graph framework | Apache 2.0 | Yes, with Neo4j, FalkorDB or Neptune | Bi-temporal knowledge graph with episodes | None (library) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | Agent-edited memory files (MemFS), message search, dreaming | Free (3 stateful agents); Pro $20/mo with $20 of credits, up to 20 agents |
-| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Graph + vector + relational stores | $0 plan with 100M tokens/mo, then $0.10 per 1M tokens; $99/mo and $499/mo plans |
+| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Graph + vector + relational stores | $0 plan with $10 of free usage to start, then $0.10 per 1M tokens; $99/mo and $499/mo plans |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, full server included | Yes, Docker, pip, Helm or embedded; every feature included | Facts, experiences, observations, mental models | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, $5 of free credit to start |
 | **Supermemory** | Memory, RAG and user-profile API | Engine closed source; plugins MIT, SDKs Apache 2.0 | Free local binary up to 10,000 documents (not open source); self-hosted option on Scale ($399/mo) and Enterprise | Extracted facts, user profiles, hybrid search | Free ($5 usage); Pro $19/mo ($20 usage); Max $100/mo; Scale $399/mo |
 | **LangMem** | Memory library for LangGraph | MIT | Yes (library) | Extracted memories in LangGraph's store | None (library) |
@@ -74,7 +74,7 @@ Details, setup and pricing are in our [letta ai guide](/articles/letta-ai-guide/
 
 ## Cognee
 
-**Cognee** turns documents, code and conversations into a self-hosted knowledge graph plus vector index. Its API is four verbs: `remember`, `recall`, `improve` and `forget`. Since v1.6 (September 2026) it can build and search text memory with local models and no LLM key, per the [Cognee README](https://github.com/topoteretes/cognee). Its pricing page, read on 6 December 2026, starts at $0 with 100M tokens a month, then $0.10 per 1M tokens, so a test costs nothing. Its latest release, v1.6.12 (4 December 2026), adds an Azure Blob Storage backend and limits databases kept on object storage to LanceDB or server-hosted databases. That change is breaking, per the release notes.
+**Cognee** turns documents, code and conversations into a self-hosted knowledge graph plus vector index. Its API is four verbs: `remember`, `recall`, `improve` and `forget`. Since v1.6 (September 2026) it can build and search text memory with local models and no LLM key, per the [Cognee README](https://github.com/topoteretes/cognee). Its pricing page, read on 9 December 2026, starts at $0 with $10 of free usage, then $0.10 per 1M tokens, so a small test costs little. Its latest release, v1.6.12 (4 December 2026), adds an Azure Blob Storage backend and limits databases kept on object storage to LanceDB or server-hosted databases. That change is breaking, per the release notes.
 
 - **Pick Cognee** if your memory is mostly documents and code, you want graph retrieval, and you want it open source and self-hosted. It can also import memory from Mem0, Letta, Zep and Graphiti.
 - **Look elsewhere** if you only need per-user chat facts. A graph pipeline is more machinery than that job needs.
@@ -181,7 +181,7 @@ Two practical checks before you switch:
 1. **Who runs it?** A library (LangMem, Mem0 OSS), a server you deploy (Hindsight, Cognee, Graphiti plus a graph DB), or a hosted API (Zep, Supermemory, Mem0 Platform).
 2. **What does a write cost?** Mem0 v3 makes one LLM call per add. Graphiti and Hindsight's default retain also use an LLM to extract facts (Hindsight's `chunks` mode skips it), and Hindsight's consolidation adds more LLM calls. Cognee can extract with a small local model when no LLM key is set. At high message volume, extraction is usually the biggest bill.
 
-**See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, and [migrate mem0 to hindsight](/articles/migrate-mem0-to-hindsight/).
+**See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, [ai memory pricing](/articles/ai-memory-pricing-compared/) for every product's plans side by side, and [migrate mem0 to hindsight](/articles/migrate-mem0-to-hindsight/).
 
 
 ## FAQ
@@ -200,7 +200,7 @@ The Mem0 library and self-hosted server are Apache 2.0 and free to run. The host
 
 ### Which Mem0 alternative is cheapest?
 
-Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee has the largest free tier: $0 with 100M tokens a month, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 6 and 7 December 2026.
+Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 6 and 7 December 2026.
 
 ### Which Mem0 alternative can run fully on a local model?
 

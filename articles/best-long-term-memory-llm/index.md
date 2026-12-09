@@ -49,7 +49,7 @@ Each price below is from the vendor's own pricing page, read on 7 to 9 December 
 | Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits; Teams Pro $20 a seat (Letta pricing page, read 9 December 2026) |
 | Honcho | Self-hosting is free apart from your own LLM and database | Managed: $2.00 per 1M tokens stored (ingestion, storage and reasoning); context() reads free; every new account gets $5 of credits, and adding a card adds $5 a month (honcho.dev, read 9 December 2026) |
 | Hindsight | Self-hosting is free, MIT | Cloud: retain $10 per 1M tokens, recall $0.75 per 1M; $5 of free credit for new accounts |
-| Cognee | Open source, run it yourself | Standard: $0 a month with 100M tokens included, then $0.10 per 1M tokens; Premium $99 a month |
+| Cognee | Open source, run it yourself | Standard: $0 a month with $10 of free usage to start, then $0.10 per 1M tokens; Premium $99 a month |
 | Supermemory | Free: $0 with $5 of usage a month; local binary | Pro $19 a month ($20 of usage); Max $100 ($130); Scale $399 ($600) |
 | LangMem | Free library (MIT), runs on LangGraph's store | No hosted price on its page we read |
 | MemOS | Open source (Apache-2.0); the free plan is hosted | MemOS Cloud (memos.openmem.net/pricing, read 8 December 2026, prices in CNY): free plan ¥0 a month; the two paid tiers are shown as "limited-time free" with their list price (¥150 and ¥2,000 a month); enterprise by contact |
