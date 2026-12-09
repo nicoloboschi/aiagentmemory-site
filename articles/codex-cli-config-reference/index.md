@@ -100,7 +100,7 @@ The keys below have a default that OpenAI's reference or its AGENTS.md guide sta
 
 ## Feature flags under `[features]`
 
-The `[features]` table turns on or off parts of Codex. OpenAI's reference names 68 `features.*` keys (counted on 8 December 2026), sub-keys such as `features.network_proxy.*` included. These are the ones people ask about, as the reference states them on 8 December 2026:
+The `[features]` table turns on or off parts of Codex. OpenAI's reference names 62 `features.*` entries (counted by script on 9 December 2026, sub-keys included; an 8 December count gave 68, which the 9 December copy does not reproduce). These are the ones people ask about, as the reference states them on 9 December 2026:
 
 | Flag | Type | What it does |
 |---|---|---|
@@ -164,7 +164,7 @@ Use `[model_providers.<id>]` to point Codex at another API. The main fields are 
 
 ## Limits of this reference
 
-- The reference is long (read as one page on 8 December 2026). This page covers only the keys above. Search the full page for anything else.
+- The reference is long (read as one page on 9 December 2026). This page covers only the keys above. Search the full page for anything else.
 - Some keys are for managed or enterprise setups (`requirements.toml`, Work Cloud). They are not part of a personal config.
 - Earlier third-party guides list keys that OpenAI's reference no longer names. Trust the reference.
 
@@ -177,7 +177,7 @@ Codex's own memories keep short notes that the model writes from past threads. T
 - **Codex memory after a compaction:** Coding Agents 0.9.0 (30 November 2026) brings Codex memory back after the context is compacted, and `sessionContext` pins pages and mental models at session start (Hindsight's release notes; Vectorize-run, not independent).
 - **Limits:** by default Hindsight's writes call an LLM, so they cost more than Codex's built-in memories. Its recall returns more context per query by default: about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0 by Mem0's measurement. Set the token budget lower if that is too much.
 
-For a Codex-only setup with a small rule set, the built-in memories are enough. For long histories across tools, see [Hindsight's memory guide](/articles/ai-memory-hindsight/) and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+For a Codex-only setup with a small rule set, the built-in memories are enough. For long histories across tools, see [Hindsight's memory guide](/articles/ai-memory-hindsight/) and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For how the other coding agents keep memory, and the same Hindsight package for each, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
 ## Related pages
 
@@ -223,6 +223,10 @@ In Codex 0.175.0 (9 December 2026), tui.max_conversation_width sets the width of
 ### How long can an AGENTS.md file be in Codex?
 
 All the AGENTS.md files Codex reads together are capped at project_doc_max_bytes, which is 32 KiB by default. Codex stops adding files once the total reaches the cap. Raise the limit in config.toml or split the guidance into nested folders (OpenAI's AGENTS.md guide, read 8 December 2026).
+
+### Which lifecycle hooks can I set in Codex config.toml?
+
+Put them in an inline [hooks] table or in hooks.json, with features.hooks turned on. The reference lists 14 events: PreModelRequest, PostModelRequest, PreToolUse, PermissionRequest, PostToolUse, PreCompact, PostCompact, SessionStart, SessionEnd, SubagentStart, SubagentStop, UserPromptSubmit, Stop and Interrupt. Command and MCP tool hooks run; prompt and agent hook handlers are parsed but skipped. Checked against OpenAI's configuration reference on 9 December 2026.
 
 ### Which config.toml keys make Codex CLI use Ollama?
 

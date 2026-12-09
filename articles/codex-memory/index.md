@@ -181,6 +181,10 @@ Yes, in two layers. AGENTS.md files hold instructions you write, and Codex loads
 
 In the ChatGPT desktop app, open Settings > Personalization and turn on Enable Codex memories. In the CLI, add memories = true under [features] in ~/.codex/config.toml. The /memories command then controls, per chat, whether the chat uses or feeds memories.
 
+### How do I use Codex memories?
+
+Turn them on first: in the ChatGPT desktop app, Settings > Personalization > Enable Codex memories, or memories = true under [features] in config.toml. After that, Codex builds memories in the background from chats that have sat idle for 6 hours (default), and skips a pass when less than 25% of your rate limit is left. New sessions load existing memories unless memories.use_memories is false. Type /memories in a chat to choose whether that chat uses memories and whether it feeds new ones. Checked against OpenAI's memories page and config reference on 9 December 2026.
+
 ### Why don't my Codex memories update right away?
 
 By default a chat must sit idle for 6 hours before it can become a memory, and generation pauses when less than 25% of your rate limit is left. Each pass takes up to 16 chats, according to OpenAI's config reference (max_rollouts_per_startup), but only 2 in the Codex source at rust-v0.175.0 (the newest stable release, read 9 December; the 0.177.0 alpha builds posted the same day are not stable and are not used here). Chats older than 30 days are skipped by the reference, 10 days in the source (max_rollout_age_days). We could not tell which one a running Codex uses, so measure it on your own chats. You can change all of these with the memories keys in config.toml. Checked 6 December 2026.
