@@ -29,7 +29,7 @@ Both are open source and both have a managed service. They differ in license (Ap
 | Multi-agent views | Facts tagged by agent | Per-observer views: what peer X knows about peer Y | Separate banks per user or agent |
 | Self-host needs | Library: your LLM, embedder, vector store. Server: Postgres + pgvector | Postgres + pgvector, one LLM key (any OpenAI-compatible endpoint); Redis optional | PostgreSQL + pgvector (or embedded), any of 25+ LLM providers, local ones included |
 | Coding agent support | Agent skills for Claude Code, Codex, Cursor and others; MCP | Plugins for Claude Code, Codex, Cursor, OpenCode, OpenClaw; built into Hermes; MCP | A Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot; MCP server per bank |
-| Hosted pricing | Free (own LLM key after 30 days); Custom plans | $2 per 1M tokens ingested; chat queries $0.001 to $0.50 each | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, free credits |
+| Hosted pricing | Free (own LLM key after 30 days); Custom plans | $2 per 1M tokens stored; chat queries $0.001 to $0.50 each | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, free credits |
 
 Sources: the [Mem0 README](https://github.com/mem0ai/mem0), the [Honcho README](https://github.com/plastic-labs/honcho), the [Hindsight README](https://github.com/vectorize-io/hindsight), [Mem0 pricing](https://mem0.ai/pricing) and [honcho.dev](https://honcho.dev/).
 

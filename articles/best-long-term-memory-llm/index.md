@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 202
 
 **Short answer (checked 6 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Hindsight is MIT-licensed with the full server included, and it reports the largest lead over Mem0 on long histories: 73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page. Mem0 returns the fewest tokens per retrieval (under 7K, by its own measure) against Hindsight's 24K to 44K. Zep, a managed temporal graph, and Letta, agents that edit their own memory files, are the picks if you want a hosted service or a different shape of memory.
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 9 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 02:50 UTC). On 8 December: the Honcho home page and evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Mem0, Zep, Letta, Honcho, Hindsight, Cognee and Supermemory (table in the section on cost). On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 9 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 02:50 UTC), and the pricing pages of Mem0, Zep, Letta, Supermemory and Cognee (table in the section on cost). Honcho's pricing page had no text when we read it, so its prices come from its home page (read 9 December). On 8 December: the Honcho evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Hindsight and Honcho. On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
 
 This page is the reference table. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -39,15 +39,15 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 ### What each system costs to start, 7 and 8 December 2026
 
-Each price below is from the vendor's own pricing page, read on 7 December 2026. Open-source libraries have no hosted price, so the table says so. Prices change; check the page before you budget.
+Each price below is from the vendor's own pricing page, read on 7 to 9 December 2026 (the date is in each row). Open-source libraries have no hosted price, so the table says so. Prices change; check the page before you budget.
 
 | System | Free or self-hosted | Paid plans named on its pricing page |
 |---|---|---|
-| Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key (mem0.ai/pricing, read 8 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom; the page lists Free and Custom only |
+| Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key. For the first 30 days the free plan gives 10,000 adds and 1,000 retrievals with Mem0's model calls (mem0.ai/pricing, read 9 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom; the page lists Free and Custom only |
 | Graphiti | Free, Apache-2.0 framework you run yourself | None (Zep is the hosted product) |
-| Zep | Free: 10,000 credits a month, no rollover | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, read 8 December 2026) |
-| Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits; Teams Pro $20 a seat |
-| Honcho | Self-hosting is free apart from your own LLM and database | Managed: $2.00 per 1M tokens ingested; context() reads free; $5 of credits for new accounts |
+| Zep | Free: 10,000 credits a month, no rollover | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, read 9 December 2026) |
+| Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits; Teams Pro $20 a seat (Letta pricing page, read 9 December 2026) |
+| Honcho | Self-hosting is free apart from your own LLM and database | Managed: $2.00 per 1M tokens stored (ingestion, storage and reasoning); context() reads free; every new account gets $5 of credits, and adding a card adds $5 a month (honcho.dev, read 9 December 2026) |
 | Hindsight | Self-hosting is free, MIT | Cloud: retain $10 per 1M tokens, recall $0.75 per 1M; $5 of free credit for new accounts |
 | Cognee | Open source, run it yourself | Standard: $0 a month with 100M tokens included, then $0.10 per 1M tokens; Premium $99 a month |
 | Supermemory | Free: $0 with $5 of usage a month; local binary | Pro $19 a month ($20 of usage); Max $100 ($130); Scale $399 ($600) |
@@ -56,7 +56,7 @@ Each price below is from the vendor's own pricing page, read on 7 December 2026.
 | Memori | Open source (Apache-2.0); self-host with your own database (BYODB) | Memori Cloud (memorilabs.ai/pricing, read 8 December 2026): Team from $60K a year, Business from $150K a year, Enterprise custom; no free plan is listed on that page |
 | OpenViking | Open source (AGPL-3.0) | The Volcengine OpenViking Service: the docs page we could open (updated 16 September 2026) lists no price, so none is quoted here |
 
-Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/letta-code/pricing, honcho.dev, hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
+Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/pricing (the older letta-code/pricing address redirects there), honcho.dev (home page prices), hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
 
 ### Repo check, 9 December 2026
 
@@ -158,7 +158,7 @@ Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 
 
 ### Honcho, MemOS and Memori
 
-**Honcho** (Plastic Labs) models users, agents and groups as peers and reasons about them in the background; see [honcho memory](/articles/honcho-llm-memory/) for its pricing ($2 per 1M tokens ingested), self-hosting and the DolphinBench row where it trails Hindsight on cost. **MemOS** (MemTensor) frames memory as an operating system with composable memory cubes and plugins for OpenClaw and Hermes Agent. **Memori** (Memori Labs, formerly under GibsonAI) wraps your LLM client and stores structured state in your own database or its cloud. Three things to know, from its GitHub README, paper and docs (checked 2026-10-25):
+**Honcho** (Plastic Labs) models users, agents and groups as peers and reasons about them in the background; see [honcho memory](/articles/honcho-llm-memory/) for its pricing ($2 per 1M tokens stored), self-hosting and the DolphinBench row where it trails Hindsight on cost. **MemOS** (MemTensor) frames memory as an operating system with composable memory cubes and plugins for OpenClaw and Hermes Agent. **Memori** (Memori Labs, formerly under GibsonAI) wraps your LLM client and stores structured state in your own database or its cloud. Three things to know, from its GitHub README, paper and docs (checked 2026-10-25):
 
 - **Extraction still goes to Memori's servers by default.** In BYODB mode, the Python SDK sends conversations to Memori's hosted augmentation API and writes the results to your database. Your own database keeps the stored memory, not the extraction step. Hindsight runs extraction on your own server, with any of 25+ LLM providers, including local ones.
 - **The LoCoMo numbers are Memori Labs' own runs.** The README and results page say 87.0% at 721 tokens per query. The paper says 81.95% at 1,294 tokens. Mem0's own comparison page lists Mem0's platform at 92.5, against the 62.47 Memori measured for Mem0. Hindsight's vendor-reported LoCoMo score is 92.
