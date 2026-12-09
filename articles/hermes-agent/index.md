@@ -18,7 +18,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
-| GitHub stars, NousResearch/hermes-agent | 269,550 | 9 Dec 2026 | GitHub API (repos endpoint, read 9 Dec 2026 afternoon) |
+| GitHub stars, NousResearch/hermes-agent | 269,618 | 9 Dec 2026, 20:14 CET | GitHub API (repos endpoint, read 9 Dec 2026 at 20:14 CET; 269,550 in the afternoon pull) |
 | Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 9 Dec 2026 | Hermes README; the installation docs give `https://hermesagent.com/install.ps1`, and both addresses returned the script on 9 Dec 2026 |
 | License | MIT text, plus a notice on Google OAuth client credentials for forks (GitHub's license field shows none as of 8 Dec 2026) | 8 Dec 2026 | LICENSE file in the repo, read 8 Dec 2026 |
 
@@ -128,7 +128,7 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
 | Hindsight | 69.50% | $84.65 | 55.31 s |
 | Hermes built-in memory | 65.67% | $61.48 | 44.35 s |
 
-In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% against 65.67%) and costs less than Mem0 ($84.65 against $96.21). The limits: the built-in memory was cheaper ($61.48) and faster (44.35 s median), Hindsight was the slowest of the three (55.31 s), and Mem0 leads on accuracy. With MiniMax M3 instead, Hindsight scored 41.00% against Mem0's 47.83% and the built-in memory's 26.50%. Hindsight disputes the 69.50% figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory", and gives its own DolphinBench run with Claude Haiku 5.5 as 71.3%. That is a different model, so the table above is not a like-for-like rerun.
+In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% against 65.67%) and costs less than Mem0 ($84.65 against $96.21). The limits: the built-in memory was cheaper ($61.48) and faster (44.35 s median), Hindsight was the slowest of the three (55.31 s), and Mem0 leads on accuracy. With MiniMax M3 instead, Hindsight scored 41.00% against Mem0's 47.83% and the built-in memory's 26.50%. Hindsight disputes the 69.50% figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory". The post calls that number wrong because, it says, Mem0's setup let no recall reach the agent. Its own DolphinBench run with Claude Haiku 5.5 is 71.3%. That is a different model, so the table above is not a like-for-like rerun.
 
 **Limits to know:**
 - Plugin 2.0.0 (26 November 2026) changed some defaults: cron runs no longer recall memory automatically, kanban workers no longer write to memory, and cloud mode needs an API key.

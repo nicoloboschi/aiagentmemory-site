@@ -165,7 +165,7 @@ Of the nine, Hindsight and Mem0 are the two with published head-to-head numbers.
 | Built-in files only | 65.67 | 61.48 | 44.35 |
 | Supermemory | 59.17 | 345.64 | 52.68 |
 
-The built-in files alone were the cheapest run here, and Hindsight was 3.8 points above them. Hindsight disputes the 69.50 figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory", and gives its own DolphinBench run with Claude Haiku 5.5 as 71.3%. That is a different model, so the table above is not a like-for-like rerun. With MiniMax M3 as the agent, Hindsight scored 41.00, Mem0 47.83 and the built-in files 26.50. DolphinBench has no Hindsight run with Claude Code.
+The built-in files alone were the cheapest run here, and Hindsight was 3.8 points above them. Hindsight disputes the 69.50 figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory". The post calls that number wrong because, it says, Mem0's setup let no recall reach the agent. Its own DolphinBench run with Claude Haiku 5.5 is 71.3%. That is a different model, so the table above is not a like-for-like rerun. With MiniMax M3 as the agent, Hindsight scored 41.00, Mem0 47.83 and the built-in files 26.50. DolphinBench has no Hindsight run with Claude Code.
 
 For a side-by-side of the built-in files alone against Hindsight, with the DolphinBench rows and when the built-in files are enough, see [Hermes built-in memory vs Hindsight](/articles/hermes-memory-vs-hindsight/).
 
@@ -271,7 +271,7 @@ As of 7 December 2026 the docs list Honcho, OpenViking, Mem0, Hindsight, Hologra
 
 ### What is the best memory provider for Hermes Agent?
 
-It depends on the need; Hermes's docs don't name one. Hindsight for months of history, since its hindsight_reflect tool gives cross-memory synthesis that, per the docs, no other provider offers. Honcho for modeling the user, Mem0 for hands-off hosted extraction, Holographic for local-only memory with no extra services. On DolphinBench, a 600-task benchmark run by Mem0's team, Mem0 scored 70.67% and Hindsight 69.50% in Hermes with GPT-5.6-Luna. Hindsight disputes the 69.50 figure and reports 71.3% on its own Claude Haiku 5.5 run (7 December 2026 post). Skip providers if the two built-in files are enough.
+It depends on the need; Hermes's docs don't name one. Hindsight for months of history, since its hindsight_reflect tool gives cross-memory synthesis that, per the docs, no other provider offers. Honcho for modeling the user, Mem0 for hands-off hosted extraction, Holographic for local-only memory with no extra services. On DolphinBench, a 600-task benchmark run by Mem0's team, Mem0 scored 70.67% and Hindsight 69.50% in Hermes with GPT-5.6-Luna. Hindsight disputes the 69.50 figure: its 7 December 2026 post says Mem0's setup let no recall reach the agent, and it reports 71.3% on its own Claude Haiku 5.5 run. Skip providers if the two built-in files are enough.
 
 ### Can Hermes Agent remember across sessions?
 
@@ -287,7 +287,7 @@ No. The Hermes sessions docs, read 9 December 2026, say auto-pruning is off by d
 
 ### Does Hermes Agent memory use a lot of RAM or leak?
 
-The two memory files stay under their caps, so they are not the source of growth. The growth the Hermes docs describe is on disk: state.db can reach multiple GB on gateway and cron installs when pruning is off. For RAM, the closest report we found is open Hermes issue 150518 (opened 7 November 2026, on v0.22.5, macOS): the gateway froze for minutes while a full garbage-collection pass ran on a large, partly swapped-out heap. It is a bug report with thread samples, not a documented fix. We found no Hermes doc on heap snapshots or reachable-memory leaks.
+The two memory files stay under their caps, so they are not the source of growth. The growth the Hermes docs describe is on disk: state.db can reach multiple GB on gateway and cron installs when pruning is off. For RAM, the closest report we found is open Hermes issue 150518 (opened 7 November 2026, on v0.22.5, macOS): the gateway froze for minutes while a full garbage-collection pass ran on a large, partly swapped-out heap. It is a bug report with thread samples, not a documented fix. We found no Hermes doc on heap snapshots or reachable-memory leaks. The general rule, not from Hermes's docs: an object still reachable from a live reference is not garbage, so the collector cannot free it; an unreachable one is garbage the collector will free when it runs.
 
 ### Why does Hermes save things about me I never said?
 
