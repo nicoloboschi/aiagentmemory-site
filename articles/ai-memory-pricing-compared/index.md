@@ -39,7 +39,7 @@ Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same
 - **Mem0:** the free limits (10,000 adds and 1,000 retrievals for 30 days; 50,000 and 10,000 with your own LLM key) match the table; the pricing page lists only Free and Custom (read 9 December). Its FAQ says the open-source library (Apache 2.0) is self-hosted, so the self-hosting cell now says that (the earlier cell said on-prem only).
 - **Supermemory, Cognee and Letta:** the plan prices in the table match the pages read on 9 December. Letta's page also lists its credit price and sandbox rate, now in the table.
 
-Mem0's pricing page lists only Free and Custom plans, with no Mem0 plan price (read 9 December 2026), so this table gives none. Prices change, so check the vendor page before you budget.
+Mem0's pricing page plan cards list only Free and Custom (read 9 and 10 December 2026), so this table gives no Mem0 plan price. The same page's FAQ text does name prices: "paid plans start at $19/month", and a Pro plan at $249 a month. Mem0 has not said which is current, so we did not put either in the table. Prices change, so check the vendor page before you budget.
 
 ## Where Hindsight is strongest on cost
 

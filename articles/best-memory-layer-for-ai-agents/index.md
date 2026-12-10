@@ -2,7 +2,7 @@
 
 > Best AI agent memory in 2026 by use case: Hindsight, Mem0, Zep, Letta, Cognee, Supermemory and LangMem compared on license, self-hosting, price and benchmarks.
 
-Source: https://aiagentmemory.org/articles/best-ai-memory-framework/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/best-ai-memory-framework/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 The **best AI agent memory** in 2026 depends on what your agent must remember and where it has to run. For long histories, coding agents and a memory server you can run yourself under MIT, Hindsight is the strongest pick. Its BEAM scores at 1M and 10M tokens (73.9 and 64.1) are ahead of Mem0's (64.1 and 48.6) on Mem0's own comparison page, though every score here is vendor-run. For chat personalization, Mem0 or Supermemory are the quickest to add, and Mem0 leads DolphinBench, a benchmark its own team ran. For facts that change over time, Zep or Graphiti. For LangGraph apps, LangMem. Test two on your own data before you commit. Checked 9 December 2026.
@@ -131,7 +131,7 @@ Most memory vendors now ship plugins for Claude Code, Codex and Cursor. **Hindsi
 
 ## Hosted pricing at a glance
 
-Prices from each vendor's own pricing page, read between 7 and 9 December 2026 (Hindsight's and Mem0's on 9 December; Mem0's comparison page shows a $19 starting price that its pricing page does not, so the pricing page is used). They change often.
+Prices from each vendor's own pricing page, read between 7 and 9 December 2026 (Hindsight's and Mem0's on 9 December; Mem0's pricing page was read again on 10 December). Mem0 conflicts with itself: its plan cards list only Free and Custom, but its FAQ text on the same page says paid plans start at $19 a month and gives a $249 Pro plan, and its comparison page says "Starting from $19/month". Mem0 has not said which is current, so the table uses the plan cards. They change often.
 
 | Service | Free tier | Paid entry | Billing basis |
 |---|---|---|---|
