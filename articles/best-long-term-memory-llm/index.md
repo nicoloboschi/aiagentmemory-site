@@ -2,7 +2,7 @@
 
 > LLM memory comparison table: Mem0, Zep/Graphiti, Letta, Cognee, LangMem, Supermemory, Hindsight, Honcho: license, storage, retrieval, hosting, benchmarks.
 
-Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer (checked 9 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Pick by need: Hindsight if you want an MIT server with the full feature set and the largest published lead over Mem0 on long histories (73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page). Mem0 if the smallest prompt per retrieval matters most (under 7K tokens by its own measure, against Hindsight's 24K to 44K). Zep, a managed temporal graph, or Letta, agents that edit their own memory files, if you want a hosted service or a different shape of memory.
@@ -23,7 +23,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 ## LLM memory comparison table: license, storage and hosting
 
-Checked 9 December 2026: the licence of Mem0, Graphiti, Cognee and Supermemory, the Letta price and the Graphiti database list were re-read from the vendor's own README or pricing page that day. Other cells carry the 6 to 8 December reads, and a cell marked "not stated in its docs" could not be confirmed.
+Checked 10 December 2026: Graphiti's newest GitHub release is v1.0.0rc1 (9 December, a release candidate with breaking changes; PyPI's newest stable is still 0.32.1). Checked 9 December 2026: the licence of Mem0, Graphiti, Cognee and Supermemory, the Letta price and the Graphiti database list were re-read from the vendor's own README or pricing page that day. Other cells carry the 6 to 8 December reads, and a cell marked "not stated in its docs" could not be confirmed.
 
 | System | License (checked 9 December 2026) | Storage model | Retrieval | Self-host | Hosted option |
 |---|---|---|---|---|---|

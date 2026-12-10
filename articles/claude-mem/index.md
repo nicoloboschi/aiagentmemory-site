@@ -2,7 +2,7 @@
 
 > What claude-mem is, how its hooks and local worker store and search your coding sessions, how to install it on Claude Code and other agents, what it costs, and when to pick something else.
 
-Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **claude-mem (also written claude mem) is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 9 December 2026 the latest release is **v17.3.1** (published 18:41 UTC on 8 December, per the GitHub releases API; v17.3.0 came out at 05:07 UTC the same day) and the repo has **122,337 stars** (GitHub API, 9 December 2026, about 19:00 UTC; 122,307 at about 13:27 UTC that day, 122,288 at about 07:56 UTC, 122,244 at about 20:10 UTC on 8 December, 114,617 on 8 November, 103,771 on 28 October).
@@ -18,7 +18,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Stars | 122,337 (9 Dec 2026, about 19:00 UTC) | GitHub API, `thedotmack/claude-mem` (122,307 at about 13:27 UTC on 9 Dec; 122,288 at about 07:56 UTC; 122,244 at about 20:10 UTC on 8 Dec) |
 | Open issues and pull requests | 79 (9 Dec 2026, about 19:00 UTC; 92 at about 07:56 UTC; the API count includes pull requests) | GitHub API |
 | License | Apache-2.0 | GitHub API and README |
-| Latest release | v17.3.1, published 8 Dec 2026 (18:41 UTC); v17.3.0 was out at 05:07 UTC the same day | GitHub releases/latest (re-read 9 Dec 2026, about 19:00 UTC; tag v17.3.1, published 2026-12-08T18:41:56Z) |
+| Latest release | v17.3.2, published 9 Dec 2026 (19:32 UTC); v17.3.1 was out on 8 Dec at 18:41 UTC | GitHub releases/latest (read 10 Dec 2026; tag v17.3.2, published 2026-12-09T19:32:09Z) |
 | Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
 | Requirements | Node.js 20.19+ or 22.12+; Bun and uv, installed if missing; SQLite 3 | README, System Requirements |
 | Where memory lives | `~/.claude-mem` on your machine; cloud sync is opt-in | README |
@@ -123,12 +123,13 @@ claude-mem ships several releases a week (24 tagged releases in these three week
 
 The direction is clear: claude-mem is growing from a session log into a work tracker with a cloud tier, and the privacy defaults have moved twice in two weeks. The local core, hooks plus SQLite plus search, still works without an account.
 
-## What changed in claude-mem 15.17 to 17.3.1 (11 November to 8 December 2026)
+## What changed in claude-mem 15.17 to 17.3.2 (11 November to 9 December 2026)
 
-Releases after 7 November, from the [release notes](https://github.com/thedotmack/claude-mem/releases) (v17.2.4 only restored onboarding screens; the newest tags came out on 7 and 8 December). Only the memory-relevant ones are listed.
+Releases after 7 November, from the [release notes](https://github.com/thedotmack/claude-mem/releases) (v17.2.4 only restored onboarding screens; the newest tags came out on 7, 8 and 9 December). Only the memory-relevant ones are listed.
 
 | Version (date) | Change | What it means for memory |
 |---|---|---|
+| 17.3.2 (9 Dec, 19:32 UTC) | Shared My Work refreshes work again for multi-device Cloud Sync users: two devices that wrote different copy for the same record no longer block every later refresh (#6953). With `CLAUDE_MEM_DATA_DIR` set in `settings.json`, Pi and DSH capture stop getting 401 errors and work again (#6942). A full-history export no longer overwrites your archive with an empty file when the worker is older than the CLI (#6951). The v79 upgrade keeps the observation ID counter, so a deleted memory's ID is not reused (#6975) | Cloud Sync users with several devices, and anyone who moved the data directory, should update. Exports are safer |
 | 17.3.1 (8 Dec, 18:41 UTC) | Observer behind a TLS-intercepting proxy works again: `NODE_EXTRA_CA_CERTS` now travels with the proxy settings (#6928), so every observer request through a corporate proxy had failed certificate checks and nothing was saved. Installs still pinned to the old Sonnet IDs (`claude-sonnet-4-5`, `claude-sonnet-4-6`) capture again: the API rejected both, and a settings migration moves them to the `sonnet` alias (#6936). `CLAUDE_MEM_HOOKS_MODULE_DISABLED=true` turns off the hooks module for Team and Enterprise accounts (#6932) | If capture stopped on an older install or behind a proxy, update, then check that new observations are being saved |
 | 17.3.0 (8 Dec, 05:07 UTC) | Windows installer sign-in and checkout links open again (#6914); the notes say the bug had cut Windows sign-ins from 48% to 14% completed. The Settings page shows observer token usage and an estimated cost (#6821); observers can opt into paid Claude subscription usage (#6775); opt-in OpenRouter observation batching (#6810) | Windows installs complete again. You can see what the observer spends. The paid-subscription option is opt-in |
 | 15.17.0 (11 Nov) | New `claude-mem/eve` export: a memory provider for eve, Vercel's agent framework. One search runs before every turn | A second way to plug the memory in, for eve agents |

@@ -2,7 +2,7 @@
 
 > Zep vs Mem0 compared (Dec 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
 
-Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer (checked 7 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
@@ -224,7 +224,7 @@ It depends on who ran the test. Mem0's 2025 paper scored Zep at 65.99% and Mem0'
 
 ### Is there a free, open-source version of Zep's graph?
 
-Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,424 stars on 9 December 2026 (GitHub API). Its latest release is v0.32.1 (24 November 2026).
+Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,424 stars on 9 December 2026 (GitHub API). Its newest stable release is v0.32.1 (24 November 2026). On 9 December 2026 Graphiti 1.0.0rc1 was published on GitHub and PyPI as a release candidate with breaking API changes (group IDs are now required). pip skips it unless you pin the version, so read Graphiti's migration guide before you move from 0.x.
 
 ### Which is better, Zep or Mem0?
 
