@@ -152,6 +152,8 @@ Which settings file wins, and the other keys you can set, are in [Claude Code se
 
 The toggle can turn memory off, but not back on, in background sessions or in a session that another Claude Code session started. Run `claude` directly in a terminal to turn it back on.
 
+Two changes in v2.1.345 (GitHub release published 10 Dec 2026, 22:04 UTC, read the same day): turning auto memory off now also stops Claude from saving memories in a conversation that is already open, and Claude can again act on a go-ahead you asked it to remember, such as "always push after you commit", without asking each time.
+
 ## The /memory command
 
 `/memory` is the control panel for both systems. It:

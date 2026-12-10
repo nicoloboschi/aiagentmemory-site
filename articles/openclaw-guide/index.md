@@ -109,7 +109,10 @@ OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three 
 
 | Release | Date (UTC) | Channel | Memory change |
 |---|---|---|---|
-| v2026.12.7 | 9 Dec 2026 (23:57) | Stable, newest | Role restrictions now apply to agent workspace and memory lookups; no other memory change in the notes |
+| v2026.12.9-beta.3 | 10 Dec 2026 (18:01) | Prerelease, newest | Memory-search debug details are kept out of the text the model sees; no other memory change in the notes |
+| v2026.12.9-beta.2 | 9 Dec 2026 (23:49) | Prerelease | Managed llama.cpp setup enables local memory; semantic memory search says when embeddings are unavailable |
+| v2026.12.8 | 10 Dec 2026 (22:41) | Stable, newest stable | The release feed has no memory line and its notes could not be read on 10 Dec, so no memory change is claimed |
+| v2026.12.7 | 9 Dec 2026 (23:57) | Stable | Role restrictions now apply to agent workspace and memory lookups; no other memory change in the notes |
 | v2026.12.6 | 9 Dec 2026 | Stable | Active Memory recognizes Italian and Portuguese questions about the past; ClawRouter memory search can use Voyage, Cohere, Google and Bedrock embeddings; `sharedUserDir` shares USER.md; MEMORY.md and USER.md come back into context after an edit that follows an untrusted write |
 | v2026.12.5 | 8 Dec 2026 | Stable | No memory change in the notes. Highlights: Gateway keeps the last usable certificate during renewals, tool permissions follow the session, and context engines can request compaction between tool calls |
 | v2026.12.4 | 7 Dec 2026 | Stable | An embedding command with no provider or model given uses the selected agent's embedding provider and model |
@@ -118,7 +121,7 @@ OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three 
 | v2026.12.2 | 3 Dec 2026 | Stable | Long chats resume on small-context models by summarizing more of the older conversation; manual compaction works for CLI sessions |
 | v2026.12.6-beta.1 | 5 Dec 2026 | Prerelease (beta.3 came on 8 Dec) | Search and browse Knowledge records from Memory Wiki |
 
-Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2026.12.4.md, read 7 December 2026, and v2026.12.2), read 6 to 7 December 2026.
+Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2026.12.4.md, read 7 December 2026, and v2026.12.2), read 6 to 7 December 2026. The three newest rows (v2026.12.8 and the 2026.12.9 betas) come from the GitHub release feed, read 10 December 2026.
 
 ## How do you add Hindsight to OpenClaw?
 

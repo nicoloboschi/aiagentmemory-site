@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12
 
 **安装速览：** 在 macOS、Linux 或 WSL2 上运行 `curl -fsSL https://openclaw.ai/install.sh | bash`；Windows 上运行 openclaw.ai 提供的 PowerShell 安装脚本，安装后启动入门引导。如果你已自己管理 Node.js，安装包后运行 `openclaw onboard --install-daemon`。README 的安装命令于 2026 年 12 月 9 日核对。
 
-本指南涵盖安装、首次运行、Gateway 和记忆。官方文档在 [docs.openclaw.ai](https://docs.openclaw.ai)。内容核对于 2026 年 12 月 10 日，最新稳定版为 v2026.12.7（2026 年 12 月 9 日 23:57 UTC 发布）。
+本指南涵盖安装、首次运行、Gateway 和记忆。官方文档在 [docs.openclaw.ai](https://docs.openclaw.ai)。内容核对于 2026 年 12 月 10 日，最新稳定版为 v2026.12.8（2026 年 12 月 10 日 22:41 UTC 发布）；最新的测试版 2026.12.9-beta.2 和 beta.3（12 月 9 日和 10 日）新增了 llama.cpp 本地记忆的设置，并让记忆搜索在嵌入不可用时说明原因。这些是测试版，不是稳定版。
 
 ## OpenClaw 是什么？
 

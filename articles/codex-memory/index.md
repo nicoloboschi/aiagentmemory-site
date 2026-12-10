@@ -67,6 +67,8 @@ The `/memories` command (desktop app and CLI) sets, for the current chat only, w
 
 For every other `config.toml` key, with its allowed values and where the file is read from, see the [Codex CLI config reference](/articles/codex-cli-config-reference/).
 
+OpenAI's memories page ([read 10 Dec 2026](https://learn.chatgpt.com/docs/customization/memories)) says that during the migration, a new local chat with memories on can read from `memories/` and write to both folders, even on a fresh profile. Setting `memories.dual_write = false` keeps even a fresh profile on v1.
+
 ### Default limits (read 6, 7, 9 and 10 December 2026)
 
 The two sources disagree on two numbers. OpenAI's [config reference](https://learn.chatgpt.com/docs/config-file/config-reference), read 6, 7 and 9 December, gives the defaults in its text. The Codex source, `codex-rs/config/src/types.rs` at tag `rust-v0.175.0` (the newest stable release, 9 December 2026, read 9 December), sets the same values in code as at 0.167.0 (6 November). So the two sources still differ, and we could not settle which one a running Codex uses. On 10 December 2026 we downloaded `types.rs` at that tag again and matched the six numeric defaults in the source column against it (6, 2, 10, 30, 256 and 25): all six match. OpenAI's memories page names none of these numbers.
@@ -84,10 +86,12 @@ The two sources disagree on two numbers. OpenAI's [config reference](https://lea
 
 So with defaults, a busy week of chats can take several passes to show up in memory: 16 chats per pass at most in the reference, 2 in the source, and each chat must be idle for at least six hours.
 
-### What changed in October and November 2026
+### What changed in October to December 2026
 
 | Version (date) | Memory change | Source |
 |---|---|---|
+| 0.177.0 (10 Dec, 22:03 UTC) | Stable release. Its GitHub release page had no notes in the feed we could read on 10 Dec, so no memory change is claimed | [rust-v0.177.0 release](https://github.com/openai/codex/releases/tag/rust-v0.177.0), read 10 Dec |
+| 0.176.0 (10 Dec, 19:55 UTC) | No memory change in the notes; only compaction items (web search instructions, a retry policy, audio history size) | [0.176.0 release](https://github.com/openai/codex/releases/tag/rust-v0.176.0), read 10 Dec |
 | 0.171.0 (20 Nov) | The bundled Memory session hook is trusted without saved hashes ([PR #62112](https://github.com/openai/codex/pull/62112)); the release notes do not say what the hook does | Release notes, read 9 Dec |
 | 0.167.0 (6 Nov) | Default memory models move to `gpt-6-luna` (extraction) and `gpt-6.1-terra` (consolidation), from `gpt-5.6-luna` and `gpt-5.6-terra` | [PR #58091](https://github.com/openai/codex/pull/58091) |
 | 0.167.0 (6 Nov) | Context-size estimates now count retained output from failed responses and responses with no usage data, so automatic compaction isn't delayed | [PR #58404](https://github.com/openai/codex/pull/58404) |

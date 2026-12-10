@@ -1,6 +1,6 @@
 # Claude Code Release Notes: Memory and Context Changes (2026)
 
-> Claude Code releases 2.1.311 to 2.1.341 (Oct 26 to Dec 9, 2026) and the changes to CLAUDE.md, MEMORY.md, compaction, transcripts and /context. Updated with each release.
+> Claude Code releases 2.1.311 to 2.1.345 (Oct 26 to Dec 10, 2026) and the changes to CLAUDE.md, MEMORY.md, compaction, transcripts and /context. Updated with each release.
 
 Source: https://aiagentmemory.org/articles/claude-code-release-notes-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
@@ -10,12 +10,13 @@ Source: https://aiagentmemory.org/articles/claude-code-release-notes-memory/ · 
 Claude Code's memory is made of files (CLAUDE.md, MEMORY.md, rules) plus compaction, which shortens a long
 conversation when it nears the context limit. This page tracks the release notes that change how those parts
 behave. It covers the 11 newest GitHub releases, read on 2026-11-13, and skips releases that touch no memory
-or context behavior. Read again on 2026-12-05 for v2.1.335 to v2.1.337, on 2026-12-08 for v2.1.339, and on 2026-12-09 for v2.1.340, and on 2026-12-10 for v2.1.341 (published 9 Dec 2026, 20:25 UTC).
+or context behavior. Read again on 2026-12-05 for v2.1.335 to v2.1.337, on 2026-12-08 for v2.1.339, and on 2026-12-09 for v2.1.340, and on 2026-12-10 for v2.1.341 (published 9 Dec 2026, 20:25 UTC) and v2.1.345 (published 10 Dec 2026, 22:04 UTC).
 
 ## Memory-related changes by version
 
 | Version | Date | Change that matters for memory |
 |---|---|---|
+| 2.1.345 | 2026-12-10 (22:04 UTC) | Auto memory: turning it off also stops saving in an open conversation (fixed); Claude can again act on a go-ahead you asked it to remember, such as "always push after you commit", without asking each time (changed). Fixed `CLAUDE.md` not read when a SessionStart hook creates it; fixed high memory use at each prompt in sessions that edit very large files. Versions 2.1.342 to 2.1.344 have no GitHub release entry at read time (10 Dec), so no memory change is claimed for them |
 | 2.1.341 | 2026-12-09 | Compaction: `/compact`, auto-compact and `/rewind` now write the summary directly, without a draft first (faster). Fixed compaction failing in conversations with many large images, and "Autocompact is thrashing" in turns that read many large files. Fixed resumed `claude -p` sessions sometimes missing earlier messages. "Fixed memory growing by a gigabyte" in this release is RAM, not the memory files |
 | 2.1.340 | 2026-12-08 | Added a warning when `claude -p` can't save its transcript. Skills, commands and agents from a project or plugin no longer load when their frontmatter is over 64 KB; `/status` names the file. "Improved memory use" in this release means RAM, not the memory files |
 | 2.1.339 | 2026-12-07 | Windows: a worktree in VS Code now uses the main checkout's trust, auto memory and MCP servers, so servers added in a worktree must be added again. Fixed `CLAUDE.md` imports of Markdown files not loading when a comma or period follows them. Improved memory use in folders with very many files, such as a home folder |
