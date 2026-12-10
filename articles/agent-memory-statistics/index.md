@@ -2,7 +2,7 @@
 
 > AI agent memory statistics for 23 projects: GitHub stars (top four pulled 10 Dec 2026), PyPI and npm downloads for nine memory libraries (10 Dec 2026), and benchmark scores with who ran each one.
 
-Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Short answer (10 December 2026):** claude-mem has the most GitHub stars of the 23 agent memory repositories we track (122,399 in the 05:29 UTC pull). Mem0's `mem0ai` package has the most PyPI downloads of the nine memory libraries (2,256,971 last month). Hindsight is third on stars (68,626) and second on PyPI (1,139,679). The benchmark scores are vendor-run, not ours, and Table 4 names who ran each one.
@@ -456,6 +456,10 @@ The raw API responses are published as [agent-memory-stats-2026-10-20.json](/dat
 
 
 ## FAQ
+
+### Which GitHub repositories are persistent memory projects for AI agents?
+
+This page tracks 23 agent memory repositories, picked by us and listed in Table 1: claude-mem, Mem0, MemPalace, Hindsight, Cognee, Graphiti (Zep), Supermemory, agentmemory, Letta, Memori, Memvid, memU, EverOS, MemOS, Honcho, Zep's examples repo, Basic Memory, Mnemosyne, MemMachine, Memary, LangMem, MemoryOS and A-MEM. It is not every memory repository on GitHub. Each row links to its repository, and the counts are from the GitHub REST API on 20 October 2026, with the top four re-pulled on 10 December 2026.
 
 ### Which AI agent memory project has the most GitHub stars?
 
