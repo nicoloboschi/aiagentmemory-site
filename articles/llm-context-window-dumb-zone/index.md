@@ -154,7 +154,7 @@ Each row is from that system's own page, opened on 4 December 2026; the Letta an
 
 | System | What it does when the prompt gets long | Its own page |
 |---|---|---|
-| Hindsight | Recall returns only the memories that fit a token budget you set (`max_tokens`), so each call sends a bounded amount of memory | [Hindsight README](https://github.com/vectorize-io/hindsight) |
+| Hindsight | Recall is trimmed to a token budget you set (`max_tokens`). By default it sends more per retrieval than Mem0: about 27K tokens at BEAM 10M against under 7K for Mem0 (Mem0's measurement, see the numbers below). Set `max_tokens` lower to cut it | [Hindsight README](https://github.com/vectorize-io/hindsight) |
 | Mem0 | At query time it returns only the most relevant memories; its own comparison page puts a retrieval at under 7K tokens on BEAM 10M | [Mem0 platform overview](https://docs.mem0.ai/overview) |
 | Letta | Core memory blocks are injected into the context window; messages stay in a database, so they are not lost when they leave the window | [Letta memory guide](https://docs.letta.com/guides/agents/memory) |
 | Zep | Returns one prompt-ready Context Block per turn from the user's graph. The default can hold a user summary, facts, entities, episodes, observations and thread summaries, and it favors recall, so it includes more facts and some noise. A context template sets the types and item limits (its examples use `limit=10`); the docs name no token budget | [Zep Context Block docs](https://help.getzep.com/v4/retrieving-context) |

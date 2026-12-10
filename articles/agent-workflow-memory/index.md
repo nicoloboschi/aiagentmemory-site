@@ -1,6 +1,6 @@
 # Agent Workflow Memory (AWM): What It Is and Results (2026)
 
-> Agent workflow memory: an LLM agent reuses routines from past runs. AWM paper: 35.5% vs 23.5% on WebArena with GPT-4 (authors' numbers), with limits and code.
+> Agent Workflow Memory (ICML 2025): an LLM agent reuses routines from past runs. Paper: 35.5% vs 23.5% on WebArena, GPT-4 (authors' numbers), limits and code.
 
 Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-10 · aiagentmemory.org
 

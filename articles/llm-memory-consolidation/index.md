@@ -98,7 +98,7 @@ Each row is the system's own description, read 5 to 7 December 2026. The last tw
 | Graphiti (engine inside Zep) | As each episode is added | An LLM compares a new edge with related ones; on a conflict the old edge gets `t_invalid` | No; old facts are invalidated | [Zep paper](https://arxiv.org/abs/2501.13956), [Graphiti README](https://github.com/getzep/graphiti) |
 | Letta | Background sleep-time agents, called "dreaming" in Letta Code | Subagents "review recent conversations, consolidate useful lessons, and update memory"; optional "Agent reviews before applying" step, where the agent checks proposed updates in a second background conversation (Memory & dreaming docs, read 10 December 2026) | Not stated in the sources we read | [Letta sleep-time paper](https://arxiv.org/abs/2504.13171) |
 | LangMem | Background memory manager | Its extraction prompt says "Consolidate and compress redundant memories" | Depends on the class: `create_memory_manager` and `create_memory_store_manager` have deletes off; `MemoryStoreManager` defaults to on | [LangMem source](https://github.com/langchain-ai/langmem/blob/main/src/langmem/knowledge/extraction.py) |
-| Hindsight | Automatically after each retain() completes (observations docs, read 8 Dec) | Merges related facts into observations with quotes and a proof count | Not described for consolidation; raw facts stay searchable | [Hindsight README](https://github.com/hindsightai/hindsight) |
+| Hindsight | Automatically in the background after each retain() completes; can be switched off (observations docs, read 10 Dec) | Merges related facts into observations with quotes and a proof count; earlier wording is kept in history | Yes: the LLM can create, update or delete an observation, facet by facet; raw facts stay searchable | [Observations docs](https://hindsight.ai/oss/developer/observations) |
 | Claude Managed Agents (Dreams) | On demand: a job over a store and 1 to 100 past sessions | Writes a new store with duplicates merged and contradicted entries replaced | No: the input store is never modified | [Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview |
 
 ## Numbers re-read on 5 to 8 December 2026
@@ -234,6 +234,22 @@ Consolidation is a lossy, LLM-driven rewrite of your data. These are the failure
 **Lag.** Background consolidation means the newest facts may not be merged yet when the next question arrives. Retrieval should search raw recent memories as well as consolidated ones.
 
 **Cost.** Every consolidation pass is LLM calls. Batch work, trigger on thresholds rather than every message, and use a smaller model for rating and extraction.
+
+## Where Hindsight fits
+
+[Hindsight](https://github.com/hindsightai/hindsight) is an MIT-licensed memory server, and consolidation is part of its open-source version. Its sourced strengths for this job, from its observations docs and retain docs (read 10 December 2026):
+
+- **It runs without your turn waiting.** `retain()` returns at once and consolidation runs in the background.
+- **Every observation has its evidence.** Each one keeps exact quotes and a proof count, and is refined rather than overwritten; the older wording stays in history.
+- **Raw facts stay searchable** next to the observations, so a merge can be checked against the source.
+- **Outages don't drop the work.** Since 1.3.1 it retries a provider outage up to `HINDSIGHT_API_CONSOLIDATION_MAX_OUTAGE_RETRIES` times per fact (default 5), per its 2 December 2026 release notes.
+
+The limits, which matter for this use:
+
+- **Each pass calls an LLM.** By default retain and consolidation both do, so the cost is on every write.
+- **Observations can lag.** Until a new fact is consolidated, observation searches are flagged stale, and reflect checks them against the raw facts (observations docs).
+- **No schedule is documented.** It runs after each retain(), delete and update. To control timing, set `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false` (or per bank) and call the endpoint yourself: `POST /v1/default/banks/{bank_id}/consolidate` (in Hindsight's live API spec, read 10 December 2026).
+- **No test isolates consolidation.** The benchmark numbers for Hindsight are for the whole system, not for this step alone.
 
 ## How to add consolidation to an agent
 
