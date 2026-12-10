@@ -170,7 +170,7 @@ The table below comes from each project's README or docs page. The first six row
 | claude-mem | Nine Claude Code hook events (session start, prompts, tool use, stop, session end) send activity to a local worker | `~/.claude-mem/claude-mem.db` (SQLite), with Chroma for semantic search | `npx claude-mem install` or `/plugin install claude-mem` | Apache-2.0 |
 | agentmemory | 12 automatic hooks in its Claude Code plugin, plus MCP; other agents connect by MCP or REST | A data folder on your machine (macOS: `~/Library/Application Support/agentmemory`) | `npx -y @agentmemory/agentmemory@latest` | Apache-2.0 |
 | MemPalace | Auto-save hooks for Claude Code, Codex CLI and Cursor; `mempalace mine` imports old transcripts | A local palace; ChromaDB by default, SQLite or pgvector as options | `uv tool install mempalace` or `pip install mempalace` | MIT |
-| OpenViking | The agent reads and writes a virtual filesystem (`viking://`); its Hermes docs say memories are extracted when a session commits | A server you run (`openviking-server`), settings in `~/.openviking/ov.conf`; or hosted by Volcengine or BytePlus | `uv tool install openviking --upgrade`, then `openviking-server init` | AGPLv3 server; SDKs and CLI Apache 2.0 |
+| OpenViking | Its plugin installer hooks Claude Code, Codex and Cursor (with MCP): each one recalls context before a prompt and captures every turn. Memory is a virtual filesystem (`viking://`) you can browse | A server you run (`openviking-server`), settings in `~/.openviking/ov.conf`; or hosted by Volcengine or BytePlus | `uv tool install openviking --upgrade`, then `openviking-server init` | AGPLv3 server; SDKs and CLI Apache 2.0 |
 | Basic Memory | Markdown notes the agent reads and writes over MCP; its Claude Code plugin adds hooks and skills | Plain Markdown files on your disk; cloud sync is optional | `uv tool install basic-memory`, then `bm install claude-code` | AGPL-3.0 |
 | Hindsight Coding Agents | Three hooks for Claude Code (in `~/.claude/settings.json`), plus an MCP server and a skill | Hindsight Cloud (the default), a Hindsight server you run, or a local daemon on 127.0.0.1:9077 | `npx @vectorize-io/hindsight-coding-agents install claude-code` (22 agent targets) | MIT |
 | Everything Claude Code | Memory persistence hooks save session summaries, learned skills and instincts when a session ends | Under `~/.claude` by default (a separate root for Cursor, per its README) | `npx ecc-universal@2.2.3 setup`, then check `ecc@ecc` in `/plugin list` | MIT |
@@ -180,7 +180,7 @@ The table below comes from each project's README or docs page. The first six row
 
 Notes from the READMEs:
 
-- **Six of the ten tools capture without a command** through hooks: claude-mem, agentmemory, MemPalace, Basic Memory, Hindsight's Coding Agents package and Everything Claude Code. Mnemosyne in Claude Code needs the agent to call it. Mem0 is a library with no coding-agent hooks. For TencentDB Agent Memory and OpenViking we did not work out how capture happens, and OpenViking's README lists hooks and MCP for some agents only.
+- **Seven of the ten tools capture without a command** through hooks: claude-mem, agentmemory, MemPalace, OpenViking (for Claude Code, Codex and Cursor), Basic Memory, Hindsight's Coding Agents package and Everything Claude Code. Mnemosyne in Claude Code needs the agent to call it. Mem0 is a library with no coding-agent hooks. For TencentDB Agent Memory we did not work out how capture happens.
 - **MemPalace's README warns** that Claude Code sessions expire after 30 days without its auto-save hooks.
 - **claude-mem** keeps anonymous usage analytics on by default. Its README says `npx claude-mem telemetry disable` turns them off. Cloud sync is opt-in.
 - **MemPalace's own number:** its README reports 96.6% R@5 on LongMemEval in raw mode, with no LLM at any stage. That is MemPalace's run, not an independent test.
@@ -255,4 +255,8 @@ claude-mem is an Apache-2.0 memory plugin for Claude Code. Nine Claude Code hook
 ### Can Claude Code and Codex read Hindsight memory as plain files?
 
 Yes, with the Strands Stash plugin source, `pipx install hindsight-stash`. It mounts one Hindsight bank as a folder: `pages/` holds knowledge pages Hindsight keeps current, and `memories/` holds observations grouped by topic, with an `index.md` in each folder. Hindsight's post (1 December 2026) says Claude Code, Codex or Kiro can read it with `ls`, `cat` and `grep`. It needs a Hindsight Cloud API key or a self-hosted server. If the Coding Agents package also runs, set `retainSessions` to false in its config so each session is saved once (Hindsight's own post, read 10 December 2026).
+
+### What is OpenViking and how does it store memory?
+
+OpenViking is a context database for AI agents, from Volcengine (volcengine/OpenViking). It keeps memories, documents and skills in a virtual filesystem under `viking://`, so an agent can list, read and search them like files. You run the server yourself: `uv tool install openviking --upgrade`, then `openviking-server init`, which writes `~/.openviking/ov.conf`. The server is AGPLv3; its SDKs and CLI are Apache 2.0. Its plugin installer connects Claude Code, Codex and Cursor by hooks and MCP (its README, read 10 December 2026). It had 43,477 GitHub stars on 10 December 2026 at 12:14 UTC.
 
