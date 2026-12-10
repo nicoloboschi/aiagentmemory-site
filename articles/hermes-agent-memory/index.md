@@ -165,7 +165,7 @@ Of the nine, Hindsight and Mem0 are the two with published head-to-head numbers.
 | Built-in files only | 65.67 | 61.48 | 44.35 |
 | Supermemory | 59.17 | 345.64 | 52.68 |
 
-The built-in files alone were the cheapest run here, and Hindsight was 3.8 points above them. Hindsight disputes the 69.50 figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory". The post calls that number wrong because, it says, Mem0's setup let no recall reach the agent. Its own DolphinBench run with Claude Haiku 5.5 is 71.3%. That is a different model, so the table above is not a like-for-like rerun. With MiniMax M3 as the agent, Hindsight scored 41.00, Mem0 47.83 and the built-in files 26.50. DolphinBench has no Hindsight run with Claude Code.
+The built-in files alone were the cheapest run here, and Hindsight was 3.8 points above them. Hindsight's team disputes the 69.50 figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory". The post calls that number wrong because, it says, Mem0's setup let no recall reach the agent. In the same post, Hindsight's own run scored 428 of 600 (71.3%) with Claude Haiku 5.5 at its default 4,096-token recall, and the raw log 422 (70.3%). That is a different model, so the table above is not a like-for-like rerun. With MiniMax M3 as the agent, Hindsight scored 41.00, Mem0 47.83 and the built-in files 26.50. DolphinBench has no Hindsight run with Claude Code.
 
 For a side-by-side of the built-in files alone against Hindsight, with the DolphinBench rows and when the built-in files are enough, see [Hermes built-in memory vs Hindsight](/articles/hermes-memory-vs-hindsight/).
 
@@ -183,7 +183,7 @@ The same release gives Hindsight's OpenClaw plugin the same three tools, so one 
 
 Hindsight's Hermes plugin 2.0.0 (26 November 2026) adds per-chat settings keyed by platform, chat and thread, page tools, a date on every recalled memory, a mental model or page in the system prompt, a save before Hermes compresses the context, and a separate reflect budget. Three defaults changed: cron runs no longer auto-recall, kanban workers no longer write, and cloud mode needs an API key. Source: [Hermes plugin 2.0.0](https://hindsight.vectorize.io/blog/2026/11/26/hermes-plugin-2-0-0), Vectorize blog.
 
-Hindsight 1.3.1 (2 December 2026) is the newest Hindsight server release. The change most relevant to Hermes memory is that recall reads dates in a question ("last Tuesday") with a small local model, in 16 languages. Vectorize's tests on that reader are its own, and its post names limits, such as no Hindu-calendar days yet.
+Hindsight 1.3.2 (10 December 2026) is the newest server release on GitHub. This page has not checked its full notes for Hermes changes. The change in 1.3.1 (2 December 2026) most relevant to Hermes memory is that recall reads dates in a question ("last Tuesday") with a small local model, in 16 languages. Vectorize's tests on that reader are its own, and its post names limits, such as no Hindu-calendar days yet.
 
 ## Hindsight plugin settings and their defaults
 
