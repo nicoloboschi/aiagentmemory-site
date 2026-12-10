@@ -109,9 +109,24 @@ Its tips: keep one verb tense, because switching "confuses the model's understan
 
 In January 2026 Janitor's changelog said a new FP8 version of JLLM would be tested at 16,384 tokens of context. Treat that as a test note, not a guaranteed limit; the help center still states 8K-9K.
 
+## Janitor AI next to AI Dungeon (help pages read 10 December 2026)
+
+AI Dungeon, the roleplay app from Latitude, is the one roleplay app whose memory help page we could read this run. It takes a different approach: the app writes the memory itself.
+
+| | Janitor AI (JLLM) | AI Dungeon |
+|---|---|---|
+| What holds facts | One Chat Memory box per chat | A Memory Bank of stored details, plus a Story Summary |
+| Who writes it | You, or the summarize option | The app: a summary of every six actions, and a Story Summary updated every 15 actions |
+| When it is sent | Every message, as permanent tokens | Memory Bank entries are inserted when they are relevant to your current action |
+| Can you edit it | Yes, the box is yours | Yes: you can add and curate the Story Summary by hand |
+| What drops out | The oldest messages, when the window is full. Covered messages are removed only if the "memory replaces old messages" toggle is on (off by default since 19 August 2026) | The Story Summary "may remove parts of your recent story context" once it has summarized them (the help page's own warning) |
+| Stated limit | About 8K-9K tokens on free JLLM | The model's context length, plus tier limits in AI Dungeon |
+
+Sources: Janitor's [tokens article](https://help.janitorai.com/en/article/tokens-your-ais-memory-budget-brmwx3/) and [changelog](https://janitorai.com/news/changelog/) (19 August 2026); [AI Dungeon's Memory System page](https://help.aidungeon.com/faq/the-memory-system), read 10 December 2026. Character.AI's memory help page sat behind a bot check and could not be read this run, so it is not in the table.
+
 ## Why Janitor bots forget, compared with other apps
 
-Janitor's model is the simplest kind of chatbot memory: a fixed window plus one note you manage yourself. The limit is the one in the [context window guide](/articles/context-window-of-an-llm/): what doesn't fit in the prompt doesn't exist for the model. For the general reasons chatbots lose track, see [why AI memory is so bad](/articles/why-is-ai-memory-so-bad/). We did not compare other roleplay apps here: on 9 December 2026 the memory help pages of AI Dungeon and Character.AI could not be opened, so we found no official text on how either one summarizes or pins memory. Our [best chatbot for memory](/articles/best-chatbot-for-memory/) page covers those apps.
+Janitor's model is the simplest kind of chatbot memory: a fixed window plus one note you manage yourself. The limit is the one in the [context window guide](/articles/context-window-of-an-llm/): what doesn't fit in the prompt doesn't exist for the model. For the general reasons chatbots lose track, see [why AI memory is so bad](/articles/why-is-ai-memory-so-bad/). The next section compares it with AI Dungeon. Our [best chatbot for memory](/articles/best-chatbot-for-memory/) page covers more roleplay apps.
 
 If you build your own roleplay bot instead, [Hindsight](https://github.com/vectorize-io/hindsight), an MIT-licensed open-source memory server, can do the note-keeping for you. Its strengths for this job:
 
