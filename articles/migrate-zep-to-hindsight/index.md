@@ -18,7 +18,7 @@ Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 
 
 ## What is Hindsight?
 
-**Hindsight is an open-source agent memory server from Vectorize, released under the MIT license.** Its operations are retain (store), recall (search) and reflect (reason over memories). Memories sit in banks. For Zep's user graphs, a bank per user keeps the same separation. The Hindsight facts here come from its retain docs, read 3 and 6 December 2026, and the `hindsight-client` 1.3.1 package on PyPI.
+**Hindsight is an open-source agent memory server from Vectorize, released under the MIT license.** Its operations are retain (store), recall (search) and reflect (reason over memories). Memories sit in banks. For Zep's user graphs, a bank per user keeps the same separation. The Hindsight facts here come from its retain docs, read 3, 6 and 10 December 2026, and the `hindsight-client` package on PyPI (1.3.2 is the current release, read 10 December 2026).
 
 ## Zep and Hindsight, side by side
 
@@ -86,7 +86,7 @@ Some episodes can carry an `expired_at` time and a `wait_status` field. Zep's ep
 
 ## Step 3: Load into Hindsight with batch retain
 
-Hindsight's docs call batch ingestion "the recommended approach". Use `retain_batch`, which in `hindsight-client` 1.3.1 accepts `bank_id`, `items`, `document_id`, `document_tags`, `retain_async` and `operation_id`. The 50-item chunk size is ours. Hindsight's docs set no maximum item count.
+Hindsight's docs call batch ingestion "the recommended approach". Use `retain_batch`, which in `hindsight-client` accepts `bank_id`, `items`, `document_id`, `document_tags`, `retain_async` and `operation_id` (the 1.3.2 wheel on PyPI, read 10 December 2026, the current release). The 50-item chunk size is ours. Hindsight's docs set no maximum item count.
 
 ```python
 from hindsight_client import Hindsight
@@ -113,9 +113,9 @@ def load_user(graph_uuid):
 
 Sort the episodes by `reference_time` before the loop if your export is not already in time order. Zep's guide says to submit each graph in chronological order, and the code above does not sort.
 
-The loader gives each episode its own `document_id`, so a re-run replaces each one. Hindsight's retain docs (read 8 December 2026) say a full conversation should be retained as one item, and that items sharing a `document_id` go into one document in request order. Do not split one thread's messages across two `retain_batch` calls under the same `document_id`: a second call with that id is an upsert, so Hindsight deletes the document and its memories before it inserts the new content, and the first part is lost. If you want one document per thread, send the whole thread in one call.
+The loader gives each episode its own `document_id`, so a re-run replaces each one. Hindsight's retain docs (read 8 December 2026) say a full conversation should be retained as one item, and that items sharing a `document_id` go into one document in request order. If one thread's messages must arrive in parts, a second call with the same `document_id` needs `update_mode: "append"`. The default, `replace`, is an upsert: Hindsight deletes the document and its memories, then inserts the new content, so the first part is lost. With `append`, the new text is added to the stored document, and Hindsight processes only the new part (retain docs, read 10 December 2026). If you can, send the whole thread in one call, which is the simpler route.
 
-The `retain_batch` signature and the item keys above match the `hindsight-client` 1.3.1 wheel on PyPI (read 7 December 2026). The Zep list call matches Zep's episode reference (read 10 December 2026): a POST with `Api-Key` auth, `page_size` (1 to 100, default 50) and `next_cursor`. We did not run this against a live Zep project or Hindsight server. Check the field names against one real Zep response first, then test one user before a full run.
+The `retain_batch` signature and the item keys above match the `hindsight-client` 1.3.2 wheel on PyPI (read 10 December 2026). The Zep list call matches Zep's episode reference (read 10 December 2026): a POST with `Api-Key` auth, `page_size` (1 to 100, default 50) and `next_cursor`. We did not run this against a live Zep project or Hindsight server. Check the field names against one real Zep response first, then test one user before a full run.
 
 For a big history, `retain_async=True` returns an `operation_id` at once and the work runs in the background, per Hindsight's docs.
 
@@ -189,6 +189,10 @@ Yes, if you pass the Zep episode uuid as document_id. Sending the same document_
 ### In what order should I import Zep episodes?
 
 In time order. Zep's own guide for moving data from Mem0 says to submit the items of each graph in chronological order. Zep's batch docs, read 6 December 2026, say items in a batch are processed in the order they were added. The export code on this page does not sort, so sort by reference_time first.
+
+### What if a Zep thread's messages come in more than one batch?
+
+Give the parts the same document_id and send the later parts with update_mode set to append. The default, replace, deletes the document and its memories and inserts the new content, so the earlier part would be lost. With append, Hindsight adds the new text to the stored document and processes only the new part (Hindsight's retain docs, read 10 December 2026). Or send the whole thread in one call.
 
 ### Does a Zep import need timezone offsets on the timestamps?
 

@@ -18,7 +18,7 @@ Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated
 
 ## What is Hindsight?
 
-**Hindsight is an open-source agent memory server from Vectorize, released under the MIT license.** It has three operations: retain (store), recall (search) and reflect (reason over memories). Each bank holds its own memories, so you can keep one bank per user, as Mem0's `user_id` scopes memories per user. Facts and API details here come from Hindsight's retain docs, read 3 and 6 December 2026, and the `hindsight-client` package 1.3.1 on PyPI.
+**Hindsight is an open-source agent memory server from Vectorize, released under the MIT license.** It has three operations: retain (store), recall (search) and reflect (reason over memories). Each bank holds its own memories, so you can keep one bank per user, as Mem0's `user_id` scopes memories per user. Facts and API details here come from Hindsight's retain docs, read 3, 6 and 10 December 2026, and the `hindsight-client` package on PyPI (1.3.2 is the current release, read 10 December 2026).
 
 ## Mem0 and Hindsight, side by side
 
@@ -32,7 +32,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 | Structured export | Memory Export builds data from a Pydantic schema. That is a generated view, not a copy of each memory. | Not offered. |
 | Write memories in | Not covered on this page. | `retain_batch(bank_id, items=[...])`, which Hindsight's docs call "the recommended approach". |
 | Store text as written | `add(messages, infer=False)` stores each message verbatim, with no LLM step (Direct Import doc, read 8 Dec 2026). | Default mode never stores the text as-is: "The content itself is never stored verbatim" (API reference, read 8 Dec 2026). A bank setting, `retain_extraction_mode`, changes that: `verbatim` keeps the chunk text plus LLM-extracted entities and dates; `chunks` stores chunks as-is with no LLM call and no extracted metadata (retain modes page, read 8 Dec 2026). |
-| Same item twice | Direct Import (`infer=False`) drops exact repeats in the same scope, by hash of the text. It does not catch two phrasings of one fact (Mem0 Direct Import doc, read 8 Dec 2026). | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed (retain docs, read 8 Dec 2026). A re-run does not duplicate. |
+| Same item twice | Direct Import (`infer=False`) drops exact repeats in the same scope, by hash of the text. It does not catch two phrasings of one fact (Mem0 Direct Import doc, read 8 Dec 2026). | The same `document_id` is an upsert by default (`update_mode: "replace"`): the old document and its memories are deleted, then the new content is processed (retain docs, read 8 Dec 2026). `update_mode: "append"` adds the new text to the stored document instead (retain docs, read 10 Dec 2026). A re-run does not duplicate. |
 | Open-source `mem0ai` library | `get_all` takes `filters`, `top_k` (default 20) and `show_expired`. It has no `page` argument. | Not applicable. |
 
 ## Step 1: Export your memories from Mem0
@@ -56,6 +56,8 @@ def export_user(user_id):
 ```
 
 Mem0's get-memories reference, read 10 December 2026, is a `POST` to `https://api.mem0.ai/v3/memories/` with `page` and `page_size` as query parameters. `page_size` takes 1 to 200 and defaults to 100. The reference shows each memory with `id`, `memory`, `expiration_date`, `created_at` and `updated_at`, inside an envelope with `count`, `next`, `previous` and `results`. Two rules from that reference matter here. Entity ids such as `user_id` must sit inside `filters`, which the code does. Expired memories are hidden unless you pass `show_expired=True`, which the code does, so the export keeps them. `page_size` can go up to 200; the 50 above is our choice. The response sample shows an empty `metadata` object, so print a record that has metadata to check its shape before you rely on it.
+
+We read the SDK source too (`mem0/client/main.py` in the `mem0ai` repository on GitHub, 10 December 2026). The client checks only `filters`, `page` and `page_size`, and it sends any other argument, such as `show_expired` and `latest_only`, in the request body unchanged. The code above therefore works as written only if the server accepts those two names, which its reference says it does. Test one user first.
 
 Do not use Mem0's Memory Export for this. Its docs (read 6 December 2026) describe a schema-shaped export: you define a Pydantic schema, and Mem0 builds structured data from the memories. That is a generated profile, not a copy of each memory, so `get_all` is the route for the raw list.
 
@@ -87,7 +89,7 @@ We did not run this snippet against a live library. Compare the count you export
 
 ## Step 3: Load into Hindsight with batch retain
 
-Hindsight's docs call batch ingestion "the recommended approach". The method is `retain_batch`, and `hindsight-client` 1.3.1 accepts `bank_id`, `items`, `document_id`, `document_tags`, `retain_async` and `operation_id` (the `hindsight-client` 1.3.1 wheel on PyPI, read 7 December 2026, shows the same signature). The 50-item chunk size below is our choice. The docs do not set a maximum item count.
+Hindsight's docs call batch ingestion "the recommended approach". The method is `retain_batch`, and `hindsight-client` accepts `bank_id`, `items`, `document_id`, `document_tags`, `retain_async` and `operation_id`. The 1.3.2 wheel, the current PyPI release (read 10 December 2026), has the same signature as 1.3.1 (read 7 December 2026). The 50-item chunk size below is our choice. The docs do not set a maximum item count.
 
 ```python
 from hindsight_client import Hindsight
