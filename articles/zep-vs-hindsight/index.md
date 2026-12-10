@@ -67,7 +67,7 @@ Zep's token figures are its own measurement. Mem0's Hindsight figures are Mem0's
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
-Already on Zep and thinking about switching? The [Zep to Hindsight migration steps](/articles/migrate-zep-to-hindsight/) cover the export code, the field map and what does not carry over.
+Already on Zep and thinking about switching? The [migrate zep to hindsight](/articles/migrate-zep-to-hindsight/) steps cover the export code, the field map and what does not carry over.
 
 ## Limits to weigh
 

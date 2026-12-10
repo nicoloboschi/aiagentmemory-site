@@ -173,7 +173,7 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 | Want SOC 2 / HIPAA on a hosted service today | Mem0 Platform |
 | Run simple n8n-style flows | Mem0, or plain files; Hindsight's README calls itself possibly "overkill" there |
 
-Already on Mem0 and thinking about switching? Read the [Mem0 to Hindsight migration steps](/articles/migrate-mem0-to-hindsight/): the export code, the field map and what does not carry over.
+Already on Mem0 and thinking about switching? Read the [migrate mem0 to hindsight](/articles/migrate-mem0-to-hindsight/) steps: the export code, the field map and what does not carry over.
 
 Other tools take other positions: Zep and Graphiti track fact validity over time, Letta lets the agent edit its own memory, and Cognee builds graphs from documents. See [Mem0 alternatives](/articles/mem0-alternatives-compared/), [Mem0 vs Letta](/articles/mem0-vs-letta/) and the [LLM memory comparison](/articles/llm-memory-comparison/). For the concepts, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
