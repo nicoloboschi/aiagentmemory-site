@@ -147,6 +147,8 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 - **The agent should learn, not just look things up.** Observations merge facts into evidence-backed beliefs that get refined over time, and `reflect` answers questions that need reasoning across many memories.
 - **Questions name dates.** Since 1.3.1 (2 December 2026) recall reads the dates in a question with its own small model, hs-date-1 (MIT, about 1 ms on CPU, 16 languages, no LLM call). It scored 98.7% on 834 date tests Vectorize wrote for dateparser, which scored 91.0%. Those are Vectorize's own tests. Its post lists limits: whole days only, and personal events such as "my birthday" give no date.
 - **You run coding agents or a framework.** It has one Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, an MCP server, and integrations for LangGraph, CrewAI, the OpenAI Agents SDK and others.
+- **You want a safety check before storage.** Its Memory Defense is opt-in: each retain is scanned against 45 secret and PII patterns, and a match is redacted or blocked before it is stored. Banks are isolated from each other. It catches leaked secrets and personal data, not a malicious instruction written in plain words (see [AI memory injection](/articles/ai-memory-injection/)).
+- **You use a model from any provider.** Hindsight works with 25+ LLM providers, local ones included (Ollama, LM Studio and others), so the memory layer does not tie you to one vendor's model.
 
 **Mem0 is the stronger pick when:**
 

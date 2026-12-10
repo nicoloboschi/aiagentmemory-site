@@ -126,7 +126,7 @@ Mem0 has published several LoCoMo numbers. They use different algorithms, judges
 | 71.4 | Mem0, algorithm before April 2026 | Mem0 | README comparison table |
 | 91.6 | Mem0, April 2026 algorithm | Mem0 | v2-to-v3 migration guide |
 | 92.5 | Mem0 Platform, April 2026 algorithm | Mem0, on its managed platform | README |
-| 92 | Hindsight | Not stated on Mem0's comparison page | mem0.ai/compare/mem0-vs-hindsight |
+| 92 | Hindsight | Vectorize-run (AMB), shown on Hindsight's benchmark site too | mem0.ai/compare/mem0-vs-hindsight; benchmarks.hindsight.ai |
 | 78%, 80%, 95% | Mem0 OSS 2.1.0, with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5 | MemoryTax study (Shanghai Jiao Tong, not a memory vendor) | arXiv 2610.29823 |
 | 75.14% ± 0.17 | Zep, its own corrected run | Zep (May 2025 post, revised later) | Zep blog, read 9 Dec 2026 |
 
