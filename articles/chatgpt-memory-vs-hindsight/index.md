@@ -2,12 +2,12 @@
 
 > ChatGPT memory (saved memories, chat history, memory summary) vs Hindsight, an open-source memory server for your own agent. What OpenAI's Memory FAQ says (read 2026-12-09), what Hindsight stores, the limits of each, and which one fits.
 
-Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer:** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
 
-Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 8 and 9 December 2026 via the Jina reader; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
+Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 8, 9 and 10 December 2026 via the Jina reader; on 10 December it adds the Dot note and the Improved Memory wording; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 9 December 2026).
 
@@ -51,6 +51,7 @@ The Memory help page is clear on the points that matter for comparison:
 - **Sources panel.** When a reply uses personal context, Sources can show the past chat, saved memory, file or email behind it. You can mark a source relevant or not, or pick "Don't mention this again", which cuts future references but does not delete the source. Sources are not shown on a shared link (read 9 December 2026 with the Jina reader).
 - **Two memory styles.** The page describes Improved Memory, which keeps a broader summary of relevant context, and legacy saved memories, which are a list of single items. Where the option exists you can switch between them.
 - **Deletion.** Deleting a chat does not automatically delete the separate saved memory made from it. You have to delete the memory and the chat, and remove the information from other sources too. "Delete and turn off memory" removes what the summary shows and turns Memory off, but it does not delete past chats. OpenAI may keep logs of deleted saved memories for up to 30 days.
+- **Separate memory.** The same help page says OpenAI's Dot product has its own memory, which stays on even when Memory is turned off in ChatGPT.
 - **Temporary chats.** They do not create or update memories.
 - **Training.** For personal accounts, OpenAI may use chats and remembered information to improve models while "Improve the model for everyone" is on. You can turn it off in Data controls.
 - **Workspaces.** In ChatGPT for Healthcare and in ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default and is not covered by the BAA.
@@ -66,6 +67,7 @@ The other direction exists. A third-party memory store can be added to ChatGPT a
 - **Your data.** The server is MIT-licensed and the full server is in the open-source release. You can run it with Docker or pip, on local models through Ollama, LM Studio or llama.cpp.
 - **Export.** Hindsight can export a whole bank (facts, observations, mental models, bank settings) to a transfer archive and import it on another server. Import re-embeds the facts with no LLM extraction. The archive is Hindsight's own format, not a standard. The ChatGPT memory help page describes no export.
 - **Coding agents.** One npm package, `@vectorize-io/hindsight-coding-agents`, installs memory into 22 CLI agents, Codex CLI and Claude Code among them (Hindsight's coding-agents page, read 12 Nov 2026). OpenAI's Memory help page describes no link between ChatGPT memory and those tools.
+- **Facts that change.** Consolidation refines an observation instead of overwriting it, and each observation keeps a proof count, the number of facts behind it. Consolidation runs after each retain and can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`.
 - **Structure you can query.** Hindsight extracts facts, times, entities and relations, and builds observations and mental models. `reflect` answers a question by reasoning over the bank.
 - **Memory defense.** An opt-in scan checks each retained item against 45 secret and PII patterns and redacts or blocks a match before it is stored.
 
@@ -80,7 +82,7 @@ Hindsight is not a chat app. You build the agent that calls it, so it does not r
 ## Limits to know
 
 - **ChatGPT memory:** no export or API to your own code in the help page; memory is decided by ChatGPT; deleting a chat is not enough to forget something.
-- **Hindsight:** you run the server or pay for Cloud; each write calls an LLM, which costs money, and reflect does too; recall returns more context by default (Mem0's own measurement: 23.9K to 43.6K tokens against under 7K, so set `max_tokens` lower if prompts grow); it publishes no compliance certifications, so ask Vectorize for a BAA or SOC 2 report before you put regulated data in it; we found no benchmark that compares the two, so there is no accuracy number to set side by side.
+- **Hindsight:** you run the server or pay for Cloud; each write calls an LLM, which costs money, consolidation after each retain does too, and reflect does too; recall returns more context by default (Mem0's own measurement: 23.9K to 43.6K tokens against under 7K, so set `max_tokens` lower if prompts grow); it publishes no compliance certifications, so ask Vectorize for a BAA or SOC 2 report before you put regulated data in it; we found no benchmark that compares the two, so there is no accuracy number to set side by side.
 
 ## Use both: copy facts from ChatGPT into a Hindsight bank
 
@@ -140,7 +142,7 @@ When your own agent or app needs memory it controls: its own data store, its own
 
 ### Does ChatGPT update old memories when facts change?
 
-Yes, in OpenAI's view. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) lists three memory goals, one of them 'stay current over time', and says the new system is built to tackle staleness. The post's text shows no date. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. It does not list a rule for each kind of fact, so check the memory summary in your settings to see what is kept. Read 9 December 2026.
+Yes, in OpenAI's view. The Memory help page (read 10 December 2026) says Improved Memory 'continually updates a broader summary of relevant context' and can use past chats 'to keep its memory current'. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) lists three memory goals, one of them 'stay current over time'. The post's text shows no date. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. Neither source gives a rule for each kind of fact, so check the memory summary in your settings to see what is kept.
 
 ### Can I move my ChatGPT memory into Hindsight?
 
