@@ -1,17 +1,17 @@
 # LLM Context Window Comparison: Largest Models (2026)
 
-> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 9 December 2026, with long-context pricing.
+> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 10 December 2026, with long-context pricing.
 
 Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Which LLM has the largest context window?** As of 9 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x, DeepSeek V4 and Grok 4.3 models list 1M. Max output ranges from 64K to 384K.
+**Which LLM has the largest context window?** As of 10 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x and DeepSeek V4 models list 1M. xAI's newest model, grok-4.7, lists 500K. Max output ranges from 64K to 384K.
 
 The rest of this page is a sourced LLM context window comparison: hosted models, open-weight models, what long prompts cost, and why the biggest number isn't always the one to pick. If you want the basics first, read [what the context window of an LLM is](/articles/context-window-of-an-llm/).
 
 ## Which LLM has the largest context window?
 
-**The largest advertised context window belongs to Llama 4 Scout at 10M tokens (open weights, model card read 7 December 2026). Among hosted APIs, the top is about 1.05M tokens, the OpenAI GPT-6 models checked on 6 December 2026, followed by a large group at 1M.** The group at 1M includes the flagship models from OpenAI, Anthropic, Google, DeepSeek and xAI, plus several open-weight models such as Kimi K3, GLM-5.3 and MiniMax-M3.
+**The largest advertised context window belongs to Llama 4 Scout at 10M tokens (open weights, model card read 7 December 2026). Among hosted APIs, the top is about 1.05M tokens, the OpenAI GPT-6 models checked on 6 December 2026, followed by a large group at 1M.** The group at 1M includes the flagship models from OpenAI, Anthropic, Google and DeepSeek, plus several open-weight models such as Kimi K3, GLM-5.3 and MiniMax-M3. xAI's grok-4.7 is smaller, at 500K.
 
 Two cautions apply to any context window ranking:
 
@@ -37,36 +37,36 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | Google | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite), read 10 December 2026 |
 | DeepSeek | `deepseek-v4-pro` | 1M | 384K | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
 | DeepSeek | `deepseek-flash` | 1M | 384K | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/), read 10 December 2026 |
-| xAI | `grok-4.3` | 1M | not stated | [xAI models](https://docs.grok.com/docs/models) |
+| xAI | `grok-4.3` | 1M (checked 7 Dec only) | not stated | [xAI models](https://docs.grok.com/docs/models): not on that page when read 10 Dec |
 | xAI | `grok-4.7` | 500K | not stated | [xAI models](https://docs.grok.com/docs/models) |
 | Anthropic | All other Claude models | 200K | see each model's page | [Anthropic context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) |
 
 *OpenAI rows: checked 6 December 2026 and re-read 8 December (window, max output and prices unchanged). Google rows: window checked 6 December; Gemini 3.1 Pro's long-prompt price and the 3.8 Flash prices re-read 8 December. Anthropic, DeepSeek and xAI rows: checked 7 December 2026 and the Anthropic models page and DeepSeek and xAI prices re-read 8 December; all match. Model lineups change every few months; confirm on the provider page before you depend on a number.*
 
-*Re-read 9 December 2026: GPT-6.2 Astra's window, output limit and prices (1,050,000 in, 128,000 out, $8 / $40); the Anthropic models overview and context-window docs (1M window for the 5.x models, and the 200K line for all other Claude models); Gemini 3.1 Pro's limits and long-prompt price; Gemini 3.8 Flash's limits and price change on 1 January 2027; DeepSeek's 1M context, 384K output and off-peak and peak prices; and xAI's grok-4.7 at 500K, with its $2 / $6 price and the 200K long-prompt threshold. All match the table.*
+*Re-read 10 December 2026: GPT-6.2 Sol's window, output limit and prices (922,000 max input, 128,000 out, $2 in / $10 out, and the 272K rule); Anthropic's pricing page (Fable 5.2 $8 / $40, Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5 $0.10 up to 100K prompt tokens); Gemini's pricing page (Gemini 3.5 Flash-Lite $0.30 in / $2.50 out; Gemini 3.8 Flash $0.75 / $3.75 to 31 December 2026, $1.50 / $7.50 from 1 January 2027); DeepSeek's pricing page (deepseek-flash 1M context, 384K maximum output, DeepSeek-V4.1-Flash-1017, cache-miss prices off-peak and peak); and xAI's models page (grok-4.7, 500K, $2 / $6). All match the table. xAI's grok-4.3 is not on that models page today, so its 1M figure stays as checked on 7 December. Re-read 9 December 2026: the Anthropic context-window docs (1M window for the 5.x models, and the 200K line for all other Claude models) and Gemini 3.1 Pro's limits and long-prompt price.*
 
 A few things stand out:
 
 - **1M is the new default for newer Claude models.** Anthropic's context-window docs (read 9 December 2026) list the 1M models as Fable 5.x, Mythos 5.x, Opus 5.5 down to 4.6, Sonnet 5.5, 5 and 4.6, and Haiku 5.5. They say "Other Claude models have a 200k-token context window." The docs also list Claude Mythos 5.x at 1M; it is not in the table because we did not check its access or prices. Haiku 5.5 is the only one with a higher price for long prompts (over 100,000 tokens).
 - **OpenAI's window includes output.** All four GPT-6 models in the table allow up to 922,000 input tokens, leaving room for their 128,000-token output (OpenAI model pages, 8 December 2026).
 - **DeepSeek allows the longest output** in this list, at up to 384K tokens.
-- **xAI's newest model has a smaller window.** grok-4.7 lists 500K, half of the older grok-4.3.
+- **xAI's newest model has a smaller window.** grok-4.7 lists 500K on xAI's models page (read 10 December 2026). The 1M figure for grok-4.3 was last checked on 7 December; that model is not on the models page today.
 
 ## Cheapest models with a 1M-token window: price per 1M tokens
 
-Sorted by input price. Each row is from the provider's own pricing page, read on the date given (Anthropic and Gemini on 9 December 2026, DeepSeek on 7 December). Only models with a 1M-token window in the tables above are here.
+Sorted by input price. Each row is from the provider's own pricing page, read on the date given (Anthropic, Gemini and DeepSeek on 10 December 2026, except the Haiku row, read 9 December). Only models with a 1M-token window in the tables above are here.
 
 | Model (window) | Input per 1M | Output per 1M | Price changes with prompt length or time | Source |
 |---|---|---|---|---|
 | Claude Haiku 5.5 (1M) | $0.10 up to 100K-token prompts; $0.50 above | $0.50; $2.50 above 100K | Yes, above 100,000 tokens | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 9 Dec |
-| DeepSeek deepseek-flash (1M) | $0.15 off-peak; $0.30 at peak | $0.60 off-peak; $1.20 at peak | Peak hours cost double | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/), 7 Dec |
-| Gemini 3.5 Flash-Lite (1,048,576) | $0.30 | $2.50 | No | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 9 Dec |
-| Gemini 3.8 Flash (1,048,576) | $0.75 through 31 Dec 2026; $1.50 from 1 Jan 2027 | $3.75; $7.50 from 1 Jan 2027 | Yes, on 1 January 2027 | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 7 Dec |
-| Claude Sonnet 5.5 (1M) | $2 | $10 | No: standard price across the 1M window | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 9 Dec |
+| DeepSeek deepseek-flash (1M) | $0.15 off-peak; $0.30 at peak | $0.60 off-peak; $1.20 at peak | Peak hours cost double | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/), 10 Dec |
+| Gemini 3.5 Flash-Lite (1,048,576) | $0.30 | $2.50 | No | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 10 Dec |
+| Gemini 3.8 Flash (1,048,576) | $0.75 through 31 Dec 2026; $1.50 from 1 Jan 2027 | $3.75; $7.50 from 1 Jan 2027 | Yes, on 1 January 2027 | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 10 Dec |
+| Claude Sonnet 5.5 (1M) | $2 | $10 | No: standard price across the 1M window | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 10 Dec |
 | Gemini 3.1 Pro (1,048,576) | $2; $4 over 200K | $12; $18 over 200K | Yes, over 200K tokens | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 4 Dec |
-| OpenAI GPT-6.2 Sol (1,050,000) | $2; over 272K input tokens, 2x | $10 | Yes, over 272K input tokens | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), 8 Dec |
-| Claude Opus 5.5 (1M) | $4 | $20 | No | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 9 Dec |
-| Claude Fable 5.2 (1M) | $8 | $40 | No | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 9 Dec |
+| OpenAI GPT-6.2 Sol (1,050,000) | $2; over 272K input tokens, 2x | $10 | Yes, over 272K input tokens | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), 10 Dec |
+| Claude Opus 5.5 (1M) | $4 | $20 | No | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 10 Dec |
+| Claude Fable 5.2 (1M) | $8 | $40 | No | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 10 Dec |
 | OpenAI GPT-6.2 Astra (1,050,000) | $8 | $40 | Yes, over 272K input tokens | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-astra), 8 Dec |
 
 *Read the vendor page for the current rule: prices change, and the long-prompt rule decides the cost of a full window. Gemini 3.5 Flash-Lite's Google page lists one input price and no length tier.*
@@ -159,12 +159,13 @@ Treat the config value as a hint and the model card as the authority. Qwen3-8B's
 ## Choosing a model by context needs
 
 - **Under 128K tokens** (most chat and RAG apps): almost any current model fits. Choose on quality and price.
-- **128K to 1M tokens** (whole codebases, long contracts, long agent runs): any current Claude, GPT-6, Gemini 3.x, DeepSeek V4 or Grok 4.3 model. Check the long-context price tier.
+- **128K to 1M tokens** (whole codebases, long contracts, long agent runs): any current Claude, GPT-6, Gemini 3.x or DeepSeek V4 model (grok-4.7 has 500K). Check the long-context price tier.
 - **Over 1M tokens:** only Llama 4 Scout advertises it, and you host it yourself. Usually it's cheaper and more accurate to retrieve the relevant parts instead; see [techniques for extending an LLM's context window](/articles/extending-llm-context-window/).
 - **Running locally:** the limit is your GPU memory, not the model card.
 - **Agents whose history keeps growing:** no window holds months of sessions. An external memory layer such as [Hindsight](https://github.com/vectorize-io/hindsight) (MIT, full server open source) or Mem0 stores facts outside the model and sends back only the relevant ones.
   - **Win (Vectorize's own AMB runs, labelled "Run on AMB" on its benchmark page):** Hindsight reports 73.9 on BEAM 1M and 64.1 on BEAM 10M. On Mem0's comparison page, the same tests give Hindsight 73.9 against Mem0's 64.1 at 1M, and 64.1 against 48.6 at 10M. That page is Mem0's, not an independent test. Other vendors report higher BEAM scores under their own settings, Cognee and past.dev among them.
   - **Limit:** Hindsight sends more context per question. Mem0's measurement puts it at about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0, so it uses more of the window, not less. By default, writes also call an LLM.
+  - **Documents, not only memories:** since v1.3.0 (24 November 2026), a Hindsight knowledge bank stores PDFs and other files as passages. No LLM reads them at ingest, and search returns results within a token budget. Vectorize's own test (LegalBench-RAG mini, 87.2, ranked first) is labelled Vectorize-run; it is not an independent test.
   - See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 
@@ -192,5 +193,5 @@ Claude Haiku 5.5, at $0.10 per 1M input tokens for prompts up to 100,000 tokens 
 
 ### What does an open-weight 1M-token model cost through an API?
 
-DeepSeek's API model deepseek-flash has a 1M window. Its pricing page (read 7 December 2026) lists $0.15 per 1M input tokens on a cache miss off-peak and $0.30 at peak, and $0.60 and $1.20 per 1M output tokens. Off-peak rates are half the peak rates. Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday to Friday, excluding Chinese public holidays. The page names the model version as DeepSeek-V4.1-Flash-1017, the same family as the MIT-licensed open weights in the table above. The open weights are free to download; the hosted price is the API price.
+DeepSeek's API model deepseek-flash has a 1M window. Its pricing page (read 10 December 2026) lists $0.15 per 1M input tokens on a cache miss off-peak and $0.30 at peak, and $0.60 and $1.20 per 1M output tokens. Off-peak rates are half the peak rates. Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday to Friday, excluding Chinese public holidays. The page names the model version as DeepSeek-V4.1-Flash-1017, the same family as the MIT-licensed open weights in the table above. The open weights are free to download; the hosted price is the API price.
 

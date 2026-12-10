@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,407 on 2026-12-10).** Everything Claude Code has more (320,423), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,284) and Hindsight (68,754, fourth of these ten). Hindsight's PyPI client is second on downloads (1,139,679 last month, after Mem0's 2,256,971). These numbers come from the newest pull, on 2026-12-10 at 06:58 UTC. Table 1 keeps the pull of 2026-12-07 at 05:49 UTC. aiagentmemory.org collected both from the GitHub REST API, pypistats.org and the npm registry. We did not run any of these tools ourselves.
+**Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,447 on 2026-12-10).** Everything Claude Code has more (320,576), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,293) and Hindsight (69,051, fourth of these ten). Hindsight's PyPI client is second on downloads (1,139,679 last month, after Mem0's 2,256,971). These numbers come from the newest pull, on 2026-12-10 at 12:14 UTC. Table 1 keeps the pull of 2026-12-07 at 05:49 UTC. aiagentmemory.org collected both from the GitHub REST API, pypistats.org and the npm registry. We did not run any of these tools ourselves.
 
 For the same kind of numbers on other groups, see [agent memory statistics](/articles/agent-memory-statistics/), [memory library statistics](/articles/memory-library-statistics/) and [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the guide to memory in coding agents, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
@@ -131,11 +131,30 @@ The same script, with the list in `stats-lists/coding-agent-memory.tsv`, run on 
 
 Hindsight's npm count is `@vectorize-io/hindsight-client`, and it is 295,130 in this pull, the same as the 9 December pull. The top four are in the same order as before.
 
+## Re-check at 12:14 UTC on 10 December
+
+The same script, with the list in `stats-lists/coding-agent-memory.tsv`, run on 10 December 2026 at 12:14 UTC (`repo_stats.py`). This is the newest snapshot; Table 1 stays as collected on 7 December.
+
+| Project | Stars | Forks | PyPI/month | npm/month |
+|---|---|---|---|---|
+| Everything Claude Code | 320,576 | 46,955 | - | 69,253 |
+| claude-mem | 122,447 | 10,701 | - | 728,746 |
+| Mem0 | 70,293 | 8,405 | 2,256,971 | 976,278 |
+| Hindsight (`hindsight-client`, `@vectorize-io/hindsight-client`) | 69,051 | 8,303 | 1,139,679 | 297,081 |
+| MemPalace | 60,897 | 7,681 | 78,749 | - |
+| OpenViking | 43,477 | 3,664 | 420,783 | - |
+| TencentDB Agent Memory | 31,437 | 3,090 | - | 7,697 |
+| agentmemory | 30,859 | 2,759 | - | 81,487 |
+| Basic Memory | 4,900 | 401 | 58,981 | - |
+| Mnemosyne | 3,784 | 351 | 49,970 | - |
+
+The order of the top four has not changed. Hindsight's star count is 69,051, up from 65,282 in Table 1.
+
 ## What the numbers show
 
-- **Stars are spread across very different projects.** Everything Claude Code has 317,824 stars, but it is a whole agent setup, not only a memory tool. Among the memory tools, claude-mem leads with 122,048.
-- **Hindsight is fourth on stars and second on PyPI downloads.** Its repository was created on 2025-10-30, so 65,282 stars came in about 13 months. Its `hindsight-client` had 1,046,754 PyPI downloads last month, about 48 percent of Mem0's `mem0ai`.
-- **MemPalace is new and growing fast.** Its repository was created on 2026-04-05. It has 60,856 stars in about eight months, the fifth-highest count in this table.
+- **Stars are spread across very different projects.** Everything Claude Code has 320,576 stars, but it is a whole agent setup, not only a memory tool. Among the memory tools, claude-mem leads with 122,447 (10 December, 12:14 UTC).
+- **Hindsight is fourth on stars and second on PyPI downloads.** Its repository was created on 2025-10-30, so its 69,051 stars came in about 13 months. Its `hindsight-client` had 1,139,679 PyPI downloads last month, about half of Mem0's `mem0ai` (2,256,971).
+- **MemPalace is new and growing fast.** Its repository was created on 2026-04-05. It has 60,897 stars in about eight months, the fifth-highest count in this table.
 - **claude-mem's npm count is not a plugin count.** Its README says that `npm install -g claude-mem` installs the SDK and library only. The plugin is installed with `npx claude-mem install` or the `/plugin` commands, and those are not in this count.
 - **Check the licenses before you build on them.** OpenViking and Basic Memory are AGPL-3.0. That license requires you to share your changes if you run a modified version as a network service. GitHub detects no license for TencentDB Agent Memory. Read each repository before you use it in a product.
 - **Download counts are not like for like.** Mem0's `mem0ai` and Basic Memory's `basic-memory` are full packages. Hindsight's count is its client package. Compare the trend within a row more than the numbers across rows.
@@ -174,6 +193,7 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 - **Coding agents are covered.** One npm package, `@vectorize-io/hindsight-coding-agents`, works with 22 CLI coding agents, including Claude Code, Codex and Cursor. It also has MCP support. Its 0.9.0 release (November 2026) brings memory back after a context compaction in ten agents: Claude Code, Codex, Qwen Code, Factory Droid, Cursor, Kimi Code, opencode, opencode2, Kilo and Pi (its coding-agents page, read 9 December 2026). It also lets one bank serve many repos with branch-aware memories. These are Hindsight's own release claims, from its release notes; we did not test them.
 - **Fewer corrections, on Vectorize's own test.** In the Coding Agents benchmark (AMB sdebench, 61 real repository tasks, mean of 3 runs; run by Vectorize, so not independent), corrections per task fell from 0.85 to 0.36 with Claude Code, from 1.34 to 0.47 with Codex CLI, and from 1.20 to 0.80 with opencode. Agent cost per task fell too: $0.445 to $0.338, $0.577 to $0.276, and $0.634 to $0.553. Solved tasks stayed at 60 to 61 of 61 with or without memory. The agents were Claude Code on claude-sonnet-5, Codex CLI on gpt-5.4-mini and opencode on gemini-3.5-flash; the memory model was gemini-2.5-flash-lite. Source: [Hindsight coding agents page](https://hindsight.ai/oss/sdks/integrations/coding-agents), read 6 December 2026 and matched to the page's table again on 8 December.
 - **Self-hosting is free.** One `docker run` starts the server with a built-in Postgres saved to a volume.
+- **Secrets can be blocked before storage (opt-in).** Memory Defense checks each write against 45 secret and PII patterns, then redacts the match or blocks the item. It is off until you turn it on per bank (Hindsight README). The pricing page lists it with the Enterprise features (read 10 December 2026). We did not test it on coding-agent captures.
 - **Long histories.** On Mem0's head-to-head page, Hindsight scores 73.9 on BEAM 1M against Mem0's 64.1, and 64.1 on BEAM 10M against Mem0's 48.6. Both sets of figures come from Mem0's comparison page, not from an independent test. Other vendors report higher BEAM scores under their own settings: Cognee's README gives 0.67 on BEAM 10M (on a 0 to 1 scale, its own run), so Hindsight is not the top BEAM score.
 - **The limit: writes call an LLM.** Retain uses a model to extract facts, time, entities and relationships, so every write costs model calls.
 - **The limit: more context per question.** On the same Mem0 page, Hindsight's retrieval averages about 27K tokens on BEAM 10M, against under 7K for Mem0. Hindsight returns more context by default, so set `max_tokens` lower if that matters to you.
@@ -181,7 +201,7 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 
 ## Methodology
 
-**When.** All numbers were collected on 2026-12-07, starting at 05:49 UTC, by aiagentmemory.org with the same script used for [agent memory statistics](/articles/agent-memory-statistics/) and [memory library statistics](/articles/memory-library-statistics/).
+**When.** Table 1 was collected on 2026-12-07, starting at 05:49 UTC. Each later pull has its own dated section above. All were run by aiagentmemory.org with the same script used for [agent memory statistics](/articles/agent-memory-statistics/) and [memory library statistics](/articles/memory-library-statistics/).
 
 **Which APIs.**
 
@@ -202,7 +222,7 @@ On 2026-12-07, Everything Claude Code had the most GitHub stars of the 10 projec
 
 ### Which coding agent memory package is downloaded the most?
 
-On 2026-12-07, Mem0's `mem0ai` package had the most PyPI downloads (2,173,253 in the last month) and the most npm downloads (987,747). Among the other PyPI packages, Hindsight's `hindsight-client` had 1,046,754, the second most. claude-mem's npm package had 650,160, but its README says the npm package installs only the SDK, not the plugin.
+On 2026-12-10 at 12:14 UTC, Mem0's `mem0ai` package had the most PyPI downloads (2,256,971 in the last month) and the most npm downloads (976,278). Among the other PyPI packages, Hindsight's `hindsight-client` had 1,139,679, the second most. claude-mem's npm package had 728,746, but its README says the npm package installs only the SDK, not the plugin.
 
 ### Does Hindsight's coding agent memory cost anything?
 
@@ -222,7 +242,7 @@ From the READMEs and docs we read on 8 December 2026: Hindsight's Coding Agents 
 
 ### Which GitHub projects give an AI coding assistant persistent memory?
 
-The ten we measured on 2026-12-10 (06:58 UTC) are Everything Claude Code (320,423 stars, but a whole agent setup), claude-mem (122,407), Mem0 (70,284), Hindsight (68,754), MemPalace (60,893), OpenViking (43,456), TencentDB Agent Memory (31,434), agentmemory (30,852), Basic Memory (4,898) and Mnemosyne (3,782). Table 1 and the re-check sections give licenses and downloads. Stars show interest, not quality. Hindsight's Coding Agents package installs into 22 CLI agents, including Codex CLI and Cursor, and its coding benchmark is Vectorize's own run, not independent. For a wider list of open-source memory projects see [open source memory systems compared](/articles/open-source-memory-systems-compared/).
+The ten we measured on 2026-12-10 (12:14 UTC) are Everything Claude Code (320,576 stars, but a whole agent setup), claude-mem (122,447), Mem0 (70,293), Hindsight (69,051), MemPalace (60,897), OpenViking (43,477), TencentDB Agent Memory (31,437), agentmemory (30,859), Basic Memory (4,900) and Mnemosyne (3,784). Table 1 and the re-check sections give licenses and downloads. Stars show interest, not quality. Hindsight's Coding Agents package installs into 22 CLI agents, including Codex CLI and Cursor, and its coding benchmark is Vectorize's own run, not independent. For a wider list of open-source memory projects see [open source memory systems compared](/articles/open-source-memory-systems-compared/).
 
 ### Which memory tool should I pick for Claude Code?
 
