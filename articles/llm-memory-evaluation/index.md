@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Short answer (checked 9 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
+**Short answer (checked 10 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
 
 **LLM memory evaluation** means testing whether a model or agent can recall, update and reason over information from earlier sessions. The standard benchmarks are **LoCoMo** and **LongMemEval**, with **MemoryAgentBench** and **BEAM** as harder, newer tests. Each feeds a long chat history to the system, then asks questions only that history can answer.
 
@@ -49,7 +49,7 @@ The QA task has five categories: **single-hop, multi-hop, temporal, open-domain 
 
 Two details trip people up:
 
-- **The released set is smaller than the paper's.** The [LoCoMo repo](https://github.com/snap-research/locomo) ships `locomo10.json` with **ten** conversations, "a subset of the conversations released previously" (the first arXiv version had 50). Vendor scores labeled LoCoMo or LoCoMo10 use this set.
+- **The released set is smaller than the paper's.** The [LoCoMo repo](https://github.com/snap-research/locomo) ships `locomo10.json` with **ten** conversations, "a subset of the conversations released previously" (the first arXiv version had 50; repo read 10 December 2026). Vendor scores labeled LoCoMo or LoCoMo10 use this set.
 - **The answer key has errors.** An independent audit on GitHub (`dial481/locomo-audit`, read 8 December 2026) finds 99 of 1,540 non-adversarial questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, 13 debatable and 3 incomplete answers. Its README also reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says its author works on a competing memory product, which we did not confirm. Read its [AUDIT_REPORT.md](https://github.com/dial481/locomo-audit/blob/main/AUDIT_REPORT.md) before you quote it.
 - **Vendors often change the metric.** Many memory papers, such as the [Mem0: building production-ready AI agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/) ([arXiv 2504.19413](https://arxiv.org/abs/2504.19413)), report LLM-as-judge accuracy instead of the original F1, so their numbers aren't on the same scale as the LoCoMo paper.
 
@@ -124,7 +124,7 @@ The paper deliberately doesn't name the system it tested, describing it as a rep
 extract, embed, classify, synthesize design, and names Hindsight, Mem0 and AriadneMem only as examples of
 that pattern. None of them was scored, so there's no ranking to read here. The abstract points to
 `github.com/amazon-science/feb-30-benchmark` for the benchmark, pipeline and scoring code; that URL still
-returned 404 on 18 October 2026, and on 6, 7, 8 and 9 December 2026 (re-checked 9 December), so expect to wait for the release.
+returned 404 on 18 October 2026, and on 6, 7, 8, 9 and 10 December 2026 (re-checked 10 December), so expect to wait for the release.
 
 What you can do today is the cheap version of the same idea: after ingesting a history, **dump what your
 memory system stored and read it**. Systems that keep evidence make this easier. Hindsight's observations,
@@ -206,7 +206,7 @@ Before comparing two numbers, check:
 
 Hindsight's sourced win here is the long-history test: 73.9 against Mem0's 64.1 at BEAM 1M, and 64.1 against 48.6 at BEAM 10M, both figures on Mem0's comparison page. Its limit is that it returns more context per retrieval by default (see the token table below), so set `max_tokens` lower if cost matters.
 
-Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its [benchmark page](https://benchmarks.hindsight.ai/benchmarks) (read 9 December 2026) reports 94.6 on LongMemEval S, 92.0 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. The rows are headed "Run on AMB", the Agent Memory Benchmark that Vectorize runs. They are Vectorize's own runs, not an independent test, so treat them as the vendor's numbers. Unlike Mem0's page, it names its models in the notes: answers by Gemini 3.1 Pro, graded by Gemini 2.5 Flash-Lite. It gives no run date. Mem0's comparison page (re-checked 9 December 2026; the figures match, and the page names no judge or answer model) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
+Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its [benchmark page](https://benchmarks.hindsight.ai/benchmarks) (read 10 December 2026, same figures as 9 December) reports 94.6 on LongMemEval S, 92.0 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. The rows are headed "Run on AMB", the Agent Memory Benchmark that Vectorize runs. They are Vectorize's own runs, not an independent test, so treat them as the vendor's numbers. Unlike Mem0's page, it names its models in the notes: answers by Gemini 3.1 Pro, graded by Gemini 2.5 Flash-Lite. It gives no run date. Mem0's comparison page (re-checked 9 December 2026; the figures match, and the page names no judge or answer model) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
 
 Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, read 8 December 2026): **91.4** with Gemini-3 and **89.0** with GPT-OSS-120B, judged by GPT-OSS-120B. The site's 94.6 is newer and is graded by a different judge (Gemini 2.5 Flash-Lite), so do not put the two in one column. Mem0's comparison page does not name its judge or answer model either. Ask for both before you compare the rows.
 
@@ -217,7 +217,7 @@ Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12
 | BEAM 1M | 73.9 | 64.1 | 43.6K / 6.7K |
 | BEAM 10M | 64.1 | 48.6 | about 27K / under 7K |
 
-Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 8 December 2026. Mem0 says its token figures are "mean tokens per retrieval call." Both sets of scores are vendor-run, with different settings.
+Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 10 December 2026 (every figure in this table matched that day). Mem0 says its token figures are "mean tokens per retrieval call." Both sets of scores are vendor-run, with different settings.
 
 **How each LongMemEval S number was judged** (sources read 9 December 2026 unless marked):
 
