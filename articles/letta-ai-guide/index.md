@@ -7,6 +7,8 @@ Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-10
 
 **Letta** is an open-source platform for stateful AI agents, built by the team behind **MemGPT**. As of 10 December 2026, its memory is a set of Markdown files kept in a git repository (MemFS). The agent rewrites those files as it learns, and background "dreaming" subagents review recent conversations and update them. Its main product, **Letta Code**, is free under Apache 2.0 and runs on your own model keys. Letta Cloud hosting starts at $20 a month. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
 
+**Short answer on dreaming (checked 10 December 2026):** dreaming runs after a set number of agent steps, or when the context window is compacted. You choose which in `/sleeptime`. Letta publishes no latency or token figures for either trigger, so measure both on your own workload (Letta memory docs, read 6 and 7 December 2026).
+
 That's a big change from the Letta most tutorials describe. The old Python API server is retired, and a lot of guides online now point at code paths Letta no longer supports. This page sticks to what the current [Letta Code repository](https://github.com/letta-ai/letta-code) and [docs](https://docs.letta.com) say as of 9 December 2026. Letta Code's newest release is v0.34.98 (GitHub API, published 8 December 2026 at 18:56 UTC). v0.34.97 came out at 00:17 UTC that day, and v0.34.94 on 7 December 2026 at 20:18 UTC (GitHub API), and v0.34.93 on 6 December 2026 at 09:18 UTC.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
