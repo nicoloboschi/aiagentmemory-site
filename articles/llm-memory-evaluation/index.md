@@ -221,7 +221,7 @@ Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), rea
 
 | Score | Who ran it | Judge | Answer model |
 |---|---|---|---|
-| Hindsight 94.6 | Vectorize, on AMB; the page says the system published it ([benchmark page](https://benchmarks.hindsight.ai/benchmarks), read 9 December 2026) | Gemini 2.5 Flash-Lite | Gemini 3.1 Pro |
+| Hindsight 94.6 | Vectorize, "Run on AMB" ([benchmark page](https://benchmarks.hindsight.ai/benchmarks), read 9 December 2026) | Gemini 2.5 Flash-Lite | Gemini 3.1 Pro |
 | Mem0 94.4 | Mem0, on its comparison page (read 9 December 2026) | not named on the page | not named |
 | Hindsight 91.4 and 89.0 | Hindsight authors, arXiv 2512.12818, Table 3 (last read 8 December) | GPT-OSS-120B | Gemini-3 and GPT-OSS-120B, one per column |
 | Supermemory 81.6 and 85.2; Zep 71.2 | Their own report, copied into Table 3 | GPT-4o | the model named in each column |
