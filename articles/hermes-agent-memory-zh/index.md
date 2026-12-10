@@ -2,7 +2,7 @@
 
 > Hermes Agent 用 MEMORY.md（2,200 字符）和 USER.md（1,375 字符）记住内容，每次会话开始时加载一次，并用 SQLite 搜索历史会话。说明它的 9 个外部记忆插件怎么选，以及 Hermes 为什么会忘事。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Hermes Agent 的记忆由两个小文件加一份可搜索的历史组成。** 这两个文件都由 agent 自己管理：`MEMORY.md`（2,200 字符）存 agent 的笔记，`USER.md`（1,375 字符）存你的资料。两者在会话开始时加载进系统提示词。较早的对话存在 SQLite 里，需要时再搜索。还可以再加一个外部插件。
@@ -265,6 +265,14 @@ Hermes 的两个记忆文件有硬性上限：MEMORY.md 为 2,200 字符，USER.
 ### 为什么 Hermes 会保存一些我从没说过的事？
 
 在 v0.22.6（2026 年 11 月 2 日）之前，后台记忆审查可能把一次性请求变成长期偏好，Kanban 工作轮次也会像你亲口说的一样发给外部插件。v0.22.6 修复了这两点：审查只保存有用户消息或工具结果支持的事实（PR #80788），Kanban 轮次带有 kanban:dispatcher 作者标记（PR #144861）。运行 hermes update，然后用 memory 工具或 hermes journey delete 删除错误条目。
+
+### USER.md 和 MEMORY.md 分别放什么？
+
+MEMORY.md 存放 agent 自己的笔记：环境事实、约定和学到的东西。USER.md 存放你希望它了解的你：偏好、沟通风格和期望。Hermes 记忆文档（2026 年 12 月 10 日阅读）给出了这两个文件的分工和上限：MEMORY.md 2,200 个字符，USER.md 1,375 个字符，典型条目数分别是 8 到 15 条和 5 到 10 条。两个文件都会加载到每个会话中。
+
+### 重复使用的指令应该放在记忆里还是技能里？
+
+Hermes 记忆文档（2026 年 12 月 10 日阅读）说，如果 agent 每次运行循环任务都需要某个位置，把它写成技能往往比写成记忆条目更合适。技能只在相关时加载，也不占用 2,200 字符的预算。有两件事不会让 Hermes 记住内容：.env 中的变量（它们是凭据和设置，不是记忆），以及你顺便提到但没有要求保存的事实。请让它保存这个事实，或把它写进技能。
 
 ### Hermes v0.23.0 对记忆做了哪些改动？
 

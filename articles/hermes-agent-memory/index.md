@@ -2,12 +2,12 @@
 
 > Hermes agent memory uses MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its 9 memory providers and why Hermes forgets.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Hermes Agent memory** is, as of 8 December 2026, two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
+**Hermes Agent memory** is, as of 10 December 2026, two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) is an open-source (MIT) agent from Nous Research that runs in a terminal, the [Hermes Agent desktop app](/articles/hermes-agent-desktop/) or messaging apps (all sharing the same memory) and creates reusable skills from its own experience. This page covers each layer of its memory, the external providers, and what to check when memory seems broken. Details come from the official [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), re-read 8 December 2026 with the providers page and the v0.23.6 source: the two file caps, the 80% rule, the review budget and the memory tool's rules all match the page.
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) is an open-source (MIT) agent from Nous Research that runs in a terminal, the [Hermes Agent desktop app](/articles/hermes-agent-desktop/) or messaging apps (all sharing the same memory) and creates reusable skills from its own experience. This page covers each layer of its memory, the external providers, and what to check when memory seems broken. Details come from the official [Hermes memory docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), re-read 10 December 2026 (the memory page, with its example error, the 80% rule and the skill advice) and the providers page, with the v0.23.6 source: the two file caps, the review budget and the memory tool's rules all match the page. Hermes v1.0.0 is still the latest stable release on 10 December.
 
 ## What is Hermes Agent memory?
 
@@ -292,6 +292,14 @@ The two memory files stay under their caps, so they are not the source of growth
 ### Why does Hermes save things about me I never said?
 
 Before v0.22.6 (November 2, 2026) the background memory review could turn a one-off request into a standing preference, and Kanban worker turns reached external providers as if you had said them. v0.22.6 fixes both: the review saves only facts backed by a user message or tool result (PR #80788), and Kanban turns carry a kanban:dispatcher author (PR #144861). Run hermes update, then remove wrong entries with the memory tool or hermes journey delete.
+
+### What goes in USER.md and what goes in MEMORY.md?
+
+MEMORY.md holds the agent's own notes: environment facts, conventions and things it has learned. USER.md holds what you want it to know about you: preferences, communication style and expectations. Hermes's memory docs (read 10 December 2026) give those roles and the caps, 2,200 characters for MEMORY.md and 1,375 for USER.md, with typical sizes of 8 to 15 entries and 5 to 10 entries. Both load into every session.
+
+### Should a recurring instruction go in memory or in a skill?
+
+Hermes's memory docs, read 10 December 2026, say a location the agent needs on every run of a recurring task is often better as a skill than as a memory entry. A skill loads only when it is relevant and does not use up the 2,200-character budget. Two things do not make Hermes remember: variables in .env, which are credentials and settings, and facts you mention in passing without asking it to save them. Ask it to save the fact, or write it into a skill. The skills page on this site, Hermes Agent skills, covers how skills work.
 
 ### What did Hermes v0.23.0 change for memory?
 

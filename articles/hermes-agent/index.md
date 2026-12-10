@@ -1,13 +1,13 @@
 # Hermes Agent Install Guide (2026): Setup, Memory, Plugins
 
-> Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-09.
+> Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-10.
 
 Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 8 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
 
-This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 9 December 2026. The latest stable release is v1.0.0 (8 December 2026, GitHub API). It moved the ByteRover and RetainDB memory providers into Hermes Labs plugins. Canary builds are test builds, not releases. Every release's memory change is listed in the [hermes agent release notes](/articles/hermes-agent-release-notes-memory/).
+This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 10 December 2026: the installer addresses, the latest stable release (v1.0.0, 8 December 2026, still the newest on the GitHub API) and the memory docs all match this page. It moved the ByteRover and RetainDB memory providers into Hermes Labs plugins. Canary builds are test builds, not releases. Every release's memory change is listed in the [hermes agent release notes](/articles/hermes-agent-release-notes-memory/).
 
 **Hermes agent in short:** install it with the one-line script below, run `hermes setup` (or `hermes setup --portal` for a single Nous Portal sign-in that covers a model and four tools), and keep its built-in memory on. Add the Hindsight plugin only when you need a store the agent can search across many sessions.
 
@@ -18,7 +18,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
-| GitHub stars, NousResearch/hermes-agent | 269,618 | 9 Dec 2026, 20:14 CET | GitHub API (repos endpoint, read 9 Dec 2026 at 20:14 CET; 269,550 in the afternoon pull) |
+| GitHub stars, NousResearch/hermes-agent | 269,686 | 10 Dec 2026, 01:05 CET | GitHub API (repos endpoint, read 10 Dec 2026 at 01:05 CET; 269,618 on 9 Dec at 20:14 CET) |
 | Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 9 Dec 2026 | Hermes README; the installation docs give `https://hermesagent.com/install.ps1`, and both addresses returned the script on 9 Dec 2026 |
 | License | MIT text, plus a notice on Google OAuth client credentials for forks (GitHub's license field shows none as of 8 Dec 2026) | 8 Dec 2026 | LICENSE file in the repo, read 8 Dec 2026 |
 
@@ -135,7 +135,7 @@ In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% agains
 - In the v1.2.0 plugin release notes, retries for failed saves live only in memory. If the Hindsight server is down and Hermes crashes, those saves are lost.
 - Kanban workers and sub-agents created by `delegate_task` are not saved to memory, per the same release notes.
 - Hindsight does not replace the built-in files. Both run side by side.
-- More context per retrieval: by Mem0's measurement, Hindsight returns 23.9K tokens on LongMemEval and 43.6K on BEAM 1M, against under 7K for Mem0 at BEAM 10M. Lower `recall_max_tokens` if that is too much for your prompt.
+- More context per retrieval: by Mem0's measurement, Hindsight returns 23.9K tokens on LongMemEval, against 6.7K for Mem0 on the same test (3.6 times more). On BEAM 1M it is 43.6K. Lower `recall_max_tokens` if that is too much for your prompt.
 
 For a full comparison of how Hermes and OpenClaw handle memory, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/). New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/). For the plugin, see [Hermes Agent plugins](/articles/hermes-agent-plugins/).
 

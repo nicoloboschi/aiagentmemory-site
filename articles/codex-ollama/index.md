@@ -1,11 +1,11 @@
 # Ollama Launch Codex (2026): Local Models Setup and Memory
 
-> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama's Codex and context pages read 8 December 2026.
+> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama's Codex page re-read 10 December 2026; Hindsight's Codex sdebench numbers, dated.
 
-Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 8 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
+**`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 10 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
 
 ## Quick setup
 
@@ -121,9 +121,17 @@ Where Hindsight fits, with its sourced strengths:
 
 - **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M. Mem0's Platform scores 64.1 at 1M and 48.6 at 10M. Mem0's figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight). Hindsight's are its own Vectorize runs. Both are vendor-run, so check them on your own data. Other vendors self-report higher BEAM scores under their own settings, so this is not a ranking across the field.
 - **Open source.** The Hindsight server is MIT-licensed with the full feature set, so you can run the whole stack on your own machine.
-- **Coding sessions with Codex CLI.** In Hindsight's own coding-agent test (sdebench, run by Vectorize, so not independent), Codex CLI needed fewer corrections per task with Hindsight: 1.34 to 0.47. Agent cost per task went from $0.577 to $0.276. The memory model there was gemini-2.5-flash-lite, not a local model, and the Codex runs used gpt-5.4-mini. Memory did not change how many of the 61 tasks were solved: 60 or 61 either way.
+- **Coding sessions with Codex CLI.** In Hindsight's own coding-agent test (sdebench, run by Vectorize, so not independent), Codex CLI needed fewer corrections per task with Hindsight. Memory did not change how many of the 61 tasks were solved: 60 or 61 either way. The Codex runs used gpt-5.4-mini. The table below shows the memory model that was used in each setup.
 
-The limits: each memory write calls an LLM, so a local model makes every save slower. Recall also returns more context than a simple file. Mem0's comparison page (its own measurement, not ours) puts Hindsight at 3.6 to 6.5 times the tokens per retrieval of Mem0, for example 23.9K against 6.7K on LongMemEval. Set a lower `max_tokens` if your local context is tight. For one small project, Codex's own memory and an AGENTS.md file may be enough.
+Codex CLI on sdebench, mean of 3 runs per setup, 61 tasks each (AMB's results API, read 10 December 2026; Vectorize-run):
+
+| Setup | Corrections per task | Agent cost per task | Memory cost per task |
+|---|---|---|---|
+| No memory | 1.34 | $0.577 | none |
+| Hindsight, memory model gemini-2.5-flash-lite | 0.47 | $0.276 | not listed in AMB's results |
+| Hindsight, memory model gemma-4-26b-a4b | 0.67 | $0.19 | about $0.13 ingest, $0.003 queries |
+
+The limits: each memory write calls an LLM, so a local model makes every save slower. The Hindsight "agent cost" column leaves out memory cost. For the gemma row, AMB's results list about $7.8 of ingest per run, about $0.13 per task, so the all-in figure is about $0.32 per task, still under $0.577. The gemini row has no memory cost in those results, so compare it on agent cost only. AMB's results name gemma-4-26b-a4b as the memory model but do not say where it ran. Recall also returns more context than a simple file. Mem0's comparison page (its own measurement, not ours) puts Hindsight at 3.6 to 6.5 times the tokens per retrieval of Mem0, for example 23.9K against 6.7K on LongMemEval. Set a lower `max_tokens` if your local context is tight. For one small project, Codex's own memory and an AGENTS.md file may be enough.
 
 ## Which setup to start with
 
@@ -192,4 +200,8 @@ Neither Ollama's Codex page nor its ChatGPT Desktop page, both read 7 December 2
 ### How do I run Codex with Ollama on another computer?
 
 Ollama's Codex page does not cover this. Its FAQ shows OLLAMA_HOST=0.0.0.0:11434 to make the Ollama server listen on the network. The Codex profile example uses base_url http://localhost:11434/v1/, so point that value at the other machine. That last step is our inference, not on Ollama's page: test it on your own network first.
+
+### Does memory make Codex cheaper and fewer corrections with a local model?
+
+In Hindsight's own sdebench run (Vectorize-run, not independent), Codex CLI made 0.67 corrections per task with Hindsight and gemma-4-26b-a4b as the memory model, against 1.34 with no memory, and solved 60 or 61 of 61 tasks either way. Agent cost fell from $0.577 to about $0.19 per task. That figure leaves out about $0.13 of memory ingest per task, so all-in it is about $0.32. AMB's results do not say where the memory model ran, so this is not a local-only result.
 
