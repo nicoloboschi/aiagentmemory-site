@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 9 December 2026 against Anthropic's memory docs.
+**Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 10 December 2026 against Anthropic's memory docs.
 
 | Number (checked 9-10 Dec 2026) | Value | Source |
 |---|---|---|
@@ -14,8 +14,8 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window; the limit applies from Claude Code v2.1.309 (before that, on-demand files were not limited) | Claude Code memory docs, "Claude isn't following my CLAUDE.md" and "My CLAUDE.md is too large" |
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
-| Latest Claude Code release read | 2.1.341 (9 Dec 2026, 20:25 UTC); before it 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC) | Claude Code GitHub releases, read 10 Dec 2026 |
-| claude-mem GitHub stars | 122,382 (last push 9 Dec 2026, 19:51 UTC; GitHub API, read 10 Dec 2026); 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| Latest Claude Code release read | 2.1.341 (9 Dec 2026, 20:25 UTC); before it 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC). Its memory lines are RAM use and faster compaction; no CLAUDE.md or auto memory rule changed | Claude Code GitHub releases, read 10 Dec 2026 |
+| claude-mem GitHub stars | 122,404 (last push 10 Dec 2026, 05:16 UTC; GitHub API, read 10 Dec 2026 morning); 122,382 earlier that day; 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 9 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -274,11 +274,11 @@ They do different jobs. Built-in auto memory saves a few short notes about your 
 
 ### Does Claude Code remember things between sessions?
 
-Not by itself. Each session starts with an empty context window. Claude Code loads your CLAUDE.md files in full every session, and loads the first 200 lines or 25 KB of the auto memory index (MEMORY.md) when auto memory is on. Anything you said only in chat is gone when the session ends. Checked 9 December 2026 on Anthropic's memory docs.
+Not by itself. Each session starts with an empty context window. Claude Code loads your CLAUDE.md files in full every session, and loads the first 200 lines or 25 KB of the auto memory index (MEMORY.md) when auto memory is on. Anything you said only in chat is gone when the session ends. Checked 10 December 2026 on Anthropic's memory docs.
 
 ### How do I check which CLAUDE.md files Claude Code loaded?
 
-Run /context all in a session and read the Memory files list: it shows the CLAUDE.md and CLAUDE.local.md files that loaded at launch. A file missing there is invisible to Claude. /memory lists your memory file locations, including user and project CLAUDE.md files that do not exist yet. Anthropic's docs say CLAUDE.md is guidance Claude tries to follow, not enforced configuration, so vague or conflicting lines can still be missed. Checked 9 December 2026 on Anthropic's memory docs.
+Run /context all in a session and read the Memory files list: it shows the CLAUDE.md and CLAUDE.local.md files that loaded at launch. A file missing there is invisible to Claude. /memory lists your memory file locations, including user and project CLAUDE.md files that do not exist yet. Anthropic's docs say CLAUDE.md is guidance Claude tries to follow, not enforced configuration, so vague or conflicting lines can still be missed. Checked 10 December 2026 on Anthropic's memory docs.
 
 ### Do Claude Code subagents see my auto memory?
 
@@ -298,5 +298,5 @@ Yes. The memory folder belongs to the git repository, so all worktrees and subdi
 
 ### How do I check my CLAUDE.md for outdated or conflicting instructions?
 
-Run /doctor prompt-audit in a session (Claude Code v2.1.283 or later). Claude checks your CLAUDE.md, CLAUDE.local.md and AGENTS.md files, plus the rules, skills, commands and subagents under .claude/ and ~/.claude/, for instructions written for older models, references to files or commands that don't exist, and files that contradict each other. It returns findings with proposed edits and changes nothing until you ask. Checked 9 December 2026 on Anthropic's memory docs.
+Run /doctor prompt-audit in a session (Claude Code v2.1.283 or later). Claude checks your CLAUDE.md, CLAUDE.local.md and AGENTS.md files, plus the rules, skills, commands and subagents under .claude/ and ~/.claude/, for instructions written for older models, references to files or commands that don't exist, and files that contradict each other. It returns findings with proposed edits and changes nothing until you ask. Checked 10 December 2026 on Anthropic's memory docs.
 
