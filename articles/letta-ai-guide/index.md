@@ -1,6 +1,6 @@
 # Letta AI (formerly MemGPT): Memory, Dreaming and Pricing
 
-> What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), how to use it from Python, and its pricing.
+> What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), when dreaming runs (after a set number of steps or at context compaction), how to use it from Python, and its pricing.
 
 Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-10 · aiagentmemory.org
 
@@ -180,7 +180,7 @@ Letta fits when the agent itself is the product: a long-lived assistant or codin
 
 It fits less well when you want a memory layer to bolt onto an agent you already built in another framework, or a Python-first SDK. Tools like Mem0, Zep, Cognee and [Hindsight](https://github.com/vectorize-io/hindsight) are built as memory services that sit beside your agent rather than as the agent runtime.
 
-If you want Letta's "learns over time" idea but keep your own agent loop, look at Hindsight. Like dreaming, it consolidates in the background: related facts merge into **observations** that keep their evidence, and **mental models** hold standing answers that stay up to date. It has Python, Node/TypeScript, Go and CLI clients. Its server is MIT-licensed, and graph and temporal recall, consolidation, reflect and mental models are all in the open-source version. Memory Defense, a write scan, is one of the items Hindsight's pricing page lists under Enterprise (with SSO and audit logs), so check your plan before you count on it. Its Coding Agents package installs one memory setup into 22 CLI agents, including Claude Code, Codex and Cursor, so existing coding agents get memory without switching harness. On the long-history BEAM benchmark it reports 73.9 at 1M tokens and 64.1 at 10M, where Mem0's own comparison page shows Mem0 at 64.1 on 1M and 48.6 on 10M. Those are Vectorize's own runs, not independent ones; the [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists them next to other published scores.
+If you want Letta's "learns over time" idea but keep your own agent loop, look at Hindsight. Like dreaming, it consolidates in the background: related facts merge into **observations** that keep their evidence, and **mental models** hold standing answers that stay up to date. It has Python, Node/TypeScript, Go and CLI clients. Its server is MIT-licensed, and graph and temporal recall, consolidation, reflect and mental models are all in the open-source version. Memory Defense, a write scan, is one of the items Hindsight's pricing page lists under Enterprise (with SSO and audit logs; hindsight.ai/pricing, checked 10 December 2026), so check your plan before you count on it. Its Coding Agents package installs one memory setup into 22 CLI agents, including Claude Code, Codex and Cursor, so existing coding agents get memory without switching harness. On the long-history BEAM benchmark it reports 73.9 at 1M tokens and 64.1 at 10M, where Mem0's own comparison page shows Mem0 at 64.1 on 1M and 48.6 on 10M. Those are Vectorize's own runs, not independent ones; the [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists them next to other published scores.
 
 | | Letta (Letta's docs) | Hindsight (its README and pricing page) |
 |---|---|---|
