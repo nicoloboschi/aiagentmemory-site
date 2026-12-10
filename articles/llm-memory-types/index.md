@@ -226,6 +226,10 @@ Not by name. Its README (read 7 December 2026) describes four layers: L0 convers
 
 Hindsight's memory types are world facts (general knowledge, the semantic kind), experiences (the agent's own episodes, the episodic kind), observations (beliefs built from facts in the background, with the evidence kept) and mental models (standing answers kept up to date). Its list has no procedural type; the closest are mental models and pages, which the bank writes itself from its memories. Source: the Hindsight README on GitHub, read 8 December 2026 (its memory types section); the mapping to CoALA is ours.
 
+### How do memory types work together in agent planning?
+
+Planning happens in working memory. The agent pulls what it needs into working memory (past episodes, facts, the current goal), reasons over them to pick the next step, and then writes the result back. CoALA describes the episode part: during planning, earlier experiences are pulled back into working memory to reason over them. Procedural memory supplies the rules for how to plan (our reading). The planning patterns are covered in [AI agent planning memory](/articles/ai-agent-planning-memory/). Source: the CoALA paper (Sumers et al., arXiv 2309.02427), read 10 December 2026.
+
 ### What is an example of each type of AI agent memory?
 
 Working memory is the current messages and plan, and episodic memory is a past event, such as 'the deploy failed last Tuesday because the migration timed out'. Semantic memory is a fact, such as 'the user is vegetarian', and procedural memory is how to act, such as the system prompt and tool code. CoALA's own retail assistant example gives the agent write access to episodic memory (each customer interaction) and read-only access to semantic and procedural memory.

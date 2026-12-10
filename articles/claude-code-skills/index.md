@@ -99,6 +99,8 @@ The rule of thumb: if Claude should always know it, put it in CLAUDE.md. If Clau
 
 **Where do Claude Code skills go?** Personal skills in `~/.claude/skills/`, project skills in `.claude/skills/`, and plugin skills inside the plugin folder.
 
+**Are skills procedural memory?** Yes. A skill is the agent's stored how-to, the kind of memory covered in [procedural memory in AI agents](/articles/ai-agent-procedural-memory/). It loads only when the task matches its description.
+
 
 ## FAQ
 

@@ -113,7 +113,7 @@ Hindsight reports 94.6 on LongMemEval overall and 64.1 on BEAM at 10M tokens, wh
 
 The two get confused. **Temporal reasoning** is about answering questions that involve time correctly. **Memory decay** is about lowering the weight of old memories, or forgetting them, so they stop crowding out new ones. Decay can help "what's my latest address?" but hurts "what was my address in 2024?" Most agents need accurate time metadata first and decay second. The forgetting side is covered in [AI memory decay](/articles/ai-memory-decay/).
 
-For the write, store and retrieve steps that carry these facts, see [long term memory design for conversational AI](/articles/ai-agent-long-term-memory/).
+For the write, store and retrieve steps that carry these facts, see [long term memory design for conversational AI](/articles/ai-agent-long-term-memory/). For the memory type that holds dated events, see [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/).
 
 
 ## FAQ

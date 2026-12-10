@@ -62,19 +62,19 @@ A related approach, ReasoningBank (Ouyang et al., Google, [arXiv 2509.25140](htt
 
 ### Anthropic's learning loop: validated rules in a memory folder
 
-Anthropic's research post [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (November 6, 2026) shows the same loop emerging in Claude without a library. On a Continual Learning Bench 1.0 task, Claude answered database questions one per fresh session, was told the correct answer after each, and could write to a memory directory that persisted between sessions.
+Anthropic's research post [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (November 6, 2026; re-read 10 December 2026) shows the same loop emerging in Claude without a library. On a Continual Learning Bench 1.0 task, Claude answered database questions one per fresh session, was told the correct answer after each, and could write to a memory directory that persisted between sessions.
 
-What each model wrote is a progression from episodic notes to procedural rules:
+The post describes what each model wrote in prose, not in a table. Our summary of that prose, checked 10 December 2026 (the post has no per-model table, and some details are only in the full text):
 
-| Model | What ended up in the memory directory (Anthropic, November 2026) |
+| Model | What the post says it wrote in the memory directory |
 |---|---|
-| Claude Sonnet 4.6 | Scattered files, each with several untested guesses about why an answer was wrong |
-| Claude Opus 4.7 | One consolidated reference document, with checked facts marked apart from unconfirmed ones |
-| Claude Sonnet 5 | Each answer marked confirmed after grading, plus a correction when it had been wrong |
-| Claude Opus 5 | Closed the loop: most entries held a rule, how it knew the rule was true, earlier answers, and warnings about traps |
-| Claude Opus 5.5 and Sonnet 5.5 | Same validated rules; with memory they scored about as Opus 5 did, from a slightly higher no-memory baseline |
+| Claude Sonnet 4.6 | A scattering of files, each listing several untested guesses |
+| Claude Opus 4.7 | One consolidated reference document |
+| Claude Sonnet 5 | Each answer marked as confirmed after the grader had checked it |
+| Claude Opus 5 | Most entries included a rule |
+| Claude Opus 5.5 and Sonnet 5.5 | Both "closed the loop," with scores about the same as Opus 5 |
 
-The same post checks the other side too. In a Pokémon game run, Claude Sonnet 3.7 wrote 413 memory files, one for each battle, item and character it met. Claude Fable 5 kept a much smaller folder, nine files in two folders plus one top-level file, and progressed much further in the game (post re-read 7 December 2026). Writing less, but the right things, is the lesson.
+The same post checks the other side too. In a Pokémon game run, Claude Sonnet 3.7 wrote 413 memory files across 225 folders. Claude Fable 5 kept a much smaller folder, nine files in two folders plus one top-level file called `global.md`, and progressed much further in the game (post re-read 10 December 2026). Writing less, but the right things, is the lesson.
 
 Two findings matter for anyone designing writable procedural memory. First, Anthropic found it works best to tell Claude what memory is for, not how to use it: a fixed rule to "record only failures" cost Opus 5 and Opus 4.7 much of the gain memory gave them. Second, steering helped weaker models most: prompting Sonnet 4.6 to read its memory files before answering and to test its theories nearly doubled its score, while Sonnet 5 read its memory unprompted 9 times out of 10. Anthropic's offline "dreaming" pass, which checks such rules against the original transcripts and rewrites the wrong ones, is covered in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
@@ -201,7 +201,7 @@ Procedural memory is the agent's knowledge of how to do things. In the CoALA fra
 
 ### How do LLM agents learn procedural memory?
 
-Mostly by editing text, not weights. Agents rewrite their own instructions from feedback (LangMem's prompt optimizer), save working code as reusable skills (Voyager), or distill past trajectories into reusable workflows (Agent Workflow Memory, Memp). Anthropic's November 2026 tests show frontier Claude models doing this on their own: given a memory folder and the correct answer after each task, Opus 5 and later wrote validated rules with the evidence for each. Fine-tuning the model is the costly alternative.
+Mostly by editing text, not weights. Agents rewrite their own instructions from feedback (LangMem's prompt optimizer), save working code as reusable skills (Voyager), or distill past trajectories into reusable workflows (Agent Workflow Memory, Memp). Anthropic's November 2026 tests show Claude doing this on its own: given a memory folder and the correct answer after each task, Opus 5's entries mostly held a rule, and Opus 5.5 and Sonnet 5.5 closed the loop too. Fine-tuning the model is the costly alternative.
 
 ### Can an agent learn new procedures from feedback without retraining?
 

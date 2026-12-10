@@ -117,7 +117,7 @@ its summary and the variables it needs.
 **Is it safe to install skills from ClawHub?** Read the file and the scan result first. Treat third-party
 skills as untrusted code.
 
-**Do skills give the agent memory?** No. Use the workspace memory files or a memory plugin such as Hindsight.
+**Do skills give the agent memory?** Not facts about the user. A skill is stored how-to, the [procedural memory in AI agents](/articles/ai-agent-procedural-memory/) type. For facts, use the workspace memory files or a memory plugin such as Hindsight.
 
 Checked 2026-11-11 against the OpenClaw ClawHub and skill format docs. Commands may change between
 OpenClaw releases; run `openclaw skills --help` to check yours.
