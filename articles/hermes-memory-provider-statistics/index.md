@@ -11,16 +11,16 @@ Hermes Agent runs one external memory provider at a time, next to its built-in `
 
 ## Providers, with stars and downloads
 
-Collected 2026-12-10 06:57 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider. The 9 December table (18:27 UTC) is in the git history of this page.
+Collected 2026-12-10 12:23 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider. The 06:57 UTC table of the same day is in the git history of this page.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Mem0 | mem0ai/mem0 | 70,284 | 8,401 | 2023-06-20 | 2026-12-09 | Apache-2.0 | 2,256,971 | 977,665 |
-| 2 | Hindsight | hindsightai/hindsight | 68,753 | 8,255 | 2025-10-30 | 2026-12-10 | MIT | 1,139,679 | 295,130 |
-| 3 | OpenViking | volcengine/OpenViking | 43,456 | 3,664 | 2026-01-05 | 2026-12-10 | AGPL-3.0 | 420,783 | - |
+| 1 | Mem0 | mem0ai/mem0 | 70,293 | 8,405 | 2023-06-20 | 2026-12-09 | Apache-2.0 | 2,256,971 | 976,278 |
+| 2 | Hindsight | hindsightai/hindsight | 69,064 | 8,304 | 2025-10-30 | 2026-12-10 | MIT | 1,139,679 | 297,081 |
+| 3 | OpenViking | volcengine/OpenViking | 43,477 | 3,664 | 2026-01-05 | 2026-12-10 | AGPL-3.0 | 420,783 | - |
 | 4 | Supermemory | supermemoryai/supermemory | 32,159 | 2,818 | 2024-02-27 | 2026-12-10 | MIT | 219,340 | 1,025,028 |
-| 5 | Memori | MemoriLabs/Memori | 18,365 | 4,421 | 2025-07-24 | 2026-10-03 | NOASSERTION | 19,889 | - |
-| 6 | Honcho | plastic-labs/honcho | 8,448 | 1,027 | 2023-09-10 | 2026-12-09 | AGPL-3.0 | 267,219 | 127,603 |
+| 5 | Memori | MemoriLabs/Memori | 18,376 | 4,425 | 2025-07-24 | 2026-10-03 | NOASSERTION | 19,889 | - |
+| 6 | Honcho | plastic-labs/honcho | 8,451 | 1,027 | 2023-09-10 | 2026-12-09 | AGPL-3.0 | 267,219 | 130,040 |
 | 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 56 | 22 | 2026-10-10 | 2026-12-10 | MIT | - | - |
 
 Notes on the rows:
@@ -147,7 +147,7 @@ Each source below was opened on 8, 9 or 10 December 2026 for this update. The ta
 | [Hermes v1.0.0 release](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0), published 8 Dec 2026 12:23 UTC | ByteRover and RetainDB moved to Hermes Labs plugins; new users run `hermes plugins install byterover` or `retaindb` | Yes: the FAQ on removed providers |
 | Hermes repo, `plugins/memory` at tag v0.23.5 | Folders `byterover` and `retaindb` present | Yes |
 | Hermes repo, `plugins/memory` at tag v0.23.6 | Both folders gone; only `__init__.py`, `config_schema.py`, `query_rewrite.py` | Yes |
-| Stars and downloads | Pulled 9 Dec 2026, 18:27 UTC (table above; the 8 Dec table is in git history) | Yes |
+| Stars and downloads | Pulled 10 Dec 2026, 12:23 UTC (table above; the 06:57 UTC table is in git history) | Yes |
 | [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 10 Dec 2026 (the old nousresearch.com address redirects here) | Seven catalog and Memori rows with storage, cost, tool count, install and unique feature; ByteRover and RetainDB listed as Hermes Labs, unsupported; Mem0 pricing page shows Free and Custom plans | Yes: the new comparison table, and the Mem0 pricing line |
 
 ## Related
@@ -167,7 +167,7 @@ Seven external providers are in the Hermes memory providers docs (read 8 Decembe
 
 ### Which memory provider has the most adoption for Hermes Agent?
 
-Mem0 has the most GitHub stars (70,284) and the most PyPI downloads (2,256,971 last month) of the seven providers we measured, collected 10 December 2026 at 06:57 UTC. Hindsight is second on stars (68,753) and has about 1.14 million PyPI (1,139,679) and 295,130 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
+Mem0 has the most GitHub stars (70,293) and the most PyPI downloads (2,256,971 last month) of the seven providers we measured, collected 10 December 2026 at 12:23 UTC. Hindsight is second on stars (69,064) and has about 1.14 million PyPI (1,139,679) and 297,081 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
 
 ### Does Mem0 cost money when it is the Hermes memory provider?
 
