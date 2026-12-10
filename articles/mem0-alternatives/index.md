@@ -227,5 +227,5 @@ Read it with care. The BEAM and LongMemEval rows come from Mem0's own comparison
 
 ### Which Mem0 alternative can run fully on a local model?
 
-Hindsight and Cognee. Hindsight's server works with 25+ LLM providers, including Ollama, LM Studio and llama.cpp, and its self-hosted embedding default is a local model (BAAI/bge-small-en-v1.5, English only). Its decision model, hs-decide-1-flash (0.8B), has open weights you can run yourself. Cognee's README says since v1.6 (September 2026) it can build and search text memory with local models and no LLM key. Mem0's open-source library also runs on Ollama, with a local Qdrant store. Zep's self-hosting is enterprise-only, and Hindsight's Hermes plugin local mode still needs an LLM key.
+Hindsight and Cognee. Hindsight's server works with 25+ LLM providers, including Ollama, LM Studio and llama.cpp, and its self-hosted embedding default is a local model (BAAI/bge-small-en-v1.5). Its decision model, hs-decide-1-flash (0.8B), has open weights you can run yourself. Cognee's README says since v1.6 (September 2026) it can build and search text memory with local models and no LLM key. Mem0's open-source library also runs on Ollama, with a local Qdrant store. Zep's self-hosting is enterprise-only.
 

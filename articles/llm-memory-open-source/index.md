@@ -1,6 +1,6 @@
 # Open-Source Agent Memory on GitHub (2026): Stars, Licenses
 
-> GitHub projects for persistent memory for an AI assistant, compared (10 Dec 2026): license, stars, last push and free self-hosting. Hindsight (MIT), Mem0, MemPalace, Graphiti, Cognee.
+> Agent memory on GitHub, compared (10 Dec 2026): license, stars, last push and free self-hosting for 20 open-source projects. Hindsight (MIT), Mem0, MemPalace, Graphiti, Cognee.
 
 Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-10 · aiagentmemory.org
 
@@ -65,8 +65,7 @@ Several projects are **open core**: the repo is open, but some features or the b
 - **Supermemory:** the repo is MIT, but its self-hosting docs say the local server's "source is not in the public repository." It's a free binary under a "lite license," not code you can build.
 - **Cognee:** the core is Apache-2.0, but running the graph store on Postgres is a demo; "the production-ready version is available as a licensed product." Its changelog's newest release, v1.6.12 (4 December 2026), moves SQLite and Ladybug off object stores and adds Azure Blob Storage (docs.cognee.ai/changelog, read 10 December 2026).
 - **Letta:** the Letta V1 API server is retired to an `archive` branch. Current development is the Letta Code harness, which defaults to Letta Cloud but has a local backend.
-- **Hindsight:** MIT, with no open-core split: graph, temporal recall, consolidation, `reflect` and mental models are all in the open-source server. Its pricing page lists self-hosting as free with no usage limits. The paid part is the managed cloud. Its date reader, hs-date-1 (Hindsight 1.3.1, 2 December 2026), is MIT too: weights, training data and code are public (Vectorize's blog, 4 December 2026).
-- **AGPL projects (Honcho, Basic Memory):** free to self-host, but if you modify them and offer them as a network service, AGPL-3.0 requires you to publish your changes. Many companies' legal teams treat AGPL differently from MIT or Apache.
+- **Hindsight:** MIT, with no open-core split: graph, temporal recall, consolidation, `reflect` and mental models are all in the open-source server. Its pricing page lists self-hosting as free with no usage limits. The paid part is the managed cloud.- **AGPL projects (Honcho, Basic Memory):** free to self-host, but if you modify them and offer them as a network service, AGPL-3.0 requires you to publish your changes. Many companies' legal teams treat AGPL differently from MIT or Apache.
 - **Open licence, closed format:** even the MIT and Apache projects store memory in their own shape, and none reads another's. Letta exports `.af` agent files, Hindsight exports a bank as a transfer ZIP another Hindsight instance restores, Mem0 exports through its API; moving between them means an adapter or re-ingestion. Hindsight has a partial open format too: its experimental Observation Tree (v1.2.2, 19 November 2026) writes a bank's observations as Markdown files, one per topic, in Open Knowledge Format, the format the OKF Agent Memory project above also uses. The transfer ZIP is still Hindsight's own. The proposals to fix that are compared in [is there a standard format for agent memory?](/articles/open-agent-memory-format/)
 - **Source-available, not open source:** [aoci-code](https://github.com/aoci-spec/aoci-code) (3,253 stars) keeps a Git-versioned map of a codebase and database schema for coding agents to read, and is often listed with the projects above. Its licence is the Functional Source License 1.1 with an MIT future grant, so you may read and use the code but not compete with it until the grant converts two years after each release. That is a different thing from the MIT and Apache repos in the table, and it is worth knowing before you build a product on it.
 
@@ -188,7 +187,7 @@ Mnemosyne ships as one SQLite file and one pip install, with no server. Basic Me
 
 ### Which open-source memory systems are fully open, with no paid-only core?
 
-Hindsight, Graphiti, LangMem, MemPalace, Letta Code and Cognee's core can all be self-hosted from source under Apache-2.0 or MIT. Hindsight is the most complete of these: graph, temporal recall, consolidation and reflect are all in its MIT server. Its Memory Defense scan is listed under Enterprise on its pricing page. Watch for open-core limits: Mem0 moved graph memory to its paid platform, Cognee's Postgres graph backend is a demo with a licensed production version, and Supermemory's local server is a free binary whose source isn't public.
+Hindsight, Graphiti, LangMem, MemPalace, Letta Code and Cognee's core can all be self-hosted from source under Apache-2.0 or MIT. Hindsight is the most complete of these: graph, temporal recall, consolidation and reflect are all in its MIT server. Its Memory Defense scan is opt-in per bank. Watch for open-core limits: Mem0 moved graph memory to its paid platform, Cognee's Postgres graph backend is a demo with a licensed production version, and Supermemory's local server is a free binary whose source isn't public.
 
 ### Is there one GitHub repo that holds the whole AI memory?
 

@@ -63,7 +63,7 @@ The obvious shortcut is "RAG memory": embed every past message and search it lik
 
 **Changed facts.** "I live in NYC" from January and "I just moved to SF" from June both match "where do I live?" Plain RAG has no notion that one replaced the other. The [LongMemEval benchmark](https://arxiv.org/abs/2410.10813) (Wu et al., ICLR 2025) tests this as **knowledge updates**, along with multi-session reasoning, temporal reasoning, information extraction and abstention. Its authors found that commercial assistants and long-context LLMs show a 30% accuracy drop on memory across sustained interactions (abstract, read 10 December 2026).
 
-**Time.** "What did we decide in the last meeting?" needs to know which meeting was last. Chunk similarity doesn't encode order. Hindsight 1.3.1 (2 December 2026) reads the dates in a question with hs-date-1, a small MIT model with no LLM call. On 834 date tests written for dateparser (Hindsight's own, Vectorize-run), it scores 98.7%; dateparser scores 91.0% on the same tests. The limits: whole days only, and personal events such as "my birthday" give no date (Vectorize's blog, 4 December 2026).
+**Time.** "What did we decide in the last meeting?" needs to know which meeting was last. Chunk similarity doesn't encode order. Hindsight 1.3.1 (2 December 2026) reads dates in a question such as "last Tuesday" with its default reader, text2date: 16 languages, about a millisecond per question, with the old dateparser reader still available by setting `HINDSIGHT_API_QUERY_ANALYZER=dateparser` (its release blog, read 3 December 2026).
 
 **Noise.** Raw messages are full of small talk. A question about diet can retrieve ten "thanks!" messages that happen to sit near a food mention. Memory systems extract facts first, so the search runs over cleaner units. Mem0's paper reports its extraction-based approach saved more than 90% of token cost versus full context (a vendor-run evaluation; abstract read 10 December 2026, which does not name the benchmark).
 
@@ -206,6 +206,25 @@ This is the bare structure, and it runs as-is with chromadb. Three rules carry o
 In production, `remember()` is where a memory system earns its keep: extracting facts with an LLM, merging duplicates, and handling changes. Frameworks such as Mem0, Zep, Letta, LangMem and [Hindsight](https://github.com/vectorize-io/hindsight) do that part. Most of them are memory only, so you keep your RAG store next to them: we found no Drive or Notion-style connector for Hindsight, and its writes cost an LLM call each. Supermemory and Zep are the two that bundle document connectors with memory in one API (Zep's connectors come with its Flex plan and up, per its pricing page, read 9 December 2026). The merging step itself is covered in [memory consolidation in AI agents](/articles/memory-consolidation-ai-agents/). For the storage layer under both stores, see [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
 
 Hindsight now keeps documents too. Its knowledge banks (v1.3.0, 24 November 2026) store files as written, with no LLM at ingest, and a single reflect call can read a linked memory bank and knowledge bank together. A knowledge bank doesn't learn about people or connect chats; that stays with the memory bank. In Vectorize's support-agent benchmark, that linked setup answered 85% of questions correctly, against 75% with everything in memory and 71% with everything in documents (Vectorize-run, one run per setup). The limit to plan for: by default Hindsight returns more context per retrieval than Mem0 (3.6x to 6.5x, by Mem0's own measurement), so set `max_tokens` lower when the prompt budget is tight. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+
+## Where Hindsight fits, and where it doesn't
+
+[Hindsight](https://github.com/vectorize-io/hindsight) is one of the memory systems on this page. Its own docs and vendor-run tests give these strengths and limits. The benchmark numbers are Vectorize-run, not independent.
+
+**Where it is strongest:**
+
+- **Long histories.** On BEAM 10M it reports 64.1 against Mem0's 48.6 (Mem0's own comparison page; Hindsight's own site uses the same Vectorize-run score).
+- **Open source.** Its graph, temporal recall, consolidation, reflect and mental models are free to self-host, under MIT.
+- **Agents that learn.** Observations and mental models are refined as facts arrive, and `reflect` answers from stored memories.
+- **Coding agents and integrations.** One Coding Agents package covers 22 CLI agents, plus MCP and 60+ integrations.
+- **Model freedom.** It works with 25+ model providers, and can run fully local.
+
+**Where it is weaker:**
+
+- **More context per retrieval.** By default it returns more context than Mem0: 3.6x to 6.5x, by Mem0's own measurement. Set `max_tokens` lower when the prompt budget is tight.
+- **Writes cost more.** By default, retain and consolidation both call an LLM. `chunks` mode skips the retain call (no facts extracted), and `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false` turns off automatic consolidation.
+- **No document connectors.** Its integration list has no Google Drive, Gmail or Notion connector. Keep your document store beside it.
+- **Overkill for simple flows.** Its README says it "may be overkill" for simple n8n-style workflows.
 
 ## When to use RAG, memory, or both
 
