@@ -2,7 +2,7 @@
 
 > Agent Workflow Memory (ICML 2025): an LLM agent reuses routines from past runs. Paper: 35.5% vs 23.5% on WebArena, GPT-4 (authors' numbers), limits and code.
 
-Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. As of 8 December 2026, the best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt. Its own WebArena result with GPT-4 is 35.5% task success against 23.5% for BrowserGym; later work found the gain shrinks with newer models.
@@ -22,11 +22,11 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 | WebArena, GPT-4 | 35.5% task success vs 23.5% BrowserGym, 5.9 steps per task |
 | Mind2Web, GPT-4 | 45.1% step success vs 36.2% MindAct; task success 4.8% vs 2.0% |
 | Extra compute | 10.8% on top of action generation (ICML version, Table 11, checked 8 Dec) |
-| With newer models | ReasoningBank's re-run: +3.6 points on Gemini 2.5 Flash, -0.9 on Claude 3.7 Sonnet |
+| With newer models | ReasoningBank's Table 1, overall WebArena success vs no memory: +3.6 points on Gemini 2.5 Flash (44.1 vs 40.5), -0.9 on Claude 3.7 Sonnet (40.8 vs 41.7) |
 | Learns from failures | No, failed runs are discarded |
 | Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 491 GitHub stars (10 December 2026, GitHub API), research scripts, last pushed 22 December 2025, not archived |
 
-All results are the authors' own unless marked; the newer-model row is another team's re-run in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026. On 8 December 2026 the ICML PDF's Tables 3 to 6 and Table 11 were re-read; all match the figures here. The GitHub API gave 490 stars on 7 December 2026 and 491 on 8, 9 and 10 December 2026 (Apache-2.0, last push 22 December 2025, not archived; the repo metadata was read again on 10 December). Details and sources are in the sections below.
+All results are the authors' own unless marked; the newer-model row is another team's own run (ReasoningBank, Table 1, read 11 December 2026) in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026. On 8 December 2026 the ICML PDF's Tables 3 to 6 and Table 11 were re-read; all match the figures here. The GitHub API gave 490 stars on 7 December 2026 and 491 on 8, 9 and 10 December 2026 (Apache-2.0, last push 22 December 2025, not archived; the repo metadata was read again on 10 December). Details and sources are in the sections below.
 
 ## What is agent workflow memory?
 
@@ -219,7 +219,7 @@ A later step in this direction is MOV-Evol ([arXiv 2612.01258](https://arxiv.org
 
 ## Where Hindsight fits
 
-[Hindsight](https://github.com/vectorize-io/hindsight) is an MIT-licensed memory server. It doesn't implement AWM and doesn't induce executable workflows. What it gives you is the storage and learning layer around the same idea: an agent that improves from past experience. Its wins for this use: the full server is MIT-licensed and free to self-host, and it is ahead of Mem0 on long histories, with the limits below. Its limits: it does not run workflows, and in its default modes every retain calls an LLM.
+[Hindsight](https://github.com/vectorize-io/hindsight) is an MIT-licensed memory server. It doesn't implement AWM and doesn't induce executable workflows. What it gives you is the storage and learning layer around the same idea: an agent that improves from past experience. Its wins for this use: the full server is MIT-licensed and free to self-host, and it is ahead of Mem0 on long histories. On Mem0's comparison page, Hindsight scores 73.9 against Mem0's 64.1 on BEAM at 1M tokens, and 64.1 against 48.6 at 10M (Hindsight's numbers are Vectorize-run; Mem0's page lists them, and Hindsight's own site shows the same 73.9 and 64.1). The limits are below. Its limits: it does not run workflows, and in its default modes every retain calls an LLM.
 
 - **Experiences**: record each run and its outcome with `retain`; an LLM extracts the facts, time and entities.
 - **Observations**: related experiences are merged in the background into evidence-backed beliefs with quotes and a proof count, refined as new runs arrive instead of overwritten. Repeated outcomes on the same site can end up as one statement with its supporting evidence.

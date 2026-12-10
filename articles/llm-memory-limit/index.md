@@ -273,7 +273,7 @@ Seven, in rough order of effort: order the prompt, clear old tool output, summar
 
 ### Is a context window limit a bug?
 
-Usually not. It is the size the model accepts. Input over the limit fails with a 400 'prompt is too long' error, and a reply that runs into the limit stops with the stop reason model_context_window_exceeded (Anthropic's docs, read 7 December 2026). If an app says the window is full, first find which limit it hit: the model's size, the app's own cap, or a coding agent's session. To tell them apart, send a prompt of known length: a 400 'prompt is too long' error at that length is the limit. If the prompt is accepted but the model forgets earlier turns, that is a behaviour to test, not a size limit.
+Usually not. It is the size the model accepts. Input over the limit fails with a 400 'prompt is too long' error, and on Claude 4.5 models and newer, a reply that runs into the limit stops with the stop reason model_context_window_exceeded. Earlier Claude models return a validation error instead, unless you send the model-context-window-exceeded-2025-08-26 beta header (Anthropic's docs, read 11 December 2026). If an app says the window is full, first find which limit it hit: the model's size, the app's own cap, or a coding agent's session. To tell them apart, send a prompt of known length: a 400 'prompt is too long' error at that length is the limit. If the prompt is accepted but the model forgets earlier turns, that is a behaviour to test, not a size limit.
 
 ### How does a context window limit affect long-document processing? Give an example.
 

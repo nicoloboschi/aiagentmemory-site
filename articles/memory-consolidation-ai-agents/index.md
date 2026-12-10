@@ -102,7 +102,7 @@ Each row is the system's own description, read 5 to 10 December 2026 (the Claude
 | Claude memory tool (API) | Whenever Claude decides to, while it works; no scheduled pass | Claude itself creates, updates and deletes files under `/memories`; the tool's docs describe no separate consolidation step | Yes, a delete command exists and Claude can use it | [Claude memory tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) |
 | Claude Managed Agents (Dreams) | On demand: a job over a store and 1 to 100 past sessions | Writes a new store with duplicates merged and contradicted entries replaced | No: the input store is never modified | [Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview |
 
-## Numbers re-read on 5 to 10 December 2026
+## Numbers re-read on 5 to 11 December 2026
 
 Rows for Letta, Claude Dreams, Mem0 v3, LangMem and REM were re-opened on 7 December 2026; Mem0 v3, Hindsight's observations docs, the REM abstract, the Claude Dreams docs and the Letta sleep-time abstract were re-opened on 8 December 2026 and match. On 9 December 2026 the Mem0 v3 guide ("Single-pass ADD-only (one LLM call, no UPDATE/DELETE)") and the Dreams docs ("The input store is never modified", research preview) were read again and still say that. The Generative Agents HTML, the Zep paper's invalidation rule, the MemoryBank formula and the LangMem source were also re-opened on 8 December 2026, and match; the rest were read on 5 and 6 December.
 
