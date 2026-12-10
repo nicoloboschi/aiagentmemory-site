@@ -57,6 +57,8 @@ Claude's memory leans toward work. Anthropic's import guide says Claude "may not
 
 **Claude tidies its memory in the background.** On Pro, Max and Ultra, Claude now and then reviews your memory. It links related notes, merges duplicates and moves outdated lines under a History heading in the same note. Anthropic says it adds no new facts. Lines it removes are kept for up to 30 days, and you can ask support to restore them within 14 days. A custom data retention period, if your organization sets one, can also delete old entries (project memory is not affected).
 
+**Claude picks which memory to use, message by message.** With memory on, Claude looks for saved topics that match your message and uses them in the reply, with no setup. Anthropic's chat search and memory article says this is rolling out gradually on Pro, Max and Ultra. The article says the automatic lookup does not run in projects, Cowork tasks, shared chats, incognito chats, or chats with memory turned off. Projects keep their own memory rules, described above (read 10 December 2026).
+
 ## How to turn Claude memory on, off or reset it
 
 Steps for the current memory experience on web and desktop (Anthropic's help article, read 8 December 2026):
@@ -77,14 +79,14 @@ A few Team and Enterprise organizations still use legacy memory, which lives und
 
 ## How to import memory into Claude from ChatGPT or Gemini
 
-Anthropic's [import and export guide](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude) lists four steps. It was re-read on 9 December 2026. It lists imports as open on Free, Pro, Max, Ultra, Team and Enterprise plans, on the web and Claude Desktop:
+Anthropic's [import and export guide](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude) lists four steps (read 10 December 2026). The text we could read does not name which plans can import, so check the import option in your own Settings:
 
 1. **Export from the other assistant.** Use Anthropic's suggested prompt, which starts "I'm moving to another service and need to export my data" and asks for one code block of dated entries. Edit it to leave out anything sensitive.
-2. **Start the import.** In Claude, open Settings > Your Claude (older layout: Settings > Memory) and select **Start import**.
+2. **Start the import.** In Claude, open the import flow from Settings > Your Claude (older layout: Settings > Memory).
 3. **Paste and add.** Paste the text and click **Add to memory**. Claude stores it as individual entries.
 4. **Review.** Check the entries in the memory panel, then click **See what Claude learned about you** for a summary chat.
 
-Limits to know: only memory transfers, not chat history. The article calls memory imports experimental, so Claude may not keep every item. To **export** Claude's memory, ask in a chat: "Write out your memories of me verbatim, exactly as they appear in your memory," and save the result. Memory data is also included in a full account data export.
+Limits to know: only memory transfers, not chat history. The article says Claude's memory focuses on work topics, so it may not keep imported personal details unrelated to work. To **export** Claude's memory, ask in a chat: "Write out your memories of me verbatim, exactly as they appear in your memory," and save the result. Memory data is also included in a full account data export.
 
 If you're coming from ChatGPT, the guide on [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/) shows where to view what it saved before you export.
 
@@ -171,7 +173,7 @@ Both save facts across chats and let paid users search old chats. Claude keeps m
 
 ### How do I import my ChatGPT memory into Claude?
 
-Ask your old assistant to list everything it remembers about you (Anthropic provides a prompt), then in Claude go to Settings > Your Claude (older layout: Settings > Memory) and select Start import. Paste the text and click Add to memory. Anthropic's import article moves memory only, not chat history. Anthropic's import article, re-read 9 December 2026, lists imports as open on Free, Pro, Max, Ultra, Team and Enterprise plans, on the web and Claude Desktop, and calls memory imports experimental, so Claude may not keep every item.
+Ask your old assistant to list everything it remembers about you (Anthropic provides a prompt), then in Claude go to Settings > Your Claude (older layout: Settings > Memory), open the import flow, paste the text and click Add to memory. Anthropic's import article moves memory only, not chat history. Anthropic's import article (read 10 December 2026) says Claude's memory focuses on work topics, so it may not keep imported personal details unrelated to work.
 
 ### Is Claude's project memory separate from my other chats?
 

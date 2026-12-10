@@ -71,7 +71,7 @@ Two things to note. The summary is edited by prompting, not by ticking items in 
 
 **Yes. Since 26 March 2026, Gemini can import both your memories and your chat history from other AI apps, per [Google's announcement](https://blog.google/innovation-and-ai/products/gemini-app/switch-to-gemini-app/) (dated 26 March 2026, read 5 December 2026).** The same post renamed the "past chats" feature to "memory." Google doesn't name the source apps; it says "other AI apps."
 
-There are two separate imports, described on Google's [import page](https://gemini.google/import-memory/):
+Google's import page (read 10 December 2026) says compatibility and availability vary, the import is for users 18+, and it requires personalization in Gemini to be on. There are two separate imports, described on that [import page](https://gemini.google/import-memory/):
 
 - **Memories.** Copy Gemini's suggested prompt into your old AI app, let it write a summary of your preferences and context, then paste that summary into Gemini's import settings. It's a text summary, not a file transfer, so it carries only what the old app chooses to write.
 - **Chat history.** Request a data export from your old provider, then upload the ZIP under **Chat history import** in Gemini's settings. Google's limit is 5 GB per ZIP. Only the text of chats comes across; images and files generated in the old app, and project files, are not included. Imported chats show up in the chat list with an import icon, and you can delete one chat or a whole ZIP's worth at once.
