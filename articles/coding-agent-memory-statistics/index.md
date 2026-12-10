@@ -2,7 +2,7 @@
 
 > Statistics for 10 memory tools for coding agents: claude-mem, agentmemory, MemPalace, OpenViking, TencentDB Agent Memory, Mnemosyne, Basic Memory, Everything Claude Code, Mem0 and Hindsight. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-07.
 
-Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,332 on 2026-12-09; 122,048 in Table 1 on 2026-12-07).** Everything Claude Code has more (317,824), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,145) and Hindsight (65,282, fourth overall). Hindsight's PyPI client is second on downloads (1,046,754 last month, after Mem0's 2,173,253). These coding agent memory statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-07 at 05:49 UTC. We did not run any of these tools ourselves.
@@ -189,4 +189,8 @@ There is no single best one, and we did not run any of them. Pick by what you ne
 ### What is claude-mem and how does it store memory?
 
 claude-mem is an Apache-2.0 memory plugin for Claude Code. Nine Claude Code hook events send activity to a local worker, which keeps it in `~/.claude-mem/claude-mem.db` (SQLite), with Chroma for semantic search (its README, read 8 December 2026). Install with `npx claude-mem install`. Its README says analytics are on by default and `npx claude-mem telemetry disable` turns them off. Its npm package installs only the SDK, so its npm count is not a plugin count.
+
+### Can Claude Code and Codex read Hindsight memory as plain files?
+
+Yes, with the Strands Stash plugin source, `pipx install hindsight-stash`. It mounts one Hindsight bank as a folder: `pages/` holds knowledge pages Hindsight keeps current, and `memories/` holds observations grouped by topic, with an `index.md` in each folder. Hindsight's post (1 December 2026) says Claude Code, Codex or Kiro can read it with `ls`, `cat` and `grep`. It needs a Hindsight Cloud API key or a self-hosted server. If the Coding Agents package also runs, set `retainSessions` to false in its config so each session is saved once (Hindsight's own post, read 10 December 2026).
 

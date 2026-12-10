@@ -2,7 +2,7 @@
 
 > GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 9 Dec 2026, with what the Hermes docs say each one is for.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer:** on 9 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best. On DolphinBench, a benchmark run by Mem0's team, Mem0 scored highest on both Hermes setups we checked, and Hindsight beat Hermes's built-in memory on both (GPT-5.6-Luna and MiniMax M3). The full results are in the DolphinBench table below.
@@ -199,4 +199,8 @@ Not always. If the OpenViking endpoint is local and nothing is listening, the He
 ### What is OpenViking and how does it store memory for Hermes?
 
 OpenViking is an open-source context database under AGPL-3.0 that you host yourself, locally or in the cloud. It keeps memory in a filesystem-style layout you can browse like folders. The Hermes docs (read 8 December 2026) say it is for self-hosted knowledge management with structured browsing, and that it extracts memories when a session commits, into six categories: profile, preferences, entities, events, cases and patterns. DolphinBench Table 2 has no OpenViking row, so there is no benchmark number for it.
+
+### Can Hindsight run fully on my own machine inside Hermes?
+
+Yes, in two ways. `local_embedded` starts a local daemon with built-in PostgreSQL; embeddings and reranking run locally, but it needs an LLM provider API key, and the daemon stops after 5 minutes of inactivity. `local_external` connects to a Hindsight server you run yourself, with Docker or on your own host. The default `cloud` mode needs a Hindsight Cloud API key. Install with `hermes plugins install hindsight`, then `hermes memory setup` (Hindsight's Hermes integration page, read 10 December 2026; Hindsight's own docs, not independent).
 

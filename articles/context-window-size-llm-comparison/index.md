@@ -2,7 +2,7 @@
 
 > Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 9 December 2026, with long-context pricing.
 
-Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Which LLM has the largest context window?** As of 9 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x, DeepSeek V4 and Grok 4.3 models list 1M. Max output ranges from 64K to 384K.
@@ -103,6 +103,7 @@ Some providers charge a higher rate once a prompt passes a size threshold. This 
 | Google Gemini 3.1 Pro (preview; Google model page re-read 4 December 2026) | $2 / $12 | Over 200K tokens: $4 / $18 |
 | Google Gemini 3.8 Flash | $0.75 / $3.75 through Dec 31, 2026; $1.50 / $7.50 from Jan 1, 2027 | No separate long-context tier listed |
 | Anthropic Claude Opus 5.5 | $4 / $20 | Standard pricing across the 1M window |
+| Anthropic Claude Sonnet 5.5 | $2 / $10 | Standard pricing across the 1M window (Anthropic pricing page, read 10 December 2026: no prompt-length tier) |
 | Anthropic Claude Haiku 5.5 | $0.10 / $0.50 up to 100K-token prompts | Prompts over 100,000 tokens: $0.50 / $2.50 (Anthropic pricing, read 9 December 2026) |
 | xAI grok-4.3 | $1.25 / $2.50 | At or above 200K tokens: $2.50 / $5.00 |
 | xAI grok-4.7 | $2 / $6 | At or above 200K tokens: $4 / $12 |
