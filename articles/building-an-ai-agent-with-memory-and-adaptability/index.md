@@ -280,7 +280,7 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 | [Cognee](https://github.com/topoteretes/cognee) | Knowledge graph plus vector and relational stores | Apache-2.0; self-hosted, or Cognee Cloud. Its README (read 9 Dec 2026) says Postgres as the graph store is a demo feature |
 | [OpenViking](/articles/openviking-agent-memory/) | Memories, documents and skills as Markdown files in one `viking://` tree, extracted after each session commit | AGPL-3.0 server; needs an embedding model and a VLM |
 | [AWS AgentCore Memory](/articles/building-smarter-ai-agents-agentcore-long-term-memory-deep-dive/) | Records extracted from events by semantic, preference, summary or episodic strategies; `IngestData` writes to long-term memory directly | Managed AWS service, priced per stored record |
-| [Hindsight](https://github.com/vectorize-io/hindsight) | Facts and experiences on Postgres, consolidated into observations and mental models; 4-way recall (semantic, BM25, graph, temporal) | MIT, every feature self-hostable; `reflect` reasons over memories; BEAM 1M 73.9 and 10M 64.1 (vendor-run). Since v1.3.0 (24 Nov 2026) its knowledge banks keep documents as written, with no LLM reading them at ingest, apart from the memory bank ([Hindsight blog](https://hindsight.ai/oss/blog/2026/11/24/knowledge-banks)) |
+| [Hindsight](https://github.com/vectorize-io/hindsight) | Facts and experiences on Postgres, consolidated into observations and mental models; 4-way recall (semantic, BM25, graph, temporal) | MIT, every feature self-hostable; `reflect` reasons over memories; BEAM 1M 73.9 and 10M 64.1 (vendor-run). Since v1.3.0 (24 Nov 2026) its knowledge banks keep documents as written: no LLM reads them at ingest, only an embedding model. A knowledge bank does not learn about people; that is the memory bank's job ([Hindsight blog](https://hindsight.ai/oss/blog/2026/11/24/knowledge-banks)) |
 
 ### Scope, writes and deletes, system by system
 
@@ -299,7 +299,7 @@ The pattern: the libraries (Mem0, LangGraph, Hindsight banks) leave the scope to
 
 History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval (its benchmark cards, read 4 December 2026; the 8 December read confirmed the 27K BEAM 10M and 23.9K LongMemEval figures) against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
-Checked numbers for long-term memory, re-read 9 December 2026 from Mem0's comparison page, which lists both systems (every figure below matches the page on 9 December; the 8 December read agreed). All of them are vendor-run:
+Checked numbers for long-term memory, re-read 10 December 2026 from Mem0's comparison page, which lists both systems. The five scores and the Mem0 token figures (6.7K, 6.9K, 23.9K, 36.2K, 43.6K) match that day's read. The 27K BEAM 10M token figure was in the 8 December read and not in the 10 December page source, so treat it as last checked 8 December. All of them are vendor-run:
 
 | Test | Hindsight | Mem0 Platform |
 |---|---|---|

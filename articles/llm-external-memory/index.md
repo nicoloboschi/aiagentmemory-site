@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
+**Short answer (as of 10 December 2026):** AI agents have no memory by default. An agent has memory only if its code stores facts outside the model and searches them before each model call. Most setups use four memory types (working, episodic, semantic, procedural). Pick a tool by job: LangMem if you run LangGraph, Mem0 for an open-source library with one LLM call per write, Hindsight for long histories and agents that learn from past runs (its costs are an LLM call per write and more tokens per retrieval).
 
-**Short answer (as of 10 December 2026):** an agent has memory only if its code stores facts outside the model and searches them before each model call. Most setups use four memory types (working, episodic, semantic, procedural). Pick a tool by job: LangMem if you run LangGraph, Mem0 for an open-source library with one LLM call per write, Hindsight for long histories and agents that learn from past runs (its costs are an LLM call per write and more tokens per retrieval).
+**AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
 
 This guide covers what agent memory is, the four memory types, how memory systems write and retrieve data, how they're evaluated, and the main tools you can use today. The numbers and quotes in its dated tables were re-read between 5 and 10 December 2026, and each says where it came from.
 
@@ -17,7 +17,7 @@ This guide covers what agent memory is, the four memory types, how memory system
 
 **Agentic memory** means the same thing. The word "agentic" is used when the writer wants to stress that the memory belongs to an agent that acts on its own, not to a chat UI, but it names no different technology: the same write path, store and read path. Papers and vendors use "agent memory", "agentic memory", "memory layer" and "memory engine" interchangeably; the real differences are in storage model and hosting, compared in [LLM memory comparison](/articles/llm-memory-comparison/).
 
-So, do AI agents have memory? Only if someone builds it. A large language model is a stateless function: text in, text out. Its weights hold general knowledge from training (sometimes called **parametric memory**), but nothing about your user or yesterday's session. Each API call starts fresh.
+So, do AI agents have memory? Only if someone builds it. A large language model is a stateless function: text in, text out. Its weights hold general knowledge from training (sometimes called **parametric memory**), but nothing about your user or yesterday's session. Each API call starts fresh. For the same loop as ChatGPT, Claude and Gemini run it, see [how does memory work in AI](/articles/how-ai-memory-works/).
 
 What most people experience as "the agent remembers" is one of three things:
 
@@ -180,7 +180,7 @@ The table below lists the most used memory systems. On 9 December 2026 we checke
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,292 GitHub stars (GitHub API, read 10 Dec 2026; 70,220 on 8 Dec; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
+- **Mem0** has 70,293 GitHub stars (GitHub API, read 10 Dec 2026; 70,220 on 8 Dec; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`. The older `letta-ai/letta` repo is not archived (GitHub API, 6 Dec 2026), but its last push was 18 Oct 2026.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key. Its README says Postgres as the graph store is a demo feature, and the production version is a licensed product (read 9 December 2026).
