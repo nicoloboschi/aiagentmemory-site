@@ -2,16 +2,16 @@
 
 > Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Pick by job.** Pick Hindsight for long histories and for a full memory server you can self-host for free under MIT. Pick Graphiti or Cognee for self-hosted graph memory (both Apache 2.0). Pick Zep for managed temporal memory. Pick Letta if the agent should edit its own memory. Pick LangMem if you already run LangGraph. Stay with Mem0 for per-user memory in a chat app, where the prompt stays small.
 
-**Mem0 alternatives** (as of 9 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing. If Zep is the other option you are weighing, read [Zep vs Mem0](/articles/zep-memory-vs-mem0/) first.
+**Mem0 alternatives** (as of 10 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing. If Zep is the other option you are weighing, read [Zep vs Mem0](/articles/zep-memory-vs-mem0/) first.
 
 For long histories, Hindsight reports the widest lead over Mem0 on BEAM, the long-history benchmark. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval. Other vendors self-report BEAM scores too, under their own settings; the table below lists them.
 
-Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Mem0's pricing, and every price in the table, were re-read from the vendors' own pricing pages: Mem0, Letta and Hindsight on 9 December 2026, Zep, Cognee and Supermemory on 9 December as well. Cognee's price changed after October; the table has the new one. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
+Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Every price in the table was re-read on 10 December 2026 from the vendor's own pricing page: Mem0, Zep, Cognee, Supermemory and Hindsight on their pricing pages, and Letta on its Letta Code pricing page (docs.letta.com/letta-code/pricing), which its pricing link now redirects to. Cognee's price changed after October; the table has the new one. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -25,7 +25,7 @@ In April 2026 Mem0 shipped a new algorithm, described in its [README](https://gi
 - **Multi-signal retrieval.** Semantic, BM25 keyword and entity matching, scored in parallel and fused.
 - **Entity linking** across memories to boost retrieval.
 
-The same release changed the open-source SDK in ways that push some users to look elsewhere. The [v2-to-v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) states "Graph memory is removed from the open-source SDK," the `enable_graph` and `graph_store` options are gone, and "OSS has no graph memory replacement." Graph memory now lives on the Platform, where the [pricing page](https://mem0.ai/pricing) lists it only on the Custom plan (checked 9 December 2026).
+The same release changed the open-source SDK in ways that push some users to look elsewhere. The [v2-to-v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) states "Graph memory is removed from the open-source SDK," the `enable_graph` and `graph_store` options are gone, and "OSS has no graph memory replacement." Graph memory now lives on the Platform, where the [pricing page](https://mem0.ai/pricing) lists it only on the Custom plan (checked 10 December 2026).
 
 Mem0 is still a solid default for user-preference memory in chat apps. It also still leads on two measures in this article: the smallest context per retrieval (under 7K tokens on BEAM 10M, by its own measurement) and the top accuracy in DolphinBench, a test its team ran (see the table below). For how the library works, see [what is Mem0](/articles/what-is-mem0-ai/). The common reasons to switch are:
 
@@ -33,11 +33,11 @@ Mem0 is still a solid default for user-preference memory in chat apps. It also s
 2. You want facts that are **invalidated over time**, not only appended.
 3. You want the **agent itself** to manage memory, not a side service.
 4. You need **document and code ingestion** into a knowledge graph, not only chat facts.
-5. The hosted **limits and billing** don't fit: on Mem0's pricing page, checked 9 December 2026, the free plan needs your own LLM key after 30 days (50,000 adds and 10,000 retrievals a month), and anything more, including graph memory, is a sales-negotiated Custom plan.
+5. The hosted **limits and billing** don't fit: on Mem0's pricing page, checked 10 December 2026, the free plan needs your own LLM key after 30 days (50,000 adds and 10,000 retrievals a month), and anything more, including graph memory, is a sales-negotiated Custom plan.
 
 ## Mem0 alternatives at a glance
 
-| Tool | What it is | License | Self-host | Memory model | Hosted pricing (9 Dec 2026) |
+| Tool | What it is | License | Self-host | Memory model | Hosted pricing (10 Dec 2026) |
 |---|---|---|---|---|---|
 | **Zep** | Managed context graph service | Proprietary service | Enterprise BYOC only | Temporal context graph per user or account | Free 10,000 credits/mo; Flex $125/mo (50,000 credits, then $25 per 10,000) |
 | **Graphiti** | Zep's open-source graph framework | Apache 2.0 | Yes, with Neo4j, FalkorDB or Neptune | Bi-temporal knowledge graph with episodes | None (library) |
@@ -47,7 +47,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. It also s
 | **Supermemory** | Memory, RAG and user-profile API | Engine closed source; plugins MIT, SDKs Apache 2.0 | Free local binary up to 10,000 documents (not open source); self-hosted option on Scale ($399/mo) and Enterprise | Extracted facts, user profiles, hybrid search | Free ($5 usage); Pro $19/mo ($20 usage); Max $100/mo; Scale $399/mo |
 | **LangMem** | Memory library for LangGraph | MIT | Yes (library) | Extracted memories in LangGraph's store | None (library) |
 
-Sources for the prices: each vendor's pricing page. Zep, Letta, Cognee and Supermemory were re-read on 9 December 2026 (Supermemory's licence and self-hosting cells were corrected on 7 December); Hindsight's prices are from its pricing page, re-read 9 December 2026. Prices change often, so check the linked pricing page before you commit.
+Sources for the prices: each vendor's pricing page, all re-read on 10 December 2026 (Supermemory's licence and self-hosting cells were corrected on 7 December). Hindsight's Cloud prices are per operation (retain, recall, reflect, storage), so the table shows the two that matter most for a memory layer. Prices change often, so check the linked pricing page before you commit.
 
 **Honcho** is not in the table. It is the alternative for peer-centric modelling: AGPL-3.0 (GitHub API, 9 December 2026), self-hosted on PostgreSQL with the pgvector extension (its README). Under the AGPL, a modified copy run as a network service must publish its changes. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/).
 
@@ -210,15 +210,15 @@ It depends on what you need. For self-hosted graph or temporal memory, Graphiti 
 
 ### Does open-source Mem0 still have graph memory?
 
-No. Mem0's v2-to-v3 migration guide says 'Graph memory is removed from the open-source SDK' and that OSS has no replacement. Graph memory (entity linking) is now a Mem0 Platform feature, listed only on the Custom plan on Mem0's pricing page, checked 9 December 2026.
+No. Mem0's v2-to-v3 migration guide says 'Graph memory is removed from the open-source SDK' and that OSS has no replacement. Graph memory (entity linking) is now a Mem0 Platform feature, listed only on the Custom plan on Mem0's pricing page, checked 10 December 2026.
 
 ### Is Mem0 free?
 
-The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan: 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 and 10,000 once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Higher limits and graph memory are on sales-led Custom plans. Mem0's pricing page (re-opened 9 December 2026) is titled 'Free and custom plans' and lists only those two.
+The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan: 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 and 10,000 once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Higher limits and graph memory are on sales-led Custom plans. Mem0's pricing page (re-opened 10 December 2026) is titled 'Free and custom plans' and lists only those two.
 
 ### Which Mem0 alternative is cheapest?
 
-Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 9 December 2026.
+Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 10 December 2026.
 
 ### Is Hindsight's benchmark lead over Mem0 fair?
 

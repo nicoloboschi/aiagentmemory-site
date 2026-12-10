@@ -2,10 +2,10 @@
 
 > RAG vs agent memory: what retrieval-augmented generation is, how long-term memory differs (writes, updates, time, per-user scope) and how to combine both.
 
-Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-As of 9 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
+As of 10 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
 
 They use the same building blocks ([embeddings](/articles/vector-database-for-llm-memory/#embedding-models-for-agent-memory), vector search, reranking), which is why they're often confused. This page explains each one, the differences that matter, and how to run both in one agent.
 
@@ -86,7 +86,7 @@ The paper is [Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Tha
 | Mem0 | 66.88 | 64.20 | 66.40 |
 | Full context | 72.30 | 80.60 | 65.60 |
 
-Every figure in the table matches the paper's Table 3 (both LoCoMo columns and the LongMemEval column, re-checked 7 December 2026). The paper also tested MemOS, MemU, Nemori, MemoryOS, A-MEM and RecMem; all scored below Raw-RAG. Across seven benchmark and model settings (adding MEME and MemoryAgentBench), Raw-RAG came first in six. Its lead over the best memory system was 0.13 to 5.53 points.
+Every figure in the table matches the paper's Table 3 (both LoCoMo columns and the LongMemEval column; re-checked 10 December 2026 in the paper's arXiv HTML). The paper also tested MemOS, MemU, Nemori, MemoryOS, A-MEM and RecMem; all scored below Raw-RAG. Across seven benchmark and model settings (adding MEME and MemoryAgentBench), Raw-RAG came first in six. Its lead over the best memory system was 0.13 to 5.53 points.
 
 Why it won, per the authors: raw history keeps more of the evidence a question needs, and extraction throws some away. Even given full access to their own stores, the memory systems trailed raw evidence. So **keep the raw messages** next to whatever you extract.
 
@@ -203,7 +203,7 @@ This is the bare structure, and it runs as-is with chromadb. Three rules carry o
 
 In production, `remember()` is where a memory system earns its keep: extracting facts with an LLM, merging duplicates, and handling changes. Frameworks such as Mem0, Zep, Letta, LangMem and [Hindsight](https://github.com/vectorize-io/hindsight) do that part. Most of them are memory only, so you keep your RAG store next to them: we found no Drive or Notion-style connector for Hindsight, and its writes cost an LLM call each. Supermemory and Zep are the two that bundle document connectors with memory in one API (Zep's connectors come with its Flex plan and up, per its pricing page, read 9 December 2026). The merging step itself is covered in [memory consolidation in AI agents](/articles/memory-consolidation-ai-agents/). For the storage layer under both stores, see [vector databases for LLM memory](/articles/vector-database-for-llm-memory/).
 
-Hindsight now keeps documents too. Its knowledge banks (v1.3.0, 24 November 2026) store files as written, with no LLM at ingest, and a single reflect call can read a linked memory bank and knowledge bank together. A knowledge bank doesn't learn about people or connect chats; that stays with the memory bank. In Vectorize's support-agent benchmark, that linked setup answered 85% of questions correctly, against 75% with everything in memory and 71% with everything in documents (Vectorize-run, one run per setup). See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+Hindsight now keeps documents too. Its knowledge banks (v1.3.0, 24 November 2026) store files as written, with no LLM at ingest, and a single reflect call can read a linked memory bank and knowledge bank together. A knowledge bank doesn't learn about people or connect chats; that stays with the memory bank. In Vectorize's support-agent benchmark, that linked setup answered 85% of questions correctly, against 75% with everything in memory and 71% with everything in documents (Vectorize-run, one run per setup). The limit to plan for: by default Hindsight returns more context per retrieval than Mem0 (3.6x to 6.5x, by Mem0's own measurement), so set `max_tokens` lower when the prompt budget is tight. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 ## When to use RAG, memory, or both
 

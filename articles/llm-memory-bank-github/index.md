@@ -212,7 +212,7 @@ Yes. The mem0ai/mem0 repo is Apache-2.0 (GitHub API and README, checked 7 Decemb
 
 ### Is Hindsight fully open source?
 
-Its server is MIT-licensed (README, checked 5 December 2026) and includes graph and temporal recall, consolidation, reflect and mental models, with no open-core split. Self-hosting is free with no usage limits, per its pricing page (re-checked 9 December 2026). The paid parts are Hindsight Cloud and Memlake, the storage engine that runs on Enterprise only and is not in the open-source version. Two limits: it returns more context per retrieval than Mem0 by default, and each write calls an LLM.
+Its server is MIT-licensed (README, checked 5 December 2026) and includes graph and temporal recall, consolidation, reflect and mental models, with no open-core split. Self-hosting is free with no usage limits, per its pricing page (re-checked 10 December 2026). The paid parts are Hindsight Cloud and Memlake, the storage engine that runs on Enterprise only and is not in the open-source version. Two limits: it returns more context per retrieval than Mem0 by default, and each write calls an LLM.
 
 ### Which GitHub memory tool should I try first?
 
