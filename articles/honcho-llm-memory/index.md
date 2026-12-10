@@ -2,7 +2,7 @@
 
 > Honcho memory from Plastic Labs: a peer model under AGPL-3.0. Price ($2 per 1M tokens), self-hosting, the LLM it needs, and the 3.8.0 release (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.
@@ -303,6 +303,10 @@ On this page, yes. 'Honcho AI memory' is how many people search for Honcho, the 
 ### How do I run Honcho locally?
 
 Install the CLI with uv tool install honcho-cli, then run honcho start --setup. It asks for your LLM key and starts the API, the deriver, Postgres with pgvector, and Redis in Docker. From source, copy docker-compose.yml.example and .env.template, add your keys, and run docker compose up. Point the Python SDK at http://localhost:8000 with base_url.
+
+### Is a self-hosted Honcho server open to anyone on my network?
+
+It can be. Auth is off by default (AUTH_USE_AUTH=false in its .env.template and README, read 11 December 2026). Set AUTH_USE_AUTH=true before you expose the server to a network, and set AUTH_JWT_SECRET, which the README says is required then; generate one with python scripts/generate_jwt_secret.py. Mint tokens for local use with scripts/generate_jwt.py.
 
 ### Can Hermes Agent use Honcho as its memory?
 
