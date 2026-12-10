@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-1
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 8 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7, 8 and 9 December 2026 and matches what is written here (the text fetched on 9 December carries no date; an earlier read saw "last updated November 23, 2026"). On 9 December we checked the retention sentence, the iPhone duplicate rule, Hide from sidebar, the import steps, the Team Bot and group-chat lines, and the overview's app list (no Garmin or fitness app): all match. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). On 10 December we read xAI's Bots page text directly: the memory lines (lasting rules, saves without asking, per-Bot memory, reset keeps memory, delete erases it, import through Add to memory) still match. On 10 December we also read Hindsight's Grok Bot page: it still says the listing is "in review". Star counts are from the GitHub API on 10 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7, 8, 9 and 10 December 2026 and matches what is written here. On 10 December the page itself said "Last updated December 8, 2026" (earlier reads saw "last updated November 23, 2026", and the 9 December text carried no date). On 9 December we checked the retention sentence, the iPhone duplicate rule, Hide from sidebar, the import steps, the Team Bot and group-chat lines, and the overview's app list (no Garmin or fitness app): all match. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). On 10 December we read xAI's Bots page text directly: the memory lines (lasting rules, saves without asking, per-Bot memory, reset keeps memory, delete erases it, import through Add to memory) still match. On 10 December we also read Hindsight's Grok Bot page: it still says the listing is "in review". Star counts are from the GitHub API on 10 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -37,6 +37,7 @@ xAI publishes no memory size, expiry or price. This is what the sources do and d
 | What | Figure | Source |
 |---|---|---|
 | Grok Bot beta launch | 11 August 2026 | xAI's launch post (read 7 December 2026) |
+| Bots page date | "Last updated December 8, 2026" | xAI's Bots page (read 10 December 2026) |
 | Memory size limit | None published | xAI's Bots page (read 9 December 2026) |
 | How long a memory is kept | None published | same |
 | Export of memory | None documented | same |
@@ -158,7 +159,7 @@ No. On iPhone, duplicating a Bot copies its profile, settings, enabled skills, r
 
 ### Can I bring my memory from ChatGPT or Claude into a Grok Bot?
 
-Yes, with a prompt. xAI's Bots page (last updated 23 November 2026, read 9 December 2026) says to open Settings, then General, and choose Start import. Copy the prompt into a chat with your other assistant, paste its answer into the second box, and choose Add to memory. Grok Bot sends it to your primary Bot. The docs describe no file import.
+Yes, with a prompt. xAI's Bots page (last updated 8 December 2026, read 10 December 2026) says to open Settings, then General, and choose Start import. Copy the prompt into a chat with your other assistant, paste its answer into the second box, and choose Add to memory. Grok Bot sends it to your primary Bot. The docs describe no file import.
 
 ### How do I rebuild a Grok Bot and keep only the important memory?
 
