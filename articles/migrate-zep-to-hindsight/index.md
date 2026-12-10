@@ -114,7 +114,7 @@ For a big history, `retain_async=True` returns an `operation_id` at once and the
 
 Zep's guide for moving data from Mem0 says to use its Batch API for imports, not the real-time add call. Zep also says to poll the batch with `batch.get`, then check each item with `batch.list_items`, and not to rely on the `ingest.batch.completed` webhook alone, because Zep does not send it when a batch fails. The limits below are from each vendor's docs, re-read 10 December 2026: the 350 and 50,000 limits, the processing order and the timezone rule all match.
 
-Sources, read 6 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/v4/mem0-to-zep) (the batch, order and polling steps), [Zep, batch ingestion](https://help.getzep.com/v4/adding-batch-data) (the 350 and 50,000 limits, and processing order), and [Zep, zep-ingest](https://help.getzep.com/v4/zep-ingest) (the timezone rule).
+Sources, re-read 10 December 2026: [Zep, migrate from Mem0](https://help.getzep.com/v4/mem0-to-zep) (the batch, order and polling steps), [Zep, batch ingestion](https://help.getzep.com/v4/adding-batch-data) (the 350 and 50,000 limits, processing order, and "ontology is not retroactive"), and [Zep, zep-ingest](https://help.getzep.com/v4/zep-ingest) (called "the recommended path for backfills"; the timezone rule). The episode list reference (`page_size` 1 to 100, default 50; `next_cursor`) was re-read the same day. The batch docs say nothing about expired episodes being re-added, so this page states no such rule.
 
 | | Zep (v4 Batch API) | Hindsight (`retain_batch`) |
 |---|---|---|

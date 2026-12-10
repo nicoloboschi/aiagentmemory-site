@@ -15,9 +15,9 @@ Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-
 
 The design is small on purpose. Together the two files are about 1,300 tokens, always in context. Everything else (full transcripts, old tasks) stays out of the prompt until the agent searches for it. That split between always-loaded memory and on-demand recall is the same one described in [AI agent memory explained](/articles/ai-agent-memory-explained/). New to Hermes? The [Hermes Agent guide](/articles/hermes-agent/) covers install, setup and where each memory file lives.
 
-## Hermes memory numbers, checked 6-7 December 2026
+## Hermes memory numbers, checked 6-10 December 2026
 
-Each number below was read from its source on 6 December 2026, and the memory-file rows were re-read on 9 December 2026 and still match. The memory docs are Hermes's own page for the memory feature.
+Each number below was read from its source on 6 December 2026. The memory-file rows were re-read on 10 December 2026 and still match: the 2,200 and 1,375 caps, the 80% rule and the 67% (1,474 of 2,200) example on the Hermes memory docs page. The memory docs are Hermes's own page for the memory feature.
 
 | Number | Value | Source |
 |---|---|---|
@@ -205,6 +205,16 @@ The Hindsight plugin reads `~/.hermes/hindsight/config.json`. It does not read a
 | `idle_timeout` | `300` | Seconds before the local daemon stops (`local_embedded` only) |
 
 What this means in practice: a scheduled job or kanban worker does not teach Hermes anything unless you change those settings. The `hindsight_retain` tool still works in cron runs. Hindsight's doc calls the recall default a behavior change: recall used to return all three fact types, and now the default returns only observations. Raw facts come back only if you set the wider list.
+
+## What changed for memory in Hermes v1.0.0
+
+The v1.0.0 release (GitHub, published 8 December 2026, re-read 10 December 2026) has three memory items. Its notes list no change to `MEMORY.md` or `USER.md` themselves:
+
+- **ByteRover and RetainDB moved out of core.** They are now Hermes Labs plugins. Existing users are switched over with a one-time notice; new users run `hermes plugins install byterover` or `retaindb` (PR #159622).
+- **Memory providers get more input.** A provider now receives the model, the previous message and whether the session was resumed (same PR, #159622).
+- **Three memory plugins load again.** OpenViking, Honcho and Holographic import modules that moved in this release. The fix stops them from quietly falling back to built-in memory (PRs #157478 and #157837).
+
+The notes do not name the Hindsight plugin, so its changes are in its own section above.
 
 ## What changed for memory in Hermes v0.23.0
 
