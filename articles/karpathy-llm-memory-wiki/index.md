@@ -85,8 +85,8 @@ Each row comes from that project's own README, docs or release page. The date in
 | Option | Who writes the notes | How it finds notes | License, latest release, stars |
 |---|---|---|---|
 | Karpathy's LLM Wiki (the pattern) | The agent, from sources you put in `raw/` | `index.md` first; a search tool such as qmd past moderate scale | No code: an "idea file" in the gist |
-| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,895 stars (10 Dec 2026) |
-| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,965 stars (10 Dec 2026) |
+| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,897 stars (10 Dec 2026) |
+| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,964 stars (10 Dec 2026) |
 | [Obsidian CLI](https://obsidian.md/cli) | Any agent that can run a shell command | `obsidian search query="..."` on the running app | Obsidian's own; needs the current Obsidian installer, the Command line interface switch in Settings → General, and the app running (Obsidian's CLI page, read 8 Dec 2026) |
 | [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight-obsidian) | You. The vault stays the source; the plugin syncs one way into a Hindsight bank | A chat panel answers with `reflect` and cites the notes it used; beta | Hindsight; plugin release 0.4.1 (24 Nov 2026); repo has 50 stars, last push 24 Nov 2026 (GitHub API, 10 Dec) |
 

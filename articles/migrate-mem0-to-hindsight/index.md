@@ -38,7 +38,7 @@ mem0 = MemoryClient(api_key="YOUR_MEM0_API_KEY")
 def export_user(user_id):
     page = 1
     while True:
-        resp = mem0.get_all(filters={"user_id": user_id}, show_expired=True, page=page, page_size=50)
+        resp = mem0.get_all(filters={"user_id": user_id}, show_expired=True, latest_only=True, page=page, page_size=50)
         for memory in resp["results"]:
             yield memory
         if not resp.get("next"):
@@ -116,7 +116,7 @@ Hindsight has no import tool. Cognee's docs describe one for Mem0. You hand a Me
 - **Mem0's search scores and ranking.** Hindsight ranks results with its own recall, which runs four strategies in parallel and reranks them. The scores do not match.
 - **Mem0's filters.** Mem0 filters by `user_id`, `agent_id`, `run_id` and metadata. In this layout, the bank is the scope. Filter on metadata in recall, or rebuild the filter.
 - **Expiry dates.** Mem0 returns `expiration_date` on each memory and hides expired ones unless you pass `show_expired=True` (the code above does). The retain item fields in Hindsight's docs have no expiry field, so keep the date in metadata or in your own code.
-- **Corrected memories.** Mem0's `get` returns superseded (corrected) memories by default, labelled as history. If you load everything, Hindsight gets the old fact and the new one side by side, which is the stale-fact failure. Mem0's get-memories reference (read 10 December 2026) gives `latest_only: true` to return only the current memories, with superseded and merged ones left out. The export code above does not pass it yet: check that your SDK version accepts the parameter, then add it to the `get_all` call. Until you test it, skip any memory whose `replaced_by` is set. The schema lists that field on each memory, with the id of the memory that superseded it.
+- **Corrected memories.** Mem0's `get` returns superseded (corrected) memories by default, labelled as history. If you load everything, Hindsight gets the old fact and the new one side by side, which is the stale-fact failure. Mem0's get-memories reference (read 10 December 2026) gives `latest_only: true` to return only the current memories, with superseded and merged ones left out. The export code above now passes `latest_only=True`, the Python name for the same argument (the reference names `show_expired` the same way). We have not run it against a live account, so check that your SDK version accepts it, and skip any memory whose `replaced_by` is set. The schema lists that field on each memory, with the id of the memory that superseded it.
 - **Graph links.** The `get_all` reference shows memory text, dates and expiry only, with no relations field. Mem0's graph relations are not in this export. Hindsight's retain extracts entities and relationships from the text it loads, so it builds its own links.
 - **Compliance claims.** Mem0's comparison page lists SOC 2 Type 1 and HIPAA for Mem0. It lists Hindsight's compliance as "not publicly disclosed". If you need those certifications, check them before you move data.
 
@@ -145,7 +145,7 @@ Re-read on 10 December 2026: the LongMemEval, BEAM and token figures are on Mem0
 
 Mem0's page says its memory algorithm "leads across three major memory evaluations: LongMemEval, LoCoMo, and BEAM." Its own table does not show that. Mem0 is ahead only on LoCoMo (92.5 against 92). Hindsight is ahead on LongMemEval (94.6 against 94.4) and on both BEAM scales. Use the table, not the headline.
 
-Hindsight's best lead is long histories. On BEAM 1M and 10M it scores higher than Mem0. Mem0's page calls its LongMemEval gap "marginal", which is fair. Mem0 leads on LoCoMo and on tokens per retrieval, so a Mem0 switch is not a switch to a better system on every number. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server under MIT. Mem0 keeps graph memory (entity linking) and Dream (memory consolidation) on its Custom plan, per [Mem0's pricing page](https://mem0.ai/pricing), read 9 December 2026; its Free plan has neither.
+Hindsight's best lead is long histories. On BEAM 1M and 10M it scores higher than Mem0. Mem0's page calls its LongMemEval gap "marginal", which is fair. Mem0 leads on LoCoMo and on tokens per retrieval, so a Mem0 switch is not a switch to a better system on every number. Hindsight also ships its graph, temporal recall, consolidation and mental models in the open-source server under MIT. Mem0 keeps graph memory (entity linking) and Dream (memory consolidation) on its Custom plan, per [Mem0's pricing page](https://mem0.ai/pricing), read 10 December 2026; its Free plan has neither.
 
 The limit: Hindsight returns more context per retrieval by default. Mem0's own measurement shows 43.6K tokens against 6.7K on BEAM 1M. Set `max_tokens` lower if your agent has a small context budget. For a side-by-side view, read [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For the Hindsight side in full, read [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
