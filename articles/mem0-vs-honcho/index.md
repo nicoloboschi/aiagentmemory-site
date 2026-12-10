@@ -85,7 +85,7 @@ context = session.context(summary=True, tokens=2_000)
 
 Mem0 returns a list of facts you format yourself. Honcho can return an answer, a summary or a ready-made message list (`context.to_openai(...)`).
 
-## Benchmarks: both self-reported
+## Benchmarks: each side's own run
 
 | Benchmark | Mem0 | Honcho | Hindsight |
 |---|---|---|---|

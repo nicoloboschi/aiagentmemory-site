@@ -38,7 +38,7 @@ Read these with care:
 
 - **Honcho writes BEAM as a fraction (0.618) and Hindsight writes it as a percentage (73.9).** They probably measure the same score, but neither page says so. This page does not rank them on BEAM.
 - **The setups differ.** Honcho's runs use gemini-2.5-flash-lite as deriver and Claude Haiku 4.5 as dreamer and dialectic. Its evals page reports 62.6% on LongMem S for Haiku 4.5 alone, with the full conversation in context. The model setup behind Hindsight's site numbers is not in the sources we read.
-- **Both claim to lead.** Honcho says it is "Pareto-dominant" on accuracy, cost, speed and tokens across BEAM. Hindsight's site reports higher LongMemEval S and LoCoMo scores here. Both are self-reported.
+- **Both claim to lead.** Honcho says it is "Pareto-dominant" on accuracy, cost, speed and tokens across BEAM. Hindsight's site reports higher LongMemEval S and LoCoMo scores here. Each is the vendor's own run, not an independent one.
 
 ### One shared test: DolphinBench
 

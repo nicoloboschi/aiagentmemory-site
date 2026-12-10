@@ -193,7 +193,7 @@ If you want Letta's "learns over time" idea but keep your own agent loop, look a
 | Documents (PDFs, spreadsheets, audio) | Not covered in the Letta pages we read (7 and 8 Dec); its memory is Markdown files and skills | Knowledge banks (v1.3.0, 24 Nov 2026): stored as written and searched next to memory; Hindsight Cloud or self-hosted |
 | BEAM 1M and 10M | Not in the Letta pages we read for this update (7 Dec) | 73.9 and 64.1 (Hindsight's runs) |
 | Cost of each write | The agent edits its own files as it works; dreaming runs in background subagents, and Letta publishes no token figure for it | Retain and consolidation each call an LLM by default. `chunks` mode skips the retain call, and consolidation can be turned off (Hindsight docs, checked 8 Dec) |
-| Context per recall | Root memory files load on every turn; subfolders load only when the agent opens them (Letta MemFS docs) | About 24K to 44K tokens per retrieval by default, against about 7K for Mem0, by Mem0's own measure (its comparison page). Set `max_tokens` lower |
+| Context per recall | Root memory files load on every turn; subfolders load only when the agent opens them (Letta MemFS docs) | About 24K to 44K tokens per retrieval by default, against under 7K for Mem0, by Mem0's own measure (its comparison page). Set `max_tokens` lower |
 
 The main limit of Hindsight: it does not run the agent or its schedule, which Letta does. It is a memory layer you call from your own agent. Its BEAM numbers above are Vectorize's own runs, so check them against the leaderboard before you rely on them.
 

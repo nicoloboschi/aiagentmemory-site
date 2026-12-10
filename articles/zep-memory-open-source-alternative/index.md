@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is a full open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
-This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. The Zep, Cognee, Supermemory and Letta pricing pages were re-read on 9 December 2026 and match the table, and Graphiti's latest release is v0.32.1 (24 November 2026, GitHub API, read 9 December). Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page, read 10 December 2026. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
+This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. The Zep, Cognee, Supermemory and Letta pricing pages were re-read on 9 December 2026 and match the table, and Graphiti's latest stable release is v0.32.1 (24 November 2026, GitHub API, read 10 December). Its first 1.0 release candidate, v1.0.0rc1, is a prerelease published 9 December. Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page, read 10 December 2026. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -43,7 +43,7 @@ On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8
 
 ## Graphiti: the open-source core of Zep
 
-**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Graphiti 0.32.0 removed its Kuzu driver (its release notes; the 0.32.1 patch came on 24 November 2026), so a Kuzu setup has to move to one of these.
+**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Graphiti 0.32.0 removed its Kuzu driver (its release notes; the 0.32.1 patch came on 24 November 2026), so a Kuzu setup has to move to one of these. The 1.0 release candidate (v1.0.0rc1, a prerelease from 9 December, pip does not install it by default) requires a group ID on every ingest, read, update, delete and search call, and moves 57 database methods onto `graphiti.nodes` and `graphiti.edges` (its release notes).
 
 It builds a **context graph**: entities as nodes, facts as edges, and **episodes** (the raw ingested data) as provenance. Each fact has a validity window. When something changes, the old fact is invalidated, not deleted, so you can query what's true now or what was true last March. Retrieval is hybrid: embeddings, BM25 and graph traversal. You can define custom entity and edge types with Pydantic models.
 
@@ -172,7 +172,7 @@ As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at 
 
 ### Is Graphiti the same as Zep?
 
-No. Graphiti is an Apache 2.0 open-source framework for temporal graphs; Zep is a managed context service. The Graphiti README's Zep vs Graphiti table (read 8 December 2026) says Zep runs its own graph database service, Konig, while with Graphiti you bring Neo4j, FalkorDB, Amazon Neptune or Relate. Both give facts validity windows. Graphiti 1.0.0rc1 (9 December 2026) is a release candidate with breaking changes, so pin the version and read its migration guide before you upgrade from 0.x.
+No. Graphiti is an Apache 2.0 open-source framework for temporal graphs; Zep is a managed context service. The Graphiti README's Zep vs Graphiti table (read 8 December 2026) says Zep runs its own graph database service, Konig, while with Graphiti you bring Neo4j, FalkorDB, Amazon Neptune or Relate. Both give facts validity windows. Graphiti 1.0.0rc1 (9 December 2026) is a prerelease with breaking API changes. Group IDs become required on every write and read, so pin the version and read its migration guide before you upgrade from 0.x.
 
 ### Which Zep alternative keeps the history of a changed fact?
 
