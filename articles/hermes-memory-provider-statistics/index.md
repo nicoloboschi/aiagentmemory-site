@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ ·
 
 **Short answer:** on 9 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best. On DolphinBench, a benchmark run by Mem0's team, Mem0 scored highest on both Hermes setups we checked, and Hindsight beat Hermes's built-in memory on both (GPT-5.6-Luna and MiniMax M3). The full results are in the DolphinBench table below.
 
-Hermes Agent runs one external memory provider at a time, next to its built-in `MEMORY.md` and `USER.md` files. The providers and their install commands come from the [Hermes memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), read 7 December 2026. For the setup and the built-in files, see [Hermes Agent memory](/articles/hermes-agent-memory/).
+Hermes Agent runs one external memory provider at a time, next to its built-in `MEMORY.md` and `USER.md` files. The providers and their install commands come from the [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), read 10 December 2026. The old nousresearch.com address of that page now redirects there. For the setup and the built-in files, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
 ## Providers, with stars and downloads
 
@@ -44,6 +44,22 @@ The Hermes docs (read 8 December 2026) describe each provider in their own words
 | Holographic | Local-only memory with advanced retrieval, no external dependencies | `hermes plugins install holographic`; nothing else (SQLite is always available) | Local SQLite | Free |
 | Supermemory | Semantic recall with user profiling and session-level graph building | `hermes plugins install supermemory`; a cloud API key, or a self-hosted server | Supermemory Cloud or self-hosted | Supermemory pricing (cloud) / free (self-hosted) |
 | Memori | Agent-controlled recall with structured project and session attribution | An externally supplied `hermes-memori` CLI and provider integration, plus a Memori API key (not `hermes plugins install`) | Memori Cloud | Memori pricing |
+
+## Hermes docs comparison table, read 10 December 2026
+
+The Hermes docs have their own comparison table. It lists storage, cost, tool count, dependencies and the one feature each provider is known for. The rows below are copied from the [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), read 10 December 2026. The docs do not rank the providers, and the tool count is a count of tools, not a quality score.
+
+| Provider | Storage | Cost | Tools | Install | Unique feature (per the docs) |
+|---|---|---|---|---|---|
+| Honcho | Cloud or self-hosted | Paid or free | 5 | `hermes plugins install honcho` | Dialectic user modeling, session-scoped context |
+| OpenViking | Self-hosted | Free | 6 | `hermes plugins install openviking`, plus a server | Filesystem hierarchy, tiered loading |
+| Mem0 | Cloud or self-hosted | Free or paid | 4 | `hermes plugins install mem0` | Server-side LLM extraction, self-hosted or open-source modes |
+| Hindsight | Cloud or local | Free or paid | 3 | `hermes plugins install hindsight` | Knowledge graph, reflect synthesis |
+| Holographic | Local | Free | 2 | `hermes plugins install holographic` | HRR algebra, trust scoring |
+| Supermemory | Cloud or self-hosted | Free or paid | 4 | `hermes plugins install supermemory` | Context fencing, session graph ingest, multi-container |
+| Memori | Memori Cloud | Free or paid | 5 | `hermes-memori` CLI, not the plugin catalog | Tool-aware memory, structured recall |
+
+The same docs table also lists ByteRover and RetainDB as Hermes Labs plugins marked "unsupported". We left them out of the rows above, for the reason in the FAQ.
 
 ## How each one saves memory
 
@@ -113,25 +129,26 @@ Limits to weigh:
 
 ## Other providers in one line each
 
-- **Mem0** has the most downloads in the table in total (PyPI and npm together). Its own benchmark page is the source for the Mem0 numbers in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Its pricing page (checked 7 December 2026) lists a Free plan and a Custom plan, with no fixed monthly price.
+- **Mem0** has the most downloads in the table in total (PyPI and npm together). Its own benchmark page is the source for the Mem0 numbers in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Its pricing page (checked 10 December 2026) lists a Free plan and a Custom plan, with no fixed monthly price.
 - **Honcho** models the user over time. Its pricing (honcho.dev, checked 8 December 2026): $2.00 per 1M tokens stored, with context reads unlimited. A new account gets $5 of credits, and $5 more each month once a card is added. See [Honcho LLM memory](/articles/honcho-llm-memory/).
 - **OpenViking** is a context database with a filesystem-style layout. See [OpenViking agent memory](/articles/openviking-agent-memory/).
 - **Supermemory** is a hosted or self-hosted fact store. See [Supermemory alternatives](/articles/supermemory-alternatives/).
 - **Holographic** is a local SQLite store. See [holographic memory for AI agents](/articles/holographic-memory-ai-agent/).
 
-## What we re-checked on 8 and 9 December 2026
+## What we re-checked on 8, 9 and 10 December 2026
 
-Each source below was opened on 8 or 9 December 2026 for this update. The table says what we saw.
+Each source below was opened on 8, 9 or 10 December 2026 for this update. The table says what we saw.
 
 | Source (opened 8 Dec 2026 unless marked) | What it says | Matches this page |
 |---|---|---|
 | [arXiv 2609.24971](https://arxiv.org/html/2609.24971v2), Table 2 (HTML, opened 9 Dec 2026) | All 15 accuracy, cost and median-latency values for the five Hermes rows with GPT-5.6-Luna and MiniMax M3, plus the three Claude Code accuracy values (26.33, 32.33, 35.83); Hindsight has no Claude Code row | Yes: every value in the DolphinBench table and the Claude Code sentence |
-| [Hermes memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), opened 9 Dec 2026 | Seven "Best for" lines, one per provider | Yes: the "best for" column matches all seven |
-| [Hermes memory providers docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers) | Seven catalog providers and the Hermes Labs ByteRover and RetainDB plugins; "best for", install and storage lines | Yes: the "What the Hermes docs say" table copies them |
+| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 9 Dec 2026 | Seven "Best for" lines, one per provider | Yes: the "best for" column matches all seven |
+| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers) | Seven catalog providers and the Hermes Labs ByteRover and RetainDB plugins; "best for", install and storage lines | Yes: the "What the Hermes docs say" table copies them |
 | [Hermes v1.0.0 release](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0), published 8 Dec 2026 12:23 UTC | ByteRover and RetainDB moved to Hermes Labs plugins; new users run `hermes plugins install byterover` or `retaindb` | Yes: the FAQ on removed providers |
 | Hermes repo, `plugins/memory` at tag v0.23.5 | Folders `byterover` and `retaindb` present | Yes |
 | Hermes repo, `plugins/memory` at tag v0.23.6 | Both folders gone; only `__init__.py`, `config_schema.py`, `query_rewrite.py` | Yes |
 | Stars and downloads | Pulled 9 Dec 2026, 18:27 UTC (table above; the 8 Dec table is in git history) | Yes |
+| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 10 Dec 2026 (the old nousresearch.com address redirects here) | Seven catalog and Memori rows with storage, cost, tool count, install and unique feature; ByteRover and RetainDB listed as Hermes Labs, unsupported; Mem0 pricing page shows Free and Custom plans | Yes: the new comparison table, and the Mem0 pricing line |
 
 ## Related
 

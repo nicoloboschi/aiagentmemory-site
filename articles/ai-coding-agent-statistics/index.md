@@ -2,7 +2,7 @@
 
 > GitHub stars, forks, licenses and monthly npm and PyPI downloads for 12 AI coding agents, including Claude Code, Codex CLI and OpenClaw. Collected 2026-12-09.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,923 on 2026-12-09. Codex CLI has the most npm downloads: 118,911,511 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
@@ -46,7 +46,7 @@ Downloads can rise from CI runs, not only from people using the tool. Treat a ga
 
 ## Where Hindsight fits
 
-Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 8 December 2026 (the page lists 22 install commands; opencode and opencode2 are two of them). Its docs then described one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in ten agents, Claude Code, Codex and Cursor among them. These are Hindsight's own release claims.
+Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 10 December 2026 (the page's install commands name 22 agents; opencode and opencode2 are two of them). Its docs then described one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in ten agents, Claude Code, Codex and Cursor among them. These are Hindsight's own release claims.
 
 **Coding benchmark (SDE-Bench, Vectorize-run).** Hindsight's docs cite one coding benchmark: [SDE-Bench on Agent Memory Benchmark](https://agentmemorybenchmark.ai/dataset/sdebench), read 2026-12-06. It gives a coding agent 61 bug-fix tasks, where the obvious fix fails a hidden test, three runs each, with and without Hindsight. Vectorize runs Agent Memory Benchmark, so these numbers are Vectorize's, not independent ones. Every row solved 99% or 100% of the tasks, with or without memory. What moved is how often the agent had to be corrected, and what each task cost.
 
@@ -59,7 +59,7 @@ Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory s
 | opencode (gemini-3.5-flash) | gemini-2.5-flash-lite | 100% → 99% | 1.20 → 0.80 (−33%) | $0.63 → $0.55 |
 | opencode (gemini-3.5-flash) | gemma-4-26b-a4b | 100% → 100% | 1.20 → 0.07 (−95%) | $0.63 → $0.30, plus $0.003 memory |
 
-Mean of 3 runs per task, from the table on the SDE-Bench page. A correction is a time you had to stop the agent and explain a project decision it got wrong. Agent Memory Benchmark shows no memory cost for the flash-lite rows, so those cost cells are the agent's own cost. The gemma-4 setup also has a one-time load of $0.13 per task to seed the bank from the repo's history. The solved rates in the table were re-computed from the AMB results API on 9 December 2026 (mean of three runs per row); all six match. That API summary has no correction or cost field, so those cells are as shown on the SDE-Bench page, read 6 December 2026.
+Mean of 3 runs per task, from the table on the SDE-Bench page. A correction is a time you had to stop the agent and explain a project decision it got wrong. Agent Memory Benchmark shows no memory cost for the flash-lite rows, so those cost cells are the agent's own cost. The solved rates in the table were re-computed from the AMB results API on 9 December 2026 (mean of three runs per row); all six match. That API summary has no correction or cost field, so those cells are as shown on the SDE-Bench page, read 6 December 2026.
 
 Limits to know:
 
@@ -109,6 +109,23 @@ Limits to know:
 
 ## December 2026 update
 
+**Re-check: 10 December, 05:39 UTC.** The same script (`repo_stats.py`, list `stats-lists/coding-agents.tsv`), about eleven hours after the 9 December table, which stays as collected. Stars rose for all six large projects against that table: OpenClaw +23, Hermes Agent +143, OpenCode +84, Claude Code +73, Codex CLI +40, Gemini CLI +14. Several npm totals match the 9 December pull to the digit.
+
+| Project | Stars | Forks | PyPI/month | npm/month |
+|---|---|---|---|---|
+| OpenClaw | 395,946 | 83,134 | - | 13,499,376 |
+| Hermes Agent | 269,749 | 61,599 | - | - |
+| OpenCode | 232,114 | 31,795 | - | 4,337,470 |
+| Claude Code | 158,718 | 25,257 | - | 68,988,487 |
+| Codex CLI | 137,805 | 21,821 | - | 118,911,511 |
+| Gemini CLI | 109,844 | 15,126 | - | 2,295,916 |
+| OpenHands | 95,259 | 12,791 | 258,292 | - |
+| Cline | 72,157 | 8,077 | - | 327,732 |
+| Goose | 57,492 | 6,780 | - | - |
+| Aider | 50,410 | 5,171 | 307,611 | - |
+| Continue | 36,646 | 5,623 | - | 25,705 |
+| Roo Code | 24,227 | 3,443 | - | - |
+
 **Table replaced: 9 December, 18:27 UTC.** The same script, about two days after the 7 December table. Stars rose for all six large projects: OpenClaw +116, Hermes Agent +604, OpenCode +401, Claude Code +217, Codex CLI +219, Gemini CLI +85. Last-month npm downloads: Codex CLI 118,911,511 (7 December: 115,771,003), Claude Code 68,988,487 (68,031,453), OpenClaw 13,499,376 (13,755,301, down), OpenCode 4,337,470 (4,152,515), Gemini CLI 2,295,916 (2,170,517), Cline 327,732 (330,750, down). PyPI: OpenHands 249,513 (232,190) and Aider 314,075 (322,153, down). The monthly figures are a rolling 30-day window, so a fall is normal. The 7 December table is in the git history of this page.
 
 Compared with the 11:54 UTC pull earlier on 7 December, the order by stars did not change. In about ten hours OpenClaw gained 46 stars, Hermes Agent 113, OpenCode 96, Claude Code 34, Codex CLI 28 and Gemini CLI 21. The npm and PyPI counts were the same in both pulls. The monthly count is a rolling 30-day window, so old days drop out. Read these as the latest pull, not as a trend. The 5:50 UTC, 6 December, 1 December, 4 December and 20 November numbers are in the git history of this page.
@@ -132,7 +149,7 @@ Codex CLI (@openai/codex) had 118,911,511 npm downloads in the last month on 202
 
 ### Does Hindsight work with these coding agents?
 
-Hindsight's Coding Agents package (@vectorize-io/hindsight-coding-agents) lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, on its coding-agents page, checked on 8 December 2026. Gemini CLI is not on that list, so do not assume it works with Gemini CLI.
+Hindsight's Coding Agents package (@vectorize-io/hindsight-coding-agents) lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, on its coding-agents page, checked on 10 December 2026 (22 agent names in its install commands). Gemini CLI is not on that list, so do not assume it works with Gemini CLI.
 
 ### Does Hindsight cut how often a coding agent needs correcting?
 
