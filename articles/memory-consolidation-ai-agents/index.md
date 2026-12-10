@@ -2,7 +2,7 @@
 
 > Memory consolidation merges duplicate agent memories and fixes conflicts. Compares self-reflection, sleep-time and invalidation patterns, with dated numbers from each paper or vendor.
 
-Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 10 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
@@ -231,6 +231,8 @@ Consolidation is a lossy, LLM-driven rewrite of your data. These are the failure
 **Compounding drift.** Summaries of summaries lose detail at each level. Reflections built on reflections can move far from what was actually said. Keep raw episodes as the ground truth and rebuild derived layers when needed.
 
 **Memory can get worse as it is rewritten.** A May 2026 study had an LLM rewrite agent trajectories into a memory bank that it updated after every run. Memory use first rose, then fell, and could drop below a no-memory baseline. Even when it consolidated from ground-truth solutions, GPT-5.4 failed 54% of the ARC-AGI problems it had solved without memory. The same trajectories gave different memories under different update schedules. A control that kept only the raw trajectories stayed competitive, and in the authors' controlled stream test, keeping raw episodes doubled accuracy against forced consolidation. Their advice is to treat raw episodes as evidence and gate consolidation on purpose instead of firing it after every interaction ([arXiv 2605.12978](https://arxiv.org/abs/2605.12978), 13 May 2026; authors' results, read 8 December 2026). Hindsight keeps raw facts searchable next to its observations, and its auto-consolidation switch (`HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`) lets you gate the pass.
+
+**Dedup can cost recall on general tests.** "Human-Inspired Memory Architecture for LLM Agents" (arXiv 2605.08538, Kerestecioglu, 8 May 2026) proposes sleep-phase consolidation and deduplication. On a VSCode issue-tracking dataset its dedup step kept 97.2% retention precision while cutting the store by 58%. On LongMemEval at a 200K-token budget, its version scored 70.1% against 71.2% for raw retrieval, so the gain is on its own dataset, not on the general benchmark (abstract read 11 December 2026).
 
 **Lag.** Background consolidation means the newest facts may not be merged yet when the next question arrives. Retrieval should search raw recent memories as well as consolidated ones.
 

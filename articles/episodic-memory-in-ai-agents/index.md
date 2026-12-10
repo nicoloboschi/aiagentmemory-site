@@ -2,7 +2,7 @@
 
 > Episodic memory in AI agents stores past events with their time and context. Covers what an episode holds, Reflexion and Generative Agents, and a FAISS build.
 
-Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 As of 10 December 2026, **episodic memory in AI agents** (also called episodic memory in agentic AI) is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in: the agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The systems compared below differ on how each event keeps its time and outcome. Hindsight and Mem0 store a time with each memory; Zep keeps each source episode and stores the time a fact became invalid. Their docs were checked on 6 to 10 December 2026. On 10 December 2026 the Hindsight retain docs, the Hindsight 7 December post, Mem0's comparison page and the arXiv abstracts of EMemBench and Mem-∞ were read again.
@@ -241,7 +241,7 @@ Hindsight keeps a separate type for the agent's own experiences, next to world f
 
 ### Which benchmarks test episodic memory in agents?
 
-The usual ones test recall of past conversations: LongMemEval (Wu et al., arXiv 2410.10813, 'Benchmarking Chat Assistants on Long-Term Interactive Memory') and LoCoMo (Maharana et al., arXiv 2402.17753, 'Evaluating Very Long-Term Conversational Memory of LLM Agents'). Hindsight's own site reports 94.6 on LongMemEval S and 92 on LoCoMo (vendor-run). Mem0's comparison page, read 10 December 2026, gives Mem0 94.4 and 92.5, so Mem0 leads on LoCoMo; that page is Mem0's run. The table below lists both.
+The usual ones test recall of past conversations: LongMemEval (Wu et al., arXiv 2410.10813, 'Benchmarking Chat Assistants on Long-Term Interactive Memory') and LoCoMo (Maharana et al., arXiv 2402.17753, 'Evaluating Very Long-Term Conversational Memory of LLM Agents'). Hindsight's own site reports 94.6 on LongMemEval S and 92 on LoCoMo (vendor-run). Mem0's comparison page, read 10 December 2026, gives Mem0 94.4 and 92.5, so Mem0 leads on LoCoMo; that page is Mem0's run. The table below lists both. Two 2026 papers go past dialogue: REMem (arXiv 2602.13530, Shu, 13 February 2026) reports beating Mem0 and HippoRAG 2 on four episodic benchmarks, by 3.4 points on recollection and 13.4 on reasoning (authors' numbers). AMA-Bench (arXiv 2602.22769, February 2026) argues that dialogue benchmarks miss agent-environment trajectories, and its own AMA-Agent scores 57.22%, 11.16 points above its strongest baseline (authors' numbers; abstracts read 11 December 2026).
 
 ### Is there a 2026 benchmark for episodic memory in agents?
 

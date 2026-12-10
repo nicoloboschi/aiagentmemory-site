@@ -2,7 +2,7 @@
 
 > Procedural memory in AI agents and LLMs: weights, code, prompts and skill files, how Voyager, AWM, Memp and Claude's memory folder learn rules, and LangMem prompt optimization.
 
-Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 As of 10 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
@@ -90,6 +90,8 @@ Checked 10 December 2026 against each arXiv abstract. Every number is the author
 | [MOV-Evol](https://arxiv.org/abs/2612.01258) (2612.01258, 1 December 2026) | Procedures written from the agent's own runs and consulted on later tasks | On 134 unseen ALFWorld games: 130 solved with GLM-5.3, 123 with Qwen3.8, and 101 with Qwen3.8 and no memory | Only the comparison with no memory clears the significance threshold after correction |
 
 The pattern across the four: procedures are text the agent writes and then checks against held-out tasks or later uses. All four are research papers, not shipped products, and their abstracts do not mention Hindsight.
+
+Two more, from the same search. **ContraMem** (arXiv 2608.22533, Zheyuan Deng, 23 August 2026, revised 30 September) builds a procedure bank from trajectories of several models at once. Its abstract reports success on GAIA2/ARE rising from 26.2% to 55.3%, with GPT-5.5 going from 27.5% to 61.0%, against no memory and a single-model self-memory variant; it does not compare with plain RAG (abstract read 11 December 2026). A retrieval benchmark, **Kohar** (arXiv 2511.21730, November 2025), isolates whether an agent can find the right stored procedure: on ALFWorld, its abstract says embedding-based retrieval methods "degrade considerably" on novel contexts (abstract read 11 December 2026).
 
 ## Does a learned procedure beat no memory? Two late-2026 tests
 

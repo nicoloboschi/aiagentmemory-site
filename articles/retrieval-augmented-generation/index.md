@@ -2,7 +2,7 @@
 
 > RAG vs agent memory: what retrieval-augmented generation is, how long-term memory differs (writes, updates, time, per-user scope) and how to combine both.
 
-Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 As of 10 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
@@ -91,6 +91,8 @@ The paper is [Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Tha
 Every figure in the table matches the paper's Table 3 (both LoCoMo columns and the LongMemEval column; re-checked 10 December 2026 in the paper's arXiv HTML). The paper also tested MemOS, MemU, Nemori, MemoryOS, A-MEM and RecMem; all scored below Raw-RAG. Across seven benchmark and model settings (adding MEME and MemoryAgentBench), Raw-RAG came first in six. Its lead over the best memory system was 0.13 to 5.53 points.
 
 Why it won, per the authors: raw history keeps more of the evidence a question needs, and extraction throws some away. Even given full access to their own stores, the memory systems trailed raw evidence. So **keep the raw messages** next to whatever you extract.
+
+A second October 2026 paper asks the same question from the cost side. "Memory Tax: Dissecting the Net Value of Agent Memory" (arXiv 2610.34073, Xuan He, submitted 25 October 2026) uses plain RAG as the reference point for measuring what memory adds, and its abstract says many dedicated memory systems "underperform naive RAG in many cases." Its abstract gives no numbers, so read it as a warning to run a RAG baseline, not as a score (abstract read 11 December 2026).
 
 The other side of the argument is a 2026 benchmark that blames plain retrieval. AMA-Bench (arXiv 2602.22769, submitted 26 February 2026, revised 27 May 2026) says existing memory systems "rely heavily on lossy similarity-based retrieval" and "fail to capture causal and objective information." Its authors' system, AMA-Agent, builds a causality graph and scores 57.22% on AMA-Bench, 11.16 points above the strongest baseline; the abstract does not say whether that gap is in points or relative. It is the authors' own benchmark and system, read 9 December 2026. Read the two papers together: retrieval over raw history wins on conversation tests, and cause-and-effect tasks are where similarity search is said to fail.
 
