@@ -285,3 +285,7 @@ Active Memory is OpenClaw's deep-recall lane. Its default escalate mode runs a b
 
 Run openclaw memory forget with the agent and session, first with --dry-run to see what would go. Without that flag it deletes at once. It removes the memory entries that came from the selected sessions and records those sessions as forgotten, so later ingestion does not bring them back. It does not delete the original session transcripts, any freeform memory edit you made, or copies outside the memory stores it scans. Admission policy is a separate setting: it keeps matching sessions out of future dreaming. Source: OpenClaw's memory provenance docs (docs.openclaw.ai/concepts/memory-provenance), read 9 December 2026.
 
+### Can Hindsight keep secrets out of OpenClaw memory?
+
+Only for what Hindsight stores. Memory Defense is opt-in per bank. It scans each retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage. Hindsight's pricing page lists it under Enterprise (read 10 December 2026). It does not scan the MEMORY.md, USER.md or daily-note files on disk.
+

@@ -98,6 +98,7 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列�
 - 每次召回都会增加上下文。默认情况下，Hindsight 每次召回返回的内容比 Mem0 多。如果提示词成本重要，请把 `max_tokens` 调低。
 - 保存失败的内容会暂存在内存里，所以如果服务器宕机时进程崩溃，这些内容会丢失。
 - OpenClaw 插件的删除工具只有在 `allowKnowledgeDelete: true` 时才能使用。
+- Memory Defense 是 Hindsight 的可选功能，每次保存时用 45 种密钥和个人信息模式扫描，然后打码或拒绝保存。它只作用于存入 Hindsight 的内容，不作用于磁盘上的 Markdown 文件。Hindsight 的定价页把它列在 Enterprise 下（2026 年 12 月 10 日读取）。
 
 关于如何添加 skill（从 ClawHub 安装、编写 SKILL.md、安装前检查），请看 [OpenClaw Skills](/articles/openclaw-skills-zh/)。关于 OpenClaw 和 Hermes 在记忆方面的比较，请看 [OpenClaw 与 Hermes Agent 记忆对比](/articles/openclaw-vs-hermes-agent-memory/)（英文）。Hermes 这一侧，请看 [Hermes Agent 指南](/articles/hermes-agent-zh/)。
 

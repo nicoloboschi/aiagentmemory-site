@@ -15,7 +15,7 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
 | Latest Claude Code release read | 2.1.341 (9 Dec 2026, 20:25 UTC); before it 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC). Its memory lines are RAM use and faster compaction; no CLAUDE.md or auto memory rule changed | Claude Code GitHub releases, read 10 Dec 2026 |
-| claude-mem GitHub stars | 122,404 (last push 10 Dec 2026, 05:16 UTC; GitHub API, read 10 Dec 2026 morning); 122,382 earlier that day; 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| claude-mem GitHub stars | 122,446 (last push 10 Dec 2026, 10:49 UTC; GitHub API, read 10 Dec 2026, 12:50 CET); 122,404 at 05:16 UTC and 122,382 earlier that day; 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 9 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -216,7 +216,7 @@ Where it leads, by the numbers:
 - **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Claude Code compacts a long session, the hooks bring the relevant memories back. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks stay fast when the server is slow or down. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 - **Fewer corrections on coding tasks (Vectorize-run).** On AMB's sdebench, 61 real repository tasks with three runs each, Claude Code (claude-sonnet-5) needed 0.85 corrections per task without memory and 0.36 with Hindsight. Its agent cost fell from $0.445 to $0.338 per task. Every run solved 60 or 61 of the 61 tasks either way, so memory did not change the success rate. The memory model was gemini-2.5-flash-lite. AMB is Vectorize's own benchmark, not an independent one. Source: Hindsight's Coding Agents page (read 6 December 2026); figures from Vectorize's AMB results API.
 
-The limits: it returns more context per retrieval than Mem0 by default. On BEAM 10M, Mem0's own figures put Hindsight at about 27K tokens per retrieval and Mem0 at under 7K (across its benchmarks the gap is 3.6x to 6.5x), so set a lower `max_tokens` to keep each prompt small. By default each write calls an LLM, which costs more than a plain log. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
+The limits: it returns more context per retrieval than Mem0 by default. On BEAM 10M, Mem0's own figures put Hindsight at about 27K tokens per retrieval and Mem0 at under 7K (across its benchmarks the gap is 3.6x to 6.5x), so set a lower `max_tokens` to keep each prompt small. By default each write calls an LLM, which costs more than a plain log. Memory Defense is the other sourced option for teams that keep credentials in project notes: opt-in per bank, it scans each retain against 45 secret and PII patterns and redacts or blocks the match. Hindsight's pricing page lists it under Enterprise (read 10 December 2026), so check your plan. The scan covers what goes into Hindsight, not the CLAUDE.md and auto memory files on your disk. More on how it works in [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
 ## Built-in memory vs claude-mem vs Hindsight
 
@@ -291,6 +291,10 @@ They were probably given only in chat. Anthropic's docs say the project-root CLA
 ### Does Hindsight bring Claude Code memory back after compaction?
 
 Yes, since the Hindsight Coding Agents package 0.9.0 (30 November 2026). When Claude Code compacts a long session, the package's hooks bring the relevant memories back. The package is separate from Claude Code's own CLAUDE.md and auto memory, and it needs a Hindsight server, which can be self-hosted (MIT) or Hindsight Cloud.
+
+### Can Hindsight keep secrets out of Claude Code memory?
+
+Only for what Hindsight stores. Its Memory Defense option is opt-in per bank: it scans each retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage. Hindsight's pricing page lists Memory Defense under Enterprise (read 10 December 2026). It does not scan your CLAUDE.md files or auto memory notes on disk, so keep API keys out of those files.
 
 ### Do Claude Code git worktrees share auto memory?
 

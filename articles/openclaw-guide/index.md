@@ -19,7 +19,7 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
-| GitHub stars, openclaw/openclaw | 395,942 (last push 01:06 UTC) | 10 Dec 2026 | GitHub API (repos endpoint), read 10 Dec 2026 |
+| GitHub stars, openclaw/openclaw | 395,953 (last push 11:49 UTC) | 10 Dec 2026, 12:50 CET | GitHub API (repos endpoint), read 10 Dec 2026 |
 | Hindsight plugin on npm, latest version | 1.2.3 (still the latest) | 9 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
 
 ## What is OpenClaw?
@@ -136,6 +136,7 @@ Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2
 - Each save calls an LLM, so writes cost more than file notes.
 - Each recall adds context. Hindsight returns more per recall than Mem0 does by default: Mem0's comparison page measures 43.6K tokens at BEAM 1M against 6.7K for Mem0, so set `max_tokens` lower if prompt cost matters.
 - The OpenClaw plugin's delete tools only work with `allowKnowledgeDelete: true`.
+- Memory Defense, Hindsight's opt-in secret and PII scan on each save (45 patterns, redacts or blocks), covers what goes into Hindsight, not the Markdown files on disk. Hindsight's pricing page lists it under Enterprise (read 10 December 2026).
 
 To add skills (install from ClawHub, write a SKILL.md, check before you install), see [OpenClaw skills](/articles/openclaw-skills/). For how OpenClaw and Hermes compare on memory, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/). For the Hermes side, see [Hermes Agent guide](/articles/hermes-agent/).
 

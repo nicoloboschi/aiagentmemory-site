@@ -202,3 +202,7 @@ memory.search.fallback 可以指定备用提供方（默认 "none"）。如果�
 
 Active Memory 是 OpenClaw 的深度召回通道。它的默认 escalate 模式只在消息问到过去的事、且基于规则的记忆通道没有找到强触发匹配时，才运行一个阻塞式的召回子 agent，所以普通回复保持快速。它读取你选定的记忆后端（内置记忆、LanceDB 或 Lossless Claw）。来源：OpenClaw 的 Active Memory 文档（docs.openclaw.ai/concepts/active-memory），2026 年 12 月 8 日读取。
 
+### Hindsight 能把密钥挡在 OpenClaw 记忆之外吗？
+
+只对存入 Hindsight 的内容有效。Memory Defense 是每个存储库（bank）单独开启的选项：它用 45 种密钥和个人信息模式扫描每一次写入，然后把匹配部分打码或直接拒绝保存。Hindsight 的定价页把 Memory Defense 列在 Enterprise 下（2026 年 12 月 10 日读取）。它不会扫描你磁盘上的 MEMORY.md、USER.md 或每日笔记文件。
+
