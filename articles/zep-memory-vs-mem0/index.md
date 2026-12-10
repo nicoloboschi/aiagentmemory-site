@@ -227,7 +227,7 @@ It depends on who ran the test. Mem0's 2025 paper scored Zep at 65.99% and Mem0'
 
 ### Is there a free, open-source version of Zep's graph?
 
-Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,435 stars on 10 December 2026 (GitHub API, about 06:00 UTC). Its newest stable release is v0.32.1 (24 November 2026). On 9 December 2026 the release v1.0.0rc1 was published on GitHub as a prerelease with breaking API changes (group IDs are now required; GitHub release notes, read 10 December). pip skips release candidates unless you pin the version, so read Graphiti's migration guide before you move from 0.x.
+Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,453 stars on 10 December 2026 (GitHub API, about 22:27 UTC). Its newest stable release is v0.32.1 (24 November 2026). On 9 December 2026 the release v1.0.0rc1 was published on GitHub as a prerelease with breaking API changes (group IDs are now required; GitHub release notes, read 10 December). pip skips release candidates unless you pin the version, so read Graphiti's migration guide before you move from 0.x.
 
 ### Which is better, Zep or Mem0?
 
