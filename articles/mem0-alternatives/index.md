@@ -33,7 +33,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. It also s
 2. You want facts that are **invalidated over time**, not only appended.
 3. You want the **agent itself** to manage memory, not a side service.
 4. You need **document and code ingestion** into a knowledge graph, not only chat facts.
-5. The hosted **limits and billing** don't fit: on Mem0's pricing page, checked 10 December 2026, the free plan needs your own LLM key after 30 days (50,000 adds and 10,000 retrievals a month), and anything more, including graph memory, is a sales-negotiated Custom plan.
+5. The hosted **limits and billing** don't fit: on Mem0's pricing page, checked 10 December 2026, the free plan gives 10,000 adds and 1,000 retrievals a month (its cards say 30 days, its FAQ says permanent), 50,000 and 10,000 a month with your own LLM key, and anything more, including graph memory, is a sales-negotiated Custom plan.
 
 ## Mem0 alternatives at a glance
 
@@ -122,7 +122,7 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 **LangMem** from LangChain gives LangGraph agents tools to manage memory in the hot path (`create_manage_memory_tool`, `create_search_memory_tool`) and a background manager that extracts and consolidates memories. It stores data in LangGraph's long-term memory store.
 
 - **Pick LangMem** if you're already on LangGraph and want memory without a new service.
-- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025. The GitHub repo (MIT, 1,818 stars on 9 December 2026) shows a last push on 8 December 2026 at 03:30 UTC (GitHub API, `pushed_at`, which also counts side-branch pushes), so the code moves while releases do not. Check activity before you depend on it.
+- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025. The GitHub repo (MIT, 1,819 stars on 10 December 2026) shows a last push on 8 December 2026 at 03:30 UTC (GitHub API, `pushed_at`, which also counts side-branch pushes), so the code moves while releases do not. Check activity before you depend on it.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
@@ -162,17 +162,17 @@ Hindsight's team disputes the 69.50 figure: its post says that in this setup no 
 
 ## How active each project is
 
-Stars and the last push, from the GitHub API on 9 December 2026 (about 07:45 UTC). Stars show attention, not quality. The last-push column shows whether the code is moving.
+Stars and the last push, from the GitHub API on 10 December 2026 (05:57 UTC for the stars). Stars show attention, not quality. The last-push column shows whether the code is moving.
 
 | Project | Repository | Stars | Last push (UTC) | What the repo holds |
 |---|---|---|---|---|
-| Mem0 | mem0ai/mem0 | 70,244 | 8 Dec 2026, 15:35 | Apache 2.0 library and server |
-| Hindsight | hindsightai/hindsight (was vectorize-io/hindsight) | 66,897 | 9 Dec 2026, 00:22 | MIT memory server |
-| Cognee | topoteretes/cognee | 33,901 | 9 Dec 2026, 06:53 | Apache 2.0 engine |
-| Graphiti | getzep/graphiti | 33,412 | 8 Dec 2026, 17:16 | Apache 2.0 graph framework |
-| Supermemory | supermemoryai/supermemory | 32,144 | 9 Dec 2026, 04:12 | Plugins and SDKs; the engine is not in this repo |
-| Letta | letta-ai/letta | 25,688 | 18 Oct 2026, 22:28 | Apache 2.0 agent runtime; no push for seven weeks |
-| LangMem | langchain-ai/langmem | 1,818 | 8 Dec 2026, 03:30 | MIT library; last PyPI release 27 Oct 2025 |
+| Mem0 | mem0ai/mem0 | 70,281 | 9 Dec 2026, 09:26 | Apache 2.0 library and server |
+| Hindsight | hindsightai/hindsight (was vectorize-io/hindsight) | 68,681 | 10 Dec 2026, 01:34 | MIT memory server |
+| Cognee | topoteretes/cognee | 33,911 | 10 Dec 2026, 00:56 | Apache 2.0 engine |
+| Graphiti | getzep/graphiti | 33,435 | 9 Dec 2026, 20:48 | Apache 2.0 graph framework |
+| Supermemory | supermemoryai/supermemory | 32,159 | 10 Dec 2026, 00:50 | Plugins and SDKs; the engine is not in this repo |
+| Letta | letta-ai/letta | 25,694 | 18 Oct 2026, 22:28 | Apache 2.0 agent runtime; no push for seven weeks |
+| LangMem | langchain-ai/langmem | 1,819 | 8 Dec 2026, 03:30 | MIT library; last PyPI release 27 Oct 2025 |
 
 Letta's repo has had no push since 18 October, so check its activity before you build on it. Supermemory's stars belong to its public plugin and SDK repo, not to the closed engine behind its hosted API. Zep's own repo (getzep/zep) now holds examples only, so it is left out.
 
@@ -214,11 +214,11 @@ No. Mem0's v2-to-v3 migration guide says 'Graph memory is removed from the open-
 
 ### Is Mem0 free?
 
-The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan: 10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 and 10,000 once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Higher limits and graph memory are on sales-led Custom plans. Mem0's pricing page (re-opened 10 December 2026) is titled 'Free and custom plans' and lists only those two.
+The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan of 10,000 adds and 1,000 retrievals a month, and 50,000 and 10,000 a month once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Graph memory and higher limits are on sales-led Custom plans. Mem0's pricing page (read 10 December 2026) disagrees with itself: its plan cards say the free allowance covers 30 days, while its pricing FAQ calls the free plan permanent and says paid plans start at $19 a month (Pro is $249). Mem0 has not said which is current, so we give no Mem0 paid price.
 
 ### Which Mem0 alternative is cheapest?
 
-Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds for 30 days, then 50,000 once you bring your own LLM key. Prices from each vendor's pricing page, read 10 December 2026.
+Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds a month, and its pricing page does not agree on whether that is permanent or 30 days only. Prices from each vendor's pricing page, read 10 December 2026.
 
 ### Is Hindsight's benchmark lead over Mem0 fair?
 
