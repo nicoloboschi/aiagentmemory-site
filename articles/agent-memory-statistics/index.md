@@ -5,11 +5,24 @@
 Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 9 December 2026 at about 02:15 UTC: claude-mem has the most (122,270), Mem0 is second (70,237), and Hindsight is third (66,849). A later check at 18:17 UTC read Hindsight at 68,194, Mem0 at 70,272 and claude-mem at 122,332; the tables keep the 02:15 pull. The latest PyPI and npm pull for the nine memory libraries is from 9 December 2026 (01:28 UTC): Mem0's `mem0ai` has the most on PyPI (2,204,216 last month), and Hindsight's `hindsight-client` is second (1,084,087). The 17 November and 20 October snapshots are kept below so the change can be checked. In MemTensor's same-model OmniMemEval run, Maasv (65.09) and LCM-X (63.32) lead BEAM 10M in the full snapshot (re-read 2026-12-04). We don't quote Hindsight's score from that run, because MemTensor ran it with its own harness and Hindsight's figures on this page are the ones Vectorize publishes. The nine memory libraries are re-pulled with [memory library statistics](/articles/memory-library-statistics/), whose 9 December table is copied in the download section below.
+These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars for the top four are from 10 December 2026 at 05:29 UTC: claude-mem has the most (122,399), Mem0 is second (70,282), Hindsight is third (68,626), and MemPalace is fourth (60,893). The full 23-repository table is from 9 December 2026 at about 02:15 UTC: claude-mem 122,270, Mem0 70,237, Hindsight 66,849. A later check at 18:17 UTC read Hindsight at 68,194, Mem0 at 70,272 and claude-mem at 122,332; the tables keep the 02:15 pull. The latest PyPI and npm pull for the nine memory libraries is from 9 December 2026 (01:28 UTC): Mem0's `mem0ai` has the most on PyPI (2,204,216 last month), and Hindsight's `hindsight-client` is second (1,084,087). The 17 November and 20 October snapshots are kept below so the change can be checked. In MemTensor's same-model OmniMemEval run, Maasv (65.09) and LCM-X (63.32) lead BEAM 10M in the full snapshot (re-read 2026-12-04). We don't quote Hindsight's score from that run, because MemTensor ran it with its own harness and Hindsight's figures on this page are the ones Vectorize publishes. The nine memory libraries are re-pulled with [memory library statistics](/articles/memory-library-statistics/), whose 9 December table is copied in the download section below.
 
 Each GitHub and download number on this page is dated by its pull. The October 20 tables are kept for comparison; they were collected between about 18:45 and 18:56 UTC, by us, from public APIs. We're the primary source for these counts. Benchmark scores are not ours: they're copied from the vendors who ran them, with who ran each one. The exact calls are in the [Methodology](#methodology) section. For the coding agents themselves (Claude Code, Codex CLI, OpenClaw and others), see [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the memory tools built for coding agents (claude-mem, agentmemory, MemPalace and others), see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
 
 For the same kind of numbers on other tools, see [MCP server statistics](/articles/mcp-server-statistics/) (MCP servers and SDKs), [AI coding agent statistics](/articles/ai-coding-agent-statistics/), [vector database statistics](/articles/vector-database-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [local LLM statistics](/articles/local-llm-statistics/), [graph database statistics](/articles/graph-database-statistics/) and [memory library statistics](/articles/memory-library-statistics/) (the memory projects' own packages).
+
+## Top numbers at a glance (10 December 2026)
+
+Four repositories, GitHub REST API, pulled 10 December 2026 at 05:29 UTC. The rank is from the 23-repository table of 9 December, and the order is the same on this pull.
+
+| Project | GitHub stars, 10 Dec 05:29 UTC | Forks | Rank of 23 |
+|---|---|---|---|
+| claude-mem | 122,399 | 10,691 | 1 |
+| Mem0 | 70,282 | 8,398 | 2 |
+| Hindsight | 68,626 | 8,245 | 3 |
+| MemPalace | 60,893 | 7,683 | 4 |
+
+Hindsight rose 290 stars since the 10 December 00:14 UTC pull (68,336). Download counts are in the 9 December table below; the benchmark scores are in Table 4, with who ran each one.
 
 ## 9 December update (stars, collected 2026-12-09)
 
@@ -471,4 +484,8 @@ One source changed. On 9 December 2026 past.dev's BEAM page (checked that day) l
 ### What were the star counts on 10 December 2026?
 
 A pull on 10 December at 00:14 UTC gave claude-mem 122,377 GitHub stars, Mem0 70,277, Hindsight 68,336 and MemPalace 60,889. Hindsight rose 1,487 from the 9 December pull at 02:15 UTC (66,849 in the table below), the largest gain of the top four. The stars in the tables are still from the 9 December pull; this answer is the later check. These are GitHub stars, which measure interest, not use.
+
+### Which agent memory npm package is downloaded the most?
+
+In the 9 December 2026 pull (npm downloads for the last month, one package per project, Table 2a), Supermemory's supermemory package had 988,539, the most, then Mem0's mem0ai with 967,690 and Zep's @getzep/zep-cloud with 723,251. Hindsight's @vectorize-io/hindsight-client had 289,366, fifth of the six memory libraries with an npm package, so on npm Hindsight trails the others. The Supermemory and Zep packages are SDKs for hosted services, and npm counts include CI and automated installs. On PyPI, Hindsight's hindsight-client is second of the nine libraries (1,084,087), behind Mem0's mem0ai.
 

@@ -2,12 +2,12 @@
 
 > Yes, Claude remembers in two ways: Memory keeps topics you can edit, and chat search looks up past chats. Plans, settings, ChatGPT import and the API.
 
-Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Yes, Claude AI has long-term memory.** It works in two ways. **Memory** saves what you tell it and what it learns as **individual topics** you can edit, and uses them in later chats. **Chat search** lets paid plans look up **past chats** on request. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Check the **Generate memory from chats** toggle there: Anthropic's article, read on 8 December, says memory is on by default for Free, Pro, Max and Ultra.
 
-That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs: the chat search and memory article and the context window article were read on 8 and 9 December 2026, the import article is dated 2 November 2026, and the memory tool page was read on 5 December (and again on 7 December, for its code sample). On 9 December the Claude Code memory docs matched too: auto memory loads the first 200 lines or 25KB of MEMORY.md. The Claude Code paths were checked on 8 October and 1 November 2026.
+That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Facts come from Anthropic's help center and docs: the chat search and memory article and the context window article were read on 8 and 9 December 2026 and re-read on 10 December, when the chat search article first gave the 8 December 2026 date for Team and Enterprise defaults. The import article is dated 2 November 2026, and the memory tool page was read on 5 December (and again on 7 December, for its code sample). On 10 December the Claude Code memory docs still said auto memory loads the first 200 lines or 25KB of MEMORY.md. The Claude Code paths were checked on 8 October and 1 November 2026.
 
 ## Does Claude have long-term memory?
 
@@ -16,7 +16,7 @@ That covers the chat apps. Developers building on the Claude API get a different
 For how any AI memory feature moves facts from a chat into the next prompt, see [how does memory work in AI](/articles/how-ai-memory-works/). The details, per Anthropic's [chat search and memory article](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context):
 
 - **Memory** "saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end." You can also ask Claude directly to remember something.
-- **Chat search** works across non-project chats, and within a project for that project's chats. It uses RAG and shows up as a tool call in the conversation. It's on Pro, Max, Ultra, Team and Enterprise, not Free. Once it is rolled out to your account, it is on by default (the same article, read 9 December 2026).
+- **Chat search** works across non-project chats, and within a project for that project's chats. It uses RAG and shows up as a tool call in the conversation. It's on Pro, Max, Ultra, Team and Enterprise, not Free. In most Team and Enterprise organizations created on or after 8 December 2026 (Pacific Time), it is on by default; if it's off for you, turn it on in Settings > Your Claude (the same article, re-read 10 December 2026).
 - **Projects** each have their own memory, but it is no longer fully walled off. Inside a project, Claude uses that project's memory *plus* your memory from regular chats (never another project's). New memory is saved to the project, and Claude can reference it outside projects too. To keep a project fully separate, turn off **Use account memory** under Memory on the project's page.
 - **Cowork** shares memory with chat when Cowork runs in the cloud. Cowork sessions that run locally on your computer don't use memory (help article, read 8 December 2026).
 
