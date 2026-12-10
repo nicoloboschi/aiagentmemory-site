@@ -2,7 +2,7 @@
 
 > How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
 
-Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer (checked 9 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
@@ -298,7 +298,7 @@ LongMemEval (ICLR 2025) and LoCoMo (ACL 2024) are the most reported. LongMemEval
 
 ### How is LongMemEval scored?
 
-Each answer is judged correct or incorrect by GPT-4o using the evaluate_qa.py script in the LongMemEval repo. The authors report that the GPT-4o judge agrees with human experts more than 97% of the time. Retrieval can also be scored with Recall@k and NDCG@k against labeled evidence sessions.
+Each answer is judged correct or incorrect by GPT-4o using the evaluate_qa.py script in the LongMemEval repo. The paper's meta-evaluation (arXiv 2410.10813, checked 10 December 2026) reports that the GPT-4o judge has more than 97% agreement with human experts. The README does not state that figure. Retrieval can also be scored with Recall@k and NDCG@k against labeled evidence sessions.
 
 ### What is intrinsic vs extrinsic memory evaluation?
 

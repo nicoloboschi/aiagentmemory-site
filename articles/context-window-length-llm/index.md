@@ -34,9 +34,9 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | Anthropic | Claude Haiku 5.5 (`claude-haiku-5-5`) | 1M | 128K | [Anthropic models](https://platform.claude.com/docs/en/models/overview) |
 | Google | Gemini 3.1 Pro (`gemini-3.1-pro-preview`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview) |
 | Google | Gemini 3.8 Flash (`gemini-3.8-flash`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) |
-| Google | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | 1,048,576 | 65,536 | Gemini model page |
+| Google | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite), read 10 December 2026 |
 | DeepSeek | `deepseek-v4-pro` | 1M | 384K | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
-| DeepSeek | `deepseek-flash` | 1M | 384K | DeepSeek pricing |
+| DeepSeek | `deepseek-flash` | 1M | 384K | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/), read 10 December 2026 |
 | xAI | `grok-4.3` | 1M | not stated | [xAI models](https://docs.grok.com/docs/models) |
 | xAI | `grok-4.7` | 500K | not stated | [xAI models](https://docs.grok.com/docs/models) |
 | Anthropic | All other Claude models | 200K | see each model's page | [Anthropic context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) |
@@ -163,7 +163,7 @@ Treat the config value as a hint and the model card as the authority. Qwen3-8B's
 - **Over 1M tokens:** only Llama 4 Scout advertises it, and you host it yourself. Usually it's cheaper and more accurate to retrieve the relevant parts instead; see [techniques for extending an LLM's context window](/articles/extending-llm-context-window/).
 - **Running locally:** the limit is your GPU memory, not the model card.
 - **Agents whose history keeps growing:** no window holds months of sessions. An external memory layer such as [Hindsight](https://github.com/vectorize-io/hindsight) (MIT, full server open source) or Mem0 stores facts outside the model and sends back only the relevant ones.
-  - **Win (Vectorize's own numbers):** Hindsight reports 73.9 on BEAM 1M and 64.1 on BEAM 10M. On Mem0's comparison page, the same tests give Hindsight 73.9 against Mem0's 64.1 at 1M, and 64.1 against 48.6 at 10M. That page is Mem0's, not an independent test. Other vendors report higher BEAM scores under their own settings, Cognee and past.dev among them.
+  - **Win (Vectorize's own AMB runs, labelled "Run on AMB" on its benchmark page):** Hindsight reports 73.9 on BEAM 1M and 64.1 on BEAM 10M. On Mem0's comparison page, the same tests give Hindsight 73.9 against Mem0's 64.1 at 1M, and 64.1 against 48.6 at 10M. That page is Mem0's, not an independent test. Other vendors report higher BEAM scores under their own settings, Cognee and past.dev among them.
   - **Limit:** Hindsight sends more context per question. Mem0's measurement puts it at about 27K tokens per retrieval on BEAM 10M, against under 7K for Mem0, so it uses more of the window, not less. By default, writes also call an LLM.
   - See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 

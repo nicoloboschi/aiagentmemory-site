@@ -7,15 +7,15 @@ Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Update
 
 ## Which memory products cost what?
 
-**Short answer (checked 9 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
+**Short answer (checked 9 to 10 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Letta Pro at $20 (with $20 of credits), Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
 
 **Quick answer by case (prices from the table below, 9 December 2026):**
 
 - **Try it for free:** Mem0 Free (30 days, model calls included), Zep Free (10,000 credits a month), Supermemory Free ($5 of usage), Cognee Standard ($10 of free usage to start), Letta Free (3 stateful agents), Hindsight Cloud ($5 of free credit for new accounts).
-- **A fixed monthly bill:** Supermemory Pro at $19, Cognee Premium at $99, Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0.
+- **A fixed monthly bill:** Supermemory Pro at $19, Letta Pro at $20 (with $20 of credits), Cognee Premium at $99, Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0.
 - **Run it yourself with no plan fee:** Hindsight (MIT server, full feature set), Cognee (Apache 2.0 server) and Mem0's open-source library (Apache 2.0). Mem0 keeps graph memory and Dream on its Custom plan.
 
-Agent memory pricing comes in three shapes: a free tier with monthly limits, a fixed monthly plan with credits, and pay-per-use billing. On 9 December 2026, Hindsight is still the only product in this table with no fixed plan at all. You pay for what you use on its Cloud, or nothing beyond your own servers if you self-host.
+Agent memory pricing comes in three shapes: a free tier with monthly limits, a fixed monthly plan with credits, and pay-per-use billing. On 9 to 10 December 2026, Hindsight is the only product in this table with no paid plan at all: you pay per token on its Cloud, or nothing beyond your own servers if you self-host. Mem0 also bills usage past its free limits, but its paid tier is a Custom plan with no public price.
 
 ## Price table
 
@@ -45,7 +45,6 @@ Mem0's pricing page plan cards list only Free and Custom (read 9 and 10 December
 
 - **Self-hosting with the full feature set.** The open-source Hindsight server is MIT licensed, with no usage limits and no telemetry, according to its [pricing page](https://hindsight.ai/pricing). Its graph, temporal recall, consolidation, reflect and mental models are in that free version. Mem0 keeps graph memory and Dream on its paid Custom plan. Zep's self-hosting is Enterprise only. Supermemory's free self-hosted binary covers up to 10,000 stored documents. Its pricing page lists a self-hosted option on the $399 Scale plan without details, and its FAQ puts running it in your own cloud or on a dedicated instance on Scale and Enterprise ([pricing page](https://supermemory.ai/pricing), [local vs enterprise docs](https://supermemory.ai/docs/self-hosting/local-vs-enterprise)).
 - **Pay per token, start free.** New Cloud accounts get $5 of free credit to start, and stored memories are free for their first 30 days. After that, storage is $0.25 per 1M tokens a month (Hindsight pricing page, read 10 December 2026). There is no monthly seat fee.
-- **Cheaper coding runs, on Vectorize's own test.** In the Coding Agents benchmark (AMB sdebench: 61 real repository tasks, mean of 3 runs, run by Vectorize, not independent), agent cost per task was lower with Hindsight memory for all three agents: Claude Code $0.445 to $0.338, Codex CLI $0.577 to $0.276, opencode $0.634 to $0.553. Solved tasks stayed at 60 to 61 of 61 with or without memory, so memory did not change success. The published figures do not say whether the memory model's own calls are included in the cost. Source: [Hindsight coding agents page](https://hindsight.ai/oss/sdks/integrations/coding-agents), read 6 December 2026.
 - **Model calls are cheap.** Hindsight Models are billed per million input tokens: hs-embed-1 at $0.005, hs-decide-1-flash at $0.02, and hs-rerank-1 at $0.015, or $0.02 when used with hs-decide-1-flash. Output tokens for these models are free (checked 9 December 2026 against Hindsight's pricing page).
 
 ## Honest limits
@@ -67,11 +66,11 @@ For how these products compare on accuracy and not price, see [open-source memor
 
 ### How much does AI agent memory cost?
 
-Each product has a free tier. The lowest paid plans are Supermemory Pro at $19 a month, Cognee Premium at $99 a month and Zep Flex at $125 a month, as of 9 December 2026. Hindsight has no plan fee: its Cloud bills per token, and its open-source server is free to self-host under the MIT license.
+Each product has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Letta Pro at $20 a month (with $20 of credits), Cognee Premium at $99 a month and Zep Flex at $125 a month, as of 9 to 10 December 2026. Hindsight has no plan fee: its Cloud bills per token, and its open-source server is free to self-host under the MIT license.
 
 ### Which agent memory tool can I self-host for free?
 
-Hindsight and Cognee both have open-source servers you can run for free. Hindsight's is MIT licensed and includes its graph, temporal recall, consolidation, reflect and mental models. Mem0's open-source library (Apache 2.0) also runs free on your own infrastructure, but its graph memory is on the Custom plan. Zep runs in your own cloud only on Enterprise, and Supermemory has a free self-hosted binary up to 10,000 stored documents; its $399 Scale plan lists a self-hosted option, and its pricing page puts running it in your own cloud on Scale and Enterprise.
+Hindsight, Cognee and Letta all have open-source servers you can run for free. Hindsight's is MIT licensed and includes its graph, temporal recall, consolidation, reflect and mental models. Letta's server is Apache 2.0. Mem0's open-source library (Apache 2.0) also runs free on your own infrastructure, but its graph memory is on the Custom plan. Zep runs in your own cloud only on Enterprise, and Supermemory has a free self-hosted binary up to 10,000 stored documents; its $399 Scale plan lists a self-hosted option, and its pricing page puts running it in your own cloud on Scale and Enterprise.
 
 ### Is Hindsight free?
 
