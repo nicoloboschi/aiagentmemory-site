@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is a full open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
-This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. The Zep, Cognee, Supermemory and Letta pricing pages were re-read on 9 December 2026 and match the table, and Graphiti's latest release is v0.32.1 (24 November 2026, GitHub API, read 9 December). Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page, read 7 December 2026. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
+This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. The Zep, Cognee, Supermemory and Letta pricing pages were re-read on 9 December 2026 and match the table, and Graphiti's latest release is v0.32.1 (24 November 2026, GitHub API, read 9 December). Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page, read 10 December 2026. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -31,7 +31,7 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 |---|---|---|---|---|---|
 | **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune, or embedded Relate | Yes, bi-temporal with validity windows | None (library) |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 9 Dec 2026) |
-| **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals); Custom (mem0.ai/pricing, read 9 Dec 2026) |
+| **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals); Custom (mem0.ai/pricing plan cards, read 10 Dec 2026; the page's FAQ text also mentions a $19 plan that the cards do not show) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 stateful agents); Pro $20/mo with $20 of credits (letta.com/pricing, read 9 Dec 2026) |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with $10 of free usage to start, then $0.10 per 1M; Premium $99/mo |
 | **Supermemory** | Memory, RAG and user-profile API | Repo and plugins MIT; SDKs Apache 2.0; memory engine not open source | Free local binary (up to 10,000 documents, not open source); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry (its README) | Free: $5 of credits a month; Pro $19/mo; Max $100/mo; Scale $399/mo (supermemory.ai/pricing, read 9 Dec 2026; page dated 30 Sep 2026) |
@@ -168,7 +168,7 @@ It depends on how much you write and read. Zep bills per ingested episode, with 
 
 ### How much does Zep cost?
 
-As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Zep's pricing page, read 7 December 2026.
+As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Where available, a webhook invocation uses 1/8 of a credit. Zep's pricing page, read 10 December 2026.
 
 ### Is Graphiti the same as Zep?
 

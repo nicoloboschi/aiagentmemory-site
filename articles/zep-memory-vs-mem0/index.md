@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-1
 
 **Zep vs Mem0** is a choice between two ways of storing what an agent learns. **Zep** keeps a temporal knowledge graph where every fact has a validity window, so old facts are invalidated rather than lost. **Mem0** extracts short facts into a vector store with entity linking, and ranks them by semantic, keyword and entity match. Mem0 is open source; Zep is a managed service with Graphiti as its open-source core.
 
-Many teams weighing the two also look at **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT-licensed memory server that does time-aware graph recall like Zep but runs fully self-hosted like Mem0. On Mem0's own comparison page it leads Mem0 by 9.8 and 15.5 points on the long-history BEAM 1M and 10M tests. Its date reader (hs-date-1, since 1.3.1 on 2 December 2026) reads dates in questions such as "last Tuesday" with no LLM call; it works on whole days only, and "my birthday" gives no date. This page compares all three on memory model, open-source status, APIs, pricing and benchmarks, based on their docs, READMEs and pricing pages. Zep's and Mem0's pricing pages were re-read on 9 December 2026. If you are moving a Zep graph rather than comparing, see [migrate Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
+Many teams weighing the two also look at **[Hindsight](https://github.com/vectorize-io/hindsight)**, an MIT-licensed memory server that does time-aware graph recall like Zep but runs fully self-hosted like Mem0. On Mem0's own comparison page it leads Mem0 by 9.8 and 15.5 points on the long-history BEAM 1M and 10M tests. Its date reader (hs-date-1, since 1.3.1 on 2 December 2026) reads dates in questions such as "last Tuesday" with no LLM call; it works on whole days only, and "my birthday" gives no date. This page compares all three on memory model, open-source status, APIs, pricing and benchmarks, based on their docs, READMEs and pricing pages. Zep's and Mem0's pricing pages were re-read on 10 December 2026: Zep's prices match, and Mem0's plan cards still show only Free and Custom (its FAQ text mentions a paid Pro plan; see Pricing). If you are moving a Zep graph rather than comparing, see [migrate Zep to Hindsight](/articles/migrate-zep-to-hindsight/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -95,7 +95,7 @@ This is where the two diverge most.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 9 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Zep's page also lists Agent Skills as free on every plan until 4 January 2027; that does not change the credit prices in the table. Mem0's pricing page, read on 9 December 2026, shows a Free plan and Custom plans.
+Zep's prices below were re-read on getzep.com/pricing on 9 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Zep's page also lists Agent Skills as free on every plan until 4 January 2027; that does not change the credit prices in the table. Mem0's pricing page, read on 10 December 2026, shows a Free plan and Custom plans in its plan cards. Its FAQ text on the same page (read the same day) mentions a $19 a month plan and a $249 Pro plan with 500,000 adds. Those two figures are not on the cards, so this article does not use them until Mem0 confirms them.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
@@ -185,6 +185,8 @@ It's the strongest pick when:
 
 The limits: it returns 3.6x to 6.5x more context per retrieval than Mem0 by Mem0's measurement (24K to 44K tokens against under 7K), so set `max_tokens` lower if prompt size matters. Writes also cost more by default, since retain and consolidation call an LLM; the `chunks` retain mode stores text with no LLM call. Its README describes time-range filtering and temporal links, but not Zep-style validity windows on each fact (read 7 December 2026), so check that point for your own data. In DolphinBench, a task benchmark made by Mem0's team, Mem0 scores 70.67% against Hindsight's 69.50%, and Hindsight's median latency is slower. Hindsight's [7 December post](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson) disputes that 69.50: it says Mem0 published it with a setup where no recall reached the agent. Its own run with Claude Haiku 5.5 on all 600 tests scored 71.3%, against 70.3% for a raw log. The post is Hindsight's own, so read these as its claims, not a test. And its README says it "may be overkill" for simple n8n-style flows. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). If you already run Mem0 and want to move, see [migrate mem0 to hindsight](/articles/migrate-mem0-to-hindsight/).
 
+**Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps PDFs and other files in knowledge banks, searched by meaning and keyword with no LLM at ingest. Vectorize's own runs (not independent) rank it first on LegalBench-RAG (87.2). Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
+
 For GitHub stars and package downloads of Zep, Mem0 and seven other memory libraries, collected on the same day, see [Memory Library Statistics](/articles/memory-library-statistics/).
 
 ## Zep, Mem0 or Hindsight: how to choose
@@ -198,8 +200,7 @@ For GitHub stars and package downloads of Zep, Mem0 and seven other memory libra
 | Simple per-user preference memory with a small API | Mem0 |
 | Low entry price for a hosted service | Mem0 |
 | Retrieval cost that doesn't grow with query volume | Zep |
-| Long histories (hundreds of thousands to millions of tokens per user) | Hindsight |
-| Graph and time-aware recall, fully self-hosted, no graph DB | Hindsight |
+| Long histories (hundreds of thousands to millions of tokens per user) | Hindsight || Graph and time-aware recall, fully self-hosted, no graph DB | Hindsight |
 | An agent that reasons over its memories, not only retrieves them | Hindsight (`reflect`) |
 | The fewest tokens per retrieval | Mem0 |
 
@@ -248,7 +249,7 @@ Each vendor's own numbers favour itself. Zep's page, read 8 December 2026, repor
 
 ### What does Mem0 cost?
 
-Mem0's pricing page, read on 9 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans. Custom plans are sales-led, so check the live page before you budget.
+Mem0's pricing page, read on 10 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans. Its FAQ text on the same page also mentions a $19 a month paid plan and a $249 Pro plan, which the plan cards do not show. We follow the cards. Custom plans are sales-led, so check the live page before you budget.
 
 ### Which does better on temporal questions, Zep or Hindsight?
 
