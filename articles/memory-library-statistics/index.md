@@ -69,6 +69,8 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 
 **Second re-check, 9 December 18:17 UTC.** Stars from the same API: Mem0 70,272 (+28 since 07:25), Hindsight 68,194 (+1,300), Cognee 33,903 (+2), Graphiti 33,430 (+19), Supermemory 32,152 (+8), Letta 25,693 (+5), Honcho 8,441 (+4), Zep 5,041 (-1), LangMem 1,818 (no change). Hindsight's forks were 8,204 (7,883 at 01:28 UTC). Hindsight's rise is the largest on the page and is not a rate we can trust over a day; the cause is not known.
 
+**Re-check, 10 December 06:47 UTC.** The same GitHub, PyPI and npm reads, one hour after the table's 05:33 UTC pull. Stars: Mem0 70,283, Hindsight 68,740, Cognee 33,910, Graphiti 33,437, Supermemory 32,159, Letta 25,694, Honcho 8,448, Zep 5,041, LangMem 1,819. All nine PyPI and npm totals matched the table exactly. The table keeps the 05:33 UTC pull, so every row comes from one run.
+
 **Which APIs.**
 
 1. **GitHub:** `GET https://api.github.com/repos/{owner}/{repo}`. Fields used: `stargazers_count`, `forks_count`, `created_at`, `pushed_at`, `license.spdx_id`.

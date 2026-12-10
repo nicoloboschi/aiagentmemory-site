@@ -147,7 +147,7 @@ Table 2 of the paper, Hermes harness with GPT-5.6-Luna as the agent model (all f
 | Hindsight | 69.50 | **84.65** | 55.31 |
 | Supermemory | 59.17 | 345.64 | 52.68 |
 
-Hindsight's team disputes the 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run on the same tests with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run).
+Hindsight's team disputes the 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run on the same tests with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run). Its 7 December post, also Hindsight's own and not independent, runs the same test against a raw event log (a plain log searched with SQL and full-text search): 71.3% for Hindsight against 70.3% for the raw log, a tie, with median replies of 15.2 s for Hindsight and 22.9 s for the raw log. The post's own summary is that the raw log "was as accurate as Hindsight but slower" on questions about a user's past ([Hindsight blog, 7 Dec 2026](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson)).
 
 Total cost is ingestion, testing and memory processing together. Latency includes tool use. Read the table this way:
 
@@ -156,6 +156,18 @@ Total cost is ingestion, testing and memory processing together. Latency include
 - **Hindsight is the slowest of the five** at 55.31 seconds median. That is the trade-off to weigh against its lower cost.
 
 The paper also runs Hermes with MiniMax M3 and Claude Code with Claude Sonnet 5. With MiniMax, Mem0 scores 47.83%, Honcho 47.33%, Hindsight 41.00% and Supermemory 20.00%. With Claude Code, Honcho scores 35.83%, Mem0 32.33% and the built-in memory 26.33%; Hindsight was not run in the Claude Code setup. The paper's Table 2 does not describe each system's settings, so the numbers do not show what budget each system got.
+
+## Coding agents with memory: AMB sdebench (Vectorize-run)
+
+Vectorize's coding-agent test runs in its own Agent Memory Benchmark harness. It is a Hindsight-team result, not independent. Each agent ran 61 real repository tasks, three runs each, with and without Hindsight memory. The figures below are the means of the three runs, re-computed from agentmemorybenchmark.ai's results API on 6 December 2026. The memory model was gemini-2.5-flash-lite. Source: [Hindsight coding agents](https://hindsight.ai/oss/sdks/integrations/coding-agents).
+
+| Coding agent (model) | Tasks solved out of 61, with and without memory | Corrections per task, no memory → with Hindsight | Agent cost per task, no memory → with Hindsight |
+|---|---|---|---|
+| Claude Code (claude-sonnet-5) | 60 to 61, either way | 0.85 → 0.36 | $0.445 → $0.338 |
+| Codex CLI (gpt-5.4-mini) | 60 to 61, either way | 1.34 → 0.47 | $0.577 → $0.276 |
+| opencode (google/gemini-3.5-flash) | 60 to 61, either way | 1.20 → 0.80 | $0.634 → $0.553 |
+
+The read: memory did not change how many tasks the agents solved. What it changed is the corrections a person had to make and the cost per task, most clearly for Codex CLI. The test was built by the team that sells the memory, so treat it as one vendor's measurement.
 
 ## Why leaderboard numbers aren't directly comparable
 
