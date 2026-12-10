@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-As of 10 December 2026, **episodic memory in AI agents** (also called episodic memory in agentic AI) is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in: the agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The systems compared below differ on how each event keeps its time and outcome. Hindsight and Mem0 store a time with each memory; Zep keeps each source episode and stores the time a fact became invalid. Their docs were checked on 6 to 10 December 2026. On 10 December the Hindsight retain docs, Mem0's comparison page and the arXiv abstracts of EMemBench, LongMemEval and LoCoMo were read again.
+As of 10 December 2026, **episodic memory in AI agents** (also called episodic memory in agentic AI) is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in: the agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The systems compared below differ on how each event keeps its time and outcome. Hindsight and Mem0 store a time with each memory; Zep keeps each source episode and stores the time a fact became invalid. Their docs were checked on 6 to 10 December 2026. On 10 December 2026 the Hindsight retain docs, the Hindsight 7 December post, Mem0's comparison page and the arXiv abstracts of EMemBench and Mem-∞ were read again.
 
 The term comes from psychology. Endel Tulving coined "episodic memory" in 1972 to separate remembering an event from knowing a fact ([Wikipedia](https://en.wikipedia.org/wiki/Episodic_memory)). Agent designers kept the split. This page covers what goes into an episode, how agents retrieve and learn from episodes, and a working FAISS example. For how episodic memory fits next to the other types, see the [AI agent memory explained](/articles/ai-agent-memory-explained/) guide.
 
@@ -174,7 +174,7 @@ Neither page describes the episode record this page recommends (time, context, o
 
 ## Benchmarks that test episodic recall, and who ran each score
 
-Checked 10 December 2026 against the arXiv abstracts and the two vendor pages. Mixing harnesses in one row is misleading, so each score says who ran it.
+Checked 10 December 2026: the EMemBench abstract and Mem0's comparison page. The LongMemEval and LoCoMo rows cite the papers' titles and dates and Mem0's own scores; those two papers were not re-read that day. Mixing harnesses in one row is misleading, so each score says who ran it.
 
 | Benchmark (arXiv, date) | What it tests | Hindsight | Other systems, and who ran them |
 |---|---|---|---|

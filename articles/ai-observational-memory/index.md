@@ -121,7 +121,7 @@ A quick test: if the user would be annoyed to repeat it next week, promote it. I
 
 ## How frameworks name their memory types
 
-Every framework uses its own words. Dates in the table: on 10 December 2026, the Google ADK, CrewAI, LlamaIndex and Letta docs were read again, and none of them names episodic, semantic or procedural memory (a keyword search of each page). Most other rows were re-read on 7 December 2026 (Hindsight's README was checked 5 December 2026; the Claude memory tool on 10 December). On 9 December 2026, LangGraph's overview (semantic, episodic and procedural long-term types) and Mem0's scope identifiers (user_id, agent_id, app_id, run_id) were read again and match:
+Every framework uses its own words. Dates in the table: on 10 December 2026 the Google ADK memory docs were read again, and they do not name episodic, semantic or procedural memory (checked on the page). The Letta memory page was read the same day for its dreaming trigger. The CrewAI and LlamaIndex rows are from 7 December 2026. Most other rows were re-read on 7 December 2026 (Hindsight's README was checked 5 December 2026; the Claude memory tool on 10 December). On 9 December 2026, LangGraph's overview (semantic, episodic and procedural long-term types) and Mem0's scope identifiers (user_id, agent_id, app_id, run_id) were read again and match:
 
 | Framework | Its memory types | Rough CoALA mapping |
 |---|---|---|
@@ -236,5 +236,5 @@ Working memory is the current messages and plan, and episodic memory is a past e
 
 ### Does the CoALA split of memory types hold up?
 
-A 2026 position paper says it leaves out a layer. Roynard, 'The Missing Knowledge Layer in Cognitive Architectures for AI Agents' (arXiv 2604.11364, 13 April 2026, one author; checked 10 December 2026), argues that CoALA has no layer with its own rules for facts, so systems either let facts decay like memories or update facts and experiences the same way. It proposes four layers with their own rules: Knowledge (kept until replaced), Memory (decays over time), Wisdom (changed only on evidence) and Intelligence (not stored). It ships Python and Rust code for the split and reports no benchmark results.
+A 2026 position paper says it leaves out a layer. Roynard, 'The Missing Knowledge Layer in Cognitive Architectures for AI Agents' (arXiv 2604.11364, 13 April 2026, one author; checked 10 December 2026), argues that CoALA has no layer with its own rules for facts, so systems either let facts decay like memories or update facts and experiences the same way. It proposes four layers with their own rules: Knowledge (kept until replaced), Memory (decays over time), Wisdom (changed only on evidence) and Intelligence (not stored). Its abstract mentions companion Python and Rust implementations, and it reports no results of its own (per the abstract, read 10 December 2026).
 
