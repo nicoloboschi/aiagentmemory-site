@@ -2,7 +2,7 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **OpenClaw memory** (checked 9 December 2026) is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search. The default embedding provider is OpenAI, and `memory.search.provider: "none"` turns embeddings off for keyword-only search.
@@ -145,9 +145,13 @@ OpenClaw 2026.10.10 shipped on 3 November 2026. Its [changelog](https://github.c
 
 The changelog is careful to say the ranking change is "not a guarantee that every exact match comes first". The [report on exact recall](https://github.com/openclaw/openclaw/issues/162764) is still open. If your agent looks up exact tokens such as ticket numbers or env var names, test those queries after upgrading.
 
+### OpenClaw 2026.12.7 (9 December 2026, 23:57 UTC)
+
+The newest stable release is [2026.12.7](https://github.com/openclaw/openclaw/releases/tag/v2026.12.7), published 9 December 2026 at 23:57 UTC (GitHub releases API, read 10 December 2026). Its one memory change: role restrictions now apply to agent workspace and memory lookups (a permissions fix, listed under "Workspace and tool permissions"). The only other notes line that mentions memory is a fix that cuts RAM use on the idle Welcome screen, which is not agent memory.
+
 ### OpenClaw 2026.12.6 (9 December 2026)
 
-The newest stable release is [2026.12.6](https://github.com/openclaw/openclaw/releases/tag/v2026.12.6), published 9 December 2026 at 05:44 UTC and not a prerelease (GitHub releases API, read 9 December 2026). Its changelog has a Memory section with the changes below. Checked 9 December 2026 against [CHANGELOG/2026.12.6.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.6.md).
+Before 2026.12.7, the newest stable release was [2026.12.6](https://github.com/openclaw/openclaw/releases/tag/v2026.12.6), published 9 December 2026 at 05:44 UTC and not a prerelease (GitHub releases API, read 9 December 2026). Its changelog has a Memory section with the changes below. Checked 9 December 2026 against [CHANGELOG/2026.12.6.md](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.12.6.md).
 
 | Change | What you notice | Source |
 |---|---|---|

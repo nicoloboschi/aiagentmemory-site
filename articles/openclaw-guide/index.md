@@ -2,7 +2,7 @@
 
 > How to install OpenClaw, finish onboarding, open the Control UI and connect a chat app, plus where its memory lives and how the Hindsight plugin works. Sourced from the OpenClaw README and docs.
 
-Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
@@ -96,7 +96,8 @@ OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three 
 
 | Release | Date (UTC) | Channel | Memory change |
 |---|---|---|---|
-| v2026.12.6 | 9 Dec 2026 | Stable, newest | Active Memory recognizes Italian and Portuguese questions about the past; ClawRouter memory search can use Voyage, Cohere, Google and Bedrock embeddings; `sharedUserDir` shares USER.md; MEMORY.md and USER.md come back into context after an edit that follows an untrusted write |
+| v2026.12.7 | 9 Dec 2026 (23:57) | Stable, newest | Role restrictions now apply to agent workspace and memory lookups; no other memory change in the notes |
+| v2026.12.6 | 9 Dec 2026 | Stable | Active Memory recognizes Italian and Portuguese questions about the past; ClawRouter memory search can use Voyage, Cohere, Google and Bedrock embeddings; `sharedUserDir` shares USER.md; MEMORY.md and USER.md come back into context after an edit that follows an untrusted write |
 | v2026.12.5 | 8 Dec 2026 | Stable | No memory change in the notes. Highlights: Gateway keeps the last usable certificate during renewals, tool permissions follow the session, and context engines can request compaction between tool calls |
 | v2026.12.4 | 7 Dec 2026 | Stable | An embedding command with no provider or model given uses the selected agent's embedding provider and model |
 | v2026.12.3 | 5 Dec 2026 | Stable | Memory and transcript searches return indexed results without waiting on the backlog; embedding requests honor their deadline; plugin reloads no longer time out during memory maintenance |
@@ -202,7 +203,7 @@ On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. O
 
 ### What changed in the latest OpenClaw release for memory?
 
-OpenClaw v2026.12.6 (9 December 2026, 05:44 UTC) is the newest stable release. Its memory changes: Active Memory recognizes Italian and Portuguese questions about the past; memory search through ClawRouter can use Voyage, Cohere, Google and Bedrock embedding offers; USER.md can be shared between agents with sharedUserDir; and MEMORY.md or USER.md that were held out of context after an untrusted write come back once you edit them. v2026.12.5 (8 December) names no memory change. v2026.12.4 (7 December) changed one memory thing: an embedding command run without a provider or model now uses the selected agent's embedding provider and model. Source: the GitHub releases of openclaw/openclaw and the 2026.12.6 changelog, read 9 December 2026.
+OpenClaw v2026.12.7 (9 December 2026, 23:57 UTC) is the newest stable release. Its one memory change: role restrictions now apply to agent workspace and memory lookups. Before it, v2026.12.6 (9 December 2026, 05:44 UTC) had these memory changes: Active Memory recognizes Italian and Portuguese questions about the past; memory search through ClawRouter can use Voyage, Cohere, Google and Bedrock embedding offers; USER.md can be shared between agents with sharedUserDir; and MEMORY.md or USER.md that were held out of context after an untrusted write come back once you edit them. v2026.12.5 (8 December) names no memory change. v2026.12.4 (7 December) changed one memory thing: an embedding command run without a provider or model now uses the selected agent's embedding provider and model. Source: the GitHub releases of openclaw/openclaw and the 2026.12.6 changelog, read 9 December 2026.
 
 ### How do I update OpenClaw, and can I go back to an older version?
 

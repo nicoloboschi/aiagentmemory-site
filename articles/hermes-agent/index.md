@@ -2,7 +2,7 @@
 
 > Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-09.
 
-Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 8 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
@@ -198,6 +198,10 @@ Hermes has four plugin kinds: general plugins (tools, hooks, slash commands), me
 ### Is there a memory.md plugin for Hermes Agent?
 
 No plugin has that name. Hermes's built-in memory is the file ~/.hermes/memories/MEMORY.md, which the agent writes itself, plus USER.md. The plugins folder in the Hermes repo at v1.0.0 has no memory.md plugin (checked on GitHub, 8 December 2026). For an external store, install a memory provider by name, for example hermes plugins install hindsight. Your built-in files stay in place when you do.
+
+### Is there an agent-questions or Unity plugin for Hermes Agent?
+
+Not in the plugins folder of the Hermes repo. We read that folder on its main branch on 10 December 2026 through the GitHub contents API, and it has no agent-questions or Unity plugin. hermes plugins install reads a plugin catalog that can list more than that folder, and we did not open the catalog, so this does not prove that no such plugin exists. Check the name with hermes plugins install <name> before you rely on one.
 
 ### How do I connect Hermes Agent to Telegram or Discord?
 
