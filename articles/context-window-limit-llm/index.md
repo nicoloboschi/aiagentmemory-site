@@ -162,7 +162,7 @@ More on these benchmarks is in [how to evaluate LLM memory](/articles/llm-memory
 
 ## How the real systems handle a long prompt
 
-Each row is from that system's own page, opened on 4 December 2026; the Letta and Mem0 rows were re-opened on 8 December 2026 and still match. Pages change, so check them before you build on a row.
+Each row is from that system's own page, opened on 4 December 2026; the Letta and Mem0 rows were re-opened on 8 December 2026 and still match. The OpenAI compaction row was read on 10 December 2026. Pages change, so check them before you build on a row.
 
 | System | What it does when the prompt gets long | Its own page |
 |---|---|---|
@@ -172,8 +172,10 @@ Each row is from that system's own page, opened on 4 December 2026; the Letta an
 | Zep | Returns one prompt-ready Context Block per turn from the user's graph. The default can hold a user summary, facts, entities, episodes, observations and thread summaries, and it favors recall, so it includes more facts and some noise. A context template sets the types and item limits (its examples use `limit=10`); the docs name no token budget | [Zep Context Block docs](https://help.getzep.com/v4/retrieving-context) |
 | ChatGPT | Saved memories are stored separately from chat history; OpenAI states no separate storage limit for what ChatGPT can reference from chat history, and gives no number | [ChatGPT Memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq) |
 | Claude (chat app) | Saves memory as separate topics while you chat, and loads past chats by search (RAG), not by summary | [Claude chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) |
+| OpenAI API (Responses compaction) | Compacts the conversation inside the window. With `context_management` and `compact_threshold` set (the guide's example: 200,000), the server runs compaction once the input crosses it and returns an encrypted compaction item to carry into the next turn. Its state is kept in that item, not as readable text. A standalone `/responses/compact` call also exists | [OpenAI compaction guide](https://developers.openai.com/api/docs/guides/compaction) |
+| Claude API (compaction) | Claude writes a summary of the older turns on the server, and the summary replaces them. You either send a compaction request when you want one (on demand), or set a token threshold and the API compacts when input reaches it. Both are in beta; on-demand compaction uses the header `compact-2026-09-04` | [Claude compaction overview](https://platform.claude.com/docs/en/build-with-claude/compaction) |
 
-In all six, the full history is kept outside the prompt and only a part of it is pulled back per call. A bigger window does not change that design.
+In the six memory systems above, the full history is kept outside the prompt and only a part of it is pulled back per call. The two compaction rows work the other way: they shrink the history that stays in the window. A bigger window does not change either design.
 
 ## Numbers checked 6 to 9 December 2026
 

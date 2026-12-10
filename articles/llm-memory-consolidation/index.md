@@ -88,9 +88,9 @@ Hindsight v1.2.2 (19 November 2026) added an experimental **Observation Tree**: 
 - **MemoryOS** promotes mid-term memory segments into long-term persona memory when a "heat" score passes 5. The MemoryOS paper covers the details.
 - **Anthropic** calls its offline pass **dreaming**. In Claude Managed Agents, a *dream* is an asynchronous job that reads a memory store plus 1 to 100 past session transcripts and writes a reorganized copy to a new store, with duplicates merged and contradicted entries replaced by the latest value; the input store is never modified ([Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview, November 2026). Anthropic's [research post](https://www.anthropic.com/research/components-of-agent-memory) of November 6, 2026 reports that as dreaming scaled from 2 to 128 sessions on a 420M-token corpus, Claude's score on 25 questions rose from 13% to 48% of graded criteria (the best wiki-only score was 48%; search plus wiki rose from 54% to 61% as the wiki grew, against 53% for search alone; post read 7 December 2026), and that a dream caught a wrong map note in Pokémon Red; in the run with the uncorrected note, Claude dropped back onto an earlier route three times. Details and limits in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
-## How six systems consolidate, from their own docs
+## How seven systems consolidate, from their own docs
 
-Each row is the system's own description, read 5 to 7 December 2026. The last two columns are what each one says about when it runs and about deleting data. Where a source is silent, the table says so.
+Each row is the system's own description, read 5 to 10 December 2026 (the Claude memory tool row on 10 December). The last two columns are what each one says about when it runs and about deleting data. Where a source is silent, the table says so.
 
 | System | When it runs | What it does to existing memories | Deletes? | Source |
 |---|---|---|---|---|
@@ -99,6 +99,7 @@ Each row is the system's own description, read 5 to 7 December 2026. The last tw
 | Letta | Background sleep-time agents, called "dreaming" in Letta Code | Subagents "review recent conversations, consolidate useful lessons, and update memory"; optional "Agent reviews before applying" step, where the agent checks proposed updates in a second background conversation (Memory & dreaming docs, read 10 December 2026) | Not stated in the sources we read | [Letta sleep-time paper](https://arxiv.org/abs/2504.13171) |
 | LangMem | Background memory manager | Its extraction prompt says "Consolidate and compress redundant memories" | Depends on the class: `create_memory_manager` and `create_memory_store_manager` have deletes off; `MemoryStoreManager` defaults to on | [LangMem source](https://github.com/langchain-ai/langmem/blob/main/src/langmem/knowledge/extraction.py) |
 | Hindsight | Automatically in the background after each retain() completes; can be switched off (observations docs, read 10 Dec) | Merges related facts into observations with quotes and a proof count; earlier wording is kept in history | Yes: the LLM can create, update or delete an observation, facet by facet; raw facts stay searchable | [Observations docs](https://hindsight.ai/oss/developer/observations) |
+| Claude memory tool (API) | Whenever Claude decides to, while it works; no scheduled pass | Claude itself creates, updates and deletes files under `/memories`; the tool's docs describe no separate consolidation step | Yes, a delete command exists and Claude can use it | [Claude memory tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) |
 | Claude Managed Agents (Dreams) | On demand: a job over a store and 1 to 100 past sessions | Writes a new store with duplicates merged and contradicted entries replaced | No: the input store is never modified | [Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview |
 
 ## Numbers re-read on 5 to 8 December 2026
@@ -325,4 +326,8 @@ On the write path. Capture stores raw records with their timestamps, consolidati
 ### Is there an exercise to practise memory consolidation?
 
 This page has no graded exercises and no answer key. A simple self-check: write 10 facts about a made-up user, change 3 of them in a later session, then ask the agent 10 questions that need the newest version of each fact, and score the answers by hand. The knowledge-update questions in LongMemEval (Wu et al., ICLR 2025) follow the same idea.
+
+### What prompt makes an agent consolidate its memories?
+
+LangMem's source gives two examples, both read 10 December 2026 in its extraction.py. Its memory extractor's compare-and-update step says: 'Consolidate and compress redundant memories to maintain information-density; strengthen based on reliability and recency,' then 'Remove incorrect or redundant memories while maintaining internal consistency.' Its default instruction for the consolidation pass is 'You are a memory manager. Deduplicate, consolidate, and enrich these memories.' Both are plain text you can replace with your own wording. Test any prompt with changed facts before you ship it, since a prompt that deletes too much does damage a bad merge would do.
 
