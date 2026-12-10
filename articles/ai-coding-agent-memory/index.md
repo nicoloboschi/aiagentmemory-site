@@ -231,7 +231,7 @@ Cursor staff have said on the forum that the Memories feature was removed starti
 
 ### Why is Claude Code auto memory off in some sessions?
 
-Auto memory is on by default in local Claude Code sessions. Sessions in a self-hosted environment start with it off. The /memory toggle saves autoMemoryEnabled to ~/.claude/settings.json, but it cannot turn memory back on in a background session or in a session another Claude Code session started, such as one run through its Bash tool. To turn it on there, run claude in a terminal and use the /memory toggle. To turn it off for one project, set autoMemoryEnabled to false in that project's settings. Source: Claude Code memory docs (code.claude.com/docs/en/memory), read 8 December 2026.
+Auto memory is on by default in local Claude Code sessions. Outside Claude Tag sessions, sessions in a self-hosted environment start with it off. The /memory toggle saves autoMemoryEnabled to ~/.claude/settings.json, but it cannot turn memory back on in a background session or in a session another Claude Code session started, such as one run through its Bash tool. To turn it on there, run claude in a terminal and use the /memory toggle. To turn it off for one project, set autoMemoryEnabled to false in that project's settings. Source: Claude Code memory docs (code.claude.com/docs/en/memory), read 8 and 10 December 2026; the 10 December read matched the toggle, the environment variable and the 200-line and 25 KB limits.
 
 ### How can I see which memory files a coding agent loaded?
 
