@@ -9,17 +9,17 @@ Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-10
 
 **Short answer, install:** on macOS, Linux or WSL2, run `curl -fsSL https://openclaw.ai/install.sh | bash`. On Windows, run the PowerShell installer from openclaw.ai. Onboarding starts after it. If you already manage Node.js, install the package and then run `openclaw onboard --install-daemon`. The README's install lines were checked on 9 December 2026.
 
-This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 9 December 2026, with the latest stable release at v2026.12.6 (9 December 2026, 05:44 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
+This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 10 December 2026, with the latest stable release at v2026.12.7 (9 December 2026, 23:57 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
 
 **Short answer:** OpenClaw keeps its memory as Markdown files in `~/.openclaw/workspace` (MEMORY.md, USER.md and dated daily notes). Its search over those notes uses an embedding model, OpenAI by default. For months of history, add the Hindsight plugin.
 
 | Fact | Value | Date | Source |
 |---|---|---|---|
-| Latest stable release | v2026.12.6 (05:44 UTC) | 9 Dec 2026 | GitHub releases, openclaw/openclaw |
+| Latest stable release | v2026.12.7 (23:57 UTC) | 9 Dec 2026 | GitHub releases, openclaw/openclaw (read 10 Dec 2026) |
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
-| GitHub stars, openclaw/openclaw | 395,924 (last push 19:18 UTC) | 9 Dec 2026 | GitHub API (repos endpoint), read 9 Dec 2026, about 19:18 UTC |
+| GitHub stars, openclaw/openclaw | 395,942 (last push 01:06 UTC) | 10 Dec 2026 | GitHub API (repos endpoint), read 10 Dec 2026 |
 | Hindsight plugin on npm, latest version | 1.2.3 (still the latest) | 9 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
 
 ## What is OpenClaw?
@@ -69,7 +69,7 @@ OpenClaw keeps memory as files you can read and edit. The default workspace is `
 | Dreaming (default on) | `DREAMS.md` diary; promoted facts go into `MEMORY.md` | A full sweep runs at 03:00 every day (cron `0 3 * * *`), turning daily notes into durable facts |
 | Memory plugin | Plugin store, such as Hindsight | Recalled through the plugin's own tools and settings |
 
-Dreaming is OpenClaw's built-in background consolidation (docs: concepts/dreaming, read 7 Dec 2026). It has three phases, Light, REM and Deep. Only Deep writes to `MEMORY.md`, and only candidates that pass its score and recall thresholds. Interactive sessions feed it; cron, heartbeat and subagent sessions do not. To turn it off, set `plugins.entries.memory-core.config.dreaming.enabled` to `false`.
+Dreaming is OpenClaw's built-in background consolidation (docs: concepts/dreaming, read 10 Dec 2026: light, REM and deep phases, sweep at 03:00). It has three phases, Light, REM and Deep. Only Deep writes to `MEMORY.md`, and only candidates that pass its score and recall thresholds. Interactive sessions feed it; cron, heartbeat and subagent sessions do not. To turn it off, set `plugins.entries.memory-core.config.dreaming.enabled` to `false`.
 
 `MEMORY.md` has a size budget at session start. Past that budget, OpenClaw keeps the file on disk whole but injects only part of it. The memory docs advise keeping only a durable summary there and moving detail into `memory/*.md`. `/context list` and `openclaw doctor` show the raw and injected sizes.
 
@@ -178,7 +178,7 @@ The commands below are from the OpenClaw README, the security docs, the memory d
 2. Pair only the chat senders you trust.
 3. Look at the files in `~/.openclaw/workspace` now and then. They are plain Markdown, so you can fix a wrong note by hand.
 4. Add Hindsight only when the file memory stops being enough. Test it on a copy of your notes first.
-5. Update OpenClaw and the Hindsight plugin on their own schedules. Check the release notes: the 2026.12.6 notes (9 December 2026) changed memory search and USER.md, the 2026.12.4 changelog (7 December 2026) changed embedding commands, the 2026.12.3 changelog (5 December 2026) changed memory search timing, the 2026.12.2 changelog (3 December 2026) changed how long chats are compacted, and memory behavior also changed in the 2026.10 and 2026.11 releases.
+5. Update OpenClaw and the Hindsight plugin on their own schedules. Check the release notes: the 2026.12.7 notes (9 December 2026, 23:57 UTC) changed role checks on memory lookups, the 2026.12.6 notes (9 December 2026) changed memory search and USER.md, the 2026.12.4 changelog (7 December 2026) changed embedding commands, the 2026.12.3 changelog (5 December 2026) changed memory search timing, the 2026.12.2 changelog (3 December 2026) changed how long chats are compacted, and memory behavior also changed in the 2026.10 and 2026.11 releases.
 
 FAQ, for quick reference:
 

@@ -7,15 +7,15 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 
 **Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 9 December 2026 against Anthropic's memory docs.
 
-| Number (checked 9 Dec 2026) | Value | Source |
+| Number (checked 9-10 Dec 2026) | Value | Source |
 |---|---|---|
 | Advised length of one CLAUDE.md | Under 200 lines | Claude Code memory docs |
 | Largest CLAUDE.md file read | Files over 4 MiB are skipped | Claude Code memory docs |
-| CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window | Claude Code memory docs, "Claude isn't following my CLAUDE.md" |
+| CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window; the limit applies from Claude Code v2.1.309 (before that, on-demand files were not limited) | Claude Code memory docs, "Claude isn't following my CLAUDE.md" and "My CLAUDE.md is too large" |
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
-| Latest Claude Code release read | 2.1.340 (8 Dec 2026, 22:05 UTC), still the newest on 9 Dec; 2.1.339 was 7 Dec 2026, 21:23 UTC | Claude Code GitHub releases, read 9 Dec 2026 |
-| claude-mem GitHub stars | 122,338 (9 Dec 2026, 19:17 UTC, GitHub API); 122,217 on 8 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| Latest Claude Code release read | 2.1.341 (9 Dec 2026, 20:25 UTC); before it 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC) | Claude Code GitHub releases, read 10 Dec 2026 |
+| claude-mem GitHub stars | 122,382 (last push 9 Dec 2026, 19:51 UTC; GitHub API, read 10 Dec 2026); 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 9 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -65,7 +65,7 @@ How the files load:
 - **Project-root CLAUDE.md survives `/compact`.** Claude Code reads it again from disk after compaction.
 - **Compaction writes its summary directly (v2.1.341, 9 December 2026).** `/compact`, auto-compact and `/rewind` no longer write a draft summary first, per the GitHub release notes for v2.1.341 (read 10 December 2026). The same release fixes compaction failing in sessions with many large images.
 
-The docs suggest keeping each file under 200 lines. A file can be up to 4 MiB; anything larger is skipped. CLAUDE.md files in subfolders load later and have a smaller limit of their own: 40,000 characters in a 200K context window (docs, read 7 December 2026). Run `/init` to generate a first CLAUDE.md from your codebase, and `/context` to see which files loaded under **Memory files**. To have Claude check these files for outdated or conflicting lines, run `/doctor prompt-audit` (Claude Code v2.1.283 or later). It proposes edits and changes nothing until you say so.
+The docs suggest keeping each file under 200 lines. A file can be up to 4 MiB; anything larger is skipped. CLAUDE.md files in subfolders load later and have a smaller limit of their own: 40,000 characters in a 200K context window (docs, read 10 December 2026). Run `/init` to generate a first CLAUDE.md from your codebase, and `/context` to see which files loaded under **Memory files**. To have Claude check these files for outdated or conflicting lines, run `/doctor prompt-audit` (Claude Code v2.1.283 or later). It proposes edits and changes nothing until you say so.
 
 ### Rules in .claude/rules/
 
@@ -190,7 +190,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,338 GitHub stars on 9 December 2026 at 19:17 UTC (GitHub API; 122,217 on 8 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,382 GitHub stars on 10 December 2026 (GitHub API; 122,338 on 9 December; 122,217 on 8 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
 
 How it works, per the README:
 
