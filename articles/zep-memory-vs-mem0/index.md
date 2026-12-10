@@ -143,7 +143,7 @@ Both companies publish a head-to-head page that picks the other as the rival. Th
 | BEAM 1M / 10M | Not published | Mem0 64.1 / 48.6; Zep "not published" |
 | Price shown | None in the benchmark | Zep "starting from $125/month"; Mem0's comparison page shows a starting price that its pricing page (Free and Custom only, read 9 December 2026) does not list |
 
-Zep says both systems ran with the same reader prompts and the same judge, and that Mem0's baseline numbers come from Mem0's own [memory-benchmarks repository](https://github.com/mem0ai/memory-benchmarks). Mem0's page says Zep Community Edition was deprecated in April 2025. Its starting price does not appear on Mem0's own [pricing page](https://mem0.ai/pricing), which lists only Free and Custom (read 9 December 2026). This article follows the pricing page.
+Zep says both systems ran with the same reader prompts and the same judge, and that Mem0's baseline numbers come from Mem0's own [memory-benchmarks repository](https://github.com/mem0ai/memory-benchmarks). Mem0's page says Zep Community Edition was deprecated in April 2025. Its starting price does not appear in the plan cards of Mem0's own [pricing page](https://mem0.ai/pricing), which list only Free and Custom (read 10 December 2026). That page's FAQ text still names a $19 plan, so the price is unresolved; this article follows the plan cards.
 
 Neither page mentions Hindsight. The Hindsight figures in this article come from Mem0's [Mem0 vs Hindsight page](https://mem0.ai/compare/mem0-vs-hindsight), and Hindsight's own benchmark site.
 
@@ -200,8 +200,9 @@ For GitHub stars and package downloads of Zep, Mem0 and seven other memory libra
 | Open-source temporal graph and you can run a graph DB | Graphiti |
 | Simple per-user preference memory with a small API | Mem0 |
 | Low entry price for a hosted service | Mem0 |
-| Retrieval cost that doesn't grow with query volume | Zep |
-| Long histories (hundreds of thousands to millions of tokens per user) | Hindsight || Graph and time-aware recall, fully self-hosted, no graph DB | Hindsight |
+| A bill that stays low when you read far more than you write | Zep (searches are not metered) |
+| Long histories (hundreds of thousands to millions of tokens per user) | Hindsight |
+| Graph and time-aware recall, fully self-hosted, no graph DB | Hindsight |
 | An agent that reasons over its memories, not only retrieves them | Hindsight (`reflect`) |
 | The fewest tokens per retrieval | Mem0 |
 
@@ -226,7 +227,7 @@ It depends on who ran the test. Mem0's 2025 paper scored Zep at 65.99% and Mem0'
 
 ### Is there a free, open-source version of Zep's graph?
 
-Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,435 stars on 10 December 2026 (GitHub API, about 06:00 UTC). Its newest stable release is v0.32.1 (24 November 2026). On 9 December 2026 Graphiti 1.0.0rc1 was published on GitHub and PyPI as a release candidate with breaking API changes (group IDs are now required). pip skips it unless you pin the version, so read Graphiti's migration guide before you move from 0.x.
+Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,435 stars on 10 December 2026 (GitHub API, about 06:00 UTC). Its newest stable release is v0.32.1 (24 November 2026). On 9 December 2026 the release v1.0.0rc1 was published on GitHub as a prerelease with breaking API changes (group IDs are now required; GitHub release notes, read 10 December). pip skips release candidates unless you pin the version, so read Graphiti's migration guide before you move from 0.x.
 
 ### Which is better, Zep or Mem0?
 
@@ -250,7 +251,7 @@ Each vendor's own numbers favour itself. Zep's page, read 8 December 2026, repor
 
 ### What does Mem0 cost?
 
-Mem0's pricing page, read on 10 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans. Its comparison page still says 'Starting from $19/month', but the pricing page and its FAQ show no paid price, so we follow the pricing page. Custom plans are sales-led, so check the live page before you budget.
+Mem0's pricing page, read on 10 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans in its plan cards. Its FAQ text on the same page still names a $19 a month plan and a $249 Pro plan with 500,000 adds, and its comparison page says 'Starting from $19/month'. Those paid figures are not on the plan cards, so we list only Free and Custom in our tables. Custom plans are sales-led, so check the live page before you budget.
 
 ### Which does better on temporal questions, Zep or Hindsight?
 
