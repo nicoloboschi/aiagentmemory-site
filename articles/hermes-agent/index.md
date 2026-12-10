@@ -18,7 +18,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.1 | 2 Dec 2026 | Hindsight blog |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
-| GitHub stars, NousResearch/hermes-agent | 269,686 | 10 Dec 2026, 01:05 CET | GitHub API (repos endpoint, read 10 Dec 2026 at 01:05 CET; 269,618 on 9 Dec at 20:14 CET) |
+| GitHub stars, NousResearch/hermes-agent | 269,862 | 10 Dec 2026, 12:45 CET | GitHub API (repos endpoint, read 10 Dec 2026 at 12:45 CET; 269,686 at 01:05 CET; 269,618 on 9 Dec at 20:14 CET) |
 | Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 9 Dec 2026 | Hermes README; the installation docs give `https://hermesagent.com/install.ps1`, and both addresses returned the script on 9 Dec 2026 |
 | License | MIT text, plus a notice on Google OAuth client credentials for forks (GitHub's license field shows none as of 8 Dec 2026) | 8 Dec 2026 | LICENSE file in the repo, read 8 Dec 2026 |
 

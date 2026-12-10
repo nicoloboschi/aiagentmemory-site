@@ -123,7 +123,7 @@ Where Hindsight fits, with its sourced strengths:
 - **Open source.** The Hindsight server is MIT-licensed with the full feature set, so you can run the whole stack on your own machine.
 - **Coding sessions with Codex CLI.** In Hindsight's own coding-agent test (sdebench, run by Vectorize, so not independent), Codex CLI needed fewer corrections per task with Hindsight. Memory did not change how many of the 61 tasks were solved: 60 or 61 either way. The Codex runs used gpt-5.4-mini. The table below shows the memory model that was used in each setup.
 
-Codex CLI on sdebench, mean of 3 runs per setup, 61 tasks each (AMB's results API, read 10 December 2026; Vectorize-run):
+Codex CLI on sdebench, mean of 3 runs per setup, 61 tasks each (AMB's results API, read 10 December 2026; Vectorize-run). Per-task figures are the API's fields divided by 61: corrections from `interventions`, agent cost from `cost_usd`, memory cost from `memory_ingest_usd` and `memory_query_usd`. The gemma row's ingest is $7.81 per run, so $0.13 per task:
 
 | Setup | Corrections per task | Agent cost per task | Memory cost per task |
 |---|---|---|---|

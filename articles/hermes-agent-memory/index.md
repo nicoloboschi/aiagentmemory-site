@@ -311,6 +311,10 @@ MEMORY.md holds the agent's own notes: environment facts, conventions and things
 
 Hermes's memory docs, read 10 December 2026, say a location the agent needs on every run of a recurring task is often better as a skill than as a memory entry. A skill loads only when it is relevant and does not use up the 2,200-character budget. Two things do not make Hermes remember: variables in .env, which are credentials and settings, and facts you mention in passing without asking it to save them. Ask it to save the fact, or write it into a skill. The skills page on this site, Hermes Agent skills, covers how skills work.
 
+### How do I see or edit what Hermes has saved?
+
+MEMORY.md and USER.md are plain text in ~/.hermes/memories/, so cat ~/.hermes/memories/MEMORY.md shows the agent's notes. For a timeline of saved memory entries and skills, run hermes journey (also /journey inside a session; hermes memory-graph is an alias). hermes journey delete <node> removes a memory entry, and hermes journey edit <node> opens its content. The Hermes memory docs, read 10 December 2026, describe these commands. Deleting a skill archives it, so it can be restored; a memory entry is removed.
+
 ### What did Hermes v0.23.0 change for memory?
 
 v0.23.0 (November 5, 2026) makes one gateway own every session in a profile, so the CLI, Desktop, bots and cron no longer write the same chat at once (PR #106742). Compaction summaries now list guesses on UNVERIFIED: lines so they don't come back as facts (PR #86019), and plugins get post_compaction and on_session_delete hooks. The catalog's Memory shelf grew to 79 entries.

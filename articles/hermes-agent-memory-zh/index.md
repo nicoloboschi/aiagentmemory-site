@@ -274,6 +274,10 @@ MEMORY.md 存放 agent 自己的笔记：环境事实、约定和学到的东西
 
 Hermes 记忆文档（2026 年 12 月 10 日阅读）说，如果 agent 每次运行循环任务都需要某个位置，把它写成技能往往比写成记忆条目更合适。技能只在相关时加载，也不占用 2,200 字符的预算。有两件事不会让 Hermes 记住内容：.env 中的变量（它们是凭据和设置，不是记忆），以及你顺便提到但没有要求保存的事实。请让它保存这个事实，或把它写进技能。
 
+### 如何查看或编辑 Hermes 保存的内容？
+
+MEMORY.md 和 USER.md 是 ~/.hermes/memories/ 里的纯文本文件，运行 cat ~/.hermes/memories/MEMORY.md 即可看到 agent 的笔记。要查看已保存的记忆条目和技能的时间线，运行 hermes journey（会话中可用 /journey；hermes memory-graph 是它的别名）。hermes journey delete <node> 删除一条记忆，hermes journey edit <node> 打开它的内容。Hermes 记忆文档（2026 年 12 月 10 日查阅）描述了这些命令。删除技能会把它归档，之后可以恢复；删除记忆条目则会直接移除。
+
 ### Hermes v0.23.0 对记忆做了哪些改动？
 
 v0.23.0（2026 年 11 月 5 日）让每个 profile 只由一个 gateway 管理全部会话，因此 CLI、桌面版、机器人和定时任务不会同时写入同一个聊天（PR #106742）。压缩摘要现在把猜测列在 UNVERIFIED: 行中，避免它们以事实的身份回来（PR #86019）；插件还新增了 post_compaction 和 on_session_delete 钩子。插件目录里的 Memory 分类增加到 79 项。
