@@ -64,6 +64,18 @@ A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-con
 
 **Latency rises too.** Self-attention compares tokens with each other, so its cost grows with the square of sequence length ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)). [Google's guide](https://ai.google.dev/gemini-api/docs/long-context) notes that "longer queries will have higher latency (time to first token)."
 
+## Advertised window vs input limit, checked 10 December 2026
+
+The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs, read on 10 December 2026:
+
+| Model | Window or input limit | Other limit the page lists | Source |
+|---|---|---|---|
+| GPT-6.2 Sol (OpenAI) | 1,050,000-token context window | 922,000 max input tokens; 128,000 max output tokens | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol) |
+| Gemini 3.1 Pro (Google) | 1,048,576-token input limit | Not split out on the page | [Google model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro) |
+| Claude 1M models (Anthropic) | 1M tokens, the default on those models; other Claude models 200K | Not split out on the page | [Anthropic context windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows) |
+
+For GPT-6.2 Sol the window is 1,050,000 tokens but the largest input is 922,000. Size a prompt from the input limit, not from the window's name. The page does not say why the two differ.
+
 ## Context window overflow: what happens at the limit
 
 When a request doesn't fit, APIs fail loudly. On Anthropic's API, input over the limit returns a 400 "prompt is too long" error. On newer Claude models, if generation runs past the limit, the response stops with `model_context_window_exceeded`.
@@ -247,7 +259,7 @@ A long window keeps the whole text in view, but it costs more on every call and 
 
 ### Why are LLM context windows still around 1 million tokens?
 
-We found no vendor that explains its window size in one place, so this is our reading, not a stated reason. A bigger window costs more on every call, accuracy drops well before the advertised size, and attention cost grows with the square of the length. A larger window moves the limit; it does not remove it.
+The top models sit at about one million tokens: OpenAI's model page lists a 1,050,000-token window for GPT-6.2 Sol and Google's lists a 1,048,576-token input limit for Gemini 3.1 Pro (both read 10 Dec 2026). We found no vendor that explains its window size in one place, so the reason below is our reading, not a stated reason. A bigger window costs more on every call, accuracy drops well before the advertised size, and attention cost grows with the square of the length. A larger window moves the limit; it does not remove it.
 
 ### What are the AI memory optimization techniques in 2026?
 

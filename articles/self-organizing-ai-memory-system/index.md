@@ -165,7 +165,7 @@ Hindsight runs all four in parallel, merges results with reciprocal rank fusion,
 
 ## The main agent memory tools in 2026
 
-The table below lists the most used memory systems. On 9 December 2026 we checked the licenses, archive status and push dates through the GitHub API, and the storage and hosting columns against each project's current README (Mem0, Graphiti, Letta Code, Cognee, LangMem, Supermemory, Honcho and Hindsight). Every license matches, and none of the repos is archived. Star counts in this article are from 8 December; the statistics pages hold the full pulls. Features change often, so check the repo before you commit.
+The table below lists the most used memory systems. On 9 December 2026 we checked the licenses, archive status and push dates through the GitHub API, and the storage and hosting columns against each project's current README (Mem0, Graphiti, Letta Code, Cognee, LangMem, Supermemory, Honcho and Hindsight). Every license matches, and none of the repos is archived. The star count for Mem0 is from 10 December; the statistics pages hold the full pulls. Features change often, so check the repo before you commit.
 
 | Tool | What it is | License | Storage approach | Self-host | Hosted |
 |---|---|---|---|---|---|
@@ -180,7 +180,7 @@ The table below lists the most used memory systems. On 9 December 2026 we checke
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,220 GitHub stars (GitHub API, 8 Dec 2026; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
+- **Mem0** has 70,281 GitHub stars (GitHub API, 10 Dec 2026; 70,220 on 8 Dec; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`. The older `letta-ai/letta` repo is not archived (GitHub API, 6 Dec 2026), but its last push was 18 Oct 2026.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key. Its README says Postgres as the graph store is a demo feature, and the production version is a licensed product (read 9 December 2026).
@@ -297,9 +297,9 @@ The same loop works with any memory system; only the two calls change. With Hind
 
 Not by default. The language model behind an agent is stateless: it only sees what is in the current prompt. An agent has memory only when its code saves information outside the model and puts the relevant parts back into the prompt on later turns or sessions.
 
-### What are the four types of AI agent memory?
+### What are the types of AI agent memory?
 
-Working memory (the current context window and task state), episodic memory (records of past events and interactions), semantic memory (facts about the user and the world), and procedural memory (rules, skills and instructions that shape how the agent acts). The split comes from cognitive science and was applied to LLM agents in the CoALA paper (Sumers et al., 2023).
+Four types. Working memory (the current context window and task state), episodic memory (records of past events and interactions), semantic memory (facts about the user and the world), and procedural memory (rules, skills and instructions that shape how the agent acts). The split comes from cognitive science and was applied to LLM agents in the CoALA paper (Sumers et al., 2023).
 
 ### How does AI agent memory work?
 
