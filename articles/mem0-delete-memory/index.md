@@ -171,7 +171,7 @@ Mem0 changed its Platform pricing on 26 October 2026. The [pricing page](https:/
 
 After 30 days without a key, stored memories stay and search keeps working up to 1,000 calls a month, but new adds return an error. Users who signed up before 26 October had until 25 November 2026 for their first 30 days, a date now past. If your key fails, Mem0 doesn't fall back to its own: the add fails, and you resend it after fixing the key.
 
-**The pricing page disagrees with itself.** The plan cards show Free for the first 30 days and Custom, and nothing else. The FAQ text on the same page (read 10 December 2026) says the Hobby plan is "permanently free" with 10,000 adds and 1,000 retrievals a month, and that "paid plans start at $19/month", with a Pro plan at $249/month for 500,000 adds. We found no Mem0 statement that settles which is current, so the table above follows the cards. Check the live page before you budget.
+**Mem0's paid price is not settled.** The pricing page and its FAQ (live read, 10 December 2026) show Free and Custom only, with no paid price. Mem0's comparison page still says "Starting from $19/month". The table above follows the pricing page. Check the live page before you budget.
 
 **What your own key costs.** Mem0's [BYOK guide](https://docs.mem0.ai/platform/features/byok) tested extraction models on LoCoMo (Mem0's own runs) and gives these picks. Embeddings, search and reranking still run on Mem0's side.
 
@@ -231,7 +231,7 @@ Yes. The mem0ai library and the self-hosted server are Apache 2.0 on GitHub (mem
 
 ### How much does Mem0 cost?
 
-Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls paid by Mem0; after that you connect your own OpenAI, Anthropic, Azure OpenAI or OpenRouter key and get 50,000 adds and 10,000 retrievals a month, with optional usage-based billing past that. Custom plans are sales-led and include graph memory and Dream. The old Starter, Growth and Pro plans are no longer sold to new accounts (pricing FAQ, read 8 December 2026). The open-source library is free; you pay only for your own LLM, embedder and vector store. Mem0's pricing page FAQ (read 10 December 2026) also says paid plans start at $19 a month, names a $249 Pro plan and calls the Hobby plan permanently free. Those figures are not on the plan cards, which show a 30-day Free plan and Custom, so this page follows the cards until Mem0 says which is current.
+Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls paid by Mem0; after that you connect your own OpenAI, Anthropic, Azure OpenAI or OpenRouter key and get 50,000 adds and 10,000 retrievals a month, with optional usage-based billing past that. Custom plans are sales-led and include graph memory and Dream. The old Starter, Growth and Pro plans are no longer sold to new accounts (pricing FAQ, read 8 December 2026). The open-source library is free; you pay only for your own LLM, embedder and vector store. Mem0's pricing page and pricing FAQ (read 10 December 2026) show only Free and Custom, with no paid price. Its comparison page still says 'Starting from $19/month'. This page follows the pricing page until Mem0 says which is current.
 
 ### Which LLM and embedding model does Mem0 use by default?
 

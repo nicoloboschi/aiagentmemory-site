@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-age
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. On 10 December 2026 the arXiv abstract page was re-read too: title "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory", submitted 28 April 2025, no journal listed. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read. On 9 December 2026 the README, the migration guide (91.6, 93.4) and the pricing page were re-read again: all matched, and the pricing page lists only Free and Custom. On 9 December 2026 Zep's rebuttal (75.14% ± 0.17) and Letta's benchmark post (74.0% on LoCoMo with GPT-4o-mini) were re-read too; both match the rows below.
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. On 10 December 2026 the arXiv abstract page was re-read too: title "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory", submitted 28 April 2025, no journal listed. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read. On 9 December 2026 the README, the migration guide (91.6, 93.4) and the pricing page were re-read again: all matched, and the pricing page lists only Free and Custom. On 9 December 2026 Zep's rebuttal (75.14% ± 0.17) and Letta's benchmark post (74.0% on LoCoMo with GPT-4o-mini) were re-read too; both match the rows below. On 10 December 2026 the arXiv HTML was re-read again: the question-type table (Table 1, J scores) and the overall Table 2 values match the tables below, and section 4.5 gives Zep's memory graph as "in excess of 600k tokens".
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -70,6 +70,15 @@ The main metric is **LLM-as-a-Judge (J)**, averaged over 10 runs, because F1 and
 Source: Table 2 of the paper. Two points stand out. **Full context still had the highest accuracy.** The paper's argument is cost, not quality: Mem0 got within about 6 points at a 91% lower p95 latency and over 90% fewer tokens. And the graph variant cost more latency for about 1.5 points of accuracy.
 
 ### Results by question type
+
+| Question type (J, %) | Mem0g | Mem0 | Zep | OpenAI memory |
+|---|---|---|---|---|
+| Single-hop | 65.71 | **67.13** | 61.70 | 63.79 |
+| Multi-hop | 47.19 | **51.15** | 41.35 | 42.92 |
+| Open-domain | 75.71 | 72.93 | **76.60** | 62.29 |
+| Temporal | **58.13** | 55.51 | 49.31 | 21.71 |
+
+Source: Table 1 of arXiv 2504.19413 (the J column, with its ± values left out), read 10 December 2026 from the arXiv HTML. Bold is the best of these four. Full context is not in this table; the paper gives it only overall. These are the authors' own numbers.
 
 - **Single-hop:** Mem0 led with J = 67.13. Adding the graph slightly lowered the score.
 - **Multi-hop:** Mem0 led with J = 51.15. The authors note the graph "does not provide performance gains here."

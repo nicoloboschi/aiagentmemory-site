@@ -215,7 +215,7 @@ No. Mem0's v2-to-v3 migration guide says 'Graph memory is removed from the open-
 
 ### Is Mem0 free?
 
-The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan of 10,000 adds and 1,000 retrievals a month, and 50,000 and 10,000 a month once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Graph memory and higher limits are on sales-led Custom plans. Mem0's pricing page (read 10 December 2026) disagrees with itself: its plan cards say the free allowance covers 30 days, while its pricing FAQ calls the free plan permanent and says paid plans start at $19 a month (Pro is $249). Mem0 has not said which is current, so we give no Mem0 paid price.
+The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan of 10,000 adds and 1,000 retrievals a month, and 50,000 and 10,000 a month once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Graph memory and higher limits are on sales-led Custom plans. Mem0's pricing page and pricing FAQ (read 10 December 2026) show Free and Custom only, with the free allowance for 30 days. Its comparison page still says 'Starting from $19/month'. Mem0 has not said which is current, so we give no Mem0 paid price.
 
 ### Which Mem0 alternative is cheapest?
 

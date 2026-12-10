@@ -250,7 +250,7 @@ Each vendor's own numbers favour itself. Zep's page, read 8 December 2026, repor
 
 ### What does Mem0 cost?
 
-Mem0's pricing page, read on 10 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans. Its FAQ text on the same page also mentions a $19 a month paid plan and a $249 Pro plan, which the plan cards do not show. We follow the cards. Custom plans are sales-led, so check the live page before you budget.
+Mem0's pricing page, read on 10 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans. Its comparison page still says 'Starting from $19/month', but the pricing page and its FAQ show no paid price, so we follow the pricing page. Custom plans are sales-led, so check the live page before you budget.
 
 ### Which does better on temporal questions, Zep or Hindsight?
 
