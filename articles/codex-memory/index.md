@@ -67,9 +67,9 @@ The `/memories` command (desktop app and CLI) sets, for the current chat only, w
 
 For every other `config.toml` key, with its allowed values and where the file is read from, see the [Codex CLI config reference](/articles/codex-cli-config-reference/).
 
-### Default limits (read 6, 7 and 9 December 2026)
+### Default limits (read 6, 7, 9 and 10 December 2026)
 
-The two sources disagree on two numbers. OpenAI's [config reference](https://learn.chatgpt.com/docs/config-file/config-reference), read 6, 7 and 9 December, gives the defaults in its text. The Codex source, `codex-rs/config/src/types.rs` at tag `rust-v0.175.0` (the newest stable release, 9 December 2026, read 9 December), sets the same values in code as at 0.167.0 (6 November). So the two sources still differ, and we could not settle which one a running Codex uses. OpenAI's memories page names none of these numbers.
+The two sources disagree on two numbers. OpenAI's [config reference](https://learn.chatgpt.com/docs/config-file/config-reference), read 6, 7 and 9 December, gives the defaults in its text. The Codex source, `codex-rs/config/src/types.rs` at tag `rust-v0.175.0` (the newest stable release, 9 December 2026, read 9 December), sets the same values in code as at 0.167.0 (6 November). So the two sources still differ, and we could not settle which one a running Codex uses. On 10 December 2026 we downloaded `types.rs` at that tag again and matched the six numeric defaults in the source column against it (6, 2, 10, 30, 256 and 25): all six match. OpenAI's memories page names none of these numbers.
 
 | Key | OpenAI config reference | Codex source, rust-v0.175.0 | What it means |
 |---|---|---|---|

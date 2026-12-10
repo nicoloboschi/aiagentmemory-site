@@ -28,7 +28,7 @@ Instructions belong in version control. Learnings are often machine-local and ge
 
 | Agent | Instruction files | Automatic memory | Default | Limits (per docs) |
 |---|---|---|---|---|
-| **Claude Code** | `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, or `AGENTS.md` | Auto memory in `~/.claude/projects/<project>/memory/` | On (local sessions) | First 200 lines or 25 KB of `MEMORY.md` loaded |
+| **Claude Code** | `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`. Reads `AGENTS.md` only when no `CLAUDE.md` or `CLAUDE.local.md` sits in or above the working folder (default) | Auto memory in `~/.claude/projects/<project>/memory/` | On (local sessions) | First 200 lines or 25 KB of `MEMORY.md` loaded |
 | **Codex** | `AGENTS.md`, `AGENTS.override.md`, fallback names | Memories in `~/.codex/memories_v2/` (older setups: `memories/`) | Off | Combined AGENTS.md capped by `project_doc_max_bytes`: 32 KiB by default (AGENTS.md guide, read 9 Dec) |
 | **Cursor** | `.cursor/rules/*.mdc`, `AGENTS.md`, user and team rules | Memories: forum staff say removed in 2.1.x, another staff reply says only the UI went (disputed) | n/a | Rule modes control loading |
 | **GitHub Copilot** | `AGENTS.md` and repo instructions | Copilot Memory (repo facts and user preferences), GA since 28 Oct 2026, in the Copilot app, CLI, VS Code, cloud agent, code review, autofix, Mobile, Slack and Teams | On for paid individual plans; admin policy for orgs; VS Code default disputed (GitHub docs: off; VS Code docs: on) | Expires 90 days after creation or last upvote (admins: 7 to 180 days for repo facts) |
@@ -48,6 +48,8 @@ Claude Code's [memory docs](https://code.claude.com/docs/en/memory) describe two
 **CLAUDE.md files** are instructions you write. They stack by scope: a managed policy file for the organization, `~/.claude/CLAUDE.md` for you, `./CLAUDE.md` or `./.claude/CLAUDE.md` for the team, and a gitignored `CLAUDE.local.md` for your private project notes. Files above the working directory load at launch; those in subdirectories load when Claude opens files there. You can import other files with `@path/to/file` (up to four hops deep), and split rules into `.claude/rules/*.md`, optionally scoped with `paths:` globs so they load only for matching files. The docs recommend keeping each CLAUDE.md under 200 lines.
 
 **Auto memory** is notes Claude writes itself, in four types: `user`, `feedback`, `project` and `reference`. They live in `~/.claude/projects/<project>/memory/`, shared across worktrees of the same repo, with a `MEMORY.md` index plus one file per memory. Only the first 200 lines or 25 KB of `MEMORY.md` load at start; topic files are read on demand. Auto memory is machine-local and not shared across machines. Toggle it in `/memory`, or set `autoMemoryEnabled: false` or `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`.
+
+Claude Code also reads `AGENTS.md`, but only by default when no `CLAUDE.md` or `CLAUDE.local.md` sits in the working folder or above it. Adding a `CLAUDE.local.md` for your own notes therefore stops Claude from reading a shared `AGENTS.md`. The **Project instructions** setting in `/config` changes this; `claude-md-and-agents-md` reads both (Claude Code memory docs, read 10 December 2026).
 
 The docs stress one limit: CLAUDE.md is context, "not enforced configuration." To block an action, use a hook or permission rule. For Claude's chat-app memory, which is separate, see [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 

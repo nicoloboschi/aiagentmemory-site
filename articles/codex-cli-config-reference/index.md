@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 9 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
+**Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 10 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
 
 ## What is the Codex CLI config file?
 
@@ -112,7 +112,7 @@ The `[features]` table turns on or off parts of Codex. OpenAI's reference copy r
 | `features.unified_exec` | true or false | Resumable command execution. Stable on all platforms; user opt-outs are ignored. |
 | `features.fast_mode` | true or false | Fast mode controls that the active model advertises. Stable, on by default. |
 | `features.ultrafast_mode` | true or false | Ultrafast mode controls that the active model advertises. Stable, on by default. Separate from `features.fast_mode`. |
-| `features.prefer_mxc` | true or false | Windows: use MXC for local commands when the device and policy allow it, otherwise keep your legacy `windows.sandbox` setup. Off by default in the standalone CLI (reference, 8 Dec 2026). |
+| `features.prefer_mxc` | true or false | Windows: use MXC for local commands when the device and policy allow it, otherwise keep your legacy `windows.sandbox` setup. Disabled by default in the standalone CLI; the desktop app can turn it on through rollout configuration (reference, 10 Dec 2026). |
 | `features.view_image` | true or false | Built-in `view_image` tool for opening local images. Defaults to true. |
 | `features.prevent_idle_sleep` | true or false | Keeps the machine awake while a turn runs. Experimental, off by default. |
 | `features.web_search` | true or false | Deprecated legacy toggle. Use the top-level `web_search` key. |
