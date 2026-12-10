@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-As of 9 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
+As of 10 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
 
 It's the memory type agents use on every single step, and the one developers change most carefully. This page covers what counts as procedural memory, how research agents learn new procedures, and how to optimize prompts from feedback. For the full set of memory types, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -77,6 +77,19 @@ What each model wrote is a progression from episodic notes to procedural rules:
 The same post checks the other side too. In a Pokémon game run, Claude Sonnet 3.7 wrote 413 memory files, one for each battle, item and character it met. Claude Fable 5 kept a much smaller folder, nine files in two folders plus one top-level file, and progressed much further in the game (post re-read 7 December 2026). Writing less, but the right things, is the lesson.
 
 Two findings matter for anyone designing writable procedural memory. First, Anthropic found it works best to tell Claude what memory is for, not how to use it: a fixed rule to "record only failures" cost Opus 5 and Opus 4.7 much of the gain memory gave them. Second, steering helped weaker models most: prompting Sonnet 4.6 to read its memory files before answering and to test its theories nearly doubled its score, while Sonnet 5 read its memory unprompted 9 times out of 10. Anthropic's offline "dreaming" pass, which checks such rules against the original transcripts and rewrites the wrong ones, is covered in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
+
+## Four 2026 papers on learned procedures, side by side
+
+Checked 10 December 2026 against each arXiv abstract. Every number is the authors' own, from their own runs.
+
+| Paper (arXiv, date) | What it learns | Headline result (authors') | Caveat the authors give |
+|---|---|---|---|
+| [AFTER](https://arxiv.org/abs/2606.23127) (2606.23127, 22 June 2026) | Skills from 382 enterprise tasks across 6 roles and 22 skills | One refinement round adds 3.7 to 6.7 points; skills built from multi-model traces reach 73.1% cross-model test accuracy | Some skills generalize across tasks and models; others stay tied to one role's workflow |
+| [Skill-Pro](https://arxiv.org/abs/2602.01869) (2602.01869, 2 February 2026) | Reusable skills from the agent's own interaction experience, with activation, execution and termination conditions | The first part of its abstract, read 10 December, gives no headline number; the full paper was not read | Learns without updating model weights (per the abstract) |
+| [ARISE](https://arxiv.org/abs/2611.23588) (2611.23588, 17 November 2026) | Rules consolidated from corrections to failed tasks; a rule is kept only if held-out accuracy rises | +10.9 points over baseline on SOP-Bench with Claude Opus 4.6 as teacher; +10.0 when the deployed model judges its own failures | Weights, tools and workflow logic stay unchanged; 14 domains, 5 models |
+| [MOV-Evol](https://arxiv.org/abs/2612.01258) (2612.01258, 1 December 2026) | Procedures written from the agent's own runs and consulted on later tasks | On 134 unseen ALFWorld games: 130 solved with GLM-5.3, 123 with Qwen3.8, and 101 with Qwen3.8 and no memory | Only the comparison with no memory clears the significance threshold after correction |
+
+The pattern across the four: procedures are text the agent writes and then checks against held-out tasks or later uses. All four are research papers, not shipped products, and their abstracts do not mention Hindsight.
 
 ## Does a learned procedure beat no memory? Two late-2026 tests
 
