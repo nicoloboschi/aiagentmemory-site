@@ -199,6 +199,10 @@ It depends on the job. Mem0 if you want hands-off extraction (its Hermes docs sa
 
 Honcho is one of the seven external providers. The Hermes docs (read 8 December 2026) say it is for multi-agent systems with cross-session context and user-agent alignment. Install it with hermes plugins install honcho, then use an API key or a self-hosted instance. On DolphinBench with GPT-5.6-Luna it scored 68.50%, third of the external providers, at $142.85 total, second most expensive after Supermemory. With MiniMax M3 it scored 47.33%, close to Mem0's 47.83%.
 
+### Is hindsight-hermes still how to install Hindsight in Hermes?
+
+No. The standalone hindsight-hermes pip plugin is deprecated. Install Hindsight from the Hermes catalog with `hermes plugins install hindsight`, then run `hermes memory setup` and select hindsight. Nous removed the copy bundled in Hermes on 23 September 2026. The catalog plugin reads the same `~/.hermes/hindsight/config.json`, and your memories stay in the bank (Hindsight's Hermes integration page, read 10 December 2026).
+
 ### Does Hermes have memory without installing a provider?
 
 Yes. MEMORY.md and USER.md are built in and always on. An external provider is optional and adds to them; Hermes runs only one external provider at a time. hermes memory status shows whether one is active (Hermes memory provider docs, read 8 December 2026). See Hermes Agent memory for the built-in files.

@@ -175,6 +175,14 @@ An npm package named hermes-agent exists (12,657 downloads in the last month to 
 
 On 2026-12-10, GitHub's license field showed a standard open-source license for 10 of the 12 repositories: MIT for OpenClaw, OpenCode and OpenHands, and Apache-2.0 for Codex CLI, Gemini CLI, Cline, Goose, Aider, Continue and Roo Code. Claude Code shows no license in GitHub's data, and Hermes Agent shows NOASSERTION because GitHub could not read its license. Read each repository's LICENSE file before you reuse code.
 
+### Does Hindsight slow a coding agent down?
+
+The SDE-Bench table has no time column, so it does not show how much time Hindsight adds. Hindsight's Coding Agents 0.9.0 notes say its hooks stay fast when the server is slow or down, and that it lowered the hook time limits (release post of 30 November 2026, checked 9 December 2026). Each saved memory also calls an LLM, so writes cost money even when they do not slow the agent.
+
+### What does Hindsight cost for a coding agent?
+
+The Coding Agents package saves to Hindsight Cloud by default. You can point it at a server or local daemon you run yourself instead. Self-hosting is free under the MIT license with no usage limits (Hindsight's pricing page, checked 6 December 2026). New Cloud accounts start with $5 of free credit, per the same pricing page.
+
 ### Which AI coding agent is the most popular?
 
 No public count gives users, so there is no true ranking. On 2026-12-10 OpenClaw had the most GitHub stars (395,954) and Codex CLI had the most npm downloads last month (120,057,138). Stars show interest and downloads include CI and automated installs, so neither counts people who use the tool each week.
