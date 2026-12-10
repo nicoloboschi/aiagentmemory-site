@@ -1,13 +1,13 @@
-# Mem0: Production-Ready AI Agents, Scalable Long-Term Memory
+# Mem0: Building Production-Ready AI Agents (2025 Paper)
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
-Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read. On 9 December 2026 the README, the migration guide (91.6, 93.4) and the pricing page were re-read again: all matched, and the pricing page lists only Free and Custom. On 9 December 2026 Zep's rebuttal (75.14% ± 0.17) and Letta's benchmark post (74.0% on LoCoMo with GPT-4o-mini) were re-read too; both match the rows below.
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked. All results in it are the authors' own. On 10 December 2026 the arXiv abstract page was re-read too: title "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory", submitted 28 April 2025, no journal listed. Re-read on 7 December 2026 against the paper's Table 2 (arXiv HTML; 66.88, 68.44, 72.90, 60.97, 52.90 and 65.99 all matched that day). On 8 December 2026 the Mem0 README (92.5, 94.4, 71.4, 67.8 and about 7.0K tokens matched) and its migration guide were re-read. On 9 December 2026 the README, the migration guide (91.6, 93.4) and the pricing page were re-read again: all matched, and the pricing page lists only Free and Custom. On 9 December 2026 Zep's rebuttal (75.14% ± 0.17) and Letta's benchmark post (74.0% on LoCoMo with GPT-4o-mini) were re-read too; both match the rows below.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 

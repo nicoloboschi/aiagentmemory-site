@@ -2,7 +2,7 @@
 
 > What is Mem0? How it extracts and stores agent memories, open source vs Platform, graph memory, setup, delete, and its pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Mem0** ("mem-zero") is an open-source memory layer for AI agents (Apache 2.0 library, as of 8 December 2026). It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
@@ -81,7 +81,7 @@ Both versions share the same core calls: `add`, `search`, `get`, `get_all`, `upd
 | Dream (background consolidation) | Not available | Custom plans only |
 | Webhooks, export, batch delete | Not available | Available |
 
-The source for this table is Mem0's own [Platform vs Open Source](https://docs.mem0.ai/platform/platform-vs-oss) page. The self-hosted server adds a REST API on port 8888, a dashboard on port 3000, per-user API keys and an audit log, backed by Postgres with pgvector.
+The source for this table is Mem0's own [Platform vs Open Source](https://docs.mem0.ai/platform/platform-vs-oss) page, re-read on 10 December 2026. Its rows agree with this table. What the table does not show is the failure mode: on the open-source SDK, passing a `decay` or temporal parameter raises an error ("not supported by the OSS Memory SDK"), and `Memory.add()` has no `custom_categories` parameter. Code written for the Platform fails loudly on the open-source library, so check which one you run before you copy a call. The self-hosted server adds a REST API on port 8888, a dashboard on port 3000, per-user API keys and an audit log, backed by Postgres with pgvector.
 
 ### Mem0 graph memory
 

@@ -1,8 +1,8 @@
 # Mem0 vs Hindsight: Which Agent Memory to Pick (2026)
 
-> Mem0 vs Hindsight compared (Dec 2026): how each stores and retrieves memory, open-source vs hosted features, benchmarks and token cost, pricing, and which fits.
+> Mem0 vs Hindsight, or Hindsight vs Mem0, compared (Dec 2026): how each stores and retrieves memory, open-source vs hosted features, benchmarks and token cost, pricing, and which fits.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer (8 December 2026): pick Hindsight for long histories and for a full feature set you can self-host for free. Pick Mem0 for the smallest prompt per call, the cheapest writes and hosted SOC 2 / HIPAA.** Mem0's own comparison page shows Hindsight ahead on the two BEAM long-history tests, and Mem0 returning 3.6 to 6.5 times fewer tokens per retrieval. Every score is vendor-run.
@@ -111,7 +111,7 @@ Both vendors publish scores, and both are self-run. Mem0's own [Mem0 vs Hindsigh
 | Tokens per retrieval, BEAM 1M | 6.7K | 43.6K |
 | Tokens per retrieval, BEAM 10M | under 7K | about 27K |
 
-Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), checked 8 December 2026 (every figure in the two tables below matches the page), shows the top table with BEAM 10M tokens only. Its benchmark cards further down the same page show all four token counts, and the table above uses those.
+Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), checked 8 December 2026 and again on 10 December 2026 (every figure in the two tables below matches the page), shows the top table with BEAM 10M tokens only. Its headline says Mem0's algorithm "leads across three major memory evaluations," but the same page's cards show Hindsight ahead on LongMemEval (94.6 vs 94.4) and BEAM 1M (73.9 vs 64.1). The cards are the numbers to quote. Its benchmark cards further down the same page show all four token counts, and the table above uses those.
 
 Hindsight's [benchmark site](https://benchmarks.hindsight.vectorize.io/) reports the same Hindsight scores (94.6 LongMemEval, 92 LoCoMo, 73.9 BEAM 1M, 64.1 BEAM 10M) but no token counts. The token columns are Mem0's measurements. Hindsight's README says research collaborators at Virginia Tech and The Washington Post reproduced its results. That is a reproduction by collaborators, not an independent audit.
 
@@ -191,6 +191,10 @@ On long histories, yes, by Mem0's own comparison page: Hindsight leads on BEAM 1
 ### What is memt-01, and is it a Hindsight alternative?
 
 Not quite. MemT-1.0 (people type it as memt-01) is a family of memory models from MemTensor, the team behind MemOS. Its memory sits inside the model: its README says it keeps history without re-reading the original context at inference. You run it as a model, not as a memory server next to your agent, which is how Mem0 and Hindsight work. Its README lists three sizes: Nano (Qwen3.6 backbone), Flash (DeepSeek-V4-Flash) and Pro (NVIDIA Nemotron). We found no published comparison with Hindsight, so this page makes none. Do not confuse it with Mem-T (arXiv 2601.23014), a different memory agent. Source: the MemT-1.0 README on GitHub, read 9 December 2026.
+
+### Does Mem0 say it beats Hindsight on every benchmark?
+
+No, and its own page does not say so either. Mem0's comparison page (read 10 December 2026) says its algorithm 'leads across three major memory evaluations: LongMemEval, LoCoMo, and BEAM.' Its table shows Hindsight ahead on LongMemEval (94.6 vs 94.4) and on BEAM 1M (73.9 vs 64.1), and Mem0 ahead on LoCoMo (92.5 vs 92). Read the table, not the headline.
 
 ### Which is free to run at home, Mem0 or Hindsight?
 
