@@ -2,7 +2,7 @@
 
 > Yes, Claude remembers in two ways: Memory keeps topics you can edit, and chat search looks up past chats. Plans, settings, ChatGPT import and the API.
 
-Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Yes, Claude AI has long-term memory.** It works in two ways. **Memory** saves what you tell it and what it learns as **individual topics** you can edit, and uses them in later chats. **Chat search** lets paid plans look up **past chats** on request. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Check the **Generate memory from chats** toggle there: Anthropic's article, read on 8 December, says memory is on by default for Free, Pro, Max and Ultra.
@@ -183,6 +183,10 @@ Not fully, by default. Per Anthropic's help center (November 2026), each project
 ### How do I turn off Claude's memory, or keep one chat out of it?
 
 Open Settings > Your Claude and switch off Generate memory from chats. To stop new memory but keep what's saved, pause it instead. For one conversation, use an incognito chat, which isn't saved to memory or history, or turn memory off for that chat from the + menu before your first message (the chat stays in history). Anthropic's help article (read 8 December 2026) says deleting a chat does not delete memory made from it, so delete those memory entries yourself in the memory panel.
+
+### Can I see and edit what Claude remembers?
+
+Yes. Open Settings > Your Claude, select Manage next to Your memory, and the saved items are listed under Topics. Open a topic to read it, use the edit icon to change it, or Delete to remove it. You can also tell Claude in chat to remember, change or forget something. Anthropic's help article (read 11 December 2026) also says Reset memory permanently deletes all memories, project memories included, while Pause memory keeps what is saved and stops new memory.
 
 ### How large is Claude's context window?
 
