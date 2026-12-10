@@ -104,6 +104,7 @@ Head to head with Mem0 Platform, from [Mem0's own comparison page](https://mem0.
 | Tokens per retrieval (Mem0's measurement) | 24K-44K | **under 7K** |
 
 - **Pick Hindsight** if your users have long histories, you want temporal and entity-aware recall plus consolidated beliefs fully self-hosted under MIT without a separate graph database, or you're building coding agents.
+- **Look elsewhere** if you need SOC 2 or HIPAA from the vendor. Mem0's comparison page lists SOC 2 (Type 1) and HIPAA for Mem0; Hindsight publishes no compliance certifications, so ask Vectorize before you rely on it for an audit.
 - **Look elsewhere** if you need a turnkey agent runtime (Letta) or a document knowledge graph (Cognee). By Mem0's measurement it returns 3.6x to 6.5x more context per retrieval (23.9K to 43.6K tokens against Mem0's 6.7K), so set `max_tokens` lower if prompt size matters. Retain and consolidation usually call an LLM. Two ways to cut that: retain's `chunks` mode stores text with no LLM call and no extracted facts, and async retains on OpenAI, Groq or Gemini can use the provider's Batch API for 50% less on fact extraction, with results up to 24 hours later. The README itself says Hindsight may be "overkill" for simple n8n-style workflows.
 
 More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
@@ -132,7 +133,7 @@ Each vendor's own scores, as of 8 December 2026. Vendor-run, different models an
 
 | System | LongMemEval S | LoCoMo | BEAM (long histories) | Who ran it |
 |---|---|---|---|---|
-| Hindsight | 94.6 | 92 | 73.9 at 1M, 64.1 at 10M | Vectorize, on its [benchmark site](https://benchmarks.hindsight.vectorize.io/) |
+| Hindsight | 94.6 | 92 | 73.9 at 1M, 64.1 at 10M | Vectorize, run on its own Agent Memory Benchmark (AMB), shown on its [benchmark site](https://benchmarks.hindsight.vectorize.io/) |
 | Mem0 Platform | 94.4 | 92.5 | 64.1 at 1M, 48.6 at 10M | Mem0, on its [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) |
 | Supermemory | 85.2 with Gemini-3; 81.6 with GPT-4o | not listed | not listed | Supermemory's report, copied in Hindsight's paper (Table 3) |
 | Zep | 71.2 with GPT-4o (63.8 with gpt-4o-mini) | not listed | not listed | Zep, in its [paper](https://arxiv.org/abs/2501.13956) (Table 2, Jan 2025); Hindsight's paper copies the 71.2 (Table 3) |

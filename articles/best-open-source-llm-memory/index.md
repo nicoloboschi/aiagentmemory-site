@@ -78,7 +78,7 @@ Extracts facts from conversations and stores them per user, session or agent. Ru
 
 ### Hindsight
 
-Built by Vectorize. Organizes memory into world facts, the agent's experiences, consolidated observations and mental models, with `retain`, `recall` and `reflect` operations. Recall runs semantic, BM25, graph and temporal search in parallel. Ships as Docker, pip, Helm or an embedded Python package, with clients for Python, Node.js, Go and a CLI, and a built-in MCP endpoint per bank. It works with 25+ LLM providers, local ones included, and has 60+ integrations, including one Coding Agents package for 22 CLI agents (Claude Code, Codex, Cursor, Copilot and more). Described in the paper [Hindsight is 20/20](https://arxiv.org/abs/2512.12818).
+Built by Vectorize. Organizes memory into world facts, the agent's experiences, consolidated observations and mental models, with `retain`, `recall` and `reflect` operations. Recall runs semantic, BM25, graph and temporal search in parallel. Ships as Docker, pip, Helm or an embedded Python package, with clients for Python, Node.js, Go and a CLI, and a built-in MCP endpoint per bank. It works with 25+ LLM providers, local ones included, and has 60+ integrations, including one Coding Agents package for 22 CLI agents (Claude Code, Codex, Cursor, Copilot and more). Its opt-in Memory Defense scans every retain against 45 secret and PII patterns and redacts or blocks a match before it is stored. Described in the paper [Hindsight is 20/20](https://arxiv.org/abs/2512.12818).
 
 Its strongest case is long histories: on BEAM it scores 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6, numbers that Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists. Cognee's README self-reports 0.79 (100K) and 0.67 (10M) on a 0-1 scale, from its own exploratory runs. On LongMemEval it reports 94.6. The costs: by Mem0's measurement it returns 3.6x to 6.5x more context per retrieval than Mem0 (23.9K against 6.7K tokens on LongMemEval, 43.6K against 6.7K on BEAM 1M; you set `max_tokens`), writes call an LLM twice (retain and consolidation), and its README says it may be overkill for simple workflows. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
@@ -172,7 +172,7 @@ For a decision guide by use case, see [the best AI memory framework for your age
 
 ### Are there GitHub projects for persistent memory for an AI assistant?
 
-Yes, about twenty. The table above lists 21 open-source projects with their license and stars as of 10 December 2026 (GitHub API, 05:57 UTC). The most starred are Mem0 (70,281), Hindsight (68,681, MIT) and MemPalace (60,891). If you want memory kept as plain files you can read and edit, look at Basic Memory (AGPL-3.0, Markdown files) and OKF Agent Memory (MIT, git-versioned files in the repo). Stars show attention, not fit: run two or three of them on your own data before you pick one.
+Yes, about twenty. The table above lists 20 open-source projects with their license and stars as of 10 December 2026 (GitHub API, 05:57 UTC). The most starred are Mem0 (70,281), Hindsight (68,681, MIT) and MemPalace (60,891). If you want memory kept as plain files you can read and edit, look at Basic Memory (AGPL-3.0, Markdown files) and OKF Agent Memory (MIT, git-versioned files in the repo). Stars show attention, not fit: run two or three of them on your own data before you pick one.
 
 ### What is the most popular open-source AI memory system on GitHub?
 
