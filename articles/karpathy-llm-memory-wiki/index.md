@@ -205,5 +205,5 @@ The wiki pattern can. Any agent that reads and writes files in your vault works 
 
 ### Can I keep private notes out of Hindsight?
 
-Yes. In the plugin settings, Exclude tags keeps any note whose frontmatter tags include a tag you name, such as private, out of the memory bank, and removes it if it was already synced. Include and exclude folder settings limit what syncs at all. The headless sync command has the same tag filter, --exclude-tag. These are the plugin README's settings, checked 10 December 2026.
+Yes. In the plugin settings, Exclude tags keeps any note whose frontmatter tags include a tag you name, such as private, out of the memory bank, and removes it if it was already synced. Include and exclude folder settings limit what syncs at all. The headless sync command has the same tag filter, --exclude-tag. These are the plugin README's settings, checked 10 December 2026. Hindsight also has an opt-in Memory Defense setting for each bank: it scans every retain against 45 secret and PII patterns and redacts or blocks a match before storage. We did not check whether the plugin's sync goes through that scan, and Hindsight's pricing page lists Memory Defense under Enterprise, so check your plan before you rely on it.
 

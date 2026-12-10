@@ -7,6 +7,15 @@ Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated
 
 **As of 10 December 2026, there is no official migration tool from Mem0 to Hindsight.** Hindsight's full documentation (read 8 December 2026) does not mention Mem0, and Mem0's documentation index does not mention Hindsight. You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. By default each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. If you need the exact wording, set the bank to `chunks` mode first: it stores the text as-is with no LLM call (see the FAQ below). This page shows the steps, the field mapping, and what does not carry over.
 
+## How to switch from Mem0 to Hindsight in six steps
+
+1. **Export each user's memories** with Mem0's `get_all`, with `show_expired=True` and `latest_only=True` so expired and corrected memories are handled (code in Step 1).
+2. **Compare counts.** For a few users, check the number you exported against what your own store holds.
+3. **Choose the bank mode.** The default `concise` mode stores facts an LLM extracts from your text. Set `retain_extraction_mode` to `chunks` on the bank if you need the exact wording, which skips the LLM call and keeps no extracted facts.
+4. **Load one test user** with `retain_batch`. Set `document_id` to the Mem0 memory id and `timestamp` to `created_at` (Step 3).
+5. **Check recall.** Run `recall` on facts you know are stored, and confirm they come back before you go further.
+6. **Switch one user at a time.** Point that user's reads and writes at Hindsight and keep Mem0 running until the rest of the import is checked.
+
 ## What is Hindsight?
 
 **Hindsight is an open-source agent memory server from Vectorize, released under the MIT license.** It has three operations: retain (store), recall (search) and reflect (reason over memories). Each bank holds its own memories, so you can keep one bank per user, as Mem0's `user_id` scopes memories per user. Facts and API details here come from Hindsight's retain docs, read 3 and 6 December 2026, and the `hindsight-client` package 1.3.1 on PyPI.

@@ -7,6 +7,15 @@ Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 
 
 **There is no official tool to migrate Zep to Hindsight (checked 10 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. By default, Hindsight re-reads each episode with an LLM and stores the facts it extracts. Its `chunks` mode stores the text as-is with no LLM call (see the FAQ). Either way it does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
 
+## How to switch from Zep to Hindsight in six steps
+
+1. **Find each user's graph UUID.** In Zep v4 the graph has its own UUID, not the user's uuid (Step 1).
+2. **List the episodes** of that graph with Zep's list episodes call. The script pages through with `next_cursor`.
+3. **Sort by `reference_time`.** Zep's guide submits each graph in time order, and the script does not sort.
+4. **Choose the bank mode.** The default `concise` mode has an LLM extract facts from each episode. Use `chunks` on the bank if you need the wording as it was, with no LLM call and no extracted facts.
+5. **Load one graph** with `retain_batch`, in parts of 50. Set `document_id` to the episode uuid and `timestamp` to `reference_time` (Step 3).
+6. **Check recall, then switch.** Run `recall` on episodes you know are stored, and move one user at a time once the results match what you expect.
+
 ## What is Hindsight?
 
 **Hindsight is an open-source agent memory server from Vectorize, released under the MIT license.** Its operations are retain (store), recall (search) and reflect (reason over memories). Memories sit in banks. For Zep's user graphs, a bank per user keeps the same separation. The Hindsight facts here come from its retain docs, read 3 and 6 December 2026, and the `hindsight-client` 1.3.1 package on PyPI.
