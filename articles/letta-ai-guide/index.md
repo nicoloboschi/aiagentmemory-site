@@ -17,8 +17,8 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 |---|---|---|
 | Newest Letta Code release | v0.34.98, published 8 December 2026 at 18:56 UTC; still the newest on 10 Dec | releases API (10 Dec) |
 | Letta Code licence | Apache 2.0 | GitHub API (10 Dec) |
-| Letta Code stars | 3,991 (10 Dec 2026, about 00:45 UTC); 3,990 at about 13:27 UTC on 9 Dec | GitHub API (10 Dec) |
-| `letta` server repository | 25,691 stars (9 Dec, about 13:27 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (9 Dec) and README |
+| Letta Code stars | 3,994 (10 Dec 2026, about 11:30 UTC); 3,991 at about 00:45 UTC that day | GitHub API (10 Dec) |
+| `letta` server repository | 25,699 stars (10 Dec, about 11:30 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (10 Dec) and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
 | Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | docs.letta.com/pricing (re-read 9 Dec; no self-hosting fee listed) |
 | npm package | `@letta-ai/letta-code`, dist-tag `latest` = 0.34.98 | npm registry (9 Dec) |
@@ -71,7 +71,7 @@ Letta Code ships several releases a week. These are the memory changes since ear
 
 The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. The releases from 0.34.90 to 0.34.94 (5 to 7 December) change no memory or dreaming behaviour in their notes; their fixes cover telemetry, the listener, subagents and packaging. The one reflection item in that range (0.34.91) is a test change. The 0.34.95 allowlist is the one dreaming change in the release notes since then. The 0.34.96 and 0.34.97 notes (7 and 8 December) list a sandbox flag for headless runs, a packaging fix and a dependency bump, with no memory change. The 0.34.98 notes (8 December, 18:56 UTC) list sandbox, subagent report and worker fixes; none touches memory or dreaming.
 
-On 10 December 2026 (GitHub API, about 00:45 UTC) the `letta-code` repository had 3,991 stars, an Apache 2.0 license and a last push at 22:30 UTC on 9 December. The `letta` server repository had 25,691 stars, and its last push was 18 October 2026; its README says the V1 server is retired.
+On 10 December 2026 (GitHub API, about 11:30 UTC) the `letta-code` repository had 3,994 stars, an Apache 2.0 license and a last push at 09:29 UTC that day. The `letta` server repository had 25,699 stars, and its last push was 18 October 2026; its README says the V1 server is retired.
 
 ### Archival memory and recall memory
 
@@ -180,7 +180,7 @@ Letta fits when the agent itself is the product: a long-lived assistant or codin
 
 It fits less well when you want a memory layer to bolt onto an agent you already built in another framework, or a Python-first SDK. Tools like Mem0, Zep, Cognee and [Hindsight](https://github.com/vectorize-io/hindsight) are built as memory services that sit beside your agent rather than as the agent runtime.
 
-If you want Letta's "learns over time" idea but keep your own agent loop, look at Hindsight. Like dreaming, it consolidates in the background: related facts merge into **observations** that keep their evidence, and **mental models** hold standing answers that stay up to date. It has Python, Node/TypeScript, Go and CLI clients. Its server is MIT-licensed with every feature in the open-source version. Its Coding Agents package installs one memory setup into 22 CLI agents, including Claude Code, Codex and Cursor, so existing coding agents get memory without switching harness. On the long-history BEAM benchmark it reports 73.9 at 1M tokens and 64.1 at 10M, where Mem0's own comparison page shows Mem0 at 64.1 on 1M and 48.6 on 10M. Those are Vectorize's own runs, not independent ones; the [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists them next to other published scores.
+If you want Letta's "learns over time" idea but keep your own agent loop, look at Hindsight. Like dreaming, it consolidates in the background: related facts merge into **observations** that keep their evidence, and **mental models** hold standing answers that stay up to date. It has Python, Node/TypeScript, Go and CLI clients. Its server is MIT-licensed, and graph and temporal recall, consolidation, reflect and mental models are all in the open-source version. Memory Defense, a write scan, is one of the items Hindsight's pricing page lists under Enterprise (with SSO and audit logs), so check your plan before you count on it. Its Coding Agents package installs one memory setup into 22 CLI agents, including Claude Code, Codex and Cursor, so existing coding agents get memory without switching harness. On the long-history BEAM benchmark it reports 73.9 at 1M tokens and 64.1 at 10M, where Mem0's own comparison page shows Mem0 at 64.1 on 1M and 48.6 on 10M. Those are Vectorize's own runs, not independent ones; the [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists them next to other published scores.
 
 | | Letta (Letta's docs) | Hindsight (its README and pricing page) |
 |---|---|---|
@@ -189,8 +189,9 @@ If you want Letta's "learns over time" idea but keep your own agent loop, look a
 | Background learning | Dreaming: subagents review conversations after a set number of steps or at compaction, with an optional review pass | Consolidation into observations; mental models kept up to date in the background |
 | Search | Keyword by default; semantic and hybrid need the MemFS Search mod and QMD | Semantic, keyword, graph and time search run together, merged and reranked |
 | License | Letta Code: Apache 2.0 | MIT, full server |
-| Hosted price | Free up to 3 agents; Pro $20 a month with $20 of credits | Usage-based: retain $10 per 1M tokens, recall $0.75 per 1M; $5 free credit for new accounts (hindsight.ai/pricing, checked 7 December 2026) |
+| Hosted price | Free up to 3 agents; Pro $20 a month with $20 of credits | Usage-based: retain $10 per 1M tokens, recall $0.75 per 1M; $5 free credit for new accounts (hindsight.ai/pricing, checked 10 December 2026) |
 | Documents (PDFs, spreadsheets, audio) | Not covered in the Letta pages we read (7 and 8 Dec); its memory is Markdown files and skills | Knowledge banks (v1.3.0, 24 Nov 2026): stored as written and searched next to memory; Hindsight Cloud or self-hosted |
+| Secret and PII scan on writes | Not described in the MemFS page we read (10 Dec) | Memory Defense: opt-in per bank, scans each write against 45 secret and PII patterns, then redacts or blocks. Hindsight's pricing page lists it under Enterprise |
 | BEAM 1M and 10M | Not in the Letta pages we read for this update (7 Dec) | 73.9 and 64.1 (Hindsight's runs) |
 | Cost of each write | The agent edits its own files as it works; dreaming runs in background subagents, and Letta publishes no token figure for it | Retain and consolidation each call an LLM by default. `chunks` mode skips the retain call, and consolidation can be turned off (Hindsight docs, checked 8 Dec) |
 | Context per recall | Root memory files load on every turn; subfolders load only when the agent opens them (Letta MemFS docs) | About 24K to 44K tokens per retrieval by default, against under 7K for Mem0, by Mem0's own measure (its comparison page). Set `max_tokens` lower |

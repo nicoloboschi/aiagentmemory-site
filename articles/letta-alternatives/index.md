@@ -2,7 +2,7 @@
 
 > What Letta (formerly MemGPT) does now, why teams look for Letta alternatives, and how Mem0, Zep, Graphiti, Cognee, LangMem, Hindsight and Supermemory compare.
 
-Source: https://aiagentmemory.org/articles/letta-alternatives/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-alternatives/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Letta alternatives** are memory systems you can use instead of Letta (formerly MemGPT) to give agents long-term memory. The main ones are Mem0, Zep, Graphiti, Cognee, LangMem, Hindsight and Supermemory. Most teams switch because they want a memory layer for their own agent, while Letta is now a full agent runtime that owns the loop.
@@ -112,7 +112,7 @@ Start from what you're replacing:
 - **Facts change and history matters:** Zep (managed) or Graphiti (self-hosted).
 - **Your memory is mostly documents and domain knowledge:** Cognee.
 - **You're on AWS and want the cloud to run it:** [AgentCore Memory](/articles/building-smarter-ai-agents-agentcore-long-term-memory-deep-dive/), which the new AgentCore harness turns on by default; it bills per record and retrieval instead of per model call.
-- **You need everything self-hosted and open source:** Mem0, Graphiti, Cognee, LangMem and Hindsight all run on your infrastructure; Hindsight is the one with no paid-only memory features. See [open source agent memory on GitHub](/articles/open-source-memory-systems-compared/) for more detail.
+- **You need everything self-hosted and open source:** Mem0, Graphiti, Cognee, LangMem and Hindsight all run on your infrastructure; Hindsight's server is MIT. Its pricing page lists Memory Defense (an opt-in write scan) under Enterprise, along with SSO and audit logs. See [open source agent memory on GitHub](/articles/open-source-memory-systems-compared/) for more detail.
 
 Then test with your own data. Vendor benchmark scores are mostly self-reported and use different setups, so a small evaluation on real conversations tells you more. For a broader map of memory types and tools, see [AI agent memory explained](/articles/ai-agent-memory-explained/). Vectorize also maintains a separate [Letta alternatives comparison](https://vectorize.io/articles/letta-alternatives).
 

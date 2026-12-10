@@ -2,7 +2,7 @@
 
 > OpenClaw's built-in memory (MEMORY.md, daily notes, memory_search, dreaming) vs the Hindsight OpenClaw plugin. Sources: OpenClaw memory docs and Hindsight plugin docs, both read 2026-11-29. When the built-in files are enough.
 
-Source: https://aiagentmemory.org/articles/openclaw-memory-vs-hindsight/ · Updated 2026-11-29 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-memory-vs-hindsight/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer:** Keep OpenClaw's built-in files for a small, stable memory on one machine. Add the Hindsight plugin when you want memory to come back on every turn, when several channels or agents should share memory, or when you want a server you control. We found no benchmark that compares the two inside OpenClaw, so the choice rests on how you use the agent, not on a score.
@@ -60,7 +60,7 @@ Add the plugin when:
 - You want a shared memory across OpenClaw instances, which needs a Hindsight server you run or Hindsight Cloud.
 - You want the agent to reason over memory with `hindsight_reflect`, not only to find matching notes.
 
-Hindsight's core is MIT-licensed and is free to self-host, with no paid-only features, according to the [Hindsight README](https://github.com/vectorize-io/hindsight).
+Hindsight's core is MIT-licensed and is free to self-host, according to the [Hindsight README](https://github.com/vectorize-io/hindsight).
 
 ## Setup
 

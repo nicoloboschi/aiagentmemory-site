@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Short answer (checked 9 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Pick by need: Hindsight if you want an MIT server with the full feature set and the largest published lead over Mem0 on long histories (73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page). Mem0 if the smallest prompt per retrieval matters most (under 7K tokens by its own measure, against Hindsight's 24K to 44K). Zep, a managed temporal graph, or Letta, agents that edit their own memory files, if you want a hosted service or a different shape of memory.
+**Short answer (checked 10 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Pick by need: Hindsight if you want an MIT server with the full feature set and the largest published lead over Mem0 on long histories (73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page). Mem0 if the smallest prompt per retrieval matters most (under 7K tokens by its own measure, against Hindsight's 24K to 44K). Zep, a managed temporal graph, or Letta, agents that edit their own memory files, if you want a hosted service or a different shape of memory.
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 10 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 00:45 UTC), and the Mem0 plan cards (Free and Custom, matching the table below). On 9 December: the pricing pages of Mem0, Zep, Letta, Supermemory and Cognee (table in the section on cost). Honcho's pricing page had no text when we read it, so its prices come from its home page (read 9 December). On 8 December: the Honcho evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Hindsight and Honcho. On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 10 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 11:30 UTC), the Mem0 plan cards (Free and Custom, matching the table below), and the Letta and Hindsight pricing pages (plans and free credits match). On 10 December: the pricing pages of Mem0, Zep, Letta, Hindsight, Supermemory and Cognee (table in the section on cost; every price there matches). Honcho's pricing page had no text when we read it, so its prices come from its home page (read 10 December). On 8 December: the Honcho evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Hindsight and Honcho. On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
 
 This page is the reference table. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -39,17 +39,17 @@ Checked 10 December 2026: Graphiti's newest GitHub release is v1.0.0rc1 (9 Decem
 | [MemOS](https://github.com/MemTensor/MemOS) | Apache-2.0 | Graph-structured memory "cubes"; server uses Neo4j + Qdrant, local plugin uses SQLite | Hybrid (full-text + vector) | Yes | MemOS Cloud |
 | [Memori](https://github.com/MemoriLabs/Memori) | Apache-2.0 | Structured state in your own database (BYODB) or Memori Cloud | Automatic recall through a wrapped LLM client | BYODB | Memori Cloud |
 
-### What each system costs to start, 7 and 8 December 2026
+### What each system costs to start, read 7 to 10 December 2026
 
-Each price below is from the vendor's own pricing page, read on 7 to 9 December 2026 (the date is in each row). Open-source libraries have no hosted price, so the table says so. Prices change; check the page before you budget.
+Each price below is from the vendor's own pricing page, read on 7 to 10 December 2026 (the date is in each row). Open-source libraries have no hosted price, so the table says so. Prices change; check the page before you budget.
 
 | System | Free or self-hosted | Paid plans named on its pricing page |
 |---|---|---|
-| Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key. For the first 30 days the free plan gives 10,000 adds and 1,000 retrievals with Mem0's model calls (mem0.ai/pricing, read 9 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom; the page lists Free and Custom only |
+| Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key. For the first 30 days the free plan gives 10,000 adds and 1,000 retrievals with Mem0's model calls (mem0.ai/pricing, read 10 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom; the page lists Free and Custom only |
 | Graphiti | Free, Apache-2.0 framework you run yourself | None (Zep is the hosted product) |
 | Zep | Free: "Start free with 10,000 credits a month. Limits apply" (the pricing page does not say about rollover) | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, re-read 9 December 2026) |
 | Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits and up to 20 stateful agents; Teams Pro $20 a seat (docs.letta.com/pricing, re-read 9 December 2026) |
-| Honcho | Self-hosting is free apart from your own LLM and database | Managed: $2.00 per 1M tokens stored (ingestion, storage and reasoning); context() reads free; every new account gets $5 of credits, and adding a card adds $5 a month (honcho.dev, read 9 December 2026) |
+| Honcho | Self-hosting is free apart from your own LLM and database | Managed: $2.00 per 1M tokens stored (ingestion, storage and reasoning); context() reads free; every new account gets $5 of credits, and adding a card adds $5 a month (honcho.dev, read 10 December 2026) |
 | Hindsight | Self-hosting is free, MIT | Cloud: retain $10 per 1M tokens, recall $0.75 per 1M; $5 of free credit for new accounts |
 | Cognee | Open source, run it yourself | Standard: $0 a month with $10 of free usage to start, then $0.10 per 1M tokens; Premium $99 a month |
 | Supermemory | Free: $0 with $5 of usage a month; local binary | Pro $19 a month ($20 of usage); Max $100 ($130); Scale $399 ($600) |
@@ -62,21 +62,21 @@ Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/pricing (the olde
 
 ### Repo check, 10 December 2026
 
-Stars, licences and last-push dates were read on 10 December 2026 from the GitHub API for all eleven repos (about 00:45 UTC; the API's own last-push times are in UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. Hindsight's count rose from 66,975 on 9 December to 68,349 on 10 December.
+Stars, licences and last-push dates were read on 10 December 2026 from the GitHub API for all eleven repos (about 11:30 UTC; the API's own last-push times are in UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. Hindsight's count rose from 68,349 at about 00:45 UTC on 10 December to 69,002 at about 11:30 UTC.
 
 | Project (GitHub repo) | Stars (10 Dec) | License | Last push (10 Dec pull) |
 |---|---|---|---|
-| mem0ai/mem0 | 70,279 | Apache-2.0 | 9 Dec 2026 |
-| getzep/graphiti | 33,433 | Apache-2.0 | 9 Dec 2026 |
-| letta-ai/letta-code | 3,991 | Apache-2.0 | 9 Dec 2026 |
-| topoteretes/cognee | 33,911 | Apache-2.0 | 10 Dec 2026 |
-| langchain-ai/langmem | 1,818 | MIT | 8 Dec 2026 |
-| supermemoryai/supermemory | 32,156 | MIT | 9 Dec 2026 |
-| hindsightai/hindsight (old vectorize-io link redirects) | 68,349 | MIT | 9 Dec 2026 |
-| plastic-labs/honcho | 8,445 | AGPL-3.0 | 9 Dec 2026 |
-| MemTensor/MemOS | 12,608 | Apache-2.0 | 9 Dec 2026 |
-| MemoriLabs/Memori | 18,351 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
-| volcengine/OpenViking | 43,436 | AGPL-3.0 | 9 Dec 2026 |
+| mem0ai/mem0 | 70,291 | Apache-2.0 | 9 Dec 2026 |
+| getzep/graphiti | 33,442 | Apache-2.0 | 9 Dec 2026 |
+| letta-ai/letta-code | 3,994 | Apache-2.0 | 10 Dec 2026 |
+| topoteretes/cognee | 33,921 | Apache-2.0 | 10 Dec 2026 |
+| langchain-ai/langmem | 1,819 | MIT | 8 Dec 2026 |
+| supermemoryai/supermemory | 32,159 | MIT | 10 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 69,002 | MIT | 10 Dec 2026 |
+| plastic-labs/honcho | 8,450 | AGPL-3.0 | 9 Dec 2026 |
+| MemTensor/MemOS | 12,614 | Apache-2.0 | 10 Dec 2026 |
+| MemoriLabs/Memori | 18,375 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
+| volcengine/OpenViking | 43,473 | AGPL-3.0 | 10 Dec 2026 |
 
 Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026). For download counts of the memory libraries in this table, see [memory library statistics](/articles/memory-library-statistics/).
 
@@ -109,7 +109,7 @@ Most memory vendors report scores on [LoCoMo](https://arxiv.org/abs/2402.17753) 
 | Zep | DMR 94.8% vs MemGPT's 93.4%; on LongMemEval, accuracy gains up to 18.5% and 90% lower latency vs baseline | [arXiv 2501.13956](https://arxiv.org/abs/2501.13956), 2025 | Self-reported |
 | Hindsight (paper) | LongMemEval 91.4%, LoCoMo up to 89.61%; with a 20B open model, 83.6% vs 39% for full context on the same model | [arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Dec 2025 | Vendor-run; README says research collaborators at Virginia Tech's Sanghani Center and The Washington Post reproduced the results |
 | Hindsight (site) | LongMemEval-S 94.6%, LoCoMo10 92%, BEAM 100K 75, BEAM 1M 73.9, BEAM 10M 64.1, PersonaMem 32K 86.6 | [benchmarks.hindsight.vectorize.io](https://benchmarks.hindsight.vectorize.io/) (notes checked 10 Dec 2026) | Vectorize-run on its own Agent Memory Benchmark harness, not independent; answers by Gemini 3.1 Pro, graded by Gemini 2.5 Flash-Lite. [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists the same LongMemEval, LoCoMo, BEAM 1M and BEAM 10M scores |
-| Supermemory | Claims #1 on LongMemEval, LoCoMo and ConvoMem; 95% Recall@15 on LongMemEval with ~720 tokens of context | [Supermemory README](https://github.com/supermemoryai/supermemory) | Self-reported. Recall@15 is a retrieval metric, not answer accuracy |
+| Supermemory | Claims #1 on LongMemEval, LoCoMo and ConvoMem; 95% Recall@15 on LongMemEval with ~720 tokens of context. LongMemEval S answer accuracy: 81.6 (GPT-4o), 84.6 (GPT-5), 85.2 (Gemini-3 Pro) | [Supermemory README](https://github.com/supermemoryai/supermemory); the accuracy figures are from Supermemory's own report, as copied in Hindsight's paper, [arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3 | Self-reported. Recall@15 is a retrieval metric, not answer accuracy. The accuracy figures are not re-run by us; that report used a GPT-4o judge, so they are not like-for-like with Hindsight's own runs |
 | MemOS | LoCoMo 88.83, LongMemEval 89.20, BEAM-10M 56.75 | [MemOS README](https://github.com/MemTensor/MemOS) | Self-reported, via its own OmniMemEval harness |
 | Memori | LoCoMo 87% with an average 721 tokens per query | [Memori README](https://github.com/MemoriLabs/Memori) | Self-reported |
 | Cognee | BEAM 100K: 0.79; BEAM 10M: 0.67 | [Cognee BEAM report](https://github.com/topoteretes/cognee/blob/main/cognee/eval_framework/beam/REPORT.md) | Self-reported; Cognee calls the 10M result "exploratory" because settings were tuned on the scored questions |
@@ -154,7 +154,7 @@ Memory, RAG, user profiles, connectors and file processing behind one API. The G
 
 ### Hindsight
 
-Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Everything, including graph and temporal recall, is in the MIT release, with no paid-only features. It works with 25+ LLM providers, local ones included, and 60+ integrations, with one Coding Agents package that covers 22 CLI agents, including Claude Code, Codex and Cursor, plus an MCP server. Since v1.3.0 (24 November 2026) it also keeps documents, such as PDFs, spreadsheets and audio, in knowledge banks that a memory bank can link to. In Vectorize's own support-agent test (its benchmark, not independent), a memory bank linked to a knowledge bank scored 85%, against 75% with everything in memory and 71% with everything in documents. The limit: a knowledge bank does not learn about people; that is the memory bank's job.
+Built by Vectorize. Separates world facts from the agent's experiences, consolidates them into observations with evidence, keeps mental models (standing answers refreshed in the background), and adds `reflect` for reasoning over memory. Graph and temporal recall, consolidation, observations and mental models are all in the MIT release. Memory Defense, a secret and PII scan on writes, is among the items Hindsight's pricing page lists under Enterprise. It works with 25+ LLM providers, local ones included, and 60+ integrations, with one Coding Agents package that covers 22 CLI agents, including Claude Code, Codex and Cursor, plus an MCP server. Since v1.3.0 (24 November 2026) it also keeps documents, such as PDFs, spreadsheets and audio, in knowledge banks that a memory bank can link to. In Vectorize's own support-agent test (its benchmark, not independent), a memory bank linked to a knowledge bank scored 85%, against 75% with everything in memory and 71% with everything in documents. The limit: a knowledge bank does not learn about people; that is the memory bank's job.
 
 Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 1M and 64.1 vs 48.6 on BEAM 10M, by Mem0's own comparison. The cost: Mem0 measured it returning 24K-44K tokens per retrieval against Mem0's under 7K, so set `max_tokens` lower if prompt size matters. Its README also notes it may be overkill for simple workflows. Its default retain modes call an LLM on every write, so writes cost more than in a plain store; its `chunks` mode stores text with no LLM call. More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Vectorize's own comparisons, such as [Hindsight vs Mem0](https://vectorize.io/articles/hindsight-vs-mem0), are vendor-written.
 
@@ -168,7 +168,7 @@ Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 
 
 ## Which is the best LLM memory?
 
-No system wins on every axis, and the published benchmarks can't settle it. The deciding factors are usually license and hosting, the shape of your data, and how much infrastructure you're willing to run. If your agent's histories run into the millions of tokens, Hindsight reports the clearest lead over Mem0 (73.9 vs 64.1 on BEAM 1M). If you want graph, temporal recall and consolidation in a fully open-source server, Hindsight's MIT release includes them. If the smallest prompt per retrieval matters most, Mem0. The [decision guide by use case](/articles/best-ai-memory-framework/) walks through those choices, and [open-source memory systems compared](/articles/open-source-memory-systems-compared/) covers repo activity, stars and languages.
+No system wins on every axis, and the published benchmarks can't settle it. The deciding factors are usually license and hosting, the shape of your data, and how much infrastructure you're willing to run. If your agent's histories run into the millions of tokens, Hindsight reports the clearest lead over Mem0 (73.9 vs 64.1 on BEAM 1M). If you want graph, temporal recall and consolidation in a fully open-source server, Hindsight's MIT release includes them. Two limits to weigh: Hindsight publishes no compliance certifications that we found, where Mem0's site lists SOC 2 Type I and HIPAA Ready; and Memory Defense, its secret and PII scan, is listed under Enterprise on its pricing page, so check your plan before you rely on it. If the smallest prompt per retrieval matters most, Mem0. The [decision guide by use case](/articles/best-ai-memory-framework/) walks through those choices, and [open-source memory systems compared](/articles/open-source-memory-systems-compared/) covers repo activity, stars and languages.
 
 
 ## FAQ
@@ -203,7 +203,7 @@ Hindsight (MIT, with the full server, graph and mental models included), Letta C
 
 ### Which LLM memory system is free to start?
 
-Several have a free tier or a free self-hosted option. Letta's free plan is $0 for 3 stateful agents, Zep's gives 10,000 credits a month, and Mem0's gives 50,000 adds and 10,000 retrievals a month with your own LLM key (mem0.ai/pricing, read 9 December 2026). Cognee's Standard plan is $0 a month with $10 of free usage, and Supermemory's is $0 with $5 of usage a month. Hindsight and Honcho are free to self-host apart from your own LLM and database, and the open-source libraries Graphiti and LangMem have no hosted price. Prices change, so check each pricing page before you budget.
+Several have a free tier or a free self-hosted option. Letta's free plan is $0 for 3 stateful agents, Zep's gives 10,000 credits a month, and Mem0's gives 50,000 adds and 10,000 retrievals a month with your own LLM key (mem0.ai/pricing, read 10 December 2026). Cognee's Standard plan is $0 a month with $10 of free usage, and Supermemory's is $0 with $5 of usage a month. Hindsight and Honcho are free to self-host apart from your own LLM and database, and the open-source libraries Graphiti and LangMem have no hosted price. Prices change, so check each pricing page before you budget.
 
 ### Which LLM memory systems can I self-host?
 

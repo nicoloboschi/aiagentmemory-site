@@ -2,7 +2,7 @@
 
 > Hermes built-in memory (MEMORY.md and USER.md, 2,200 and 1,375 characters) vs adding Hindsight as a Hermes plugin. Hermes docs and Hindsight docs read 2026-11-29, DolphinBench numbers from its paper, when the built-in files are enough.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-vs-hindsight/ · Updated 2026-12-07 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-vs-hindsight/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Short answer:** Keep the built-in files for a few standing facts about you and your setup. Add Hindsight when you need the agent to find things from many past sessions, not only what fits in 2,200 characters. On the one head-to-head number we have, the gain is small (about 4 points) and it costs more and runs slower.
@@ -61,7 +61,7 @@ Add Hindsight when:
 
 - The agent keeps losing decisions from older sessions, and `session_search` (keyword search over raw chats) does not find them.
 - You run several profiles or projects and want memory to follow the work. Hindsight's plugin can derive a bank from the profile, the platform or the git repository, and read from more than one bank.
-- You want a Hindsight server you control. The [Hindsight README](https://github.com/vectorize-io/hindsight) says the full server is MIT-licensed, with no paid-only features.
+- You want a Hindsight server you control. The [Hindsight README](https://github.com/vectorize-io/hindsight) says the full server is MIT-licensed.
 
 ## Limits to know before you install
 
