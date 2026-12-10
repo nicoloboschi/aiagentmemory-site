@@ -2,7 +2,7 @@
 
 > What agent memory products cost as of 9 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
 
-Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 ## Which memory products cost what?
@@ -44,7 +44,7 @@ Mem0's pricing page lists only Free and Custom plans, with no Mem0 plan price (r
 ## Where Hindsight is strongest on cost
 
 - **Self-hosting with the full feature set.** The open-source Hindsight server is MIT licensed, with no usage limits and no telemetry, according to its [pricing page](https://hindsight.ai/pricing). Its graph, temporal recall, consolidation, reflect and mental models are in that free version. Mem0 keeps graph memory and Dream on its paid Custom plan. Zep's self-hosting is Enterprise only. Supermemory's free self-hosted binary covers up to 10,000 stored documents. Its pricing page lists a self-hosted option on the $399 Scale plan without details, and its FAQ puts running it in your own cloud or on a dedicated instance on Scale and Enterprise ([pricing page](https://supermemory.ai/pricing), [local vs enterprise docs](https://supermemory.ai/docs/self-hosting/local-vs-enterprise)).
-- **Pay per token, start free.** New Cloud accounts get $5 of free credit to start, and stored memories are free for their first 30 days. There is no monthly seat fee.
+- **Pay per token, start free.** New Cloud accounts get $5 of free credit to start, and stored memories are free for their first 30 days. After that, storage is $0.25 per 1M tokens a month (Hindsight pricing page, read 10 December 2026). There is no monthly seat fee.
 - **Cheaper coding runs, on Vectorize's own test.** In the Coding Agents benchmark (AMB sdebench: 61 real repository tasks, mean of 3 runs, run by Vectorize, not independent), agent cost per task was lower with Hindsight memory for all three agents: Claude Code $0.445 to $0.338, Codex CLI $0.577 to $0.276, opencode $0.634 to $0.553. Solved tasks stayed at 60 to 61 of 61 with or without memory, so memory did not change success. The published figures do not say whether the memory model's own calls are included in the cost. Source: [Hindsight coding agents page](https://hindsight.ai/oss/sdks/integrations/coding-agents), read 6 December 2026.
 - **Model calls are cheap.** Hindsight Models are billed per million input tokens: hs-embed-1 at $0.005, hs-decide-1-flash at $0.02, and hs-rerank-1 at $0.015, or $0.02 when used with hs-decide-1-flash. Output tokens for these models are free (checked 9 December 2026 against Hindsight's pricing page).
 

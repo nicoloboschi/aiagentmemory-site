@@ -2,7 +2,7 @@
 
 > AI agent memory statistics for 23 projects: GitHub stars and PyPI and npm downloads (pulled 9 Dec 2026), and benchmark scores with who ran each one.
 
-Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 These AI agent memory statistics come from the GitHub, PyPI and npm APIs, collected by aiagentmemory.org. The latest stars are from 9 December 2026 at about 02:15 UTC: claude-mem has the most (122,270), Mem0 is second (70,237), and Hindsight is third (66,849). A later check at 18:17 UTC read Hindsight at 68,194, Mem0 at 70,272 and claude-mem at 122,332; the tables keep the 02:15 pull. The latest PyPI and npm pull for the nine memory libraries is from 9 December 2026 (01:28 UTC): Mem0's `mem0ai` has the most on PyPI (2,204,216 last month), and Hindsight's `hindsight-client` is second (1,084,087). The 17 November and 20 October snapshots are kept below so the change can be checked. In MemTensor's same-model OmniMemEval run, Maasv (65.09) and LCM-X (63.32) lead BEAM 10M in the full snapshot (re-read 2026-12-04). We don't quote Hindsight's score from that run, because MemTensor ran it with its own harness and Hindsight's figures on this page are the ones Vectorize publishes. The nine memory libraries are re-pulled with [memory library statistics](/articles/memory-library-statistics/), whose 9 December table is copied in the download section below.
@@ -467,4 +467,8 @@ Stars were pulled on 1, 4, 6, 7, 8 and 9 December 2026, and PyPI and npm downloa
 ### Did the agent memory benchmark scores change in December 2026?
 
 One source changed. On 9 December 2026 past.dev's BEAM page (checked that day) listed Graphon (80.7 at 1M, 73.0 at 10M) and Exabase M-1 (75.0 at 1M, 68.0 at 10M) as published results, and it also lists Hindsight. We don't quote that Hindsight row: it is a Vectorize-run harness figure, and this page keeps Hindsight's own published 73.9 and 64.1. The other benchmark rows keep the 12 October check; Mem0's research page showed the benchmark names but not the scores on 6 December, because they load by script.
+
+### What were the star counts on 10 December 2026?
+
+A pull on 10 December at 00:14 UTC gave claude-mem 122,377 GitHub stars, Mem0 70,277, Hindsight 68,336 and MemPalace 60,889. Hindsight rose 1,487 from the 9 December pull at 02:15 UTC (66,849 in the table below), the largest gain of the top four. The stars in the tables are still from the 9 December pull; this answer is the later check. These are GitHub stars, which measure interest, not use.
 

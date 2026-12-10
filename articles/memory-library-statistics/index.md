@@ -2,7 +2,7 @@
 
 > Memory library statistics for 9 agent memory projects: Mem0, Hindsight, Graphiti, Cognee, Supermemory, Letta, Honcho, Zep and LangMem. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-09.
 
-Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 On 2026-12-09, Mem0 had the most GitHub stars of the 9 agent memory projects we checked (70,235). Hindsight was second (66,849). Mem0's `mem0ai` package had the most PyPI downloads, 2,204,216 last month. On npm, Supermemory's package led at 988,539, ahead of `mem0ai` at 967,690. These memory library statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-09 at 01:28 UTC. We did not run any of these projects ourselves.
@@ -117,4 +117,8 @@ Yes, and Hindsight kept rising. The GitHub API showed 66,894 stars for Hindsight
 ### How can I reproduce these counts myself?
 
 Call three public APIs on the same day. GitHub: GET https://api.github.com/repos/{owner}/{repo}, then read stargazers_count, forks_count, created_at, pushed_at and license.spdx_id. PyPI: GET https://pypistats.org/api/packages/{package}/recent, last month's total. npm: GET https://api.npmjs.org/downloads/point/last-month/{package}. The packages counted for each project are listed in the Methodology section. Counts move every day, so compare only numbers pulled on the same day.
+
+### What were the memory library counts on 10 December 2026?
+
+A second pull on 10 December (00:13 UTC) gave Mem0 70,277 GitHub stars, Hindsight 68,336, Cognee 33,911, Graphiti 33,433 and Supermemory 32,156. Hindsight's PyPI count (`hindsight-client`) was 1,116,576 last month and its npm client 295,130; `mem0ai` had 2,244,065 on PyPI and 977,665 on npm. Table 1 above is still the 9 December pull, so the tables and this answer are from different days. Hindsight's stars rose 1,487 between the two pulls, the most in the group.
 

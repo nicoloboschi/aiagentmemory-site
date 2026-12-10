@@ -2,7 +2,7 @@
 
 > Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
 
-Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 There is no official **agent memory leaderboard**, as of 9 December 2026. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
@@ -276,4 +276,8 @@ Per OmniMemEval's own benchmark pages (read 8 December 2026): LongMemEval S has 
 ### Are HippoRAG and A-MEM on any agent memory leaderboard?
 
 Neither appears in the OmniMemEval snapshot or the Mem0 research page, both read on 6 December 2026. DolphinBench's table has five systems and neither is one of them. The Agent Memory Benchmark and Hindsight benchmark sites load their results with scripts, so a plain fetch could not check them. Until a published run exists, this page has no score for either. A-MEM's repository has 1,240 GitHub stars (9 December 2026), listed on the agent memory statistics page.
+
+### What does LCM-X score on OmniMemEval, and how does it compare with Hindsight?
+
+In OmniMemEval's full snapshot of 19 backends (read 10 December 2026), LCM-X scores 78.83 on LoCoMo, 87.00 on LongMemEval, 71.84 on BEAM 100K, 63.32 on BEAM 10M, 33.96 on PersonaMem v2 and 81.68 on HaluMem. Hindsight's row in the same snapshot is 81.99, 72.20, 70.22, 59.75, 37.98 and 83.99. LCM-X is ahead on LongMemEval and BEAM 10M in that snapshot. LCM-X is a contributor run, not MemTensor's own: OpenRouter receipts do not confirm the exact dated answer model.
 
