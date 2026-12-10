@@ -245,6 +245,14 @@ OpenClaw stores memory as plain Markdown files in the agent workspace (default ~
 
 OpenAI is the default embedding provider. You can set memory.search.provider to Gemini, Voyage, Mistral, Bedrock, DeepInfra, Ollama, LM Studio, GitHub Copilot, a generic OpenAI-compatible endpoint, or a local llama.cpp model (provider local, from the bundled llama.cpp provider). Set it to none for keyword-only search.
 
+### Is there a free embedding provider for OpenClaw memory?
+
+Yes, if you run the model yourself. Provider local uses OpenClaw's bundled llama.cpp: it installs a verified llama-server and downloads the embedding model, with no API key. Ollama and LM Studio also work if you already run them. Hosted providers such as OpenAI, Gemini and Voyage need an API key. Set memory.search.provider to none for keyword-only search, with no embedding model at all. Source: OpenClaw memory-search docs, read 10 December 2026.
+
+### Where is the embedding provider set in OpenClaw config?
+
+Under memory.search.provider, for example {"memory": {"search": {"provider": "local"}}}. The memory-core plugin entry is a different setting: plugins.entries.memory-core.config.dreaming.enabled turns dreaming on or off. Source: OpenClaw memory-search and dreaming docs, read 10 December 2026.
+
 ### Why is OpenClaw memory_search returning nothing?
 
 Check the index and provider with openclaw memory status, confirm the memory files aren't empty, and rebuild with openclaw memory index --force. If the embedding provider fails, OpenClaw falls back to keyword-only search, so exact words still match.

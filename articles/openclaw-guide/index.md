@@ -223,6 +223,10 @@ OpenClaw v2026.12.7 (9 December 2026, 23:57 UTC) is the newest stable release. I
 
 Run openclaw update, then openclaw update status. For Git checkouts and npm, pnpm or Bun global installs, the new version is prepared beside the one that is running. Before a significant update, create a verified backup: the docs say automatic config copies are not a full-state backup. To move to an older version, run openclaw update --tag <version>. Afterwards, check with openclaw gateway restart and openclaw health. Source: OpenClaw's updating docs (docs.openclaw.ai/install/updating), read 9 December 2026.
 
+### Does OpenClaw clean up its own memory, and how do I turn that off?
+
+Yes, by default. Dreaming is OpenClaw's background consolidation: a full sweep runs on the cron cadence dreaming.frequency, default 0 3 * * * (03:00 every day). Only its Deep phase writes to MEMORY.md, and only for candidates that pass its score and recall thresholds. To turn it off, set plugins.entries.memory-core.config.dreaming.enabled to false. Sources: OpenClaw dreaming and memory docs, read 10 December 2026.
+
 ### How do I uninstall OpenClaw?
 
 Run openclaw uninstall. Its prompt asks which parts to remove (the service, the state, the workspace and the app) and preselects only the service. --all selects all four, and openclaw uninstall --dry-run --all shows what would be removed without removing it. Removing the state keeps your configured workspace folders unless you also choose --workspace. The docs say to run openclaw doctor --fix first. Source: OpenClaw's uninstall docs (docs.openclaw.ai/install/uninstall), read 9 December 2026.

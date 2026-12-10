@@ -2,7 +2,7 @@
 
 > OpenClaw 记忆如何工作：MEMORY.md 与每日笔记、混合 memory_search、嵌入模型、dreaming，以及 8 个记忆插件的对比（OpenViking、Hindsight）。
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **OpenClaw 的记忆是一组文件。** agent 写下它要记住的内容，再读回来。`MEMORY.md` 存持久的事实和决定，`USER.md` 存你的偏好，按日期命名的每日笔记存正在进行的上下文。前两个文件在会话开始时加载。所有内容都会被存入 SQLite 建立索引，agent 通过 `memory_search`（向量搜索和关键词搜索的混合）找回更早的笔记。
@@ -177,6 +177,14 @@ openclaw memory index --force --agent <id>   # 为某一个 agent 重建索引�
 ### OpenClaw 的记忆是怎么工作的？
 
 OpenClaw 把记忆存成 agent 工作区（默认 ~/.openclaw/workspace）里的普通 Markdown 文件。MEMORY.md 存长期事实，USER.md 存偏好，memory/ 下按日期命名的笔记存每日上下文。MEMORY.md 和 USER.md 在会话开始时加载；每日笔记会被建立索引，由 memory_search 工具查找。
+
+### OpenClaw 记忆有免费的嵌入提供商吗？
+
+有，前提是你自己运行模型。provider 设为 local 时使用内置的 llama.cpp：OpenClaw 会安装经过校验的 llama-server 并下载嵌入模型，不需要 API 密钥。如果你已经在跑 Ollama 或 LM Studio，也可以用它们。OpenAI、Gemini、Voyage 等托管服务需要 API 密钥。把 memory.search.provider 设为 none 则只做关键词搜索，不用任何嵌入模型。来源：OpenClaw 记忆搜索文档，2026 年 12 月 10 日查阅（英文原文为准）。
+
+### OpenClaw 的嵌入提供商在配置里怎么设置？
+
+在 memory.search.provider 下设置，例如 {"memory": {"search": {"provider": "local"}}}。memory-core 插件条目是另一项设置：plugins.entries.memory-core.config.dreaming.enabled 用来开启或关闭 dreaming。来源：OpenClaw 记忆搜索和 dreaming 文档，2026 年 12 月 10 日查阅（英文原文为准）。
 
 ### OpenClaw 记忆默认用哪个嵌入模型？
 

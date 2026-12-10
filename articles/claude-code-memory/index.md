@@ -15,7 +15,7 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
 | Latest Claude Code release read | 2.1.341 (9 Dec 2026, 20:25 UTC); before it 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC). Its memory lines are RAM use and faster compaction; no CLAUDE.md or auto memory rule changed | Claude Code GitHub releases, read 10 Dec 2026 |
-| claude-mem GitHub stars | 122,446 (last push 10 Dec 2026, 10:49 UTC; GitHub API, read 10 Dec 2026, 12:50 CET); 122,404 at 05:16 UTC and 122,382 earlier that day; 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| claude-mem GitHub stars | 122,479 (last push 10 Dec 2026, 17:32 UTC; GitHub API, read 10 Dec 2026, 18:38 CET); 122,446 (10:49 UTC pull); 122,404 at 05:16 UTC and 122,382 earlier that day; 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 9 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -190,7 +190,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,382 GitHub stars on 10 December 2026 (GitHub API; 122,338 on 9 December; 122,217 on 8 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,479 GitHub stars on 10 December 2026 (GitHub API, read 18:38 CET; 122,382 at 05:16 UTC; 122,338 on 9 December; 122,217 on 8 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
 
 How it works, per the README:
 
@@ -211,7 +211,7 @@ Where it leads, by the numbers:
 
 - **Long histories.** On the BEAM benchmark it scores 73.9 at 1M tokens and 64.1 at 10M. Mem0's Platform scores 64.1 at 1M and 48.6 at 10M. Those figures come from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight), and all are vendor-run. Other vendors report higher BEAM scores under their own settings (Cognee's README self-reports 0.79 at 100K on a 0-1 scale, so it is not comparable to the 0-100 figures), so this is not a ranking. Months of coding sessions are this kind of history.
 - **Everything open source.** Graph and temporal recall, observations, mental models and `reflect` are all in the MIT server, with no paid tier needed.
-- **No extra API key.** It works with 25+ LLM providers, local Ollama included, or your existing Claude subscription.
+- **Model choice.** It works with 25+ LLM providers, local Ollama included. Its README says existing subscriptions, Claude's among them, can be used without an API key.
 - **Shared memory.** It runs as a server (Docker, pip or Hindsight Cloud), so several machines and agents can use the same memory bank, which built-in auto memory can't do.
 - **Memory comes back after compaction (package 0.9.0, 30 November 2026).** When Claude Code compacts a long session, the hooks bring the relevant memories back. `sessionContext` can pin chosen pages or mental models at the start of each session. Vectorize's release notes say the hooks stay fast when the server is slow or down. Source: [What's new in Hindsight Coding Agents 0.9.0](https://hindsight.vectorize.io/blog/2026/11/30/coding-agents-090), Vectorize blog, 30 November 2026.
 - **Fewer corrections on coding tasks (Vectorize-run).** On AMB's sdebench, 61 real repository tasks with three runs each, Claude Code (claude-sonnet-5) needed 0.85 corrections per task without memory and 0.36 with Hindsight. Its agent cost fell from $0.445 to $0.338 per task. Every run solved 60 or 61 of the 61 tasks either way, so memory did not change the success rate. The memory model was gemini-2.5-flash-lite. AMB is Vectorize's own benchmark, not an independent one. Source: Hindsight's Coding Agents page (read 6 December 2026); figures from Vectorize's AMB results API.
@@ -234,6 +234,8 @@ The limits: it returns more context per retrieval than Mem0 by default. On BEAM 
 | Best for | Rules and conventions every session needs | Searching what Claude did in past sessions | Long project history, team memory, agents that learn |
 
 Sources: [Claude Code memory docs](https://code.claude.com/docs/en/memory), the [claude-mem README](https://github.com/thedotmack/claude-mem), the [Hindsight README](https://github.com/vectorize-io/hindsight).
+
+The one third-party benchmark that ran Claude Code with a memory tool is DolphinBench (arXiv 2609.24971, Table 2, read 10 December 2026). Mem0's team made it, so Mem0 leads it. With Claude Sonnet 5 in Claude Code, task accuracy was 26.33% with built-in memory, 32.33% with Mem0 and 35.83% with Honcho. Hindsight was not run in that setup, so this benchmark gives no Hindsight number for Claude Code. Its Hermes rows, where Hindsight was run, are on the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
 
 These layers stack. Keep build commands and hard conventions in CLAUDE.md in every case. Add [claude-mem](/articles/claude-mem/) (install and cost) if you mostly want to look back at what happened in past sessions on one machine. Add Hindsight if the history runs to months, if several people or agents should share what was learned, or if you want the agent to answer "why" questions over that history.
 

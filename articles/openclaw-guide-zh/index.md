@@ -2,7 +2,7 @@
 
 > 如何安装 OpenClaw、完成入门引导、打开控制界面并连接聊天应用，以及它的记忆存在哪里、Hindsight 插件如何工作。内容来自 OpenClaw README 和官方文档。
 
-Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **OpenClaw** 是一个开源 AI 助手，运行在你自己的电脑上，通过 Telegram、Discord、Slack、WhatsApp 等聊天应用和你交流。一个叫 Gateway 的进程负责运行会话、工具和聊天连接。它的记忆是 agent 工作区里的纯 Markdown 文件。如果需要几个月的历史记录，可以再接入 [Hindsight](https://github.com/vectorize-io/hindsight) 这样的外部记忆插件。
@@ -162,6 +162,10 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列�
 ### 如何更新 OpenClaw，能退回旧版本吗？
 
 运行 openclaw update，然后运行 openclaw update status。对于 Git 安装，以及 npm、pnpm 或 Bun 全局安装，新版本会准备在正在运行的版本旁边，而不是覆盖它。做重大更新前，先创建经过验证的备份：更新文档说，自动的配置副本不是完整状态备份。要退回较旧的版本，运行 openclaw update --tag <version>。之后用 openclaw gateway restart 和 openclaw health 检查。来源：OpenClaw 的更新文档（docs.openclaw.ai/install/updating），2026 年 12 月 9 日阅读。
+
+### OpenClaw 会自己整理记忆吗？怎么关掉？
+
+默认会。Dreaming 是 OpenClaw 在后台做的记忆整理：完整扫描按 dreaming.frequency 的周期运行，默认是 0 3 * * *（每天 03:00）。只有它的 Deep 阶段会写入 MEMORY.md，而且只写通过评分和召回阈值的候选内容。关闭方法：把 plugins.entries.memory-core.config.dreaming.enabled 设为 false。来源：OpenClaw dreaming 和记忆文档，2026 年 12 月 10 日查阅（英文原文为准）。
 
 ### 如何删除 OpenClaw 记住的内容？
 
