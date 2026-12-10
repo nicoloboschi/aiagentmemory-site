@@ -2,22 +2,22 @@
 
 > What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), how to use it from Python, and its pricing.
 
-Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Letta** is an open-source platform for stateful AI agents, built by the team behind **MemGPT**. As of 9 December 2026, its memory is a set of Markdown files kept in a git repository (MemFS). The agent rewrites those files as it learns, and background "dreaming" subagents review recent conversations and update them. Its main product, **Letta Code**, is free under Apache 2.0 and runs on your own model keys. Letta Cloud hosting starts at $20 a month. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
+**Letta** is an open-source platform for stateful AI agents, built by the team behind **MemGPT**. As of 10 December 2026, its memory is a set of Markdown files kept in a git repository (MemFS). The agent rewrites those files as it learns, and background "dreaming" subagents review recent conversations and update them. Its main product, **Letta Code**, is free under Apache 2.0 and runs on your own model keys. Letta Cloud hosting starts at $20 a month. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
 
 That's a big change from the Letta most tutorials describe. The old Python API server is retired, and a lot of guides online now point at code paths Letta no longer supports. This page sticks to what the current [Letta Code repository](https://github.com/letta-ai/letta-code) and [docs](https://docs.letta.com) say as of 9 December 2026. Letta Code's newest release is v0.34.98 (GitHub API, published 8 December 2026 at 18:56 UTC). v0.34.97 came out at 00:17 UTC that day, and v0.34.94 on 7 December 2026 at 20:18 UTC (GitHub API), and v0.34.93 on 6 December 2026 at 09:18 UTC.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
-## Letta at a glance (checked 9 December 2026)
+## Letta at a glance (checked 10 December 2026)
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Newest Letta Code release | v0.34.98, published 8 December 2026 at 18:56 UTC; still the newest at about 07:56 UTC on 9 Dec | releases API (9 Dec) |
-| Letta Code licence | Apache 2.0 | GitHub API (9 Dec) |
-| Letta Code stars | 3,990 (9 Dec 2026, about 13:27 UTC) | GitHub API (9 Dec); 3,989 at about 07:58 UTC that day |
+| Newest Letta Code release | v0.34.98, published 8 December 2026 at 18:56 UTC; still the newest on 10 Dec | releases API (10 Dec) |
+| Letta Code licence | Apache 2.0 | GitHub API (10 Dec) |
+| Letta Code stars | 3,991 (10 Dec 2026, about 00:45 UTC); 3,990 at about 13:27 UTC on 9 Dec | GitHub API (10 Dec) |
 | `letta` server repository | 25,691 stars (9 Dec, about 13:27 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (9 Dec) and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
 | Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | docs.letta.com/pricing (re-read 9 Dec; no self-hosting fee listed) |
@@ -71,7 +71,7 @@ Letta Code ships several releases a week. These are the memory changes since ear
 
 The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. The releases from 0.34.90 to 0.34.94 (5 to 7 December) change no memory or dreaming behaviour in their notes; their fixes cover telemetry, the listener, subagents and packaging. The one reflection item in that range (0.34.91) is a test change. The 0.34.95 allowlist is the one dreaming change in the release notes since then. The 0.34.96 and 0.34.97 notes (7 and 8 December) list a sandbox flag for headless runs, a packaging fix and a dependency bump, with no memory change. The 0.34.98 notes (8 December, 18:56 UTC) list sandbox, subagent report and worker fixes; none touches memory or dreaming.
 
-On 9 December 2026 (GitHub API, about 13:27 UTC) the `letta-code` repository had 3,990 stars, an Apache 2.0 license and a last push at 11:03 UTC that day. The `letta` server repository had 25,691 stars, and its last push was 18 October 2026; its README says the V1 server is retired.
+On 10 December 2026 (GitHub API, about 00:45 UTC) the `letta-code` repository had 3,991 stars, an Apache 2.0 license and a last push at 22:30 UTC on 9 December. The `letta` server repository had 25,691 stars, and its last push was 18 October 2026; its README says the V1 server is retired.
 
 ### Archival memory and recall memory
 
@@ -155,7 +155,7 @@ The method names and parameters above match `letta-client` 1.12.1. Check the pac
 
 ## Letta pricing and hosting
 
-Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/pricing) (the older `/letta-code/pricing` address redirects there), re-read 9 December 2026 (Free, Pro and the sandbox rates match):
+Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/pricing) (the older `/letta-code/pricing` address redirects there), re-read 10 December 2026 (Free, Pro, Teams Pro and the sandbox rates match):
 
 | Plan | Price | What you get |
 |---|---|---|
@@ -192,6 +192,8 @@ If you want Letta's "learns over time" idea but keep your own agent loop, look a
 | Hosted price | Free up to 3 agents; Pro $20 a month with $20 of credits | Usage-based: retain $10 per 1M tokens, recall $0.75 per 1M; $5 free credit for new accounts (hindsight.ai/pricing, checked 7 December 2026) |
 | Documents (PDFs, spreadsheets, audio) | Not covered in the Letta pages we read (7 and 8 Dec); its memory is Markdown files and skills | Knowledge banks (v1.3.0, 24 Nov 2026): stored as written and searched next to memory; Hindsight Cloud or self-hosted |
 | BEAM 1M and 10M | Not in the Letta pages we read for this update (7 Dec) | 73.9 and 64.1 (Hindsight's runs) |
+| Cost of each write | The agent edits its own files as it works; dreaming runs in background subagents, and Letta publishes no token figure for it | Retain and consolidation each call an LLM by default. `chunks` mode skips the retain call, and consolidation can be turned off (Hindsight docs, checked 8 Dec) |
+| Context per recall | Root memory files load on every turn; subfolders load only when the agent opens them (Letta MemFS docs) | About 24K to 44K tokens per retrieval by default, against about 7K for Mem0, by Mem0's own measure (its comparison page). Set `max_tokens` lower |
 
 The main limit of Hindsight: it does not run the agent or its schedule, which Letta does. It is a memory layer you call from your own agent. Its BEAM numbers above are Vectorize's own runs, so check them against the leaderboard before you rely on them.
 

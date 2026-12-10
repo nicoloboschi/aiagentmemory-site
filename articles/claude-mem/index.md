@@ -5,18 +5,18 @@
 Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**claude-mem (also written claude mem) is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 9 December 2026 the latest release is **v17.3.1** (published 18:41 UTC on 8 December, per the GitHub releases API; v17.3.0 came out at 05:07 UTC the same day) and the repo has **122,337 stars** (GitHub API, 9 December 2026, about 19:00 UTC; 122,307 at about 13:27 UTC that day, 122,288 at about 07:56 UTC, 122,244 at about 20:10 UTC on 8 December, 114,617 on 8 November, 103,771 on 28 October).
+**claude-mem (also written claude mem) is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 10 December 2026 the latest release is **v17.3.2** (published 19:32 UTC on 9 December, per the GitHub releases API; v17.3.1 came out on 8 December) and the repo has **122,378 stars** (GitHub API, 10 December 2026, about 00:45 UTC; 122,337 at about 19:00 UTC on 9 December, 122,244 on 8 December, 114,617 on 8 November).
 
 Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026, and the trial, release and issue lines on 7 December 2026, and the stars, latest release and Claude Code memory docs on 8 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.6 from the same page on 5 and 7 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
-## The numbers, checked 9 December 2026
+## The numbers, checked 10 December 2026
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 122,337 (9 Dec 2026, about 19:00 UTC) | GitHub API, `thedotmack/claude-mem` (122,307 at about 13:27 UTC on 9 Dec; 122,288 at about 07:56 UTC; 122,244 at about 20:10 UTC on 8 Dec) |
-| Open issues and pull requests | 79 (9 Dec 2026, about 19:00 UTC; 92 at about 07:56 UTC; the API count includes pull requests) | GitHub API |
+| Stars | 122,378 (10 Dec 2026, about 00:45 UTC) | GitHub API, `thedotmack/claude-mem` (122,337 at about 19:00 UTC on 9 Dec) |
+| Open issues and pull requests | 82 (10 Dec 2026, about 00:45 UTC; the API count includes pull requests) | GitHub API |
 | License | Apache-2.0 | GitHub API and README |
 | Latest release | v17.3.2, published 9 Dec 2026 (19:32 UTC); v17.3.1 was out on 8 Dec at 18:41 UTC | GitHub releases/latest (read 10 Dec 2026; tag v17.3.2, published 2026-12-09T19:32:09Z) |
 | Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
@@ -142,7 +142,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.5 (7 Dec, 15:06 UTC) | A 30-day **Cloud Sync** trial that needs no card, started on its own. The notes say nothing about the observer trial, which the README (read 7 Dec) still describes with a checkout page that asks for a payment method | Two trials, two different terms. Read the checkout page for the one you pick |
 | 17.2.6 (7 Dec, 19:10 UTC) | Observations were failing to save on databases created before the observation types grew (`security_alert`, `security_note`, `sensitive`); migration v79 fixes the table. Hooks read the local API token from the worker's own settings when `CLAUDE_MEM_DATA_DIR` is set in settings (before, every request got 401). Tunable fact granularity for Chroma indexing (#6819) | If you upgraded from 17.2.x before 7 Dec, check that new observations are being saved. The Chroma change is the one aimed at the memory-use report above |
 
-Stars: 122,337 on 9 December 2026 (GitHub API, about 19:00 UTC), up from 122,307 at about 13:27 UTC that day, 122,288 at about 07:56 UTC, and 122,244 on 8 December 2026 (GitHub API, about 20:10 UTC), up from 122,216 at about 14:37 UTC that day, 122,160 on the repo page at about 04:14 UTC, 122,142 on 7 December (GitHub API, 21:51 UTC), 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC and 121,989 on 6 December. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
+Stars: 122,378 on 10 December 2026 (GitHub API, about 00:45 UTC), up from 122,337 on 9 December 2026 (about 19:00 UTC), and before that 122,307 at about 13:27 UTC on 9 December, 122,288 at about 07:56 UTC, and 122,244 on 8 December 2026 (GitHub API, about 20:10 UTC), up from 122,216 at about 14:37 UTC that day, 122,160 on the repo page at about 04:14 UTC, 122,142 on 7 December (GitHub API, 21:51 UTC), 122,086 at 10:57 UTC that day, 122,043 at 04:55 UTC and 121,989 on 6 December. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
@@ -205,7 +205,11 @@ For Claude Code, the built-in layers are CLAUDE.md (rules you write) and auto me
 
 ### What is claude mem?
 
-claude mem is the same plugin as claude-mem, written without the hyphen. It is a free, Apache 2.0 memory plugin for coding agents, built first for Claude Code. It records each session through hooks, has a model write short notes about it, and loads the relevant notes at the start of the next session. It is not Claude Code's own memory, which is CLAUDE.md and auto memory. Checked 8 December 2026 against the README and the v17.3.1 release.
+claude mem is the same plugin as claude-mem, written without the hyphen. It is a free, Apache 2.0 memory plugin for coding agents, built first for Claude Code. It records each session through hooks, has a model write short notes about it, and loads the relevant notes at the start of the next session. It is not Claude Code's own memory, which is CLAUDE.md and auto memory. Checked 10 December 2026 against the README and the v17.3.2 release (9 December).
+
+### Is claude-mem related to ultracontext or elephant-goldfish-model?
+
+We found no mention of either. A GitHub issue search of thedotmack/claude-mem for 'ultracontext' and for 'elephant-goldfish-model' returned no issues (10 December 2026), and neither term appears in the README we read. The memory-overhead question is answered in the RAM and disk FAQ above: issue #6818 reported about 2.8 GB for chroma-mcp on a long history, and v17.2.6 added tunable fact granularity for the Chroma index (#6819).
 
 ### What does claude-mem do?
 

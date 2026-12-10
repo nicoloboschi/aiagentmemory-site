@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 202
 
 **Short answer (checked 9 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Pick by need: Hindsight if you want an MIT server with the full feature set and the largest published lead over Mem0 on long histories (73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page). Mem0 if the smallest prompt per retrieval matters most (under 7K tokens by its own measure, against Hindsight's 24K to 44K). Zep, a managed temporal graph, or Letta, agents that edit their own memory files, if you want a hosted service or a different shape of memory.
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 9 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 13:27 UTC), and the pricing pages of Mem0, Zep, Letta, Supermemory and Cognee (table in the section on cost). Honcho's pricing page had no text when we read it, so its prices come from its home page (read 9 December). On 8 December: the Honcho evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Hindsight and Honcho. On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 10 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 00:45 UTC), and the Mem0 plan cards (Free and Custom, matching the table below). On 9 December: the pricing pages of Mem0, Zep, Letta, Supermemory and Cognee (table in the section on cost). Honcho's pricing page had no text when we read it, so its prices come from its home page (read 9 December). On 8 December: the Honcho evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Hindsight and Honcho. On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
 
 This page is the reference table. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -60,23 +60,23 @@ Each price below is from the vendor's own pricing page, read on 7 to 9 December 
 
 Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/pricing (the older letta-code/pricing address redirects there), honcho.dev (home page prices), hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
 
-### Repo check, 9 December 2026
+### Repo check, 10 December 2026
 
-Stars, licences and last-push dates were read on 9 December 2026 from the GitHub API for all eleven repos (about 13:27 UTC; the API's own last-push times are in UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. The 8 December pull had LangMem's last push as 16 November; the API now shows 8 December, so the table is corrected.
+Stars, licences and last-push dates were read on 10 December 2026 from the GitHub API for all eleven repos (about 00:45 UTC; the API's own last-push times are in UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. Hindsight's count rose from 66,975 on 9 December to 68,349 on 10 December.
 
-| Project (GitHub repo) | Stars (9 Dec) | License | Last push (9 Dec pull) |
+| Project (GitHub repo) | Stars (10 Dec) | License | Last push (10 Dec pull) |
 |---|---|---|---|
-| mem0ai/mem0 | 70,259 | Apache-2.0 | 9 Dec 2026 |
-| getzep/graphiti | 33,424 | Apache-2.0 | 8 Dec 2026 |
-| letta-ai/letta-code | 3,990 | Apache-2.0 | 9 Dec 2026 |
-| topoteretes/cognee | 33,902 | Apache-2.0 | 9 Dec 2026 |
+| mem0ai/mem0 | 70,279 | Apache-2.0 | 9 Dec 2026 |
+| getzep/graphiti | 33,433 | Apache-2.0 | 9 Dec 2026 |
+| letta-ai/letta-code | 3,991 | Apache-2.0 | 9 Dec 2026 |
+| topoteretes/cognee | 33,911 | Apache-2.0 | 10 Dec 2026 |
 | langchain-ai/langmem | 1,818 | MIT | 8 Dec 2026 |
-| supermemoryai/supermemory | 32,149 | MIT | 9 Dec 2026 |
-| hindsightai/hindsight (old vectorize-io link redirects) | 66,975 | MIT | 9 Dec 2026 |
-| plastic-labs/honcho | 8,441 | AGPL-3.0 | 9 Dec 2026 |
-| MemTensor/MemOS | 12,607 | Apache-2.0 | 9 Dec 2026 |
-| MemoriLabs/Memori | 18,304 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
-| volcengine/OpenViking | 43,419 | AGPL-3.0 | 9 Dec 2026 |
+| supermemoryai/supermemory | 32,156 | MIT | 9 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 68,349 | MIT | 9 Dec 2026 |
+| plastic-labs/honcho | 8,445 | AGPL-3.0 | 9 Dec 2026 |
+| MemTensor/MemOS | 12,608 | Apache-2.0 | 9 Dec 2026 |
+| MemoriLabs/Memori | 18,351 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
+| volcengine/OpenViking | 43,436 | AGPL-3.0 | 9 Dec 2026 |
 
 Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026). For download counts of the memory libraries in this table, see [memory library statistics](/articles/memory-library-statistics/).
 
@@ -211,7 +211,7 @@ Hindsight (MIT, by Docker, pip or Helm), Graphiti (Apache-2.0, on Neo4j, FalkorD
 
 ### Mem0 or Hindsight: which should I pick?
 
-Hindsight has the higher published scores on BEAM 1M (73.9 vs 64.1) and BEAM 10M (64.1 vs 48.6), both from Mem0's own comparison page. Mem0's team ran DolphinBench and reports Mem0 at 70.67 against Hindsight's 69.50. Hindsight disputes the 69.50 figure: its post of 7 December 2026 (read 9 December) says Mem0's setup never let recalled memory reach the agent, so the score measured no recall, and its own run, on Claude Haiku 5.5 with the default 4,096-token recall, scores 71.3% on the same 600 tasks. That is a different model, so the runs are not comparable. Mem0 returns fewer tokens per retrieval (under 7K against 24K-44K by Mem0's measure), which matters for prompt size. Hindsight's full server is MIT. Choose by your data and your budget, and test both.
+Hindsight has the higher published scores on BEAM 1M (73.9 vs 64.1) and BEAM 10M (64.1 vs 48.6), both from Mem0's own comparison page. Mem0's team ran DolphinBench and reports Mem0 at 70.67 against Hindsight's 69.50. Hindsight's team disputes the 69.50 figure. Its post of 7 December 2026 (read 9 December) says Mem0's setup let no recalled memory reach the agent (its claim, not checked by us). Its own run, on Claude Haiku 5.5 with the default 4,096-token recall, scores 71.3% on the same 600 tasks. That is a different model, so the runs are not comparable. Mem0 returns fewer tokens per retrieval (under 7K against 24K-44K by Mem0's measure), which matters for prompt size. Hindsight's full server is MIT. Choose by your data and your budget, and test both.
 
 ### Which memory system gives an agent a persistent persona?
 
