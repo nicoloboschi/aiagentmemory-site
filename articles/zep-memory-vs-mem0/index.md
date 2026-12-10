@@ -95,7 +95,7 @@ This is where the two diverge most.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 9 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Zep's page also lists Agent Skills as free on every plan until 4 January 2027; that does not change the credit prices in the table. Mem0's pricing page, read on 10 December 2026, shows a Free plan and Custom plans in its plan cards. Its FAQ text on the same page (read the same day) mentions a $19 a month plan and a $249 Pro plan with 500,000 adds. Those two figures are not on the cards, so this article does not use them until Mem0 confirms them.
+Zep's prices below were re-read on getzep.com/pricing on 9 and 10 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too; on 10 December the Flex and Flex Plus lines were read again in the page text) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Zep's page also lists Agent Skills as free on every plan until 4 January 2027; that does not change the credit prices in the table. Mem0's pricing page, read on 10 December 2026, shows a Free plan and Custom plans in its plan cards. Its FAQ text on the same page (read the same day) mentions a $19 a month plan and a $249 Pro plan with 500,000 adds. Those two figures are not on the cards, so this article does not use them until Mem0 confirms them.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
@@ -225,7 +225,7 @@ It depends on who ran the test. Mem0's 2025 paper scored Zep at 65.99% and Mem0'
 
 ### Is there a free, open-source version of Zep's graph?
 
-Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,424 stars on 9 December 2026 (GitHub API). Its newest stable release is v0.32.1 (24 November 2026). On 9 December 2026 Graphiti 1.0.0rc1 was published on GitHub and PyPI as a release candidate with breaking API changes (group IDs are now required). pip skips it unless you pin the version, so read Graphiti's migration guide before you move from 0.x.
+Yes, Graphiti. It is Zep's open-source graph framework under Apache 2.0, and its facts carry validity windows. You run it yourself on Neo4j, FalkorDB or Neptune. Zep's hosted service is proprietary, and self-hosting it is an Enterprise option. Graphiti is getzep/graphiti, with 33,435 stars on 10 December 2026 (GitHub API, about 06:00 UTC). Its newest stable release is v0.32.1 (24 November 2026). On 9 December 2026 Graphiti 1.0.0rc1 was published on GitHub and PyPI as a release candidate with breaking API changes (group IDs are now required). pip skips it unless you pin the version, so read Graphiti's migration guide before you move from 0.x.
 
 ### Which is better, Zep or Mem0?
 

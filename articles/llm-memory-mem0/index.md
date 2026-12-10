@@ -16,7 +16,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Fact | Value | Source (read 7 to 8 Dec 2026) |
 |---|---|---|
 | License | Apache 2.0 | GitHub API, mem0ai/mem0 |
-| GitHub stars | 70,244 (GitHub API, 9 Dec 2026, about 07:45 UTC) | GitHub API |
+| GitHub stars | 70,281 (GitHub API, 10 Dec 2026, about 06:00 UTC) | GitHub API |
 | Search signals, open source | Semantic; BM25 and entity matching with the `nlp` extra (Qdrant also needs `fastembed`) | Migration guide, read 7 Dec 2026 |
 | Search signals, Platform | Semantic, keyword, entity and temporal, fused | How It Works docs, read 7 Dec 2026 |
 | Python package | `mem0ai` 2.2.1 | PyPI |
@@ -33,7 +33,7 @@ These are Mem0's own figures and its own pricing. Every row was read on 7 Decemb
 
 The company behind it was founded by **Taranjeet Singh** and **Deshraj Yadav** and went through Y Combinator's S24 batch. Singh previously built Embedchain, an open-source RAG framework. In October 2025 Mem0 announced $24 million in combined seed and Series A funding led by Basis Set Ventures, according to [Inc42](https://inc42.com/buzz/mem0-raises-24-mn-to-scale-its-ai-memory-infrastructure).
 
-The GitHub repository had 70,244 stars at about 07:45 UTC on 9 December 2026 (GitHub API), and about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
+The GitHub repository had 70,281 stars at about 06:00 UTC on 10 December 2026 (GitHub API), and about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
 
 ## How Mem0 stores and retrieves memory
 
@@ -171,6 +171,8 @@ Mem0 changed its Platform pricing on 26 October 2026. The [pricing page](https:/
 
 After 30 days without a key, stored memories stay and search keeps working up to 1,000 calls a month, but new adds return an error. Users who signed up before 26 October had until 25 November 2026 for their first 30 days, a date now past. If your key fails, Mem0 doesn't fall back to its own: the add fails, and you resend it after fixing the key.
 
+**The pricing page disagrees with itself.** The plan cards show Free for the first 30 days and Custom, and nothing else. The FAQ text on the same page (read 10 December 2026) says the Hobby plan is "permanently free" with 10,000 adds and 1,000 retrievals a month, and that "paid plans start at $19/month", with a Pro plan at $249/month for 500,000 adds. We found no Mem0 statement that settles which is current, so the table above follows the cards. Check the live page before you budget.
+
 **What your own key costs.** Mem0's [BYOK guide](https://docs.mem0.ai/platform/features/byok) tested extraction models on LoCoMo (Mem0's own runs) and gives these picks. Embeddings, search and reranking still run on Mem0's side.
 
 | Mem0's pick | Model | LoCoMo accuracy | Cost per 1,000 adds | Add latency p95 |
@@ -229,7 +231,7 @@ Yes. The mem0ai library and the self-hosted server are Apache 2.0 on GitHub (mem
 
 ### How much does Mem0 cost?
 
-Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls paid by Mem0; after that you connect your own OpenAI, Anthropic, Azure OpenAI or OpenRouter key and get 50,000 adds and 10,000 retrievals a month, with optional usage-based billing past that. Custom plans are sales-led and include graph memory and Dream. The old Starter, Growth and Pro plans are no longer sold to new accounts (pricing FAQ, read 8 December 2026). The open-source library is free; you pay only for your own LLM, embedder and vector store.
+Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls paid by Mem0; after that you connect your own OpenAI, Anthropic, Azure OpenAI or OpenRouter key and get 50,000 adds and 10,000 retrievals a month, with optional usage-based billing past that. Custom plans are sales-led and include graph memory and Dream. The old Starter, Growth and Pro plans are no longer sold to new accounts (pricing FAQ, read 8 December 2026). The open-source library is free; you pay only for your own LLM, embedder and vector store. Mem0's pricing page FAQ (read 10 December 2026) also says paid plans start at $19 a month, names a $249 Pro plan and calls the Hobby plan permanently free. Those figures are not on the plan cards, which show a 30-day Free plan and Custom, so this page follows the cards until Mem0 says which is current.
 
 ### Which LLM and embedding model does Mem0 use by default?
 
@@ -253,5 +255,5 @@ Mem0 is the project and the company. mem0ai is the Python package on PyPI: versi
 
 ### Mem0 or Hindsight: which should I pick?
 
-Pick Mem0 for the smallest prompt per call, the cheapest writes and hosted SOC 2 and HIPAA. Pick Hindsight for long histories (73.9 vs 64.1 on BEAM 1M, and 64.1 vs 48.6 on BEAM 10M, both from Mem0's own comparison page) and for graph links, temporal recall and reflect, all free to self-host under MIT. Hindsight returns more tokens per retrieval, about 24K to 44K against under 7K on Mem0's measurement, and its default writes call an LLM. All scores are vendor-run. See the Mem0 vs Hindsight page for the full comparison.
+Pick Mem0 for the smallest prompt per call, the cheapest writes and, per Mem0's own comparison page, a hosted Platform with SOC 2 and HIPAA. Pick Hindsight for long histories (73.9 vs 64.1 on BEAM 1M, and 64.1 vs 48.6 on BEAM 10M, both from Mem0's own comparison page) and for graph links, temporal recall and reflect, all free to self-host under MIT. Hindsight returns more tokens per retrieval, about 24K to 44K against under 7K on Mem0's measurement, and its default writes call an LLM. All scores are vendor-run. See the Mem0 vs Hindsight page for the full comparison.
 
