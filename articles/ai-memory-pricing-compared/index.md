@@ -2,7 +2,7 @@
 
 > What agent memory products cost as of 10 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
 
-Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 ## Which memory products cost what?
@@ -84,6 +84,10 @@ Its open-source library, mem0ai, is Apache 2.0 and runs on your own infrastructu
 ### Is Mem0 free?
 
 Mem0 has a Free plan. For the first 30 days it gives 10,000 adds and 1,000 retrievals a month, with model calls included. With your own LLM key it gives 50,000 adds and 10,000 retrievals a month. Past those limits you pay usage, with a monthly cap you set. Graph memory and user profiles are on its Custom plan, which Mem0 prices (pricing page read 10 December 2026).
+
+### Does Mem0 cost $19 a month?
+
+Not on Mem0's own pricing page. Read on 11 December 2026, it shows only two cards, Free and Custom, and neither has a dollar price. Mem0's comparison pages still say 'Starting from $19/month', and its pricing FAQ (as read on 10 December) mentions a $249 Pro plan. Neither figure is on the pricing page itself, so check it before you budget.
 
 ### Can I compare these memory products by cost per call?
 

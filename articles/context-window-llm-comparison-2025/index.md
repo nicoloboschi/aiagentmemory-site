@@ -2,7 +2,7 @@
 
 > Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 10 December 2026, with long-context pricing.
 
-Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Which LLM has the largest context window?** As of 10 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x and DeepSeek V4 models list 1M. xAI's newest model, grok-4.7, lists 500K. Max output ranges from 64K to 384K.
@@ -35,6 +35,7 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 | Google | Gemini 3.1 Pro (`gemini-3.1-pro-preview`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview) |
 | Google | Gemini 3.8 Flash (`gemini-3.8-flash`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) |
 | Google | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | 1,048,576 | 65,536 | [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite), read 10 December 2026 |
+| Google | Gemini 4 Carbon (`gemini-4-carbon`) | 1,048,576 | 65,536 (1,048,576 with long decode) | [Gemini 4 Carbon page](https://aistudio.google.com/docs/models/gemini-4-carbon), read 11 December 2026; the page's only date is "Latest update: November 2026" |
 | DeepSeek | `deepseek-v4-pro` | 1M | 384K | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
 | DeepSeek | `deepseek-flash` | 1M | 384K | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/), read 10 December 2026 |
 | xAI | `grok-4.3` | 1M (checked 7 Dec only) | not stated | [xAI models](https://docs.grok.com/docs/models): not on that page when read 10 Dec |
@@ -173,7 +174,7 @@ Treat the config value as a hint and the model card as the authority. Qwen3-8B's
 
 ### Which LLM has the largest context window?
 
-The largest advertised window is Meta's Llama 4 Scout at 10M tokens (model card read 7 December 2026), but it's an open-weight model you run yourself. Among hosted APIs, the top is about 1.05M: as of 6 December 2026, OpenAI's GPT-6.2 Astra, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6 Luna each list 1,050,000 tokens, and Anthropic's Claude 5.x models list 1M (checked 7 December). Gemini 3.x models list 1,048,576. xAI's grok-4.3 and DeepSeek V4 list 1M (checked 7 December).
+The largest advertised window is Meta's Llama 4 Scout at 10M tokens (model card read 7 December 2026), but it's an open-weight model you run yourself. Among hosted APIs, the top is about 1.05M: as of 6 December 2026, OpenAI's GPT-6.2 Astra, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6 Luna each list 1,050,000 tokens, and Anthropic's Claude 5.x models list 1M (checked 7 December). Gemini 3.x models list 1,048,576, and Google's Gemini 4 Carbon lists the same (model page read 11 December 2026). xAI's grok-4.3 and DeepSeek V4 list 1M (checked 7 December).
 
 ### Is there an LLM with a 2 million token context window?
 

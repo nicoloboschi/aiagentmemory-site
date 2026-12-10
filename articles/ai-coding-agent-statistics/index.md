@@ -2,7 +2,7 @@
 
 > GitHub stars, forks, licenses and monthly npm and PyPI downloads for 12 AI coding agents, including Claude Code, Codex CLI and OpenClaw. Collected 10 December 2026.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,954 on 2026-12-10 (12:23 UTC pull). Codex CLI has the most npm downloads: 120,057,138 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
@@ -146,6 +146,10 @@ Compared with the 11:54 UTC pull earlier on 7 December, the order by stars did n
 ### Which AI coding agent has the most GitHub stars?
 
 On 2026-12-10 at 12:23 UTC, OpenClaw had the most GitHub stars of the 12 coding agents we checked (395,954), followed by Hermes Agent (269,884) and OpenCode (232,201). Claude Code had 158,767 and Codex CLI had 137,844. Counts come from the GitHub REST API, collected by aiagentmemory.org. The table below is that 12:23 UTC pull.
+
+### What is the newest release of Claude Code, Codex CLI, Gemini CLI and Hermes Agent?
+
+As of 11 December 2026, from each project's GitHub 'latest' release page: Claude Code v2.1.345 (published 10 December, 22:04 UTC), Codex CLI rust-v0.176.0 (10 December, 19:52 UTC), Gemini CLI v0.73.0 (8 December, 22:45 UTC) and Hermes Agent v1.0.0 (8 December, 12:23 UTC). Star and download counts on this page are from the 10 December pull, so they can lag these releases.
 
 ### What is the install command for Codex CLI?
 

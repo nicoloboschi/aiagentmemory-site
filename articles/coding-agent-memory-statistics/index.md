@@ -2,7 +2,7 @@
 
 > Statistics for 10 memory tools for coding agents: claude-mem, agentmemory, MemPalace, OpenViking, TencentDB Agent Memory, Mnemosyne, Basic Memory, Everything Claude Code, Mem0 and Hindsight. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-07 and 2026-12-10.
 
-Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,447 on 2026-12-10).** Everything Claude Code has more (320,576), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,293) and Hindsight (69,051, fourth of these ten). Hindsight's PyPI client is second on downloads (1,139,679 last month, after Mem0's 2,256,971). These numbers come from the newest pull, on 2026-12-10 at 12:14 UTC. Table 1 keeps the pull of 2026-12-07 at 05:49 UTC. aiagentmemory.org collected both from the GitHub REST API, pypistats.org and the npm registry. We did not run any of these tools ourselves.
@@ -247,6 +247,10 @@ The ten we measured on 2026-12-10 (12:14 UTC) are Everything Claude Code (320,57
 ### Which memory tool should I pick for Claude Code?
 
 There is no single best one, and we did not run any of them. Pick by what you need. For plain Markdown notes you can read and edit, Basic Memory (AGPL-3.0). For a local store that Claude Code fills by hooks, claude-mem (Apache-2.0) or MemPalace (MIT). For one memory that Claude Code, Codex and other agents share, Hindsight's Coding Agents package (MIT; Hindsight Cloud or a server you run). Hindsight's writes call an LLM, and its coding benchmark is Vectorize's own run.
+
+### What is the newest claude-mem release?
+
+v17.3.4, published 10 December 2026 at 23:26 UTC (its GitHub release page, read 11 December). Its notes say hooks fall back to Node when Windows 11 Smart App Control blocks the launcher, and add a `CLAUDE_MEM_LAUNCHER` setting (`auto`, `node` or `compiled`). The release says the Smart App Control fix has not been tested on a Windows 11 machine with Smart App Control on. The repo page showed about 122.5k stars on 11 December; the star counts in the table are from the 6 December pull.
 
 ### What is claude-mem and how does it store memory?
 
