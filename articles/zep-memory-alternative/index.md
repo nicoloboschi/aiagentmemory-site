@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is a full open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
-This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. The Zep, Cognee, Supermemory and Letta pricing pages were re-read on 9 December 2026 and match the table, and Graphiti's latest stable release is v0.32.1 (24 November 2026, GitHub API, read 10 December). Its first 1.0 release candidate, v1.0.0rc1, is a prerelease published 9 December. Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page, read 10 December 2026. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
+This page covers what Zep does today, a comparison table, a short section per alternative, and how to choose. Facts come from each project's README, docs and pricing page. The Zep, Cognee, Supermemory and Letta pricing pages were re-read on 10 December 2026 and match the table, and Graphiti's latest stable release is v0.32.1 (24 November 2026, GitHub API, read 10 December). Its first 1.0 release candidate, v1.0.0rc1, is a prerelease published 9 December. Zep's free tier (10,000 credits), Flex at $125 a month (50,000 credits) and Flex Plus at $375 (200,000) still match its pricing page, read 10 December 2026. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -27,23 +27,23 @@ If you're happy with a managed service and those numbers, Zep is a strong tempor
 
 ## Zep alternatives at a glance
 
-| Tool | What it is | License | Self-host | Temporal facts | Hosted pricing (checked 9 Dec 2026) |
+| Tool | What it is | License | Self-host | Temporal facts | Hosted pricing (checked 10 Dec 2026) |
 |---|---|---|---|---|---|
 | **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune, or embedded Relate | Yes, bi-temporal with validity windows | None (library) |
-| **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 9 Dec 2026) |
+| **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 10 Dec 2026) |
 | **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals); Custom (mem0.ai/pricing, read 10 Dec 2026: plan cards show Free and Custom only; its FAQ text still names a $19/month plan and a $249 Pro plan, and its comparison page says "Starting from $19/month") |
-| **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 stateful agents); Pro $20/mo with $20 of credits (letta.com/pricing, read 9 Dec 2026) |
+| **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | No explicit fact timeline | Free ($0, 3 stateful agents); Pro $20/mo with $20 of credits (docs.letta.com/pricing, read 10 Dec 2026) |
 | **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Not stated on its pricing page | Standard $0 with $10 of free usage to start, then $0.10 per 1M; Premium $99/mo |
-| **Supermemory** | Memory, RAG and user-profile API | Repo and plugins MIT; SDKs Apache 2.0; memory engine not open source | Free local binary (up to 10,000 documents, not open source); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry (its README) | Free: $5 of credits a month; Pro $19/mo; Max $100/mo; Scale $399/mo (supermemory.ai/pricing, read 9 Dec 2026; page dated 30 Sep 2026) |
+| **Supermemory** | Memory, RAG and user-profile API | Repo and plugins MIT; SDKs Apache 2.0; memory engine not open source | Free local binary (up to 10,000 documents, not open source); own cloud or dedicated instance on Scale ($399/mo) and Enterprise | Handles temporal changes and expiry (its README) | Free: $5 of credits a month; Pro $19/mo; Max $100/mo; Scale $399/mo (supermemory.ai/pricing, read 10 Dec 2026; page dated 30 Sep 2026) |
 | **[Honcho](/articles/honcho-llm-memory/)** | Memory service that models each user or agent as a peer (background reasoning) | AGPL-3.0 (repo README, read 9 Dec 2026) | Yes, `honcho start --setup` or Docker Compose; needs Postgres with pgvector and an LLM key | Conclusions cite their source messages (since 3.5.0); its docs describe no validity windows | Managed: $2 per 1M ingested tokens, context() reads free, $5 free credit, and $5 more a month once a card is added (honcho.dev home page, read 9 Dec 2026; honcho.dev/pricing returns 404) |
 
 Prices are published list prices and change often. Check each vendor's page before deciding.
 
-On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8% on DMR against 93.4% for MemGPT (gpt-4-turbo; the MemGPT figure is quoted from MemGPT's paper), and accuracy gains of up to 18.5% on LongMemEval (with gpt-4o). Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists Hindsight at 94.6 and Mem0 at 94.4 on LongMemEval, and Hindsight ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens, 64.1 vs 48.6 at 10M). All of these are vendor-run, with different setups. Zep's own page against Mem0 (read 8 December 2026) claims 94.7% on LoCoMo against 91.6% for mem0, in a run Zep did; Mem0's comparison page (its benchmark card, read 9 December 2026) shows Zep at 83 on LoCoMo. Neither vendor page includes Hindsight, so the two sets of numbers are not comparable with Hindsight's. The side-by-side is in [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
+On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8% on DMR against 93.4% for MemGPT (gpt-4-turbo; the MemGPT figure is quoted from MemGPT's paper), and accuracy gains of up to 18.5% on LongMemEval (with gpt-4o). Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists Hindsight at 94.6 and Mem0 at 94.4 on LongMemEval, and Hindsight ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens, 64.1 vs 48.6 at 10M). All of these are vendor-run, with different setups. Zep's own page against Mem0 (read 8 December 2026) claims 94.7% on LoCoMo against 91.6% for mem0, in a run Zep did. Mem0's comparison page for Zep (mem0.ai/compare/mem0-vs-zep, read 10 December 2026) lists Zep at 80.32 on LoCoMo and 71.2 on LongMemEval (GPT-4o) and says "Starting from $125/month" for Zep. Neither vendor page includes Hindsight, so the two sets of numbers are not comparable with Hindsight's. The side-by-side is in [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
 ## Graphiti: the open-source core of Zep
 
-**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Graphiti 0.32.0 removed its Kuzu driver (its release notes; the 0.32.1 patch came on 24 November 2026), so a Kuzu setup has to move to one of these. The 1.0 release candidate (v1.0.0rc1, a prerelease from 9 December, pip does not install it by default) requires a group ID on every ingest, read, update, delete and search call, and moves 57 database methods onto `graphiti.nodes` and `graphiti.edges` (its release notes).
+**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Its README (read 10 December 2026) lists no Kuzu driver, so a Kuzu setup has to move to one of these. The 1.0 release candidate (v1.0.0rc1, a prerelease from 9 December, pip does not install it by default) requires a group ID on every ingest, read, update, delete and search call, and moves 57 database methods onto `graphiti.nodes` and `graphiti.edges` (its release notes).
 
 It builds a **context graph**: entities as nodes, facts as edges, and **episodes** (the raw ingested data) as provenance. Each fact has a validity window. When something changes, the old fact is invalidated, not deleted, so you can query what's true now or what was true last March. Retrieval is hybrid: embeddings, BM25 and graph traversal. You can define custom entity and edge types with Pydantic models.
 
@@ -157,11 +157,11 @@ Graphiti is the closest, since it is the graph framework inside Zep, but you run
 
 ### Do unused Zep credits roll over?
 
-Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for 60 days. Free plan credits do not roll over. Both paid plans top up automatically when the balance drops below 20%. Zep's pricing page, read 7 December 2026.
+Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for 60 days. Free plan credits do not roll over. Both paid plans top up automatically when the balance drops below 20%. Zep's pricing page, read 10 December 2026.
 
 ### Is there a free Zep alternative?
 
-Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan is $0 with $10 of free usage to start, Supermemory's Free plan gives $5 of credits a month, and Zep's own free tier gives 10,000 credits a month. Pricing pages read 9 December 2026 (Cognee, Supermemory, Zep); Letta's pricing page (letta.com/pricing, read 9 December) lists the same Free plan with 3 stateful agents.
+Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan is $0 with $10 of free usage to start, Supermemory's Free plan gives $5 of credits a month, and Zep's own free tier gives 10,000 credits a month. Pricing pages read 10 December 2026 (Cognee, Supermemory, Zep); Letta's pricing page (docs.letta.com/pricing, read 10 December) lists the same Free plan with 3 stateful agents.
 
 ### What is the cheapest hosted Zep alternative?
 
@@ -170,6 +170,10 @@ It depends on how much you write and read. Zep bills per ingested episode, with 
 ### How much does Zep cost?
 
 As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Where available, a webhook invocation uses 1/8 of a credit. Zep's pricing page, read 10 December 2026.
+
+### Can I move from Zep users and threads to Hindsight banks?
+
+Not one for one. Hindsight keeps memory in banks, and banks are isolated from each other, so you choose the bank for each user, agent or project. The Hermes plugin's bank_id_template can build one per profile, project or user. We found no separate user or thread object in Hindsight's API docs, so map each Zep user ID to a bank ID in your own code before you import anything.
 
 ### Is Graphiti the same as Zep?
 

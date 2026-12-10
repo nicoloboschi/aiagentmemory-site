@@ -19,7 +19,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 |---|---|---|
 | Newest Letta Code release | v0.34.98, published 8 December 2026 at 18:56 UTC; still the newest on 10 Dec | releases API (10 Dec) |
 | Letta Code licence | Apache 2.0 | GitHub API (10 Dec) |
-| Letta Code stars | 3,994 (10 Dec 2026, about 11:30 UTC); 3,991 at about 00:45 UTC that day | GitHub API (10 Dec) |
+| Letta Code stars | 4,000 (10 Dec 2026, about 22:30 UTC); 3,994 at about 11:30 UTC that day | GitHub API (10 Dec) |
 | `letta` server repository | 25,699 stars (10 Dec, about 11:30 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (10 Dec) and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
 | Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | docs.letta.com/pricing (re-read 9 Dec; no self-hosting fee listed) |
@@ -73,7 +73,7 @@ Letta Code ships several releases a week. These are the memory changes since ear
 
 The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. The releases from 0.34.90 to 0.34.94 (5 to 7 December) change no memory or dreaming behaviour in their notes; their fixes cover telemetry, the listener, subagents and packaging. The one reflection item in that range (0.34.91) is a test change. The 0.34.95 allowlist is the one dreaming change in the release notes since then. The 0.34.96 and 0.34.97 notes (7 and 8 December) list a sandbox flag for headless runs, a packaging fix and a dependency bump, with no memory change. The 0.34.98 notes (8 December, 18:56 UTC) list sandbox, subagent report and worker fixes; none touches memory or dreaming.
 
-On 10 December 2026 (GitHub API, about 11:30 UTC) the `letta-code` repository had 3,994 stars, an Apache 2.0 license and a last push at 09:29 UTC that day. The `letta` server repository had 25,699 stars, and its last push was 18 October 2026; its README says the V1 server is retired.
+On 10 December 2026 (GitHub API, about 22:30 UTC) the `letta-code` repository had 4,000 stars, an Apache 2.0 license and a last push at 21:23 UTC that day. The `letta` server repository had 25,699 stars at about 11:30 UTC that day, and its last push was 18 October 2026; its README says the V1 server is retired.
 
 ### Archival memory and recall memory
 
@@ -209,9 +209,13 @@ Those tradeoffs are covered in our guides to [Letta alternatives](/articles/lett
 
 Yes. Letta is the company and project built by the MemGPT researchers, and the GitHub README calls it 'Letta (f.k.a. MemGPT)'. The MemGPT paper (Packer et al., 2023) introduced the idea of an LLM that manages its own memory tiers, and Letta is the product that grew from it.
 
+### Is the Letta server still maintained?
+
+The old V1 API server is not. The letta-ai/letta README (read 10 December 2026) says its archive branch contains 'the retired Letta V1 API server', and that active projects should use the current source, letta-ai/letta-code. Letta Code is maintained: its newest release is v0.34.98, published 8 December 2026 (GitHub API, read 10 December).
+
 ### Does Letta have a Python SDK?
 
-No, not for a new project. Letta's FAQ (checked 5 December 2026) says the Letta Agent SDK is TypeScript only, and that application developers should not build directly on the generated clients. The generated Python package, letta-client (1.12.1, still the latest on PyPI), talks to the REST API. For Python, Letta's FAQ says to run the App Server and connect to its WebSocket protocol, or use the App Server's OpenAI-compatible API.
+No, not for a new project. Letta's FAQ (read 10 December 2026) says the Letta Agent SDK is TypeScript only, and that application developers should not build directly on the generated clients. The generated Python package, letta-client (1.12.1, still the latest on PyPI), talks to the REST API. For Python, Letta's FAQ says to run the App Server and connect to its WebSocket protocol, or use the App Server's OpenAI-compatible API.
 
 ### What are core memory, archival memory and recall memory in Letta?
 

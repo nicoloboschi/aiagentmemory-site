@@ -28,7 +28,7 @@ Checked 10 December 2026: Graphiti's newest GitHub release is v1.0.0rc1 (9 Decem
 | System | License (checked 9 December 2026) | Storage model | Retrieval | Self-host | Hosted option |
 |---|---|---|---|---|---|
 | [Mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | Extracted facts in a vector store (local Qdrant by default; Postgres + pgvector for the server), plus an entity collection | Semantic + BM25 + entity matching, fused | Library or Docker server | Mem0 Platform |
-| [Graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | Temporal knowledge graph: entities, facts with validity windows, episodes | Semantic + BM25 + graph traversal | Yes (Neo4j, FalkorDB, Neptune or Relate; the Kuzu driver was removed in graphiti-core 0.32.0, November 2026) | No (that's Zep) |
+| [Graphiti](https://github.com/getzep/graphiti) | Apache-2.0 | Temporal knowledge graph: entities, facts with validity windows, episodes | Semantic + BM25 + graph traversal | Yes (Neo4j, FalkorDB, Neptune or Relate; the README, read 10 December 2026, lists no Kuzu driver) | No (that's Zep) |
 | [Zep](https://www.getzep.com/) | Commercial | Graphiti-based context graphs on Zep's own graph engine | Same as Graphiti, pre-tuned | Community Edition deprecated | Zep Cloud, or in your cloud |
 | [Letta](https://github.com/letta-ai/letta-code) | Apache-2.0 | Git-backed memory files (MemFS) and memory blocks the agent edits | Agent-driven: message search, files in context | Yes (local backend) | Letta Cloud |
 | [Cognee](https://github.com/topoteretes/cognee) | Apache-2.0 | Knowledge graph + vectors + relational. Earlier docs reads named SQLite, LanceDB and LadybugDB as defaults; the README read on 9 December does not name them | Graph, vector, summary or hybrid; auto-routed | Yes (README: runs locally for free, no API key) | Cognee Cloud |
@@ -45,7 +45,7 @@ Each price below is from the vendor's own pricing page, read on 7 to 10 December
 
 | System | Free or self-hosted | Paid plans named on its pricing page |
 |---|---|---|
-| Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key. For the first 30 days the free plan gives 10,000 adds and 1,000 retrievals with Mem0's model calls (mem0.ai/pricing, read 10 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom; the page lists Free and Custom only |
+| Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key. For the first 30 days the free plan gives 10,000 adds and 1,000 retrievals with Mem0's model calls (mem0.ai/pricing, read 10 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom. The pricing page's plan cards list Free and Custom only; its comparison page still says "Starting from $19/month" (both read 10 December 2026) |
 | Graphiti | Free, Apache-2.0 framework you run yourself | None (Zep is the hosted product) |
 | Zep | Free: "Start free with 10,000 credits a month. Limits apply" (the pricing page does not say about rollover) | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, re-read 9 December 2026) |
 | Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits and up to 20 stateful agents; Teams Pro $20 a seat (docs.letta.com/pricing, re-read 9 December 2026) |
@@ -113,7 +113,7 @@ Most memory vendors report scores on [LoCoMo](https://arxiv.org/abs/2402.17753) 
 | MemOS | LoCoMo 88.83, LongMemEval 89.20, BEAM-10M 56.75 | [MemOS README](https://github.com/MemTensor/MemOS) | Self-reported, via its own OmniMemEval harness |
 | Memori | LoCoMo 87% with an average 721 tokens per query | [Memori README](https://github.com/MemoriLabs/Memori) | Self-reported |
 | Cognee | BEAM 100K: 0.79; BEAM 10M: 0.67 | [Cognee BEAM report](https://github.com/topoteretes/cognee/blob/main/cognee/eval_framework/beam/REPORT.md) | Self-reported; Cognee calls the 10M result "exploratory" because settings were tuned on the scored questions |
-| Honcho | LongMemEval-S 90.4, LoCoMo 89.9, BEAM 100K 0.630, BEAM 500K 0.646, BEAM 1M 0.618, BEAM 10M 0.409 (Honcho's scale, 0 to 1) | [honcho.dev/evals](https://honcho.dev/evals/), checked 7 December 2026 | Self-reported; its own page says "LongMem is no longer well suited" and "LoCoMo is not well suited" to test memory systems (evals page, checked 6 December 2026) |
+| Honcho | LongMemEval-S 90.4, LoCoMo 89.9, BEAM 100K 0.630, BEAM 500K 0.646, BEAM 1M 0.618, BEAM 10M 0.409 (Honcho's scale, 0 to 1) | [honcho.dev/evals](https://honcho.dev/evals/), re-read 10 December 2026 (same figures) | Self-reported; its own page says "LongMem is no longer well suited" and "LoCoMo is not well suited" to test memory systems (evals page, checked 6 December 2026) |
 | Letta, LangMem | No memory benchmark scores in their READMEs | | |
 
 ### A competitor's table that puts Hindsight first
@@ -134,7 +134,7 @@ The most adopted memory layer by GitHub stars. Three deployment modes: Python/np
 
 ### Zep and Graphiti
 
-Graphiti is the open-source temporal graph framework; Zep is the managed product built on it, with users, threads, a dashboard and a proprietary graph engine. Zep's README claims "sub-200ms" retrieval at scale. Graphiti also ships an MCP server. Compare in [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
+Graphiti is the open-source temporal graph framework; Zep is the managed product built on it, with users, threads, a dashboard and a proprietary graph engine. Zep's README (read 10 December 2026) gives no latency number; an "under 200 milliseconds" claim on its homepage could not be found again, so we don't repeat it. Its paper reports 90% lower latency than its baseline, and Mem0's Zep comparison page puts 189 ms next to Zep's LoCoMo score (Mem0's own measurement, read 10 December 2026). Graphiti also ships an MCP server. Compare in [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
 
 ### Letta
 
