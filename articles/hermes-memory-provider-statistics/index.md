@@ -1,27 +1,27 @@
 # Hermes Agent Memory Provider Statistics (December 2026)
 
-> GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 9 Dec 2026, with what the Hermes docs say each one is for.
+> GitHub stars, license, last push and PyPI/npm downloads for seven Hermes Agent memory providers (Mem0, Hindsight, OpenViking, Supermemory, Memori, Honcho, Holographic), collected 10 Dec 2026, with what the Hermes docs say each one is for.
 
 Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Short answer:** on 9 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best. On DolphinBench, a benchmark run by Mem0's team, Mem0 scored highest on both Hermes setups we checked, and Hindsight beat Hermes's built-in memory on both (GPT-5.6-Luna and MiniMax M3). The full results are in the DolphinBench table below.
+**Short answer:** on 10 December 2026, **Mem0** has the most GitHub stars and PyPI downloads of the seven Hermes memory providers we could measure. **Hindsight** is second on stars and has the second-most PyPI downloads. Stars and downloads show how many people use a project. They do not show which provider remembers best. On DolphinBench, a benchmark run by Mem0's team, Mem0 scored highest on both Hermes setups we checked, and Hindsight beat Hermes's built-in memory on both (GPT-5.6-Luna and MiniMax M3). The full results are in the DolphinBench table below.
 
 Hermes Agent runs one external memory provider at a time, next to its built-in `MEMORY.md` and `USER.md` files. The providers and their install commands come from the [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), read 10 December 2026. The old nousresearch.com address of that page now redirects there. For the setup and the built-in files, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
 ## Providers, with stars and downloads
 
-Collected 2026-12-09 18:27 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider.
+Collected 2026-12-10 06:57 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider. The 9 December table (18:27 UTC) is in the git history of this page.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Mem0 | mem0ai/mem0 | 70,274 | 8,395 | 2023-06-20 | 2026-12-09 | Apache-2.0 | 2,244,065 | 977,665 |
-| 2 | Hindsight | hindsightai/hindsight | 68,204 | 8,204 | 2025-10-30 | 2026-12-09 | MIT | 1,116,576 | 295,130 |
-| 3 | OpenViking | volcengine/OpenViking | 43,434 | 3,661 | 2026-01-05 | 2026-12-09 | AGPL-3.0 | 422,306 | - |
-| 4 | Supermemory | supermemoryai/supermemory | 32,152 | 2,817 | 2024-02-27 | 2026-12-09 | MIT | 213,104 | 1,025,028 |
-| 5 | Memori | MemoriLabs/Memori | 18,345 | 4,414 | 2025-07-24 | 2026-10-03 | NOASSERTION | 19,705 | - |
-| 6 | Honcho | plastic-labs/honcho | 8,441 | 1,028 | 2023-09-10 | 2026-12-09 | AGPL-3.0 | 265,971 | 127,603 |
-| 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 56 | 22 | 2026-10-10 | 2026-12-09 | MIT | - | - |
+| 1 | Mem0 | mem0ai/mem0 | 70,284 | 8,401 | 2023-06-20 | 2026-12-09 | Apache-2.0 | 2,256,971 | 977,665 |
+| 2 | Hindsight | hindsightai/hindsight | 68,753 | 8,255 | 2025-10-30 | 2026-12-10 | MIT | 1,139,679 | 295,130 |
+| 3 | OpenViking | volcengine/OpenViking | 43,456 | 3,664 | 2026-01-05 | 2026-12-10 | AGPL-3.0 | 420,783 | - |
+| 4 | Supermemory | supermemoryai/supermemory | 32,159 | 2,818 | 2024-02-27 | 2026-12-10 | MIT | 219,340 | 1,025,028 |
+| 5 | Memori | MemoriLabs/Memori | 18,365 | 4,421 | 2025-07-24 | 2026-10-03 | NOASSERTION | 19,889 | - |
+| 6 | Honcho | plastic-labs/honcho | 8,448 | 1,027 | 2023-09-10 | 2026-12-09 | AGPL-3.0 | 267,219 | 127,603 |
+| 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 56 | 22 | 2026-10-10 | 2026-12-10 | MIT | - | - |
 
 Notes on the rows:
 
@@ -167,7 +167,11 @@ Seven external providers are in the Hermes memory providers docs (read 8 Decembe
 
 ### Which memory provider has the most adoption for Hermes Agent?
 
-Mem0 has the most GitHub stars (70,274) and the most PyPI downloads (2.24 million last month) of the seven providers we measured, collected 9 December 2026 (stars and downloads), with the rest checked 7 to 8 December. Hindsight is second on stars (68,204) and has about 1.12 million PyPI and 295,000 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
+Mem0 has the most GitHub stars (70,284) and the most PyPI downloads (2,256,971 last month) of the seven providers we measured, collected 10 December 2026 at 06:57 UTC. Hindsight is second on stars (68,753) and has about 1.14 million PyPI (1,139,679) and 295,130 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
+
+### Does Mem0 cost money when it is the Hermes memory provider?
+
+It depends on where Mem0 runs. Hermes's docs say Mem0 can run on Mem0 Cloud, on your own Mem0 server, or in-process as open source, and they price it as Mem0 pricing for the platform and free when self-hosted. Mem0's pricing page, checked 10 December 2026, lists a Free plan and a Custom plan, with no fixed monthly price. The Hermes plugin uses the `mem0ai` library, which is 2,256,971 PyPI downloads last month (collected 10 December).
 
 ### Which Hermes memory providers did we leave out of the table, and why?
 

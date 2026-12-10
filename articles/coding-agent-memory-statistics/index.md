@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,399 on 2026-12-10).** Everything Claude Code has more (320,389), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,281) and Hindsight (68,641, fourth overall). Hindsight's PyPI client is second on downloads (1,139,679 last month, after Mem0's 2,256,971). These numbers come from the newest pull, on 2026-12-10 at 05:39 UTC. Table 1 keeps the pull of 2026-12-07 at 05:49 UTC. aiagentmemory.org collected both from the GitHub REST API, pypistats.org and the npm registry. We did not run any of these tools ourselves.
+**Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,407 on 2026-12-10).** Everything Claude Code has more (320,423), but it is a whole agent setup, so its stars are not only for memory. Then come Mem0 (70,284) and Hindsight (68,754, fourth of these ten). Hindsight's PyPI client is second on downloads (1,139,679 last month, after Mem0's 2,256,971). These numbers come from the newest pull, on 2026-12-10 at 06:58 UTC. Table 1 keeps the pull of 2026-12-07 at 05:49 UTC. aiagentmemory.org collected both from the GitHub REST API, pypistats.org and the npm registry. We did not run any of these tools ourselves.
 
 For the same kind of numbers on other groups, see [agent memory statistics](/articles/agent-memory-statistics/), [memory library statistics](/articles/memory-library-statistics/) and [AI coding agent statistics](/articles/ai-coding-agent-statistics/). For the guide to memory in coding agents, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
@@ -112,6 +112,25 @@ The same script, with the list in `stats-lists/coding-agent-memory.tsv`, run on 
 
 The order of the top four has not changed. Hindsight's repository moved to `hindsightai/hindsight`, and the script follows the new name.
 
+## Re-check at 06:58 UTC on 10 December
+
+The same script, with the list in `stats-lists/coding-agent-memory.tsv`, run on 10 December 2026 at 06:58 UTC (`repo_stats.py`), about one hour after the 05:39 UTC table. Table 1 stays as collected.
+
+| Project | Stars | Forks | PyPI/month | npm/month |
+|---|---|---|---|---|
+| Everything Claude Code | 320,423 | 46,936 | - | 68,935 |
+| claude-mem | 122,407 | 10,693 | - | 699,659 |
+| Mem0 | 70,284 | 8,401 | 2,256,971 | 977,665 |
+| Hindsight (`hindsight-client`, `@vectorize-io/hindsight-client`) | 68,754 | 8,255 | 1,139,679 | 295,130 |
+| MemPalace | 60,893 | 7,683 | 78,749 | - |
+| OpenViking | 43,456 | 3,664 | 420,783 | - |
+| TencentDB Agent Memory | 31,434 | 3,089 | - | 7,716 |
+| agentmemory | 30,852 | 2,759 | - | 87,762 |
+| Basic Memory | 4,898 | 400 | 58,981 | - |
+| Mnemosyne | 3,782 | 351 | 49,970 | - |
+
+Hindsight's npm count is `@vectorize-io/hindsight-client`, and it is 295,130 in this pull, the same as the 9 December pull. The top four are in the same order as before.
+
 ## What the numbers show
 
 - **Stars are spread across very different projects.** Everything Claude Code has 317,824 stars, but it is a whole agent setup, not only a memory tool. Among the memory tools, claude-mem leads with 122,048.
@@ -191,7 +210,7 @@ Self-hosting is free. Hindsight's server is MIT licensed with the full feature s
 
 ### Do coding agent memory tools save memories automatically?
 
-Six of the ten do, through hooks the agent runs: claude-mem (nine Claude Code hook events), agentmemory (12 hooks in its Claude Code plugin), MemPalace (Claude Code, Codex CLI and Cursor), Basic Memory (its Claude Code plugin), Hindsight's Coding Agents package (three hooks for Claude Code) and Everything Claude Code (memory persistence hooks). Mnemosyne in Claude Code is an MCP server the agent must call. Mem0 is a library with no coding-agent hooks. We did not work out how TencentDB Agent Memory captures. MemPalace warns that Claude Code sessions expire after 30 days without its hooks.
+Six of the ten do, through hooks the agent runs: claude-mem (nine Claude Code hook events), agentmemory (12 hooks in its Claude Code plugin), MemPalace (Claude Code, Codex CLI and Cursor), Basic Memory (its Claude Code plugin), Hindsight's Coding Agents package (three Claude Code hooks: session start, prompt and stop, per its coding-agents page, read 10 December 2026) and Everything Claude Code (memory persistence hooks). Mnemosyne in Claude Code is an MCP server the agent must call. Mem0 is a library with no coding-agent hooks. We did not work out how TencentDB Agent Memory captures. MemPalace warns that Claude Code sessions expire after 30 days without its hooks.
 
 ### Are these download counts like for like?
 
@@ -200,6 +219,10 @@ Not fully. Mem0's `mem0ai` and Basic Memory's `basic-memory` are full packages. 
 ### Which coding agent memory tool works with Codex and Cursor, not only Claude Code?
 
 From the READMEs and docs we read on 8 December 2026: Hindsight's Coding Agents package installs into 22 CLI agents, including Claude Code, Codex CLI and Cursor. MemPalace has auto-save hooks for Claude Code, Codex CLI and Cursor. agentmemory connects other agents by MCP or REST, and Basic Memory works over MCP. claude-mem's hooks are for Claude Code. Check each README for the agent you use.
+
+### Which GitHub projects give an AI coding assistant persistent memory?
+
+The ten we measured on 2026-12-10 (06:58 UTC) are Everything Claude Code (320,423 stars, but a whole agent setup), claude-mem (122,407), Mem0 (70,284), Hindsight (68,754), MemPalace (60,893), OpenViking (43,456), TencentDB Agent Memory (31,434), agentmemory (30,852), Basic Memory (4,898) and Mnemosyne (3,782). Table 1 and the re-check sections give licenses and downloads. Stars show interest, not quality. Hindsight's Coding Agents package installs into 22 CLI agents, including Codex CLI and Cursor, and its coding benchmark is Vectorize's own run, not independent. For a wider list of open-source memory projects see [open source memory systems compared](/articles/open-source-memory-systems-compared/).
 
 ### Which memory tool should I pick for Claude Code?
 

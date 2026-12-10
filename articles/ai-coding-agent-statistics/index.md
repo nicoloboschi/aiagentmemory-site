@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,923 on 2026-12-09. Codex CLI has the most npm downloads: 118,911,511 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
+OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 395,946 on 2026-12-10 (06:58 UTC pull). Codex CLI has the most npm downloads: 118,911,511 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
 
 These numbers were pulled by aiagentmemory.org on 2026-12-09 from the GitHub, PyPI and npm APIs. The table is the script's output, pasted without edits. The exact calls are in the [Methodology](#methodology) section. How each agent keeps its instruction files and memory is in the [AI coding agent memory](/articles/ai-coding-agent-memory/) table. Memory data for Claude Code and Codex is on [Claude Code memory](/articles/claude-code-memory/) and [Codex memory](/articles/codex-memory/). For the memory tools that run alongside these agents, see [coding agent memory statistics](/articles/coding-agent-memory-statistics/).
 
@@ -71,7 +71,7 @@ Limits to know:
 
 ## Frequently asked questions
 
-**Which AI coding agent has the most GitHub stars?** OpenClaw, with 395,923 on 2026-12-09. Hermes Agent had 269,606 and OpenCode had 232,030.
+**Which AI coding agent has the most GitHub stars?** OpenClaw, with 395,946 on 2026-12-10. Hermes Agent had 269,770 and OpenCode had 232,135.
 
 **Which AI coding agent has the most npm downloads?** Codex CLI, with 118,911,511 in the last month. Claude Code had 68,988,487.
 
@@ -109,6 +109,8 @@ Limits to know:
 
 ## December 2026 update
 
+**Re-check: 10 December, 06:58 UTC.** The same script (`repo_stats.py`, list `stats-lists/coding-agents.tsv`), one hour after the 05:39 UTC table. Stars: OpenClaw 395,946; Hermes Agent 269,770; OpenCode 232,135; Claude Code 158,728; Codex CLI 137,817; Gemini CLI 109,846. npm and PyPI last-month counts match the 05:39 UTC table (Codex CLI 118,911,511; Claude Code 68,988,487; OpenClaw 13,499,376; Gemini CLI 2,295,916; OpenHands 258,292 on PyPI; Aider 307,611 on PyPI). Read it as a snapshot.
+
 **Re-check: 10 December, 05:39 UTC.** The same script (`repo_stats.py`, list `stats-lists/coding-agents.tsv`), about eleven hours after the 9 December table, which stays as collected. Stars rose for all six large projects against that table: OpenClaw +23, Hermes Agent +143, OpenCode +84, Claude Code +73, Codex CLI +40, Gemini CLI +14. Several npm totals match the 9 December pull to the digit.
 
 | Project | Stars | Forks | PyPI/month | npm/month |
@@ -141,7 +143,11 @@ Compared with the 11:54 UTC pull earlier on 7 December, the order by stars did n
 
 ### Which AI coding agent has the most GitHub stars?
 
-On 2026-12-09, OpenClaw had the most GitHub stars of the 12 coding agents we checked (395,923), followed by Hermes Agent (269,606) and OpenCode (232,030). Claude Code had 158,645 and Codex CLI had 137,765. Counts come from the GitHub REST API, collected by aiagentmemory.org at 18:27 UTC.
+On 2026-12-10 at 06:58 UTC, OpenClaw had the most GitHub stars of the 12 coding agents we checked (395,946), followed by Hermes Agent (269,770) and OpenCode (232,135). Claude Code had 158,728 and Codex CLI had 137,817. Counts come from the GitHub REST API, collected by aiagentmemory.org. The 9 December table below stays as collected.
+
+### What is the install command for Codex CLI?
+
+On Mac or Linux, OpenAI's README says to run `curl -fsSL https://chatgpt.com/codex/install.sh | sh`. On Windows it is `powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"`. The npm package `@openai/codex` (118,911,511 downloads last month on 2026-12-09) is the other way to install it. Source: github.com/openai/codex README, read 10 December 2026.
 
 ### Which AI coding agent has the most npm downloads?
 
@@ -161,5 +167,5 @@ An npm package named hermes-agent exists (12,657 downloads in the last month to 
 
 ### Which AI coding agent is the most popular?
 
-No public count gives users, so there is no true ranking. On 2026-12-09 OpenClaw had the most GitHub stars (395,923) and Codex CLI had the most npm downloads last month (118,911,511). Stars show interest and downloads include CI and automated installs, so neither counts people who use the tool each week.
+No public count gives users, so there is no true ranking. On 2026-12-10 OpenClaw had the most GitHub stars (395,946) and Codex CLI had the most npm downloads last month (118,911,511). Stars show interest and downloads include CI and automated installs, so neither counts people who use the tool each week.
 
