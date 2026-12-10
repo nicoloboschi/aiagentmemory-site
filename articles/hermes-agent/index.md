@@ -207,6 +207,10 @@ Not in the plugins folder of the Hermes repo. We read that folder on its main br
 
 Run hermes gateway setup, then hermes gateway install (a user service on Linux, a launchd agent on macOS) and hermes gateway start. Unknown senders get a one-time pairing code, and you approve one with hermes pairing approve telegram <CODE>. Checked on the Hermes messaging docs, 5 December 2026.
 
+### Do Telegram and the terminal share one Hermes Agent session?
+
+Not as one shared chat. Each chat on a messaging platform has its own session store, and each terminal session is saved too. Hermes's sessions docs (read 10 December 2026) say every conversation, from the CLI or any platform (Telegram, Discord, Slack, WhatsApp, Signal, Matrix, Teams), is stored as a session with its full history. To pick one up again, use /resume to list sessions, /resume <name or number> to open one, or /resume search <query> to find one. We found no doc that says the terminal and Telegram share one live session, so do not plan on that.
+
 ### How do I update Hermes Agent?
 
 In a source install, run hermes update. To follow the main branch instead of releases, use hermes update --set-channel main. After an update, run hermes gateway restart once so the running gateway picks up the new service file. Desktop and Store installs update through their own update control. Checked on the Hermes updating docs, 5 December 2026.

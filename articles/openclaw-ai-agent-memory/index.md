@@ -109,7 +109,7 @@ The memory slot is pluggable, and since some plugins also take over context asse
 | Hindsight | Memory (plugin) | Hindsight Cloud, your server, or a local embedded daemon | Extracted facts, consolidated observations, `reflect` |
 | Active memory | Beside memory | Whichever backend you picked above | A blocking recall sub-agent before a reply; default escalate mode runs only for questions about the past |
 
-Sources: the [OpenClaw memory docs](https://docs.openclaw.ai/concepts/memory) for the first five rows (re-read 8 December 2026; the rows still match), the [Knowledge memory provider page](https://docs.openclaw.ai/plugins/knowledge/memory-provider) and the [Active Memory page](https://docs.openclaw.ai/concepts/active-memory) for the last two (read 8 December 2026), OpenViking's [OpenClaw integration guide](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md), and each vendor's plugin listing.
+Sources: the [OpenClaw memory docs](https://docs.openclaw.ai/concepts/memory) for the first five rows (re-read 10 December 2026; the rows still match, and the docs list Honcho, LanceDB and the Memory wiki as memory options), the [Knowledge memory provider page](https://docs.openclaw.ai/plugins/knowledge/memory-provider) and the [Active Memory page](https://docs.openclaw.ai/concepts/active-memory) for the last two (read 8 December 2026), OpenViking's [OpenClaw integration guide](https://github.com/volcengine/OpenViking/blob/main/docs/en/agent-integrations/03-openclaw.md), and each vendor's plugin listing.
 
 The **PostgreSQL option** is the newest built-in choice. SQLite stays the default, but memory-core can index and search a PostgreSQL agent database instead. Keyword-only search works with `memory.search.provider: "none"` and then doesn't need the `vector` extension.
 
@@ -260,14 +260,6 @@ Check the index and provider with openclaw memory status, confirm the memory fil
 ### Why did OpenClaw memory search results change after updating to 2026.10.10?
 
 OpenClaw 2026.10.10 (3 November 2026) changed hybrid search so weak keyword overlap counts less than a closer match in meaning, so results reorder and rare IDs can move down. If you set a minimum search score, lower it. Session transcripts are also now indexed after a quiet period, so text from the current turn may not be searchable yet.
-
-### Which embedding provider is free for OpenClaw memory?
-
-The OpenClaw memory docs do not name a free hosted provider. The local options are a local GGUF model, Ollama and LM Studio, which run on your own machine. Or set memory.search.provider to none for keyword-only search, which needs no embedding model. Checked on the memory docs on 8 December 2026.
-
-### Where do I set the OpenClaw memory search provider?
-
-Set memory.search.provider in your OpenClaw config (openclaw.json). The memory keys sit in the top-level memory block, so the path is memory.search.provider. Set it to Ollama, a local GGUF model, or none for keyword-only search: the docs say explicit "none" enables keyword-only search with no vector extension. Dreaming, the background memory sweep, is set separately under plugins.entries.memory-core.config.dreaming.enabled (set false to turn it off). After you change the provider, rebuild the index with openclaw memory index --force. Checked 7 December 2026 against the OpenClaw memory and memory-search docs.
 
 ### What happens to OpenClaw memory search if the embedding provider goes down?
 

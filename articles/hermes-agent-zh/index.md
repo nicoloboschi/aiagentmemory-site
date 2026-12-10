@@ -136,6 +136,10 @@ Hermes Agent 是 Nous Research 开发的开源（MIT）智能体，运行在你�
 
 可以，通过 gateway。按 Hermes 文档（2026 年 12 月 5 日读取），如果你把那台机器上运行的 `hermes serve` 后端 URL 告诉 Hermes Desktop，它就能驱动另一台机器上的 gateway。v0.23.0 的发行说明写道，一个 gateway 负责每个 profile 的会话，所以 CLI、Desktop、机器人和定时任务都接入它，而不是各自运行一个 agent。
 
+### Telegram 和终端会共用同一个 Hermes Agent 会话吗？
+
+不会共用同一个实时对话。每个消息平台上的聊天都有自己的会话存储，终端会话也会单独保存。Hermes 的会话文档（2026 年 12 月 10 日读取）说明，每次对话，无论来自 CLI 还是任何平台（Telegram、Discord、Slack、WhatsApp、Signal、Matrix、Teams），都会保存为一个带完整历史的会话。要继续旧会话，用 /resume 列出会话，/resume <名称或编号> 打开一个，或用 /resume search <关键词> 搜索。我们没有找到文档说终端和 Telegram 共享同一个实时会话，所以不要依赖这一点。
+
 ### Hermes v0.23.1 对插件安装做了什么改动？
 
 它把插件目录的大小上限从 2 MiB 提高到 16 MiB（PR #151860），所以 `hermes plugins install` 又能读取最新目录。在此之前，安装会悄悄退回到一个固定版本，漏掉你上次更新后新增的插件。来源：GitHub 上的 v0.23.1 发行说明，2026 年 11 月 10 日发布，2026 年 12 月 6 日读取。
