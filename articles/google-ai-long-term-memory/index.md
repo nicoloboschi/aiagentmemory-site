@@ -41,7 +41,7 @@ The same page lists where it works (read 8 December 2026):
 | Gemini on your smartwatch | Yes |
 | Live chats (voice) | Conflicting: the past-chats page says no; the Live help page says yes (see below) |
 
-The past-chats page says it is "not available in certain features, like Live chats." Google's [Gemini Live help page](https://support.google.com/gemini/answer/15274899), read 9 December 2026, says Gemini "can use memories of your past chats" in Live, and that this "is only available in English in the US." The past-chats page still lists Live chats as an exception, so the two pages disagree; check both before you rely on either. In a text chat you can also ask Gemini to reference a past Live conversation.
+The past-chats page says it is "not available in certain features, like Live chats." Google's [Gemini Live help page](https://support.google.com/gemini/answer/15274899), read 10 December 2026, says Gemini "can use memories of your past chats" in Live, and that this "is only available in English in the US." The past-chats page still lists Live chats as an exception, so the two pages disagree; check both before you rely on either. In a text chat you can also ask Gemini to reference a past Live conversation.
 
 To check whether a reply drew on your history, ask: **"Did you use any info from past chats?"** An earlier read of the iPhone version of this help page said the feature isn't offered in the EEA, Switzerland or the UK and needs Gemini set to English. The desktop page we could read on 7 December does not say that, so check the page for your device and region.
 
@@ -149,7 +149,7 @@ That makes Gemini simple to wipe (delete chats) but, for most users, hard to ins
 
 ### Does Gemini remember across chats?
 
-Yes, if Memory is on. Gemini can use details from your past chats to personalize answers when you're 18 or older, signed in with a personal Google Account, and have Keep Activity on. Gemini Live (voice) can use it too, in English and only in the US, per Google's Gemini Live help page (read 9 December 2026). But Google's past-chats page (read 8 December 2026) lists Live chats among the features where it is not available, so the two pages disagree. You can ask Gemini 'Did you use any info from past chats?' to check.
+Yes, if Memory is on. Gemini can use details from your past chats to personalize answers when you're 18 or older, signed in with a personal Google Account, and have Keep Activity on. Gemini Live (voice) can use it too, in English and only in the US, per Google's Gemini Live help page (read 10 December 2026). But Google's past-chats page (read 8 December 2026) lists Live chats among the features where it is not available, so the two pages disagree. You can ask Gemini 'Did you use any info from past chats?' to check.
 
 ### How do I make Gemini remember past chats?
 
@@ -177,7 +177,7 @@ Use Instructions. Under Personal context, open Your instructions for Gemini and 
 
 ### Do Gems keep memory of past chats in long chats?
 
-Google's past-chats page does not say Gems use memory of past chats, and it lists only Live chats as an exception. Gems are being replaced by skills: Google's release notes (dated 30 September 2026, re-read 9 December) say skills will replace Gems and existing Gems will be migrated into skills. Google's Live help page (read 9 December 2026) says Gems can't be used with Gemini Live. For a long Gem chat, the limit is the context window: 32K tokens with no AI plan, 128K with Google AI Plus, 1 million with Google AI Pro or Ultra.
+Google's past-chats page does not say Gems use memory of past chats, and it lists only Live chats as an exception. Gems are being replaced by skills: Google's release notes (dated 30 September 2026, re-read 9 December) say skills will replace Gems and existing Gems will be migrated into skills. Google's Live help page (read 10 December 2026) says Gems can't be used with Gemini Live. For a long Gem chat, the limit is the context window: 32K tokens with no AI plan, 128K with Google AI Plus, 1 million with Google AI Pro or Ultra.
 
 ### Can I see what Gemini remembers about me?
 

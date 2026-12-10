@@ -105,7 +105,7 @@ A single LongMemEval number hides where systems differ. The Hindsight paper ([ar
 | Multi-session | 44.3 | 57.9 | 75.2 | 76.7 | 79.7 | **87.2** |
 | Overall | 60.2 | 71.2 | 84.6 | 85.2 | 83.6 | **91.4** |
 
-Read it with care. It's vendor-run (Vectorize wrote the paper), and the Zep, Supermemory and full-context scores are copied from Supermemory's report, judged by GPT-4o, while Hindsight's rows are judged by GPT-OSS-120B. Different judges, so it's not a strict like-for-like. With the same answer model (Gemini 3), the gap is largest on **temporal reasoning (+9.0)** and **multi-session questions (+10.5)**, the two types that need facts tied together across sessions and time. On single-session questions every memory system is near the ceiling and Supermemory is slightly ahead. Those single-session-assistant questions are also where Hindsight scored lowest in the OmniMemEval run below. The paper's numbers are older than the 94.6 on Hindsight's benchmarks site.
+Read it with care. It's vendor-run (Vectorize wrote the paper), and the Zep, Supermemory and full-context scores are copied from Supermemory's report, judged by GPT-4o, while Hindsight's rows are judged by GPT-OSS-120B. Different judges, so it's not a strict like-for-like. With the same answer model (Gemini 3), the gap is largest on **temporal reasoning (+9.0)** and **multi-session questions (+10.5)**, the two types that need facts tied together across sessions and time. On single-session questions every memory system is near the ceiling and Supermemory is slightly ahead. The paper's numbers are older than the 94.6 on Hindsight's benchmarks site.
 
 ## Same-harness results: OmniMemEval
 
@@ -131,7 +131,7 @@ What this table shows:
 
 - **Scores drop a lot under someone else's harness.** Mem0 reports 94.4 on LongMemEval; here Mem0 cloud scores 56.0. Zep reports 94.7 on LoCoMo; here it scores 63.8. Hindsight reports 92 on LoCoMo; here it scores 82.0. Only MemOS matches its own README, because its README numbers come from this harness.
 - **Hindsight is highest of these nine on BEAM 10M** (59.75), but not in the full snapshot: Maasv (65.09) and LCM-X (63.32) score higher there. At 100K it is within a point of the best of these nine (Viking, 70.76), and below Maasv (76.38) in the full snapshot, under a competitor's settings. Its vendor-reported BEAM 10M figure (64.1) is also below Graphon (73.0) and Exabase M-1 (68.0), so its lead is over Mem0 and Honcho, not at the top.
-- **Hindsight is middle of the pack on LongMemEval here** (72.20). Most of the drop is one category: 14.3% on single-session-assistant questions (things the assistant said). The snapshot labels its LongMemEval and BEAM runs "local/self-hosted" and its LoCoMo run "cloud".
+- **Hindsight is middle of the pack on LongMemEval here** (72.20), fifth of the nine. Mem0 cloud scores 56.00 on the same run. We have no per-question-type breakdown for Hindsight in that run, so this page does not say where its lower LongMemEval score comes from.
 
 ## Same-harness results with cost and latency: DolphinBench
 
