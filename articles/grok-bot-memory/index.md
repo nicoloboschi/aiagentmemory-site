@@ -2,12 +2,12 @@
 
 > How Grok Bot memory works: what each Bot remembers, what all Bots share, what xAI hasn't documented, and the Hindsight, Supermemory and claude-mem plugins.
 
-Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 8 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7, 8 and 9 December 2026 and matches what is written here (the text fetched on 9 December carries no date; an earlier read saw "last updated November 23, 2026"). On 9 December we checked the retention sentence, the iPhone duplicate rule, Hide from sidebar, the import steps, the Team Bot and group-chat lines, and the overview's app list (no Garmin or fitness app): all match. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). Star counts are from the GitHub API on 8 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7, 8 and 9 December 2026 and matches what is written here (the text fetched on 9 December carries no date; an earlier read saw "last updated November 23, 2026"). On 9 December we checked the retention sentence, the iPhone duplicate rule, Hide from sidebar, the import steps, the Team Bot and group-chat lines, and the overview's app list (no Garmin or fitness app): all match. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). On 10 December we read xAI's Bots page text directly: the memory lines (lasting rules, saves without asking, per-Bot memory, reset keeps memory, delete erases it, import through Add to memory) still match. Star counts are from the GitHub API on 8 December 2026. Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -43,7 +43,7 @@ xAI publishes no memory size, expiry or price. This is what the sources do and d
 | Token cost of memory | None published | same |
 | Dated work log | Kept; the page gives no limit on how far back | Bots page (read 6 December 2026) |
 | Hindsight and claude-mem GitHub stars | 66,849 and 122,268 | GitHub API, 9 December 2026 |
-| Hindsight BEAM 1M and 10M | 73.9 and 64.1 | Hindsight's own site: vendor-run, not a Grok Bot test |
+| Hindsight BEAM 1M and 10M | 73.9 and 64.1 | Hindsight's own site: Vectorize-run (AMB), not a Grok Bot test |
 
 ## What each Bot keeps, and what all Bots share
 
@@ -107,7 +107,7 @@ Hindsight is the plugin built most directly for running several Bots. Each Bot w
 
 It's also the only one of the three that reads memory other tools wrote. If Claude Code, ChatGPT, Hermes or OpenClaw already write to Hindsight banks, a Bot can read them. It finds them with `list_banks` and judges which are relevant; nothing maps them in a config file. For how that works in Hermes, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
-Bots that run for months build long histories, and long histories are where Hindsight's numbers lead. On BEAM at 10M tokens, Hindsight scored 64.1 against Mem0 Platform's 48.6, on Mem0's own comparison page (vendor-reported benchmarks, October 2026). On LongMemEval, Hindsight reports 94.6. Supermemory's own number is 85.2 with a Gemini-3 setup (81.6 with GPT-4o), as copied in Hindsight's paper. All of these are vendor-reported. These are benchmark runs, not Grok Bot tests; no one has published a Grok Bot memory benchmark. Hindsight's server is MIT-licensed, with graph, temporal recall and consolidation all in the open-source version ([GitHub](https://github.com/vectorize-io/hindsight)).
+Bots that run for months build long histories, and that is where Hindsight's numbers lead Mem0's. Mem0's own comparison page shows Hindsight at 73.9 against Mem0 Platform's 64.1 on BEAM at 1M tokens, and 64.1 against 48.6 at 10M. The same page shows the two level on LongMemEval: 94.6 for Hindsight against 94.4 for Mem0, a gap of 0.2 points. Hindsight's own site lists its rows as Vectorize-run AMB results, and Mem0's page is vendor-run too, so none of these are independent. Other vendors self-report higher BEAM scores under their own settings, so Hindsight does not lead BEAM at every size. Supermemory's own number is 85.2 with a Gemini-3 setup (81.6 with GPT-4o), as copied in Hindsight's paper. These are benchmark runs, not Grok Bot tests; no one has published a Grok Bot memory benchmark. Hindsight's server is MIT-licensed, with graph, temporal recall and consolidation all in the open-source version ([GitHub](https://github.com/vectorize-io/hindsight)).
 
 The limits, from Hindsight's own docs:
 
