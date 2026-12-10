@@ -184,6 +184,24 @@ Checked 10 December 2026 against the arXiv abstracts and the two vendor pages. M
 
 The Hindsight limit that matters here: its LoCoMo score is below Mem0's on Mem0's own page, and its recall sends more context per query (see the context section above). Benchmarks test chat recall, not how a memory system handles an event's outcome, so a high score does not show the event record is useful for a task.
 
+## Where Hindsight fits
+
+[Hindsight](https://github.com/vectorize-io/hindsight) (MIT) keeps the agent's own experiences as their own memory type, next to world facts, observations and mental models, and it stores when each event happened. Its sourced wins for episodes:
+
+- **Time-range search.** Recall can filter by time, and since 1.3.1 its date reader hs-date-1 reads dates in questions. On 834 date tests written for dateparser, Hindsight scored 98.7% against dateparser's 91.0% (its own test, vendor-run).
+- **Long histories.** On Mem0's comparison page, BEAM 10M is 64.1 for Hindsight against 48.6 for Mem0. Mem0 ran that test.
+- **A raw log is close.** In Hindsight's own DolphinBench run, a raw log scored 70.3% against Hindsight's 71.3%, which its post calls a tie. The same post says a raw log was as accurate on questions about a user's past, but slower.
+
+The limits for episodes:
+
+- **Facts, not wording.** The default `concise` mode keeps extracted facts. Use `verbatim` or `chunks` mode to keep the event's own text.
+- **An LLM call per write.** By default retain calls an LLM. `chunks` mode skips that call.
+- **A tight mission can drop an episode.** With a tight `retain_mission`, extraction can return no facts, so the document is stored but cannot be recalled.
+- **More context per recall.** Mem0 measured 23.9K tokens per recall for Hindsight against 6.7K for Mem0 on LongMemEval. Lower `max_tokens` to cut it.
+- **No outcome field.** The docs describe no outcome for an event. Put the result in `metadata` (stored as strings) yourself.
+
+Sources: Hindsight's retain docs and its 4 and 7 December 2026 posts (read 8 to 10 December 2026), and Mem0's comparison page (read 10 December 2026).
+
 ## Common problems with episodic memory
 
 - **Unbounded growth.** Every turn adds episodes. Without importance filtering, consolidation or expiry, retrieval gets noisy and slow.
