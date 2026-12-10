@@ -142,7 +142,7 @@ When your own agent or app needs memory it controls: its own data store, its own
 
 ### Does ChatGPT update old memories when facts change?
 
-Yes, in OpenAI's view. The Memory help page (read 10 December 2026) says Improved Memory 'continually updates a broader summary of relevant context' and can use past chats 'to keep its memory current'. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) lists three memory goals, one of them 'stay current over time'. The post's text shows no date. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. Neither source gives a rule for each kind of fact, so check the memory summary in your settings to see what is kept.
+Yes, in OpenAI's view. The Memory help page (read 10 December 2026) says Improved Memory 'continually updates a broader summary of relevant context'. Its regulated-workspace section says improved memory 'can use context from past chats to keep its memory current'. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) lists three memory goals, one of them 'stay current over time'. The post's text shows no date. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. Neither source gives a rule for each kind of fact, so check the memory summary in your settings to see what is kept.
 
 ### Can I move my ChatGPT memory into Hindsight?
 

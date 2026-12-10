@@ -33,7 +33,7 @@ Notes:
 
 | App | Built-in memory? | What it does, in its own words or docs | Source read 2026-11-28 |
 |---|---|---|---|
-| Open WebUI | **Yes** | Stores snippets about you in its database and indexes them in vector storage. With Native Tool Calling, the model manages the memory itself. The slim image needs an embedding engine and PostgreSQL with pgvector for memory. | [docs, Memory & Personalization](https://docs.openwebui.com/features/chat-conversations/memory) |
+| Open WebUI | **Yes** | Stores snippets about you in its database and indexes them in vector storage. With Native Tool Calling, the model manages the memory itself. The slim image needs an embedding engine and PostgreSQL with pgvector for memory. | [docs, Memory & Personalization](https://docs.openwebui.com/features/memory/) |
 | LibreChat | **Yes** | A small key/value store of facts about you, added to every new message. It is not a search over old chats. The model gets `set_memory` and `delete_memory` tools. Agents can keep shared or agent-only memory. An admin can enable a background memory agent. | [docs, User Memory](https://www.librechat.ai/docs/features/memory) |
 | LobeChat | **Yes** | Lists "Structured memories you can review, edit and delete" in its README feature table. | [README](https://github.com/lobehub/lobehub) and its memory docs page |
 | AnythingLLM | **Yes** | Lists "Automatic & User Managed Memories" in its README, so the LLM can remember facts about you or your workspace. | [README](https://github.com/Mintplex-Labs/anything-llm) and its memories docs page |

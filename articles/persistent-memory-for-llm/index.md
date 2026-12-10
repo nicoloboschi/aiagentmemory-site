@@ -23,12 +23,12 @@ If you just want a local chat app that remembers you, these are the options we c
 
 | App | Built-in memory | How it works | Where it's stored |
 |---|---|---|---|
-| [Open WebUI](https://docs.openwebui.com/features/chat-conversations/memory) | Yes | You add memories in Settings > Personalization > Memory; with native function calling, the model can look up and save memories itself with built-in memory tools | Your Open WebUI database, per user, plus a vector index: adding a memory needs an embedding model and a vector database (docs read 10 Dec 2026); memories can also sit in a folder shared with other users (docs read 9 Dec 2026) |
+| [Open WebUI](https://docs.openwebui.com/features/memory/) | Yes | You turn it on with the Memory switch in Settings > Personalization; with Function Calling set to Native, the model gets memory tools and decides itself what to save, fix or look up | Its Open WebUI database, scoped to your account, plus a vector index: adding or editing a memory needs a working embedding model and vector database. Folder memories can also sit in a folder shared with you (docs read 10 Dec 2026) |
 | [AnythingLLM](https://docs.anythingllm.com/features/memories) | Yes, off until you turn on Personalization | Workspace memories (up to 20 per workspace) and global memories (up to 5); automatic extraction is on by default once Personalization is on | Your AnythingLLM instance |
 | Jan | Not yet | Homepage lists Memory as "Coming Soon" (checked 10 Dec 2026); assistants give fixed instructions only | n/a; can connect MCP servers |
 | LM Studio | No memory feature found in its app docs (read 10 Dec 2026) | Search across all chats (0.3.27, Sep 2025); MCP host since 0.3.17 (Jun 2025) | Depends on the MCP server you connect |
 
-Two caveats from the docs themselves. Open WebUI warns that memory quality "depends heavily on the model" and that "only very small models struggle with memory selection." Its memory docs (read 10 December 2026) name Qwen 3.6 27B and Muse Glimmer 30B as the smallest local models it lists for its agentic memory tools. The docs say that list is not updated with every release, and that any recent model with solid tool calling works. AnythingLLM's automatic extraction needs a chat model that supports tool calling. A 1-3B model may store junk or nothing.
+Two caveats from the docs themselves. Open WebUI's memory page says "How well memories are saved and recalled depends on the model" and "Only very small models struggle." It names GPT-5.6 Luna, Gemini 3.5 Flash-Lite, MiniMax M3, or locally Qwen 3.6 27B or Muse Glimmer 30B as the minimum, and says any recent model with solid tool calling works (read 10 December 2026). AnythingLLM's automatic extraction needs a chat model that supports tool calling. A 1-3B model may store junk or nothing.
 
 If your notes already live in Obsidian, you can keep them as the agent's memory without a database: see [Obsidian memory for AI agents](/articles/llm-memory-obsidian/) for the Karpathy-style wiki and the Hindsight sync.
 
@@ -177,7 +177,7 @@ Short answer: most of these keep memory in one local file or database on your ma
 | [Hermes Agent](/articles/hermes-agent-memory/) | Session history in a full-text store (FTS5), plus `MEMORY.md` and `USER.md` | The agent | README, 6 Dec 2026 |
 | [Mem0](https://docs.mem0.ai/cookbooks/companions/local-companion-ollama) (library) | Vectors in Qdrant: a local folder with `on_disk: True` (Example 2), or a Qdrant server on localhost:6333 (the cookbook); plus a history SQLite file (`history_db_path`) | The local model extracts facts from each message | Cookbook and Mem0 source (`mem0/configs/base.py`, `vector_stores/qdrant.py`), 8 Dec 2026 |
 | [Hindsight](https://github.com/vectorize-io/hindsight) (server) | PostgreSQL with pgvector, or the embedded `pg0` | Its LLM extracts facts on each retain | README, 6 Dec 2026 |
-| [Open WebUI](https://docs.openwebui.com/features/chat-conversations/memory) | Its own database, per user | You add memories, or the model saves them with its memory tools | 7 Dec 2026 |
+| [Open WebUI](https://docs.openwebui.com/features/memory/) | Its own database, per user | You add memories, or the model saves them with its memory tools | 10 Dec 2026 |
 | [AnythingLLM](https://docs.anythingllm.com/features/memories) | Its own instance, injected into the system prompt | Automatic extraction when Personalization is on | 7 Dec 2026 |
 | The script in Example 1 | `memory.db`, one SQLite file | Your code | Tested on Ollama 0.34 |
 
@@ -187,16 +187,16 @@ Run locally, none of these tools has a free tier or a usage cap: you pay only fo
 
 | Tool | What it is | License | GitHub stars (date we collected them) |
 |---|---|---|---|
-| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,782 (10 Dec 2026) |
+| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,842 (10 Dec 2026) |
 | SQLite | Stores the memory file | [Public domain](https://sqlite.org/copyright.html) | n/a |
-| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,447 (10 Dec 2026) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT (per its LICENSE file; GitHub does not classify it) | 269,759 (10 Dec 2026) |
-| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,281 (10 Dec 2026) |
-| [Hindsight](https://github.com/hindsightai/hindsight) | Memory server | MIT, full server in the open-source release | 68,698 (10 Dec 2026) |
-| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 69,054 (10 Dec 2026) |
-| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License: BSD-3-style terms plus a branding rule once a deployment passes 50 end users in any 30-day period (licence text, read 7 Dec 2026; GitHub does not classify it) | 160,682 (10 Dec 2026) |
+| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,453 (10 Dec 2026) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT (per its LICENSE file; GitHub does not classify it) | 270,053 (10 Dec 2026) |
+| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,305 (10 Dec 2026) |
+| [Hindsight](https://github.com/hindsightai/hindsight) | Memory server | MIT, full server in the open-source release | 69,467 (10 Dec 2026) |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 69,074 (10 Dec 2026) |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License: BSD-3-style terms plus a branding rule once a deployment passes 50 end users in any 30-day period (licence text, read 7 Dec 2026; GitHub does not classify it) | 160,736 (10 Dec 2026) |
 
-The star counts are from GitHub API pulls on 10 December 2026. The wider tables sit on our statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them, except Open WebUI, which GitHub does not classify; its licence text is quoted in the table.
+The star counts are from GitHub API pulls on 10 December 2026 at about 17:00 UTC (the same pull as the best-framework page). The wider tables sit on our statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them, except Open WebUI, which GitHub does not classify; its licence text is quoted in the table.
 
 Mem0 and Hindsight also sell hosted cloud versions with their own pricing; the self-hosted versions above don't need them.
 
@@ -208,7 +208,7 @@ Memory puts extra demands on a small model:
 
 - **Extraction needs instruction-following.** Turning chat into clean facts, or deciding when to call `add_memory`, is where tiny models fail first. Both Open WebUI and AnythingLLM say so in their docs.
 - **The prompt gets longer.** Memories plus recent history plus the system prompt can exceed a 4k default window. Raise the context length if your hardware allows.
-- **Open WebUI's stated floor.** For its native memory tools, its docs (read 10 December 2026) say the minimum tier is a model that can decide which facts to save and when to recall them. Locally, the docs name Qwen 3.6 27B and Muse Glimmer 30B. The same docs say small local models may store or retrieve information inconsistently.
+- **Open WebUI's stated floor.** Its memory page (read 10 December 2026) names GPT-5.6 Luna, Gemini 3.5 Flash-Lite, MiniMax M3, or locally Qwen 3.6 27B or Muse Glimmer 30B as the minimum for its memory tools, and says "How well memories are saved and recalled depends on the model."
 - **Split the jobs.** A small model for chat and a slightly larger one for background extraction is a sensible setup, since extraction isn't latency-sensitive.
 
 For the concepts behind all of this, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
