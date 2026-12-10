@@ -53,11 +53,11 @@ Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory s
 | Agent (model) | Hindsight setup | Solved, no memory → with | Corrections per task, no memory → with | Agent cost per task, no memory → with |
 |---|---|---|---|---|
 | Claude Code (claude-sonnet-5) | gemini-2.5-flash-lite | 99% → 100% | 0.85 → 0.36 (−57%) | $0.44 → $0.34 |
-| Claude Code (claude-sonnet-5) | gemma-4-26b-a4b | 99% → 100% | 0.85 → 0.20 (−76%) | $0.44 → $0.23, plus $0.003 memory |
+| Claude Code (claude-sonnet-5) | gemma-4-26b-a4b | 99% → 100% | 0.85 → 0.20 (−76%) | $0.44 → $0.23, plus memory: ~$0.13 ingest + ~$0.003 queries |
 | Codex CLI (gpt-5.4-mini) | gemini-2.5-flash-lite | 99% → 100% | 1.34 → 0.47 (−65%) | $0.58 → $0.28 |
-| Codex CLI (gpt-5.4-mini) | gemma-4-26b-a4b | 99% → 100% | 1.34 → 0.67 (−50%) | $0.58 → $0.19, plus $0.003 memory |
+| Codex CLI (gpt-5.4-mini) | gemma-4-26b-a4b | 99% → 100% | 1.34 → 0.67 (−50%) | $0.58 → $0.19, plus memory: ~$0.13 ingest + ~$0.003 queries |
 | opencode (gemini-3.5-flash) | gemini-2.5-flash-lite | 100% → 99% | 1.20 → 0.80 (−33%) | $0.63 → $0.55 |
-| opencode (gemini-3.5-flash) | gemma-4-26b-a4b | 100% → 100% | 1.20 → 0.07 (−95%) | $0.63 → $0.30, plus $0.003 memory |
+| opencode (gemini-3.5-flash) | gemma-4-26b-a4b | 100% → 100% | 1.20 → 0.07 (−95%) | $0.63 → $0.30, plus memory: ~$0.13 ingest + ~$0.003 queries |
 
 Mean of 3 runs per task, from the table on the SDE-Bench page. A correction is a time you had to stop the agent and explain a project decision it got wrong. Agent Memory Benchmark shows no memory cost for the flash-lite rows, so those cost cells are the agent's own cost. The solved rates in the table were re-computed from the AMB results API on 9 December 2026 (mean of three runs per row); all six match. That API summary has no correction or cost field, so those cells are as shown on the SDE-Bench page, read 6 December 2026.
 
