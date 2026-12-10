@@ -1,4 +1,4 @@
-# Gemini AI Long-Term Memory (2026): Past Chats and Deletion
+# Gemini AI Long-Term Memory: Does It Remember Past Chats?
 
 > Yes, if Memory is on: Gemini uses past chats for 18+ users with a personal Google Account and Keep Activity on. How to turn it off, delete chats, or see its Memory summary.
 
@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/gemini-ai-long-term-memory/ · Update
 
 **Yes, if Memory is on.** Gemini AI can use details from your **past chats** to personalize answers, and it keeps the facts you ask it to **remember**. Past-chat memory needs you to be 18 or older, signed in with a personal Google Account, and **Keep Activity** on. You switch it in Gemini's personalization settings and erase it by deleting chats.
 
-For a long time there was no list of saved memories to scroll through and prune, unlike ChatGPT or Claude. That has started to change: Google's help pages now describe a **Memory summary** you can view, edit and delete, with a change history. It works in the web and mobile apps. Google's Memory summary help page names no excluded countries (read 8 December 2026). For the separate "Remember that..." feature, the limits are stricter: that one needs a Google AI plan and is US-only, per Google's memory management page. Everything here comes from Google's Gemini Apps help pages and Google blog posts, checked on 7 and 17 November 2026 and re-read on 5, 6, 7, 8 and 9 December 2026. On 9 December we re-read Google's past-chats, Live, memory management, memory summary and limits pages, and the release notes for skills (dated 30 September 2026). Their rules matched this page, including the 32K, 128K and 1 million token windows on the limits page. On 10 December we re-read the past-chats and limits pages again: the 18+, personal-account, Keep Activity and Live chat wording and the three windows are unchanged. Google's own pages differ slightly by device and region, which is noted where it matters.
+For a long time there was no list of saved memories to scroll through and prune, unlike ChatGPT or Claude. That has started to change: Google's help pages now describe a **Memory summary** you can view, edit and delete, with a change history. It works in the web and mobile apps. Google's Memory summary help page names no excluded countries (read 8 December 2026). For the separate "Remember that..." feature, the limits are stricter: that one needs a Google AI plan and is US-only, per Google's memory management page. Everything here comes from Google's Gemini Apps help pages and Google blog posts, checked on 7 and 17 November 2026 and re-read on 5, 6, 7, 8 and 9 December 2026. On 9 December we re-read Google's past-chats, Live, memory management, memory summary and limits pages, and the release notes for skills (dated 30 September 2026). Their rules matched this page, including the 32K, 128K and 1 million token windows on the limits page. On 10 December we re-read the past-chats and limits pages again: the 18+, personal-account, Keep Activity and Live chat wording and the three windows are unchanged. The same day we re-read Google's Gemini Live help page (English and US only, memories of past chats) and the memory management page (remembered items and instructions kept at most 18 months): both unchanged. Google's own pages differ slightly by device and region, which is noted where it matters.
 
 ## Does Gemini have long-term memory?
 
@@ -147,7 +147,7 @@ That makes Gemini simple to wipe (delete chats) but, for most users, hard to ins
 
 ## FAQ
 
-### Does Gemini remember past conversations?
+### Does Gemini remember across chats?
 
 Yes, if Memory is on. Gemini can use details from your past chats to personalize answers when you're 18 or older, signed in with a personal Google Account, and have Keep Activity on. Gemini Live (voice) can use it too, in English and only in the US, per Google's Gemini Live help page (read 9 December 2026). But Google's past-chats page (read 8 December 2026) lists Live chats among the features where it is not available, so the two pages disagree. You can ask Gemini 'Did you use any info from past chats?' to check.
 
