@@ -69,7 +69,7 @@ The messaging gateway is one process that serves your chat apps. The steps below
 3. Run `hermes gateway start`, then `hermes gateway status` to check it.
 4. Message the bot. An unknown sender gets a one-time pairing code. Approve it with `hermes pairing approve telegram <CODE>`. Without an approval, the gateway denies the user.
 
-Hermes Desktop can also drive a gateway on another machine. The docs say that needs the URL of a `hermes serve` backend you run on that machine.
+To run Hermes on a second machine, start its gateway with the Webapp listener (`hermes webapp --host 0.0.0.0 --no-open`, port 9120) under systemd, launchd or Docker, then add its URL in Hermes Desktop. Desktop can keep several machines connected at once. The Desktop docs (read 10 December 2026) mark the older `hermes serve` process (port 9119) as deprecated. Keep remote backends behind Tailscale or a VPN.
 
 ## How do you update Hermes Agent?
 
@@ -225,7 +225,11 @@ Yes. The Hermes memory docs, read 9 December 2026, set display.memory_notificati
 
 ### How do I run Hermes Agent on a second computer or set up a remote gateway?
 
-Yes, through a gateway. Hermes Desktop can drive a gateway on another machine if you give it the URL of a hermes serve backend that runs there, per the Hermes docs (read 5 December 2026). The v0.23.0 release notes say one gateway owns each profile's sessions, so the CLI, Desktop, bots and cron attach to it instead of each running its own agent.
+Run the Hermes gateway on each machine with its Webapp listener turned on: hermes webapp --host 0.0.0.0 --no-open (default port 9120). Keep it running under systemd, launchd or Docker (hermes gateway install), then add its URL, such as http://<backend-host>:9120, in Hermes Desktop, which can keep connections to several machines open at once. The Desktop docs (hermesagent.com/docs/user-guide/desktop, read 10 December 2026) call a separate hermes serve process (port 9119) deprecated. Put a remote backend behind Tailscale or a VPN, not the open internet. The v0.23.0 release notes say one gateway owns each profile's sessions, so the CLI, Desktop, bots and cron attach to it instead of each running its own agent.
+
+### What does Hermes Agent include?
+
+Per the Hermes docs (hermesagent.com/docs, read 10 December 2026): persistent memory that grows across sessions; skills, which the agent creates and reuses as procedures; a gateway that connects one background process to Telegram, Discord, Slack, WhatsApp, Teams and more; built-in cron scheduling with delivery to any platform; and plugins and hooks for custom tools and integrations. Hindsight is one of the memory plugins.
 
 ### What did Hermes v0.23.1 change for plugin installs?
 

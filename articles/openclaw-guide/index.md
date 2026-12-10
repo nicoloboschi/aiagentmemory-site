@@ -81,6 +81,19 @@ The search over daily notes combines vector similarity with keyword matching whe
 
 OpenClaw's memory docs say: "Memory can preserve approval context, but it does not enforce policy." Treat the files as guidance for the model. Use approval settings, sandboxing and scheduled tasks for rules that must hold.
 
+### How the other tools keep memory
+
+Each row comes from that tool's own docs, read 10 December 2026.
+
+| Tool | Memory files | When they load | Editable by hand? |
+|---|---|---|---|
+| OpenClaw | `MEMORY.md` and `USER.md` in `~/.openclaw/workspace`; daily notes under `memory/` | `MEMORY.md` and `USER.md` at the start of each session; daily notes by `memory_search` | Yes, plain Markdown. Its provenance check can leave out a file it does not trust |
+| Claude Code | `CLAUDE.md` (project, or `~/.claude/CLAUDE.md`) | "Claude reads them at the start of every session" ([Claude Code memory docs](https://code.claude.com/docs/en/memory)) | Yes, plain text |
+| Codex | `AGENTS.md`: `~/.codex/AGENTS.md`, then one per folder from the git root down | Read once when a run starts; 32 KiB default cap (`project_doc_max_bytes`) ([OpenAI's AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)) | Yes, plain text |
+| Hermes Agent | `~/.hermes/memories/MEMORY.md` (2,200 characters) and `USER.md` (about 1,375) | Injected as a frozen snapshot at session start ([Hermes memory docs](https://hermesagent.com/docs/user-guide/features/memory)) | Yes, but a running session sees the edit only after a new one starts |
+
+The main difference is who writes the file. Codex's `AGENTS.md` is instructions you write. OpenClaw and Hermes let the agent write its own memory files, and OpenClaw also consolidates them in the background (dreaming). For Hindsight's place next to these files, see the Hindsight section below.
+
 ### Memory engines OpenClaw lists
 
 OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three memory engines: the built-in one, Honcho and LanceDB. Its docs also cover Knowledge, a plugin that takes the memory slot in place of the built-in engine (`plugins.slots.memory: "knowledge"`), and Active memory, a recall step that runs before a reply. Hindsight is not on any of those lists. It comes in through the plugin system, and we add its row so you can compare where each one keeps its data.
@@ -232,6 +245,10 @@ The code is MIT-licensed. The README says OpenClaw has no paid tier, hosted serv
 ### Where does OpenClaw keep its memory?
 
 In the agent workspace, by default ~/.openclaw/workspace. MEMORY.md and USER.md are loaded at the start of a session, and dated daily notes under memory/ are searched with the memory_search tool. Dreaming, on by default, runs a sweep at 03:00 each day and promotes durable facts from the daily notes into MEMORY.md. Everything stays on your own machine unless a model provider or chat platform receives your prompts. Checked 7 December 2026 against the OpenClaw memory and dreaming docs.
+
+### Where do OpenClaw, Claude Code, Codex and Hermes Agent keep their memory?
+
+OpenClaw: MEMORY.md and USER.md in ~/.openclaw/workspace, loaded at the start of each session (OpenClaw memory docs, read 10 December 2026). Claude Code: CLAUDE.md files, which it reads at the start of every session (code.claude.com/docs/en/memory, read 10 December 2026). Codex: AGENTS.md files, read once when a run starts and capped at 32 KiB by default (OpenAI's AGENTS.md guide, read 10 December 2026). Hermes Agent: MEMORY.md and USER.md in ~/.hermes/memories, injected at session start as a frozen snapshot (Hermes memory docs, read 10 December 2026). All four are plain text you can edit. The table is in the section on how OpenClaw memory works.
 
 ### Does OpenClaw work with Hindsight?
 
