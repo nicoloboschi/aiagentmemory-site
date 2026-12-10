@@ -2,7 +2,7 @@
 
 > What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), when dreaming runs (after a set number of steps or at context compaction), how to use it from Python, and its pricing.
 
-Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Letta** is an open-source platform for stateful AI agents, built by the team behind **MemGPT**. As of 10 December 2026, its memory is a set of Markdown files kept in a git repository (MemFS). The agent rewrites those files as it learns, and background "dreaming" subagents review recent conversations and update them. Its main product, **Letta Code**, is free under Apache 2.0 and runs on your own model keys. Letta Cloud hosting starts at $20 a month. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
@@ -292,6 +292,10 @@ Not as of 9 December 2026. Letta Code's newest release is v0.34.98, published 8 
 ### How much does it cost to run Letta yourself?
 
 Nothing from Letta. Letta Code is Apache 2.0 and free to run, and its pricing page (read 7 December 2026) says you pay your own model provider. Hosted plans are the only ones with fees: Pro is $20 a month, and cloud sandboxes bill $0.24 to $0.70 per running hour. The page lists no separate fee for the self-hosted App Server.
+
+### How much does Letta cost for daily coding use?
+
+Letta's pricing page (docs.letta.com/pricing, read 11 December 2026) gives rough usage tiers, not a price per task. Chat users often stay within the $20 of credits included with Pro. Limited coding users may fit within them. Casual coding users (a few hours a day) typically pay about $100 a month or more, and power users (long sessions, many parallel agents) often reach $200 a month or more. Coding and tool-heavy work spends credits faster. Free accounts can buy sandbox runtime credits without Pro at 1,000 credits = $1. Letta's own estimates; we did not measure them.
 
 ### Where is the Letta pricing page?
 

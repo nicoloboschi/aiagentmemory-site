@@ -2,7 +2,7 @@
 
 > ChatGPT memory (saved memories, chat history, memory summary) vs Hindsight, an open-source memory server for your own agent. What OpenAI's Memory FAQ says (read 2026-12-09), what Hindsight stores, the limits of each, and which one fits.
 
-Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Short answer (checked 10 December 2026):** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
@@ -146,7 +146,7 @@ When your own agent or app needs memory it controls: its own data store, its own
 
 ### Does ChatGPT update old memories when facts change?
 
-Yes, in OpenAI's view. The Memory help page (read 10 December 2026) says Improved Memory 'continually updates a broader summary of relevant context'. Its regulated-workspace section says improved memory 'can use context from past chats to keep its memory current'. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) lists three memory goals, one of them 'stay current over time'. The post's text shows no date. It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. Neither source gives a rule for each kind of fact, so check the memory summary in your settings to see what is kept.
+Yes, in OpenAI's view. The Memory help page (read 10 December 2026) says Improved Memory 'continually updates a broader summary of relevant context'. Its regulated-workspace section says improved memory 'can use context from past chats to keep its memory current'. OpenAI's ['Dreaming: Better memory for a more helpful ChatGPT' post](https://openai.com/index/chatgpt-memory-dreaming/) lists three memory goals, one of them 'stay current over time'. OpenAI's page dates the post 4 June 2026 (checked 11 December 2026). It says the update is live for Plus and Pro users in the US, with other countries and Free and Go users to follow. Neither source gives a rule for each kind of fact, so check the memory summary in your settings to see what is kept.
 
 ### Can I move my ChatGPT memory into Hindsight?
 

@@ -2,7 +2,7 @@
 
 > Move Mem0 memories to Hindsight (Dec 2026): export with get_all, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost of the import.
 
-Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **As of 10 December 2026, there is no official migration tool from Mem0 to Hindsight.** Hindsight's full documentation (read 8 December 2026) does not mention Mem0, and Mem0's documentation index does not mention Hindsight. You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. By default each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. If you need the exact wording, set the bank to `chunks` mode first: it stores the text as-is with no LLM call (see the FAQ below). This page shows the steps, the field mapping, and what does not carry over.
@@ -166,6 +166,10 @@ The limit: Hindsight returns more context per retrieval by default. Mem0's own m
 ### Is there an official tool to migrate from Mem0 to Hindsight?
 
 No. Neither Mem0 nor Hindsight has an official import tool or migration guide between them, as of 8 December 2026. You export your memories from Mem0 with its get_all call, then load them into Hindsight with batch retain. Cognee's docs describe a Mem0 import (Mem0Source, read 7 December 2026) if you want a tool that does the load for you.
+
+### Does Mem0's Direct Import move memories out of Mem0?
+
+No. Mem0's Direct Import (docs.mem0.ai, read 11 December 2026) writes messages into Mem0: you call add with infer=False, and Mem0 stores each message as a memory without its extraction step. The docs describe no export to another product. To move memories out, read them with get_all as in Step 1; to load them into Hindsight, use batch retain as in Step 3.
 
 ### Are my Mem0 memories copied into Hindsight as they are?
 

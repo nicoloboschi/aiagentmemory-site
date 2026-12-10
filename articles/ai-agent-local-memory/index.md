@@ -2,7 +2,7 @@
 
 > Local LLMs don't remember between chats. Add persistent memory offline: chat apps, MCP, a tested Ollama and SQLite script, and lightweight open-source Python agents (Agno, Hermes) with SQLite memory.
 
-Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 A **local LLM has no memory of its own**. Ollama, LM Studio and llama.cpp process each request and keep nothing. To give a local LLM memory (as of 10 December 2026), use a chat app with a memory feature (Open WebUI, AnythingLLM), connect a local MCP memory server, or build it: save facts to SQLite or a local vector store, embed them with a local model, and add the relevant ones to each prompt. For a lightweight open-source agent in Python with SQLite memory on Ollama, use [Agno](#lightweight-open-source-agents-with-sqlite-memory) (Apache-2.0) or the [short script below](#example-1-local-memory-from-scratch-with-ollama-and-sqlite). Every tool here is free to run locally, with no usage limits beyond your hardware ([licenses](#licenses-and-cost-of-local-memory-tools)). To run the Claude Code coding agent on a local Ollama model, see [Claude Code with Ollama](/articles/claude-code-ollama/).
@@ -135,6 +135,8 @@ If you want an agent framework rather than a memory library, two open-source opt
 
 - **[Agno](https://docs.agno.com/memory/overview)** (Python): pass `db=SqliteDb(...)` and `update_memory_on_run=True`, and the agent saves sessions plus extracted user memories in one SQLite file. Agno's docs (read 9 December 2026) say the automatic mode and agentic memory (`enable_agentic_memory=True`) are alternatives: with both on, agentic memory wins and the automatic step is skipped, so choose one per agent.
 - **[Hermes Agent](/articles/hermes-agent-memory/)** (a full agent, not a library): keeps session history in a full-text searchable store (FTS5 search) and small `MEMORY.md` and `USER.md` files, as its README describes (checked 6 December 2026). Its [provider docs](https://hermes-agent.nousresearch.com/docs/integrations/providers) point it at Ollama with `provider: custom` and `base_url: http://localhost:11434/v1`, and its example sets `context_length: 64000` with a warning that Ollama's default window is too small. The docs state no minimum, so set a value your hardware can hold.
+
+Upgrade note for Agno's SQLite storage: Agno 3.3.0 (released 2 December 2026, GitHub release notes, read 11 December) adds a required migration. Existing SQLite compaction tables gain an `owner_id` column, and until the migration runs, Agno cannot store or read compaction records; runs continue without compaction and log `MigrationRequiredError`. Run `MigrationManager(db).up()` after you upgrade. The code below was tested on Agno 3.1.8, before this change.
 
 The Agno version of the peanut test, tested with `agno` 3.1.8 and `ollama` 0.6.3:
 
