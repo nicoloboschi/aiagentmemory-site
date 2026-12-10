@@ -1,6 +1,6 @@
 # AI Agent Memory Explained (2026): Types, Storage and Tools
 
-> Agents forget between calls by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
+> Do AI agents have memory? Not by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
 
 Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-10 · aiagentmemory.org
 
@@ -180,7 +180,7 @@ The table below lists the most used memory systems. On 9 December 2026 we checke
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,281 GitHub stars (GitHub API, 10 Dec 2026; 70,220 on 8 Dec; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
+- **Mem0** has 70,292 GitHub stars (GitHub API, read 10 Dec 2026; 70,220 on 8 Dec; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself.
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`. The older `letta-ai/letta` repo is not archived (GitHub API, 6 Dec 2026), but its last push was 18 Oct 2026.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key. Its README says Postgres as the graph store is a demo feature, and the production version is a licensed product (read 9 December 2026).

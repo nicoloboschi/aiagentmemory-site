@@ -38,7 +38,7 @@ All benchmark numbers on this site are vendor-reported, and each page says who r
 
 ## Guides
 - [Context Window of an LLM: Tokens, Limits and Memory](https://aiagentmemory.org/articles/context-window-of-an-llm/): What the context window of an LLM is, how input, output and thinking tokens share it, why it has a limit, and how it differs from real memory for AI agents.
-- [AI Agent Memory Explained (2026): Types, Storage and Tools](https://aiagentmemory.org/articles/ai-agent-memory-explained/): Agents forget between calls by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
+- [AI Agent Memory Explained (2026): Types, Storage and Tools](https://aiagentmemory.org/articles/ai-agent-memory-explained/): Do AI agents have memory? Not by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
 
 ## Articles
 - [Agent Memory Leaderboard: Benchmarks and Scores](https://aiagentmemory.org/articles/agent-memory-leaderboard/): Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
