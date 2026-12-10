@@ -2,7 +2,7 @@
 
 > Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Pick by job.** Pick Hindsight for long histories and for a full memory server you can self-host for free under MIT. Pick Graphiti or Cognee for self-hosted graph memory (both Apache 2.0). Pick Zep for managed temporal memory. Pick Letta if the agent should edit its own memory. Pick LangMem if you already run LangGraph. Stay with Mem0 for per-user memory in a chat app, where the prompt stays small.
@@ -50,6 +50,8 @@ Mem0 is still a solid default for user-preference memory in chat apps. It also s
 Sources for the prices: each vendor's pricing page, all re-read on 10 December 2026 (Supermemory's licence and self-hosting cells were corrected on 7 December). Hindsight's Cloud prices are per operation (retain, recall, reflect, storage), so the table shows the two that matter most for a memory layer. Prices change often, so check the linked pricing page before you commit.
 
 **Honcho** is not in the table. It is the alternative for peer-centric modelling: AGPL-3.0 (GitHub API, 9 December 2026), self-hosted on PostgreSQL with the pgvector extension (its README). Under the AGPL, a modified copy run as a network service must publish its changes. See [Mem0 vs Honcho](/articles/mem0-vs-honcho/).
+
+**MemPalace, Memori and MemOS** are also open-source (MIT, Apache-2.0, Apache-2.0) and get compared with Mem0 in searches, but they are not in the table either. MemPalace keeps conversations and files verbatim on your machine, with no LLM needed. Memori stores memory in your own SQL database. MemOS is a memory "operating system" with plugins for OpenClaw and Hermes Agent. Stars, licences and last pushes for all three are in [open-source memory systems compared](/articles/open-source-memory-systems-compared/), and MemPalace has its own [Mem0 vs MemPalace](/articles/mem0-vs-mempalace/) page.
 
 For all eleven systems in one table, with the license, storage, hosting and benchmark each vendor states, see the [LLM memory comparison](/articles/llm-memory-comparison/).
 
@@ -163,16 +165,16 @@ Hindsight's team disputes the 69.50 figure: its post says that in this setup no 
 
 ## How active each project is
 
-Stars and the last push, from the GitHub API on 10 December 2026 (22:27 UTC, one pull for every row). Stars show attention, not quality. The last-push column shows whether the code is moving.
+Stars and the last push, from the GitHub API on 10 December 2026 (23:51 UTC, one pull for every row). Stars show attention, not quality. The last-push column shows whether the code is moving.
 
 | Project | Repository | Stars | Last push (UTC) | What the repo holds |
 |---|---|---|---|---|
-| Mem0 | mem0ai/mem0 | 70,314 | 9 Dec 2026, 09:26 | Apache 2.0 library and server |
-| Hindsight | hindsightai/hindsight (was vectorize-io/hindsight) | 69,608 | 10 Dec 2026, 21:12 | MIT memory server |
-| Cognee | topoteretes/cognee | 33,934 | 10 Dec 2026, 20:51 | Apache 2.0 engine |
-| Graphiti | getzep/graphiti | 33,453 | 10 Dec 2026, 21:46 | Apache 2.0 graph framework |
+| Mem0 | mem0ai/mem0 | 70,316 | 9 Dec 2026, 09:26 | Apache 2.0 library and server |
+| Hindsight | hindsightai/hindsight (was vectorize-io/hindsight) | 69,632 | 10 Dec 2026, 22:44 | MIT memory server |
+| Cognee | topoteretes/cognee | 33,935 | 10 Dec 2026, 20:51 | Apache 2.0 engine |
+| Graphiti | getzep/graphiti | 33,456 | 10 Dec 2026, 21:46 | Apache 2.0 graph framework |
 | Supermemory | supermemoryai/supermemory | 32,164 | 10 Dec 2026, 22:15 | Plugins and SDKs; the engine is not in this repo |
-| Letta | letta-ai/letta | 25,705 | 18 Oct 2026, 22:28 | Apache 2.0 agent runtime; no push for seven weeks |
+| Letta | letta-ai/letta | 25,706 | 18 Oct 2026, 22:28 | Apache 2.0 agent runtime; no push for seven weeks |
 | LangMem | langchain-ai/langmem | 1,819 | 10 Dec 2026, 18:56 | MIT library; last PyPI release 27 Oct 2025 |
 
 Letta's repo has had no push since 18 October, so check its activity before you build on it. Supermemory's stars belong to its public plugin and SDK repo, not to the closed engine behind its hosted API. Zep's own repo (getzep/zep) now holds examples only, so it is left out.

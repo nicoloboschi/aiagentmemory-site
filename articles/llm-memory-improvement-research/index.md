@@ -92,7 +92,7 @@ From these it derives four research topics: long-term memory, long-context memor
 
 ## Memory in the Age of AI Agents (2025)
 
-The newest broad survey comes from **Yuyang Hu and 46 co-authors**, posted December 2025 and revised January 2026. It separates agent memory from related ideas like LLM memory, RAG and context engineering, and it argues that short-term vs long-term is too coarse a split.
+The newest broad survey comes from **Yuyang Hu and 46 co-authors**, posted December 2025 and revised January 2026. It separates agent memory from related ideas like LLM memory, RAG and context engineering, and it argues that short-term vs long-term is too coarse a split. For the RAG side of that split in practice, see [RAG vs agent memory](/articles/rag-vs-agent-memory/).
 
 It uses three lenses:
 
