@@ -23,7 +23,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Requirements | Node.js 20.19+ or 22.12+; Bun and uv, installed if missing; SQLite 3 | README, System Requirements |
 | Where memory lives | `~/.claude-mem` on your machine; cloud sync is opt-in | README |
 | RAM or disk use | Not published in the README or the docs we read | README, docs.claude-mem.ai |
-| Cloud Sync price | Not in the docs we read on 6 Dec; the 16.1.1 release notes gave $12 a month or $99 a year | cloud-sync doc; release notes |
+| Cloud Sync price | $12 a month, or $99 a year; 30 days free with no card to start | cmem.ai/pricing, read 10 Dec 2026 (the 16.1.1 release notes gave the same $12 and $99) |
 
 ## What is claude-mem?
 
@@ -100,6 +100,8 @@ To avoid the account step entirely, pass an explicit `--provider` flag, set `CLA
 
 Storage is local by default. Optional [cloud sync](https://docs.claude-mem.ai/cloud-sync) backs memories up to cmem.ai, with the worker syncing on write rather than through a daemon. **TeamBrain** adds an optional shared workspace with team work lists, member attribution and linked findings, where each person chooses what to share. For privacy, `<private>` tags keep content out of storage.
 
+Prices on cmem.ai/pricing (read 10 December 2026): Cloud Sync is $12 a month or $99 a year, with 30 days free and no card to start. The same page lists hosted-token plans at $30, $70 and $100 a month (Pro, Heavy and Max) and says hosted tokens pay for generation and are bought separately. Each plan card also shows a second figure for a monthly generation allowance that we could not read clearly, so we do not quote it.
+
 One oddity worth knowing: the README ends by noting that **CMEM**, a token created by a third party, is "officially embraced" by the author. The plugin does not require it, but it explains some of the project's promotion.
 
 ## What changed in claude-mem 14 and 15 (17 October to 7 November 2026)
@@ -108,7 +110,7 @@ claude-mem ships several releases a week (24 tagged releases in these three week
 
 | Version (date) | Change | What it means for memory |
 |---|---|---|
-| 14.0.0 (17 Oct) | **My Work** becomes the start page: one card per request you gave your agents, with status and summaries. **TeamBrain** goes self-serve at $50 per seat per month | The memory is now also a task tracker. TeamBrain is the paid way to share it |
+| 14.0.0 (17 Oct) | **My Work** becomes the start page: one card per request you gave your agents, with status and summaries. **TeamBrain** goes self-serve at $50 per seat per month (release notes, 17 Oct; cmem.ai now shows the seat price only in team setup) | The memory is now also a task tracker. TeamBrain is the paid way to share it |
 | 15.0.0 (20 Oct) | **Smart search is the default** (`search` → `timeline` → `get_observations`); `dumb_search` replaces the old one-call lookups | Recall costs a few steps but is meant to be more accurate. Refresh MCP connections after upgrading |
 | 15.1.0 (25 Oct) | New React My Work viewer at `localhost:37777`; old viewer kept at `/viewer`. Per-prompt semantic injection in server mode | Server installs inject relevant memory on each prompt, not only at session start |
 | 15.2.0 (25 Oct) | Browser setup flow on fresh installs: scans 30 days of local agent history and **uploads the filtered prompts to CMEM Cloud** for goal and rule extraction | A real privacy step. Excluded projects, agent-written prompts and private-tagged text are removed and redaction runs first |
@@ -135,7 +137,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 15.17.0 (11 Nov) | New `claude-mem/eve` export: a memory provider for eve, Vercel's agent framework. One search runs before every turn | A second way to plug the memory in, for eve agents |
 | 15.18.4 (15 Nov) | Claude Code gets claude-mem's rules and tools from one path. Before, the same guidance came from up to three places | Fewer duplicate instructions in `CLAUDE.md` |
 | 15.21.0 (17 Nov) | Code Mode starts with claude-mem enabled. Auto-clear stays off unless `CLAUDE_MEM_AUTO_CLEAR_ENABLED` is set to `true` | Auto-clear is opt-in |
-| 16.1.1 (23 Nov) | Cloud Sync is $12 a month, or $99 upfront for the year, per the 16.1.1 notes. Later 16.1 releases changed the trial terms, so check the checkout page. Local setup stays free. The cloud-sync doc we read on 6 Dec names no price, so check the checkout page | The paid tier is for syncing across devices |
+| 16.1.1 (23 Nov) | Cloud Sync is $12 a month, or $99 upfront for the year, per the 16.1.1 notes. Later 16.1 releases changed the trial terms, so check the checkout page. Local setup stays free. The cloud-sync doc we read on 6 Dec names no price; cmem.ai/pricing lists it (read 10 Dec) | The paid tier is for syncing across devices |
 | 17.1.3 (1 Dec) | `CLAUDE_MEM_SEARCH_MAX_DISTANCE` drops semantic matches above a set distance before they reach the per-prompt context. Exact keyword matches are always kept | Less unrelated memory in each prompt, if you set the cutoff |
 | 17.2.2 (4 Dec) | Uninstall keeps a `CLAUDE_CODE_DISABLE_AUTO_MEMORY` value you set yourself. Screenshot uploads to the cloud pause when the server refuses the account (402, 403 or 409), instead of retrying about once an hour | Your own auto-memory setting survives an uninstall |
 | 17.2.3 (4 Dec) | With `CLAUDE_MEM_DEDUP_ENABLED=true`, observations about opposite conditions (`retries > 0` and `retries < 0`) are no longer merged into one row. `CLAUDE_MEM_SKIP_BASH_PATTERNS` now also applies in the server runtime | Fewer wrongly merged notes; skip patterns work in both runtimes |
@@ -156,7 +158,7 @@ This is about memory for Claude Code. For the memory in Claude's chat apps, see 
 | Storage | Markdown files | Local SQLite + Chroma; optional cmem.ai sync | PostgreSQL with pgvector (embedded option), or Hindsight Cloud |
 | Retrieval | Files load at session start | Context injection, then `search` / `timeline` / `get_observations` | Semantic, BM25 keyword, graph and temporal search in parallel, then rerank |
 | Reasoning over memory | No | No | Yes, `reflect` returns a reasoned answer |
-| Shared across machines | Only what you commit to git | Not by default; optional cloud sync, TeamBrain ($50/seat/month) | Yes, one server or Cloud serves many agents |
+| Shared across machines | Only what you commit to git | Not by default; optional cloud sync, and TeamBrain, an optional shared workspace (seat price shown only in its team setup) | Yes, one server or Cloud serves many agents |
 | Other agents | Claude Code only | Many, via `--ide` | 60+ integrations, including Claude Code, Codex, Cursor and Copilot; one Coding Agents package covers 22 CLI agents |
 | Cost beyond the tool | None | Model calls for compression | LLM calls per write, more tokens per recall |
 
