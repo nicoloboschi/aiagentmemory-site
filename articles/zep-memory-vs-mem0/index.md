@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Short answer (checked 7 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
+**Short answer (checked 10 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
 
 **Zep vs Mem0** is a choice between two ways of storing what an agent learns. **Zep** keeps a temporal knowledge graph where every fact has a validity window, so old facts are invalidated rather than lost. **Mem0** extracts short facts into a vector store with entity linking, and ranks them by semantic, keyword and entity match. Mem0 is open source; Zep is a managed service with Graphiti as its open-source core.
 
@@ -180,6 +180,7 @@ It's the strongest pick when:
 
 - **Histories are long.** Its BEAM 1M and 10M leads over Mem0 (+9.8 and +15.5 points, from Mem0's own page) are its clearest measured lead over Mem0, and they come from Mem0's own comparison page.
 - **You left Zep for self-hosting.** Zep stopped maintaining Community Edition in April 2025 (see above); Hindsight is a full memory server on PostgreSQL, so you don't operate Neo4j or build users and context assembly the way you would with Graphiti.
+- **Your memories hold personal data or secrets.** An opt-in Memory Defense setting scans each retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage. It is off unless a bank turns it on, and it only catches what those patterns match.
 - **The agent should learn, not just recall.** **Observations** merge related facts into evidence-backed beliefs that get refined as facts change, and **mental models** keep standing answers up to date in the background.
 - **You build coding agents or use a framework.** One Coding Agents package covers 22 CLI agents, including Claude Code, Codex, Cursor and Copilot. There is also an MCP server, and integrations for LangGraph, CrewAI and the OpenAI Agents SDK.
 

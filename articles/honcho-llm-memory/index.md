@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 9 December 2026 per the GitHub API), with 8,447 GitHub stars on 10 December 2026 (GitHub API). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 9 December 2026 per the GitHub API), with 8,450 GitHub stars on 10 December 2026 (GitHub API). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
@@ -243,6 +243,7 @@ Hindsight disputes its 69.50 in the first table. Its [7 December post](https://h
 - **Cheaper than Honcho on DolphinBench's GPT-5.6-Luna row.** Hindsight cost $84.65 against Honcho's $142.85. Its accuracy was 69.50 against 68.50, a gap too small to call, and Hindsight disputes its 69.50 (see above). It was 1.2 points behind Mem0 on accuracy.
 - **Everything open source under MIT.** Observations, mental models and `reflect` are in the open server. Honcho is AGPL-3.0, which asks you to publish changes if you run a modified copy as a network service.
 - **Model freedom.** Hindsight lists 25+ LLM providers, including fully local ones.
+- **Secrets and personal data.** Hindsight's opt-in Memory Defense scans each retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage. It is off unless a bank turns it on, and it only catches what those patterns match. (Honcho's DeepSeek plugin redacts messages on the client; see [DeepSeek harness memory](/articles/deepseek-harness-memory/).)
 - **Documents.** Hindsight's knowledge banks (v1.3.0, 24 November 2026) store PDFs and other files as written, with no LLM at ingest, and are kept apart from memory banks. Honcho's data model treats an ingested document chunk as one kind of message that goes through its reasoning pipeline. Vectorize's knowledge-bank results are its own runs, not independent; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
 **Limits, stated plainly:**

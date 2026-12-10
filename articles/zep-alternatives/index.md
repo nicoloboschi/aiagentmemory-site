@@ -129,6 +129,7 @@ Start with the reason you're leaving.
 | You need a self-hosted memory server without running a graph DB | Hindsight, Mem0 |
 | You want graph, time-range recall and consolidation self-hosted, all free | Hindsight |
 | Your users build up long histories | Hindsight |
+| Your memories hold personal data or secrets and you want them scanned before storage | Hindsight (opt-in Memory Defense: 45 patterns, redacts or blocks matches) |
 | You need memory for coding agents (Claude Code, Codex, Cursor) | Hindsight, Mem0 |
 | Memory that models each user as a person, and what one agent knows about another | [Honcho](/articles/honcho-llm-memory/) (AGPL-3.0) |
 | You want a simple user-memory API | Mem0, Supermemory |
