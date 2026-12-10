@@ -20,7 +20,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | **Setup** | Turn it on in Settings, Personalization, Memory | Run a server (one `docker run` from the README) or sign up for Hindsight Cloud, then connect your agent |
 | **What it remembers from** | Past chats, saved memories, custom instructions, saved files, connected apps such as Gmail (depends on plan and region) | Whatever your agent sends it with `retain`: facts, experiences, observations, mental models |
 | **How it is read back** | ChatGPT chooses what is relevant to each reply | Your agent calls `recall` (semantic, keyword, graph and time search) or `reflect` (a reasoned answer) |
-| **Documents** | Files in Library or Space can feed memory, per OpenAI's Memory help page | Knowledge banks (since Hindsight v1.3.0, 24 November 2026) keep PDFs and Office files as written and are kept apart from memory; on Cloud, a search with reranking costs $4.50 per 1,000 (Hindsight's knowledge-bank post, 24 November 2026) |
+| **Documents** | Files in Library or Space can feed memory, per OpenAI's Memory help page | Knowledge banks (since Hindsight v1.3.0, 24 November 2026) keep PDFs and Office files as written and are kept apart from memory; on Cloud, a search costs $2 per 1,000, or $4.50 with reranking (hindsight.ai/pricing, read 10 Dec 2026) |
 | **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
 | **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
 | **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 9 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 10 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
@@ -34,7 +34,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Hindsight recall | $0.75 per 1M tokens | hindsight.ai/pricing |
 | Hindsight reflect | $0.05 per call | hindsight.ai/pricing |
 | Hindsight storage | Memories free for 30 days, then $0.25 per 1M tokens a month | hindsight.ai/pricing |
-| Hindsight knowledge banks (documents) | Search $4.50 per 1,000 with reranking; storage $0.10 per 1M tokens a month, free for the first 30 days | Knowledge-bank post, 24 Nov 2026; pricing page, re-checked 6 Dec 2026 |
+| Hindsight knowledge banks (documents) | Search $2 per 1,000 ($0.002 a search), or $4.50 per 1,000 with the optional reranking; ingest $0.25 per 1M tokens; storage $0.10 per 1M tokens a month after the first 30 days | hindsight.ai/pricing, read 10 Dec 2026 (the reranked price also matches the knowledge-bank post of 24 Nov 2026) |
 | Hindsight self-hosting | Free, MIT, no usage limits and no telemetry, per its pricing FAQ | hindsight.ai/pricing |
 | ChatGPT memory price | No separate price on the help page; features depend on plan and region | OpenAI Memory help page |
 | Deleted saved memories | OpenAI may keep logs for up to 30 days for safety and debugging | OpenAI Memory help page |
@@ -127,6 +127,10 @@ No public API for it was found. OpenAI's Memory help page describes memory insid
 ### What are the limits of ChatGPT memory?
 
 Memory does not keep every detail from every chat, and ChatGPT decides what is relevant. Temporary chats do not create memories. Deleting a chat does not delete the saved memory made from it, so you must delete both. In ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default.
+
+### What is the difference between ChatGPT saved memories and chat history?
+
+They are two controls. Reference chat history lets ChatGPT use relevant information from past chats. Reference saved memories covers the memory items and summary ChatGPT keeps. Turning off saved memories also turns off chat history, but turning off chat history does not delete saved memories. Turning chat history off schedules the information remembered from past chats for deletion within 30 days, and the chats stay in your history. OpenAI's Memory help page, read 10 December 2026 through the Jina reader; the control names depend on your version.
 
 ### Can ChatGPT keep memory separate for each project?
 
