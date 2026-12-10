@@ -112,6 +112,8 @@ What the table says: Mem0 has the best accuracy and speed on both Hermes setups.
 
 [Hindsight](https://github.com/vectorize-io/hindsight) is MIT-licensed, and its full server is in the open-source release, so you can run the whole memory store on your own machine. Its Hermes plugin is listed in the Hermes catalog, and Hindsight's Hermes integration page describes it ([Hindsight Hermes integration](https://hindsight.vectorize.io/sdks/integrations/hermes)). Its plugin reached 2.0.0 on 26 November 2026, according to Hindsight's own release notes. The release adds per-chat settings, a date on every recalled memory, a mental model or page in the system prompt, and a save before Hermes compresses the context. Three defaults changed: cron runs no longer recall memory automatically, kanban workers no longer write memory, and cloud mode needs an API key.
 
+The plugin has three memory modes, set in its config. `hybrid` is the default: it adds recalled memory to each turn and gives the agent the tools. `context` only adds recalled memory. `tools` leaves recall to the agent, which calls `hindsight_retain`, `hindsight_recall` and `hindsight_reflect` itself (Hindsight's Hermes plugin docs). Choose `tools` if you want to control when memory is read and written.
+
 What the numbers show, with who ran each one:
 
 - **DolphinBench** (a benchmark run by Mem0's team, not independent; table above): Hindsight beat the built-in memory on accuracy in both Hermes setups, and was second to Mem0 with GPT-5.6-Luna, 1.2 points behind. Details on the [Hermes built-in memory vs Hindsight page](/articles/hermes-memory-vs-hindsight/).

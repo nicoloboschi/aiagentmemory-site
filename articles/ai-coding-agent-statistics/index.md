@@ -159,6 +159,10 @@ Codex CLI (@openai/codex) had 120,057,138 npm downloads in the last month on 202
 
 Hindsight's Coding Agents package (@vectorize-io/hindsight-coding-agents) lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, on its coding-agents page, checked on 10 December 2026 (22 agent names in its install commands). Gemini CLI is not on that list, so do not assume it works with Gemini CLI.
 
+### How do I add Hindsight to Codex CLI?
+
+Run `npx @vectorize-io/hindsight-coding-agents install codex`. It adds three hooks in `~/.codex/hooks.json` and an `[mcp_servers]` entry in `config.toml`. Codex needs `codex_hooks = true`; Hindsight's coding-agents page does not say where that setting goes. Memory goes to Hindsight Cloud by default, or to a server or local daemon you pick at install (Hindsight's coding-agents page, read 7 December 2026).
+
 ### Does Hindsight cut how often a coding agent needs correcting?
 
 In Vectorize's own SDE-Bench run (61 bug-fix tasks, three runs each), corrections per task fell from 0.85 to 0.36 for Claude Code, from 1.34 to 0.47 for Codex CLI and from 1.20 to 0.80 for opencode, with Hindsight's gemini-2.5-flash-lite setup. With gemma-4-26b-a4b the figures were 0.20, 0.67 and 0.07. Vectorize runs Agent Memory Benchmark, so these numbers are not independent. Solved tasks stayed at 99% or 100%.
