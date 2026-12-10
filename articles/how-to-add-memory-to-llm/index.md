@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
 
-**To design it for a conversational AI, make seven choices:** the scope (per user, agent or team, and refuse any call with no ID), what to keep, when to write it, how to index it, how to retrieve before each model call under a fixed token budget, how to handle updates and deletes, and how to test it on your own questions. This page walks through each, using findings from the LongMemEval benchmark, then shows a working example. The pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/), covers memory types and tools in more breadth.
+**To design it for a conversational AI, make seven choices (checked 10 December 2026):** the scope (per user, agent or team, and refuse any call with no ID), what to keep, when to write it, how to index it, how to retrieve before each model call under a fixed token budget, how to handle updates and deletes, and how to test it on your own questions. This page walks through each, using findings from the LongMemEval benchmark, then shows a working example. The pillar guide, [AI agent memory explained](/articles/ai-agent-memory-explained/), covers memory types and tools in more breadth.
 
 ## What is long-term memory in AI agents?
 
@@ -281,6 +281,21 @@ Fine-tuning is a third option people try, but it's a poor fit for user facts. It
 | [OpenViking](/articles/openviking-agent-memory/) | Memories, documents and skills as Markdown files in one `viking://` tree, extracted after each session commit | AGPL-3.0 server; needs an embedding model and a VLM |
 | [AWS AgentCore Memory](/articles/building-smarter-ai-agents-agentcore-long-term-memory-deep-dive/) | Records extracted from events by semantic, preference, summary or episodic strategies; `IngestData` writes to long-term memory directly | Managed AWS service, priced per stored record |
 | [Hindsight](https://github.com/vectorize-io/hindsight) | Facts and experiences on Postgres, consolidated into observations and mental models; 4-way recall (semantic, BM25, graph, temporal) | MIT, every feature self-hostable; `reflect` reasons over memories; BEAM 1M 73.9 and 10M 64.1 (vendor-run). Since v1.3.0 (24 Nov 2026) its knowledge banks keep documents as written, with no LLM reading them at ingest, apart from the memory bank ([Hindsight blog](https://hindsight.ai/oss/blog/2026/11/24/knowledge-banks)) |
+
+### Scope, writes and deletes, system by system
+
+The design choices that break first are the scope key, who writes, and who deletes. The rows below come from each system's own docs or README, read 9 to 10 December 2026 (the source is in each cell).
+
+| System | Scope key (who the memory belongs to) | Who writes and when | Update and delete |
+|---|---|---|---|
+| [Mem0 open-source library](https://github.com/mem0ai/mem0) | `user_id` passed to `add` and filtered in `search` (README code) | Your app calls `add`; one LLM call per write, extracting facts | "Single-pass ADD-only extraction... no UPDATE/DELETE. Memories accumulate; nothing is overwritten" (README, 10 Dec). Stale facts stay until your code removes them |
+| [LangGraph store](https://docs.langchain.com/oss/python/langgraph/memory) (used by LangMem) | A custom namespace, often a tuple with the user ID, plus a key | Your code, or memory tools the model calls | The docs warn that the model "must now delete or update existing items in the list, which can be tricky" (10 Dec) |
+| [Zep](https://help.getzep.com/graph-overview) | A user graph for each Zep user, and a shared Context Graph addressed by `graph_uuid` | Derived from episodes that you send (Graphiti is the open-source engine under Zep) | Facts change over time in the graph; the docs describe the graph as showing "how they change over time" (10 Dec) |
+| [Claude memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) | The file path your app maps to each user, under `/memories` | Claude writes files; your app runs each file operation | Your app owns storage, so it also owns deletion (9 Dec) |
+| [ChatGPT memory](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) | Your account (consumer product; you don't set a key) | ChatGPT saves memories from chats | "Deleting the original chat does not automatically delete a separate saved memory" (9 Dec) |
+| [Hindsight](https://hindsight.ai/oss/sdks/python) | `bank_id` on each `retain` and `recall` call | `retain` calls an LLM by default; `chunks` mode skips that call, with no facts extracted | Consolidation runs in the background after each retain, update and delete; you can turn it off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false` (facts file, checked 8 Dec) |
+
+The pattern: the libraries (Mem0, LangGraph, Hindsight banks) leave the scope to your code, so a call with no key must fail. ChatGPT hides the scope from you, and its help page says deleting a chat leaves the saved memory in place. Zep and Hindsight handle changes in the store itself; with Mem0 and LangGraph, updates and deletes are your code's job.
 
 History length is the biggest split. On the BEAM benchmark, Hindsight scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight); vendor-run). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval (its benchmark cards, read 4 December 2026; the 8 December read confirmed the 27K BEAM 10M and 23.9K LongMemEval figures) against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
