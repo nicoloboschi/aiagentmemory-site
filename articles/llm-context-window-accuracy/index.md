@@ -2,7 +2,7 @@
 
 > Context window limitations are real: accuracy drops well before the advertised size (lost in the middle, RULER, NoLiMa). One Oct 2026 test, one conversation, GPT-6 Luna: full context 92%, Mem0 80%. Fixes compared.
 
-Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Context window limitations** are the ways an LLM falls short as its prompt grows. As of 10 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
@@ -125,6 +125,8 @@ Match what you see to the cause, then try the first fix in its row. Each row use
 ### Summarization and compaction
 
 Anthropic's [context engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) treats context as "a finite resource with diminishing marginal returns" and recommends compaction: when a conversation nears the limit, condense it and continue in a fresh window, keeping decisions and open issues while dropping redundant tool output. The same guide recommends structured note-taking and sub-agents; [what context engineering is](/articles/context-engineering/) compares these techniques across Anthropic, LangChain and Manus. Our page on [LLM memory compression](/articles/llm-memory-compression/) covers summarization methods in more depth.
+
+Anthropic's own numbers for this kind of cleanup come from its [context management post](https://claude.com/blog/context-management) (29 September 2025, read 11 December 2026). Context editing alone gave a 29% gain on an internal agentic-search evaluation. Context editing plus the memory tool gave 39%. On a 100-turn web search evaluation, context editing cut token use by 84%. These are Anthropic's own evaluation results, not independent tests.
 
 ### Memory systems
 
