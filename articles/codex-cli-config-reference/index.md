@@ -1,8 +1,8 @@
 # Codex CLI Config Reference: config.toml Keys (2026)
 
-> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 9 December 2026, with the config changes in releases 0.171.0 to 0.175.0.
+> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 10 December 2026, with the config changes in releases 0.171.0 to 0.175.0.
 
-Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-09 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-10 · aiagentmemory.org
 
 
 **Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 9 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
@@ -100,7 +100,7 @@ The keys below have a default that OpenAI's reference or its AGENTS.md guide sta
 
 ## Feature flags under `[features]`
 
-The `[features]` table turns on or off parts of Codex. OpenAI's reference names 62 `features.*` entries (counted by script on 9 December 2026, sub-keys included; an 8 December count gave 68, which the 9 December copy does not reproduce). These are the ones people ask about, as the reference states them on 9 December 2026:
+The `[features]` table turns on or off parts of Codex. OpenAI's reference copy read on 10 December 2026 names 45 distinct `features.*` keys (counted by script, sub-keys included). Earlier counts on this page (68 on 8 December, 62 on 9 December) do not reproduce, so do not quote them. These are the ones people ask about, as the reference states them on 10 December 2026:
 
 | Flag | Type | What it does |
 |---|---|---|
@@ -144,7 +144,7 @@ The memory extraction and consolidation models can be set with `memories.extract
 
 ## Config changes in recent releases
 
-Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.175.0, read from the GitHub release list on 9 December 2026. Pre-release builds such as 0.177.0-alpha.2 (9 December) are left out. None of these keys is in OpenAI's configuration reference copy read that day, so check the reference again before you rely on one.
+Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.175.0, read from the GitHub release list on 9 December 2026. Pre-release builds such as 0.177.0-alpha.2 (9 December) are left out. Of these, only `tui.max_conversation_width` is in OpenAI's configuration reference copy (read 10 December). Check the reference again before you rely on the others.
 
 | Release (date) | Change | Where |
 |---|---|---|
@@ -187,7 +187,7 @@ For a Codex-only setup with a small rule set, the built-in memories are enough. 
 
 ## Sources
 
-- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-08. On 2026-12-09 that URL redirects to [learn.chatgpt.com/docs/config-file/config-reference](https://learn.chatgpt.com/docs/config-file/config-reference), Re-read 9 December: the memory defaults above match its values; the `features.*` defaults were read from a page summary, not verbatim, so re-check them before you quote one.
+- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-08. On 2026-12-09 that URL redirects to [learn.chatgpt.com/docs/config-file/config-reference](https://learn.chatgpt.com/docs/config-file/config-reference), Re-read 10 December: a script checked every backticked key in the body against the reference text, and all appear except `features.tui_workspace` (release notes only). The memory defaults above match its values; the `features.*` defaults were read from a page summary, not verbatim, so re-check them before you quote one.
 - OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list and Windows sandbox section (`[windows]`, `prefer_mxc`) re-read 2026-12-08.
 - OpenAI, [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), read 2026-12-08 (32 KiB default).
 - OpenAI, [Codex release notes](https://github.com/openai/codex/releases), stable releases 0.171.0 to 0.175.0, read 9 December 2026 (GitHub release list). The config lines in the table above are quoted from those notes.
@@ -218,7 +218,7 @@ web_search defaults to cached: an OpenAI-maintained index with no live web acces
 
 ### Which Codex config keys changed in the latest releases?
 
-In Codex 0.175.0 (9 December 2026), tui.max_conversation_width sets the width of the conversation on wide terminals, and -c / --config is deprecated for every key except the legacy ones, so put other settings in config.toml. Release 0.174.0 (4 December) added features.tui_workspace, and 0.173.0 (2 December) added features.daemon_updates = false for managed setups. None of these keys is in OpenAI's config reference copy read 9 December, so they come from the release notes. The full dated list is below.
+In Codex 0.175.0 (9 December 2026), tui.max_conversation_width sets the width of the conversation on wide terminals, and -c / --config is deprecated for every key except the legacy ones, so put other settings in config.toml. Release 0.174.0 (4 December) added features.tui_workspace, and 0.173.0 (2 December) added features.daemon_updates = false for managed setups. The OpenAI reference copy read on 10 December has tui.max_conversation_width, but not features.tui_workspace or features.daemon_updates, so those two come from the release notes only. The full dated list is below.
 
 ### How long can an AGENTS.md file be in Codex?
 
