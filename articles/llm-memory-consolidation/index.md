@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/memory-consolidation-ai-agents/ · Updated 2026-12-10 · aiagentmemory.org
 
 
-**Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 7 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
+**Memory consolidation in AI agents** is the step that turns raw records (messages, tool results, observations) into a smaller set of cleaner, longer-lived memories. It merges duplicates, resolves contradictions, and writes higher-level insights. Without it, an agent's memory store only grows, and retrieval gets noisier with every session. As of 10 December 2026, the main patterns are reflection, hierarchical summaries, extract-and-reconcile and background sleep-time passes; the tables below compare them.
 
-The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. The numbers in the dated tables were re-read between 5 and 7 December 2026, from each paper's abstract or the vendor page named in the row.
+The term borrows from neuroscience, where consolidation means stabilizing new memories over time. In agents it's an engineering job, usually done by an LLM in a background process. This page covers the main techniques, when to run them, what goes wrong, and how current systems handle it. The numbers in the dated tables were re-read between 5 and 10 December 2026, from each paper's abstract or the vendor page named in the row.
 
 ## What is memory consolidation in AI agents?
 
@@ -102,7 +102,7 @@ Each row is the system's own description, read 5 to 10 December 2026 (the Claude
 | Claude memory tool (API) | Whenever Claude decides to, while it works; no scheduled pass | Claude itself creates, updates and deletes files under `/memories`; the tool's docs describe no separate consolidation step | Yes, a delete command exists and Claude can use it | [Claude memory tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) |
 | Claude Managed Agents (Dreams) | On demand: a job over a store and 1 to 100 past sessions | Writes a new store with duplicates merged and contradicted entries replaced | No: the input store is never modified | [Dreams docs](https://platform.claude.com/docs/en/managed-agents/dreams), research preview |
 
-## Numbers re-read on 5 to 8 December 2026
+## Numbers re-read on 5 to 10 December 2026
 
 Rows for Letta, Claude Dreams, Mem0 v3, LangMem and REM were re-opened on 7 December 2026; Mem0 v3, Hindsight's observations docs, the REM abstract, the Claude Dreams docs and the Letta sleep-time abstract were re-opened on 8 December 2026 and match. On 9 December 2026 the Mem0 v3 guide ("Single-pass ADD-only (one LLM call, no UPDATE/DELETE)") and the Dreams docs ("The input store is never modified", research preview) were read again and still say that. The Generative Agents HTML, the Zep paper's invalidation rule, the MemoryBank formula and the LangMem source were also re-opened on 8 December 2026, and match; the rest were read on 5 and 6 December.
 
