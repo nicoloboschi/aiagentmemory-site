@@ -9,7 +9,7 @@ Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updat
 
 Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 8, 9 and 10 December 2026 via the Jina reader; on 10 December it adds the Dot note and the Improved Memory wording; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
 
-For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 9 December 2026).
+For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 10 December 2026).
 
 ## What each one is
 
@@ -23,13 +23,13 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | **Documents** | Files in Library or Space can feed memory, per OpenAI's Memory help page | Knowledge banks (since Hindsight v1.3.0, 24 November 2026) keep PDFs and Office files as written and are kept apart from memory; on Cloud, a search with reranking costs $4.50 per 1,000 (Hindsight's knowledge-bank post, 24 November 2026) |
 | **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
 | **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
-| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 9 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 9 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
+| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 9 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 10 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
 
-## Checked numbers (9 December 2026)
+## Checked numbers (10 December 2026)
 
-| Item | Value | Source, read 9 Dec 2026 |
+| Item | Value | Source, read 10 Dec 2026 |
 |---|---|---|
-| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing, read 9 Dec 2026 |
+| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing, read 10 Dec 2026 |
 | Hindsight retain | $10 per 1M tokens | hindsight.ai/pricing |
 | Hindsight recall | $0.75 per 1M tokens | hindsight.ai/pricing |
 | Hindsight reflect | $0.05 per call | hindsight.ai/pricing |
@@ -69,7 +69,7 @@ The other direction exists. A third-party memory store can be added to ChatGPT a
 - **Coding agents.** One npm package, `@vectorize-io/hindsight-coding-agents`, installs memory into 22 CLI agents, Codex CLI and Claude Code among them (Hindsight's coding-agents page, read 12 Nov 2026). OpenAI's Memory help page describes no link between ChatGPT memory and those tools.
 - **Facts that change.** Consolidation refines an observation instead of overwriting it, and each observation keeps a proof count, the number of facts behind it. Consolidation runs after each retain and can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`.
 - **Structure you can query.** Hindsight extracts facts, times, entities and relations, and builds observations and mental models. `reflect` answers a question by reasoning over the bank.
-- **Memory defense.** An opt-in scan checks each retained item against 45 secret and PII patterns and redacts or blocks a match before it is stored.
+- **Memory defense.** An opt-in scan checks each retained item against 45 secret and PII patterns and redacts or blocks a match before it is stored. It is off until you turn it on per bank. Hindsight's docs say the open-source version has it, but its pricing page lists it under Enterprise (both read 10 December 2026). ChatGPT memory has no equivalent setting that its help page describes.
 
 ## What ChatGPT memory does that Hindsight does not
 
