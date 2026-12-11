@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-11
 
 **OpenClaw** is an open-source AI assistant that runs on your own computer and talks to you through chat apps such as Telegram, Discord, Slack and WhatsApp. One process, the Gateway, runs the sessions, tools and chat connections. Its memory is plain Markdown files in the agent workspace. For months of history, you can add an external memory plugin such as [Hindsight](https://github.com/vectorize-io/hindsight).
 
-**Short answer, install:** on macOS, Linux or WSL2, run `curl -fsSL https://openclaw.ai/install.sh | bash`. On Windows, run the PowerShell installer from openclaw.ai. Onboarding starts after it. If you already manage Node.js, install the package and then run `openclaw onboard --install-daemon`. The README's install lines were checked on 9 December 2026.
+**Short answer, install:** on macOS, Linux or WSL2, run `curl -fsSL https://openclaw.ai/install.sh | bash`. On Windows, the install docs recommend the native Windows Hub app; the PowerShell installer from openclaw.ai is the command-line route. Onboarding starts after either. If you already manage Node.js, install the package and then run `openclaw onboard --install-daemon`. The README's install lines were checked on 9 December 2026.
 
 This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 11 December 2026, with the latest stable release at v2026.12.8 (10 December 2026, 21:49 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
 
@@ -21,6 +21,9 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
 | GitHub stars, openclaw/openclaw | 396,000 (last push 11 Dec 09:33 UTC) | 11 Dec 2026, about 09:40 UTC | GitHub API (repos endpoint), read 11 Dec 2026 |
 | Hindsight plugin on npm, latest version | 1.2.3 (published 25 Nov 2026; still the latest) | 11 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
+| Dreaming (memory consolidation) | Enabled by default; full sweep cron `0 3 * * *` | 11 Dec 2026 | Dreaming docs, docs.openclaw.ai/concepts/dreaming |
+| Node.js needed for a package install | 24.16.0+ on the 24.x line, or 26.1.0+ | 11 Dec 2026 | Install docs, docs.openclaw.ai/install |
+| Windows install | Windows Hub app recommended; PowerShell CLI installer as the alternative | 11 Dec 2026 | Install docs, docs.openclaw.ai/install |
 
 ## What is OpenClaw?
 
@@ -38,12 +41,12 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 The installer supports macOS, Linux, WSL2 and Windows. It sets up a supported Node.js version when needed.
 
 1. **macOS, Linux or WSL2:** `curl -fsSL https://openclaw.ai/install.sh | bash`
-2. **Windows PowerShell:** `iwr -useb https://openclaw.ai/install.ps1 | iex`
+2. **Windows:** the install docs recommend the native Windows Hub app, a signed installer with setup, tray status and chat (download from the [Windows Hub releases page](https://github.com/openclaw/openclaw-windows-node/releases/latest)). The command-line route is PowerShell: `iwr -useb https://openclaw.ai/install.ps1 | iex`
 3. **If you already manage Node.js:** `npm install -g openclaw@latest --allow-scripts=openclaw`. OpenClaw's install docs (docs.openclaw.ai/install, read 11 December 2026) ask for Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer, and recommend 24.22.1+ or 26.12.1+ for security fixes. The flag is for npm 12 or npm 11.16 and newer. On npm 11.15 and older, leave it out.
 4. **Finish onboarding:** the installer starts it. After a package install, run `openclaw onboard --install-daemon`. Onboarding checks model access, creates the workspace and sets up the Gateway.
 5. **Check and open the UI:** run `openclaw gateway status`, then `openclaw dashboard`. Send a message in the Control UI to confirm the assistant answers.
 
-For Docker, Nix and other paths, see the [installation guide](https://docs.openclaw.ai/install). For the Docker steps, read [OpenClaw Docker setup](/articles/openclaw-docker/).
+To keep OpenClaw and Node under a local folder such as `~/.openclaw`, use the local prefix installer: `curl -fsSL https://openclaw.ai/install-cli.sh | bash` (install docs, read 11 December 2026). For Docker, Nix and other paths, see the [installation guide](https://docs.openclaw.ai/install). For the Docker steps, read [OpenClaw Docker setup](/articles/openclaw-docker/).
 
 ## How do you connect a chat app?
 
@@ -217,7 +220,7 @@ OpenAI is the default. Setting memory.search.provider switches to Gemini, Voyage
 
 ### How do I install OpenClaw?
 
-On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. On Windows, run the PowerShell installer from openclaw.ai. The installer starts onboarding. If you already manage Node.js, run npm install -g openclaw@latest --allow-scripts=openclaw (leave the flag out on npm 11.15 and older), then openclaw onboard --install-daemon.
+On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. On Windows, the install docs recommend the native Windows Hub app, a signed installer; the PowerShell command from openclaw.ai (iwr -useb https://openclaw.ai/install.ps1 | iex) is the command-line route. The installer installs Node.js if it is missing and then starts onboarding. If you already manage Node.js, run npm install -g openclaw@latest --allow-scripts=openclaw (leave the flag out on npm 11.15 and older), then openclaw onboard --install-daemon. Source: OpenClaw install docs (docs.openclaw.ai/install), read 11 December 2026.
 
 ### What changed in the latest OpenClaw release for memory?
 

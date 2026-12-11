@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**OpenClaw memory** (checked 9 December 2026) is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search. The default embedding provider is OpenAI, and `memory.search.provider: "none"` turns embeddings off for keyword-only search.
+**OpenClaw memory** (checked 11 December 2026) is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search. The default embedding provider is OpenAI, and `memory.search.provider: "none"` turns embeddings off for keyword-only search.
 
 [OpenClaw](https://github.com/openclaw/openclaw) is an open-source (MIT) personal AI assistant built by Peter Steinberger and contributors and now stewarded by the OpenClaw Foundation. It runs on your own machine and talks to you through WhatsApp, Telegram, Slack, Discord, iMessage and 20+ other channels. Facts on this page come from the official [memory docs](https://docs.openclaw.ai/concepts/memory) and [memory search docs](https://docs.openclaw.ai/concepts/memory-search), re-read on 9 December 2026. The memory docs changed since October: dreaming can now merge and replace entries, and untrusted memory files are kept out of context. New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/) for install, onboarding and the Gateway.
 
@@ -57,7 +57,7 @@ OpenAI is the default embedding provider. The memory-search docs (read 8 Decembe
 | Gemini | `gemini` | Yes | Default `gemini-embedding-001`; `gemini-embedding-2` also supported, and it embeds images and audio (memory config reference and memory-search docs, 8 Dec 2026) |
 | Voyage | `voyage` | Yes | Default model not named in the memory docs (8 Dec 2026) |
 | Mistral | `mistral` | Yes | Default model not named in the memory docs (8 Dec 2026) |
-| DeepInfra | `deepinfra` | Yes | Default model not named in the memory docs (8 Dec 2026) |
+| DeepInfra | Not in the provider ID list | Yes | Named in the memory overview (read 11 Dec 2026). The memory-search provider list does not include it, so check the current docs for its ID |
 | Bedrock | `bedrock` | No | AWS credential chain |
 | GitHub Copilot | `github-copilot` | No | Copilot subscription |
 | Local | `local` | No | Managed llama.cpp GGUF: OpenClaw installs a verified llama-server and downloads the embedding model |
@@ -71,7 +71,7 @@ How to pick: stay on the default if you already use OpenAI. Use **local** or **O
 
 ## Memory settings and their defaults
 
-The memory keys live under the top-level `memory` block in `openclaw.json`. The memory config reference lists these defaults (re-read 9 December 2026):
+The memory keys live under the top-level `memory` block in `openclaw.json`. The memory config reference and the memory-search docs list these defaults (re-read 9 to 11 December 2026):
 
 | Key | Default | What it does |
 |---|---|---|
@@ -80,6 +80,11 @@ The memory keys live under the top-level `memory` block in `openclaw.json`. The 
 | `memory.search.fallback` | `"none"` | Provider to try if the main one fails |
 | `memory.search.sources` | `["memory"]` | Add `"sessions"` to also search transcripts (also needs `experimental.sessionMemory: true`) |
 | `memory.search.rememberAcrossConversations` | on for personal installs; off with configured DM isolation | Lets the agent use its other private chats. Groups and channels are never used as sources |
+| `plugins.entries.memory-core.config.dreaming.enabled` | `true` | Background consolidation of daily notes into `MEMORY.md` (dreaming docs, read 11 Dec 2026) |
+| `plugins.entries.memory-core.config.dreaming.frequency` | `0 3 * * *` | Cron cadence of the full dreaming sweep (dreaming docs, read 11 Dec 2026) |
+| Recency decay half-life | 30 days | A note from last month scores at half weight. `MEMORY.md` and `USER.md` never decay (memory-search docs, read 11 Dec 2026) |
+| MMR diversity lambda | `0.7` | Removes near-duplicate snippets from results (memory-search docs, read 11 Dec 2026) |
+| Candidates per retrieval leg | 200 | At most 400 unique candidates before MMR (memory-search docs, read 11 Dec 2026) |
 
 For every key, including the agent-level ones, see the [OpenClaw config file reference](/articles/openclaw-config-reference/).
 
@@ -88,7 +93,7 @@ For every key, including the agent-level ones, see the [OpenClaw config file ref
 Two background processes keep memory current:
 
 1. **Memory flush.** Before [compaction](https://docs.openclaw.ai/concepts/compaction) shrinks the conversation, OpenClaw runs a silent turn asking the agent to save anything important. It's on by default. You can turn it off with `agents.defaults.compaction.memoryFlush.enabled: false`. Read-only sandbox sessions skip it. The memory docs (5 December 2026) say the flush uses the active session model and its fallback chain, so to keep extraction on your machine, use a local model for the session and local fallbacks. During a flush, the write can only append to the daily note, and replayed notes are rejected.
-2. **Dreaming.** On by default, with one full sweep at 03:00 every day (cron `0 3 * * *`, OpenClaw dreaming docs, read 10 December 2026). A recurring job scores short-term recall signals and promotes items into `MEMORY.md` only if they pass score, frequency and query-diversity thresholds. A model call can also merge entries or replace an old one with a newer one; if that decision is invalid, the sweep only appends. Untrusted and system-derived candidates never reach that step. Summaries go to `DREAMS.md` for you to review. Disable it with `plugins.entries.memory-core.config.dreaming.enabled: false`.
+2. **Dreaming.** On by default, with one full sweep at 03:00 every day (cron `0 3 * * *`). The dreaming docs at docs.openclaw.ai/concepts/dreaming say "Dreaming is enabled by default" (read 11 December 2026). Some older copies of those docs say it is off, so check the version you run. A recurring job scores short-term recall signals and promotes items into `MEMORY.md` only if they pass score, frequency and query-diversity thresholds. A model call can also merge entries or replace an old one with a newer one; if that decision is invalid, the sweep only appends. Untrusted and system-derived candidates never reach that step. Summaries go to `DREAMS.md` for you to review. Disable it with `plugins.entries.memory-core.config.dreaming.enabled: false`.
 
 Dreaming is OpenClaw's version of [memory consolidation](/articles/memory-consolidation-ai-agents/): turning a pile of daily notes into a small set of durable facts.
 
@@ -272,6 +277,14 @@ The fallback key (memory.search.fallback, default "none") names a second provide
 ### Does OpenClaw remember me across chats and restarts?
 
 Yes, for what is written to disk. MEMORY.md and USER.md load at the start of every new session, so facts there reach every chat. Daily notes are found with memory_search after a restart. Whether the agent can use notes from your other private chats is the rememberAcrossConversations setting, on for personal installs; groups and channels are never used as sources.
+
+### What is OpenClaw personal agent memory?
+
+It is the Markdown files that hold what the agent knows about you: USER.md for preferences, MEMORY.md for durable facts, and dated daily notes for running context. They sit in the agent workspace on the machine that runs OpenClaw. With rememberAcrossConversations on, the agent can use notes from your other private chats; that is the default for personal installs. Group chats and channels are never used as sources. Checked 11 December 2026 against the OpenClaw memory-search and memory docs.
+
+### Hat OpenClaw ein persistentes Gedächtnis, auch wenn es 24/7 läuft?
+
+Ja. Die Erinnerungen sind Markdown-Dateien im Workspace (Standard: ~/.openclaw/workspace) auf dem Rechner, auf dem das Gateway läuft. Sie überstehen Neustarts. MEMORY.md und USER.md werden bei jeder neuen Sitzung geladen; ältere Notizen findet der Agent mit memory_search. Für den Dauerbetrieb lässt sich das Gateway als Dienst einrichten: openclaw onboard --install-daemon. Quelle: OpenClaw-Dokumentation, gelesen am 11. Dezember 2026.
 
 ### Does memory.md persist when OpenClaw runs 24/7 on a server or in the cloud?
 

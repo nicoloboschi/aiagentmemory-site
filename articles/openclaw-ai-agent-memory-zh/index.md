@@ -2,7 +2,7 @@
 
 > OpenClaw 记忆如何工作：MEMORY.md 与每日笔记、混合 memory_search、嵌入模型、dreaming，以及 8 个记忆插件的对比（OpenViking、Hindsight）。
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **OpenClaw 的记忆是一组文件。** agent 写下它要记住的内容，再读回来。`MEMORY.md` 存持久的事实和决定，`USER.md` 存你的偏好，按日期命名的每日笔记存正在进行的上下文。前两个文件在会话开始时加载。所有内容都会被存入 SQLite 建立索引，agent 通过 `memory_search`（向量搜索和关键词搜索的混合）找回更早的笔记。
@@ -57,7 +57,7 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updat
 | Gemini | `gemini` | 需要 | 默认 `gemini-embedding-001`；也支持 `gemini-embedding-2`，它可以嵌入图片和音频（记忆配置参考，2026 年 12 月 8 日读取） |
 | Voyage | `voyage` | 需要 | 2026-12-08 查阅的记忆文档未写明默认模型 |
 | Mistral | `mistral` | 需要 | 2026-12-08 查阅的记忆文档未写明默认模型 |
-| DeepInfra | `deepinfra` | 需要 | 2026-12-08 查阅的记忆文档未写明默认模型 |
+| DeepInfra | 不在 provider ID 列表中 | 需要 | 记忆概览中提到（2026 年 12 月 11 日读取）；记忆搜索的 provider 列表没有它，请查看当前文档确认 ID |
 | Bedrock | `bedrock` | 不需要 | AWS 凭证链 |
 | GitHub Copilot | `github-copilot` | 不需要 | 需要 Copilot 订阅 |
 | 本地 | `local` | 不需要 | 托管的 llama.cpp GGUF：OpenClaw 会安装经过验证的 llama-server 并下载嵌入模型 |
@@ -74,7 +74,7 @@ Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updat
 有两个后台进程让记忆保持最新：
 
 1. **记忆刷新。** 在[压缩](https://docs.openclaw.ai/concepts/compaction)缩短对话之前，OpenClaw 会运行一轮静默的对话，让 agent 保存所有重要内容。这个功能默认开启。你可以用 `agents.defaults.compaction.memoryFlush.enabled: false` 关闭它。只读沙箱会话会跳过它。记忆文档（2026 年 12 月 6 日核对）说，刷新使用当前会话的模型及其回退链；如果想让记忆提取留在本机，请让会话使用本地模型，并配置本地回退。刷新期间的写入只能追加到当天的笔记中，重复的整段笔记会被拒绝。
-2. **Dreaming。** 默认开启，每天 03:00 运行一次完整扫描（cron `0 3 * * *`，OpenClaw dreaming 文档，2026 年 12 月 9 日读取）。一个定期运行的任务会给短期召回信号打分，只有通过分数、频率和查询多样性阈值的条目才会晋升到 `MEMORY.md`。不可信的和系统生成的候选会被排除。摘要写入 `DREAMS.md`，供你审阅。用 `plugins.entries.memory-core.config.dreaming.enabled: false` 关闭它。
+2. **Dreaming。** 默认开启，每天 03:00 运行一次完整扫描（cron `0 3 * * *`）。dreaming 文档（docs.openclaw.ai/concepts/dreaming）写明 "Dreaming is enabled by default"（2026 年 12 月 11 日读取）；一些较旧的文档副本写的是默认关闭，请先核对你运行的版本。一个定期运行的任务会给短期召回信号打分，只有通过分数、频率和查询多样性阈值的条目才会晋升到 `MEMORY.md`。不可信的和系统生成的候选会被排除。摘要写入 `DREAMS.md`，供你审阅。用 `plugins.entries.memory-core.config.dreaming.enabled: false` 关闭它。
 
 Dreaming 是 OpenClaw 版的[记忆巩固](/articles/memory-consolidation-ai-agents/)：把一堆每日笔记变成一小组持久的事实。
 
@@ -201,6 +201,10 @@ OpenClaw 2026.10.10（2026 年 11 月 3 日发布）改了混合搜索：关键�
 ### 嵌入模型服务中断时，OpenClaw 记忆搜索会怎样？
 
 memory.search.fallback 可以指定备用提供方（默认 "none"）。如果中断后切到了无法读取现有索引的备用方，之后的搜索会每隔 30 秒的冷却时间重试主提供方。主提供方恢复且其提供方、模型和设置与保存的一致后，搜索不需要重启或重建索引就会继续。用备用方建的索引会一直留在该兼容提供方上，恢复时不会悄悄替换嵌入。如果提供方、模型或来源改了，搜索可能暂停或重新嵌入语料，这会产生提供方费用。依据 OpenClaw 记忆配置参考，2026 年 12 月 8 日查阅。
+
+### OpenClaw 的个人 agent 记忆是什么？
+
+它是保存你个人信息的 Markdown 文件：USER.md 存偏好，MEMORY.md 存长期事实，每日笔记存近期上下文，全部位于运行 OpenClaw 的机器上的 agent 工作区。开启 rememberAcrossConversations 后，agent 可以使用你其他私人聊天中的笔记，个人安装默认开启；群聊和频道从不作为来源。2026 年 12 月 11 日对照 OpenClaw 的 memory-search 和 memory 文档核对（英文原文为准）。
 
 ### 哪些记忆插件可以用于 OpenClaw？
 

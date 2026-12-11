@@ -2,12 +2,12 @@
 
 > 如何安装 OpenClaw、完成入门引导、打开控制界面并连接聊天应用，以及它的记忆存在哪里、Hindsight 插件如何工作。内容来自 OpenClaw README 和官方文档。
 
-Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **OpenClaw** 是一个开源 AI 助手，运行在你自己的电脑上，通过 Telegram、Discord、Slack、WhatsApp 等聊天应用和你交流。一个叫 Gateway 的进程负责运行会话、工具和聊天连接。它的记忆是 agent 工作区里的纯 Markdown 文件。如果需要几个月的历史记录，可以再接入 [Hindsight](https://github.com/vectorize-io/hindsight) 这样的外部记忆插件。
 
-**安装速览：** 在 macOS、Linux 或 WSL2 上运行 `curl -fsSL https://openclaw.ai/install.sh | bash`；Windows 上运行 openclaw.ai 提供的 PowerShell 安装脚本，安装后启动入门引导。如果你已自己管理 Node.js，安装包后运行 `openclaw onboard --install-daemon`。README 的安装命令于 2026 年 12 月 9 日核对。
+**安装速览：** 在 macOS、Linux 或 WSL2 上运行 `curl -fsSL https://openclaw.ai/install.sh | bash`；Windows 上推荐原生的 Windows Hub 应用，命令行方式是 openclaw.ai 提供的 PowerShell 安装脚本，两者之后都会启动入门引导。如果你已自己管理 Node.js，安装包后运行 `openclaw onboard --install-daemon`。README 的安装命令于 2026 年 12 月 9 日核对。
 
 本指南涵盖安装、首次运行、Gateway 和记忆。官方文档在 [docs.openclaw.ai](https://docs.openclaw.ai)。内容核对于 2026 年 12 月 10 日，最新稳定版为 v2026.12.8（2026 年 12 月 10 日 22:41 UTC 发布）；最新的测试版 2026.12.9-beta.2 和 beta.3（12 月 9 日和 10 日）新增了 llama.cpp 本地记忆的设置，并让记忆搜索在嵌入不可用时说明原因。这些是测试版，不是稳定版。
 
@@ -27,7 +27,7 @@ Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12
 安装脚本支持 macOS、Linux、WSL2 和 Windows。需要时，它会安装受支持的 Node.js 版本。
 
 1. **macOS、Linux 或 WSL2：** `curl -fsSL https://openclaw.ai/install.sh | bash`
-2. **Windows PowerShell：** `iwr -useb https://openclaw.ai/install.ps1 | iex`
+2. **Windows：** 安装文档推荐原生的 Windows Hub 应用（签名安装包，带设置、托盘状态和聊天）。命令行方式是 PowerShell：`iwr -useb https://openclaw.ai/install.ps1 | iex`
 3. **如果你自己管理 Node.js：** `npm install -g openclaw@latest --allow-scripts=openclaw`。README 要求 24.x 系列使用 Node 24.16.0 或更新版本，或者 26.1.0 或更新版本；为了安全修复，它推荐 24.22.1+ 或 26.12.1+。这个参数适用于 npm 12 或 npm 11.16 及更新版本；如果是 npm 11.15 或更旧的版本，请不要加它。
 4. **完成入门引导：** 安装脚本会自动启动它。通过包管理器安装后，运行 `openclaw onboard --install-daemon`。入门引导会检查模型访问、创建工作区并设置 Gateway。
 5. **检查并打开界面：** 运行 `openclaw gateway status`，然后运行 `openclaw dashboard`。在控制界面发一条消息，确认助手会回复。
@@ -153,7 +153,7 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列�
 
 ### 如何安装 OpenClaw？
 
-在 macOS、Linux 或 WSL2 上运行 curl -fsSL https://openclaw.ai/install.sh | bash。在 Windows 上，运行 openclaw.ai 提供的 PowerShell 安装脚本。安装脚本会启动入门引导。如果你自己管理 Node.js，运行 npm install -g openclaw@latest，然后运行 openclaw onboard --install-daemon。
+在 macOS、Linux 或 WSL2 上运行 curl -fsSL https://openclaw.ai/install.sh | bash。在 Windows 上，安装文档推荐原生的 Windows Hub 应用（签名安装包）；openclaw.ai 提供的 PowerShell 安装脚本是命令行方式。安装脚本会在缺少 Node.js 时自动安装它，然后启动入门引导。如果你自己管理 Node.js，运行 npm install -g openclaw@latest，然后运行 openclaw onboard --install-daemon。
 
 ### OpenClaw 把记忆存在哪里？
 
