@@ -202,7 +202,7 @@ A memory bank is an isolated store of memories for one user, agent or project. T
 
 ### Can I self-host Honcho, and is its license a problem?
 
-Yes. Honcho is free to self-host under AGPL-3.0. If you change it and offer it as a network service, the license requires you to publish your changes, which some legal teams treat differently from MIT or Apache. Its stack is Postgres with pgvector, and it ships with auth off, so put it behind your own access control.
+Yes. Honcho is free to self-host under AGPL-3.0 (its GitHub licence field, checked 11 December 2026; the repo is not archived). If you change it and offer it as a network service, the license requires you to publish your changes, which some legal teams treat differently from MIT or Apache. Its stack is Postgres with pgvector, and it ships with auth off, so put it behind your own access control.
 
 ### Mem0 or Honcho: which is easier to self-host?
 

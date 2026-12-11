@@ -11,7 +11,7 @@ Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Update
 
 For long histories, Hindsight reports the widest lead over Mem0 on BEAM, the long-history benchmark. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval. Other vendors self-report BEAM scores too, under their own settings; the table below lists them.
 
-Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Every price in the table was re-read on 10 December 2026 from the vendor's own pricing page: Mem0, Zep, Cognee, Supermemory and Hindsight on their pricing pages, and Letta on its Letta Code pricing page (docs.letta.com/letta-code/pricing), which its pricing link now redirects to. Cognee's price changed after October; the table has the new one. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
+Below: what Mem0 does today, a comparison table, a short honest section on each alternative, and a way to choose. Every fact comes from the project's own README, docs or pricing page. Every price in the table was re-read from the vendor's own pricing page. Mem0, Zep and Supermemory were re-read on 11 December 2026 (Mem0 and Zep as raw HTML that day); Cognee and Hindsight on their pricing pages on 10 December; and Letta on its Letta Code pricing page (docs.letta.com/letta-code/pricing), which its pricing link now redirects to. Cognee's price changed after October; the table has the new one. For every product's plans side by side, see [ai memory pricing](/articles/ai-memory-pricing-compared/).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
@@ -33,7 +33,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. It also s
 2. You want facts that are **invalidated over time**, not only appended.
 3. You want the **agent itself** to manage memory, not a side service.
 4. You need **document and code ingestion** into a knowledge graph, not only chat facts.
-5. The hosted **limits and billing** don't fit: on Mem0's pricing page, checked 10 December 2026, the free plan gives 10,000 adds and 1,000 retrievals a month for the first 30 days, with Mem0 paying for the model calls, or 50,000 adds and 10,000 retrievals a month with your own LLM key; anything more, including graph memory, is a sales-negotiated Custom plan.
+5. The hosted **limits and billing** don't fit: on Mem0's pricing page, checked 11 December 2026, the free plan gives 10,000 adds and 1,000 retrievals a month for the first 30 days, with Mem0 paying for the model calls, or 50,000 adds and 10,000 retrievals a month with your own LLM key; anything more, including graph memory, is a sales-negotiated Custom plan.
 
 ## Mem0 alternatives at a glance
 
