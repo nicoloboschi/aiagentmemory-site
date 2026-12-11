@@ -30,7 +30,7 @@ Sources: [Hindsight on GitHub](https://github.com/vectorize-io/hindsight), [Hind
 |---|---|---|---|
 | LongMemEval S | 94.6 | 90.4 (92.6 with Gemini 3 Pro) | Each vendor |
 | LoCoMo | 92 | 89.9 | Each vendor |
-| BEAM 100K | 75 | 0.630 | Each vendor |
+| BEAM 100K | 73.4 | 0.630 | Each vendor |
 | BEAM 1M | 73.9 | 0.618 | Each vendor |
 | BEAM 10M | 64.1 | 0.409 | Each vendor |
 

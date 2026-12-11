@@ -87,7 +87,7 @@ Mem0 has a Free plan. For the first 30 days it gives 10,000 adds and 1,000 retri
 
 ### Does Mem0 cost $19 a month?
 
-Not on Mem0's own pricing page. Read on 11 December 2026, it shows only two cards, Free and Custom, and neither has a dollar price. Mem0's comparison pages still say 'Starting from $19/month', and its pricing FAQ (as read on 10 December) mentions a $249 Pro plan. Neither figure is on the pricing page itself, so check it before you budget.
+Not on Mem0's own pricing page. Read on 11 December 2026, it shows only two cards, Free and Custom, and neither has a dollar price. Mem0's pricing page lists Free and Custom; its comparison pages say 'Starting from $19/month'. Check the live page before you budget.
 
 ### Can I compare these memory products by cost per call?
 

@@ -93,7 +93,7 @@ Mem0 returns a list of facts you format yourself. Honcho can return an answer, a
 | LoCoMo | **92.5** | 89.9% | 92 |
 | BEAM 1M | 64.1 | 0.618 | **73.9** |
 | BEAM 10M | 48.6 | 0.409 | **64.1** |
-| BEAM 100K | Not listed | 0.630 | **75** |
+| BEAM 100K | Not listed | 0.630 | **73.4** |
 | Tokens per retrieval | About 6,700 to 7,000 | Set by you (`tokens=` budget) | 24K-44K on Mem0's measurement; set by you (`max_tokens`) |
 
 Mem0's figures come from its [README](https://github.com/mem0ai/mem0) and [research page](https://mem0.ai/research) and measure its managed Platform. Honcho's come from [honcho.dev/evals](https://honcho.dev/evals/), with gemini-2.5-flash-lite as the deriver and claude-haiku-4.5 for dreaming and chat unless stated. Hindsight's come from its [benchmark site](https://benchmarks.hindsight.vectorize.io/); Mem0's [Hindsight comparison](https://mem0.ai/compare/mem0-vs-hindsight) lists the same LongMemEval, LoCoMo and BEAM 1M/10M scores, and Hindsight's README says research collaborators at Virginia Tech and The Washington Post reproduced them. Mem0 and Hindsight report BEAM on a 0-100 scale and Honcho on 0-1. Honcho's evals page also plots its own runs of Mem0 and Zep; neither Mem0 nor Hindsight publishes a Honcho score.

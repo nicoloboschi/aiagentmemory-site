@@ -33,7 +33,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. It also s
 2. You want facts that are **invalidated over time**, not only appended.
 3. You want the **agent itself** to manage memory, not a side service.
 4. You need **document and code ingestion** into a knowledge graph, not only chat facts.
-5. The hosted **limits and billing** don't fit: on Mem0's pricing page, checked 10 December 2026, the free plan gives 10,000 adds and 1,000 retrievals a month (its cards say 30 days; its FAQ calls a Hobby plan "permanently free"), 50,000 and 10,000 a month with your own LLM key, and anything more, including graph memory, is a sales-negotiated Custom plan.
+5. The hosted **limits and billing** don't fit: on Mem0's pricing page, checked 10 December 2026, the free plan gives 10,000 adds and 1,000 retrievals a month (its cards say 30 days), 50,000 and 10,000 a month with your own LLM key, and anything more, including graph memory, is a sales-negotiated Custom plan.
 
 ## Mem0 alternatives at a glance
 
@@ -217,7 +217,7 @@ No. Mem0's v2-to-v3 migration guide says 'Graph memory is removed from the open-
 
 ### Is Mem0 free?
 
-The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan of 10,000 adds and 1,000 retrievals a month, and 50,000 and 10,000 a month once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Graph memory and higher limits are on sales-led Custom plans. Mem0's pricing page plan cards (read 10 December 2026) show Free and Custom only, with the free allowance for 30 days. Its FAQ on the same page still says paid plans start at $19/month and that the Pro plan is $249/month, and its comparison page says 'Starting from $19/month'. Mem0 has not said which is current, so we give no Mem0 paid price.
+The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan of 10,000 adds and 1,000 retrievals a month, and 50,000 and 10,000 a month once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Graph memory and higher limits are on sales-led Custom plans. Mem0's pricing page plan cards (read 10 December 2026) show Free and Custom only, with the free allowance for 30 days. Its comparison pages say 'Starting from $19/month'. Mem0 has not settled the paid price on its own pages, so we give no Mem0 paid price.
 
 ### Which Mem0 alternative is cheapest?
 

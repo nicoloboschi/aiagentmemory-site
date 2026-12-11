@@ -2,7 +2,7 @@
 
 > What is Mem0? How it extracts and stores agent memories, open source vs Platform, graph memory, setup, delete, and its pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Mem0** ("mem-zero") is an open-source memory layer for AI agents (Apache 2.0 library, as of 8 December 2026). It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
@@ -171,7 +171,7 @@ Mem0 changed its Platform pricing on 26 October 2026. The [pricing page](https:/
 
 After 30 days without a key, stored memories stay and search keeps working up to 1,000 calls a month, but new adds return an error. Users who signed up before 26 October had until 25 November 2026 for their first 30 days, a date now past. If your key fails, Mem0 doesn't fall back to its own: the add fails, and you resend it after fixing the key.
 
-**Mem0's paid price is not settled.** The pricing page's plan cards (live read, 10 December 2026, 22:27 UTC) show Free and Custom only. Its FAQ on the same page still says paid plans "start at $19/month" and that the Pro plan is $249 a month with 500,000 adds. Its comparison page says "Starting from $19/month". The table above follows the plan cards. Check the live page before you budget.
+**Mem0's paid price is not settled.** The pricing page's plan cards (live read, 10 December 2026, 22:27 UTC) show Free and Custom only. Its comparison pages say "Starting from $19/month". The table above follows the plan cards. Check the live page before you budget.
 
 **What your own key costs.** Mem0's [BYOK guide](https://docs.mem0.ai/platform/features/byok) tested extraction models on LoCoMo (Mem0's own runs) and gives these picks. Embeddings, search and reranking still run on Mem0's side.
 
@@ -231,7 +231,7 @@ Yes. The mem0ai library and the self-hosted server are Apache 2.0 on GitHub (mem
 
 ### How much does Mem0 cost?
 
-Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls paid by Mem0; after that you connect your own OpenAI, Anthropic, Azure OpenAI or OpenRouter key and get 50,000 adds and 10,000 retrievals a month, with optional usage-based billing past that. Custom plans are sales-led and include graph memory and Dream. The old Starter, Growth and Pro plans are no longer sold to new accounts (pricing FAQ, read 8 December 2026). The open-source library is free; you pay only for your own LLM, embedder and vector store. Mem0's pricing page plan cards show only Free and Custom (read 10 December 2026, 22:27 UTC). Its FAQ on the same page still says paid plans 'start at $19/month' and that the Pro plan is $249 a month with 500,000 adds. Its comparison page says 'Starting from $19/month'. Mem0 has not said which is current, so this page follows the plan cards until it does.
+Since 26 October 2026 the Mem0 Platform has two plans. Free gives 10,000 adds and 1,000 retrievals a month for the first 30 days with model calls paid by Mem0; after that you connect your own OpenAI, Anthropic, Azure OpenAI or OpenRouter key and get 50,000 adds and 10,000 retrievals a month, with optional usage-based billing past that. Custom plans are sales-led and include graph memory and Dream. The old Starter, Growth and Pro plans are no longer sold to new accounts (pricing FAQ, read 8 December 2026). The open-source library is free; you pay only for your own LLM, embedder and vector store. Mem0's pricing page plan cards show only Free and Custom (read 10 December 2026, 22:27 UTC). Its comparison pages say 'Starting from $19/month'. This page follows the plan cards, which show no dollar price.
 
 ### Which LLM and embedding model does Mem0 use by default?
 

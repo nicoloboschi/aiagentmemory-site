@@ -2,7 +2,7 @@
 
 > Zep vs Mem0 compared (Dec 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
 
-Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Short answer (checked 10 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
@@ -95,7 +95,7 @@ This is where the two diverge most.
 
 ## Pricing
 
-Zep's prices below were re-read on getzep.com/pricing on 9 and 10 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too; on 10 December the Flex and Flex Plus lines were read again in the page text) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Zep's page also lists Agent Skills as free on every plan until 4 January 2027; that does not change the credit prices in the table. Mem0's pricing page, read on 10 December 2026, shows a Free plan and Custom plans in its plan cards. Its FAQ text on the same page (read the same day) mentions a $19 a month plan and a $249 Pro plan with 500,000 adds. Those two figures are not on the cards, so this article does not use them until Mem0 confirms them.
+Zep's prices below were re-read on getzep.com/pricing on 9 and 10 December 2026 (rollover, auto top-up at 20% and the per-episode billing rule checked too; on 10 December the Flex and Flex Plus lines were read again in the page text) and still match (Free 10,000 credits, Flex $125 a month, Flex Plus $375 a month, Enterprise custom). Zep's page also lists Agent Skills as free on every plan until 4 January 2027; that does not change the credit prices in the table. Mem0's pricing page, read on 10 December 2026, lists a Free plan and Custom plans. Its comparison pages say 'Starting from $19/month'. This article does not use a Mem0 paid price.
 
 | | Zep Cloud | Mem0 Platform | Hindsight |
 |---|---|---|---|
@@ -251,7 +251,7 @@ Each vendor's own numbers favour itself. Zep's page, read 8 December 2026, repor
 
 ### What does Mem0 cost?
 
-Mem0's pricing page, read on 10 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans in its plan cards. Its FAQ text on the same page still names a $19 a month plan and a $249 Pro plan with 500,000 adds, and its comparison page says 'Starting from $19/month'. Those paid figures are not on the plan cards, so we list only Free and Custom in our tables. Custom plans are sales-led, so check the live page before you budget.
+Mem0's pricing page, read on 10 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans in its plan cards. Its comparison pages say 'Starting from $19/month'. We list only Free and Custom in our tables. Custom plans are sales-led, so check the live page before you budget.
 
 ### Which does better on temporal questions, Zep or Hindsight?
 

@@ -154,7 +154,7 @@ Hindsight's [benchmark site](https://benchmarks.hindsight.vectorize.io/) reports
 | BEAM 10M tokens | **64.1** | 48.6 |
 | Tokens per retrieval (Mem0's measurement) | 24K-44K | **under 7K** |
 
-The site also lists PersonaMem 32K at 86.6, BEAM 100K at 75, BEAM 500K at 71.1 and LifeBench EN at 71.5. All of these are vendor-run. The pattern is the useful part: the two systems are within half a point on the short tests, and the gap opens as histories get longer. Supermemory's LongMemEval score is 85.2 on the same Mem0 page.
+The site also lists PersonaMem 32K at 86.6, BEAM 100K at 73.4, BEAM 500K at 71.1 and LifeBench EN at 71.5. All of these are vendor-run. The pattern is the useful part: the two systems are within half a point on the short tests, and the gap opens as histories get longer. Supermemory's LongMemEval score is 85.2 on the same Mem0 page.
 
 The paper reports earlier results on LongMemEval and LoCoMo:
 

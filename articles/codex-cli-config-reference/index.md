@@ -1,8 +1,8 @@
 # Codex CLI Config Reference: config.toml Keys (2026)
 
-> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 10 December 2026, with the config changes in releases 0.171.0 to 0.175.0.
+> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 10 December 2026, with the config changes in releases 0.171.0 to 0.177.0.
 
-Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Codex CLI reads its settings from `config.toml`.** The main file is `~/.codex/config.toml`. Set a key there and every project uses it. Put a `.codex/config.toml` in a repo to change one project only. This page lists the keys people change most, their allowed values and defaults, using OpenAI's configuration reference (checked 2026-11-10, and re-read 4 to 10 December 2026 for the rows, memory keys, feature flags and precedence below). Built-in memories are one key group; the [Codex memory guide](/articles/codex-memory/) covers how they behave.
@@ -144,10 +144,12 @@ The memory extraction and consolidation models can be set with `memories.extract
 
 ## Config changes in recent releases
 
-Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.175.0, read from the GitHub release list on 9 December 2026. Pre-release builds such as 0.177.0-alpha.2 (9 December) are left out. Of these, only `tui.max_conversation_width` is in OpenAI's configuration reference copy (read 10 December). Check the reference again before you rely on the others.
+Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.177.0, read from the GitHub release list on 11 December 2026. Pre-release builds such as 0.178.0-alpha.3 (11 December) are left out. Of these, only `tui.max_conversation_width` is in OpenAI's configuration reference copy (read 10 December). Check the reference again before you rely on the others.
 
 | Release (date) | Change | Where |
 |---|---|---|
+| 0.177.0 (11 Dec 2026) | No config key in its feature or fix notes | — |
+| 0.176.0 (10 Dec 2026) | Approval requests now go to you by default; automatic review is still set with `approvals_reviewer` | `config.toml` (#66480) |
 | 0.175.0 (9 Dec 2026) | `tui.max_conversation_width` limits the width of conversations and the prompt box on wide terminals | `config.toml` (#65216) |
 | 0.175.0 (9 Dec 2026) | `-c` / `--config` is deprecated and limited to legacy keys; other settings need a dedicated flag or `config.toml` | Command line (#65357) |
 | 0.175.0 (9 Dec 2026) | Agent plugins can declare hooks in `plugin.json`, using the same approval flow as other hooks | `plugin.json` (#65316) |
@@ -220,7 +222,7 @@ web_search defaults to cached: an OpenAI-maintained index with no live web acces
 
 ### Which Codex config keys changed in the latest releases?
 
-In Codex 0.175.0 (9 December 2026), tui.max_conversation_width sets the width of the conversation on wide terminals, and -c / --config is deprecated for every key except the legacy ones, so put other settings in config.toml. Release 0.174.0 (4 December) added features.tui_workspace, and 0.173.0 (2 December) added features.daemon_updates = false for managed setups. The OpenAI reference copy read on 10 December has tui.max_conversation_width, but not features.tui_workspace or features.daemon_updates, so those two come from the release notes only. The full dated list is below.
+In Codex 0.176.0 (10 December 2026), approval requests go straight to you by default, and automatic review is set with approvals_reviewer. Codex 0.177.0 (11 December) lists no config key in its notes. Before that, in 0.175.0 (9 December 2026), tui.max_conversation_width sets the width of the conversation on wide terminals, and -c / --config is deprecated for every key except the legacy ones, so put other settings in config.toml. Release 0.174.0 (4 December) added features.tui_workspace, and 0.173.0 (2 December) added features.daemon_updates = false for managed setups. The OpenAI reference copy read on 10 December has tui.max_conversation_width, but not features.tui_workspace or features.daemon_updates, so those two come from the release notes only. The full dated list is below.
 
 ### How long can an AGENTS.md file be in Codex?
 

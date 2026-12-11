@@ -29,7 +29,7 @@ Sources: [Hindsight on GitHub](https://github.com/vectorize-io/hindsight), [Hind
 
 | Test | Hindsight | Cognee | Who ran it |
 |---|---|---|---|
-| BEAM 100K | 75 | 0.79 | Each vendor |
+| BEAM 100K | 73.4 | 0.79 | Each vendor |
 | BEAM 1M | 73.9 | not reported | Hindsight's benchmarks site |
 | BEAM 10M | 64.1 | 0.67, exploratory | Each vendor |
 | LongMemEval S | 94.6 | not in its README or BEAM report | Hindsight's benchmarks site |
@@ -96,7 +96,7 @@ Cognee is an Apache 2.0 memory platform that builds a knowledge graph from docum
 
 ### Which scores higher on BEAM, Cognee or Hindsight?
 
-Cognee reports 0.79 on BEAM 100K and 0.67 on BEAM 10M, in its own report. Hindsight reports 75 on BEAM 100K, 73.9 on BEAM 1M and 64.1 on BEAM 10M, on its benchmarks site. Both are vendor-run. Cognee calls its 10M result exploratory, because it chose its retrieval settings on the same questions it scored.
+Cognee reports 0.79 on BEAM 100K and 0.67 on BEAM 10M, in its own report. Hindsight reports 73.4 on BEAM 100K, 73.9 on BEAM 1M and 64.1 on BEAM 10M, on its benchmarks site. Both are vendor-run. Cognee calls its 10M result exploratory, because it chose its retrieval settings on the same questions it scored.
 
 ### Can Cognee run without an LLM key?
 
