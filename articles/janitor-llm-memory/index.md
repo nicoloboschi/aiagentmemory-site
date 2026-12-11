@@ -84,7 +84,7 @@ Janitor's [changelog](https://janitorai.com/news/changelog/), read 11 December 2
 | 23 Apr | "Long chats and context fixed": long chats stop failing with "unk" errors | Janitor gives no new size |
 | 12 May | "JLLM Improvements" | No details given |
 | 19 Aug | A chat memory test "leaked" to every user; memory is back to normal | "Memory replaces old messages" is now opt-in and off by default |
-| 20 Aug | Deleting a message that memory covered also cleared the memory; fixed, and memory restored on about 15,000 chats | Memories made after 18 August that had been overwritten are not restored |
+| 20 Aug | Deleting a message that memory covered also cleared the memory; fixed, and memory restored on about 15,000 chats. Also fixed: long memories that failed to summarize with a "context exceeds the limit" error (20 August entry, read 11 Dec 2026) | Memories made after 18 August that had been overwritten are not restored |
 | 27 Oct | Chat list redesign: rename chats, short chat summaries (off by default) | Summaries do not change what the bot reads |
 | 4 Dec | Custom character bio layouts (newest entry) | No memory change |
 
@@ -116,8 +116,8 @@ Its tips: keep one verb tense, because switching "confuses the model's understan
 
 | Setup | Context, per Janitor | Notes |
 |---|---|---|
-| Free JLLM | About 8K-9K tokens | Help center and subscription FAQ |
-| Janitor+ | '5x more context for better memory' (Janitor's subscription FAQ, 25 June 2026 update, read 7 Dec 2026) | No token figure in Janitor's pages; 5x the free window would be about 45K (our arithmetic) |
+| Free JLLM | About 8K-9K tokens | Help center (8,000 to 9,000); the subscription FAQ says "around 9k tokens" (FAQ updated 25 June 2026, read 11 Dec 2026) |
+| Janitor+ | '5x more context for better memory' (Janitor's subscription FAQ, 25 June 2026 update, read 11 Dec 2026) | No token figure in Janitor's pages; 5x the free window would be about 45K (our arithmetic) |
 | Proxy to DeepSeek (external model) | 1 million tokens for deepseek-v4-pro and deepseek-flash ([DeepSeek pricing page](https://api-docs.deepseek.com/quick_start/pricing), read 7 Dec 2026) | Janitor's pages we read do not say whether it caps a proxy's window |
 | Proxy (any external model) | Set by that model and its provider | Janitor's proxy guides are listed in its help center; the pages we could open do not give a figure |
 
@@ -169,7 +169,7 @@ JLLM is JanitorLLM, the free model built into Janitor AI. Janitor's help center 
 
 ### How much memory does Janitor AI have?
 
-Janitor's help center puts the free JanitorLLM (JLLM) context at around 8,000 to 9,000 tokens. That budget holds the bot's permanent definition, your Chat Memory and recent messages together. Janitor+ includes '5x more context for better memory' (Janitor's subscription FAQ, updated 25 June 2026, read 7 December 2026), but that FAQ gives no token figure. Five times the free window would be about 45,000 tokens; that is our arithmetic, not a Janitor number. With a proxy, the limit is the external model's own window.
+Janitor's help center puts the free JanitorLLM (JLLM) context at around 8,000 to 9,000 tokens. That budget holds the bot's permanent definition, your Chat Memory and recent messages together. Janitor+ includes '5x more context for better memory' (Janitor's subscription FAQ, updated 25 June 2026, read 11 December 2026), but that FAQ gives no token figure for Janitor+. Five times the free window would be about 45,000 tokens; that is our arithmetic, not a Janitor number. With a proxy, the limit is the external model's own window.
 
 ### How do I make Janitor AI remember things?
 
