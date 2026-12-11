@@ -136,7 +136,7 @@ Both companies publish a head-to-head page that picks the other as the rival. Th
 
 | | Zep's page (getzep.com/mem0-alternative, read 8 December 2026) | Mem0's page (mem0.ai/compare/mem0-vs-zep, published 8 July 2026) |
 |---|---|---|
-| LoCoMo | Zep **94.7%** vs mem0 91.6% (1,540 questions) | Zep **83** (its benchmark card); Mem0 92.5 |
+| LoCoMo | Zep **94.7%** vs mem0 91.6% (1,540 questions) | Zep **80.32** in its table and **83** on its benchmark card; Mem0 92.5 |
 | LongMemEval | Zep 90.2% vs mem0 90.4% (top-50 retrieval) | Zep 71.2 (GPT-4o); Mem0 94.4 |
 | Retrieval speed | LoCoMo 87 ms vs 3,060 ms; LongMemEval 104 ms vs 2,470 ms (p50) | Not published |
 | Tokens per retrieval | LoCoMo 5,760 vs 6,956; LongMemEval 4,408 vs 6,787 | Mem0 under 7,000 on average |
@@ -157,7 +157,7 @@ Neither page mentions Hindsight. The Hindsight figures in this article come from
 | GPT-6 Luna | 92% | 80% | 51% |
 | Claude Opus 5.5 | 95% | 95% | 87% |
 
-Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti marked Kuzu deprecated in v0.29.2 (8 June 2026) and removed the driver in 0.32.0 (its release notes; the 0.32.1 patch came on 24 November 2026), so that exact setup is no longer one Graphiti ships. The paper's own summary: Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
+Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti marked Kuzu deprecated in v0.29.2 (8 June 2026) and removed the driver in 0.32.0 (breaking change #2151 in its release notes; GitHub has no separate 0.32.0 release, because the 0.32.1 patch replaced it on 24 November 2026; checked 11 December 2026), so that exact setup is no longer one Graphiti ships. The paper's own summary: Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
 
 ## Temporal questions in LongMemEval
 
@@ -180,7 +180,7 @@ It's the strongest pick when:
 
 - **Histories are long.** Its BEAM 1M and 10M leads over Mem0 (+9.8 and +15.5 points, from Mem0's own page) are its clearest measured lead over Mem0, and they come from Mem0's own comparison page.
 - **You left Zep for self-hosting.** Zep stopped maintaining Community Edition in April 2025 (see above); Hindsight is a full memory server on PostgreSQL, so you don't operate Neo4j or build users and context assembly the way you would with Graphiti.
-- **Your memories hold personal data or secrets.** An opt-in Memory Defense setting scans each retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage. It is off unless a bank turns it on, and it only catches what those patterns match.
+- **Your memories hold personal data or secrets.** An opt-in Memory Defense setting scans each retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage. It is off unless a bank turns it on, and it only catches what those patterns match. Hindsight's pricing page lists Memory Defense under Enterprise (read 10 December 2026), so ask Vectorize which plan includes it.
 - **The agent should learn, not just recall.** **Observations** merge related facts into evidence-backed beliefs that get refined as facts change, and **mental models** keep standing answers up to date in the background.
 - **You build coding agents or use a framework.** One Coding Agents package covers 22 CLI agents, including Claude Code, Codex, Cursor and Copilot. There is also an MCP server, and integrations for LangGraph, CrewAI and the OpenAI Agents SDK.
 
@@ -243,7 +243,7 @@ No. Mem0's migration guide says graph memory 'is removed from the open-source SD
 
 ### Why do Zep and Mem0 report different LoCoMo scores for Zep?
 
-Each company ran its own setup. Mem0's comparison page shows Zep at 83 on LoCoMo (its benchmark card, read 9 December 2026), and Zep's own page, read 8 December 2026, reports 94.7% against 91.6% for mem0 on 1,540 questions. Mem0's 2025 paper had Zep at 65.99%, and Zep's May 2025 rebuttal gave 75.14%. Pick the setup that matches your own app before you trust any of these.
+Each company ran its own setup. Mem0's comparison page shows Zep at 80.32 on LoCoMo in its table and 83 on its benchmark card (both read 11 December 2026), and Zep's own page, read 8 December 2026, reports 94.7% against 91.6% for mem0 on 1,540 questions. Mem0's 2025 paper had Zep at 65.99%, and Zep's May 2025 rebuttal gave 75.14%. Pick the setup that matches your own app before you trust any of these.
 
 ### Which is faster, Zep or Mem0?
 
