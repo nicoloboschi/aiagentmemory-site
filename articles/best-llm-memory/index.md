@@ -168,7 +168,7 @@ Its clearest data-backed lead is on long histories: 73.9 vs Mem0's 64.1 on BEAM 
 
 ## Which is the best LLM memory?
 
-No system wins on every axis, and the published benchmarks can't settle it. The deciding factors are usually license and hosting, the shape of your data, and how much infrastructure you're willing to run. If your agent's histories run into the millions of tokens, Hindsight reports the clearest lead over Mem0 (73.9 vs 64.1 on BEAM 1M). If you want graph, temporal recall and consolidation in a fully open-source server, Hindsight's MIT release includes them. Two limits to weigh: Hindsight publishes no compliance certifications that we found, where Mem0's site lists SOC 2 Type I and HIPAA Ready; and Memory Defense, its secret and PII scan, is listed under Enterprise on its pricing page (hindsight.ai/pricing, checked 10 December 2026), so check your plan before you rely on it. If the smallest prompt per retrieval matters most, Mem0. The [decision guide by use case](/articles/best-ai-memory-framework/) walks through those choices, and [open-source memory systems compared](/articles/open-source-memory-systems-compared/) covers repo activity, stars and languages.
+No system wins on every axis, and the published benchmarks can't settle it. The deciding factors are usually license and hosting, the shape of your data, and how much infrastructure you're willing to run. If your agent's histories run into the millions of tokens, Hindsight reports the clearest lead over Mem0 (73.9 vs 64.1 on BEAM 1M). If you want graph, temporal recall and consolidation in a fully open-source server, Hindsight's MIT release includes them. Two limits to weigh: Hindsight publishes no compliance certifications that we found, where Mem0's site lists SOC 2 Type I and HIPAA Ready; and Memory Defense, its secret and PII scan, is listed under Enterprise on its pricing page (hindsight.ai/pricing, read 11 December 2026), so check your plan before you rely on it. If the smallest prompt per retrieval matters most, Mem0. The [decision guide by use case](/articles/best-ai-memory-framework/) walks through those choices, and [open-source memory systems compared](/articles/open-source-memory-systems-compared/) covers repo activity, stars and languages.
 
 
 ## FAQ
@@ -240,6 +240,10 @@ Hindsight has the most direct package: one npm package, @vectorize-io/hindsight-
 ### What is the best long-term memory for an LLM?
 
 It depends on the job. Fact extraction systems like Mem0 or Supermemory suit user personalization, temporal graphs like Zep or Graphiti suit changing facts, and systems like Hindsight or Letta target agents that learn over time. For very long histories, Hindsight reports 73.9 on BEAM 1M, against 64.1 for Mem0 on Mem0's own comparison page. past.dev's own run reports 90.65 on BEAM 1M, so no single BEAM number settles the choice. Test two candidates on your own data.
+
+### How do I cut memory cost and prompt size in an LLM memory system?
+
+Four levers, each from a vendor's own docs. (1) Cap what comes back: Hindsight returns about 24K to 44K tokens per retrieval by default, by Mem0's own measure, so set max_tokens lower; Mem0 measures under 7K. (2) Skip the LLM call on write: Hindsight's chunks retain mode stores text without an extraction call, while its default modes call an LLM on every write. (3) Turn off background consolidation: HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false stops it, and you call its consolidate endpoint yourself when you want it. (4) Keep the always-loaded part small: Letta loads only the root memory files on every turn and opens subfolders on demand, and Honcho's context() reads are free on its pricing page. Measure each change on your own workload. The only cost-per-task figures on this page come from one harness each: DolphinBench (run by Mem0's team) and Vectorize's coding benchmark.
 
 ### How do I compare LLM memory systems fairly?
 
