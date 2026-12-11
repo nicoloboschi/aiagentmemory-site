@@ -2,7 +2,7 @@
 
 > LLM memory comparison table: Mem0, Zep/Graphiti, Letta, Cognee, LangMem, Supermemory, Hindsight, Honcho: license, storage, retrieval, hosting, benchmarks.
 
-Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Short answer (checked 10 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Pick by need: Hindsight if you want an MIT server with the full feature set and the largest published lead over Mem0 on long histories (73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page). Mem0 if the smallest prompt per retrieval matters most (under 7K tokens by its own measure, against Hindsight's 24K to 44K). Zep, a managed temporal graph, or Letta, agents that edit their own memory files, if you want a hosted service or a different shape of memory.
@@ -60,23 +60,23 @@ Each price below is from the vendor's own pricing page, read on 7 to 10 December
 
 Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/pricing (the older letta-code/pricing address redirects there), honcho.dev (home page prices), hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
 
-### Repo check, 10 December 2026
+### Repo check, 11 December 2026
 
-Stars, licences and last-push dates were read on 10 December 2026 from the GitHub API for all eleven repos (about 11:30 UTC; the API's own last-push times are in UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. Hindsight's count rose from 68,349 at about 00:45 UTC on 10 December to 69,002 at about 11:30 UTC.
+Stars, licences and last-push dates were read on 11 December 2026 from the GitHub API for all eleven repos (about 04:07 UTC; the API's own last-push times are in UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. Hindsight's count rose from 69,002 at about 11:30 UTC on 10 December to 69,793 at about 04:07 UTC on 11 December.
 
-| Project (GitHub repo) | Stars (10 Dec) | License | Last push (10 Dec pull) |
+| Project (GitHub repo) | Stars (11 Dec) | License | Last push (11 Dec pull) |
 |---|---|---|---|
-| mem0ai/mem0 | 70,291 | Apache-2.0 | 9 Dec 2026 |
-| getzep/graphiti | 33,442 | Apache-2.0 | 9 Dec 2026 |
-| letta-ai/letta-code | 3,994 | Apache-2.0 | 10 Dec 2026 |
-| topoteretes/cognee | 33,921 | Apache-2.0 | 10 Dec 2026 |
-| langchain-ai/langmem | 1,819 | MIT | 8 Dec 2026 |
-| supermemoryai/supermemory | 32,159 | MIT | 10 Dec 2026 |
-| hindsightai/hindsight (old vectorize-io link redirects) | 69,002 | MIT | 10 Dec 2026 |
-| plastic-labs/honcho | 8,450 | AGPL-3.0 | 9 Dec 2026 |
-| MemTensor/MemOS | 12,614 | Apache-2.0 | 10 Dec 2026 |
+| mem0ai/mem0 | 70,326 | Apache-2.0 | 9 Dec 2026 |
+| getzep/graphiti | 33,459 | Apache-2.0 | 10 Dec 2026 |
+| letta-ai/letta-code | 4,000 | Apache-2.0 | 11 Dec 2026 |
+| topoteretes/cognee | 33,940 | Apache-2.0 | 10 Dec 2026 |
+| langchain-ai/langmem | 1,819 | MIT | 10 Dec 2026 |
+| supermemoryai/supermemory | 32,167 | MIT | 11 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 69,793 | MIT | 11 Dec 2026 |
+| plastic-labs/honcho | 8,456 | AGPL-3.0 | 11 Dec 2026 |
+| MemTensor/MemOS | 12,621 | Apache-2.0 | 11 Dec 2026 |
 | MemoriLabs/Memori | 18,375 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
-| volcengine/OpenViking | 43,473 | AGPL-3.0 | 10 Dec 2026 |
+| volcengine/OpenViking | 43,511 | AGPL-3.0 | 11 Dec 2026 |
 
 Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026). For download counts of the memory libraries in this table, see [memory library statistics](/articles/memory-library-statistics/).
 
@@ -187,11 +187,11 @@ Mem0 is a library you call, or a hosted platform, that extracts facts into a vec
 
 ### What is OpenViking, and how does it compare?
 
-OpenViking (volcengine/OpenViking, AGPL-3.0, 43,341 GitHub stars on 8 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is open source. Its own page is /articles/openviking-agent-memory/.
+OpenViking (volcengine/OpenViking, AGPL-3.0, 43,511 GitHub stars on 11 December 2026) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is open source. Its own page is /articles/openviking-agent-memory/.
 
 ### What is Honcho's memory, and how does it score?
 
-Honcho (Plastic Labs, AGPL-3.0, 8,424 GitHub stars on 8 December 2026) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
+Honcho (Plastic Labs, AGPL-3.0, 8,456 GitHub stars on 11 December 2026) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
 
 ### What is an AI agent memory engine?
 

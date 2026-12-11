@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Short answer (checked 10 December 2026):** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
+**Short answer (checked 11 December 2026):** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
 
-Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 8, 9 and 10 December 2026 via the Jina reader; on 10 December it adds the Dot note and the Improved Memory wording; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
+Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 8, 9, 10 and 11 December 2026 via the Jina reader; on 11 December the temporary-chat section adds the Unpersonalized choice; on 10 December it adds the Dot note and the Improved Memory wording; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 10 December 2026).
 
@@ -51,8 +51,8 @@ The Memory help page is clear on the points that matter for comparison:
 - **Sources panel.** When a reply uses personal context, Sources can show the past chat, saved memory, file or email behind it. You can mark a source relevant or not, or pick "Don't mention this again", which cuts future references but does not delete the source. Sources are not shown on a shared link (read 9 December 2026 with the Jina reader).
 - **Two memory styles.** The page describes Improved Memory, which keeps a broader summary of relevant context, and legacy saved memories, which are a list of single items. Where the option exists you can switch between them.
 - **Deletion.** Deleting a chat does not automatically delete the separate saved memory made from it. You have to delete the memory and the chat, and remove the information from other sources too. "Delete and turn off memory" removes what the summary shows and turns Memory off, but it does not delete past chats. OpenAI may keep logs of deleted saved memories for up to 30 days.
-- **Separate memory.** The same help page says OpenAI's Dot product has its own memory, which stays on even when Memory is turned off in ChatGPT.
-- **Temporary chats.** They do not create or update memories.
+- **Separate memory.** The same help page says OpenAI's Dot product has its own memory, which stays on even when Memory is turned off in ChatGPT. With Memory off, the dot stops taking new memories from your ChatGPT chats and files.
+- **Temporary chats.** They do not create or update memories. Before one starts, you can choose Unpersonalized, which keeps existing memories and custom instructions out of it. Saving a temporary chat turns it into a regular chat that follows your personalization settings.
 - **Training.** For personal accounts, OpenAI may use chats and remembered information to improve models while "Improve the model for everyone" is on. You can turn it off in Data controls.
 - **Workspaces.** In ChatGPT for Healthcare and in ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default and is not covered by the BAA.
 
@@ -127,6 +127,10 @@ No public API for it was found. OpenAI's Memory help page describes memory insid
 ### What are the limits of ChatGPT memory?
 
 Memory does not keep every detail from every chat, and ChatGPT decides what is relevant. Temporary chats do not create memories. Deleting a chat does not delete the saved memory made from it, so you must delete both. In ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default.
+
+### Can I keep one ChatGPT chat out of memory?
+
+Yes, for a chat you start now. Start a temporary chat and choose Unpersonalized before the first message, so it does not use existing memories or custom instructions. Temporary chats never create or update memories. If you save one later, it becomes a regular chat and follows your personalization settings. Source: OpenAI's Memory help page, read 11 December 2026 through the Jina reader.
 
 ### What is the difference between ChatGPT saved memories and chat history?
 
