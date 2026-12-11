@@ -28,7 +28,7 @@ The CoALA framework ([Sumers et al., 2023](https://arxiv.org/abs/2309.02427)) sp
 | **Explicit: prompts** | System prompt, instruction files | "Always run tests before opening a PR" | Edits by a developer, or prompt optimization from feedback | Cheap; easy to version and roll back |
 | **Explicit: skills** | Skill files loaded on demand | A `SKILL.md` describing how to file an expense report | Added by people or saved by the agent | Cheap; loaded only when relevant |
 
-CoALA makes two points that still hold (both quotes match the paper's HTML text, checked 8 December 2026). First, procedural memory can't start empty: "procedural memory must be initialized by the designer." Second, writing to it is "significantly riskier than writing to episodic or semantic memory, as it can easily introduce bugs or allow an agent to subvert its designers' intentions."
+CoALA makes two points that still hold (both quotes match the paper's HTML text, checked 8 and 11 December 2026). First, procedural memory can't start empty: "procedural memory must be initialized by the designer." Second, writing to it is "significantly riskier than writing to episodic or semantic memory, as it can easily introduce bugs or allow an agent to subvert its designers' intentions."
 
 LangGraph's docs add a practical note: agents rarely change their weights or code, but "it is more common for agents to modify their own prompts."
 
@@ -56,7 +56,7 @@ Three lines of work show agents building procedural memory from experience, with
 
 ### Memp: build, retrieve and update procedures
 
-[Memp](https://arxiv.org/abs/2508.06433) (Fang et al., 2025) distills past trajectories into two forms: step-by-step instructions and higher-level, script-like abstractions. It studies build, retrieval and update strategies separately, including a regimen that "updates, corrects, and deprecates" entries. On TravelPlanner and ALFWorld, success rates rose as the repository improved. In the paper's build-policy table (Table 1, re-read 6 December 2026), GPT-4o's ALFWorld test score went from 42.14 with no memory to 77.86 with its proceduralization granularity, and to 74.29 with raw trajectories only (Fang et al., [arXiv 2508.06433](https://arxiv.org/abs/2508.06433), Table 1). These are the authors' own runs on one benchmark, on the paper's scale. Procedural memory built with a stronger model also helped when moved to a weaker one.
+[Memp](https://arxiv.org/abs/2508.06433) (Fang et al., 2025) distills past trajectories into two forms: step-by-step instructions and higher-level, script-like abstractions. It studies build, retrieval and update strategies separately, including a regimen that "updates, corrects, and deprecates" entries. On TravelPlanner and ALFWorld, success rates rose as the repository improved. In the paper's build-policy table (Table 1, re-read 11 December 2026), GPT-4o's ALFWorld test score went from 42.14 with no memory to 77.86 with its proceduralization granularity, and to 74.29 with raw trajectories only (Fang et al., [arXiv 2508.06433](https://arxiv.org/abs/2508.06433), Table 1). These are the authors' own runs on one benchmark, on the paper's scale. Procedural memory built with a stronger model also helped when moved to a weaker one.
 
 A related approach, ReasoningBank (Ouyang et al., Google, [arXiv 2509.25140](https://arxiv.org/abs/2509.25140), ICLR 2026), distills reasoning strategies from an agent's self-judged successful and failed runs, which sits between episodic and procedural memory. Its headline numbers come from the WebArena-Shopping subset with Gemini-2.5-flash; the paper also has a Gemini-2.5-pro table (paper text re-read 6 December 2026). Success was 46.5% with success-only traces and 49.7% once failures were included (its Section 5). Its MaTTS method, which spends extra compute per task, lifted success from 49.7 at k = 1 to 55.1 at k = 5 with parallel scaling (its Section 4.3; 55.1 is the best of five runs, while its Section 4.4 gives a single-run Pass@1 of 53.0 at k = 5). These are the authors' own results, not independent ones.
 
@@ -80,7 +80,7 @@ Two findings matter for anyone designing writable procedural memory. First, Anth
 
 ## Four 2026 papers on learned procedures, side by side
 
-Checked 10 December 2026 against each arXiv abstract. Every number is the authors' own, from their own runs.
+Checked 10 and 11 December 2026 against each arXiv abstract. Every number is the authors' own, from their own runs.
 
 | Paper (arXiv, date) | What it learns | Headline result (authors') | Caveat the authors give |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Mem0 is not in the table because its docs describe no procedure store. Its docs 
 
 - **Win: MIT, free to self-host.** The full server is MIT-licensed. Mental models and consolidation, the parts that write procedures, are in the open-source version, so you can run them on your own machine.
 - **Win: standing answers are cheap to read.** A mental model is kept up to date in the background, and reading it is a database read with no retrieval or LLM call. On Hindsight Cloud, a mental-model read is billed at $0.25 per 1M tokens; self-hosting is free under MIT. A skill file has to be found and loaded first.
-- **Win: standing answers can load at session start.** Hindsight's Coding Agents setting `sessionContext` puts the full content of chosen pages and mental models into the agent's context when a session starts (Coding Agents 0.9.0 post, 30 November 2026, read 10 December 2026; the post does not say in what order they load). The rule is in context before the first prompt, so the model does not have to search for it.
+- **Win: standing answers can load at session start.** Hindsight's Coding Agents setting `sessionContext` pins chosen pages and mental models into the agent's context when a session starts (Coding Agents 0.9.0, 30 November 2026). The model then reads the rule without having to search for it.
 - **Win: one package covers many coding agents.** Hindsight's Coding Agents package works with 22 CLI agents, including Claude Code, Codex and Cursor, so the same memory can reach more than one tool.
 - **Limit: writes cost more.** Retain and consolidation both call an LLM. Consolidation runs in the background after each retain, and also after a delete or update (observations and retain docs, checked 8 December 2026). No delay is documented, so you can't schedule when a procedure changes.
 - **Limit: review what the system wrote.** People don't edit mental models by hand the way they edit a SKILL.md. Check them before they steer the agent, and delete any that are wrong.
