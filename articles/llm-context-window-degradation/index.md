@@ -132,7 +132,7 @@ Anthropic's own numbers for this kind of cleanup come from its [context manageme
 
 A memory system goes further than summarization. It extracts facts from conversations, stores them outside the model, and recalls the relevant ones on later turns or in later sessions. The window stays small no matter how long the agent has been running.
 
-The Mem0 paper reports the size of the effect: compared with sending the full conversation, its approach cut p95 latency by 91% and token cost by more than 90% ([Chhikara et al., 2025](https://arxiv.org/abs/2504.19413)). That's the vendor's own benchmark, so treat it as an indication, not a guarantee.
+The Mem0 paper reports the size of the effect: compared with sending the full conversation, its approach cut p95 latency by 91% and token cost by more than 90% ([Mem0: building production-ready AI agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/), Chhikara et al., 2025, [arXiv 2504.19413](https://arxiv.org/abs/2504.19413)). That's the vendor's own benchmark, so treat it as an indication, not a guarantee.
 
 Open-source options take different approaches:
 

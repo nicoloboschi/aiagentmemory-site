@@ -77,7 +77,7 @@ The prompt matters more than the code. Tell the summarizer what must survive (id
 
 Memory systems compress differently. Instead of summarizing a conversation as prose, they **extract discrete facts** and store those, then retrieve only the few that match the next query.
 
-The [Mem0 paper](https://arxiv.org/abs/2504.19413) (Chhikara et al., 2025) measured the effect on the LoCoMo benchmark: compared with sending the full conversation, Mem0 "attains a 91% lower p95 latency and saves more than 90% token cost." These are the vendor's own numbers on one benchmark, but the direction holds generally: a handful of retrieved facts is far smaller than a transcript.
+The [Mem0: building production-ready AI agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/) paper (Chhikara et al., 2025, [arXiv 2504.19413](https://arxiv.org/abs/2504.19413)) measured the effect on the LoCoMo benchmark: compared with sending the full conversation, Mem0 "attains a 91% lower p95 latency and saves more than 90% token cost." These are the vendor's own numbers on one benchmark, but the direction holds generally: a handful of retrieved facts is far smaller than a transcript.
 
 The cost is a second kind of loss. A summary drops details; an extractor drops whole topics it didn't think were worth saving. Most systems keep the raw messages too, so they can be re-processed. This overlaps with [memory consolidation AI agents](/articles/memory-consolidation-ai-agents/), which merges and cleans extracted facts over time.
 

@@ -63,7 +63,7 @@ Reflections can cite other reflections, so the store becomes a tree: raw observa
 
 ### Extract and reconcile
 
-The [Mem0 paper](https://arxiv.org/abs/2504.19413) (Chhikara et al., 2025) describes a two-phase pipeline. An extraction phase pulls candidate facts from new messages. An update phase compares each fact with the most similar stored memories and has the LLM choose one of four operations: **ADD**, **UPDATE**, **DELETE** or **NOOP**.
+The [Mem0: building production-ready AI agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/) paper (Chhikara et al., 2025, [arXiv 2504.19413](https://arxiv.org/abs/2504.19413)) describes a two-phase pipeline. An extraction phase pulls candidate facts from new messages. An update phase compares each fact with the most similar stored memories and has the LLM choose one of four operations: **ADD**, **UPDATE**, **DELETE** or **NOOP**.
 
 Mem0 has since moved away from this. Its [v3 migration guide](https://docs.mem0.ai/migration/oss-v2-to-v3) describes the new extraction as "Single-pass ADD-only (one LLM call, no UPDATE/DELETE)." When information changes, the new fact is stored next to the old one, and retrieval ranks current information first. That shifts conflict handling from write time to read time.
 

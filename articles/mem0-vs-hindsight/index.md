@@ -17,9 +17,9 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Mem0 is an Apache 2.0 memory layer that uses an LLM to pull durable facts from conversations, stores them per user, agent or session, and returns the relevant ones on search. Hindsight is an MIT-licensed memory server from Vectorize that extracts facts, entities and time data into memory banks, searches them four ways in parallel, and reasons over them with a reflect operation.**
 
-**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It had 70,357 GitHub stars at 15:41 UTC on 11 December 2026 (GitHub API). Our page on [what Mem0 is](/articles/what-is-mem0-ai/) covers it in depth.
+**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It had 70,363 GitHub stars in the 20:54 UTC pull on 11 December 2026 (GitHub API). Our page on [what Mem0 is](/articles/what-is-mem0-ai/) covers it in depth.
 
-**[Hindsight](https://github.com/vectorize-io/hindsight)** runs as a Docker container, a pip-installed server, a Helm chart, an embedded Python server, or the managed Hindsight Cloud. It had 70,482 stars at 15:41 UTC on 11 December 2026 (GitHub API; the repo moved to `hindsightai/hindsight`). The two are level, and Hindsight is slightly ahead on that date. The [Hindsight overview](/articles/ai-memory-hindsight/) covers its design and limits.
+**[Hindsight](https://github.com/vectorize-io/hindsight)** runs as a Docker container, a pip-installed server, a Helm chart, an embedded Python server, or the managed Hindsight Cloud. It had 70,739 stars in the same 20:54 UTC pull (GitHub API; the repo moved to `hindsightai/hindsight`). The two are level, and Hindsight is slightly ahead on that date. The [Hindsight overview](/articles/ai-memory-hindsight/) covers its design and limits.
 
 Neither runs your agent. Your code (or a framework integration) calls them before and after model turns.
 
@@ -111,7 +111,7 @@ Both vendors publish scores, and both are self-run. Mem0's own [Mem0 vs Hindsigh
 | Tokens per retrieval, BEAM 1M | 6.7K | 43.6K |
 | Tokens per retrieval, BEAM 10M | under 7K | about 27K |
 
-Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), checked 8 December 2026 and again on 10 December 2026 (every figure in the two tables below matches the page), shows the top table with BEAM 10M tokens only. Its headline says Mem0's algorithm "leads across three major memory evaluations," but the same page's cards show Hindsight ahead on LongMemEval (94.6 vs 94.4) and BEAM 1M (73.9 vs 64.1). The cards are the numbers to quote. Its benchmark cards further down the same page show all four token counts, and the table above uses those.
+Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight), checked 8 December 2026 and again on 10 and 11 December 2026 (every figure in the two tables below matches the page), shows the top table with BEAM 10M tokens only. Its headline says Mem0's algorithm "leads across three major memory evaluations," but the same page's cards show Hindsight ahead on LongMemEval (94.6 vs 94.4) and BEAM 1M (73.9 vs 64.1). The cards are the numbers to quote. Its benchmark cards further down the same page show all four token counts, and the table above uses those.
 
 Hindsight's [benchmark site](https://benchmarks.hindsight.vectorize.io/) reports the same Hindsight scores (94.6 LongMemEval, 92 LoCoMo, 73.9 BEAM 1M, 64.1 BEAM 10M) but no token counts. The token columns are Mem0's measurements. Hindsight's README says research collaborators at Virginia Tech and The Washington Post reproduced its results. That is a reproduction by collaborators, not an independent audit.
 
@@ -147,7 +147,7 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 - **The agent should learn, not just look things up.** Observations merge facts into evidence-backed beliefs that get refined over time, and `reflect` answers questions that need reasoning across many memories.
 - **Questions name dates.** Since 1.3.1 (2 December 2026) recall reads the dates in a question with its own small model, hs-date-1 (MIT, about 1 ms on CPU, 16 languages, no LLM call). It scored 98.7% on 834 date tests Vectorize wrote for dateparser, which scored 91.0%. Those are Vectorize's own tests. Its post lists limits: whole days only, and personal events such as "my birthday" give no date.
 - **You run coding agents or a framework.** It has one Coding Agents package for 22 CLI agents, including Claude Code, Codex, Cursor and Copilot, an MCP server, and integrations for LangGraph, CrewAI, the OpenAI Agents SDK and others.
-- **You want a safety check before storage.** Its Memory Defense is opt-in: each retain is scanned against 45 secret and PII patterns, and a match is redacted or blocked before it is stored. Banks are isolated from each other. It catches leaked secrets and personal data, not a malicious instruction written in plain words (see [AI memory injection](/articles/ai-memory-injection/)).
+- **You want a safety check before storage.** Its Memory Defense is opt-in: each retain is scanned against 45 secret and PII patterns, and a match is redacted or blocked before it is stored. Banks are isolated from each other. Hindsight's pricing page lists Memory Defense under Enterprise, so do not count on it on the free or Cloud plans. It catches leaked secrets and personal data, not a malicious instruction written in plain words (see [AI memory injection](/articles/ai-memory-injection/)).
 - **You use a model from any provider.** Hindsight works with 25+ LLM providers, local ones included (Ollama, LM Studio and others), so the memory layer does not tie you to one vendor's model.
 
 **Mem0 is the stronger pick when:**
