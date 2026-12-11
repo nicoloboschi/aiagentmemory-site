@@ -1,6 +1,6 @@
 # Codex CLI Config Reference: config.toml Keys (2026)
 
-> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 10 December 2026, with the config changes in releases 0.171.0 to 0.177.1.
+> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 11 December 2026, with the config changes in releases 0.171.0 to 0.177.1.
 
 Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-11 · aiagentmemory.org
 
@@ -139,7 +139,7 @@ Codex memories are on a separate switch, `features.memories`, which is off by de
 | `memories.consolidation_service_tier` | default (Standard) | Service tier for the global pass |
 | `memories.dual_write` | not stated | With v1 selected, writes both stores; with v2 selected, only v2 is written |
 
-Checked against OpenAI's config reference on 4, 5, 6, 7, 8 and 9 December 2026: the defaults above still match. The 8 December read re-checked `web_search`, `analytics.enabled`, `oss_provider`, `history.persistence` and the memory keys, and added the two compaction keys. The reference text confirms that with v1 selected, `memories.dual_write` writes both stores, and with v2 selected only v2 is written.
+Checked against OpenAI's config reference on 4, 5, 6, 7, 8 and 9 December 2026: the defaults above still match. The 8 December read re-checked `web_search`, `analytics.enabled`, `oss_provider`, `history.persistence` and the memory keys, and added the two compaction keys. The reference text confirms that with v1 selected, `memories.dual_write` writes both stores, and with v2 selected only v2 is written. The live reference, read again on 11 December 2026, gives the same clamp ranges as the table: `memories.max_unused_days` 0 to 365, `memories.min_rollout_idle_hours` 1 to 48, `memories.max_rollout_age_days` 0 to 90, and `memories.consolidation_service_tier` defaults to `default` (Standard).
 The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
 
 ## Config changes in recent releases
