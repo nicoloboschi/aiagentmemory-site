@@ -2,7 +2,7 @@
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
-Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
@@ -122,7 +122,7 @@ The two Mem0 sources disagree by about a point on the new algorithm's scores. Th
 
 The README also says where its numbers come from: they "reflect Mem0's managed platform, which includes proprietary optimizations not available in the open-source SDK," and open-source users "should expect directionally similar gains but not identical numbers." So no README score is a score for the open-source SDK alone.
 
-Mem0 now reports 92.5 on LoCoMo and 94.4 on LongMemEval for the new algorithm, measured on its managed platform. Those figures aren't comparable with the paper's 66.88, since the judge setup, retrieval budget and models differ. On the same comparison pages, Mem0 lists [Hindsight](https://github.com/vectorize-io/hindsight), an MIT-licensed memory server, level on LongMemEval and LoCoMo but ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens), while returning several times more tokens per retrieval. Our [what is Mem0 guide](/articles/what-is-mem0-ai/) covers the current system.
+Mem0 now reports 92.5 on LoCoMo and 94.4 on LongMemEval for the new algorithm, measured on its managed platform. Re-read on 11 December 2026: the README still shows those two scores and 71.4 for the old algorithm, and the migration guide still shows 91.6 and 93.4. Those figures aren't comparable with the paper's 66.88, since the judge setup, retrieval budget and models differ. On the same comparison pages, Mem0 lists [Hindsight](https://github.com/vectorize-io/hindsight), an MIT-licensed memory server, level on LongMemEval and LoCoMo but ahead on the long-history BEAM test (73.9 vs 64.1 at 1M tokens), while returning several times more tokens per retrieval. Our [what is Mem0 guide](/articles/what-is-mem0-ai/) covers the current system.
 
 ## Mem0's LoCoMo scores, by who ran them
 

@@ -19,7 +19,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 |---|---|---|
 | Newest Letta Code release | v0.34.98, published 8 December 2026 at 18:56 UTC; still the newest on 10 Dec | releases API (10 Dec) |
 | Letta Code licence | Apache 2.0 | GitHub API (10 Dec) |
-| Letta Code stars | 4,000 (10 Dec 2026, about 22:30 UTC); 3,994 at about 11:30 UTC that day | GitHub API (10 Dec) |
+| Letta Code stars | 4,000 (11 Dec 2026; still 4,000 on 10 Dec, about 22:30 UTC); 3,994 at about 11:30 UTC on 10 Dec | GitHub API (10 and 11 Dec) |
 | `letta` server repository | 25,699 stars (10 Dec, about 11:30 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (10 Dec) and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
 | Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | docs.letta.com/pricing (re-read 9 Dec; no self-hosting fee listed) |
@@ -157,7 +157,7 @@ The method names and parameters above match `letta-client` 1.12.1. Check the pac
 
 ## Letta pricing and hosting
 
-Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/pricing) (the older `/letta-code/pricing` address redirects there), re-read 10 December 2026 (Free, Pro, Teams Pro and the sandbox rates match):
+Letta Code itself is Apache 2.0 and free to run. You pay your model provider, or use your own keys on any plan. Hosted plans, from the [Letta pricing page](https://docs.letta.com/pricing) (the older `/letta-code/pricing` address redirects there), re-read 11 December 2026 (Free, Pro, Teams Pro, the sandbox rates and the 1,000 credits = $1 line all match):
 
 | Plan | Price | What you get |
 |---|---|---|
@@ -288,6 +288,10 @@ The model you pick with /model, using your own keys from /connect. Background dr
 ### Is there a Letta Code 2.0?
 
 Not as of 9 December 2026. Letta Code's newest release is v0.34.98, published 8 December 2026 at 18:56 UTC (GitHub releases API, read 9 December 2026). The npm package @letta-ai/letta-code has the same latest tag, 0.34.98. The 100 most recent releases, back to v0.32.19 in late September, are all 0.3x tags, so searches for '2.0' most likely mean the memory and dreaming changes listed in this guide. Letta's deprecation notes say AgentFile (.af) import and export were removed.
+
+### What is the Letta AgentFile (.af) format, and is it still supported?
+
+AgentFile (.af) was Letta's file format for exporting an agent and importing it again. It is no longer supported in Letta Code: the letta-ai/letta-code README (read 11 December 2026) has a section titled 'AgentFile deprecation' that says export and import are deprecated and have been removed. Agent memory now lives in MemFS, a git repository of Markdown files, so the README's own guidance is the place to check for a replacement before you plan a move.
 
 ### How much does it cost to run Letta yourself?
 

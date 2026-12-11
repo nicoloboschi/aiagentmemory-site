@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 9 December 2026 per the GitHub API), with 8,450 GitHub stars on 10 December 2026 (GitHub API). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 11 December 2026 per the GitHub releases API), with 8,456 GitHub stars on 11 December 2026 (GitHub API). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
@@ -248,7 +248,7 @@ Hindsight disputes its 69.50 in the first table. Its [7 December post](https://h
 
 **Limits, stated plainly:**
 
-- **Write cost.** Hindsight Cloud retain is $10 per 1M tokens against Honcho's $2 ingestion, and Honcho's `context()` reads are free where Hindsight recall is $0.75 per 1M.
+- **Write cost.** Hindsight Cloud retain is $10 per 1M tokens against Honcho's $2 ingestion. Honcho's pricing page (re-read 11 December 2026) says "context reads are unlimited", where Hindsight recall is $0.75 per 1M tokens.
 - **Slower in DolphinBench.** Its median latency was 55.31 s against Honcho's 44.66 s in the same row.
 - **Context per retrieval.** Hindsight returns more context per retrieval by default; set `max_tokens` lower if that costs you.
 - **Peer model.** Honcho models what one peer knows about another. Hindsight's README lists no equivalent.
@@ -298,7 +298,7 @@ Honcho 3.8.0 needs one LLM provider to start. Set LLM_OPENAI_API_KEY and it uses
 
 ### Is Honcho AI memory the same as Honcho?
 
-On this page, yes. 'Honcho AI memory' is how many people search for Honcho, the memory service from Plastic Labs. Its Python package is honcho-ai (2.11.0 on PyPI, uploaded 4 December 2026, read 9 December 2026), its server is at github.com/plastic-labs/honcho (v3.8.0, released 4 December 2026), and its managed service is at honcho.dev. The Honcho home page (read 9 December 2026) prices it the same way as before.
+On this page, yes. 'Honcho AI memory' is how many people search for Honcho, the memory service from Plastic Labs. Its Python package is honcho-ai (2.11.0 on PyPI, uploaded 4 December 2026, still the latest on 11 December; read 9 December 2026), its server is at github.com/plastic-labs/honcho (v3.8.0, released 4 December 2026), and its managed service is at honcho.dev. The Honcho home page (read 9 December 2026) prices it the same way as before.
 
 ### How do I run Honcho locally?
 
