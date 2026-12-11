@@ -1,4 +1,4 @@
-# Mem0 vs Hindsight: Which Agent Memory to Pick (2026)
+# Hindsight vs Mem0: Which Agent Memory to Pick (2026)
 
 > Mem0 vs Hindsight, or Hindsight vs Mem0, compared (Dec 2026): how each stores and retrieves memory, open-source vs hosted features, benchmarks and token cost, pricing, and which fits.
 
@@ -136,7 +136,7 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 
 **Mem0's paid price is not settled (read 11 December 2026).** Mem0's pricing page and its pricing FAQ show Free and Custom only, with no paid price (live read, 11 December). Its comparison page still says "Starting from $19/month". So this page gives no Mem0 paid price.
 
-**Hindsight open source** costs your LLM calls plus a PostgreSQL database. Retain and consolidation use an LLM by default, so writes cost more than Mem0's single pass. Two ways to cut that: the `chunks` retain mode makes no LLM call, and async retains on OpenAI, Groq or Gemini can use their Batch APIs at 50% less on fact extraction, with results within 24 hours (Hindsight's retain docs, read 8 December 2026). **Hindsight Cloud** is pay as you go, and new accounts start with $5 of free credit. Retain costs $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, and memories are free to store for their first 30 days ([pricing](https://hindsight.ai/pricing), read 8 December 2026).
+**Hindsight open source** costs your LLM calls plus a PostgreSQL database. Retain and consolidation use an LLM by default, so writes cost more than Mem0's single pass. Two ways to cut that: the `chunks` retain mode makes no LLM call, and async retains on OpenAI, Groq or Gemini can use their Batch APIs at 50% less on fact extraction, with results within 24 hours (Hindsight's retain docs, read 8 December 2026). **Hindsight Cloud** is pay as you go, and new accounts start with $5 of free credit. Retain costs $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, and memories are free to store for their first 30 days ([pricing](https://hindsight.ai/pricing); the retain, recall and reflect prices were read on 11 December 2026).
 
 ## Where each one wins
 
@@ -226,6 +226,10 @@ Honcho is AGPL-3.0 with 8,402 GitHub stars (6 December 2026, 18:28 UTC). It is b
 ### Where does claude-mem fit next to Mem0 and Hindsight?
 
 claude-mem is a memory plugin for coding agents, mainly Claude Code, not a general memory server. It records each session through lifecycle hooks, compresses it with an LLM and stores it in local SQLite with a Chroma index. Mem0 is a per-user fact store. Hindsight is a memory server with recall and reflect, and it covers Claude Code too, through its Coding Agents package. Our [claude-mem install and cost](/articles/claude-mem/) guide has its install steps and costs.
+
+### Is there a benchmark that compares claude-mem, Mem0 and Hindsight together?
+
+No. The claude-mem README (read 11 December 2026) publishes no benchmark, so there is no three-way score to quote. This page compares Mem0 and Hindsight only, with the scores in the benchmarks section, each one run by its own vendor. Mem0's figures come from its comparison page and README; Hindsight's from its benchmark site.
 
 ### Mem0和Hindsight有什么区别？哪个更好？
 
