@@ -2,12 +2,12 @@
 
 > How Grok Bot memory works: what each Bot remembers, what all Bots share, what xAI hasn't documented, and the Hindsight, Supermemory and claude-mem plugins.
 
-Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 8 December 2026.)
+**Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 11 December 2026.)
 
-Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5, 6, 7, 8, 9 and 10 December 2026 and matches what is written here. On 10 December the page itself said "Last updated December 8, 2026" (earlier reads saw "last updated November 23, 2026", and the 9 December text carried no date). On 9 December we checked the retention sentence, the iPhone duplicate rule, Hide from sidebar, the import steps, the Team Bot and group-chat lines, and the overview's app list (no Garmin or fitness app): all match. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). On 10 December we read xAI's Bots page text directly: the memory lines (lasting rules, saves without asking, per-Bot memory, reset keeps memory, delete erases it, import through Add to memory) still match. The page's Hide from sidebar text changed: it now says to choose it "if you want to keep the Bot's memory", so the article now says so too. On 10 December we also read Hindsight's Grok Bot page: it still says the listing is "in review". Star counts are from the GitHub API on 10 December 2026 (Hindsight 69,499; claude-mem 122,481). Grok Bot is in beta (launched August 11, 2026), so details may change.
+Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot/overview), the [launch post](https://x.ai/news/introducing-grok-bot) and each plugin's own documentation, checked on October 24, 2026. The memory section of xAI's Bots page was re-read on 5 through 11 December 2026 and matches what is written here. On 11 December the page said "Last updated December 9, 2026", as the table below says. A 10 December read had said December 8, and earlier reads saw "last updated November 23, 2026". On 9 December we checked the retention sentence, the iPhone duplicate rule, Hide from sidebar, the import steps, the Team Bot and group-chat lines, and the overview's app list (no Garmin or fitness app): all match. On 7 December we also re-read Hindsight's, Supermemory's and claude-mem's Grok Bot docs; the plugin rows below match them. On 7 December we also re-read claude-mem's install page and found a default that changes the privacy picture (see below). On 10 December we read xAI's Bots page text directly: the memory lines (lasting rules, saves without asking, per-Bot memory, reset keeps memory, delete erases it, import through Add to memory) still match. The page's Hide from sidebar text changed: it now says to choose it "if you want to keep the Bot's memory", so the article now says so too. On 11 December we also read Hindsight's Grok Bot page: it still says the listing is "in review". Star counts are from the GitHub API on 11 December 2026 (Hindsight 69,807; claude-mem 122,524). Grok Bot is in beta (launched August 11, 2026), so details may change.
 
 ## What is Grok Bot?
 
@@ -30,21 +30,21 @@ What xAI does not publish is how memory is stored or searched. The docs don't sa
 - **claude-mem's Grok Bot docs** say each Bot has a local data folder under `$HOME/.grok-bot` by default, with a `memory/log/` folder holding monthly `YYYY-MM.md` logs and a `profile.md` that the app owns.
 - **RuntimeWire** reverse-engineered Grok Bot desktop 0.39.0 on September 4, 2026. It [found server methods](https://runtimewire.com/article/grok-bot-is-building-server-synced-memory-for-its-ai-coworkers) for storing versioned per-Bot "memory shards" (a profile plus keyed logs) behind a rollout flag named `grok_bot_server_memories`. The report says there's no confirmed call site, and xAI hasn't announced the feature.
 
-## Numbers and gaps, checked 10 December 2026
+## Numbers and gaps, checked 11 December 2026
 
 xAI publishes no memory size, expiry or price. This is what the sources do and do not give.
 
 | What | Figure | Source |
 |---|---|---|
 | Grok Bot beta launch | 11 August 2026 | xAI's launch post (read 7 December 2026) |
-| Bots page date | "Last updated December 9, 2026" in a later read on 10 December (an earlier read that day said December 8) | xAI's Bots page (read 10 December 2026) |
+| Bots page date | "Last updated December 9, 2026" (read 11 December 2026; a 10 December read said December 8) | xAI's Bots page |
 | Memory size limit | None published | xAI's Bots page (read 9 December 2026) |
 | How long a memory is kept | None published | same |
 | Export of memory | None documented | same |
 | Token cost of memory | None published | same |
 | Dated work log | Kept; the page gives no limit on how far back | Bots page (read 6 December 2026) |
-| Hindsight Grok Bot plugin listing | "Marketplace listing in review"; not in the Grok Bot or Cursor marketplace | Hindsight's Grok Bot page, read 10 December 2026 |
-| Hindsight and claude-mem GitHub stars | 69,499 and 122,481 | GitHub API, 10 December 2026 |
+| Hindsight Grok Bot plugin listing | "Marketplace listing in review"; not in the Grok Bot or Cursor marketplace | Hindsight's Grok Bot page, read 11 December 2026 |
+| Hindsight and claude-mem GitHub stars | 69,807 and 122,524 | GitHub API, 11 December 2026 |
 | Hindsight BEAM 1M and 10M | 73.9 and 64.1 | Hindsight's own site: Vectorize-run (AMB), not a Grok Bot test |
 
 ## What each Bot keeps, and what all Bots share
@@ -95,7 +95,7 @@ Three memory tools document a Grok Bot integration. All three work around the sa
 | Shared memory across Bots | Yes, shared bank and Bot-to-Bot handoffs | Same account, scoping not documented | One local store, tagged by Bot |
 | Reads other tools' memory | Yes: Claude Code, ChatGPT, Hermes, OpenClaw banks (read only) | Not documented | Same worker as its other installs, if you run them |
 | Where data lives | Hindsight Cloud, or self-hosted (needs public HTTPS MCP with OAuth 2.1) | Supermemory cloud | Storage on your machine (`127.0.0.1`), or a remote worker. The default observer sends observation extraction to cmem.ai; `--provider host` keeps it on your Grok login |
-| Open source | Yes, MIT (69,499 GitHub stars, 10 Dec 2026) | Server source not public | Yes (122,481 GitHub stars, 10 Dec 2026) |
+| Open source | Yes, MIT (69,807 GitHub stars, 11 Dec 2026) | Server source not public | Yes (122,524 GitHub stars, 11 Dec 2026) |
 
 Sources: [Hindsight Grok Bot docs](https://hindsight.ai/oss/sdks/integrations/grok-bot) and [launch post](https://hindsight.vectorize.io/blog/2026/10/09/grok-bot-agent-memory) (October 9, 2026); [Supermemory Grok Bot docs](https://supermemory.ai/docs/integrations/grok-bot); [claude-mem Grok Bot docs](https://docs.claude-mem.ai/grok-bot). Star counts from the GitHub API. We found no Grok Bot plugin from Mem0.
 
@@ -159,7 +159,7 @@ No. On iPhone, duplicating a Bot copies its profile, settings, enabled skills, r
 
 ### Can I bring my memory from ChatGPT or Claude into a Grok Bot?
 
-Yes, with a prompt. xAI's Bots page (last updated 8 December 2026, read 10 December 2026) says to open Settings, then General, and choose Start import. Copy the prompt into a chat with your other assistant, paste its answer into the second box, and choose Add to memory. Grok Bot sends it to your primary Bot. The docs describe no file import.
+Yes, with a prompt. xAI's Bots page (last updated 9 December 2026, read 11 December 2026) says to open Settings, then General, and choose Start import. Copy the prompt into a chat with your other assistant, paste its answer into the second box, and choose Add to memory. Grok Bot sends it to your primary Bot. The docs describe no file import.
 
 ### How do I rebuild a Grok Bot and keep only the important memory?
 
