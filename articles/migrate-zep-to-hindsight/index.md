@@ -29,7 +29,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 | List what you have | `POST /api/v4/graphs/{graph_uuid}/episodes/list`. Query `page_size` (1 to 100, default 50) and `cursor` (Zep's episode reference, read 10 December 2026). The response has `items` and `next_cursor`. Filters can match mentioned node ids (up to 256). | No list call for another product's data. `transfer/export` moves a bank between two Hindsight servers. |
 | Chat threads | Episodes added to a thread carry `thread_uuid` (Zep's episode reference, read 6 Dec 2026). | Not applicable. Put the speaker's name in the text. |
 | Expired items | The list can return `expired_at` and `wait_status` on an episode. Zep's episode reference shows both as sample fields and does not say when they are set. | Not described in the retain docs we read. |
-| Bulk load | `zep-ingest` is "the recommended path for backfills and other bulk imports" (its docs, read 8 Dec 2026). Zep's Mem0-migration guide points to the Batch API, directly or through `zep-ingest`. The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call (Zep's batch docs, read 6 Dec 2026). | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
+| Bulk load | `zep-ingest` is "the recommended path for backfills and other bulk imports" (its docs, read 8 Dec 2026). Zep's Mem0-migration guide points to the Batch API, directly or through `zep-ingest`. The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call (Zep's batch docs, read 11 Dec 2026). | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
 | Graph address | The graph UUID, which is not the user's uuid (v3-to-v4 guide, read 8 Dec 2026). | A `bank_id` you name. Our loader uses one bank per graph. |
 | Order | Items in a batch are processed in the order added. Zep's guide says to submit each graph in chronological order. | Not stated in the docs we read. Each item's `timestamp` sets the date its facts carry. |
 | Same item twice | Not covered in the batch docs we read. | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed. A re-run does not duplicate. |
@@ -188,7 +188,7 @@ Yes, if you pass the Zep episode uuid as document_id. Sending the same document_
 
 ### In what order should I import Zep episodes?
 
-In time order. Zep's own guide for moving data from Mem0 says to submit the items of each graph in chronological order. Zep's batch docs, read 6 December 2026, say items in a batch are processed in the order they were added. The export code on this page does not sort, so sort by reference_time first.
+In time order. Zep's own guide for moving data from Mem0 says to submit the items of each graph in chronological order. Zep's batch docs, read 11 December 2026, say items in a batch are processed in the order they were added. The export code on this page does not sort, so sort by reference_time first.
 
 ### What if a Zep thread's messages come in more than one batch?
 
