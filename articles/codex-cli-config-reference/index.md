@@ -46,11 +46,12 @@ These are the keys from OpenAI's reference that people change most. Defaults are
 
 | Key | Allowed values | What it does |
 |---|---|---|
-| `model` | model name, e.g. `gpt-6.1-sol` | The model for the session. The reference gives an example, not a default. |
+| `model` | model name, e.g. `gpt-6.2-sol` | The model for the session. The reference gives an example, not a default (example read 11 Dec 2026). |
 | `review_model` | model name | Model for `/review`. Defaults to the session model. |
 | `model_provider` | id from `model_providers` | Default `openai`. Built-in ids `openai`, `ollama` and `lmstudio` cannot be overridden. For running Codex on local models through Ollama, see [codex ollama](/articles/codex-ollama/). |
 | `model_context_window` | number | Context tokens for the active model. |
 | `approval_policy` | `on-request`, `never`, or a `granular` table | When Codex stops to ask before running a command. `untrusted` is unsupported; `on-failure` is deprecated. |
+| `approvals_reviewer` | `user` or `auto_review` | Who answers the approval prompts that `on-request` or a granular policy raises. Default `user`; `auto_review` hands them to a reviewer subagent. Does not change what the sandbox allows (reference, read 11 Dec 2026). |
 | `sandbox_mode` | `read-only`, `workspace-write`, `danger-full-access` | What commands may touch on disk and network. |
 | `sandbox_workspace_write.network_access` | true or false | Allows outbound network inside the workspace sandbox. |
 | `default_permissions` | `:read-only`, `:workspace`, `:danger-full-access`, or a custom name | Named permission profile. Do not combine it with `sandbox_mode`. |
@@ -138,9 +139,11 @@ Codex memories are on a separate switch, `features.memories`, which is off by de
 | `memories.disable_on_external_context` | false | When true, threads that used MCP, web search or tool search stay out (old alias: `no_memories_if_mcp_or_web_search`) |
 | `memories.consolidation_service_tier` | default (Standard) | Service tier for the global pass |
 | `memories.dual_write` | not stated | With v1 selected, writes both stores; with v2 selected, only v2 is written |
+| `memories.extract_model` | no default given | Optional model override for per-thread memory extraction |
+| `memories.consolidation_model` | no default given | Optional model override for the global consolidation pass |
 
 Checked against OpenAI's config reference on 4, 5, 6, 7, 8 and 9 December 2026: the defaults above still match. The 8 December read re-checked `web_search`, `analytics.enabled`, `oss_provider`, `history.persistence` and the memory keys, and added the two compaction keys. The reference text confirms that with v1 selected, `memories.dual_write` writes both stores, and with v2 selected only v2 is written. The live reference, read again on 11 December 2026, gives the same clamp ranges as the table: `memories.max_unused_days` 0 to 365, `memories.min_rollout_idle_hours` 1 to 48, `memories.max_rollout_age_days` 0 to 90, and `memories.consolidation_service_tier` defaults to `default` (Standard).
-The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`. The reference gives no default model for them.
+The memory extraction and consolidation models can be set with `memories.extract_model` and `memories.consolidation_model`, both listed in the reference on 11 December 2026 with no default given. Codex's own source picks `gpt-6-luna` and `gpt-6.1-terra` when they are unset; see [Codex memory](/articles/codex-memory/).
 
 ## Config changes in recent releases
 
@@ -192,7 +195,7 @@ For a Codex-only setup with a small rule set, the built-in memories are enough. 
 
 ## Sources
 
-- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-08. On 2026-12-09 that URL redirects to [learn.chatgpt.com/docs/config-file/config-reference](https://learn.chatgpt.com/docs/config-file/config-reference), Re-read 10 December: a script checked every backticked key in the body against the reference text, and all appear except `features.tui_workspace` (release notes only). On 10 December the memories section was fetched again as text (learn.chatgpt.com config-reference Markdown): the defaults 6 hours, 16 chats, 30 days, 30 days, 256 and 25% are the same as in the table above. The memory defaults above match its values; the `features.*` defaults were read from a page summary, not verbatim, so re-check them before you quote one. On 11 December 2026 the Markdown copy (learn.chatgpt.com/docs/config-file/config-reference.md) was downloaded again and searched: the memory defaults (6, 16, 30), `project_doc_max_bytes` (still no default given) and `tui.max_conversation_width` match; `features.tui_workspace` and `features.daemon_updates` are still absent.
+- OpenAI, [Codex configuration reference](https://developers.openai.com/codex/config-reference), read 2026-11-10 and 2026-12-08. On 2026-12-09 that URL redirects to [learn.chatgpt.com/docs/config-file/config-reference](https://learn.chatgpt.com/docs/config-file/config-reference), Re-read 10 December: a script checked every backticked key in the body against the reference text, and all appear except `features.tui_workspace` (release notes only). On 10 December the memories section was fetched again as text (learn.chatgpt.com config-reference Markdown): the defaults 6 hours, 16 chats, 30 days, 30 days, 256 and 25% are the same as in the table above. The memory defaults above match its values; the `features.*` defaults were read from a page summary, not verbatim, so re-check them before you quote one. On 11 December 2026 a script read the reference's `key:` list (514 entries) and checked every top-level, `[features]` and `[memories]` key named in the tables above: all exist, and `approvals_reviewer`, `memories.extract_model` and `memories.consolidation_model` were missing from the tables and are now added. The custom-provider defaults (`request_max_retries` 4, `stream_idle_timeout_ms` 300000) match the reference's `model_providers.<id>.*` entries. On 11 December 2026 the Markdown copy (learn.chatgpt.com/docs/config-file/config-reference.md) was downloaded again and searched: the memory defaults (6, 16, 30), `project_doc_max_bytes` (still no default given) and `tui.max_conversation_width` match; `features.tui_workspace` and `features.daemon_updates` are still absent.
 - OpenAI, [Codex config basics](https://developers.openai.com/codex/config-basic), read 2026-11-10; precedence list and Windows sandbox section (`[windows]`, `prefer_mxc`) re-read 2026-12-08.
 - OpenAI, [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), read 2026-12-08 (32 KiB default).
 - OpenAI, [Codex release notes](https://github.com/openai/codex/releases), stable releases 0.171.0 to 0.175.0, read 9 December 2026 (GitHub release list). The config lines in the table above are quoted from those notes.

@@ -2,7 +2,7 @@
 
 > Claude Code vs Codex side by side: instruction files, memory defaults, skill folders, MCP config paths, and one memory bank both tools can share. Sourced.
 
-Source: https://aiagentmemory.org/articles/claude-code-vs-codex/ · Updated 2026-11-16 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-vs-codex/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 Claude Code vs Codex comes down to files and defaults more than features. Both are terminal coding agents that read a markdown instruction file when a session starts. Claude Code's auto memory is on by default in local sessions. Codex memories are off until you turn them on.
@@ -33,7 +33,7 @@ What this means in practice: a repo with only an `AGENTS.md` works with both too
 
 **Claude Code auto memory** is a set of notes Claude writes itself from your corrections. It is on by default in local sessions. Each project gets a folder under `~/.claude/projects/<project>/memory/`, and git worktrees of one repo share it. The first 200 lines or 25 KB of `MEMORY.md` load at every session start. You can turn it off with `/memory`, with `autoMemoryEnabled: false` in a project's settings, or with the environment variable `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` ([Claude Code memory docs](https://code.claude.com/docs/en/memory)).
 
-**Codex memories** turn useful context from past chats into local files. They are off by default. You can turn them on in the desktop app under Settings > Personalization, or with `memories = true` under `[features]` in `config.toml`. Updates run in the background and can lag, because Codex waits for a chat to go idle. `/memories` controls, per chat, whether that chat uses or feeds memory ([Codex memories docs](https://learn.chatgpt.com/docs/customization/memories)).
+**Codex memories** turn useful context from past chats into local files. They are off by default. You can turn them on in the desktop app under Settings > Personalization, or with `memories = true` under `[features]` in `config.toml`. Updates run in the background and can lag, because Codex waits for a chat to go idle. `/memories` controls, per chat, whether that chat uses or feeds memory ([Codex memories docs](https://learn.chatgpt.com/docs/customization/memories)). Full detail, including the default limits: [Codex memory](/articles/codex-memory/).
 
 Both tools' built-in memory is a recall aid. Neither docs page treats it as enforced rules. For a rule that must always apply, Claude Code's docs point to a PreToolUse hook. The Codex docs say to keep required team guidance in `AGENTS.md`.
 

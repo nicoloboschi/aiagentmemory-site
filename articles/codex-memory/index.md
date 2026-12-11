@@ -59,7 +59,7 @@ The `/memories` command (desktop app and CLI) sets, for the current chat only, w
 |---|---|
 | `memories.generate_memories` | Whether new chats can become memory inputs |
 | `memories.use_memories` | Whether existing memories are injected into new sessions |
-| `memories.disable_on_external_context` | When `true`, keeps chats that used MCP tools, web search or tool search out of memory. Default `false`. The desktop app's switch for this is Allow memories from tool-assisted chats |
+| `memories.disable_on_external_context` | When `true`, keeps chats that used MCP tools, web search or tool search out of memory. Default `false`. The older name `memories.no_memories_if_mcp_or_web_search` is still accepted. The desktop app's switch for this is Allow memories from tool-assisted chats |
 | `memories.min_rate_limit_remaining_percent` | Minimum rate limit left before generation starts |
 | `memories.extract_model` | Model for per-chat extraction; `gpt-6-luna` by default since 0.167.0 (was `gpt-5.6-luna`). OpenAI's config reference names the key but not this default; the default comes from Codex's source |
 | `memories.consolidation_model` | Model for the global consolidation pass; `gpt-6.1-terra` by default since 0.167.0 (was `gpt-5.6-terra`). Same source note as above |
@@ -184,7 +184,7 @@ Yes, in two layers. AGENTS.md files hold instructions you write, and Codex loads
 
 ### Is Codex memory the same as ChatGPT memory?
 
-No. ChatGPT on the web uses ChatGPT memory, managed under Settings > Personalization in ChatGPT. Local Codex clients (the ChatGPT desktop app, the Codex CLI and the IDE extension) use a separate local memory store on one machine, with their own controls: Enable Codex memories, /memories and Delete Codex memories. ChatGPT Work uses the account's memory settings and no local Codex store. On macOS, Computer History can feed the same desktop store, and Delete Codex memories also clears it on that machine. OpenAI's memories page, read 10 December 2026.
+No. ChatGPT on the web uses ChatGPT memory, managed under Settings > Personalization in ChatGPT. Local Codex clients (the ChatGPT desktop app, the Codex CLI and the IDE extension) use a separate local memory store on one machine, with their own controls: Enable Codex memories, /memories and Delete Codex memories. The IDE extension uses the store of the Codex host it is connected to (OpenAI's memories page, read 11 December 2026). ChatGPT Work uses the account's memory settings and no local Codex store. On macOS, Computer History can feed the same desktop store, and Delete Codex memories also clears it on that machine. OpenAI's memories page, read 10 December 2026.
 
 ### How do I turn on Codex memories?
 
