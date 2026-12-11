@@ -460,7 +460,7 @@ These scores are not data we collected. Each one was published by the party name
 Three facts that change how to read the table:
 
 - **LongMemEval and LoCoMo barely separate the top systems.** The top four sit within about five points, less than the effect of switching the answer model.
-- **BEAM 10M separates them more.** Hindsight reports 15.5 points over Mem0 there, and the gap holds on Mem0's own comparison page. Graphon (73.0) and Exabase M-1 (68.0) report more than Hindsight's 64.1 at 10M, so Hindsight is not the top BEAM 10M score.
+- **BEAM 10M separates them more.** Hindsight reports 15.5 points over Mem0 there, and the gap holds on Mem0's own comparison page. Graphon (73.0, on its own benchmarks page read 11 December 2026) and Exabase M-1 (68.0) report more than Hindsight's 64.1 at 10M, so Hindsight is not the top BEAM 10M score.
 - **The costs differ too.** Mem0's comparison page measured Hindsight at 23.9K to 43.6K tokens per retrieval against under 7K for Mem0, so Hindsight's accuracy lead comes with more context per call by default (the `max_tokens` setting lowers it).
 
 Hindsight's README says research collaborators at Virginia Tech and The Washington Post reproduced its results. That's a reproduction by collaborators, not an independent audit. The Agent Memory Benchmark at agentmemorybenchmark.ai is also run by Vectorize. For a head-to-head with Mem0, see [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
