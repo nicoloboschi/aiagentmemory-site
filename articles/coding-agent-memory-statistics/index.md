@@ -273,7 +273,7 @@ Not out of the box. Mem0's README (read 9 December 2026) describes a library: yo
 
 ### What is the newest claude-mem release?
 
-v17.3.4, published 10 December 2026 at 23:26 UTC (its GitHub release page, read 11 December). Its notes say hooks fall back to Node when Windows 11 Smart App Control blocks the launcher, and add a `CLAUDE_MEM_LAUNCHER` setting (`auto`, `node` or `compiled`). The release says the Smart App Control fix has not been tested on a Windows 11 machine with Smart App Control on. The repo page showed about 122.5k stars on 11 December; the star counts in the table are from the 6 December pull.
+v17.3.5, published 11 December 2026 at 00:43 UTC (its GitHub release page, read 11 December). It finishes the Windows fix from v17.3.4 (10 December, 23:26 UTC): if a launcher was already on disk before Smart App Control blocked it, session start now removes it and switches the hooks to run through Node, then asks you to restart Claude Code once. v17.3.4 had added the `CLAUDE_MEM_LAUNCHER` setting (`auto`, `node` or `compiled`). The release says the fix has not been tested on a Windows 11 machine with Smart App Control on. The star counts in the table are from the 6 December pull.
 
 ### What is claude-mem and how does it store memory?
 
