@@ -29,7 +29,7 @@ Anthropic's help article shows "Updated this week" as of 1 November 2026. The ch
 | Settings > Memory > "Generate memory from chats" | **Settings > Your Claude > "Generate memory from chats"** (the help article's name for the toggle; the old Settings > Memory path still exists in the older layout) |
 | Memory on by default for Free, Pro, Max | Same, plus the new **Ultra** plan, on web, Desktop and mobile (mobile needs the latest app) |
 | Project memory separate from regular chats | Projects read account memory too; switch off **Use account memory** to isolate one |
-| Not in our 8 October check | The chat search toggle also controls whether **Claude Duet** (a research preview on Pro, Max and Ultra) can search past chats; Duet also uses and adds to your memory |
+| Not in our 8 October check | The chat search toggle also controls whether **Claude Duet** can search past chats. Duet left research preview on 10 December 2026 and is on Pro, Max, Ultra and Team plans ([Claude changelog](https://claude.com/changelog)). The help article (read 11 December 2026) says Duet also uses and adds to your memory |
 | Not in our 8 October check | With a custom retention period, it applies to memory (except project memory) when the new unified Claude experience is on |
 
 The new memory experience isn't available to organizations with HIPAA or public-sector agreements, and Claude for Teachers organizations don't start with memory on (the article, read 9 December 2026).

@@ -82,7 +82,7 @@ These are the scores each vendor publishes for itself, with the source and the m
 | Zep | 90.2 | **94.7** | not listed | not listed | Zep ([memory benchmarks](https://www.getzep.com/research/memory-benchmarks/)) | GPT-5.4 reader and judge |
 | Honcho | 90.4 | 89.9 | 61.8 | 40.9 | Plastic Labs ([evals](https://honcho.dev/evals/)) | claude-haiku-4.5 (dream) and gemini-2.5-flash-lite (deriver), per Honcho's evals page, which also gives 92.6 on LongMemEval S with Gemini 3 Pro as the model |
 | MemOS | 89.2 | 88.8 | not listed | 56.8 | MemTensor (README, via OmniMemEval) | GPT-4.1-mini answers, GPT-4o-mini judge |
-| Supermemory | 85.2 | not listed | not listed | not listed | Supermemory ([report](https://supermemory.ai/research/longmembench)) | Gemini 3 Pro answers, GPT-4o judge; 84.6 with GPT-5 |
+| Supermemory | 85.2 | not listed | not listed | not listed | Supermemory ([report](https://supermemory.ai/research/longmembench), published May 2026; read 11 Dec 2026) | Gemini 3 Pro answers (85.2) and GPT-5 answers (84.6); the page names GPT-4o as judge for both. The same page also shows **97 with GPT-4o**: its results text calls that "overall Recall@20 with aggregation", its section 4.1 lists it as an LLM-judged score, and the page does not explain the difference. Hindsight's paper (Table 3) copies 81.6 for the GPT-4o setup from Supermemory's earlier report. We could not reconcile these three figures |
 | past.dev | not listed | not listed | **90.65** | **85.03** | past.dev ([BEAM page](https://past.dev/benchmarks/beam), read 8 Dec 2026) | GPT-5.6 Luna answers and judges |
 | Graphon | not listed | not listed | 80.7 (as past.dev lists it; not seen on Graphon's page) | 73.0 | Graphon ([benchmarks](https://www.graphonlabs.ai/#benchmarks), 10M read 8 Dec 2026) | Gemini 3 Flash grades with BEAM's rubric prompts, per Graphon's page |
 | Exabase M-1 | not listed | not listed | 75.0 | 68.0 | Exabase ([blog](https://exabase.io/blog/exabase-m1-achieves-state-of-the-art-on-beam-benchmark), read 8 Dec 2026) | Gemini 3 Flash; its blog says the others were run on Gemini 3 Pro; harness not published |
@@ -276,7 +276,7 @@ We found none. Every leaderboard in the table above is run by a memory vendor or
 
 ### Which memory system tops the agent memory leaderboards?
 
-It depends on who ran the test. On self-reported scores, Hindsight, Mem0, Zep and others all sit near 90-95% on LongMemEval and LoCoMo. On the longer BEAM test the spread is wider: Hindsight reports 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0, and Mem0's own comparison page lists the same figures. Other vendors report higher BEAM figures: past.dev 90.65 at 1M and 85.03 at 10M, Graphon 73.0 at 10M, Exabase M-1 68.0 at 10M and Mastra's Observational Memory 80.6 at 1M and 66.4 at 10M (vendor-run, checked 9 to 11 December 2026). So Hindsight does not hold the top published BEAM score at any size.
+It depends on who ran the test. On self-reported scores, Hindsight, Mem0, Zep and others all sit near 90-95% on LongMemEval and LoCoMo. Supermemory's page also shows 97 with GPT-4o, which it labels inconsistently (see the who-reported table). On the longer BEAM test the spread is wider: Hindsight reports 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0, and Mem0's own comparison page lists the same figures. Other vendors report higher BEAM figures: past.dev 90.65 at 1M and 85.03 at 10M, Graphon 73.0 at 10M, Exabase M-1 68.0 at 10M and Mastra's Observational Memory 80.6 at 1M and 66.4 at 10M (vendor-run, checked 9 to 11 December 2026). So Hindsight does not hold the top published BEAM score at any size.
 
 ### Is Hindsight's 94.6 on LongMemEval independent?
 
@@ -292,7 +292,7 @@ The only per-type comparison we found is Table 3 of the Hindsight paper (arXiv 2
 
 ### Does any memory system lead the leaderboards by a wide margin?
 
-No, not on LongMemEval or LoCoMo: the top self-reported scores sit within about five points of each other. The widest published gap is on BEAM 1M. past.dev reports 90.65 for its own run, about 17 points above Hindsight's Vectorize-run 73.9, but that run has one model both answer and judge, and no other source has reproduced it. In the nine-row same-harness table on this page, MemOS is first on LoCoMo (88.83) and LongMemEval S (89.20), in a harness its maker runs. Checked 8 December 2026.
+No, not on LongMemEval or LoCoMo: apart from Supermemory's 97 with GPT-4o (a figure its own page labels two ways), the top self-reported scores sit within about five points of each other. The widest published gap is on BEAM 1M. past.dev reports 90.65 for its own run, about 17 points above Hindsight's Vectorize-run 73.9, but that run has one model both answer and judge, and no other source has reproduced it. In the nine-row same-harness table on this page, MemOS is first on LoCoMo (88.83) and LongMemEval S (89.20), in a harness its maker runs. Checked 8 December 2026.
 
 ### Is there a LoCoMo leaderboard?
 
@@ -320,5 +320,5 @@ In OmniMemEval's full snapshot of 19 backends (read 10 December 2026), LCM-X sco
 
 ### Which memory systems report LongMemEval and LoCoMo scores, and how do Mem0, Zep and Hindsight compare?
 
-Each vendor's own published figures, from the table above, checked 11 December 2026. LongMemEval S / LoCoMo: Hindsight 94.6 / 92 (Vectorize-run); Mem0 94.4 / 92.5 (Mem0-run); Zep 90.2 / 94.7 (Zep's memory benchmarks page, which shows both figures); Honcho 90.4 / 89.9; MemOS 89.2 / 88.8 (MemTensor). Supermemory reports 85.2 on LongMemEval only. The answer and judge models differ by vendor, so the gaps are not controlled. HippoRAG and A-MEM publish no score on any leaderboard we checked.
+Each vendor's own published figures, from the table above, checked 11 December 2026. LongMemEval S / LoCoMo: Hindsight 94.6 / 92 (Vectorize-run); Mem0 94.4 / 92.5 (Mem0-run); Zep 90.2 / 94.7 (Zep's memory benchmarks page, which shows both figures); Honcho 90.4 / 89.9; MemOS 89.2 / 88.8 (MemTensor). Supermemory reports 85.2 on LongMemEval with Gemini 3 Pro, and its page also shows 97 with GPT-4o. The answer and judge models differ by vendor, so the gaps are not controlled. HippoRAG and A-MEM publish no score on any leaderboard we checked.
 
