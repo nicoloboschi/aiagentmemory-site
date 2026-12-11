@@ -2,7 +2,7 @@
 
 > Memory library statistics for 9 agent memory projects: Mem0, Hindsight, Graphiti, Cognee, Supermemory, Letta, Honcho, Zep and LangMem. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-10.
 
-Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 On 2026-12-10, Mem0 had the most GitHub stars of the 9 agent memory projects we checked (70,282). Hindsight was second (68,632). Mem0's `mem0ai` package had the most PyPI downloads, 2,256,971 last month. On npm, Supermemory's package led at 1,025,028, ahead of `mem0ai` at 977,665. These memory library statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-10 at 05:33 UTC. We did not run any of these projects ourselves.
@@ -69,6 +69,8 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 **Second re-check, 9 December 18:17 UTC.** Stars from the same API: Mem0 70,272 (+28 since 07:25), Hindsight 68,194 (+1,300), Cognee 33,903 (+2), Graphiti 33,430 (+19), Supermemory 32,152 (+8), Letta 25,693 (+5), Honcho 8,441 (+4), Zep 5,041 (-1), LangMem 1,818 (no change). Hindsight's forks were 8,204 (7,883 at 01:28 UTC). Hindsight's rise is the largest on the page and is not a rate we can trust over a day; the cause is not known.
 
 **Re-check, 10 December 06:47 UTC.** The same GitHub, PyPI and npm reads, one hour after the table's 05:33 UTC pull. Stars: Mem0 70,283, Hindsight 68,740, Cognee 33,910, Graphiti 33,437, Supermemory 32,159, Letta 25,694, Honcho 8,448, Zep 5,041, LangMem 1,819. All nine PyPI and npm totals matched the table exactly. The table keeps the 05:33 UTC pull, so every row comes from one run.
+
+**Re-check, 11 December 04:40 UTC.** The same GitHub, PyPI and npm reads. Stars: Mem0 70,327, Hindsight 69,814, Cognee 33,940, Graphiti 33,460, Supermemory 32,167, Letta 25,708, Honcho 8,456, Zep 5,043, LangMem 1,819. Hindsight gained 1,074 stars in the 22 hours since the 10 December 06:47 UTC read. Its `hindsight-client` had 1,165,700 PyPI downloads and `@vectorize-io/hindsight-client` 297,081 npm downloads last month; `mem0ai` had 2,272,526 on PyPI and 976,278 on npm. The table still keeps the 10 December pull.
 
 **Which APIs.**
 

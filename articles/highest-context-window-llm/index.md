@@ -1,11 +1,11 @@
 # LLM Context Window Comparison: Largest Models (2026)
 
-> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 10 December 2026, with long-context pricing.
+> Which LLM has the largest context window? A sourced comparison of context window sizes by model and provider as of 11 December 2026, with long-context pricing.
 
 Source: https://aiagentmemory.org/articles/context-window-llm-ranking/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Which LLM has the largest context window?** As of 10 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x and DeepSeek V4 models list 1M. xAI's newest model, grok-4.7, lists 500K. Max output ranges from 64K to 384K.
+**Which LLM has the largest context window?** As of 11 December 2026, Meta's open-weight **Llama 4 Scout** advertises the most, at 10M tokens. Among hosted APIs, the ceiling is about **1M tokens**: OpenAI's GPT-6 family lists 1.05M, and current Claude, Gemini 3.x and DeepSeek V4 models list 1M. xAI's newest model, grok-4.7, lists 500K. Max output ranges from 64K to 384K.
 
 The rest of this page is a sourced LLM context window comparison: hosted models, open-weight models, what long prompts cost, and why the biggest number isn't always the one to pick. If you want the basics first, read [what the context window of an LLM is](/articles/context-window-of-an-llm/).
 
