@@ -204,7 +204,7 @@ Before comparing two numbers, check:
 
 ## Where Hindsight fits
 
-Hindsight's sourced win here is the long-history test: 73.9 against Mem0's 64.1 at BEAM 1M, and 64.1 against 48.6 at BEAM 10M, both figures on Mem0's comparison page. Its limit is that it returns more context per retrieval by default (see the token table below), so set `max_tokens` lower if cost matters.
+Hindsight's sourced win here is the long-history test: 73.9 against Mem0's 64.1 at BEAM 1M, and 64.1 against 48.6 at BEAM 10M, both figures on Mem0's comparison page. Its limits: it returns more context per retrieval by default (see the token table below), so set `max_tokens` lower if cost matters; and it is not the top BEAM 1M score. past.dev's own run reports 90.65 at 1M (past.dev/benchmarks/beam, read 11 December 2026), 9.9 points above Graphon's 80.7, which has no published method. past.dev's row lists Hindsight at 79.1 at 1M. Hindsight's own site says 73.9. So Hindsight leads Mem0 on BEAM 1M, not the whole field.
 
 The same system scores lower in someone else's harness. In MemTensor's OmniMemEval, Hindsight's BEAM 10M (59.75) is the highest of the seven systems in that table, but its LongMemEval (72.20) is behind Zep/Graphiti and Letta. The harness table below shows both rows side by side.
 

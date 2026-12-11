@@ -55,11 +55,11 @@ A few things stand out:
 
 ## Cheapest models with a 1M-token window: price per 1M tokens
 
-Sorted by input price. Each row is from the provider's own pricing page, read on the date given (Anthropic, Gemini and DeepSeek on 10 December 2026, except the Haiku row, read 9 December). Only models with a 1M-token window in the tables above are here.
+Sorted by input price. Each row is from the provider's own pricing page, read on the date given (Anthropic, Gemini and DeepSeek on 10 December 2026; the Haiku 5.5 row was re-read on 11 December 2026 on Anthropic's pricing page, which still gives $0.10 per 1M input tokens up to 100,000 prompt tokens and $0.50 above). Only models with a 1M-token window in the tables above are here.
 
 | Model (window) | Input per 1M | Output per 1M | Price changes with prompt length or time | Source |
 |---|---|---|---|---|
-| Claude Haiku 5.5 (1M) | $0.10 up to 100K-token prompts; $0.50 above | $0.50; $2.50 above 100K | Yes, above 100,000 tokens | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 9 Dec |
+| Claude Haiku 5.5 (1M) | $0.10 up to 100K-token prompts; $0.50 above | $0.50; $2.50 above 100K | Yes, above 100,000 tokens | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 11 Dec |
 | DeepSeek deepseek-flash (1M) | $0.15 off-peak; $0.30 at peak | $0.60 off-peak; $1.20 at peak | Peak hours cost double | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/), 10 Dec |
 | Gemini 3.5 Flash-Lite (1,048,576) | $0.30 | $2.50 | No | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 10 Dec |
 | Gemini 3.8 Flash (1,048,576) | $0.75 through 31 Dec 2026; $1.50 from 1 Jan 2027 | $3.75; $7.50 from 1 Jan 2027 | Yes, on 1 January 2027 | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 10 Dec |
@@ -105,7 +105,7 @@ Some providers charge a higher rate once a prompt passes a size threshold. This 
 | Google Gemini 3.8 Flash | $0.75 / $3.75 through Dec 31, 2026; $1.50 / $7.50 from Jan 1, 2027 | No separate long-context tier listed |
 | Anthropic Claude Opus 5.5 | $4 / $20 | Standard pricing across the 1M window |
 | Anthropic Claude Sonnet 5.5 | $2 / $10 | Standard pricing across the 1M window (Anthropic pricing page, read 10 December 2026: no prompt-length tier) |
-| Anthropic Claude Haiku 5.5 | $0.10 / $0.50 up to 100K-token prompts | Prompts over 100,000 tokens: $0.50 / $2.50 (Anthropic pricing, read 9 December 2026) |
+| Anthropic Claude Haiku 5.5 | $0.10 / $0.50 up to 100K-token prompts | Prompts over 100,000 tokens: $0.50 / $2.50 (Anthropic pricing, read 11 December 2026) |
 | xAI grok-4.3 | $1.25 / $2.50 | At or above 200K tokens: $2.50 / $5.00 |
 | xAI grok-4.7 | $2 / $6 | At or above 200K tokens: $4 / $12 |
 | DeepSeek deepseek-v4-pro | $0.66 / $1.98 (off-peak, cache miss) | No length tier; peak hours cost double |
@@ -190,7 +190,7 @@ No. Benchmarks such as RULER and NoLiMa show accuracy dropping well before model
 
 ### What is the cheapest LLM with a 1 million token context window?
 
-Claude Haiku 5.5, at $0.10 per 1M input tokens for prompts up to 100,000 tokens (Anthropic pricing page, read 9 December 2026). Above 100,000 tokens its input price is $0.50, and then DeepSeek's deepseek-flash ($0.15 off-peak, $0.30 at peak) and Gemini 3.5 Flash-Lite ($0.30) cost less. Those are the cheapest 1M-window models we checked; GPT-6 Luna's price was not in our check.
+Claude Haiku 5.5, at $0.10 per 1M input tokens for prompts up to 100,000 tokens (Anthropic pricing page, read 11 December 2026). Above 100,000 tokens its input price is $0.50, and then DeepSeek's deepseek-flash ($0.15 off-peak, $0.30 at peak) and Gemini 3.5 Flash-Lite ($0.30) cost less. Those are the cheapest 1M-window models we checked; GPT-6 Luna's price was not in our check.
 
 ### What does an open-weight 1M-token model cost through an API?
 
