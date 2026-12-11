@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 10 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
+**`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 11 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
 
 ## Quick setup
 

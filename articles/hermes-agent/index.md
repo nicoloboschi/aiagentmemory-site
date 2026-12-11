@@ -136,6 +136,7 @@ In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% agains
 - Kanban workers and sub-agents created by `delegate_task` are not saved to memory, per the same release notes.
 - Hindsight does not replace the built-in files. Both run side by side.
 - More context per retrieval: by Mem0's measurement, Hindsight returns 23.9K tokens on LongMemEval, against 6.7K for Mem0 on the same test (3.6 times more). On BEAM 1M it is 43.6K. Lower `recall_max_tokens` if that is too much for your prompt.
+- What the provider sees (Hermes's memory providers page, read 11 December 2026, applies to every provider): each turn, tool output included, goes to the provider. Secrets with a known shape are masked first, even with `security.redact_secrets: false`. A password with no known shape is not caught. Hindsight can keep the store on your own machine (`local_external` or `local_embedded`). Its fact extraction still calls an LLM, though: `local_embedded` needs an LLM key, and a local model through Ollama is the way to keep that call local too.
 
 For a full comparison of how Hermes and OpenClaw handle memory, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/). New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/). For the plugin, see [Hermes Agent plugins](/articles/hermes-agent-plugins/).
 
