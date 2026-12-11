@@ -137,7 +137,7 @@ Yang et al. ([arXiv 2611.03930](https://arxiv.org/abs/2611.03930), November 2026
 
 The same thing happens in a from-scratch store. A `WHERE user_id = ?` with an empty string matches every row saved with an empty string. Three rules prevent it: refuse reads and writes with no scope key; never use "no key" as a shared bucket (give shared memory its own explicit key, such as `"shared:team-a"`); and test across users. Save a fact as user A, then search as user B and as an empty key, and check that both get nothing. Run this test in CI. It is the cheapest check here and catches the bug that does the most harm.
 
-Some servers add a second guard on the write side. Hindsight's README says its banks are isolated from each other, and its opt-in Memory Defense scans every retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage (checked 9 December 2026). That limits what gets stored; it does not replace the scope key, so a call with no bank or user ID should still fail. Memory Defense is off until you turn it on per bank.
+Some servers add a second guard on the write side. Hindsight's README says its banks are isolated from each other, and its opt-in Memory Defense scans every retain against 45 secret and PII patterns, then redacts the match or blocks the item before storage (checked 9 December 2026). That limits what gets stored; it does not replace the scope key, so a call with no bank or user ID should still fail. Memory Defense is off until you turn it on per bank, and Hindsight's pricing page lists it under Enterprise (checked 10 December 2026).
 
 ### Mistakes that show up after weeks of use
 
@@ -370,7 +370,7 @@ The February 2026 survey 'Anatomy of Agentic Memory' (arXiv 2602.19320) names fo
 
 ### How do coding agents keep long-term memory across sessions?
 
-Mostly with files the agent reads at the start of each session, such as CLAUDE.md and Claude Code's auto memory (Claude Code memory docs, read 5 December 2026). Those files hold project rules, not every past session, and a long file costs context on every call. For session history, a memory server can keep what happened in past sessions and bring it back. Hindsight's Coding Agents package (version 0.9.0, 30 November 2026) does this for 22 CLI agents and brings memory back after a compaction. Its limit: storing facts takes LLM calls, so cost grows with how much you store.
+Mostly with files the agent reads at the start of each session, such as CLAUDE.md and Claude Code's auto memory (Claude Code memory docs, read 5 December 2026). Those files hold project rules, not every past session, and a long file costs context on every call. For session history, a memory server can keep what happened in past sessions and bring it back. Hindsight's Coding Agents package (version 0.9.0, published to npm on 27 November 2026) covers 22 CLI agents. In ten of them it brings memory back after a compaction, with nothing to turn on (Hindsight blog, 30 November 2026, checked 9 December 2026). Its limit: storing facts takes LLM calls, so cost grows with how much you store.
 
 ### How should teams manage an AI agent's long-term memory and rule files over time?
 
@@ -378,7 +378,7 @@ Keep the memory short, prune it on a schedule, and test each rule before you tru
 
 ### Who should own an AI agent's long-term memory and review what it writes?
 
-No vendor doc we read names an owner or a review step for agent memory, so this is our practice, not a sourced rule. Give each memory scope one named owner who decides what it may hold and deletes it on request. Review changes to rule files and skills before they reach the agent, the way you review code: one bad line in a shared rule file reaches every session. Check the size too; Claude Code's docs (read 11 Dec 2026) say to keep each CLAUDE.md under 200 lines. Hindsight keeps each bank isolated from the others, and its opt-in Memory Defense scans every write for 45 secret and personal-data patterns (checked 9 Dec 2026). That checks what is written, not who wrote it, so the review step stays with you.
+No vendor doc we read names an owner or a review step for agent memory, so this is our practice, not a sourced rule. Give each memory scope one named owner who decides what it may hold and deletes it on request. Review changes to rule files and skills before they reach the agent, the way you review code: one bad line in a shared rule file reaches every session. Check the size too; Claude Code's docs (read 11 Dec 2026) say to keep each CLAUDE.md under 200 lines. Hindsight keeps each bank isolated from the others, and its opt-in Memory Defense scans every write for 45 secret and personal-data patterns. Hindsight's pricing page lists Memory Defense under Enterprise, so check your plan before you count on it (pricing page checked 10 Dec 2026). That checks what is written, not who wrote it, so the review step stays with you.
 
 ### What infrastructure does long-term memory for an AI agent need?
 
