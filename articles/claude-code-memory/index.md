@@ -15,7 +15,7 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
 | Latest Claude Code release read | 2.1.345 (10 Dec 2026, 22:04 UTC; still the newest release in the GitHub API on 11 Dec 2026): turning auto memory off also stops saves in open conversations. Before it, 2.1.341 (9 Dec, 20:25 UTC; RAM use and faster compaction only), 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC) | Claude Code GitHub releases API, read 11 Dec 2026 |
-| claude-mem GitHub stars | 122,524 (GitHub API, read 11 Dec 2026); 122,479 on 10 Dec (18:38 CET); 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| claude-mem GitHub stars | 122,582 (GitHub API, read 11 Dec 2026, about 16:15 UTC); 122,479 on 10 Dec (18:38 CET); 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 9 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -138,7 +138,7 @@ Each project gets `~/.claude/projects/<project>/memory/`. The `<project>` name c
 
 At session start Claude Code loads the first **200 lines or 25 KB** of `MEMORY.md`, whichever comes first. Topic files are not loaded at start; Claude opens them when it needs them. If `MEMORY.md` grows past the limit, Claude Code tells Claude to shorten it, because anything past the limit is dropped on the next load. Anthropic's November 2026 research post on agent memory cites this limit as the reason the top layer of a memory hierarchy must stay small; its offline "dreaming" pass for Managed Agents does that pruning, see [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
-Auto memory is **machine-local**. It is not shared across machines or cloud sessions. Subagents don't load it either, except a fork, which inherits the whole conversation (Anthropic's [memory docs](https://code.claude.com/docs/en/memory), read 8 December 2026). Memory files are kept when Claude Code cleans up old session transcripts. To move the folder, set `autoMemoryDirectory` in `settings.json` (an absolute path or one starting with `~/`). That setting needs Claude Code v2.1.234 or later, and Claude Code reads it from any settings scope.
+Auto memory is **machine-local**. It is not shared across machines or cloud sessions (Anthropic's [memory docs](https://code.claude.com/docs/en/memory), read 8 December 2026, re-read 11 December). Memory files are kept when Claude Code cleans up old session transcripts. To move the folder, set `autoMemoryDirectory` in `settings.json` (an absolute path or one starting with `~/`). That setting needs Claude Code v2.1.234 or later, and Claude Code reads it from any settings scope.
 
 ### How to turn auto memory on or off
 
@@ -286,7 +286,7 @@ Run /context all in a session and read the Memory files list: it shows the CLAUD
 
 ### Do Claude Code subagents see my auto memory?
 
-No, not by default. Anthropic's docs say the main conversation's auto memory does not load into subagents. The exception is a fork, which inherits the parent conversation. A subagent can keep its own auto memory in a separate folder, turned on with its memory field.
+A normal subagent starts fresh. Its context is its own prompt, the task message, your CLAUDE.md files, a git status snapshot and any preloaded skills. The subagent docs (checked 11 December 2026) don't list the main conversation's auto memory in that starting context. A fork is the exception: it inherits the whole parent conversation. A subagent can keep its own auto memory folder, turned on with its memory field.
 
 ### Why do Claude Code instructions disappear after /compact?
 

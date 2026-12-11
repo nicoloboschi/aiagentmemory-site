@@ -39,7 +39,7 @@ The installer supports macOS, Linux, WSL2 and Windows. It sets up a supported No
 
 1. **macOS, Linux or WSL2:** `curl -fsSL https://openclaw.ai/install.sh | bash`
 2. **Windows PowerShell:** `iwr -useb https://openclaw.ai/install.ps1 | iex`
-3. **If you already manage Node.js:** `npm install -g openclaw@latest --allow-scripts=openclaw`. The README asks for Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer, and recommends 24.22.1+ or 26.12.1+ for security fixes. The flag is for npm 12 or npm 11.16 and newer. On npm 11.15 and older, leave it out.
+3. **If you already manage Node.js:** `npm install -g openclaw@latest --allow-scripts=openclaw`. OpenClaw's install docs (docs.openclaw.ai/install, read 11 December 2026) ask for Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer, and recommend 24.22.1+ or 26.12.1+ for security fixes. The flag is for npm 12 or npm 11.16 and newer. On npm 11.15 and older, leave it out.
 4. **Finish onboarding:** the installer starts it. After a package install, run `openclaw onboard --install-daemon`. Onboarding checks model access, creates the workspace and sets up the Gateway.
 5. **Check and open the UI:** run `openclaw gateway status`, then `openclaw dashboard`. Send a message in the Control UI to confirm the assistant answers.
 
@@ -153,7 +153,7 @@ The install and cost claims on this page come from the [OpenClaw README](https:/
 | Question | What the README says | Date checked |
 |---|---|---|
 | Install on macOS, Linux or WSL2 | The `curl -fsSL https://openclaw.ai/install.sh` command, piped to bash | 6 Dec 2026 |
-| Node.js version for a package install | Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer; 24.22.1+ or 26.12.1+ recommended for security | 7 Dec 2026 |
+| Node.js version for a package install | Node 24.16.0 or newer on the 24.x line, or 26.1.0 or newer; 24.22.1+ or 26.12.1+ recommended for security | 11 Dec 2026 (install docs) |
 | npm flag | `--allow-scripts=openclaw` for npm 12 or npm 11.16 and newer; omit it on npm 11.15 and older | 7 Dec 2026 |
 | Onboarding after a package install | `openclaw onboard --install-daemon` | 6 Dec 2026 |
 | Paid tier | None: "no paid tier, hosted service, or token" | 7 Dec 2026 |
