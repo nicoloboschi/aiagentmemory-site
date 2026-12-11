@@ -92,7 +92,7 @@ Three memory tools document a Grok Bot integration. All three work around the sa
 |---|---|---|---|
 | How it connects | MCP server + six skills | Plugin added from its x.ai page + three skills | Local worker that tails Bot transcripts |
 | Install | Paste `connect-prompt.md` into a Bot, then OAuth sign-in | "Add to Grok Bot" on its x.ai plugin page, restart | `npx claude-mem install --ide grok-bot` (claude-mem 13.24+; npm 13.23.x rejects it). Pre-selects CMEM Pro as the observer; `--provider host` is the opt-in local one |
-| Memory layout | One bank per Bot + `grok-bot::shared` team bank | Not stated in its docs | Observations tagged by Bot (`agentId`) |
+| Memory layout | One bank per Bot (`grok-bot::<bot-name>`), `grok-bot::shared` for team knowledge, and `cursor::<project-name>` for Cursor agents | Not stated in its docs | Observations tagged by Bot (`agentId`) |
 | Shared memory across Bots | Yes, shared bank and Bot-to-Bot handoffs | Same account, scoping not documented | One local store, tagged by Bot |
 | Reads other tools' memory | Yes: Claude Code, ChatGPT, Hermes, OpenClaw banks (read only) | Not documented | Same worker as its other installs, if you run them |
 | Where data lives | Hindsight Cloud, or self-hosted (needs public HTTPS MCP with OAuth 2.1) | Supermemory cloud | Storage on your machine (`127.0.0.1`), or a remote worker. The default observer sends observation extraction to cmem.ai; `--provider host` keeps it on your Grok login |
@@ -106,7 +106,7 @@ Sources: [Hindsight Grok Bot docs](https://hindsight.ai/oss/sdks/integrations/gr
 
 ## Where Hindsight fits
 
-Hindsight is the plugin built most directly for running several Bots. Each Bot writes to its own bank (`grok-bot::<bot-name>`), and all Bots share `grok-bot::shared`, which holds team knowledge, an "About the user" profile and handoff notes tagged `handoff:<receiver>`. A `routine-memory` skill adds a recall and a retain step to each routine, so a scheduled run reads what the last run did. That fills the gap in the table above: native memory doesn't cross Bots, and routines only keep run records.
+Hindsight is the plugin built most directly for running several Bots. Each Bot writes to its own bank (`grok-bot::<bot-name>`), and all Bots share `grok-bot::shared`, which holds team knowledge, an "About the user" profile and handoff notes tagged `handoff:<receiver>`. The same plugin also keeps a `cursor::<project-name>` bank for what a Cursor agent learns in one project, named after the open workspace folder. Hindsight's Grok Bot page (read 11 December 2026) lists all three banks. A `routine-memory` skill adds a recall and a retain step to each routine, so a scheduled run reads what the last run did. That fills the gap in the table above: native memory doesn't cross Bots, and routines only keep run records.
 
 It's also the only one of the three that reads memory other tools wrote. If Claude Code, ChatGPT, Hermes or OpenClaw already write to Hindsight banks, a Bot can read them. It finds them with `list_banks` and judges which are relevant; nothing maps them in a config file. For how that works in Hermes, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 

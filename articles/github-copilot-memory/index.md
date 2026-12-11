@@ -31,6 +31,7 @@ GitHub's changelog entries for Copilot Memory, read on 10 December 2026. Dates a
 
 | Date (2026) | What changed | Stage |
 |---|---|---|
+| 15 January | Agentic memory for GitHub Copilot in public preview (the first memory entry in GitHub's changelog) | Public preview |
 | 4 March | On by default for Copilot Pro and Pro+ | Public preview |
 | 15 May | User preferences for Pro and Pro+ | Early access |
 | 26 May | More controls for deletion, scope and the Copilot CLI | Changelog entry |
@@ -39,7 +40,7 @@ GitHub's changelog entries for Copilot Memory, read on 10 December 2026. Dates a
 | 25 September | Agentic autofix uses Copilot Memory | Public preview |
 | 28 October | Generally available on paid plans; Copilot dreaming in public preview | Generally available |
 
-Sources: GitHub changelog entries at github.blog/changelog, 4 March, 15 May, 2 June, 26 May, 11 August, 25 September and the 28 October post. The 90-day default and the 7 to 180 day range are from the concepts page above, not from the changelog.
+Sources: GitHub changelog entries at github.blog/changelog, 15 January (github.blog/changelog/2026-01-15-agentic-memory-for-github-copilot-is-in-public-preview, read 11 December 2026), 4 March, 15 May, 2 June, 26 May, 11 August, 25 September and the 28 October post. The 90-day default and the 7 to 180 day range are from the concepts page above, not from the changelog.
 
 ## What is Copilot Memory?
 
@@ -222,7 +223,7 @@ GitHub's docs give these examples. A repository fact: 'this repository uses Vite
 
 ### What changed in Copilot Memory in 2026?
 
-The default expiry is now 90 days; the public-preview docs said 28. The dated steps, from GitHub's changelog (read 10 December 2026, table above): 4 March, on by default for Pro and Pro+ (public preview); 15 May, user preferences for Pro and Pro+ (early access); 26 May, more controls for deletion, scope and the Copilot CLI; 2 June, user preferences for Business and Enterprise (public preview, with admin controls); 11 August, JetBrains; 25 September, agentic autofix uses it (public preview); 28 October, generally available on paid plans, with dreaming in public preview. The changelog index read that day has no Copilot Memory entry after 28 October. The docs read on 6 December 2026 list ten surfaces, including Copilot Chat and Visual Studio Code.
+The default expiry is now 90 days; the public-preview docs said 28. The dated steps, from GitHub's changelog (read 10 and 11 December 2026, table above): 15 January, agentic memory in public preview; 4 March, on by default for Pro and Pro+ (public preview); 15 May, user preferences for Pro and Pro+ (early access); 26 May, more controls for deletion, scope and the Copilot CLI; 2 June, user preferences for Business and Enterprise (public preview, with admin controls); 11 August, JetBrains; 25 September, agentic autofix uses it (public preview); 28 October, generally available on paid plans, with dreaming in public preview. The changelog index read that day has no Copilot Memory entry after 28 October. The docs read on 6 December 2026 list ten surfaces, including Copilot Chat and Visual Studio Code.
 
 ### Does Copilot CLI have memories?
 

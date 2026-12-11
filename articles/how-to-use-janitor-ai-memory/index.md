@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-1
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
 
-The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Checked 11 December 2026: the help center's tokens article still gives 8,000 to 9,000 tokens, "under 1,500" permanent tokens and the 2,000 "thin ice" line, and the changelog's newest entry is 4 December (custom bios, no memory change).
+The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Checked 11 December 2026: the help center's tokens article still gives 8,000 to 9,000 tokens, "under 1,500" permanent tokens and the 2,000 "thin ice" line (article dated 11/08/2026); the chat memory guide still says "around 8k-9k tokens"; and the changelog's newest entry is 4 December (custom bios, no memory change).
 
 ## What is Janitor LLM memory?
 
@@ -150,7 +150,7 @@ If you build your own roleplay bot instead, [Hindsight](https://github.com/vecto
 
 Its limits:
 
-- By default, every write calls an LLM: fact extraction on retain, then background consolidation. Two settings change that. Retain's `chunks` mode stores the text as-is with no LLM call, and consolidation can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`. Even so, it costs more per message than a note you type yourself.
+- By default, every write calls an LLM: fact extraction on retain, then background consolidation. Two settings change that. Retain's `chunks` mode skips the LLM call and extracts no facts, and consolidation can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`. Even so, it costs more per message than a note you type yourself.
 - By default it returns more context per retrieval than Mem0 does: by Mem0's own figures, 23.9K tokens against 6.7K on LongMemEval, or 3.6x to 6.5x across its benchmark cards (Mem0's comparison page, vendor-run). Set `max_tokens` lower to keep recall short.
 - We found no Janitor AI integration in Hindsight's README (read 8 December 2026). You would wire it into your own bot with its client libraries (Python, Node/TS, Go or CLI).
 
