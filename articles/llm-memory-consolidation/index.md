@@ -242,7 +242,7 @@ Consolidation is a lossy, LLM-driven rewrite of your data. These are the failure
 
 [Hindsight](https://github.com/hindsightai/hindsight) is an MIT-licensed memory server, and consolidation is part of its open-source version. Its sourced strengths for this job, from its observations docs and retain docs (read 10 December 2026):
 
-- **It runs without your turn waiting.** `retain()` returns at once and consolidation runs in the background.
+- **It runs without your turn waiting.** Consolidation runs in the background after each `retain()` finishes (also after a delete or update), per the observations docs.
 - **Every observation has its evidence.** Each one keeps exact quotes and a proof count, and is refined rather than overwritten; the older wording stays in history.
 - **Raw facts stay searchable** next to the observations, so a merge can be checked against the source.
 - **Outages don't drop the work.** Since 1.3.1 it retries a provider outage up to `HINDSIGHT_API_CONSOLIDATION_MAX_OUTAGE_RETRIES` times per fact (default 5), per its 2 December 2026 release notes.

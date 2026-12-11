@@ -190,7 +190,7 @@ The Hindsight limit that matters here: its LoCoMo score is below Mem0's on Mem0'
 
 - **Time-range search.** Recall can filter by time, and since 1.3.1 its date reader hs-date-1 reads dates in questions. On 834 date tests written for dateparser, Hindsight scored 98.7% against dateparser's 91.0% (its own test, vendor-run).
 - **Long histories.** On Mem0's comparison page, BEAM 10M is 64.1 for Hindsight against 48.6 for Mem0. Mem0 ran that test.
-- **A raw log is close.** In Hindsight's own DolphinBench run, a raw log scored 70.3% against Hindsight's 71.3%, which its post calls a tie. The same post says a raw log was as accurate on questions about a user's past, but slower.
+- **A raw log is close.** In Hindsight's 7 December post, its own DolphinBench run (Claude Haiku 5.5, 4,096-token recall budget) gave Hindsight 71.3% against 70.3% for a raw log. The post calls that a tie. DolphinBench is Mem0's benchmark: in Mem0's run, with Hermes and GPT-5.6 Luna, Mem0 scored 70.67% and Hindsight 69.50%, and Hindsight's team disputes the 69.5 figure. The post's own summary: on questions about a user's past, the raw log was as accurate as Hindsight but slower.
 
 The limits for episodes:
 
