@@ -2,10 +2,10 @@
 
 > How does memory work in AI? The model forgets, so the app saves notes, searches them and adds them to the prompt. ChatGPT, Claude, Gemini, Mem0, Letta and Hindsight compared step by step.
 
-Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/how-ai-memory-works/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes below were re-checked on 8 to 10 December 2026, and the settings paths on 7 December 2026.
+**AI memory works by saving information outside the model and adding it back into the prompt later.** The language model forgets everything after each reply. So the app around it writes notes or keeps past chats, searches them when you send a new message, and pastes the relevant pieces into the model's input. ChatGPT, Claude, Gemini and custom agents all follow this loop. The vendor help-page quotes below were re-checked on 8 to 11 December 2026, and the settings paths on 7 December 2026.
 
 ## What is AI memory?
 
@@ -67,7 +67,7 @@ The three biggest consumer apps all use the write, store, retrieve, inject loop,
 
 ### ChatGPT
 
-In June 2026 OpenAI launched a memory architecture "built on top of dreaming", a background process that learns from many conversations and synthesizes ChatGPT's memory state. Dreaming dates from April 2025, and OpenAI says it "historically was never sufficient as a standalone memory system". The memories it makes can be reviewed in a memory summary page ([OpenAI, "Dreaming: Better memory for a more helpful ChatGPT", 4 June 2026](https://openai.com/index/chatgpt-memory-dreaming), read 8 December 2026). So some saving now happens in the background, not only during the chat.
+In June 2026 OpenAI launched a memory architecture "built on top of dreaming", a background process that learns from many conversations and synthesizes ChatGPT's memory state. Dreaming dates from April 2025, and OpenAI says it "historically was never sufficient as a standalone memory system". The memories it makes can be reviewed in a memory summary page ([OpenAI, "Dreaming: Better memory for a more helpful ChatGPT", 4 June 2026](https://openai.com/index/chatgpt-memory-dreaming), read 11 December 2026). So some saving now happens in the background, not only during the chat.
 
 ChatGPT has two settings. **Reference saved memories** covers details it stores as memories. **Reference chat history** lets it draw on past conversations. OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) says: "Memory does not retain every detail from every conversation." It also says "Saved memories are stored separately from chat history" and "Deleting the original chat does not automatically delete a separate saved memory" (re-checked 10 December 2026). By that help page's list (read 10 December 2026), ChatGPT's memory can draw on past chats, saved memories, custom instructions, saved files in Library or Space, and content from connected apps such as Gmail, depending on plan and region. The same page says that for personal accounts, OpenAI may use chats and remembered information to improve models while "Improve the model for everyone" is on, and that you can turn this off in Data controls. By default it does not use content from ChatGPT Business, Enterprise, Edu or Healthcare workspaces to train its models (read 10 December 2026). To see and clean up what it holds, see [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
 
@@ -104,7 +104,7 @@ The database. Common choices:
 
 The search step. It might load everything (fine for a short list of notes), run a similarity search, or combine keyword, meaning and time filters. Good retrieval matters more than storage size: an app that stores everything but finds the wrong items still answers badly.
 
-Dates are a common miss: "last Tuesday" has to become a real day before the search can match it. Hindsight 1.3.1 (2 Dec 2026) reads the dates in a question with a small model, hs-date-1: MIT licence, a 9.7 MB file, about 1 ms on a CPU, no LLM call. On Hindsight's own date tests it scores 98.7%, against 91.0% for the dateparser library. Those are Hindsight's tests, not independent ones. The same post lists its limits: whole days only, no Hindu-calendar days such as Diwali yet, and personal events like "my birthday" give no date. Source: [hs-date-1, 4 Dec 2026](https://hindsight.ai/oss/blog/2026/12/04/hs-date-1), read 6 December 2026.
+Dates are a common miss: "last Tuesday" has to become a real day before the search can match it. Hindsight 1.3.1 (2 Dec 2026) reads the dates in a question with a small model, hs-date-1: MIT licence, a 9.7 MB file, about 1 ms on a CPU, no LLM call. On 834 date tests written for dateparser, Hindsight's own test, it scores 98.7%, against 91.0% for the dateparser library. Those are Hindsight's tests, not independent ones. The same post lists its limits: whole days only, no Hindu-calendar days such as Diwali yet, and personal events like "my birthday" give no date. Source: [hs-date-1, 4 Dec 2026](https://hindsight.ai/oss/blog/2026/12/04/hs-date-1), read 6 December 2026.
 
 ### The update and forget logic
 
@@ -159,7 +159,7 @@ The model-level side (weights, context window, the KV cache) is explained in [ho
 | Mem0 | 64.20 | 66.40 |
 | Whole history in the prompt | 80.60 | 65.60 |
 
-Accuracy %, from the paper's main table (numbers re-read in the paper's HTML on 5 December 2026). The reason, per the authors: extraction throws away some of the evidence a question needs. Two limits: these test histories are short enough to fit in a large context window, and scores don't carry across papers (Mem0 reports 94.4 on LongMemEval with its current platform). Where extraction and smarter retrieval pay off is long histories: on BEAM 10M (10 million tokens), Mem0's own comparison page shows Hindsight at 64.1 and Mem0 at 48.6, both vendor-run numbers. The practical rule: keep the raw messages next to whatever you extract. More in [RAG vs agent memory](/articles/rag-vs-agent-memory/).
+Accuracy %, from the paper's main table (numbers re-read in the paper's HTML on 5 December 2026). The reason, per the authors: extraction throws away some of the evidence a question needs. Two limits: these test histories are short enough to fit in a large context window, and scores don't carry across papers (Mem0 reports 94.4 on LongMemEval with its current platform). Where extraction and smarter retrieval pay off is long histories: on BEAM 10M (10 million tokens), Hindsight's own site reports 64.1 (Vectorize-run), and Mem0's own comparison page shows Mem0 at 48.6. The practical rule: keep the raw messages next to whatever you extract. More in [RAG vs agent memory](/articles/rag-vs-agent-memory/).
 
 **A second test, from a memory vendor (7 December 2026).** Hindsight's team ran its memory against a raw event log with search, in a real agent, and wrote up the result in ["The bitter lesson of the bitter lesson for agent memory"](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson). On all 600 DolphinBench tests (Claude Haiku 5.5, high effort), Hindsight passed 428 (71.3%) and the raw log 422 (70.3%). Each passed tests the other missed (67 and 61), and the post calls the result a tie for finding facts. It is Hindsight's own run, not an independent one. The post's own limits: most of these benchmarks test one question at a time, and its 10,000-ticket cost figures are a projection. On a help-desk test, raw-log cost per ticket grew 2.3 times over the run while Hindsight's stayed flat. Keeping the raw log, the post says, is "correct".
 
@@ -207,11 +207,11 @@ The four steps of write, store, retrieve and inject each need a part. The extrac
 
 ### Who decides what gets saved, the model or the app?
 
-Either. In Mem0 and Hindsight an extractor model reads each exchange and picks the facts to keep; Mem0's add call makes one LLM call per write, and Hindsight's retain uses an LLM to pull out facts, dates and entities. In Letta the agent itself decides: it edits its memory files with file tools, and its MemFS docs describe the memory as a git repo the agent edits. The extractor route costs a model call per write; the agent-edits route depends on the agent making good choices about what to keep. Anthropic's memory tool is the agent-edits route for the Claude API: Claude writes notes to files under /memories, and your app only runs the file operations (Claude API docs, read 9 December 2026).
+Either. In Mem0 and Hindsight an extractor model reads each exchange and picks the facts to keep; Mem0's add call makes one LLM call per write, and Hindsight's retain uses an LLM to pull out facts, dates and entities. In Letta the agent itself decides: it edits its memory files with file tools, and its MemFS docs describe the memory as a git repo the agent edits. The extractor route costs a model call per write; the agent-edits route depends on the agent making good choices about what to keep. Anthropic's memory tool is the agent-edits route for the Claude API: Claude writes notes to files under /memories, and your app only runs the file operations (Claude API docs, re-read 11 December 2026).
 
 ### Can you see and change what ChatGPT remembers?
 
-Yes. OpenAI's memory help pages describe a memory summary that shows what ChatGPT has remembered and refreshes as you chat. It is a partial view: OpenAI says it may leave out less relevant items, and you can ask in chat whether something was remembered. Deleting a memory stops it being used for personalization, but past chats can still mention it, so delete the chat too (OpenAI Help Center, memory FAQ, quotes re-checked 8 December 2026). The help pages are undated, so we cannot give a rollout date.
+Yes. OpenAI's memory help pages describe a memory summary that shows what ChatGPT has remembered and refreshes as you chat. It is a partial view: OpenAI says it may leave out less relevant items, and you can ask in chat whether something was remembered. Deleting a memory stops it being used for personalization, but past chats can still mention it, so delete the chat too (OpenAI Help Center, memory FAQ, quotes re-checked 11 December 2026). The help pages are undated, so we cannot give a rollout date.
 
 ### Does deleting a chat also delete what ChatGPT saved from it?
 
