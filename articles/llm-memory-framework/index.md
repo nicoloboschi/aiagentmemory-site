@@ -49,6 +49,22 @@ One row per system. Stars and licenses come from each GitHub repo's API: pulled 
 
 Two things to know about this table. First, the DolphinBench rows come from a benchmark Mem0's team made, so Mem0 is first there by design; Hindsight is second on accuracy and cheapest of the external systems. Hindsight says its 69.50 understates it (see "Does not lead" below). Second, the BEAM scores for Cognee are on a 0-1 scale, so they are not directly comparable to the 0-100 scores above. Third, Hindsight's arXiv paper reports 91.4 on LongMemEval S (Gemini-3, judged with GPT-OSS-120B); the 94.6 in the table is the figure on Hindsight's site and on Mem0's comparison page. The Supermemory and Zep answer scores use a GPT-4o judge, so they are not strictly like-for-like with either.
 
+## How each system writes and reads memory (vendor READMEs, read 11 December 2026)
+
+Benchmarks say how well a system scored. This table says how it works, so you can see the cost of each write and read.
+
+| System | How it writes memory | How it reads memory | Source (read 11 Dec 2026) |
+|---|---|---|---|
+| Hindsight | `retain`: an LLM extracts facts, times, entities and relationships by default; consolidation runs after each retain and turns facts into observations | `recall` runs four strategies in parallel (semantic, BM25 keyword, graph, time range), merges them by reciprocal rank fusion, reranks, and trims to a token budget; `reflect` reasons over memory | Hindsight README and retain docs (facts file, checked 8 Dec) |
+| Mem0 | Single-pass ADD-only extraction: one LLM call per add, no UPDATE or DELETE, so memories accumulate and nothing is overwritten | Semantic, BM25 keyword and entity matching run in parallel and are fused; temporal ranking for dated questions | Mem0 README |
+| Zep (Graphiti, its open-source engine) | Episodes go into a temporal knowledge graph | Search over the temporal graph (the README does not describe the search steps) | Graphiti README: "a framework for building temporal knowledge graphs" |
+| Letta (Letta Code) | The agent rewrites its own memory blocks, and "dreaming" (background review, formerly sleep-time) updates them; all memory is tracked in git (MemFS) | The agent reads its memory blocks and skills as part of its context | Letta Code README and its memory links |
+| Cognee | `remember` runs add, cognify and improve into a knowledge graph; `session_id` keeps a fast session cache that syncs to the graph in the background | `recall` searches the graph; `improve` refines it; `forget` removes data | Cognee README |
+| LangMem | A background memory manager extracts, consolidates and updates memory, and the agent can also call a manage-memory tool | A search-memory tool reads LangGraph's store | LangMem README |
+| Honcho | Stores messages and events on a session; reasons in the background into a representation of each peer | Query a peer's representation, session context, search, or a natural-language insight | Honcho README |
+
+Supermemory's README (read 11 Dec) says it extracts facts from conversations, handles changes and forgetting, keeps a user profile of stable facts and recent activity in one call, and runs hybrid search over both knowledge-base documents and memory in a single query. It is not in the table above because its README gives no step-by-step write path.
+
 ## Where Hindsight leads, and where it does not
 
 **Leads:**

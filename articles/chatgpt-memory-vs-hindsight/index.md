@@ -56,7 +56,7 @@ The Memory help page is clear on the points that matter for comparison:
 - **Training.** For personal accounts, OpenAI may use chats and remembered information to improve models while "Improve the model for everyone" is on. You can turn it off in Data controls.
 - **Workspaces.** In ChatGPT for Healthcare and in ChatGPT Enterprise with a Regulated Workspace, improved memory is off by default and is not covered by the BAA.
 
-The page does not describe an API that lets your own program read or write ChatGPT's memory. We found none, so the comparison treats ChatGPT memory as closed to your own code. A DEV Community post (read 9 December 2026) says OpenAI opened a "Memory API" to research partners, the Berkman Klein Center and the EFF, for a privacy audit. The post links no OpenAI page for it, so we do not count the claim. On 8 December 2026 we searched for one again and found no OpenAI developer document for it. The results were developer forum threads that ask whether memory will reach the API, with no OpenAI reply that it will, and vendor blogs that claim an endpoint we could not confirm on OpenAI's site. So this is the likely answer, not a confirmed one, and it is worth checking OpenAI's API changelog before you build on it.
+The page does not describe an API that lets your own program read or write ChatGPT's memory. We found none, so the comparison treats ChatGPT memory as closed to your own code. A DEV Community post (read 9 December 2026) says OpenAI opened a "Memory API" to research partners, the Berkman Klein Center and the EFF, for a privacy audit. The post links no OpenAI page for it, so we do not count the claim. We searched again on 8 and 11 December 2026 and found no OpenAI developer document for it: the search results were consumer help pages and news about the consumer product. A news report (Neowin) describes the newer memory system as built on a "dreaming" background process, with no API mentioned. The results were developer forum threads that ask whether memory will reach the API, with no OpenAI reply that it will, and vendor blogs that claim an endpoint we could not confirm on OpenAI's site. So this is the likely answer, not a confirmed one, and it is worth checking OpenAI's API changelog before you build on it.
 
 The other direction exists. A third-party memory store can be added to ChatGPT as an app, so ChatGPT reads and writes that store, not the reverse. Supermemory lists such an app. We did not open its setup pages for this page, so treat it as unverified.
 
@@ -122,7 +122,7 @@ No. ChatGPT memory is built into the ChatGPT app. It remembers details from your
 
 ### Can I use ChatGPT's memory in my own agent?
 
-No public API for it was found. OpenAI's Memory help page describes memory inside ChatGPT only, and a search on 8 December 2026 found no OpenAI developer document for reading or writing it. Forum threads ask for one with no OpenAI answer. To give your own agent memory, use a separate memory store such as Hindsight.
+No public API for it was found. OpenAI's Memory help page describes memory inside ChatGPT only, and searches on 8 and 11 December 2026 found no OpenAI developer document for reading or writing it. Forum threads ask for one with no OpenAI answer. To give your own agent memory, use a separate memory store such as Hindsight.
 
 ### What are the limits of ChatGPT memory?
 
