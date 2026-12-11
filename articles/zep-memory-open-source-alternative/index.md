@@ -171,7 +171,7 @@ It depends on how much you write and read. Zep bills per ingested episode, with 
 
 ### How much does Zep cost?
 
-As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Where available, a webhook invocation uses 1/8 of a credit. Zep's pricing page, read 10 December 2026.
+As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Where available, a webhook invocation uses 1/8 of a credit. Zep's Agent Skills are free on every plan until 4 January 2027, which does not change the credit prices. Zep's pricing page, read 11 December 2026.
 
 ### Can I move from Zep users and threads to Hindsight banks?
 
