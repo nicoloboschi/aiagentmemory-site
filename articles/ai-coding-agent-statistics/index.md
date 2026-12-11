@@ -177,9 +177,13 @@ In Vectorize's own SDE-Bench run (61 bug-fix tasks, three runs each), correction
 
 An npm package named hermes-agent exists (12,657 downloads in the last month to 2026-12-05), but its repository is wyrtensi/hermes-agent-npm, a third-party wrapper, not NousResearch's. We did not count it. Hermes Agent's README installs it with a curl script from hermes-agent.nousresearch.com.
 
+### Does Hindsight make a coding agent cheaper to run?
+
+In Vectorize's own SDE-Bench run (61 tasks, mean of 3 runs), the agent's cost per task fell with Hindsight in every row, but the memory's model calls cost extra. With gemma-4-26b-a4b as the memory model, Claude Code went from $0.44 to $0.23 per task, plus about $0.13 to store memory and $0.003 per query. With gemini-2.5-flash-lite the table shows no memory cost, and Claude Code went from $0.44 to $0.34. Vectorize runs the benchmark, so these are its numbers, not an independent test.
+
 ### Which of these AI coding agents are open source?
 
-On 2026-12-10, GitHub's license field showed a standard open-source license for 10 of the 12 repositories: MIT for OpenClaw, OpenCode and OpenHands, and Apache-2.0 for Codex CLI, Gemini CLI, Cline, Goose, Aider, Continue and Roo Code. Claude Code shows no license in GitHub's data, and Hermes Agent shows NOASSERTION because GitHub could not read its license. Read each repository's LICENSE file before you reuse code.
+On 2026-12-10, GitHub's license field showed a standard open-source license for 10 of the 12 repositories: MIT for OpenClaw, OpenCode and OpenHands, and Apache-2.0 for Codex CLI, Gemini CLI, Cline, Goose, Aider, Continue and Roo Code. Claude Code shows no license in GitHub's data, and Hermes Agent shows NOASSERTION, which is GitHub's detector result; its LICENSE file is the MIT text with a notice that forks need their own Google Cloud OAuth client (read 7 December 2026). Read each repository's LICENSE file before you reuse code.
 
 ### Does Hindsight slow a coding agent down?
 

@@ -133,7 +133,7 @@ Limits to weigh:
 
 ## Other providers in one line each
 
-- **Mem0** has the most downloads in the table in total (PyPI and npm together). Its own benchmark page is the source for the Mem0 numbers in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Its pricing page (checked 10 December 2026) lists a Free plan and a Custom plan, with no fixed monthly price.
+- **Mem0** has the most downloads in the table in total (PyPI and npm together). Its own benchmark page is the source for the Mem0 numbers in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). Its pricing page (read 11 December 2026) lists Free and Custom only, with no fixed monthly price; its comparison pages say "Starting from $19/month".
 - **Honcho** models the user over time. Its pricing (honcho.dev, checked 8 December 2026): $2.00 per 1M tokens stored, with context reads unlimited. A new account gets $5 of credits, and $5 more each month once a card is added. See [Honcho LLM memory](/articles/honcho-llm-memory/).
 - **OpenViking** is a context database with a filesystem-style layout. See [OpenViking agent memory](/articles/openviking-agent-memory/).
 - **Supermemory** is a hosted or self-hosted fact store. See [Supermemory alternatives](/articles/supermemory-alternatives/).
@@ -176,9 +176,13 @@ Seven external providers are in the Hermes memory providers docs (read 8 Decembe
 
 Mem0 had the most GitHub stars (70,327) and the most PyPI downloads (2,272,526 last month) of the seven providers we measured, collected 11 December 2026 at 04:44 UTC. On the 15:10 UTC pull that day Hindsight passed it (70,447 against 70,355). Hindsight was second on the 04:44 pull (69,818) and has about 1.17 million PyPI (1,165,700) and 297,081 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
 
+### Which Hermes memory provider costs the least to run?
+
+The built-in MEMORY.md and USER.md files cost least in both DolphinBench setups ($61.48 with GPT-5.6-Luna and $107.03 with MiniMax M3, total for ingestion and tests). Among external providers, Hindsight is cheapest with GPT-5.6-Luna ($84.65, against Mem0's $96.21), but Mem0 is cheapest with MiniMax M3 ($148.02, against Hindsight's $158.33). These are totals in one benchmark run by Mem0's team (arXiv 2609.24971, Table 2, read 7 December 2026), not a price for your own use.
+
 ### Does Mem0 cost money when it is the Hermes memory provider?
 
-It depends on where Mem0 runs. Hermes's docs say Mem0 can run on Mem0 Cloud, on your own Mem0 server, or in-process as open source, and they price it as Mem0 pricing for the platform and free when self-hosted. Mem0's pricing page, checked 10 December 2026, lists a Free plan and a Custom plan, with no fixed monthly price. The Hermes plugin uses the `mem0ai` library, which is 2,272,526 PyPI downloads last month (collected 11 December).
+It depends on where Mem0 runs. Hermes's docs say Mem0 can run on Mem0 Cloud, on your own Mem0 server, or in-process as open source, and they price it as Mem0 pricing for the platform and free when self-hosted. Mem0's pricing page (read 11 December 2026) lists Free and Custom only, and its comparison pages say 'Starting from $19/month'. The Hermes plugin uses the `mem0ai` library, which is 2,272,526 PyPI downloads last month (collected 11 December). That SDK also sends anonymous usage telemetry unless `MEM0_TELEMETRY=false` is set (Hermes memory provider docs, read 11 December 2026).
 
 ### Which Hermes memory providers did we leave out of the table, and why?
 
