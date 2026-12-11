@@ -1,4 +1,4 @@
-# Zep to Hindsight Migration: Export, Load, What Changes
+# Migrate Zep to Hindsight: Export, Load, What Changes
 
 > Move Zep episodes to Hindsight (Dec 2026): export with Zep's list episodes API, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost.
 
@@ -152,7 +152,7 @@ If you want a tool that does the Zep load for you, Cognee's docs describe one. I
 
 ## Where Hindsight wins, and where Zep does
 
-Zep's own README (the Graphiti repository, "Zep vs Graphiti" table, read 8 December 2026) names Zep's strengths. Zep ships built-in users, threads and ingestion for messages and business data, a dashboard with graph view and debug logs, a CLI, SDKs for Python, TypeScript and Go, and SLAs. It runs fully managed or in your cloud (BYOC). Zep's README also claims sub-200ms retrieval at scale; that is Zep's claim, and we did not measure it. Its open-source framework, Graphiti, keeps a validity window on each fact, which is the kind of data this migration does not copy.
+Hindsight's sourced points come first. The server is open source under MIT, with its graph, temporal recall, consolidation and mental models included. Its published lead on long histories is over Mem0, not Zep (below). Zep's own strengths come next. Zep's README (the Graphiti repository, "Zep vs Graphiti" table, read 8 December 2026) names them. Zep ships built-in users, threads and ingestion for messages and business data, a dashboard with graph view and debug logs, a CLI, SDKs for Python, TypeScript and Go, and SLAs. It runs fully managed or in your cloud (BYOC). Zep's README also claims sub-200ms retrieval at scale; that is Zep's claim, and we did not measure it. Its open-source framework, Graphiti, keeps a validity window on each fact, which is the kind of data this migration does not copy.
 
 - **Open source.** Hindsight's server includes its graph, temporal recall, consolidation and mental models, under MIT.
 - **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. past.dev's BEAM leaderboard (read 10 December 2026) lists its own system at 90.65 on BEAM 1M and 85.03 on BEAM 10M, both above Hindsight's, so the BEAM lead is over Mem0 only. Hindsight reports 73.9 on BEAM 1M; other vendors self-report higher scores under their own settings. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.

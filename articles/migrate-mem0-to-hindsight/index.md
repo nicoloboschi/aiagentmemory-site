@@ -1,4 +1,4 @@
-# Mem0 to Hindsight Migration: Export, Load, What Changes
+# Migrate Mem0 to Hindsight: Export, Load, What Changes
 
 > Move Mem0 memories to Hindsight (Dec 2026): export with get_all, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost of the import.
 

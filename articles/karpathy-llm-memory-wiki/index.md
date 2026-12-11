@@ -80,15 +80,15 @@ if __name__ == "__main__":
 
 ## How the options compare (checked 11 December 2026)
 
-Each row comes from that project's own README, docs or release page. The date in each row says when we read it. Stars and release dates for the GitHub rows are from the GitHub API on 11 December 2026 at about 10:40 UTC (Basic Memory, qmd and the plugin repo). Latest releases on that read: Basic Memory v1.1.0 (6 Dec), qmd v2.9.0 (18 Nov), the Obsidian plugin 0.4.1 (24 Nov).
+Each row comes from that project's own README, docs or release page. The date in each row says when we read it. Stars for the three GitHub repos are from each repo's GitHub page on 11 December 2026 at about 16:05 UTC (the API was rate-limited that day). Latest releases, read the same day from GitHub's latest-release links: Basic Memory v1.1.0 (6 Dec), qmd v2.9.0 (18 Nov), and Hindsight v1.3.2; the Obsidian plugin is 0.4.1 (24 Nov).
 
 | Option | Who writes the notes | How it finds notes | License, latest release, stars |
 |---|---|---|---|
 | Karpathy's LLM Wiki (the pattern) | The agent, from sources you put in `raw/` | `index.md` first; a search tool such as qmd past moderate scale | No code: an "idea file" in the gist |
-| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,910 stars (11 Dec 2026) |
-| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,994 stars (11 Dec 2026) |
+| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,911 stars (11 Dec 2026) |
+| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,999 stars (11 Dec 2026) |
 | [Obsidian CLI](https://obsidian.md/cli) | Any agent that can run a shell command | `obsidian search query="..."` on the running app | Obsidian's own; needs the current Obsidian installer, the Command line interface switch in Settings → General, and the app running (Obsidian's CLI page, read 8 Dec 2026) |
-| [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight-obsidian) | You. The vault stays the source; the plugin syncs one way into a Hindsight bank | A chat panel answers with `reflect` and cites the notes it used; beta | Hindsight; plugin release 0.4.1 (24 Nov 2026); repo has 50 stars, last push 24 Nov 2026 (GitHub API, 10 Dec) |
+| [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight-obsidian) | You. The vault stays the source; the plugin syncs one way into a Hindsight bank | A chat panel answers with `reflect` and cites the notes it used; beta | Hindsight; plugin release 0.4.1 (24 Nov 2026); repo has 51 stars (GitHub page, 11 Dec 2026); last push 24 Nov 2026 (GitHub API, 10 Dec) |
 
 **Where Hindsight leads here:** the Hindsight server's README says it works with 25+ LLM providers and names Ollama, LM Studio and llama.cpp as fully local ones, so the server and its LLM calls can stay on your own machine (server README, checked 9 December 2026). The plugin's own README names no local provider. Its chat answers cite the source notes.
 
@@ -143,7 +143,8 @@ Anthropic tested the same pattern at scale in November 2026: a wiki that Claude 
 | One source may touch 10 to 15 wiki pages on ingest | The same gist ("A single source might touch 10-15 wiki pages") | 9 Dec 2026 |
 | The index works at moderate scale, about 100 sources and hundreds of pages | The same gist | 9 Dec 2026 |
 | The latest Basic Memory release is v1.1.0 (6 Dec 2026). It has breaking changes from 1.0: `bm_project` and `bm_schema` are split into one tool per operation, and `bm_move` is marked destructive | Its GitHub releases API, `releases/latest` (tag v1.1.0, published 18:01 UTC on 6 Dec), and its "Breaking changes from 1.0.0" list | 8 Dec 2026 (release re-read 9 Dec) |
-| Hindsight's latest release is v1.3.2 (10 December 2026); v1.3.1 (2 December) is the one before | [v1.3.2 release notes](https://github.com/hindsightai/hindsight/releases/tag/v1.3.2) (`hindsightai/hindsight`, GitHub releases API read 10 Dec: published 17:25 UTC) | 10 Dec 2026 |
+| Hindsight's latest release is v1.3.2 (10 December 2026); v1.3.1 (2 December) is the one before | [v1.3.2 release notes](https://github.com/hindsightai/hindsight/releases/tag/v1.3.2) (`hindsightai/hindsight`, GitHub releases API read 10 Dec: published 17:25 UTC; the latest-release link still points to v1.3.2 on 11 Dec) | 11 Dec 2026 |
+| Basic Memory's latest release is still v1.1.0, and qmd's is still v2.9.0 | GitHub's latest-release links for each repo, read 11 Dec 2026 | 11 Dec 2026 |
 | The Obsidian plugin is in beta, one-way sync, chat not stored by default, headless `hindsight-obsidian-sync` command | [Plugin README](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) | 8 Dec 2026 |
 | Exclude tags keeps notes tagged `private` out of the bank; the API URL default is `https://api.hindsight.vectorize.io`, and `http://localhost:8888` for a self-hosted server | The same plugin README, settings table | 10 Dec 2026 |
 | Obsidian CLI needs the current installer, the Command line interface switch in Settings → General, and the app running | [obsidian.md/cli](https://obsidian.md/cli) | 10 Dec 2026 |
