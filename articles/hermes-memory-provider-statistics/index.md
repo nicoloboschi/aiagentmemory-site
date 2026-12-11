@@ -174,7 +174,7 @@ Seven external providers are in the Hermes memory providers docs (read 8 Decembe
 
 ### Which memory provider has the most adoption for Hermes Agent?
 
-Mem0 has the most GitHub stars (70,327) and the most PyPI downloads (2,272,526 last month) of the seven providers we measured, collected 11 December 2026 at 04:44 UTC. Hindsight is second on stars (69,818) and has about 1.17 million PyPI (1,165,700) and 297,081 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
+Mem0 had the most GitHub stars (70,327) and the most PyPI downloads (2,272,526 last month) of the seven providers we measured, collected 11 December 2026 at 04:44 UTC. On the 15:10 UTC pull that day Hindsight passed it (70,447 against 70,355). Hindsight was second on the 04:44 pull (69,818) and has about 1.17 million PyPI (1,165,700) and 297,081 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
 
 ### Does Mem0 cost money when it is the Hermes memory provider?
 

@@ -46,7 +46,7 @@ Collected 2026-12-01 04:26 UTC, same method. Each package column says which pack
 
 ## What the numbers show
 
-- **Stars:** the official reference servers repository leads the server table, then Context7 and Chrome DevTools MCP. Among the memory projects, mem0 has the most stars (69,798), then Hindsight (64,314). Stars show interest, not quality.
+- **Stars:** the official reference servers repository leads the server table, then Context7 and Chrome DevTools MCP. Among the memory projects, mem0 had the most stars on the 1 December pull (69,798), then Hindsight (64,314). On the 11 December 15:10 UTC pull, Hindsight had 70,447 and mem0 70,355, so the order has flipped; the table above is still the 1 December pull. Stars show interest, not quality.
 - **Memory packages:** mem0 has the most downloads of the memory projects: 2,514,292 on PyPI and 1,074,430 on npm. Hindsight is second on PyPI with 1,060,474 and has 263,052 on npm. Graphiti has 911,364 on PyPI. Basic Memory has 63,384 on PyPI.
 - **Browser and dev tools:** Playwright MCP had 44,347,699 npm downloads, the most of any server package in the first table apart from the SDKs.
 - **Quiet repositories:** Notion MCP's last commit is 2026-10-29, the oldest in the first table.
