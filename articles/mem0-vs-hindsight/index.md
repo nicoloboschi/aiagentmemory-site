@@ -179,6 +179,8 @@ Already on Mem0 and thinking about switching? Read the [migrate mem0 to hindsigh
 
 Other tools take other positions: Zep and Graphiti track fact validity over time, Letta lets the agent edit its own memory, and Cognee builds graphs from documents. See [Mem0 alternatives](/articles/mem0-alternatives-compared/), [Mem0 vs Letta](/articles/mem0-vs-letta/) and the [LLM memory comparison](/articles/llm-memory-comparison/). For the concepts, start with [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
+For what each memory product charges, plan by plan, see [AI memory pricing](/articles/ai-memory-pricing-compared/).
+
 
 ## FAQ
 

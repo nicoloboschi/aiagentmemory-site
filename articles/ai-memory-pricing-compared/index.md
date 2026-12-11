@@ -34,6 +34,7 @@ Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same
 
 **What changed on the vendor pages, 11 November to 10 December 2026:**
 
+- **Hindsight, re-read 11 December 2026:** every rate in the table matches its pricing page: retain $10.00 per 1M tokens, recall $0.75, reflect $0.05 a call, Iris Extract $7.50, mental model retrieve $0.25 and refresh $0.05, storage $0.25 per 1M tokens a month after the first 30 days, knowledge search $0.002 ($0.0045 with reranking), knowledge ingest $0.25, knowledge storage $0.10, and the $5 of starting credit.
 - **Zep:** Agent Skills are free on every plan until 4 January 2027. The Flex ($125) and Flex Plus ($375) prices did not change.
 - **Hindsight:** the pricing page read on 10 December says "New accounts start with $5 of free credit" and "Memories are free to store for their first 30 days". The rates match the table. Three rates from an earlier draft (knowledge-bank ingest, a per-search price and a reranker model) were removed, because the facts we check against do not show them.
 - **Mem0:** the free limits (10,000 adds and 1,000 retrievals for 30 days; 50,000 and 10,000 with your own LLM key) match the table; the pricing page (read 10 December) lists only Free and Custom. The FAQ line below was read 9 December. Its FAQ says the open-source library (Apache 2.0) is self-hosted, so the self-hosting cell now says that (the earlier cell said on-prem only).
@@ -76,6 +77,10 @@ Hindsight, Cognee and Letta all have open-source servers you can run for free. H
 ### Is Hindsight free?
 
 Self-hosting is free. The Hindsight server is MIT licensed, with no usage limits and no telemetry, and one Docker command starts it (Hindsight pricing page, FAQ read 10 December 2026). Hindsight Cloud bills per token with no seat fee, and new accounts get $5 of free credit. Its limit on cost: by default, every write (retain) calls an LLM, and on Cloud that is billed at $10.00 per 1M tokens. The LLM is your choice, local models included.
+
+### Is Hindsight cheaper than Mem0?
+
+Hindsight has no plan fee. Mem0's pricing page lists only Free and Custom, with no price, while its comparison pages say 'Starting from $19/month'. Hindsight Cloud bills per token (retain $10.00 per 1M tokens, recall $0.75 per 1M), gives new accounts $5 of free credit, and its open-source server is free to self-host under MIT. The units differ: Mem0 bills adds and retrievals, Hindsight bills tokens, so the pricing pages give no cost per call for either. Test your own workload on both (pricing pages read 11 December 2026).
 
 ### Can I self-host Mem0 for free?
 

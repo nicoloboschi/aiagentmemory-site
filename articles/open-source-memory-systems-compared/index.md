@@ -167,6 +167,8 @@ To pick a repo for production, run through this list:
 
 For a decision guide by use case, see [the best AI memory framework for your agent](/articles/best-ai-memory-framework/).
 
+For how to test these systems yourself, and why a score moves with the harness, see [LLM memory evaluation](/articles/llm-memory-evaluation/).
+
 
 ## FAQ
 

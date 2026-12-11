@@ -335,6 +335,8 @@ CoALA makes a related point from the agent side. Storing task-relevant language 
 
 **See also:** [AI agent memory, explained](/articles/ai-agent-memory-explained/) and [types of memory in AI agents](/articles/ai-agents-memory-types/).
 
+For the context window of each model and what a full window costs, see [LLM context window comparison](/articles/context-window-llm-ranking/).
+
 
 ## FAQ
 

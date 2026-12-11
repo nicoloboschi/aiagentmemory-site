@@ -162,6 +162,8 @@ Benchmark tables in READMEs are mostly self-reported and run with different mode
 
 For benchmark details and pitfalls, see [LLM memory evaluation](/articles/llm-memory-evaluation/). For repos, licenses and GitHub activity, see [open-source memory systems compared](/articles/open-source-memory-systems-compared/). Vectorize, the company behind Hindsight, also publishes a vendor comparison of [AI agent memory systems](https://vectorize.io/articles/best-ai-agent-memory-systems); read it as one vendor's view.
 
+For what each memory product charges, plan by plan, see [AI memory pricing](/articles/ai-memory-pricing-compared/).
+
 
 ## FAQ
 

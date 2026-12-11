@@ -250,6 +250,8 @@ A quick test: if you'd store the information in a CMS or a wiki, it belongs in R
 
 For the step-by-step loop behind any memory layer (write, store, retrieve, inject), see [how does memory work in AI](/articles/how-ai-memory-works/).
 
+For the context window of each model and what a full window costs, see [LLM context window comparison](/articles/context-window-llm-ranking/).
+
 
 ## FAQ
 

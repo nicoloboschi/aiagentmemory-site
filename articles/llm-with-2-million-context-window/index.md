@@ -48,7 +48,7 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 
 A few things stand out:
 
-- **1M is the new default for newer Claude models.** Anthropic's context-window docs (read 9 December 2026) list the 1M models as Fable 5.x, Mythos 5.x, Opus 5.5 down to 4.6, Sonnet 5.5, 5 and 4.6, and Haiku 5.5. They say "Other Claude models have a 200k-token context window." The docs also list Claude Mythos 5.x at 1M; it is not in the table because we did not check its access or prices. Haiku 5.5 is the only one with a higher price for long prompts (over 100,000 tokens).
+- **1M is the new default for newer Claude models.** Anthropic's context-window docs (read 9 December 2026) list the 1M models as Fable 5.x, Mythos 5.x, Opus 5.5 down to 4.6, Sonnet 5.5, 5 and 4.6, and Haiku 5.5. They say "Other Claude models have a 200k-token context window." The docs also list Claude Mythos 5.x at 1M; it is not in the table because we did not check its access or prices. Haiku 5.5 is the only one with a higher price for long prompts (over 100,000 tokens). The same docs say 1M is the default for those models: no beta header is needed, and long-context requests bill at standard pricing except on Haiku 5.5 (re-read 11 December 2026).
 - **OpenAI's window includes output.** All four GPT-6 models in the table allow up to 922,000 input tokens, leaving room for their 128,000-token output (OpenAI model pages, 8 December 2026).
 - **DeepSeek allows the longest output** in this list, at up to 384K tokens.
 - **xAI's newest model has a smaller window.** grok-4.7 lists 500K on xAI's models page (read 10 December 2026). The 1M figure for grok-4.3 was last checked on 7 December; that model is not on the models page today.

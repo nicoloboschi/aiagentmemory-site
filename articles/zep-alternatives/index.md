@@ -144,6 +144,8 @@ Two checks before you migrate:
 
 **See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, [ai memory pricing](/articles/ai-memory-pricing-compared/) for every product's plans side by side, and [migrate zep to hindsight](/articles/migrate-zep-to-hindsight/).
 
+For how to test these systems yourself, and why a score moves with the harness, see [LLM memory evaluation](/articles/llm-memory-evaluation/).
+
 
 ## FAQ
 

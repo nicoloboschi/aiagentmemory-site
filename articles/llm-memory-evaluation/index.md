@@ -2,10 +2,10 @@
 
 > How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
 
-Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Short answer (checked 10 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
+**Short answer (checked 11 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
 
 **LLM memory evaluation** means testing whether a model or agent can recall, update and reason over information from earlier sessions. The standard benchmarks are **LoCoMo** and **LongMemEval**, with **MemoryAgentBench** and **BEAM** as harder, newer tests. Each feeds a long chat history to the system, then asks questions only that history can answer.
 
@@ -206,6 +206,8 @@ Before comparing two numbers, check:
 
 Hindsight's sourced win here is the long-history test: 73.9 against Mem0's 64.1 at BEAM 1M, and 64.1 against 48.6 at BEAM 10M, both figures on Mem0's comparison page. Its limit is that it returns more context per retrieval by default (see the token table below), so set `max_tokens` lower if cost matters.
 
+The same system scores lower in someone else's harness. In MemTensor's OmniMemEval, Hindsight's BEAM 10M (59.75) is the highest of the seven systems in that table, but its LongMemEval (72.20) is behind Zep/Graphiti and Letta. The harness table below shows both rows side by side.
+
 Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its [benchmark page](https://benchmarks.hindsight.ai/benchmarks) (read 10 December 2026, same figures as 9 December) reports 94.6 on LongMemEval S, 92.0 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. The rows are headed "Run on AMB", the Agent Memory Benchmark that Vectorize runs. They are Vectorize's own runs, not an independent test, so treat them as the vendor's numbers. Unlike Mem0's page, it names its models in the notes: answers by Gemini 3.1 Pro, graded by Gemini 2.5 Flash-Lite. It gives no run date. Mem0's comparison page (re-checked 9 December 2026; the figures match, and the page names no judge or answer model) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
 
 Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, read 8 December 2026): **91.4** with Gemini-3 and **89.0** with GPT-OSS-120B, judged by GPT-OSS-120B. The site's 94.6 is newer and is graded by a different judge (Gemini 2.5 Flash-Lite), so do not put the two in one column. Mem0's comparison page does not name its judge or answer model either. Ask for both before you compare the rows.
@@ -243,9 +245,28 @@ Three points for your own tests:
 
 For a side-by-side reading, see [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/). For every published score with who ran it, see the [agent memory leaderboard](/articles/agent-memory-leaderboard/).
 
+## Same systems, different harness
+
+A harness is the code, answer model and judge that score a run. The same system gets different scores under different harnesses. The rows below are read on 11 December 2026: Hindsight's and Mem0's own runs, and MemTensor's OmniMemEval, a third-party harness.
+
+| Run by | Harness, answer model, judge | LongMemEval | LoCoMo | BEAM 10M |
+|---|---|---|---|---|
+| Vectorize, Hindsight's site ("Run on AMB") | AMB; answers by Gemini 3.1 Pro, judged by Gemini 2.5 Flash-Lite | 94.6 (S) | 92 | 64.1 |
+| MemTensor, OmniMemEval (third party), Hindsight row | answers gpt-4.1-mini, judge gpt-4o-mini | 72.20 | 81.99 | 59.75 |
+| Mem0, its comparison page | not named on the page | 94.4 | 92.5 | 48.6 |
+| MemTensor, OmniMemEval (third party), Mem0 row | answers gpt-4.1-mini, judge gpt-4o-mini | 56.00 | 77.68 | 43.33 |
+
+Read it this way:
+
+- **Mem0 moves the most.** Its LongMemEval score is 94.4 on its own page and 56.00 in OmniMemEval, a gap of 38 points for the same product.
+- **Hindsight moves less, but it moves.** On LongMemEval it is 94.6 on its site and 72.20 in OmniMemEval, and in that run it is behind Zep/Graphiti (79.80) and Letta (77.67). In the same run it is behind Cognee on LoCoMo (83.48, against 81.99). Its BEAM 10M score of 59.75 is the highest of the seven systems in that table (Viking is next at 58.14).
+- **Who ran what.** OmniMemEval's own page says its adapters may not be each product's best setup, and it does not say who ran the Hindsight row. Mem0's comparison page names no judge or answer model.
+
+Compare only rows from one harness. The table mixes harnesses on purpose, to show how far one system's score can move.
+
 ## How to run a memory benchmark yourself
 
-The fastest way to test your own system is LongMemEval, because the data and judge script are public.
+The fastest way to test your own system is LongMemEval, because the data and judge script are public. Its README, re-read 11 December 2026, still gives the same download file (`longmemeval_s_cleaned.json` from Hugging Face) and the same `evaluate_qa.py gpt-4o` and `print_qa_metrics.py` commands used in the steps below.
 
 1. **Clone the repo:** `git clone https://github.com/xiaowu0162/LongMemEval`.
 2. **Download the data** from Hugging Face into `data/`, for example `longmemeval_oracle.json` and `longmemeval_s_cleaned.json` from `xiaowu0162/longmemeval-cleaned`.

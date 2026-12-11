@@ -87,6 +87,8 @@ These numbers are not like for like. Supermemory's 720 is a retrieval figure, an
 
 **Where does Mem0 fit?** Mem0 is the third option most teams compare. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) and [Mem0 vs Supermemory](/articles/mem0-vs-supermemory/). For the other options, see [Supermemory alternatives](/articles/supermemory-alternatives/).
 
+For what each memory product charges, plan by plan, see [AI memory pricing](/articles/ai-memory-pricing-compared/).
+
 
 ## FAQ
 

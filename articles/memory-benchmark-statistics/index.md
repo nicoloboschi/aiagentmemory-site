@@ -74,6 +74,8 @@ Its limits: by default it returns more context per retrieval than Mem0 does (low
 - Hindsight numbers: [Hindsight's site](https://hindsight.vectorize.io/) and the sources in the table. Mem0 numbers: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight).
 - Not counted: downloads (benchmarks are not packages), paper citations, and any score we did not read in its source.
 
+For how to test these systems yourself, and why a score moves with the harness, see [LLM memory evaluation](/articles/llm-memory-evaluation/).
+
 
 ## FAQ
 
