@@ -19,12 +19,12 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 |---|---|---|
 | Newest Letta Code release | v0.34.98, published 8 December 2026 at 18:56 UTC; still the newest on 10 Dec | releases API (10 Dec) |
 | Letta Code licence | Apache 2.0 | GitHub API (10 Dec) |
-| Letta Code stars | 4,002 (11 Dec 2026, about 10:30 UTC); 4,000 at about 22:30 UTC on 10 Dec | GitHub API (10 and 11 Dec) |
-| `letta` server repository | 25,714 stars (11 Dec 2026, about 10:30 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (11 Dec) and README |
+| Letta Code stars | 4,003 (11 Dec 2026, 21:07 UTC); 4,000 at about 22:30 UTC on 10 Dec | GitHub API (10 and 11 Dec) |
+| `letta` server repository | 25,718 stars (11 Dec 2026, 21:07 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (11 Dec) and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
 | Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | docs.letta.com/pricing (re-read 9 Dec; no self-hosting fee listed) |
 | npm package | `@letta-ai/letta-code`, dist-tag `latest` = 0.34.98 | npm registry (9 Dec) |
-| Database engine | Not named in the Letta Code README, the MemFS page or the self-hosting docs. Local state is files under `~/.letta/lc-local-backend` | Letta self-hosting and MemFS docs (9 Dec) |
+| Database engine | Docker server (letta/letta image): PostgreSQL, data in `~/.letta/.persist/pgdata`. Letta Code local backend: files under `~/.letta/lc-local-backend`. The Letta Code README and MemFS page name no database | Letta Docker guide (11 Dec); MemFS docs (9 Dec) |
 | Docker setup | `letta-ai/letta-app-server-deployment`: Docker Compose and a Railway button. The self-hosting docs say Compose exposes port 4500 and needs `LETTA_APP_SERVER_TOKEN`; the repo README says the container connects out to Letta Cloud | Repo README (read 8 Dec); self-hosting docs (9 Dec) |
 
 ## What is Letta AI?
@@ -73,7 +73,7 @@ Letta Code ships several releases a week. These are the memory changes since ear
 
 The PR for the skills explains why they were needed: before, an agent asked to "remember this" in a normal chat had no procedure and often wrote subject knowledge into a root file, so it landed in the system prompt on every turn. The releases from 0.34.90 to 0.34.94 (5 to 7 December) change no memory or dreaming behaviour in their notes; their fixes cover telemetry, the listener, subagents and packaging. The one reflection item in that range (0.34.91) is a test change. The 0.34.95 allowlist is the one dreaming change in the release notes since then. The 0.34.96 and 0.34.97 notes (7 and 8 December) list a sandbox flag for headless runs, a packaging fix and a dependency bump, with no memory change. The 0.34.98 notes (8 December, 18:56 UTC) list sandbox, subagent report and worker fixes; none touches memory or dreaming.
 
-The star counts in the table above are from GitHub on 11 December 2026 at about 10:30 UTC. A later GitHub pull that day was rate-limited, so we did not re-pull them. The `letta-code` repository has an Apache 2.0 license and a last push at 00:35 UTC on 11 December. On 11 December the releases API, npm (`latest` 0.34.98) and PyPI (`letta-client` 1.12.1) showed no new release. The MemFS docs page was read again that day: its statement that MemFS has no semantic or vector index by default, and that local backends search conversation transcripts with full-text matching only, still matches. The `letta` server repository's last push was 18 October 2026; its README says the V1 server is retired.
+The star counts in the table above are from GitHub on 11 December 2026 at 21:07 UTC, in one pull of 13 repos. The `letta-code` repository has an Apache 2.0 license and a last push at 21:06 UTC on 11 December. On 11 December the releases API, npm (`latest` 0.34.98) and PyPI (`letta-client` 1.12.1) showed no new release. The MemFS docs page was read again that day: its statement that MemFS has no semantic or vector index by default, and that local backends search conversation transcripts with full-text matching only, still matches. The `letta` server repository's last push was 18 October 2026; its README says the V1 server is retired.
 
 ### Archival memory and recall memory
 
@@ -187,7 +187,7 @@ If you want Letta's "learns over time" idea but keep your own agent loop, look a
 | | Letta (Letta's docs) | Hindsight (its README and pricing page) |
 |---|---|---|
 | Runs the agent, its tools and its schedule | Yes: Letta Code, App Server | No. It is a memory layer you call from your own agent |
-| Where memory lives | MemFS: Markdown files in a git repository, one commit per edit | Facts, observations and mental models in PostgreSQL with pgvector, or in Hindsight Cloud |
+| Where memory lives | MemFS: Markdown files in a git repository, one commit per edit; the Docker server for the letta/letta image keeps its data in PostgreSQL | Facts, observations and mental models in PostgreSQL with pgvector, or in Hindsight Cloud |
 | Background learning | Dreaming: subagents review conversations after a set number of steps or at compaction, with an optional review pass | Consolidation into observations; mental models kept up to date in the background |
 | Search | Keyword by default; semantic and hybrid need the MemFS Search mod and QMD | Semantic, keyword, graph and time search run together, merged and reranked |
 | License | Letta Code: Apache 2.0 | MIT, full server |
@@ -223,7 +223,7 @@ In the classic Letta API, core memory was a set of memory blocks, each with a la
 
 ### Which database does Letta store agents in?
 
-Letta's docs do not name a database engine (self-hosting docs, read 9 December 2026). Local state is files: by default ~/.letta/lc-local-backend, with each agent's memory in memfs/<agent-id>/memory. Set LETTA_LOCAL_BACKEND_DIR to move it. Message search on a local backend is full-text only. Letta Cloud holds agent state, memory and conversations in its hosted service. The Docker deployment keeps its settings and cron files under /root/.letta.
+The Docker server for the letta/letta image stores its data in PostgreSQL. Letta's Docker guide (docs.letta.com/guides/selfhosting, read 11 December 2026) mounts a Postgres data folder at ~/.letta/.persist/pgdata and says you can set LETTA_PG_URI to connect your own Postgres. Letta Code's local backend keeps files instead: by default ~/.letta/lc-local-backend, with each agent's memory in memfs/<agent-id>/memory. Set LETTA_LOCAL_BACKEND_DIR to move it. Message search on a local backend is full-text only. Letta Cloud holds agent state, memory and conversations in its hosted service. The App Server deployment container keeps its settings and cron files under /root/.letta.
 
 ### What is MemFS?
 
@@ -311,5 +311,5 @@ Yes. Run letta server --backend local --listen ws://127.0.0.1:4500 to start the 
 
 ### How do I run Letta in Docker?
 
-Letta's deployment repo, letta-ai/letta-app-server-deployment, runs a Letta computer in a container. Its README (read 8 December 2026) lists Docker Compose and a Railway button, not Fly.io, and says the container connects out to Letta Cloud. The self-hosting docs (read 9 December 2026) say the Compose file exposes port 4500, creates volumes for /root/.letta and /workspace, and needs LETTA_APP_SERVER_TOKEN and a model key in .env. Copy .env.example to .env, then run docker compose up --build -d. Set LETTA_API_KEY to skip the sign-in link the logs print. This container is not a full local server; for that, run letta server on your own machine (see the self-hosting question).
+Letta's deployment repo, letta-ai/letta-app-server-deployment, runs a Letta computer in a container. Its README (read 8 December 2026) lists Docker Compose and a Railway button, not Fly.io, and says the container connects out to Letta Cloud. The self-hosting docs (read 9 December 2026) say the Compose file exposes port 4500, creates volumes for /root/.letta and /workspace, and needs LETTA_APP_SERVER_TOKEN and a model key in .env. Copy .env.example to .env, then run docker compose up --build -d. Set LETTA_API_KEY to skip the sign-in link the logs print. This container is not a full local server; for that, run letta server on your own machine (see the self-hosting question). The Docker guide for the letta/letta image (read 11 December 2026) says that image 'is no longer an actively maintained or supported Letta product surface', so do not start a new deployment on it without checking that page first.
 

@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**claude-mem (also written claude mem) is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 11 December 2026 the latest release is **v17.3.5** (published 00:43 UTC that day, per its GitHub release page) and the repo has **122,550 stars** (GitHub API, 11 December 2026, about 10:30 UTC).
+**claude-mem (also written claude mem) is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 11 December 2026 the latest release is **v17.3.6** (published 20:44 UTC that day, per the GitHub API) and the repo has **122,605 stars** (GitHub API, 11 December 2026, 21:07 UTC).
 
 Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026, and the trial, release and issue lines on 7 December 2026, and the stars, latest release and Claude Code memory docs on 8 December 2026; the install commands, the npm-only warning and the agent list on 11 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.6 from the same page on 5 and 7 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
@@ -15,9 +15,9 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 122,550 (11 Dec 2026, about 10:30 UTC) | GitHub API, `thedotmack/claude-mem` |
+| Stars | 122,605 (11 Dec 2026, 21:07 UTC) | GitHub API, `thedotmack/claude-mem` |
 | License | Apache-2.0 | GitHub API and README |
-| Latest release | v17.3.5, published 11 Dec 2026 (00:43 UTC) | GitHub release page, tag v17.3.5 (read 11 Dec 2026, 04:07 UTC) |
+| Latest release | v17.3.6, published 11 Dec 2026 (20:44 UTC) | GitHub API, latest release (read 11 Dec 2026, 21:07 UTC) |
 | Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
 | Requirements | Node.js 20.19+ or 22.12+; Bun and uv, installed if missing; SQLite 3 | README, System Requirements |
 | Where memory lives | `~/.claude-mem` on your machine; cloud sync is opt-in | README |
@@ -124,12 +124,13 @@ claude-mem ships several releases a week (24 tagged releases in these three week
 
 The direction is clear: claude-mem is growing from a session log into a work tracker with a cloud tier, and the privacy defaults have moved twice in two weeks. The local core, hooks plus SQLite plus search, still works without an account.
 
-## What changed in claude-mem 15.17 to 17.3.5 (11 November to 11 December 2026)
+## What changed in claude-mem 15.17 to 17.3.6 (11 November to 11 December 2026)
 
 Releases after 7 November, from the [release notes](https://github.com/thedotmack/claude-mem/releases) (v17.2.4 only restored onboarding screens; the newest tags came out on 7, 8, 9, 10 and 11 December). Only the memory-relevant ones are listed.
 
 | Version (date) | Change | What it means for memory |
 |---|---|---|
+| 17.3.6 (11 Dec, 20:44 UTC) | Observer capture no longer fails with `Not logged in` before each OAuth refresh when `CLAUDE_MEM_OBSERVER_CLAUDE_CONFIG_DIR` is set (#7099). The worker no longer writes large amounts of SQLite temp files on big databases: the project-name lookup sorted every row on each call, and the reporter measured about 230 GB a day (#7091). Results are unchanged | If observations failed with `Not logged in` in the 15 minutes before a login expired, update. Capture on large databases stops spilling temp files |
 | 17.3.5 (11 Dec, 00:43 UTC) | Windows: a launcher that was already in place before Smart App Control blocked it now also switches the hooks to Node, which is signed (#7068; follows 17.3.4). Restart Claude Code once when asked. With `CLAUDE_MEM_REDACT_ENABLED=true`, notes saved with `save_memory` are redacted before storage, so exports only see the cleaned copy (#7072). The maintainers say the Smart App Control path is not yet tested on a real machine with the block enforced | On Windows 11 with Smart App Control, hooks should stop failing after one restart. Ask on #7060 if it does not. Redaction stays off unless you turn it on |
 | 17.3.4 (10 Dec, 23:26 UTC) | Windows 11 Smart App Control (or a WDAC policy) refused the unsigned hook launcher and every hook failed. Hooks now fall back to Node and ask for one restart. New `CLAUDE_MEM_LAUNCHER` setting (`auto`, `node`, `compiled`). A Claude quota or auth pause now follows the credential that hit it, so switching between a subscription and an API key resumes capture | If Windows Security shows a notice on each hook, update and restart once. Capture no longer stays paused after you change credentials |
 | 17.3.3 (10 Dec, 20:10 UTC) | Long relevance-search prompts no longer freeze the worker: keyword reads for the search now run on a read-only thread with a timeout (#7021). My Work auto-refresh no longer blocks the worker on multi-GiB databases (#7012, #7050). Scheduled My Work refreshes pause after 3 failed runs in a row (#6993). The Claude observer gets its instructions as the system prompt (#7042): since 17.3.0, Claude Haiku had refused many end-of-session summaries | A long prompt no longer stalls every session's hooks, and failed background runs stop using up a Claude session limit. After upgrading, check that new observations are being saved |
@@ -146,7 +147,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.5 (7 Dec, 15:06 UTC) | A 30-day **Cloud Sync** trial that needs no card, started on its own. The notes say nothing about the observer trial, which the README (read 7 Dec) still describes with a checkout page that asks for a payment method | Two trials, two different terms. Read the checkout page for the one you pick |
 | 17.2.6 (7 Dec, 19:10 UTC) | Observations were failing to save on databases created before the observation types grew (`security_alert`, `security_note`, `sensitive`); migration v79 fixes the table. Hooks read the local API token from the worker's own settings when `CLAUDE_MEM_DATA_DIR` is set in settings (before, every request got 401). Tunable fact granularity for Chroma indexing (#6819) | If you upgraded from 17.2.x before 7 Dec, check that new observations are being saved. The Chroma change is the one aimed at the memory-use report above |
 
-Stars: 122,550 on 11 December 2026 (GitHub API, about 10:30 UTC; the release API gave v17.3.5, published 00:43 UTC, as the latest). The star count above is the only pull this page uses; earlier pulls are in the git history. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
+Stars: 122,605 on 11 December 2026 (GitHub API, 21:07 UTC; the release API gave v17.3.6, published 20:44 UTC, as the latest). The star count above is the only pull this page uses; earlier pulls are in the git history. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
