@@ -75,7 +75,7 @@ Hindsight, at 63,997 on 28 November 2026. Memori is next among the research proj
 Most had a push in the last few weeks. A-MEM's last push was 12 December 2025, so treat it as a reference implementation. MIRIX last pushed on 11 November 2026, and Memobase on 11 January 2026.
 
 **Do stars show which memory system is best?**
-No. Stars show attention. For accuracy, read each project's benchmark and check who ran it. Our [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists those numbers with the party that ran each one.
+No. Stars show attention. For accuracy, read each project's benchmark and check who ran it. Our [agent memory leaderboard](/articles/agent-memory-leaderboard/) lists those numbers with the party that ran each one. To run such a test yourself, see [LLM memory evaluation](/articles/llm-memory-evaluation/).
 
 **See also:** [agent memory leaderboard](/articles/agent-memory-leaderboard/), [agent memory statistics](/articles/agent-memory-statistics/) and [memory library statistics](/articles/memory-library-statistics/).
 

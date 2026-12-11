@@ -1,6 +1,6 @@
 # LLM Memory Evaluation: Benchmarks and How to Run One
 
-> How to evaluate LLM and agent memory: LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus how to run one.
+> How to evaluate memory in an LLM agent (checked 11 December 2026): LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus a minimal setup to run one yourself.
 
 Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-11 · aiagentmemory.org
 
@@ -49,7 +49,7 @@ The QA task has five categories: **single-hop, multi-hop, temporal, open-domain 
 
 Two details trip people up:
 
-- **The released set is smaller than the paper's.** The [LoCoMo repo](https://github.com/snap-research/locomo) ships `locomo10.json` with **ten** conversations, "a subset of the conversations released previously" (the first arXiv version had 50; repo read 10 December 2026). Vendor scores labeled LoCoMo or LoCoMo10 use this set.
+- **The released set is smaller than the paper's.** The [LoCoMo repo](https://github.com/snap-research/locomo) ships `locomo10.json` with **ten** conversations, "a subset of the conversations released previously" (the first arXiv version had 50; repo read 11 December 2026). Vendor scores labeled LoCoMo or LoCoMo10 use this set.
 - **The answer key has errors.** An independent audit on GitHub (`dial481/locomo-audit`, read 8 December 2026) finds 99 of 1,540 non-adversarial questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, 13 debatable and 3 incomplete answers. Its README also reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says its author works on a competing memory product, which we did not confirm. Read its [AUDIT_REPORT.md](https://github.com/dial481/locomo-audit/blob/main/AUDIT_REPORT.md) before you quote it.
 - **Vendors often change the metric.** Many memory papers, such as the [Mem0: building production-ready AI agents with scalable long-term memory](/articles/mem0-building-production-ready-ai-agents/) ([arXiv 2504.19413](https://arxiv.org/abs/2504.19413)), report LLM-as-judge accuracy instead of the original F1, so their numbers aren't on the same scale as the LoCoMo paper.
 
@@ -204,11 +204,11 @@ Before comparing two numbers, check:
 
 ## Where Hindsight fits
 
-Hindsight's sourced win here is the long-history test: 73.9 against Mem0's 64.1 at BEAM 1M, and 64.1 against 48.6 at BEAM 10M, both figures on Mem0's comparison page. Its limits: it returns more context per retrieval by default (see the token table below), so set `max_tokens` lower if cost matters; and it is not the top BEAM 1M score. past.dev's own run reports 90.65 at 1M (past.dev/benchmarks/beam, read 11 December 2026), 9.9 points above Graphon's 80.7, which has no published method. past.dev's row lists Hindsight at 79.1 at 1M. Hindsight's own site says 73.9. So Hindsight leads Mem0 on BEAM 1M, not the whole field.
+Hindsight's sourced win here is the long-history test: 73.9 against Mem0's 64.1 at BEAM 1M, and 64.1 against 48.6 at BEAM 10M, both figures on Mem0's comparison page. Its limits: it returns more context per retrieval by default (see the token table below), so set `max_tokens` lower if cost matters; and it is not the top BEAM 1M score. past.dev's own run reports 90.65 at 1M (past.dev/benchmarks/beam, read 11 December 2026), 9.9 points above Graphon's 80.7. past.dev's row lists Hindsight at 79.1 at 1M. Hindsight's own site says 73.9. So Hindsight leads Mem0 on BEAM 1M, not the whole field.
 
-The same system scores lower in someone else's harness. In MemTensor's OmniMemEval, Hindsight's BEAM 10M (59.75) is third of the 13 OmniMemEval backends that report one, behind Maasv (65.09) and LCM-X (63.32). Its LongMemEval (72.20) is behind 10 of the 16 other backends that report one, including Zep/Graphiti (79.80), Letta (77.67) and MemOS (89.20). The harness table below shows both rows side by side.
+The same system scores lower in someone else's harness. In MemTensor's OmniMemEval (a competitor's harness, third-party), Hindsight's row is 72.20 on LongMemEval, 81.99 on LoCoMo and 59.75 on BEAM 10M, with gpt-4.1-mini answering and gpt-4o-mini judging. The harness table below shows both rows side by side.
 
-Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its [benchmark page](https://benchmarks.hindsight.ai/benchmarks) (read 10 December 2026, same figures as 9 December) reports 94.6 on LongMemEval S, 92.0 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. The rows are headed "Run on AMB", the Agent Memory Benchmark that Vectorize runs. They are Vectorize's own runs, not an independent test, so treat them as the vendor's numbers. Unlike Mem0's page, it names its models in the notes: answers by Gemini 3.1 Pro, graded by Gemini 2.5 Flash-Lite. It gives no run date. Mem0's comparison page (re-checked 9 December 2026; the figures match, and the page names no judge or answer model) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
+Hindsight is an MIT-licensed memory server made by Vectorize, and you can self-host it for free. Its [benchmark page](https://benchmarks.hindsight.ai/benchmarks) (re-read 11 December 2026: 94.6, 73.9 and 64.1 match; LoCoMo 92 as read 10 December) reports 94.6 on LongMemEval S, 92 on LoCoMo, 73.9 on BEAM 1M and 64.1 on BEAM 10M. The rows are headed "Run on AMB", the Agent Memory Benchmark that Vectorize runs. They are Vectorize's own runs, not an independent test, so treat them as the vendor's numbers. Unlike Mem0's page, it names its models in the notes: answers by Gemini 3.1 Pro, graded by Gemini 2.5 Flash-Lite. It gives no run date. Mem0's comparison page (re-checked 9 December 2026; the figures match, and the page names no judge or answer model) gives Mem0's own run as 94.4 on LongMemEval, 92.5 on LoCoMo, 64.1 on BEAM 1M and 48.6 on BEAM 10M, next to Hindsight's 73.9 and 64.1 on BEAM.
 
 Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12818](https://arxiv.org/abs/2512.12818), Table 3, read 8 December 2026): **91.4** with Gemini-3 and **89.0** with GPT-OSS-120B, judged by GPT-OSS-120B. The site's 94.6 is newer and is graded by a different judge (Gemini 2.5 Flash-Lite), so do not put the two in one column. Mem0's comparison page does not name its judge or answer model either. Ask for both before you compare the rows.
 
@@ -219,7 +219,7 @@ Hindsight's LongMemEval S number also appears in its arXiv paper ([arXiv 2512.12
 | BEAM 1M | 73.9 | 64.1 | 43.6K / 6.7K |
 | BEAM 10M | 64.1 | 48.6 | about 27K / under 7K |
 
-Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), read 10 December 2026 (every figure in this table matched that day). Mem0 says its token figures are "mean tokens per retrieval call." Both sets of scores are vendor-run, with different settings.
+Source: [Mem0's comparison page](https://mem0.ai/compare/mem0-vs-hindsight), re-read 11 December 2026 (the token figures 23.9K, 43.6K and 6.7K, and the BEAM pairs 73.9 / 64.1 and 64.1 / 48.6, matched that day). Mem0 says its token figures are "mean tokens per retrieval call." Both sets of scores are vendor-run, with different settings.
 
 **How each LongMemEval S number was judged** (sources read 9 December 2026 unless marked):
 
@@ -259,7 +259,7 @@ A harness is the code, answer model and judge that score a run. The same system 
 Read it this way:
 
 - **Mem0 moves the most.** Its LongMemEval score is 94.4 on its own page and 56.00 in OmniMemEval, a gap of 38 points for the same product.
-- **Hindsight moves less, but it moves.** On LongMemEval it is 94.6 on its site and 72.20 in OmniMemEval, and in that run it is behind Zep/Graphiti (79.80) and Letta (77.67). In the same run it is behind Cognee on LoCoMo (83.48, against 81.99). Its BEAM 10M score of 59.75 is third of the 13 backends that report one, behind Maasv (65.09) and LCM-X (63.32). Among the 19 backends, the 10 that beat it on LongMemEval include MemOS (89.20), Maasv (91.20) and LCM-X (87.00).
+- **Hindsight moves less, but it moves.** On LongMemEval it is 94.6 on its site and 72.20 in OmniMemEval. Its BEAM 10M score is 64.1 on its site and 59.75 in OmniMemEval. Only the harness changed; the system did not.
 - **Who ran what.** OmniMemEval's own page says its adapters may not be each product's best setup, and it does not say who ran the Hindsight row. Mem0's comparison page names no judge or answer model.
 
 Compare only rows from one harness. The table mixes harnesses on purpose, to show how far one system's score can move.
