@@ -19,8 +19,8 @@ This guide covers the install, first run, the Gateway, and memory. The official 
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
-| GitHub stars, openclaw/openclaw | 395,991 (last push 11 Dec 04:20 UTC) | 11 Dec 2026, 04:20 UTC | GitHub API (repos endpoint), read 11 Dec 2026 |
-| Hindsight plugin on npm, latest version | 1.2.3 (still the latest) | 9 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
+| GitHub stars, openclaw/openclaw | 396,000 (last push 11 Dec 09:33 UTC) | 11 Dec 2026, about 09:40 UTC | GitHub API (repos endpoint), read 11 Dec 2026 |
+| Hindsight plugin on npm, latest version | 1.2.3 (published 25 Nov 2026; still the latest) | 11 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
 
 ## What is OpenClaw?
 
@@ -110,6 +110,7 @@ OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three 
 | Release | Date (UTC) | Channel | Memory change |
 |---|---|---|---|
 | v2026.12.9-beta.3 | 10 Dec 2026 (18:01) | Prerelease, newest | Memory-search debug details are kept out of the text the model sees; no other memory change in the notes |
+| v2026.12.9-beta.1 | 11 Dec 2026 (05:14) | Prerelease | Session history: find commands, failures and file activity in past conversations; the notes name no change to MEMORY.md or USER.md (read 11 Dec 2026) |
 | v2026.12.9-beta.2 | 9 Dec 2026 (23:49) | Prerelease | Managed llama.cpp setup enables local memory; semantic memory search says when embeddings are unavailable |
 | v2026.12.8 | 10 Dec 2026 (21:49) | Stable, newest stable | Its release notes (read 11 Dec 2026) have no memory line, so no memory change is claimed |
 | v2026.12.7 | 9 Dec 2026 (23:57) | Stable | Role restrictions now apply to agent workspace and memory lookups; no other memory change in the notes |
@@ -121,7 +122,7 @@ OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three 
 | v2026.12.2 | 3 Dec 2026 | Stable | Long chats resume on small-context models by summarizing more of the older conversation; manual compaction works for CLI sessions |
 | v2026.12.6-beta.1 | 5 Dec 2026 | Prerelease (beta.3 came on 8 Dec) | Search and browse Knowledge records from Memory Wiki |
 
-Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2026.12.4.md, read 7 December 2026, and v2026.12.2), read 6 to 7 December 2026. The three newest rows (v2026.12.8 and the 2026.12.9 betas) come from the GitHub release feed, read 10 December 2026.
+Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2026.12.4.md, read 7 December 2026, and v2026.12.2), read 6 to 7 December 2026. The newest rows (v2026.12.8 and the 2026.12.9 betas) come from the GitHub release feed, read 10 and 11 December 2026.
 
 ## How do you add Hindsight to OpenClaw?
 
@@ -133,11 +134,11 @@ Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2
 4. The agent gets `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`. Since v1.2.0 (3 November 2026) these have the same names and parameters as the Hermes plugin.
 5. Cron, heartbeat and sub-agent sessions are skipped by default. Set `skipOperationalSessions: false` if you want them to use memory.
 
-**Where Hindsight fits:** OpenClaw's file memory is easy to read but search depends on the embedding setup. When an agent runs for months and the notes stop fitting, Hindsight keeps a larger store that the agent searches on demand. On the long-history BEAM benchmark, Hindsight reports 73.9 at 1M tokens against 64.1 for Mem0, and 64.1 at 10M against 48.6. Those figures are from Mem0's own comparison page, and Hindsight's site gives the same numbers, so treat them as vendor-run. Other vendors report higher BEAM scores under their own settings (Cognee's README, and past.dev's 1M run), so this is not a claim that Hindsight leads BEAM.
+**Where Hindsight fits:** OpenClaw's file memory is easy to read but search depends on the embedding setup. When an agent runs for months and the notes stop fitting, Hindsight keeps a larger store that the agent searches on demand. On the long-history BEAM benchmark, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows Mem0 at 64.1 and 48.6 on the same two tests. Hindsight's figures are its own Vectorize-run benchmark, not an independent test. Other vendors report higher BEAM scores under their own settings (Cognee's README, and past.dev's 1M run), so this is not a claim that Hindsight leads BEAM.
 
 **Limits to know:**
 - Each save calls an LLM, so writes cost more than file notes.
-- Each recall adds context. Hindsight returns more per recall than Mem0 does by default: Mem0's comparison page measures 43.6K tokens at BEAM 1M against 6.7K for Mem0, so set `max_tokens` lower if prompt cost matters.
+- Each recall adds context. Hindsight returns more per recall than Mem0 does by default: Mem0's comparison page shows Hindsight at 43.6K tokens per retrieval on BEAM 1M, against 6.7K for Mem0, so set `max_tokens` lower if prompt cost matters.
 - The OpenClaw plugin's delete tools only work with `allowKnowledgeDelete: true`.
 - Memory Defense, Hindsight's opt-in secret and PII scan on each save (45 patterns, redacts or blocks), covers what goes into Hindsight, not the Markdown files on disk. Hindsight's pricing page lists it under Enterprise (read 10 December 2026).
 

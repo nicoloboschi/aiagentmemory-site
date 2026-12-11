@@ -1,24 +1,24 @@
 # Hermes Agent Install Guide (2026): Setup, Memory, Plugins
 
-> Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-10.
+> Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-11.
 
 Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 8 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
+**Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 11 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
 
-This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 10 December 2026: the installer addresses, the latest stable release (v1.0.0, 8 December 2026, still the newest on the GitHub API) and the memory docs all match this page. It moved the ByteRover and RetainDB memory providers into Hermes Labs plugins. Canary builds are test builds, not releases. Every release's memory change is listed in the [hermes agent release notes](/articles/hermes-agent-release-notes-memory/).
+This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 11 December 2026: the installer addresses, the latest stable release (v1.0.2, published 11 December 2026 at 08:05 UTC, on the GitHub API) and the memory docs. v1.0.0 (8 December 2026) moved the ByteRover and RetainDB memory providers into Hermes Labs plugins. Canary builds are test builds, not releases. Every release's memory change is listed in the [hermes agent release notes](/articles/hermes-agent-release-notes-memory/).
 
 **Hermes agent in short:** install it with the one-line script below, run `hermes setup` (or `hermes setup --portal` for a single Nous Portal sign-in that covers a model and four tools), and keep its built-in memory on. Add the Hindsight plugin only when you need a store the agent can search across many sessions.
 
 | Fact | Value | Date | Source |
 |---|---|---|---|
-| Latest Hermes Agent release | v1.0.1 (patch; v1.0.0 was 8 Dec 2026) | 11 Dec 2026, 00:41 UTC | GitHub releases, NousResearch/hermes-agent |
+| Latest Hermes Agent release | v1.0.2 (desktop builds; v1.0.1 was 11 Dec 00:41 UTC, v1.0.0 was 8 Dec 2026) | 11 Dec 2026, 08:05 UTC | GitHub releases, NousResearch/hermes-agent |
 | ByteRover and RetainDB memory | Removed from core in v0.23.6 (2 Dec 2026); Hermes Labs plugins in v1.0.0 (8 Dec 2026) | `hermes plugins install byterover` or `retaindb` | v1.0.0 release notes; plugin-catalog entries at the v1.0.0 tag |
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.2 | 10 Dec 2026 | GitHub releases, hindsightai/hindsight (published 17:25 UTC) |
 | Plugin catalog size limit | 16 MiB (2 MiB in v0.23.0 and older) | 10 Nov 2026 (v0.23.1) | Hermes v0.23.1 release notes, PR #151860 |
-| GitHub stars, NousResearch/hermes-agent | 269,862 | 10 Dec 2026, 12:45 CET | GitHub API (repos endpoint, read 10 Dec 2026 at 12:45 CET; 269,686 at 01:05 CET; 269,618 on 9 Dec at 20:14 CET) |
+| GitHub stars, NousResearch/hermes-agent | 270,508 | 11 Dec 2026, about 09:40 UTC | GitHub API, repos endpoint (269,862 on 10 Dec at 12:45 CET) |
 | Windows install (native, PowerShell) | `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` | 9 Dec 2026 | Hermes README; the installation docs give `https://hermesagent.com/install.ps1`, and both addresses returned the script on 9 Dec 2026; both `install.sh` and `install.ps1` returned HTTP 200 on 10 Dec 2026 |
 | License | MIT text, plus a notice on Google OAuth client credentials for forks (GitHub's license field shows none as of 8 Dec 2026) | 8 Dec 2026 | LICENSE file in the repo, read 8 Dec 2026 |
 
@@ -104,7 +104,7 @@ For the details of the built-in files and how to tune them, see [Hermes Agent me
 
 Hindsight is a separate memory system. Hermes has a plugin for it, and the plugin is in Hermes's plugin catalog.
 
-1. Install it: `hermes plugins install hindsight`. Hermes removed its bundled copy on 23 September 2026, so install it from the catalog by name; the catalog plugin reads the same config and your memories stay in the bank (Hindsight's Hermes doc, read 21 October 2026). Update Hermes first (v0.23.1 or later; the latest is v1.0.0, 8 December 2026). On v0.23.0 and older, the plugin catalog was too large for the client's 2 MiB cap, so the install could fall back to an older pinned copy of a plugin added after your last update. v0.23.1 raised that cap to 16 MiB.
+1. Install it: `hermes plugins install hindsight`. Hermes removed its bundled copy on 23 September 2026, so install it from the catalog by name; the catalog plugin reads the same config and your memories stay in the bank (Hindsight's Hermes doc, read 21 October 2026). Update Hermes first (v0.23.1 or later; the latest is v1.0.2, 11 December 2026). On v0.23.0 and older, the plugin catalog was too large for the client's 2 MiB cap, so the install could fall back to an older pinned copy of a plugin added after your last update. v0.23.1 raised that cap to 16 MiB.
 2. Choose a mode in `~/.hermes/hindsight/config.json`:
    - `cloud` (the default) uses a Hindsight cloud account.
    - `local_embedded` runs a local daemon with its own Postgres. It needs an LLM key and stops after 5 minutes idle.
@@ -118,7 +118,7 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
 
 **Where Hindsight fits:** the built-in memory is small and always loaded, so it suits a few key facts. Hindsight keeps a larger store that the agent searches on demand, which suits long histories across many projects. Its server is MIT-licensed and can run on your own machine (`local_external` or `local_embedded` mode), so the memory does not have to leave your hardware. Its own docs and README list the full server as open source. The plugin's `recall_max_tokens` default is 4,096 tokens, so each recall adds prompt cost. Set a lower limit if you care about token use.
 
-**What Hindsight wins on, from its own and Mem0's pages (both vendor-run):** Hermes's provider docs (read 9 December 2026) say the `hindsight_reflect` tool "provides cross-memory synthesis that no other provider offers". On BEAM, a long-history test, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page gives Mem0 64.1 and 48.6 on the same two tests.
+**What Hindsight wins on (its own benchmark runs, Vectorize-run, not independent):** `hindsight_reflect` reads the stored memories and returns one reasoned answer, not a list of matches. On BEAM, a long-history test, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows Mem0 at 64.1 and 48.6 on the same two tests.
 
 **A test with Hermes as the agent (DolphinBench, arXiv 2609.24971, Table 2; Mem0's team ran it, so it is not independent).** Task completion over 600 tasks, Hermes with GPT-5.6-Luna:
 
@@ -160,7 +160,7 @@ FAQ, for quick reference:
 - **How do I install Hermes Agent?** Run the install script for your system, then `hermes setup`.
 - **Where is its memory?** In `~/.hermes/memories/`, with past sessions in `~/.hermes/state.db`.
 - **Does it work with Hindsight?** Yes, through the Hindsight plugin. It needs a Hindsight cloud account or your own server.
-- **What is the latest Hermes Agent version?** v1.0.1, a patch published on GitHub on 11 December 2026 (00:41 UTC). Its notes name no memory change. v1.0.0 came out on 8 December 2026.
+- **What is the latest Hermes Agent version?** v1.0.2, published on GitHub on 11 December 2026 (08:05 UTC). It ships desktop builds; the one memory-adjacent change is that `hermes import` restores files a memory provider keeps outside the profile. v1.0.1 (11 December, 00:41 UTC) and v1.0.0 (8 December 2026) came before it.
 
 **See also:** [hermes memory providers](/articles/hermes-memory-provider-statistics/) for which external memory providers people use with Hermes Agent, with stars, downloads and DolphinBench results.
 
@@ -185,7 +185,7 @@ Built-in memory is two plain text files, MEMORY.md (agent notes, about 2,200 cha
 
 ### What is the latest Hermes Agent version?
 
-v1.0.0, released 8 December 2026 ("The Olympus Release"). It moved the ByteRover and RetainDB memory providers out of core into Hermes Labs plugins, which you install by name. v0.23.6 (2 December 2026) had already removed their folders from the repo. The Hindsight plugin is at 2.0.0 (26 November 2026). Checked 8 December 2026 on the GitHub releases page; the canary builds are test builds, not releases.
+v1.0.2, published 11 December 2026 at 08:05 UTC. It ships desktop builds and carries v1.0.1 (11 December, 00:41 UTC, a patch) and v1.0.0 (8 December, "The Olympus Release"), which moved the ByteRover and RetainDB memory providers out of core into Hermes Labs plugins. v1.0.2's notes name one memory-adjacent change: hermes import restores files a memory provider keeps outside the profile. Checked on the GitHub releases page on 11 December 2026; the canary builds are test builds, not releases.
 
 ### Does Hermes Agent work with Hindsight?
 
