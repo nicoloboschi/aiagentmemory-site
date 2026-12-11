@@ -71,7 +71,7 @@ Limits to know:
 
 ## Frequently asked questions
 
-**Which AI coding agent has the most GitHub stars?** OpenClaw, with 396,001 on 2026-12-11 (10:02 UTC). Hermes Agent had 270,525 and OpenCode had 232,403.
+**Which AI coding agent has the most GitHub stars?** OpenClaw, with 396,009 on 2026-12-11 (16:42 UTC). Hermes Agent had 270,624 and OpenCode had 232,471.
 
 **Which AI coding agent has the most npm downloads?** Codex CLI, with 120,057,138 in the last month. Claude Code had 67,950,463.
 
