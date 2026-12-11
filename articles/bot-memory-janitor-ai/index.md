@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-1
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
 
-The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read 11 December 2026: the changelog's newest entry is still 4 December (custom bios, no memory change), and the help center's tokens article still gives 8,000 to 9,000 tokens, under 1,500 permanent tokens and the 2,000 "thin ice" line. Checked 9 December 2026: the help center's tokens article and chat memory guide (both dated 11 August 2026; the help center writes dates day first, as in its "25/06/2026") still give 8,000 to 9,000 tokens and "under 1,500" permanent tokens; the subscription FAQ (updated 25 June 2026) still says "5x more context" with no token figure; and the changelog's newest entry is 4 December (custom bio layouts, no memory change).
+The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Checked 11 December 2026: the help center's tokens article still gives 8,000 to 9,000 tokens, "under 1,500" permanent tokens and the 2,000 "thin ice" line, and the changelog's newest entry is 4 December (custom bios, no memory change).
 
 ## What is Janitor LLM memory?
 
@@ -146,7 +146,7 @@ If you build your own roleplay bot instead, [Hindsight](https://github.com/vecto
 
 - It keeps **observations**: beliefs built from many facts, each with the quotes it came from and a count of how many facts back it. When the story changes, they are refined, not overwritten.
 - It runs fully local, with Ollama, LM Studio or llama.cpp as the model.
-- Long histories are where its numbers lead: on BEAM it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0 Platform. Both sets of figures are from Mem0's own comparison page, which is vendor-run; Hindsight's own rows are Vectorize-run AMB results, so they are not independent. Other vendors self-report higher BEAM scores under their own settings: Cognee's README lists 0.79 at 100K on a 0-1 scale (checked 27 November 2026), so Hindsight does not lead BEAM at every size. We found no roleplay benchmark for either.
+- Long histories are where its numbers lead: on BEAM it scores 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0 Platform. Both sets of figures are from Mem0's own comparison page, which is vendor-run; Hindsight's own rows are Vectorize-run AMB results, so they are not independent. Other vendors self-report higher BEAM scores under their own settings: Cognee's README lists 0.79 at 100K and 0.67 at 10M, on a 0-1 scale (checked 11 December 2026), so Hindsight does not lead BEAM at every size. We found no roleplay benchmark for either.
 
 Its limits:
 
