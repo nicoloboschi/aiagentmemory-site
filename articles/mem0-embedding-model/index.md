@@ -16,7 +16,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | Fact | Value | Source (read 7 to 11 Dec 2026) |
 |---|---|---|
 | License | Apache 2.0 | GitHub API, mem0ai/mem0 |
-| GitHub stars | 70,327 (GitHub API, 11 Dec 2026, about 05:00 UTC) | GitHub API |
+| GitHub stars | 70,357 (GitHub API, 11 Dec 2026, 15:41 UTC) | GitHub API |
 | Search signals, open source | Semantic; BM25 and entity matching with the `nlp` extra (Qdrant also needs `fastembed`) | Migration guide, read 7 Dec 2026 |
 | Search signals, Platform | Semantic, keyword, entity and temporal, fused | How It Works docs, read 7 Dec 2026 |
 | Python package | `mem0ai` 2.2.1 | PyPI |
@@ -33,7 +33,7 @@ These are Mem0's own figures and its own pricing. Every row was read on 7 Decemb
 
 The company behind it was founded by **Taranjeet Singh** and **Deshraj Yadav** and went through Y Combinator's S24 batch. Singh previously built Embedchain, an open-source RAG framework. In October 2025 Mem0 announced $24 million in combined seed and Series A funding led by Basis Set Ventures, according to [Inc42](https://inc42.com/buzz/mem0-raises-24-mn-to-scale-its-ai-memory-infrastructure).
 
-The GitHub repository had 70,327 stars at about 05:00 UTC on 11 December 2026 (GitHub API), and about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
+The GitHub repository had 70,357 stars at 15:41 UTC on 11 December 2026 (GitHub API), and about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
 
 ## How Mem0 stores and retrieves memory
 
