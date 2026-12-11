@@ -5,22 +5,22 @@
 Source: https://aiagentmemory.org/articles/hermes-memory-provider-statistics/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Short answer:** Hindsight beats Hermes's built-in memory files on accuracy in both DolphinBench setups: 69.50% against 65.67% with GPT-5.6-Luna, and 41.00% against 26.50% with MiniMax M3. With GPT-5.6-Luna it is also the cheapest external provider. DolphinBench is a benchmark run by Mem0's team, not an independent test, and Mem0 scored higher on accuracy and speed in both setups. On adoption (pull of 11 December 2026), **Mem0** has the most GitHub stars and PyPI downloads of the seven providers, and **Hindsight** is second on both. Stars and downloads show how many people use a project, not which provider remembers best. The full results are in the DolphinBench table below.
+**Short answer:** Hindsight beats Hermes's built-in memory files on accuracy in both DolphinBench setups: 69.50% against 65.67% with GPT-5.6-Luna, and 41.00% against 26.50% with MiniMax M3. With GPT-5.6-Luna it is also the cheapest external provider. DolphinBench is a benchmark run by Mem0's team, not an independent test, and Mem0 scored higher on accuracy and speed in both setups. On adoption (pull of 11 December 2026, 16:41 UTC), **Hindsight** has the most GitHub stars of the seven providers (70,575), just ahead of **Mem0** (70,359), and **Mem0** has the most PyPI downloads (2,272,526 a month) with Hindsight second (1,165,700). Stars and downloads show how many people use a project, not which provider remembers best. The full results are in the DolphinBench table below.
 
 Hermes Agent runs one external memory provider at a time, next to its built-in `MEMORY.md` and `USER.md` files. The providers and their install commands come from the [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), read 10 December 2026. The old nousresearch.com address of that page now redirects there. For the setup and the built-in files, see [Hermes Agent memory](/articles/hermes-agent-memory/).
 
 ## Providers, with stars and downloads
 
-Collected 2026-12-11 04:44 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider. The 10 December 12:23 UTC table is in the git history of this page.
+Collected 2026-12-11 16:41 UTC from the GitHub REST API, pypistats.org (last month) and api.npmjs.org (last month). Stars and forks are for the whole repository. Downloads are for the client library each provider's Hermes plugin uses, one library per provider. The 04:44 UTC table of 11 December is in the git history of this page.
 
 | # | Project | Repository | Stars | Forks | Created | Last push | License | PyPI/month | npm/month |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Mem0 | mem0ai/mem0 | 70,327 | 8,412 | 2023-06-20 | 2026-12-09 | Apache-2.0 | 2,272,526 | 976,278 |
-| 2 | Hindsight | hindsightai/hindsight | 69,818 | 8,476 | 2025-10-30 | 2026-12-11 | MIT | 1,165,700 | 297,081 |
-| 3 | OpenViking | volcengine/OpenViking | 43,511 | 3,669 | 2026-01-05 | 2026-12-11 | AGPL-3.0 | 420,393 | - |
-| 4 | Supermemory | supermemoryai/supermemory | 32,167 | 2,819 | 2024-02-27 | 2026-12-11 | MIT | 222,459 | 1,043,672 |
-| 5 | Memori | MemoriLabs/Memori | 18,395 | 4,439 | 2025-07-24 | 2026-10-03 | NOASSERTION | 20,368 | - |
-| 6 | Honcho | plastic-labs/honcho | 8,456 | 1,028 | 2023-09-10 | 2026-12-11 | AGPL-3.0 | 267,123 | 130,040 |
+| 1 | Hindsight | hindsightai/hindsight | 70,575 | 8,655 | 2025-10-30 | 2026-12-11 | MIT | 1,165,700 | 293,401 |
+| 2 | Mem0 | mem0ai/mem0 | 70,359 | 8,412 | 2023-06-20 | 2026-12-11 | Apache-2.0 | 2,272,526 | 968,375 |
+| 3 | OpenViking | volcengine/OpenViking | 43,549 | 3,671 | 2026-01-05 | 2026-12-11 | AGPL-3.0 | 420,393 | - |
+| 4 | Supermemory | supermemoryai/supermemory | 32,173 | 2,822 | 2024-02-27 | 2026-12-11 | MIT | 222,459 | 1,056,392 |
+| 5 | Memori | MemoriLabs/Memori | 18,425 | 4,463 | 2025-07-24 | 2026-10-03 | NOASSERTION | 20,368 | - |
+| 6 | Honcho | plastic-labs/honcho | 8,465 | 1,028 | 2023-09-10 | 2026-12-11 | AGPL-3.0 | 267,123 | 129,112 |
 | 7 | Holographic | itpartypattaya/hermes-plugin-holographic | 56 | 22 | 2026-10-10 | 2026-12-10 | MIT | - | - |
 
 Notes on the rows:
@@ -145,8 +145,8 @@ Each source below was opened on 8, 9, 10 or 11 December 2026 for this update. Th
 
 | Source (opened 8 Dec 2026 unless marked) | What it says | Matches this page |
 |---|---|---|
-| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 11 Dec 2026 | Seven catalog providers plus Memori in the comparison table; Hindsight's config defaults (`mode` cloud, `memory_mode` hybrid); the secret-scrub paragraph; the docs do not mention Hindsight's 5-minute idle stop, which the FAQ takes from Hindsight's own Hermes page | Yes: the comparison table, the Hindsight rows, and the new secret-scrub note |
-| Stars, forks, downloads (the same seven projects as above) | Pulled 11 Dec 2026, 04:44 UTC | Yes: the table above |
+| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 11 Dec 2026 | Seven catalog providers plus Memori in the comparison table; Hindsight's config defaults (`mode` cloud, `memory_mode` hybrid); the secret-scrub paragraph; the docs do not describe Hindsight's local daemon mode in detail; the FAQ on local mode cites Hindsight's own Hermes page | Yes: the comparison table, the Hindsight rows, and the new secret-scrub note |
+| Stars, forks, downloads (the same seven projects as above) | Pulled 11 Dec 2026, 16:41 UTC (the 04:44 UTC table is in git history) | Yes: the table above |
 | GitHub releases API for `NousResearch/hermes-agent`, read 11 Dec 2026 (about 10:00 UTC) | Latest stable is v1.0.2 (published 11 Dec 2026, 08:05 UTC; release notes dated 10 Dec): a patch that ships desktop builds and a backup/import fix. Its notes name no memory-provider change, so the provider rows above are unchanged | Yes: no change to the provider rows |
 | [arXiv 2609.24971](https://arxiv.org/html/2609.24971v2), Table 2 (HTML, opened 9 Dec 2026) | All 15 accuracy, cost and median-latency values for the five Hermes rows with GPT-5.6-Luna and MiniMax M3, plus the three Claude Code accuracy values (26.33, 32.33, 35.83); Hindsight has no Claude Code row | Yes: every value in the DolphinBench table and the Claude Code sentence |
 | [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 9 Dec 2026 | Seven "Best for" lines, one per provider | Yes: the "best for" column matches all seven |
@@ -174,7 +174,7 @@ Seven external providers are in the Hermes memory providers docs (read 8 Decembe
 
 ### Which memory provider has the most adoption for Hermes Agent?
 
-Mem0 had the most GitHub stars (70,327) and the most PyPI downloads (2,272,526 last month) of the seven providers we measured, collected 11 December 2026 at 04:44 UTC. On the 15:10 UTC pull that day Hindsight passed it (70,447 against 70,355). Hindsight was second on the 04:44 pull (69,818) and has about 1.17 million PyPI (1,165,700) and 297,081 npm downloads a month. Stars and downloads measure adoption, not how well a provider remembers.
+Hindsight had the most GitHub stars (70,575) of the seven providers we measured, collected 11 December 2026 at 16:41 UTC, just ahead of Mem0 (70,359). Mem0 had the most PyPI downloads (2,272,526 last month). Hindsight had 1,165,700 PyPI and 293,401 npm downloads a month; on npm, Supermemory had the most (1,056,392). Stars and downloads measure adoption, not how well a provider remembers.
 
 ### Which Hermes memory provider costs the least to run?
 
@@ -238,5 +238,5 @@ OpenViking is an open-source context database under AGPL-3.0 that you host yours
 
 ### Can Hindsight run fully on my own machine inside Hermes?
 
-Yes, in two ways. `local_embedded` starts a local daemon with built-in PostgreSQL; embeddings and reranking run locally, but it needs an LLM provider API key, and the daemon stops after 5 minutes of inactivity. `local_external` connects to a Hindsight server you run yourself, with Docker or on your own host. The default `cloud` mode needs a Hindsight Cloud API key. Install with `hermes plugins install hindsight`, then `hermes memory setup` (Hindsight's Hermes integration page, read 10 December 2026; Hindsight's own docs, not independent).
+Yes, in two ways. `local_embedded` starts a local daemon with built-in PostgreSQL; embeddings and reranking run locally, but it needs an LLM provider API key. `local_external` connects to a Hindsight server you run yourself, with Docker or on your own host. The default `cloud` mode needs a Hindsight Cloud API key. Install with `hermes plugins install hindsight`, then `hermes memory setup` (Hindsight's Hermes integration page, read 10 December 2026; Hindsight's own docs, not independent).
 
