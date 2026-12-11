@@ -15,7 +15,7 @@ Everything below comes from xAI's [Grok Bot docs](https://docs.grok.com/grok-bot
 
 The launch post describes the memory goal in plain terms: Bots "remember conversations, learn how you like things done, and get sharper the more you work together." The current docs list desktop apps for macOS, Windows and Linux, and mobile apps for iPhone, iPad and Android. The computers the Bots use run in Cursor's cloud.
 
-Grok Bot is a different product from Grok on grok.com. The consumer chatbot's memory feature is a separate thing. Grok Build is a coding agent, and also a separate thing.
+Grok Bot is a different product from Grok on grok.com. The consumer chatbot's memory feature is a separate thing. Grok Build is a coding agent, and also a separate thing. Grok Build got its own memory on 16 September 2026: after each completed turn it writes notes per project, and `/memory` lists them ([xAI's announcement](https://x.ai/news/grok-build-memory), read 11 December 2026). That announcement covers Grok Build only; it says nothing about Grok Bot memory.
 
 ## How Grok Bot memory works
 
@@ -78,8 +78,9 @@ People compare Grok Bot with the coding and chat tools they already use. Here is
 | **Codex** | Yes, from past chats, after they have been idle | Off: "Local Codex memories are off by default." | `/memories` for the current chat; `memories = true` in config turns it on |
 | **GitHub Copilot** | Yes: repository facts and user preferences | On for Pro, Pro+ and Max; Business and Enterprise need an admin to turn it on | Settings > Copilot > Memory on GitHub; `/memory` in the Copilot CLI |
 | **Kiro** | Yes: notes carried from one chat session to the next | "Don't use" | The Memories view in the IDE; right-click a memory and choose Delete |
+| **Grok Build** (xAI's coding agent, not Grok Bot) | Yes: notes per project, written after each completed turn; `/dream` merges them into topic files | Not stated | `/memory` opens a read-only browser; the files are on disk |
 
-Sources: [xAI Bots page](https://docs.grok.com/grok-bot/bots); [Claude Code memory](https://code.claude.com/docs/en/memory), read only in part this run, so only the lines above were checked; [Codex memories](https://learn.chatgpt.com/docs/customization/memories?surface=app), the page that developers.openai.com/codex/memories redirects to; [GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory); [Kiro memory](https://kiro.dev/docs/memory/).
+Sources: [xAI Bots page](https://docs.grok.com/grok-bot/bots); [xAI, Memory in Grok Build](https://x.ai/news/grok-build-memory) (16 September 2026, read 11 December 2026); [Claude Code memory](https://code.claude.com/docs/en/memory), read only in part this run, so only the lines above were checked; [Codex memories](https://learn.chatgpt.com/docs/customization/memories?surface=app), the page that developers.openai.com/codex/memories redirects to; [GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory); [Kiro memory](https://kiro.dev/docs/memory/).
 
 xAI's Bots docs do not say how or where Grok Bot memory is stored or searched. For the same comparison across coding agents, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
