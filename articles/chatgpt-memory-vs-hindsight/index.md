@@ -156,6 +156,10 @@ Yes, in OpenAI's view. The Memory help page (read 10 December 2026) says Improve
 
 No import tool exists for it, and OpenAI's Memory help page describes no export. You copy the facts you want by hand, with Hindsight's retain call (Python SDK, pip install hindsight-client). Retain uses an LLM to extract facts by default, so each copied item costs model tokens. The section 'Use both' below has the code. We did not run that code here.
 
+### How much does ChatGPT memory cost compared with Hindsight?
+
+ChatGPT memory has no separate price: it comes with your ChatGPT plan, and OpenAI's Memory help page (read 11 December 2026) lists no fee for it, only that features vary by plan and region. Hindsight is free to self-host under MIT. Hindsight Cloud is pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, with $5 of free credit for new accounts (hindsight.ai/pricing, read 10 December 2026). Retain calls an LLM, so your own model bill is on top.
+
 ### Does ChatGPT memory train OpenAI's models?
 
 Only if you leave 'Improve the model for everyone' on. For personal accounts, OpenAI may use chats and remembered information to improve its models while that setting is on, and you can turn it off in Data controls. By default OpenAI does not use content from ChatGPT Business, Enterprise, Edu or ChatGPT for Healthcare workspaces for training. OpenAI's Memory help page, read 9 December 2026.

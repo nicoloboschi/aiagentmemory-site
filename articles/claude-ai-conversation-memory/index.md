@@ -88,7 +88,7 @@ Anthropic's [import and export guide](https://support.claude.com/en/articles/121
 
 Limits to know: only memory transfers, not chat history. The article says Claude's memory focuses on work topics, so it may not keep imported personal details unrelated to work. To **export** Claude's memory, ask in a chat: "Write out your memories of me verbatim, exactly as they appear in your memory," and save the result. Memory data is also included in a full account data export.
 
-If you're coming from ChatGPT, the guide on [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/) shows where to view what it saved before you export.
+If you're coming from ChatGPT, the guide on [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/) shows where to view what it saved before you export. For a memory your own agent can read and write, see [ChatGPT memory vs Hindsight](/articles/chatgpt-memory-vs-hindsight/).
 
 ## Claude's context window in the apps
 

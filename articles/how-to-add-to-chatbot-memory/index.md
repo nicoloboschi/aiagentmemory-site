@@ -160,7 +160,7 @@ Memory you can't delete becomes a privacy problem and a quality problem. Plan cl
 - **Long-term facts.** Delete by user ID. Mem0 has `delete_all(user_id=...)`; most memory APIs have an equivalent.
 - **Bad memories.** When a stored fact is wrong, fix or delete that one item rather than letting it be retrieved forever. Keep the source message ID with each fact so you can trace where it came from.
 
-If you're a user rather than a builder: in ChatGPT you can view and delete saved memories, or turn memory off. Steps are in [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/).
+If you're a user rather than a builder: in ChatGPT you can view and delete saved memories, or turn memory off. Steps are in [how to find ChatGPT memory](/articles/how-to-find-chatgpt-memory/). If you build the agent yourself, we found no public API that lets your code read ChatGPT's memory, and the [ChatGPT memory vs Hindsight](/articles/chatgpt-memory-vs-hindsight/) comparison covers what a memory server adds (OpenAI's Memory help page, read 11 December 2026).
 
 For the design of a store that lasts across sessions, see [AI agent long-term memory](/articles/ai-agent-long-term-memory/).
 
