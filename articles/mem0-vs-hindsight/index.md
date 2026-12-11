@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Short answer (8 December 2026): pick Hindsight for long histories and for a full feature set you can self-host for free. Pick Mem0 for the smallest prompt per call, the cheapest writes and hosted SOC 2 / HIPAA.** Mem0's own comparison page shows Hindsight ahead on the two BEAM long-history tests, and Mem0 returning 3.6 to 6.5 times fewer tokens per retrieval. Every score is vendor-run.
+**Short answer (11 December 2026): pick Hindsight for long histories and for a full feature set you can self-host for free. Pick Mem0 for the smallest prompt per call, the cheapest writes and hosted SOC 2 / HIPAA.** Mem0's own comparison page shows Hindsight ahead on the two BEAM long-history tests, and Mem0 returning 3.6 to 6.5 times fewer tokens per retrieval. Every score is vendor-run.
 
 **Mem0 vs Hindsight** is a choice between two memory layers that sit beside your agent, not inside it. Hindsight does more work per memory: it links entities and time, merges facts into observations in the background, and can reason over them with `reflect`. Mem0 keeps memory lean: one LLM pass extracts facts, and search returns a small set of them cheaply.
 
@@ -17,9 +17,9 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Mem0 is an Apache 2.0 memory layer that uses an LLM to pull durable facts from conversations, stores them per user, agent or session, and returns the relevant ones on search. Hindsight is an MIT-licensed memory server from Vectorize that extracts facts, entities and time data into memory banks, searches them four ways in parallel, and reasons over them with a reflect operation.**
 
-**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It had 70,281 GitHub stars at 05:57 UTC on 10 December 2026 (GitHub API). Our page on [what Mem0 is](/articles/what-is-mem0-ai/) covers it in depth.
+**[Mem0](https://github.com/mem0ai/mem0)** runs as a Python or TypeScript library, a self-hosted Docker server, or the hosted Mem0 Platform. It had 70,327 GitHub stars at about 05:00 UTC on 11 December 2026 (GitHub API). Our page on [what Mem0 is](/articles/what-is-mem0-ai/) covers it in depth.
 
-**[Hindsight](https://github.com/vectorize-io/hindsight)** runs as a Docker container, a pip-installed server, a Helm chart, an embedded Python server, or the managed Hindsight Cloud. It had 68,680 stars at 05:57 UTC on 10 December 2026 (GitHub API; the repo moved to `hindsightai/hindsight`). The [Hindsight overview](/articles/ai-memory-hindsight/) covers its design and limits.
+**[Hindsight](https://github.com/vectorize-io/hindsight)** runs as a Docker container, a pip-installed server, a Helm chart, an embedded Python server, or the managed Hindsight Cloud. It had 69,831 stars at about 05:00 UTC on 11 December 2026 (GitHub API; the repo moved to `hindsightai/hindsight`). The [Hindsight overview](/articles/ai-memory-hindsight/) covers its design and limits.
 
 Neither runs your agent. Your code (or a framework integration) calls them before and after model turns.
 
@@ -39,7 +39,7 @@ Neither runs your agent. Your code (or a framework integration) calls them befor
 | SDKs | Python, TypeScript, CLI; self-hosted REST server | Python, Node/TypeScript, Go, CLI |
 | MCP | Not in Mem0's README (8 Dec 2026); its docs have an MCP Integration page | MCP endpoint per bank, self-hosted or cloud |
 | Storage | Vector store of your choice; server uses Postgres + pgvector | PostgreSQL + pgvector, Oracle 23ai, or embedded pg0 |
-| Hosted pricing | Free: 10,000 adds and 1,000 retrievals a month (plan cards say 30 days, the pricing FAQ says permanent; Mem0 pays the model calls), then 50,000 adds and 10,000 retrievals a month with your own LLM key; Custom plans. No paid plan price on Mem0's pricing pages, see below | Usage-based; new accounts start with $5 of free credit |
+| Hosted pricing | Free for the first 30 days: 10,000 adds and 1,000 retrievals a month, Mem0 pays the model calls; then 50,000 adds and 10,000 retrievals a month with your own LLM key (pricing FAQ, read 11 December 2026); Custom plans. No paid plan price on Mem0's pricing pages, see below | Usage-based; new accounts start with $5 of free credit |
 | Compliance (hosted) | SOC 2 Type 1, HIPAA | None listed by Hindsight (Mem0's page says "self-hosting only"; see below) |
 
 Sources: the two READMEs, Mem0's [Mem0 vs Hindsight page](https://mem0.ai/compare/mem0-vs-hindsight) (compliance row), [Platform vs Open Source](https://docs.mem0.ai/platform/platform-vs-oss) page and [pricing page](https://mem0.ai/pricing).
@@ -155,7 +155,7 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 - **Prompt size matters.** It returns under 7K tokens per retrieval against Hindsight's about 27K at BEAM 10M, on Mem0's page. Hindsight's `max_tokens` budget is yours to set lower, but the benchmark scores above come with the larger count.
 - **Writes must be cheap.** One LLM pass per `add`; Hindsight's default retain and consolidation call an LLM (its `chunks` mode does not, but then it stores text without extracted facts).
 - **You need compliance on a hosted service.** Mem0 lists SOC 2 Type 1 and HIPAA for its Platform.
-- **You want the bigger community.** About 70,000 GitHub stars against Hindsight's 68,680 (10 December 2026, 05:57 UTC).
+- **You want the bigger community.** About 70,000 GitHub stars against Hindsight's 69,831 (11 December 2026, about 05:00 UTC).
 - **You need a compliance certificate today.** Mem0 lists SOC 2 Type 1 and HIPAA. We found no compliance certification published for Hindsight. Mem0's comparison page lists Hindsight's compliance as "Not publicly disclosed" (checked 8 December 2026). Its FAQ on the same page (read 10 December 2026) says Hindsight's compliance "is available via self-hosting only". Mem0 gives no source for that line, and we found no Hindsight certificate to check it against.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).

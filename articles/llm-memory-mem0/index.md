@@ -7,16 +7,16 @@ Source: https://aiagentmemory.org/articles/what-is-mem0-ai/ · Updated 2026-12-1
 
 **Mem0** ("mem-zero") is an open-source memory layer for AI agents (Apache 2.0 library, as of 8 December 2026). It uses an LLM to pull durable facts out of conversations, stores them with embeddings per user, agent or session, and returns the relevant ones when you search. It ships as a Python and Node library, a self-hosted Docker server, and the managed Mem0 Platform.
 
-This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change, and again on 5, 6, 7 and 8 December 2026 (Free and Custom plans, limits as stated; no change on 7 or 8 December, when the pricing page's text was re-read). The latest `mem0ai` package on PyPI is 2.2.1 (checked 8 December 2026); its GitHub release is dated 25 September 2026.
+This page explains how Mem0 works today, what changed in the April 2026 release, and how to configure, query and delete memories. Facts come from the [Mem0 GitHub README](https://github.com/mem0ai/mem0), the [Mem0 docs](https://docs.mem0.ai) and the pricing page, checked on 8 October 2026; pricing rechecked on 30 October 2026 after Mem0's 26 October change, and again on 5, 6, 7 and 8 December 2026 (Free and Custom plans, limits as stated; no change on 7 or 8 December, when the pricing page's text was re-read). The latest `mem0ai` package on PyPI is 2.2.1 (checked 11 December 2026); its GitHub release is dated 25 September 2026.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
-## Mem0 at a glance (checked 8 December 2026)
+## Mem0 at a glance (checked 11 December 2026)
 
-| Fact | Value | Source (read 7 to 8 Dec 2026) |
+| Fact | Value | Source (read 7 to 11 Dec 2026) |
 |---|---|---|
 | License | Apache 2.0 | GitHub API, mem0ai/mem0 |
-| GitHub stars | 70,314 (GitHub API, 10 Dec 2026, about 22:27 UTC) | GitHub API |
+| GitHub stars | 70,327 (GitHub API, 11 Dec 2026, about 05:00 UTC) | GitHub API |
 | Search signals, open source | Semantic; BM25 and entity matching with the `nlp` extra (Qdrant also needs `fastembed`) | Migration guide, read 7 Dec 2026 |
 | Search signals, Platform | Semantic, keyword, entity and temporal, fused | How It Works docs, read 7 Dec 2026 |
 | Python package | `mem0ai` 2.2.1 | PyPI |
@@ -33,7 +33,7 @@ These are Mem0's own figures and its own pricing. Every row was read on 7 Decemb
 
 The company behind it was founded by **Taranjeet Singh** and **Deshraj Yadav** and went through Y Combinator's S24 batch. Singh previously built Embedchain, an open-source RAG framework. In October 2025 Mem0 announced $24 million in combined seed and Series A funding led by Basis Set Ventures, according to [Inc42](https://inc42.com/buzz/mem0-raises-24-mn-to-scale-its-ai-memory-infrastructure).
 
-The GitHub repository had 70,314 stars at about 22:27 UTC on 10 December 2026 (GitHub API), and about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
+The GitHub repository had 70,327 stars at about 05:00 UTC on 11 December 2026 (GitHub API), and about 68,000 at the end of October. The current Python package is `mem0ai` 2.2.1.
 
 ## How Mem0 stores and retrieves memory
 
@@ -95,7 +95,7 @@ On the Platform, graph memory links memories that share an entity, so a question
 
 ## How to configure Mem0: LLM, embeddings and vector store
 
-The open-source library defaults to OpenAI: `gpt-5-mini` for extraction and `text-embedding-3-small` for embeddings. The README recommends at least a Qwen 600M-class embedding model for the best hybrid search results.
+The open-source library defaults to OpenAI: `gpt-5-mini` for extraction and `text-embedding-3-small` for embeddings (read in Mem0's source code, `mem0/llms/openai.py` and `mem0/embeddings/openai.py`, on 11 December 2026). The README recommends at least a Qwen 600M-class embedding model for the best hybrid search results.
 
 Supported providers in Python, per the configuration docs:
 
@@ -251,7 +251,7 @@ Install mem0ai, call memory.add with the messages and a user_id after each turn,
 
 ### Is Mem0 the same as the mem0ai package?
 
-Mem0 is the project and the company. mem0ai is the Python package on PyPI: version 2.2.1, described as 'Long-term memory for AI Agents' (PyPI, read 7 December 2026). Install it with pip install mem0ai.
+Mem0 is the project and the company. mem0ai is the Python package on PyPI: version 2.2.1, described as 'Long-term memory for AI Agents' (PyPI, read 11 December 2026). Install it with pip install mem0ai.
 
 ### Mem0 or Hindsight: which should I pick?
 
