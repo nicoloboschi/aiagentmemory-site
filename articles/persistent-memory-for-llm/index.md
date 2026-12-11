@@ -146,7 +146,7 @@ If you want an agent framework rather than a memory library, two open-source opt
 - **[Agno](https://docs.agno.com/memory/overview)** (Python): pass `db=SqliteDb(...)` and `update_memory_on_run=True`, and the agent saves sessions plus extracted user memories in one SQLite file. Agno's docs (read 9 December 2026) say the automatic mode and agentic memory (`enable_agentic_memory=True`) are alternatives: with both on, agentic memory wins and the automatic step is skipped, so choose one per agent.
 - **[Hermes Agent](/articles/hermes-agent-memory/)** (a full agent, not a library): keeps session history in a full-text searchable store (FTS5 search) and small `MEMORY.md` and `USER.md` files, as its README describes (checked 6 December 2026). Its [provider docs](https://hermes-agent.nousresearch.com/docs/integrations/providers) point it at Ollama with `provider: custom` and `base_url: http://localhost:11434/v1`, and its example sets `context_length: 64000` with a warning that Ollama's default window is too small. The docs state no minimum, so set a value your hardware can hold.
 
-Upgrade note for Agno's SQLite storage: Agno 3.3.0 (released 2 December 2026, GitHub release notes, read 11 December) adds a required migration. Existing SQLite compaction tables gain an `owner_id` column, and until the migration runs, Agno cannot store or read compaction records; runs continue without compaction and log `MigrationRequiredError`. Run `MigrationManager(db).up()` after you upgrade. The code below was tested on Agno 3.1.8, before this change.
+Upgrade note for Agno's SQLite storage: Agno 3.3.0 (released 2 December 2026, GitHub release notes, read 11 December) adds a required migration. Existing SQLite compaction tables gain an `owner_id` column, and until the migration runs, Agno cannot store or read compaction records; runs continue without compaction and log `MigrationRequiredError`. Run `MigrationManager(db).up()` after you upgrade. Agno's latest release is 3.3.2 (8 December 2026); its 3.3.1 notes (7 December) move Super Agent's memory to a new model. The code below was tested on Agno 3.1.8, and we have not re-run it on 3.3.x.
 
 The Agno version of the peanut test, tested with `agno` 3.1.8 and `ollama` 0.6.3:
 
@@ -199,16 +199,16 @@ Run locally, none of these tools has a free tier or a usage cap: you pay only fo
 
 | Tool | What it is | License | GitHub stars (date we collected them) |
 |---|---|---|---|
-| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,885 (11 Dec 2026) |
+| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,917 (11 Dec 2026) |
 | SQLite | Stores the memory file | [Public domain](https://sqlite.org/copyright.html) | n/a |
-| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,458 (11 Dec 2026) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT (per its LICENSE file; GitHub does not classify it) | 270,356 (11 Dec 2026) |
-| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,327 (11 Dec 2026) |
-| [Hindsight](https://github.com/hindsightai/hindsight) | Memory server | MIT, full server in the open-source release | 69,838 (11 Dec 2026) |
-| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 69,084 (11 Dec 2026) |
-| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License: BSD-3-style terms plus a branding rule once a deployment passes 50 end users in any 30-day period (licence text, read 7 Dec 2026; GitHub does not classify it) | 160,774 (11 Dec 2026) |
+| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,466 (11 Dec 2026) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT (per its LICENSE file; GitHub does not classify it) | 270,542 (11 Dec 2026) |
+| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,348 (11 Dec 2026) |
+| [Hindsight](https://github.com/hindsightai/hindsight) | Memory server | MIT, full server in the open-source release | 70,139 (11 Dec 2026) |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 69,095 (11 Dec 2026) |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License: BSD-3-style terms plus a branding rule once a deployment passes 50 end users in any 30-day period (licence text, read 7 Dec 2026; GitHub does not classify it) | 160,791 (11 Dec 2026) |
 
-The star counts are from GitHub API pulls on 11 December 2026 at about 05:30 UTC. The wider tables sit on our statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them, except Open WebUI, which GitHub does not classify; its licence text is quoted in the table.
+The star counts are from GitHub API pulls on 11 December 2026 at about 10:40 UTC. The wider tables sit on our statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them, except Open WebUI, which GitHub does not classify; its licence text is quoted in the table.
 
 Mem0 and Hindsight also sell hosted cloud versions with their own pricing; the self-hosted versions above don't need them.
 
@@ -250,7 +250,7 @@ Yes, two open-source options do it on your own machine. Hermes Agent (MIT) keeps
 
 ### Can Hindsight run fully on your own machine?
 
-Yes. Its README (checked 10 December 2026) lists Ollama, LM Studio and llama.cpp as fully local LLM providers, and it can run its database embedded (pg0) so no separate database server is needed. Version 1.3.1 (2 December 2026) fixed consolidation stalls with Ollama, and 1.3.2 (10 December 2026) handles Ollama context overflow and sends images in Ollama's own format (Hindsight release notes). Its opt-in Memory Defense scans each write for 45 secret and PII patterns; the pricing page lists it under Enterprise, so ask Vectorize which plan includes it. By default every retain runs an LLM extraction, so a small local model extracts less than a large one. A bank in chunks mode skips that step and stores the text as-is (retain modes page, read 8 December 2026). Version 1.3.1 (2 December 2026) fixed consolidation stalls with Ollama, according to [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1).
+Yes. Its README (checked 10 December 2026) lists Ollama, LM Studio and llama.cpp as fully local LLM providers, and it can run its database embedded (pg0) so no separate database server is needed. Version 1.3.1 (2 December 2026) fixed consolidation stalls with Ollama, and 1.3.2 (10 December 2026) handles Ollama context overflow and sends images in Ollama's own format (Hindsight release notes). Its opt-in Memory Defense scans each write for 45 secret and PII patterns; the pricing page lists it under Enterprise, so ask Vectorize which plan includes it. By default every retain runs an LLM extraction, so a small local model extracts less than a large one. A bank in chunks mode skips that step and stores the text as-is (retain modes page, read 8 December 2026).
 
 ### Can a local model search my PDFs and documents with Hindsight too?
 

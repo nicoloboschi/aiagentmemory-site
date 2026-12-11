@@ -191,6 +191,10 @@ Yes, if you pass the Mem0 memory id as document_id. Sending the same document_id
 
 Hindsight leads on long histories in the numbers Mem0 publishes: BEAM 1M 73.9 against 64.1, and BEAM 10M 64.1 against 48.6, both on Mem0's comparison page. Mem0 leads on LoCoMo (92.5 against 92), on tokens per retrieval (6.7K against 43.6K on BEAM 1M, Mem0's measurement), and it lists SOC 2 Type 1 and HIPAA, which Hindsight does not publish. Mem0's page says it leads all three benchmarks; its own table shows it does not. Test both on your own memories before you switch.
 
+### Do I need to re-embed my Mem0 memories when I move them to Hindsight?
+
+No vectors move. Mem0's get_all returns each memory as text with its metadata, dates and ids (its get-memories reference, read 11 December 2026), not the embedding vectors. Hindsight embeds each item with its own embedding model when it retains it. Its default is BAAI/bge-small-en-v1.5, which is English-only; for other languages its docs recommend BAAI/bge-m3, so set that before a non-English import (configuration docs, checked 10 December 2026).
+
 ### Do Mem0 search scores carry over to Hindsight?
 
 No. Hindsight ranks results with its own recall, which runs four strategies in parallel and reranks them, so Mem0's scores do not match. After the import, run recall on a few facts you know are stored and check they come back.
