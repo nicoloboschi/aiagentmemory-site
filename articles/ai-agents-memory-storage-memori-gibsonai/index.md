@@ -193,6 +193,10 @@ OpenViking (volcengine/OpenViking, AGPL-3.0, 43,511 GitHub stars on 11 December 
 
 Honcho (Plastic Labs, AGPL-3.0, 8,457 GitHub stars on 11 December 2026) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
 
+### Where does claude-mem fit in an LLM memory comparison?
+
+It is not in the table above, because it is a Claude Code plugin, not a memory service your own agent calls. Its hooks record what Claude Code does, a local worker compresses that into summaries and stores them in SQLite, and the next session starts with the relevant parts. The repository (thedotmack/claude-mem) is Apache-2.0 with about 122,550 GitHub stars on 11 December 2026 (GitHub API, about 10:30 UTC). For its install steps and limits, see [claude-mem](/articles/claude-mem/).
+
 ### What is an AI agent memory engine?
 
 It is the component that stores what an agent learns outside the model and retrieves the relevant parts into later prompts. 'Memory engine', 'memory layer' and 'memory system' are marketing words for the same thing: Cognee says memory engine, Mem0 and Memori say memory layer, Hindsight says memory server. What actually differs is how memories are written, where they are stored, how they are searched, and whether you can self-host, which is what the tables on this page compare.

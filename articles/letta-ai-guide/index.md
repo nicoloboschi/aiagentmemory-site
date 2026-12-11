@@ -19,8 +19,8 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 |---|---|---|
 | Newest Letta Code release | v0.34.98, published 8 December 2026 at 18:56 UTC; still the newest on 10 Dec | releases API (10 Dec) |
 | Letta Code licence | Apache 2.0 | GitHub API (10 Dec) |
-| Letta Code stars | 4,000 (11 Dec 2026; still 4,000 on 10 Dec, about 22:30 UTC); 3,994 at about 11:30 UTC on 10 Dec | GitHub API (10 and 11 Dec) |
-| `letta` server repository | 25,699 stars (10 Dec, about 11:30 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (10 Dec) and README |
+| Letta Code stars | 4,002 (11 Dec 2026, about 10:30 UTC); 4,000 at about 22:30 UTC on 10 Dec | GitHub API (10 and 11 Dec) |
+| `letta` server repository | 25,714 stars (11 Dec 2026, about 10:30 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (11 Dec) and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
 | Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | docs.letta.com/pricing (re-read 9 Dec; no self-hosting fee listed) |
 | npm package | `@letta-ai/letta-code`, dist-tag `latest` = 0.34.98 | npm registry (9 Dec) |

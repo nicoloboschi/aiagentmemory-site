@@ -15,7 +15,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 122,526 (11 Dec 2026, 05:17 UTC) | GitHub API, `thedotmack/claude-mem` |
+| Stars | 122,550 (11 Dec 2026, about 10:30 UTC) | GitHub API, `thedotmack/claude-mem` |
 | License | Apache-2.0 | GitHub API and README |
 | Latest release | v17.3.5, published 11 Dec 2026 (00:43 UTC) | GitHub release page, tag v17.3.5 (read 11 Dec 2026, 04:07 UTC) |
 | Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
@@ -146,11 +146,11 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.5 (7 Dec, 15:06 UTC) | A 30-day **Cloud Sync** trial that needs no card, started on its own. The notes say nothing about the observer trial, which the README (read 7 Dec) still describes with a checkout page that asks for a payment method | Two trials, two different terms. Read the checkout page for the one you pick |
 | 17.2.6 (7 Dec, 19:10 UTC) | Observations were failing to save on databases created before the observation types grew (`security_alert`, `security_note`, `sensitive`); migration v79 fixes the table. Hooks read the local API token from the worker's own settings when `CLAUDE_MEM_DATA_DIR` is set in settings (before, every request got 401). Tunable fact granularity for Chroma indexing (#6819) | If you upgraded from 17.2.x before 7 Dec, check that new observations are being saved. The Chroma change is the one aimed at the memory-use report above |
 
-Stars: 122,526 on 11 December 2026 (GitHub API, 05:17 UTC; the release API gave v17.3.5, published 00:43 UTC, as the latest). The star count above is the only pull this page uses; earlier pulls are in the git history. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
+Stars: 122,550 on 11 December 2026 (GitHub API, about 10:30 UTC; the release API gave v17.3.5, published 00:43 UTC, as the latest). The star count above is the only pull this page uses; earlier pulls are in the git history. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
-This is about memory for Claude Code. For the memory in Claude's chat apps, see [claude ai long-term memory](/articles/claude-ai-long-term-memory/).
+This is about memory for Claude Code. For the memory in Claude's chat apps, see [claude ai long-term memory](/articles/claude-ai-long-term-memory/). For the memory services you call from your own agent, see the [LLM memory comparison](/articles/llm-memory-comparison/).
 
 | | CLAUDE.md + auto memory | claude-mem | [Hindsight](https://github.com/vectorize-io/hindsight) |
 |---|---|---|---|
