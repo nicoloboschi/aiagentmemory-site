@@ -79,12 +79,11 @@ A few Team and Enterprise organizations still use legacy memory, which lives und
 
 ## How to import memory into Claude from ChatGPT or Gemini
 
-Anthropic's [import and export guide](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude) lists four steps (read 10 December 2026). The text we could read does not name which plans can import, so check the import option in your own Settings:
+Anthropic's [import and export guide](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude) lists three steps (dated 2 November 2026, read 11 December 2026). Memory imports are available on Free, Pro, Max, Ultra, Team and Enterprise plans, on the web and Claude Desktop. Anthropic calls imports "experimental and still in active development", so check what arrived:
 
 1. **Export from the other assistant.** Use Anthropic's suggested prompt, which starts "I'm moving to another service and need to export my data" and asks for one code block of dated entries. Edit it to leave out anything sensitive.
 2. **Start the import.** In Claude, open the import flow from Settings > Your Claude (older layout: Settings > Memory).
-3. **Paste and add.** Paste the text and click **Add to memory**. Claude stores it as individual entries.
-4. **Review.** Check the entries in the memory panel, then click **See what Claude learned about you** for a summary chat.
+3. **Paste and add.** Paste the text and click **Add to memory**. Claude stores it as individual entries. Check them in the memory panel, then click **See what Claude learned about you** to start a chat about what it took in.
 
 Limits to know: only memory transfers, not chat history. The article says Claude's memory focuses on work topics, so it may not keep imported personal details unrelated to work. To **export** Claude's memory, ask in a chat: "Write out your memories of me verbatim, exactly as they appear in your memory," and save the result. Memory data is also included in a full account data export.
 
@@ -182,7 +181,7 @@ Both save facts across chats and let paid users search old chats. Claude keeps m
 
 ### How do I import my ChatGPT memory into Claude?
 
-Ask your old assistant to list everything it remembers about you (Anthropic provides a prompt), then in Claude go to Settings > Your Claude (older layout: Settings > Memory), open the import flow, paste the text and click Add to memory. Anthropic's import article moves memory only, not chat history. Anthropic's import article (read 10 December 2026) says Claude's memory focuses on work topics, so it may not keep imported personal details unrelated to work.
+Ask your old assistant to list everything it remembers about you (Anthropic provides a prompt), then in Claude go to Settings > Your Claude (older layout: Settings > Memory), open the import flow, paste the text and click Add to memory. Anthropic's import article moves memory only, not chat history. Anthropic's import article (dated 2 November 2026, read 11 December 2026) says memory imports are available on Free, Pro, Max, Ultra, Team and Enterprise plans, on the web and Claude Desktop. It also calls imports 'experimental and still in active development', so Claude may not always keep everything you import. It moves memory only, not chat history, and says Claude's memory focuses on work topics.
 
 ### Is Claude's project memory separate from my other chats?
 

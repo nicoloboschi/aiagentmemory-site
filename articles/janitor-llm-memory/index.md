@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-1
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
 
-The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read 10 December 2026: the help center's tokens article still gives 8,000 to 9,000 tokens, under 1,500 permanent tokens and the 2,000 "thin ice" line. Checked 9 December 2026: the help center's tokens article and chat memory guide (both dated 11 August 2026; the help center writes dates day first, as in its "25/06/2026") still give 8,000 to 9,000 tokens and "under 1,500" permanent tokens; the subscription FAQ (updated 25 June 2026) still says "5x more context" with no token figure; and the changelog's newest entry is 4 December (custom bio layouts, no memory change).
+The fix isn't a hidden setting. It's managing that token budget: keep definitions lean, keep a short Chat Memory note, and refresh it with summaries. This page explains how each part works, using Janitor's [help center](https://help.janitorai.com/en/) and [changelog](https://janitorai.com/news/changelog/). Re-read 11 December 2026: the changelog's newest entry is still 4 December (custom bios, no memory change), and the help center's tokens article still gives 8,000 to 9,000 tokens, under 1,500 permanent tokens and the 2,000 "thin ice" line. Checked 9 December 2026: the help center's tokens article and chat memory guide (both dated 11 August 2026; the help center writes dates day first, as in its "25/06/2026") still give 8,000 to 9,000 tokens and "under 1,500" permanent tokens; the subscription FAQ (updated 25 June 2026) still says "5x more context" with no token figure; and the changelog's newest entry is 4 December (custom bio layouts, no memory change).
 
 ## What is Janitor LLM memory?
 
@@ -73,6 +73,20 @@ The [27 October changelog](https://janitorai.com/news/changelog/) redesigned "my
 - **Short chat summaries**, turned on in settings and **off by default**.
 
 The entry describes these as part of the chat list. It doesn't say they change what the bot reads, so the Chat Memory box is still the one place that carries facts into replies. No changelog entry between 20 August and 30 October changed JLLM's context or how Chat Memory works.
+
+## Janitor memory and context changes in 2026, dated
+
+Janitor's [changelog](https://janitorai.com/news/changelog/), read 11 December 2026. Only the entries that touch memory or context are listed. None gives a new context size except the January test note.
+
+| Date (2026) | Change | What it means for memory |
+|---|---|---|
+| 26 Jan | A new FP8 quantized JLLM was tested at 16,384 tokens | A test, not a guaranteed limit; the help center still says 8K-9K |
+| 23 Apr | "Long chats and context fixed": long chats stop failing with "unk" errors | Janitor gives no new size |
+| 12 May | "JLLM Improvements" | No details given |
+| 19 Aug | A chat memory test "leaked" to every user; memory is back to normal | "Memory replaces old messages" is now opt-in and off by default |
+| 20 Aug | Deleting a message that memory covered also cleared the memory; fixed, and memory restored on about 15,000 chats | Memories made after 18 August that had been overwritten are not restored |
+| 27 Oct | Chat list redesign: rename chats, short chat summaries (off by default) | Summaries do not change what the bot reads |
+| 4 Dec | Custom character bio layouts (newest entry) | No memory change |
 
 ## What to put in Chat Memory
 
