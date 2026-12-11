@@ -1,6 +1,6 @@
 # Codex CLI Config Reference: config.toml Keys (2026)
 
-> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 10 December 2026, with the config changes in releases 0.171.0 to 0.177.0.
+> Where Codex CLI reads config.toml, which file wins, and the main keys people change: model, approval_policy, sandbox_mode, web_search, memories and MCP. Taken from OpenAI's config reference, checked 10 December 2026, with the config changes in releases 0.171.0 to 0.177.1.
 
 Source: https://aiagentmemory.org/articles/codex-cli-config-reference/ · Updated 2026-12-11 · aiagentmemory.org
 
@@ -144,10 +144,11 @@ The memory extraction and consolidation models can be set with `memories.extract
 
 ## Config changes in recent releases
 
-Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.177.0, read from the GitHub release list on 11 December 2026. Pre-release builds such as 0.178.0-alpha.3 (11 December) are left out. Of these, only `tui.max_conversation_width` is in OpenAI's configuration reference copy (read 10 December). Check the reference again before you rely on the others.
+Codex ships a stable release every few days, and some keys appear first in its release notes. This table lists the config-related lines in the stable releases from 0.171.0 to 0.177.1, read from the GitHub releases API on 11 December 2026. Pre-release builds such as 0.178.0-alpha.3 (11 December) are left out. Of these, only `tui.max_conversation_width` is in OpenAI's configuration reference copy (read 10 December). Check the reference again before you rely on the others.
 
 | Release (date) | Change | Where |
 |---|---|---|
+| 0.177.1 (11 Dec 2026, 05:52 UTC) | Patch release; its release page has a changelog link only, no notes | — |
 | 0.177.0 (11 Dec 2026) | No config key in its feature or fix notes | — |
 | 0.176.0 (10 Dec 2026) | Approval requests now go to you by default; automatic review is still set with `approvals_reviewer` | `config.toml` (#66480) |
 | 0.175.0 (9 Dec 2026) | `tui.max_conversation_width` limits the width of conversations and the prompt box on wide terminals | `config.toml` (#65216) |
@@ -158,7 +159,7 @@ Codex ships a stable release every few days, and some keys appear first in its r
 | 0.172.0 (24 Nov 2026) | An approval reviewer can be set for each connected app tool | `config.toml` |
 | 0.171.0 (20 Nov 2026) | The bundled Memory session hook is trusted without saved hashes; the notes do not say what the hook does | Memory (#62112) |
 
-Older changes to the memory keys, such as the default memory models and the consolidation service tier, are in [Codex memory](/articles/codex-memory/#what-changed-in-october-and-november-2026).
+Older changes to the memory keys, such as the default memory models and the consolidation service tier, are in [Codex memory](/articles/codex-memory/#what-changed-in-october-to-december-2026).
 
 ## Custom model providers
 
@@ -222,7 +223,7 @@ web_search defaults to cached: an OpenAI-maintained index with no live web acces
 
 ### Which Codex config keys changed in the latest releases?
 
-In Codex 0.176.0 (10 December 2026), approval requests go straight to you by default, and automatic review is set with approvals_reviewer. Codex 0.177.0 (11 December) lists no config key in its notes. Before that, in 0.175.0 (9 December 2026), tui.max_conversation_width sets the width of the conversation on wide terminals, and -c / --config is deprecated for every key except the legacy ones, so put other settings in config.toml. Release 0.174.0 (4 December) added features.tui_workspace, and 0.173.0 (2 December) added features.daemon_updates = false for managed setups. The OpenAI reference copy read on 10 December has tui.max_conversation_width, but not features.tui_workspace or features.daemon_updates, so those two come from the release notes only. The full dated list is below.
+In Codex 0.176.0 (10 December 2026), approval requests go straight to you by default, and automatic review is set with approvals_reviewer. Codex 0.177.0 (11 December) lists no config key in its notes, and 0.177.1 (same day, a patch) has no notes at all. Before that, in 0.175.0 (9 December 2026), tui.max_conversation_width sets the width of the conversation on wide terminals, and -c / --config is deprecated for every key except the legacy ones, so put other settings in config.toml. Release 0.174.0 (4 December) added features.tui_workspace, and 0.173.0 (2 December) added features.daemon_updates = false for managed setups. The OpenAI reference copy read on 10 December has tui.max_conversation_width, but not features.tui_workspace or features.daemon_updates, so those two come from the release notes only. The full dated list is below.
 
 ### How long can an AGENTS.md file be in Codex?
 
@@ -238,7 +239,7 @@ Set oss_provider = "ollama" to make codex --oss use a local Ollama server. The r
 
 ### What are the default Codex memory limits in config.toml?
 
-In OpenAI's config reference (read 9 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.175.0 (the newest stable release, read 9 December) sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
+In OpenAI's config reference (read 9 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.175.0 (read 9 December) and at rust-v0.177.1 (read 11 December) sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
 
 ### How do I pick the Windows sandbox in Codex CLI?
 
