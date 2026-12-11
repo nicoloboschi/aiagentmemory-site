@@ -319,3 +319,11 @@ MEMORY.md and USER.md are plain text in ~/.hermes/memories/, so cat ~/.hermes/me
 
 v0.23.0 (November 5, 2026) makes one gateway own every session in a profile, so the CLI, Desktop, bots and cron no longer write the same chat at once (PR #106742). Compaction summaries now list guesses on UNVERIFIED: lines so they don't come back as facts (PR #86019), and plugins get post_compaction and on_session_delete hooks. The catalog's Memory shelf grew to 79 entries.
 
+### How do I manage what Hermes remembers?
+
+Read the two files with cat ~/.hermes/memories/MEMORY.md and cat ~/.hermes/memories/USER.md. Ask the agent to change an entry, or change it yourself: the memory tool's patch and remove actions edit or delete one entry. hermes journey lists the saved entries and skills as a timeline, hermes journey edit <node> opens one, and hermes journey delete <node> removes it. Hermes never trims memory on its own, so consolidate a file once it passes 80% of its cap. To stop all memory writes, set memory_enabled and user_profile_enabled to false, which also removes the memory tool. The Hermes memory docs, read 10 December 2026, describe each step.
+
+### What is a good memory size for Hermes, and what if I raise the limit?
+
+The defaults are 2,200 characters for MEMORY.md and 1,375 for USER.md. The docs (read 10 December 2026) give typical sizes of 8 to 15 entries for MEMORY.md and 5 to 10 for USER.md. You can raise memory_char_limit and user_char_limit in config.yaml, but every character of both files is sent with every turn, so a bigger file costs more on each request. Keep entries short, and put long how-to material in a skill, which loads only when it is relevant.
+

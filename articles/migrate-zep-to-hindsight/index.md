@@ -1,11 +1,11 @@
-# Zep to Hindsight Migration: Export Episodes, Load, What Changes
+# Zep to Hindsight Migration: Export, Load, What Changes
 
 > Move Zep episodes to Hindsight (Dec 2026): export with Zep's list episodes API, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost.
 
 Source: https://aiagentmemory.org/articles/migrate-zep-to-hindsight/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**There is no official tool to migrate Zep to Hindsight (checked 10 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. By default, Hindsight re-reads each episode with an LLM and stores the facts it extracts. Its `chunks` mode stores the text as-is with no LLM call (see the FAQ). Either way it does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
+**There is no official tool to migrate Zep to Hindsight (checked 11 December 2026).** Hindsight's full documentation (read 8 December 2026) does not mention Zep, and Zep's documentation index does not mention Hindsight. You list the episodes of each Zep graph with Zep's API, then load them into Hindsight with batch retain. By default, Hindsight re-reads each episode with an LLM and stores the facts it extracts. Its `chunks` mode stores the text as-is with no LLM call (see the FAQ). Either way it does not copy Zep's graph, its entities or its fact validity dates. This page gives the steps, the side-by-side API table, and what does not carry over.
 
 ## How to switch from Zep to Hindsight in six steps
 
@@ -33,7 +33,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 | Graph address | The graph UUID, which is not the user's uuid (v3-to-v4 guide, read 8 Dec 2026). | A `bank_id` you name. Our loader uses one bank per graph. |
 | Order | Items in a batch are processed in the order added. Zep's guide says to submit each graph in chronological order. | Not stated in the docs we read. Each item's `timestamp` sets the date its facts carry. |
 | Same item twice | Not covered in the batch docs we read. | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed. A re-run does not duplicate. |
-| Timestamps | `zep-ingest` rejects a `created_at` with no timezone offset before any call. | ISO 8601. The value `"unset"` stores text with no time. |
+| Timestamps | `zep-ingest` rejects a `created_at` with no timezone offset before any call. If an item has no original time, Zep uses the ingestion time (its Mem0-migration guide, read 11 Dec 2026). | ISO 8601. If `timestamp` is omitted, the import time is used. The value `"unset"` stores text with no time. |
 
 ## Step 1: Export the episodes from Zep
 
@@ -111,7 +111,7 @@ def load_user(graph_uuid):
         hs.retain_batch(bank_id=graph_uuid, items=batch)
 ```
 
-Sort the episodes by `reference_time` before the loop if your export is not already in time order. Zep's guide says to submit each graph in chronological order, and the code above does not sort.
+Sort the episodes by `reference_time` before the loop if your export is not already in time order. Zep's guide says to submit each graph in chronological order, and the code above does not sort. Zep's list call can sort on the server with `order_by` (`created_at` or `uuid`) and `order` (`asc` or `desc`), per its reference re-read 11 December 2026. Neither option sorts by `reference_time`, so keep the local sort, or pass `order_by=created_at&order=asc` and then check the order on a sample.
 
 The loader gives each episode its own `document_id`, so a re-run replaces each one. Hindsight's retain docs (read 8 December 2026) say a full conversation should be retained as one item, and that items sharing a `document_id` go into one document in request order. If one thread's messages must arrive in parts, a second call with the same `document_id` needs `update_mode: "append"`. The default, `replace`, is an upsert: Hindsight deletes the document and its memories, then inserts the new content, so the first part is lost. With `append`, the new text is added to the stored document, and Hindsight processes only the new part (retain docs, read 10 December 2026). If you can, send the whole thread in one call, which is the simpler route.
 
@@ -200,7 +200,7 @@ Yes, if you use zep-ingest. Its docs say a created_at with no timezone offset is
 
 ### What date does a Zep episode get if it has no created_at?
 
-Set the real date on every item. Hindsight uses the import time when timestamp is missing (its retain docs, read 10 December 2026), so an undated episode gets the day you loaded it. We could not find in zep-ingest's docs, read 10 December 2026, what Zep does with an episode that has no created_at, so do not rely on the Zep side without a test.
+Set the real date on every item. Zep's guide for moving data from Mem0 (read 11 December 2026) says that if an item has no original time, Zep uses the ingestion time. Hindsight does the same when timestamp is missing (its retain docs, read 10 December 2026). So an undated episode gets the day you loaded it on both sides, and its real date is lost unless you send one.
 
 ### Is Hindsight better than Zep for the memories I move?
 

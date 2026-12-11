@@ -124,13 +124,13 @@ Where Hindsight fits, with its sourced strengths:
 - **Limit: more context per recall.** By Mem0's measurement (its comparison page), Hindsight returns 3.6 to 6.5 times more tokens per retrieval by default: 23.9K against 6.7K on LongMemEval. A local model has a small context window, so lower the recall token limit (`max_tokens` in the Python SDK) before you run it with Ollama.
 - **Coding sessions with Codex CLI.** In Hindsight's own coding-agent test (sdebench, run by Vectorize, so not independent), Codex CLI needed fewer corrections per task with Hindsight. Memory did not change how many of the 61 tasks were solved: 60 or 61 either way. The Codex runs used gpt-5.4-mini. The table below shows the memory model that was used in each setup.
 
-Codex CLI on sdebench, mean of 3 runs per setup, 61 tasks each (AMB's results API, read 10 December 2026; Vectorize-run). Per-task figures are the API's fields divided by 61: corrections from `interventions`, agent cost from `cost_usd`, memory cost from `memory_ingest_usd` and `memory_query_usd`. The gemma row's ingest is $7.81 per run, so $0.13 per task:
+Codex CLI on sdebench, mean of 3 runs per setup, 61 tasks each (AMB's results API, every row recomputed from it on 11 December 2026; Vectorize-run). Per-task figures are the API's fields divided by 61: corrections from `interventions`, agent cost from `cost_usd`, memory cost from `memory_ingest_usd` and `memory_query_usd`. The gemma row's ingest is $7.81 per run, so $0.13 per task. The last column is the API's `solved` count for each of the three runs:
 
-| Setup | Corrections per task | Agent cost per task | Memory cost per task |
-|---|---|---|---|
-| No memory | 1.34 | $0.577 | none |
-| Hindsight, memory model gemini-2.5-flash-lite | 0.47 | $0.276 | not listed in AMB's results |
-| Hindsight, memory model gemma-4-26b-a4b | 0.67 | $0.19 | about $0.13 ingest, $0.003 queries |
+| Setup | Corrections per task | Agent cost per task | Memory cost per task | Tasks solved per run (of 61) |
+|---|---|---|---|---|
+| No memory | 1.34 | $0.577 | none | 61, 60, 61 |
+| Hindsight, memory model gemini-2.5-flash-lite | 0.47 | $0.276 | not listed in AMB's results | 61, 61, 61 |
+| Hindsight, memory model gemma-4-26b-a4b | 0.67 | $0.19 | about $0.13 ingest, $0.003 queries | 61, 61, 61 |
 
 The limits: each memory write calls an LLM, so a local model makes every save slower. The Hindsight "agent cost" column leaves out memory cost. For the gemma row, AMB's results list about $7.8 of ingest per run, about $0.13 per task, so the all-in figure is about $0.32 per task, still under $0.577. The gemini row has no memory cost in those results, so compare it on agent cost only. AMB's results name gemma-4-26b-a4b as the memory model but do not say where it ran. Recall also returns more context than a simple file. Mem0's comparison page (its own measurement, not ours) puts Hindsight at 3.6 to 6.5 times the tokens per retrieval of Mem0, for example 23.9K against 6.7K on LongMemEval. Set a lower `max_tokens` if your local context is tight. For one small project, Codex's own memory and an AGENTS.md file may be enough.
 
