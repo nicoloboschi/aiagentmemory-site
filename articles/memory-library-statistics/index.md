@@ -76,6 +76,18 @@ Hindsight is an open-source memory server, made by Vectorize, under the MIT lice
 | 11 Dec 04:40 | 69,814 | 70,327 | 33,940 | 33,460 | 32,167 | 25,708 | 8,456 | 5,043 | 1,819 |
 | 11 Dec 15:10 | **70,447** | **70,355** | 33,955 | 33,473 | 32,172 | 25,716 | 8,463 | 5,043 | 1,820 |
 
+**Download counts by pull.** Last-month totals for the two main packages of the two projects compared most. The npm window of the 17 November pull ran from 17 October to 15 November, so its npm figures are not on the same window as the rest.
+
+| Pull (UTC) | `mem0ai` PyPI | `hindsight-client` PyPI | `mem0ai` npm | `@vectorize-io/hindsight-client` npm |
+|---|---|---|---|---|
+| 17 Nov | 2,459,534 | 1,010,809 | 957,927 | 219,663 |
+| 9 Dec 01:28 | 2,204,216 | 1,084,087 | 967,690 | 289,366 |
+| 10 Dec 05:33 | 2,256,971 | 1,139,679 | 977,665 | 295,130 |
+| 11 Dec 04:40 | 2,272,526 | 1,165,700 | 976,278 | 297,081 |
+| 11 Dec 15:10 | 2,272,526 | 1,165,700 | 968,375 | 293,401 |
+
+The PyPI counts rose on every pull from 9 December to 11 December, and the npm count for `mem0ai` fell by about 8,000 between the 04:40 and 15:10 pulls on 11 December. Monthly totals swing, so read one day's change as noise.
+
 Hindsight's forks were 7,883 at the 9 December 01:28 UTC pull, 8,245 at 10 December 05:33 UTC and 8,625 now. Hindsight's rise is the largest on the page and is not a rate we can trust over a day; the cause is not known.
 
 **Which APIs.**

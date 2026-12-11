@@ -18,12 +18,13 @@ So every ranking has an owner, and every score depends on the answer model, judg
 | Mem0 research and compare pages | LongMemEval 94.4, LoCoMo 92.5, BEAM 64.1 / 48.6 (1M / 10M), tokens per retrieval | 9 Dec; compare page re-read 11 Dec, all match |
 | Zep memory benchmarks page | LoCoMo 94.7 (5,760 tokens), LongMemEval 90.2 (4,408 tokens), auto mode 2,680 tokens | 9 Dec; re-read 11 Dec, all match (reader and judge gpt-5.4) |
 | Honcho evals page | LongMemEval S 90.4, LoCoMo 89.9, BEAM 1M 0.618 and 10M 0.409 (shown here as 61.8 and 40.9) | 11 Dec; all match |
-| past.dev BEAM page | Its BEAM rows, including its own run and the Hindsight row it lists | 8 Dec and 9 Dec |
-| Graphon and Exabase M-1 | BEAM 1M and 10M rows | 8 Dec |
+| past.dev BEAM page | Its BEAM rows, including its own run and the Hindsight row it lists (86.2 at 100K, 79.1 at 1M, 64.1 at 10M) | 8 Dec and 9 Dec; re-read 11 Dec, all match |
+| Graphon and Exabase M-1 | BEAM 1M and 10M rows (Exabase's blog: 75.0 at 1M, 68.0 at 10M, Gemini 3 Flash) | 8 Dec; re-read 11 Dec, all match |
 | Hindsight benchmarks site and Hindsight's notes | Hindsight's headline scores and the judge named in the notes | 10 Dec (the site loads scores by script; the notes are plain text) |
 | Hindsight blog, 7 Dec post | Raw log against Hindsight on DolphinBench | Post dated 7 Dec; checked again 8 Dec |
 | DolphinBench paper (arXiv 2609.24971) | Table 2, all three setups | 26 Nov |
-| Cognee BEAM report (GitHub) | 0.79 on BEAM 100K and 0.67 on BEAM 10M, both 0 to 1 | 27 Nov |
+| Mastra BEAM post (mastra.ai/research/observational-memory-beam) | Observational Memory: 83.3 at 100K, 80.6 at 1M, 66.4 at 10M (average of two runs) | 11 Dec |
+| Cognee BEAM report (GitHub) | 0.79 on BEAM 100K and 0.67 on BEAM 10M (exploratory), both 0 to 1 | 27 Nov; re-read 11 Dec, both match |
 | AMB sdebench results API | Coding-agent corrections and cost per task | 6 Dec |
 
 Mem0's research page and compare page were re-read on 9 December and match this page. past.dev's BEAM page and all nine rows of OmniMemEval's table were re-read this week and match. Honcho's row was last read on 6 December.
@@ -85,13 +86,14 @@ These are the scores each vendor publishes for itself, with the source and the m
 | past.dev | not listed | not listed | **90.65** | **85.03** | past.dev ([BEAM page](https://past.dev/benchmarks/beam), read 8 Dec 2026) | GPT-5.6 Luna answers and judges |
 | Graphon | not listed | not listed | 80.7 (as past.dev lists it; not seen on Graphon's page) | 73.0 | Graphon ([benchmarks](https://www.graphonlabs.ai/#benchmarks), 10M read 8 Dec 2026) | Gemini 3 Flash grades with BEAM's rubric prompts, per Graphon's page |
 | Exabase M-1 | not listed | not listed | 75.0 | 68.0 | Exabase ([blog](https://exabase.io/blog/exabase-m1-achieves-state-of-the-art-on-beam-benchmark), read 8 Dec 2026) | Gemini 3 Flash; its blog says the others were run on Gemini 3 Pro; harness not published |
+| Mastra (Observational Memory) | not listed | not listed | 80.6 | 66.4 | Mastra ([BEAM post](https://mastra.ai/research/observational-memory-beam), read 11 Dec 2026) | Mastra's own runs with default settings; the score is the average of two runs; ±5.8 error bar at 10M; 83.3 at 100K |
 | Cognee (self-reported, 0-1 scale shown as 0-100) | not listed | not listed | not listed | 67 (exploratory); 79 on BEAM 100K | Cognee ([BEAM report](https://github.com/topoteretes/cognee/blob/main/cognee/eval_framework/beam/REPORT.md)) | gpt-5 answers and judge; gpt-5-mini ingestion at 10M |
 
 Every row is vendor-run. Hindsight's README adds that research collaborators at Virginia Tech and The Washington Post reproduced its results; that is a reproduction by collaborators, not an independent audit. Hindsight's site also reports PersonaMem 32K at 86.6 and LifeBench EN at 71.5. Vectorize's benchmark notes (read 10 December 2026) say its rows are Agent Memory Benchmark runs by Vectorize, not numbers the site copies from elsewhere, and that the striped rows on its page are other systems' self-published numbers. BEAM scores above are nugget scores shown out of 100.
 
 **Note on Hindsight's BEAM figures (9 December 2026).** past.dev's BEAM page credits Hindsight with 86.2 at 100K, 80.1 at 500K, 79.1 at 1M and 64.1 at 10M, and cites agentmemorybenchmark.ai for them. The same page lists its own 92.08 at 100K and 89.63 at 500K, and Graphon 83.3 and Exabase M-1 76.9 at 100K (all as past.dev lists them; the 100K column is not in our table). The Agent Memory Benchmark result file we read on 6 December gives 73.4, 71.1, 73.9 and 64.1 for the same sizes. Exabase's blog also uses 73.4, 73.9 and 64.1 as Hindsight's previous best. We could not tell which run past.dev used, so the table keeps Hindsight's own 73.9 and 64.1 and does not show the past.dev figures for Hindsight.
 
-Two things stand out. On LongMemEval and LoCoMo, the top four systems are within about five points of each other, which is less than the effect of changing the answer model. On BEAM 10M, the gap to Mem0 is larger: Hindsight reports 64.1 against 48.6 for Mem0 and 40.9 for Honcho, and Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) shows the same Hindsight and Mem0 figures. Two other vendors report more than Hindsight at 10M: Graphon 73.0 and Exabase M-1 68.0. past.dev reports far higher BEAM scores than the other vendors, from a run where one model both answers and judges; no other source has reproduced them. Cognee's own report gives 0.79 on BEAM 100K and 0.67 on an exploratory 10M run. Both are above Hindsight's 73.4 and 64.1 on paper, but Cognee's 10M run chose its settings on the same questions it scored, and the report says the two scales are not a controlled comparison.
+Two things stand out. On LongMemEval and LoCoMo, the top four systems are within about five points of each other, which is less than the effect of changing the answer model. On BEAM 10M, the gap to Mem0 is larger: Hindsight reports 64.1 against 48.6 for Mem0 and 40.9 for Honcho, and Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) shows the same Hindsight and Mem0 figures. Three other vendors report more than Hindsight at 10M: Graphon 73.0, Exabase M-1 68.0 and Mastra 66.4 (Mastra's own post puts that inside its ±5.8 error bar). past.dev reports far higher BEAM scores than the other vendors, from a run where one model both answers and judges; no other source has reproduced them. Cognee's own report gives 0.79 on BEAM 100K and 0.67 on an exploratory 10M run. Both are above Hindsight's 73.4 and 64.1 on paper, but Cognee's 10M run chose its settings on the same questions it scored, and the report says the two scales are not a controlled comparison.
 
 ### Hindsight's own result files (Agent Memory Benchmark, read 6 December 2026)
 
@@ -274,7 +276,7 @@ We found none. Every leaderboard in the table above is run by a memory vendor or
 
 ### Which memory system tops the agent memory leaderboards?
 
-It depends on who ran the test. On self-reported scores, Hindsight, Mem0, Zep and others all sit near 90-95% on LongMemEval and LoCoMo. On the longer BEAM test the spread is wider: Hindsight reports 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0, and Mem0's own comparison page lists the same figures. Other vendors report higher BEAM figures: past.dev 90.65 at 1M and 85.03 at 10M, Graphon 73.0 at 10M and Exabase M-1 68.0 at 10M (vendor-run, checked 9 December 2026). So Hindsight does not hold the top published BEAM score at any size.
+It depends on who ran the test. On self-reported scores, Hindsight, Mem0, Zep and others all sit near 90-95% on LongMemEval and LoCoMo. On the longer BEAM test the spread is wider: Hindsight reports 73.9 at 1M tokens and 64.1 at 10M, against 64.1 and 48.6 for Mem0, and Mem0's own comparison page lists the same figures. Other vendors report higher BEAM figures: past.dev 90.65 at 1M and 85.03 at 10M, Graphon 73.0 at 10M, Exabase M-1 68.0 at 10M and Mastra's Observational Memory 80.6 at 1M and 66.4 at 10M (vendor-run, checked 9 to 11 December 2026). So Hindsight does not hold the top published BEAM score at any size.
 
 ### Is Hindsight's 94.6 on LongMemEval independent?
 

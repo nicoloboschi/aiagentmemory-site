@@ -38,6 +38,40 @@ Four repositories, GitHub REST API, pulled 11 December 2026 at 15:10 UTC. Forks 
 
 Between the 10 December and 11 December pulls (about 34 hours), Hindsight gained 1,821 stars, Mem0 73 and claude-mem 176. The 11 December pull is the newest number on this page; the cause of Hindsight's rise is not known. Download counts are in the 11 December table below; the benchmark scores are in Table 4, with who ran each one.
 
+## 11 December update (stars, collected 2026-12-11 at 15:16 UTC)
+
+Stars for the same 23 repositories, pulled on 11 December 2026 at 15:16 UTC from the GitHub REST API, six minutes after the 15:10 UTC pull used for the top four. The two pulls differ only by growth: Hindsight reads 70,451 here and 70,447 in the top table. The change column is measured from the 9 December 02:15 UTC pull (Table 1g), so it covers about two and a half days. Hindsight gained 3,602 in that time, the most of the 23. Its rise is the largest in this table and we have not found the cause.
+
+**Table 1h. GitHub stars for 23 agent memory repositories, 2026-12-11 15:16 UTC, from the GitHub REST API.** Sorted by stars. Change is since the 9 December 02:15 UTC pull.
+
+| # | Project | Repository | Stars 2026-12-11 | Change since 12-09 | Forks 2026-12-11 |
+|---|---|---|---|---|---|
+| 1 | claude-mem | thedotmack/claude-mem | 122,576 | +306 | 10,717 |
+| 2 | Hindsight | hindsightai/hindsight | 70,451 | +3,602 | 8,625 |
+| 3 | Mem0 | mem0ai/mem0 | 70,355 | +118 | 8,411 |
+| 4 | MemPalace | MemPalace/mempalace | 60,906 | +24 | 7,684 |
+| 5 | Cognee | topoteretes/cognee | 33,955 | +57 | 3,622 |
+| 6 | Graphiti | getzep/graphiti | 33,473 | +71 | 3,460 |
+| 7 | Supermemory | supermemoryai/supermemory | 32,172 | +30 | 2,822 |
+| 8 | agentmemory | rohitg00/agentmemory | 30,875 | +43 | 2,760 |
+| 9 | Letta | letta-ai/letta | 25,716 | +29 | 2,704 |
+| 10 | Memori | MemoriLabs/Memori | 18,416 | +147 | 4,457 |
+| 11 | memvid | memvid/memvid | 17,456 | -5 | 1,464 |
+| 12 | memU | NevaMind-AI/memU | 14,672 | +1 | 1,113 |
+| 13 | EverOS | EverMind-AI/EverOS | 14,088 | +10 | 997 |
+| 14 | MemOS | MemTensor/MemOS | 12,622 | +17 | 1,146 |
+| 15 | Honcho | plastic-labs/honcho | 8,463 | +28 | 1,028 |
+| 16 | Zep | getzep/zep | 5,043 | +1 | 657 |
+| 17 | Basic Memory | basicmachines-co/basic-memory | 4,911 | +23 | 403 |
+| 18 | Mnemosyne | mnemosyne-oss/mnemosyne | 3,807 | +29 | 354 |
+| 19 | MemMachine | MemMachine/MemMachine | 3,103 | +1 | 232 |
+| 20 | Memary | kingjulio8238/Memary | 2,664 | +1 | 207 |
+| 21 | LangMem | langchain-ai/langmem | 1,820 | +2 | 213 |
+| 22 | MemoryOS | BAI-LAB/MemoryOS | 1,638 | +1 | 176 |
+| 23 | A-MEM | agiresearch/A-mem | 1,242 | +2 | 126 |
+
+Last pushes on this pull: Memary's is still 22 October 2024, Memori's 3 October 2026, Letta's 18 October 2026, memvid's 14 July 2026, MemoryOS's 7 July 2026, Zep's 4 December 2026 and A-MEM's 12 December 2025. Most of the others were pushed on 10 or 11 December 2026.
+
 ## 9 December update (stars, collected 2026-12-09)
 
 Stars for the same 23 repositories, pulled on 9 December 2026 at about 02:15 UTC from the GitHub REST API, after the rate limit reset. The change column is measured from the 8 December 15:11 UTC pull, so it covers about 11 hours. Hindsight's row is the repo the table names (`hindsightai/hindsight`); its change is from the 65,469 that the 8 December 15:11 UTC pull recorded. Hindsight gained 1,380 in those 11 hours, far above its usual pace (159 in the 29 hours before). We have not found the cause.
@@ -445,7 +479,7 @@ Nine memory projects that come from papers or research labs, with stars, license
 
 ## Methodology
 
-**When.** All GitHub, PyPI and npm numbers were collected on 2026-10-20 between about 18:45 and 18:56 UTC by aiagentmemory.org. The November update was collected on 2026-11-17 with the same endpoints, through a script without a GitHub login. Four PyPI calls hit rate limits and were retried after a pause. Benchmark scores were copied from vendor pages on 2026-10-12 and not re-run. The December star pulls (1, 4, 6, 7, 8, 9, 10 and 11 December) read the same field, `stargazers_count`, from `GET https://api.github.com/repos/{owner}/{repo}`; the 9 December pull ran after the rate limit reset. Benchmark rows for past.dev and Graphon and Exabase M-1 were re-read on 8 and 9 December. The 11 December pull (15:10 UTC) used the same packages and endpoints as the memory library table, and the two tables share one run. The 11 December 04:36 UTC check had read Mem0 and claude-mem but hit the rate limit for Hindsight and MemPalace, so it is not used here.
+**When.** All GitHub, PyPI and npm numbers were collected on 2026-10-20 between about 18:45 and 18:56 UTC by aiagentmemory.org. The November update was collected on 2026-11-17 with the same endpoints, through a script without a GitHub login. Four PyPI calls hit rate limits and were retried after a pause. Benchmark scores were copied from vendor pages on 2026-10-12 and not re-run. The December star pulls (1, 4, 6, 7, 8, 9, 10 and 11 December, the last two at 15:10 and 15:16 UTC) read the same field, `stargazers_count`, from `GET https://api.github.com/repos/{owner}/{repo}`; the 9 December pull ran after the rate limit reset. Benchmark rows for past.dev and Graphon and Exabase M-1 were re-read on 8 and 9 December. The 11 December pull (15:10 UTC) used the same packages and endpoints as the memory library table, and the two tables share one run. The 11 December 04:36 UTC check had read Mem0 and claude-mem but hit the rate limit for Hindsight and MemPalace, so it is not used here.
 
 **Which APIs.**
 
