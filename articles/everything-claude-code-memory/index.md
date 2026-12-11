@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/everything-claude-code-memory/ · Upd
 
 **ECC (Everything Claude Code)** gives Claude Code memory through three local layers: hooks that save a session summary and reload it next time, **instincts** (small learned habits with confidence scores) built from your sessions, and a **Memory Vault** of Markdown handoffs shared across agents. Instinct learning is off by default, and ECC publishes no memory benchmarks.
 
-ECC lives at [affaan-m/ECC](https://github.com/affaan-m/ECC): MIT, created January 2026, 294,084 GitHub stars on 1 November 2026 (GitHub API). The current release is 2.2.3 (1 October 2026), also on npm as `ecc-universal`. It bundles 71 agents, 314 skills, 98 command shims, hooks, rules and a security scanner, per its README. This page covers only the memory part, from the [README](https://github.com/affaan-m/ECC), the continuous-learning-v2 skill, the hooks docs and the Memory Vault design doc, read 1 November 2026. For the wider picture, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
+ECC lives at [affaan-m/ECC](https://github.com/affaan-m/ECC): MIT, created January 2026, 321,081 GitHub stars on 11 December 2026 (GitHub API; 294,084 on 1 November 2026). The current release is 2.2.3 (1 October 2026), also on npm as `ecc-universal`. It bundles 71 agents, 314 skills, 98 command shims, hooks, rules and a security scanner, per its README. This page covers only the memory part, from the [README](https://github.com/affaan-m/ECC), the continuous-learning-v2 skill, the hooks docs and the Memory Vault design doc, read 1 November 2026. For the wider picture, see [AI coding agent memory](/articles/ai-coding-agent-memory/).
 
 ## What is ECC memory?
 
