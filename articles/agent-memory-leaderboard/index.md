@@ -318,3 +318,7 @@ Neither appears in the OmniMemEval snapshot or the Mem0 research page, both read
 
 In OmniMemEval's full snapshot of 19 backends (read 10 December 2026), LCM-X scores 78.83 on LoCoMo, 87.00 on LongMemEval, 71.84 on BEAM 100K, 63.32 on BEAM 10M, 33.96 on PersonaMem v2 and 81.68 on HaluMem. Hindsight's row in the same snapshot is 81.99, 72.20, 70.22, 59.75, 37.98 and 83.99. LCM-X is ahead on LongMemEval and BEAM 10M in that snapshot. LCM-X is a contributor run, not MemTensor's own: OpenRouter receipts do not confirm the exact dated answer model.
 
+### Which memory systems report LongMemEval and LoCoMo scores, and how do Mem0, Zep and Hindsight compare?
+
+Each vendor's own published figures, from the table above, checked 11 December 2026. LongMemEval S / LoCoMo: Hindsight 94.6 / 92 (Vectorize-run); Mem0 94.4 / 92.5 (Mem0-run); Zep 90.2 / 94.7 (Zep's memory benchmarks page, which shows both figures); Honcho 90.4 / 89.9; MemOS 89.2 / 88.8 (MemTensor). Supermemory reports 85.2 on LongMemEval only. The answer and judge models differ by vendor, so the gaps are not controlled. HippoRAG and A-MEM publish no score on any leaderboard we checked.
+
