@@ -125,7 +125,7 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 **LangMem** from LangChain gives LangGraph agents tools to manage memory in the hot path (`create_manage_memory_tool`, `create_search_memory_tool`) and a background manager that extracts and consolidates memories. It stores data in LangGraph's long-term memory store.
 
 - **Pick LangMem** if you're already on LangGraph and want memory without a new service.
-- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025. The GitHub repo (MIT, 1,820 stars on 11 December 2026, 15:42 UTC) shows a last push on 10 December 2026 at 18:56 UTC (GitHub API, `pushed_at`, which also counts side-branch pushes), so the code moves while releases do not. Check activity before you depend on it.
+- **Look elsewhere** if you're not on LangGraph. Also note the last PyPI release (0.0.30) was on 27 October 2025. The GitHub repo (MIT, 1,820 stars on 11 December 2026, 20:54 UTC) shows a last push on 10 December 2026 at 18:56 UTC (GitHub API, `pushed_at`, which also counts side-branch pushes), so the code moves while releases do not. Check activity before you depend on it.
 
 **Documents.** Since v1.3.0 (24 November 2026) Hindsight also keeps documents in knowledge banks: PDFs and other files stored as written, searched by meaning and keyword, with no LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2) and second on ViDoRe V3. Memory and document search are different jobs; see [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 
@@ -165,17 +165,17 @@ Hindsight's team disputes the 69.50 figure: its post says that in this setup no 
 
 ## How active each project is
 
-Stars and the last push, from the GitHub API on 11 December 2026 (15:42 UTC, one pull for every row; Hindsight's count moves through the day). Stars show attention, not quality. The last-push column shows whether the code is moving.
+Stars and the last push, from the GitHub API on 11 December 2026 (20:54 UTC, one pull for every row; Hindsight's count moves through the day). Stars show attention, not quality. The last-push column shows whether the code is moving.
 
 | Project | Repository | Stars | Last push (UTC) | What the repo holds |
 |---|---|---|---|---|
-| Mem0 | mem0ai/mem0 | 70,357 | 11 Dec 2026, 12:50 | Apache 2.0 library and server |
-| Hindsight | hindsightai/hindsight (was vectorize-io/hindsight) | 70,487 | 11 Dec 2026, 15:21 | MIT memory server |
-| Cognee | topoteretes/cognee | 33,956 | 11 Dec 2026, 15:25 | Apache 2.0 engine |
-| Graphiti | getzep/graphiti | 33,474 | 11 Dec 2026, 15:03 | Apache 2.0 graph framework |
-| Supermemory | supermemoryai/supermemory | 32,173 | 11 Dec 2026, 06:08 | Plugins and SDKs; the engine is not in this repo |
-| Letta | letta-ai/letta | 25,716 | 18 Oct 2026, 22:28 | Apache 2.0 agent runtime; no push since 18 October |
-| LangMem | langchain-ai/langmem | 1,819 | 10 Dec 2026, 18:56 | MIT library; last PyPI release 27 Oct 2025 |
+| Mem0 | mem0ai/mem0 | 70,363 | 11 Dec 2026, 12:50 | Apache 2.0 library and server |
+| Hindsight | hindsightai/hindsight (was vectorize-io/hindsight) | 70,739 | 11 Dec 2026, 17:32 | MIT memory server |
+| Cognee | topoteretes/cognee | 33,959 | 11 Dec 2026, 19:31 | Apache 2.0 engine |
+| Graphiti | getzep/graphiti | 33,484 | 11 Dec 2026, 17:02 | Apache 2.0 graph framework |
+| Supermemory | supermemoryai/supermemory | 32,175 | 11 Dec 2026, 20:29 | Plugins and SDKs; the engine is not in this repo |
+| Letta | letta-ai/letta | 25,718 | 18 Oct 2026, 22:28 | Apache 2.0 agent runtime; no push since 18 October |
+| LangMem | langchain-ai/langmem | 1,820 | 10 Dec 2026, 18:56 | MIT library; last PyPI release 27 Oct 2025 |
 
 Letta's repo has had no push since 18 October, so check its activity before you build on it. Supermemory's stars belong to its public plugin and SDK repo, not to the closed engine behind its hosted API. Zep's own repo (getzep/zep) now holds examples only, so it is left out.
 
