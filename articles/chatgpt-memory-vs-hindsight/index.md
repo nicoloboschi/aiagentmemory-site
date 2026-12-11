@@ -98,7 +98,7 @@ for item in result.results:
     print(item.text)
 ```
 
-We did not run this snippet. Two things to know before you use it. Retain's default mode (concise) extracts facts with an LLM, so one line can become several stored facts, and each call costs model tokens. Recall returns up to a token budget you can set with `max_tokens`. For a one-time copy of many facts, Hindsight's batch retain is the path its docs recommend (retain docs, read 9 December 2026).
+The `retain` and `recall` calls match Hindsight's retain and recall API docs (read 11 December 2026), where `recall` returns `response.results` with a `text` field, and the self-hosted API listens on port 8888 (Hindsight's README, read the same day). We did not run this snippet. Two things to know before you use it. Retain's default mode (concise) extracts facts with an LLM, so one line can become several stored facts, and each call costs model tokens. Recall returns up to a token budget you can set with `max_tokens`. For a one-time copy of many facts, Hindsight's batch retain is the path its docs recommend (retain docs, read 9 December 2026).
 
 ## Verdict
 
