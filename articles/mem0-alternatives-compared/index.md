@@ -217,11 +217,11 @@ No. Mem0's v2-to-v3 migration guide says 'Graph memory is removed from the open-
 
 ### Is Mem0 free?
 
-The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan of 10,000 adds and 1,000 retrievals a month, and 50,000 and 10,000 a month once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Graph memory and higher limits are on sales-led Custom plans. Mem0's pricing page plan cards (read 10 December 2026) show Free and Custom only, with the free allowance for 30 days. Its comparison pages say 'Starting from $19/month'. Mem0 has not settled the paid price on its own pages, so we give no Mem0 paid price.
+The Mem0 library and self-hosted server are Apache 2.0 and free to run. The hosted Mem0 Platform has a Free plan of 10,000 adds and 1,000 retrievals a month, and 50,000 and 10,000 a month once you connect your own LLM key, which pays for extraction. Past those limits, usage is billed, up to a monthly cap you set. Graph memory and higher limits are on sales-led Custom plans. Mem0's pricing page plan cards (read 11 December 2026) show Free and Custom only, with the free allowance for 30 days. Its comparison pages say 'Starting from $19/month'. Mem0 has not settled the paid price on its own pages, so we give no Mem0 paid price.
 
 ### Which Mem0 alternative is cheapest?
 
-Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds a month, and its pricing page does not agree on whether that is permanent or 30 days only. Prices from each vendor's pricing page, read 10 December 2026.
+Self-hosting is free for Hindsight, Graphiti, Cognee and LangMem, so you pay only for LLM calls and the database. Hindsight needs PostgreSQL and Graphiti needs a graph database. On hosted plans, Cognee's Standard plan is $0 with $10 of free usage to start, then $0.10 per 1M tokens. Zep's free plan gives 10,000 credits a month. Mem0's free plan gives 10,000 adds a month for the first 30 days, then 50,000 once you connect your own LLM key (its pricing FAQ, read 11 December 2026). Prices from each vendor's pricing page, read 10 December 2026.
 
 ### Is Hindsight's benchmark lead over Mem0 fair?
 

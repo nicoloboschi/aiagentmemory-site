@@ -37,7 +37,7 @@ Neither runs your agent. Your code (or a framework integration) calls them befor
 | Graph in open source | Removed in April 2026 (Platform only) | Included |
 | Temporal recall, consolidation in open source | Platform only (temporal reasoning, decay, Dream) | Included (temporal recall, observations, mental models) |
 | SDKs | Python, TypeScript, CLI; self-hosted REST server | Python, Node/TypeScript, Go, CLI |
-| MCP | Not in Mem0's README (8 Dec 2026); its docs have an MCP Integration page | MCP endpoint per bank, self-hosted or cloud |
+| MCP | Hosted Mem0 MCP server for the Platform (mcp.mem0.ai, Mem0 MCP docs read 11 Dec 2026); the open-source README lists none | MCP endpoint per bank, self-hosted or cloud |
 | Storage | Vector store of your choice; server uses Postgres + pgvector | PostgreSQL + pgvector, Oracle 23ai, or embedded pg0 |
 | Hosted pricing | Free for the first 30 days: 10,000 adds and 1,000 retrievals a month, Mem0 pays the model calls; then 50,000 adds and 10,000 retrievals a month with your own LLM key (pricing FAQ, read 11 December 2026); Custom plans. No paid plan price on Mem0's pricing pages, see below | Usage-based; new accounts start with $5 of free credit |
 | Compliance (hosted) | SOC 2 Type 1, HIPAA | None listed by Hindsight (Mem0's page says "self-hosting only"; see below) |
@@ -134,7 +134,7 @@ Older comparisons quote much lower Mem0 numbers, from before its April 2026 algo
 
 **Mem0 open source** costs only your LLM, embedder and vector store. Every `add` makes one extraction call. The self-hosted server adds Postgres with pgvector, a dashboard and API keys. Since 26 October 2026 the Platform has a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 and 10,000 once you connect your own LLM key, which pays for extraction) and sales-led Custom plans, the only ones with graph memory and Dream ([pricing FAQ](https://docs.mem0.ai/platform/pricing)). Mem0 lists SOC 2 and HIPAA for its Platform.
 
-**Mem0's paid price is not settled (read 10 December 2026).** Mem0's pricing page and its pricing FAQ show Free and Custom only, with no paid price (live read, 10 December). Its comparison page still says "Starting from $19/month". So this page gives no Mem0 paid price.
+**Mem0's paid price is not settled (read 11 December 2026).** Mem0's pricing page and its pricing FAQ show Free and Custom only, with no paid price (live read, 11 December). Its comparison page still says "Starting from $19/month". So this page gives no Mem0 paid price.
 
 **Hindsight open source** costs your LLM calls plus a PostgreSQL database. Retain and consolidation use an LLM by default, so writes cost more than Mem0's single pass. Two ways to cut that: the `chunks` retain mode makes no LLM call, and async retains on OpenAI, Groq or Gemini can use their Batch APIs at 50% less on fact extraction, with results within 24 hours (Hindsight's retain docs, read 8 December 2026). **Hindsight Cloud** is pay as you go, and new accounts start with $5 of free credit. Retain costs $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, and memories are free to store for their first 30 days ([pricing](https://hindsight.ai/pricing), read 8 December 2026).
 
