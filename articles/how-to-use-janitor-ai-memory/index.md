@@ -2,7 +2,7 @@
 
 > Janitor AI memory is a fixed window of about 8K to 9K tokens on free JLLM, and the oldest messages drop first. A new chat starts empty, so it does not remember other chats. Covers permanent vs temporary tokens, Chat Memory and the August 2026 changes.
 
-Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/janitor-llm-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Janitor LLM memory** is how much of a roleplay chat the bot can see at once. On Janitor AI's free model, **JanitorLLM (JLLM)**, that's a context window of roughly **8,000 to 9,000 tokens**, shared between the bot's permanent definition, your **Chat Memory** note and the most recent messages. Anything older silently drops out, which is why bots forget.
@@ -98,7 +98,7 @@ Its tips: keep one verb tense, because switching "confuses the model's understan
 7. **Use scripts for lore.** Janitor's help center describes scripts as "sticky notes that appear just for the current message": an entry loads when its keywords appear in the chat, so it is not sent with every message the way permanent tokens are. Both sides of the chat can trigger it by default; set the depth to 1 if only you should (What Are Scripts, read 7 December 2026).
 8. **Try shorter replies if the bot runs long.** Janitor+ users on web can turn on the jllm-short beta in Janitor+ settings (26 June 2026 changelog). Bot replies count as temporary tokens, so shorter replies leave more of the window for your chat.
 
-## Janitor AI context window: JLLM, Janitor+ and proxies (checked 5 and 7 December 2026)
+## Janitor AI context window: JLLM, Janitor+ and proxies (checked 5, 7 and 11 December 2026)
 
 | Setup | Context, per Janitor | Notes |
 |---|---|---|
