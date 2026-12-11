@@ -80,7 +80,7 @@ if __name__ == "__main__":
 
 ## How the options compare (checked 11 December 2026)
 
-Each row comes from that project's own README, docs or release page. The date in each row says when we read it. Stars for the three GitHub repos are from each repo's GitHub page on 11 December 2026 at about 16:05 UTC (the API was rate-limited that day). Latest releases, read the same day from GitHub's latest-release links: Basic Memory v1.1.0 (6 Dec), qmd v2.9.0 (18 Nov), and Hindsight v1.3.2; the Obsidian plugin is 0.4.1 (24 Nov).
+Each row comes from that project's own README, docs or release page. The date in each row says when we read it. Stars for the three GitHub repos are from each repo's GitHub page on 11 December 2026 at about 16:05 UTC (the API was rate-limited that day). Latest releases, read the same day from GitHub's latest-release links: Basic Memory v1.1.0 (6 Dec), qmd v2.9.0 (18 Nov), and Hindsight v1.3.2; the Obsidian plugin is 0.4.1 (24 Nov). Re-read 11 December on the GitHub release pages: Basic Memory v1.1.0, Obsidian plugin 0.4.1 and Hindsight v1.3.2 are still the top releases. GitHub's API was rate-limited that evening, so the star counts stay as read at 16:05 UTC.
 
 | Option | Who writes the notes | How it finds notes | License, latest release, stars |
 |---|---|---|---|
@@ -137,8 +137,8 @@ Anthropic tested the same pattern at scale in November 2026: a wiki that Claude 
 
 | Claim | Where it comes from | Checked |
 |---|---|---|
-| The pattern is an "idea file" with no code; the agent builds your version | Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (created 4 April 2026) | 9 Dec 2026 |
-| The quoted lines: "works surprisingly well at moderate scale (~100 sources, ~hundreds of pages)", "the maintenance burden grows faster than the value", "Obsidian is the IDE; the LLM is the programmer" | The same gist, text read in full (raw file); each line matched word for word on 9 Dec | 9 Dec 2026 |
+| The pattern is an "idea file" with no code; the agent builds your version | Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (created 4 April 2026) | 9 Dec 2026; quotes and "10-15 wiki pages" re-checked 11 Dec 2026 |
+| The quoted lines: "works surprisingly well at moderate scale (~100 sources, ~hundreds of pages)", "the maintenance burden grows faster than the value", "Obsidian is the IDE; the LLM is the programmer" | The same gist, text read in full (raw file); each line matched word for word on 9 Dec, and the three quoted phrases still appear on the gist page on 11 Dec | 9 Dec 2026, 11 Dec 2026 |
 | The schema file is `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex | The same gist | 9 Dec 2026 |
 | One source may touch 10 to 15 wiki pages on ingest | The same gist ("A single source might touch 10-15 wiki pages") | 9 Dec 2026 |
 | The index works at moderate scale, about 100 sources and hundreds of pages | The same gist | 9 Dec 2026 |
@@ -147,7 +147,7 @@ Anthropic tested the same pattern at scale in November 2026: a wiki that Claude 
 | Basic Memory's latest release is still v1.1.0, and qmd's is still v2.9.0 | GitHub's latest-release links for each repo, read 11 Dec 2026 | 11 Dec 2026 |
 | The Obsidian plugin is in beta, one-way sync, chat not stored by default, headless `hindsight-obsidian-sync` command | [Plugin README](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) | 8 Dec 2026 |
 | Exclude tags keeps notes tagged `private` out of the bank; the API URL default is `https://api.hindsight.vectorize.io`, and `http://localhost:8888` for a self-hosted server | The same plugin README, settings table | 10 Dec 2026 |
-| Obsidian CLI needs the current installer, the Command line interface switch in Settings → General, and the app running | [obsidian.md/cli](https://obsidian.md/cli) | 10 Dec 2026 |
+| Obsidian CLI needs the current installer, the Command line interface switch in Settings → General, and the app running | [obsidian.md/cli](https://obsidian.md/cli) | 10 Dec 2026; re-read 11 Dec 2026, same text |
 
 The gist is an idea, not a tool, so none of these rows is a benchmark. The Claude wiki test in the section above is the only measured result on this page.
 
