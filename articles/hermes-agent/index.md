@@ -240,6 +240,10 @@ Per the Hermes docs (hermesagent.com/docs, read 10 December 2026): persistent me
 
 It raised the plugin catalog size limit from 2 MiB to 16 MiB (PR #151860), so hermes plugins install reads the live catalog again. Before that, installs silently fell back to a pinned copy that was missing plugins added since your last update. Source: the v0.23.1 release notes on GitHub, published 10 November 2026, read 6 December 2026.
 
+### What is ollama launch hermes?
+
+It is Ollama's one-command setup for Hermes Agent. Run ollama launch hermes: if Hermes is not installed, Ollama offers to install it; then it points Hermes at Ollama's endpoint, http://127.0.0.1:11434/v1, sets your model as the main one, can connect a messaging app, and starts the chat. Ollama's Hermes page (docs.ollama.com/integrations/hermes, read 11 December 2026) also gives the manual route: install Hermes with its install.sh, let its setup wizard run, and set the API base URL to Ollama's OpenAI-compatible endpoint, with no API key. That page says to leave the context length blank so it auto-detects. It does not say what size that gives on a given card, so check ollama ps after the first run.
+
 ### Can Hermes Agent run on a local model with Ollama or LM Studio?
 
 Yes. The Hermes inference providers docs (hermesagent.com/docs/integrations/providers, read 11 December 2026) list LM Studio as a provider in hermes model (provider lmstudio, with an optional LM_API_KEY). For Ollama, choose Custom Endpoint in hermes model and enter the base URL http://localhost:11434/v1 with no key. Ollama Cloud is a separate provider (OLLAMA_API_KEY) for models too big for your machine. The same docs warn that small local models can fail with an empty-stream error when the full default toolset and system prompt go past a 32k context window on llama.cpp-family servers. Their fix: restrict the toolset (for example -t file,web) or load the model with a larger context.
