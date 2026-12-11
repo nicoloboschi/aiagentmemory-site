@@ -43,7 +43,7 @@ On benchmarks, Zep's paper (arXiv 2501.13956, read 7 December 2026) reports 94.8
 
 ## Graphiti: the open-source core of Zep
 
-**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Its README (read 10 December 2026) lists no Kuzu driver, so a Kuzu setup has to move to one of these. The Kuzu driver was removed in 0.32.0 (breaking change #2151 in its release notes, checked 11 December 2026). The 1.0 release candidate (v1.0.0rc1, a prerelease from 9 December, pip does not install it by default) requires a group ID on every ingest, read, update, delete and search call, and moves 57 database methods onto `graphiti.nodes` and `graphiti.edges` (its release notes).
+**[Graphiti](https://github.com/getzep/graphiti)** is the framework Zep uses under its service, released under Apache 2.0. It's the most direct open-source answer to "self-hosted Zep." Its README lists Neo4j, FalkorDB, Amazon Neptune, or Relate (embedded, no server) as the graph store (read 7 December 2026). Its README (read 10 December 2026) lists no Kuzu driver, so a Kuzu setup has to move to one of these. The Kuzu driver was removed in 0.32.0 (breaking change #2151 in its release notes, checked 11 December 2026). The 1.0 release candidate (v1.0.0rc1, a prerelease from 9 December, pip does not install it by default) needs Python 3.11 or later, requires a group ID on every ingest, read, update, delete and search call, and moves 57 database methods onto `graphiti.nodes` and `graphiti.edges` (its release notes, read 11 December).
 
 It builds a **context graph**: entities as nodes, facts as edges, and **episodes** (the raw ingested data) as provenance. Each fact has a validity window. When something changes, the old fact is invalidated, not deleted, so you can query what's true now or what was true last March. Retrieval is hybrid: embeddings, BM25 and graph traversal. You can define custom entity and edge types with Pydantic models.
 
@@ -179,7 +179,7 @@ Not one for one. Hindsight keeps memory in banks, and banks are isolated from ea
 
 ### Is Graphiti the same as Zep?
 
-No. Graphiti is an Apache 2.0 open-source framework for temporal graphs; Zep is a managed context service. The Graphiti README's Zep vs Graphiti table (read 8 December 2026) says Zep runs its own graph database service, Konig, while with Graphiti you bring Neo4j, FalkorDB, Amazon Neptune or Relate. Both give facts validity windows. The v1.0.0rc1 release (9 December 2026) is a prerelease with breaking API changes. Group IDs become required on every write and read, so pin the version and read its migration guide before you upgrade from 0.x.
+No. Graphiti is an Apache 2.0 open-source framework for temporal graphs; Zep is a managed context service. The Graphiti README's Zep vs Graphiti table (read 8 December 2026) says Zep runs its own graph database service, Konig, while with Graphiti you bring Neo4j, FalkorDB, Amazon Neptune or Relate. Both give facts validity windows. The v1.0.0rc1 release (9 December 2026) is a prerelease with breaking API changes and needs Python 3.11 or later. Group IDs become required on every write and read, so pin the version and read its migration guide before you upgrade from 0.x.
 
 ### Which Zep alternative keeps the history of a changed fact?
 

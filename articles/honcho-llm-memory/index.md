@@ -17,7 +17,7 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 **Honcho is memory infrastructure for stateful agents. It stores messages and events on sessions, reasons over them asynchronously, and maintains a representation of every participant, called a peer. Agents query those representations, search history, or ask natural-language questions such as "what learning style does this user respond to?"**
 
-Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 11 December 2026 per the GitHub releases API), with 8,460 GitHub stars on 11 December 2026 (GitHub API, about 10:30 UTC). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
+Its README describes it as memory for agents "that understand changing people, agents, groups, projects, and ideas over time." The server is a FastAPI app, licensed **AGPL-3.0**, at version 3.8.0 (4 December 2026, still the newest release on 11 December 2026 per the GitHub releases API), with 8,467 GitHub stars on 11 December 2026 (GitHub API, about 22:25 UTC). The Python SDK is `honcho-ai` (2.11.0 on PyPI, 5 December 2026) and the TypeScript SDK is `@honcho-ai/sdk`.
 
 The emphasis is **user modeling** rather than retrieval. Most memory layers answer "which stored facts match this query?" Honcho also tries to answer "what kind of person is this, and what do they likely want?"
 
