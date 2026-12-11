@@ -90,7 +90,7 @@ Stores conversations and project files verbatim, sorted into wings and rooms, an
 
 ### Graphiti
 
-Builds temporal knowledge graphs: entities, facts with validity windows, and the raw episodes they came from. Old facts are invalidated, not deleted, so you can query past states. Needs a graph database (Neo4j, FalkorDB or Amazon Neptune). Its Kuzu driver was removed in version 0.32.0 (November 2026, per its release notes). Includes REST and MCP servers with no authentication; since 0.31.2 the servers listen on localhost only by default, per its release notes ([running Graphiti in Docker](/articles/zep-memory-docker/)). See [Zep alternatives](/articles/zep-alternatives/) and [knowledge graphs for AI memory](/articles/ai-memory-knowledge-graph/).
+Builds temporal knowledge graphs: entities, facts with validity windows, and the raw episodes they came from. Old facts are invalidated, not deleted, so you can query past states. Needs a graph database (Neo4j, FalkorDB or Amazon Neptune). Its Kuzu driver was removed in version 0.32.0 (November 2026, per its release notes). Its first 1.0 release candidate, 1.0.0rc1 (a prerelease, published 9 December 2026), has breaking API changes: group IDs become required on ingestion, reads, updates, deletes and search. Read its migration guide before you move from 0.x (GitHub releases API, read 11 December 2026). Includes REST and MCP servers with no authentication; since 0.31.2 the servers listen on localhost only by default, per its release notes ([running Graphiti in Docker](/articles/zep-memory-docker/)). See [Zep alternatives](/articles/zep-alternatives/) and [knowledge graphs for AI memory](/articles/ai-memory-knowledge-graph/).
 
 ### Cognee
 

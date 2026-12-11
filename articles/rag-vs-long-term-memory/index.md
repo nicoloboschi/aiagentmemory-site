@@ -107,7 +107,7 @@ The takeaway for builders: start with RAG over raw history as your baseline, and
 
 ## Is a raw log with search enough?
 
-A growing view says a log of every message, plus search over it, beats any memory layer. Hatchery's post "The bitter lesson for agent memory" makes that case. Hindsight's team ran the same comparison on one model and one harness (Claude Haiku 5.5). The figures below are from its [7 December 2026 post](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson), checked 9 December 2026. They are Vectorize-run, not independent.
+A growing view says a log of every message, plus search over it, beats any memory layer. Hatchery's post "The bitter lesson for agent memory" makes that case. Hindsight's team ran the same comparison on one model and one harness (Claude Haiku 5.5). The figures below are from its [7 December 2026 post](https://hindsight.ai/oss/blog/2026/12/07/bitter-lesson-of-the-bitter-lesson), checked 9 and 11 December 2026 (every figure in the table matches the post). They are Vectorize-run, not independent.
 
 | Test | Hindsight | Raw log with search | What it measures |
 |---|---|---|---|
