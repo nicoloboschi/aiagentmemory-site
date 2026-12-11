@@ -1,15 +1,15 @@
 # Ollama Launch Codex (2026): Local Models Setup and Memory
 
-> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama's Codex page re-read 10 December 2026; Hindsight's Codex sdebench numbers, dated.
+> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama's Codex page re-read 11 December 2026; Hindsight's Codex sdebench numbers, dated.
 
-Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 10 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
 
 ## Quick setup
 
-Ollama's Codex integration page (docs.ollama.com/integrations/codex, re-read 10 December 2026: the commands, the `--config` and `--restore` flags, the 64k note, web search through `ollama signin`, and the profile file all match) gives two ways in. Install the Codex CLI first; the page uses `npm install -g @openai/codex`.
+Ollama's Codex integration page (docs.ollama.com/integrations/codex, re-read 11 December 2026: the commands, the `--config` and `--restore` flags, the 64k note, web search through `ollama signin`, and the profile file all match) gives two ways in. Install the Codex CLI first; the page uses `npm install -g @openai/codex`.
 
 The launch command sets up Codex for you:
 
@@ -168,7 +168,7 @@ Yes, if the model supports tool calls. Run ollama pull <model> before you launch
 
 ### What context window does Codex need with Ollama?
 
-Ollama's Codex page says to use a context window of at least 64k tokens for Codex. Ollama's context-length page, re-read 9 December 2026, sets the default by GPU memory: 4k under 24 GiB of VRAM, 32k at 24 to 48 GiB, and 256k at 48 GiB or more. Its own advice is at least 64000 tokens for coding tools, so a card under 24 GiB is usually too small until you raise it. Set it in the Ollama app settings, or start the server with OLLAMA_CONTEXT_LENGTH=64000 ollama serve.
+Ollama's Codex page says to use a context window of at least 64k tokens for Codex. Ollama's context-length page, re-read 11 December 2026, sets the default by GPU memory: 4k under 24 GiB of VRAM, 32k at 24 to 48 GiB, and 256k at 48 GiB or more. Its own advice is at least 64000 tokens for coding tools, so a card under 24 GiB is usually too small until you raise it. Set it in the Ollama app settings, or start the server with OLLAMA_CONTEXT_LENGTH=64000 ollama serve.
 
 ### How do I switch models inside Codex with Ollama?
 
@@ -200,9 +200,9 @@ Neither Ollama's Codex page nor its ChatGPT Desktop page, both read 7 December 2
 
 ### How do I run Codex with Ollama on another computer?
 
-Ollama's Codex page does not cover this. Its FAQ shows OLLAMA_HOST=0.0.0.0:11434 to make the Ollama server listen on the network. The Codex profile example uses base_url http://localhost:11434/v1/, so point that value at the other machine. That last step is our inference, not on Ollama's page: test it on your own network first.
+Ollama's Codex page does not cover this. Ollama's general FAQ (docs.ollama.com/faq, read 11 December 2026) shows OLLAMA_HOST=0.0.0.0:11434 to make the Ollama server listen on the network. The Codex profile example uses base_url http://localhost:11434/v1/, so point that value at the other machine. That last step is our inference, not on Ollama's page: test it on your own network first.
 
-### Does memory make Codex cheaper and fewer corrections with a local model?
+### Does Hindsight memory cut Codex corrections and cost in its own test?
 
-In Hindsight's own sdebench run (Vectorize-run, not independent), Codex CLI made 0.67 corrections per task with Hindsight and gemma-4-26b-a4b as the memory model, against 1.34 with no memory, and solved 60 or 61 of 61 tasks either way. Agent cost fell from $0.577 to about $0.19 per task. That figure leaves out about $0.13 of memory ingest per task, so all-in it is about $0.32. AMB's results do not say where the memory model ran, so this is not a local-only result.
+In Hindsight's own sdebench run (Vectorize-run, not independent), the Codex agent was gpt-5.4-mini, a cloud model. With Hindsight and gemma-4-26b-a4b as the memory model, Codex CLI made 0.67 corrections per task, against 1.34 with no memory, and solved 60 or 61 of 61 tasks either way. Agent cost fell from $0.577 to about $0.19 per task. That figure leaves out about $0.13 of memory ingest per task, so all-in it is about $0.32. AMB's results do not say where the memory model ran, so this is not a local-only result.
 
