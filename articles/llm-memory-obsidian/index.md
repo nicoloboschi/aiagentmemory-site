@@ -2,7 +2,7 @@
 
 > Yes, Obsidian can be AI agent memory (checked Dec 2026): an agent keeps a Markdown wiki built from your sources, after Karpathy's LLM Wiki gist (April 2026).
 
-Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-obsidian/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **As of 10 December 2026, yes: Obsidian can be an AI agent's memory, in two ways.** Either the agent writes and keeps a folder of linked Markdown notes that you read in Obsidian, or a memory server syncs your vault and answers questions with citations to your notes. The best-known version of the first is **Andrej Karpathy's LLM Wiki**, a gist published on April 4, 2026. You drop sources into a folder, the agent compiles them into wiki pages, and both of you read the wiki instead of re-searching raw documents.
@@ -78,15 +78,15 @@ if __name__ == "__main__":
     lint(sys.argv[1] if len(sys.argv) > 1 else "wiki")
 ```
 
-## How the options compare (checked 10 December 2026)
+## How the options compare (checked 11 December 2026)
 
-Each row comes from that project's own README, docs or release page. The date in each row says when we read it. Stars and release dates for the GitHub rows are from the GitHub API on 10 December 2026.
+Each row comes from that project's own README, docs or release page. The date in each row says when we read it. Stars and release dates for the GitHub rows are from the GitHub API on 11 December 2026 (Basic Memory, qmd and the plugin repo).
 
 | Option | Who writes the notes | How it finds notes | License, latest release, stars |
 |---|---|---|---|
 | Karpathy's LLM Wiki (the pattern) | The agent, from sources you put in `raw/` | `index.md` first; a search tool such as qmd past moderate scale | No code: an "idea file" in the gist |
-| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,897 stars (10 Dec 2026) |
-| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,964 stars (10 Dec 2026) |
+| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | The agent, through MCP tools such as `bm_write` and `bm_edit` | Full-text and vector search on a local SQLite index | AGPL-3.0; v1.1.0 (6 Dec 2026); 4,908 stars (11 Dec 2026) |
+| [qmd](https://github.com/tobi/qmd) | Nobody: it is a search tool over your Markdown | BM25 keyword search, vector search and LLM reranking, on your device; `qmd mcp` for MCP | MIT; 31,983 stars (11 Dec 2026) |
 | [Obsidian CLI](https://obsidian.md/cli) | Any agent that can run a shell command | `obsidian search query="..."` on the running app | Obsidian's own; needs the current Obsidian installer, the Command line interface switch in Settings → General, and the app running (Obsidian's CLI page, read 8 Dec 2026) |
 | [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight-obsidian) | You. The vault stays the source; the plugin syncs one way into a Hindsight bank | A chat panel answers with `reflect` and cites the notes it used; beta | Hindsight; plugin release 0.4.1 (24 Nov 2026); repo has 50 stars, last push 24 Nov 2026 (GitHub API, 10 Dec) |
 

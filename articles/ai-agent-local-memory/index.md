@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-A **local LLM has no memory of its own**. Ollama, LM Studio and llama.cpp process each request and keep nothing. To give a local LLM memory (as of 10 December 2026), use a chat app with a memory feature (Open WebUI, AnythingLLM), connect a local MCP memory server, or build it: save facts to SQLite or a local vector store, embed them with a local model, and add the relevant ones to each prompt. For a lightweight open-source agent in Python with SQLite memory on Ollama, use [Agno](#lightweight-open-source-agents-with-sqlite-memory) (Apache-2.0) or the [short script below](#example-1-local-memory-from-scratch-with-ollama-and-sqlite). Every tool here is free to run locally, with no usage limits beyond your hardware ([licenses](#licenses-and-cost-of-local-memory-tools)). To run the Claude Code coding agent on a local Ollama model, see [Claude Code with Ollama](/articles/claude-code-ollama/).
+A **local LLM has no memory of its own**. Ollama, LM Studio and llama.cpp process each request and keep nothing. To give a local LLM memory (as of 11 December 2026), use a chat app with a memory feature (Open WebUI, AnythingLLM), connect a local MCP memory server, or build it: save facts to SQLite or a local vector store, embed them with a local model, and add the relevant ones to each prompt. For a lightweight open-source agent in Python with SQLite memory on Ollama, use [Agno](#lightweight-open-source-agents-with-sqlite-memory) (Apache-2.0) or the [short script below](#example-1-local-memory-from-scratch-with-ollama-and-sqlite). Every tool here is free to run locally, with no usage limits beyond your hardware ([licenses](#licenses-and-cost-of-local-memory-tools)). To run the Claude Code coding agent on a local Ollama model, see [Claude Code with Ollama](/articles/claude-code-ollama/).
 
 ## Does a local LLM have memory?
 
@@ -19,7 +19,7 @@ A bigger window still empties when the chat ends. Long-term memory needs storage
 
 ## Local AI apps with long-term memory
 
-If you just want a local chat app that remembers you, these are the options we could confirm in each project's docs (Open WebUI, AnythingLLM, Jan and LM Studio re-read 7 December 2026).
+If you just want a local chat app that remembers you, these are the options we could confirm in each project's docs (Open WebUI, AnythingLLM, Jan and LM Studio re-read 7 December 2026, and Jan, LM Studio, Open WebUI and AnythingLLM re-read again on 11 December 2026).
 
 | App | Built-in memory | How it works | Where it's stored |
 |---|---|---|---|
@@ -240,7 +240,7 @@ Yes, two open-source options do it on your own machine. Hermes Agent (MIT) keeps
 
 ### Can Hindsight run fully on your own machine?
 
-Yes. Its README (checked 10 December 2026) lists Ollama, LM Studio and llama.cpp as fully local LLM providers, and it can run its database embedded (pg0) so no separate database server is needed. By default every retain runs an LLM extraction, so a small local model extracts less than a large one. A bank in chunks mode skips that step and stores the text as-is (retain modes page, read 8 December 2026). Version 1.3.1 (2 December 2026) fixed consolidation stalls with Ollama, according to [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1).
+Yes. Its README (checked 10 December 2026) lists Ollama, LM Studio and llama.cpp as fully local LLM providers, and it can run its database embedded (pg0) so no separate database server is needed. Version 1.3.1 (2 December 2026) fixed consolidation stalls with Ollama, and 1.3.2 (10 December 2026) handles Ollama context overflow and sends images in Ollama's own format (Hindsight release notes). Its opt-in Memory Defense scans each write for 45 secret and PII patterns; the pricing page lists it under Enterprise, so ask Vectorize which plan includes it. By default every retain runs an LLM extraction, so a small local model extracts less than a large one. A bank in chunks mode skips that step and stores the text as-is (retain modes page, read 8 December 2026). Version 1.3.1 (2 December 2026) fixed consolidation stalls with Ollama, according to [Hindsight's release post](https://hindsight.ai/oss/blog/2026/12/02/version-1-3-1).
 
 ### Can a local model search my PDFs and documents with Hindsight too?
 
