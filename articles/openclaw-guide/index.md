@@ -134,7 +134,7 @@ Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2
 4. The agent gets `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`. Since v1.2.0 (3 November 2026) these have the same names and parameters as the Hermes plugin.
 5. Cron, heartbeat and sub-agent sessions are skipped by default. Set `skipOperationalSessions: false` if you want them to use memory.
 
-**Where Hindsight fits:** OpenClaw's file memory is easy to read but search depends on the embedding setup. When an agent runs for months and the notes stop fitting, Hindsight keeps a larger store that the agent searches on demand. On the long-history BEAM benchmark, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows Mem0 at 64.1 and 48.6 on the same two tests. Hindsight's figures are its own Vectorize-run benchmark, not an independent test. Other vendors report higher BEAM scores under their own settings (Cognee's README, and past.dev's 1M run), so this is not a claim that Hindsight leads BEAM.
+**Where Hindsight fits:** OpenClaw's file memory is easy to read but search depends on the embedding setup. When an agent runs for months and the notes stop fitting, Hindsight keeps a larger store that the agent searches on demand. On the long-history BEAM benchmark, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows Mem0 at 64.1 at 1M tokens and 48.6 at 10M. Hindsight's figures are its own Vectorize-run benchmark, not an independent test. Other vendors report higher BEAM scores under their own settings (Cognee's README, and past.dev's 1M run), so this is not a claim that Hindsight leads BEAM.
 
 **Limits to know:**
 - Each save calls an LLM, so writes cost more than file notes.

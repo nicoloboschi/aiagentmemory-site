@@ -58,7 +58,7 @@ Hermes's first setup question is how you want to power it. Nous Portal is the ze
 | **Google AI Studio** | Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` |
 | **xAI** | Set `XAI_API_KEY`, or use xAI Grok OAuth with a SuperGrok or Premium+ plan |
 
-The quickstart's full table lists about two dozen more, including Fireworks AI, Z.AI, Kimi, MiniMax, Alibaba Cloud, Hugging Face and AWS Bedrock, each with its own key name. Switch providers at any time with `hermes model`. If replies come back empty or broken, the quickstart's first fix is to run `hermes model` again and check the provider, model and auth.
+The quickstart's full table lists about two dozen more, including Fireworks AI, Z.AI, Kimi, MiniMax, Alibaba Cloud, Hugging Face and AWS Bedrock, each with its own key name. Switch providers at any time with `hermes model`. Local models work too: LM Studio is a listed provider, and Ollama runs through the Custom Endpoint choice at `http://localhost:11434/v1` (see the FAQ below). If replies come back empty or broken, the quickstart's first fix is to run `hermes model` again and check the provider, model and auth.
 
 ## How do you connect a chat app?
 
@@ -118,7 +118,7 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
 
 **Where Hindsight fits:** the built-in memory is small and always loaded, so it suits a few key facts. Hindsight keeps a larger store that the agent searches on demand, which suits long histories across many projects. Its server is MIT-licensed and can run on your own machine (`local_external` or `local_embedded` mode), so the memory does not have to leave your hardware. Its own docs and README list the full server as open source. The plugin's `recall_max_tokens` default is 4,096 tokens, so each recall adds prompt cost. Set a lower limit if you care about token use.
 
-**What Hindsight wins on (its own benchmark runs, Vectorize-run, not independent):** `hindsight_reflect` reads the stored memories and returns one reasoned answer, not a list of matches. On BEAM, a long-history test, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows Mem0 at 64.1 and 48.6 on the same two tests.
+**What Hindsight wins on (its own benchmark runs, Vectorize-run, not independent):** `hindsight_reflect` reads the stored memories and returns one reasoned answer, not a list of matches. On BEAM, a long-history test, Hindsight reports 73.9 at 1M tokens and 64.1 at 10M. Mem0's comparison page shows Mem0 at 64.1 at 1M tokens and 48.6 at 10M, so the 10M gap is 15.5 points in Hindsight's favour on that page.
 
 **A test with Hermes as the agent (DolphinBench, arXiv 2609.24971, Table 2; Mem0's team ran it, so it is not independent).** Task completion over 600 tasks, Hermes with GPT-5.6-Luna:
 
@@ -128,7 +128,7 @@ Hindsight is a separate memory system. Hermes has a plugin for it, and the plugi
 | Hindsight | 69.50% | $84.65 | 55.31 s |
 | Hermes built-in memory | 65.67% | $61.48 | 44.35 s |
 
-In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% against 65.67%) and costs less than Mem0 ($84.65 against $96.21). The limits: the built-in memory was cheaper ($61.48) and faster (44.35 s median), Hindsight was the slowest of the three (55.31 s), and Mem0 leads on accuracy. With MiniMax M3 instead, Hindsight scored 41.00% against Mem0's 47.83% and the built-in memory's 26.50%. Hindsight disputes the 69.50% figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory". The post calls that number wrong because, it says, Mem0's setup let no recall reach the agent. Its own DolphinBench run with Claude Haiku 5.5 is 71.3%. That is a different model, so the table above is not a like-for-like rerun.
+In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% against 65.67%) and costs less than Mem0 ($84.65 against $96.21). The limits: the built-in memory was cheaper ($61.48) and faster (44.35 s median), Hindsight was the slowest of the three (55.31 s), and Mem0 leads on accuracy. With MiniMax M3 instead, Hindsight scored 41.00% against Mem0's 47.83% and the built-in memory's 26.50%. Hindsight's team disputes the 69.50% figure in its 7 December 2026 post, "The bitter lesson of the bitter lesson for agent memory". The post says the number is wrong because, it says, Mem0's setup let no recall reach the agent. Its own DolphinBench run with Claude Haiku 5.5 is 71.3%. That is a different model, so the table above is not a like-for-like rerun.
 
 **Limits to know:**
 - Plugin 2.0.0 (26 November 2026) changed some defaults: cron runs no longer recall memory automatically, kanban workers no longer write to memory, and cloud mode needs an API key.
@@ -238,4 +238,8 @@ Per the Hermes docs (hermesagent.com/docs, read 10 December 2026): persistent me
 ### What did Hermes v0.23.1 change for plugin installs?
 
 It raised the plugin catalog size limit from 2 MiB to 16 MiB (PR #151860), so hermes plugins install reads the live catalog again. Before that, installs silently fell back to a pinned copy that was missing plugins added since your last update. Source: the v0.23.1 release notes on GitHub, published 10 November 2026, read 6 December 2026.
+
+### Can Hermes Agent run on a local model with Ollama or LM Studio?
+
+Yes. The Hermes inference providers docs (hermesagent.com/docs/integrations/providers, read 11 December 2026) list LM Studio as a provider in hermes model (provider lmstudio, with an optional LM_API_KEY). For Ollama, choose Custom Endpoint in hermes model and enter the base URL http://localhost:11434/v1 with no key. Ollama Cloud is a separate provider (OLLAMA_API_KEY) for models too big for your machine. The same docs warn that small local models can fail with an empty-stream error when the full default toolset and system prompt go past a 32k context window on llama.cpp-family servers. Their fix: restrict the toolset (for example -t file,web) or load the model with a larger context.
 
