@@ -46,7 +46,7 @@ The OpenAI and Google rows were checked on 6 December 2026 against each provider
 
 *Re-read 10 December 2026: the windows of GPT-6.2 Astra and GPT-6 Luna (1,050,000 each); GPT-6.2 Sol's window, output limit and prices (922,000 max input, 128,000 out, $2 in / $10 out, and the 272K rule); Google's Gemini 3.5 Flash-Lite, 3.8 Flash and 3.1 Pro model pages (1,048,576 in, 65,536 out) and Gemini 3.1 Pro's prices ($2 / $12, or $4 / $18 over 200K); Anthropic's pricing page (Fable 5.2 $8 / $40, Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5 $0.10 up to 100K prompt tokens); Gemini's pricing page (Gemini 3.5 Flash-Lite $0.30 in / $2.50 out; Gemini 3.8 Flash $0.75 / $3.75 to 31 December 2026, $1.50 / $7.50 from 1 January 2027); DeepSeek's pricing page (deepseek-flash 1M context, 384K maximum output, DeepSeek-V4.1-Flash-1017, cache-miss prices off-peak and peak); and xAI's models page (grok-4.7, 500K, $2 / $6). All match the table. xAI's grok-4.3 is not on that models page today, so its 1M figure stays as checked on 7 December. Re-read 9 December 2026: the Anthropic context-window docs (1M window for the 5.x models, and the 200K line for all other Claude models) and Gemini 3.1 Pro's limits and long-prompt price.*
 
-*Re-read 11 December 2026, from each vendor's own page: Anthropic's models overview (1M tokens for Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5) and its pricing page (Haiku 5.5 $0.10 per 1M input tokens up to 100,000 prompt tokens and $0.50 above; Fable 5.2 $8 / $40; Opus 5.5 $4 / $20); OpenAI's GPT-6 Luna page (1,050,000 context window); DeepSeek's pricing page (deepseek-flash: 1M context, maximum output 384K, $0.15 cache-miss input off-peak and $0.30 at peak; deepseek-v4-pro: $0.66 and $1.32 cache-miss input, the same peak rule); xAI's models page (grok-4.7: 500K context, $2 in / $6 out). Open-weight cards and configs read the same day: Llama 4 Scout's card (10M), DeepSeek-V4.1-Flash's card (MIT, up to 1M tokens), and Kimi K3's and GLM-5.3's config.json (1,048,576). Not re-read today: the Gemini model and pricing pages, which returned no text to our fetch (the table keeps its 10 December read), and the OpenAI GPT-6.2 Sol and Astra pages, whose figures did not render (their 8 and 10 December reads stand).*
+*Re-read 11 December 2026, from each vendor's own page: Anthropic's models overview (1M tokens for Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5) and its pricing page (Haiku 5.5 $0.10 per 1M input tokens up to 100,000 prompt tokens and $0.50 above; Fable 5.2 $8 / $40; Opus 5.5 $4 / $20); OpenAI's GPT-6 Luna page (1,050,000 context window); DeepSeek's pricing page (deepseek-flash: 1M context, maximum output 384K, $0.15 cache-miss input off-peak and $0.30 at peak; deepseek-v4-pro: $0.66 and $1.32 cache-miss input, the same peak rule); xAI's models page (grok-4.7: 500K context, $2 in / $6 out). Open-weight cards and configs read the same day: Llama 4 Scout's card (10M), DeepSeek-V4.1-Flash's card (MIT, up to 1M tokens), and Kimi K3's and GLM-5.3's config.json (1,048,576). Gemini's model pages (Gemini 3.5 Flash-Lite, 3.8 Flash and 3.1 Pro: 1,048,576 tokens in, 65,536 out) and its pricing page (Gemini 3.5 Flash-Lite $0.30 / $2.50; Gemini 3.8 Flash $0.75 / $3.75 through 31 December 2026 and $1.50 / $7.50 from 1 January 2027; Gemini 3.1 Pro $2 / $12, or $4 / $18 over 200K) were read again by curl on 11 December 2026, and all match the table. Not re-read today: the OpenAI GPT-6.2 Sol and Astra pages, whose figures did not render (their 8 and 10 December reads stand).*
 
 A few things stand out:
 
@@ -57,16 +57,16 @@ A few things stand out:
 
 ## Cheapest models with a 1M-token window: price per 1M tokens
 
-Sorted by input price. Each row is from the provider's own pricing page, read on the date given (Anthropic, Gemini and DeepSeek on 10 December 2026; the Haiku 5.5 row was re-read on 11 December 2026 on Anthropic's pricing page, which still gives $0.10 per 1M input tokens up to 100,000 prompt tokens and $0.50 above). Only models with a 1M-token window in the tables above are here.
+Sorted by input price. Each row is from the provider's own pricing page, read on the date given (Anthropic and DeepSeek on 10 December 2026, Gemini on 11 December 2026; the Haiku 5.5 row was re-read on 11 December 2026 on Anthropic's pricing page, which still gives $0.10 per 1M input tokens up to 100,000 prompt tokens and $0.50 above). Only models with a 1M-token window in the tables above are here.
 
 | Model (window) | Input per 1M | Output per 1M | Price changes with prompt length or time | Source |
 |---|---|---|---|---|
 | Claude Haiku 5.5 (1M) | $0.10 up to 100K-token prompts; $0.50 above | $0.50; $2.50 above 100K | Yes, above 100,000 tokens | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 11 Dec |
 | DeepSeek deepseek-flash (1M) | $0.15 off-peak; $0.30 at peak | $0.60 off-peak; $1.20 at peak | Peak hours cost double | [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/), 10 Dec |
-| Gemini 3.5 Flash-Lite (1,048,576) | $0.30 | $2.50 | No | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 10 Dec |
-| Gemini 3.8 Flash (1,048,576) | $0.75 through 31 Dec 2026; $1.50 from 1 Jan 2027 | $3.75; $7.50 from 1 Jan 2027 | Yes, on 1 January 2027 | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 10 Dec |
+| Gemini 3.5 Flash-Lite (1,048,576) | $0.30 | $2.50 | No | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 11 Dec |
+| Gemini 3.8 Flash (1,048,576) | $0.75 through 31 Dec 2026; $1.50 from 1 Jan 2027 | $3.75; $7.50 from 1 Jan 2027 | Yes, on 1 January 2027 | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 11 Dec |
 | Claude Sonnet 5.5 (1M) | $2 | $10 | No: standard price across the 1M window | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 10 Dec |
-| Gemini 3.1 Pro (1,048,576) | $2; $4 over 200K | $12; $18 over 200K | Yes, over 200K tokens | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 10 Dec |
+| Gemini 3.1 Pro (1,048,576) | $2; $4 over 200K | $12; $18 over 200K | Yes, over 200K tokens | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), 11 Dec |
 | OpenAI GPT-6.2 Sol (1,050,000) | $2; over 272K input tokens, 2x | $10 | Yes, over 272K input tokens | [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), 10 Dec |
 | Claude Opus 5.5 (1M) | $4 | $20 | No | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 10 Dec |
 | Claude Fable 5.2 (1M) | $8 | $40 | No | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), 10 Dec |
@@ -103,7 +103,7 @@ Some providers charge a higher rate once a prompt passes a size threshold. This 
 |---|---|---|
 | OpenAI GPT-6.2 Sol | $2 / $10 | Over 272K input tokens: 2x input and cache rates, 1.5x output (checked 8 Dec on the model page) |
 | OpenAI GPT-6.2 Astra | $8 / $40 | Same 272K rule (model page checked 8 Dec) |
-| Google Gemini 3.1 Pro (preview; Google pricing and model pages re-read 10 December 2026) | $2 / $12 | Over 200K tokens: $4 / $18 |
+| Google Gemini 3.1 Pro (preview; Google pricing and model pages re-read 11 December 2026) | $2 / $12 | Over 200K tokens: $4 / $18 |
 | Google Gemini 3.8 Flash | $0.75 / $3.75 through Dec 31, 2026; $1.50 / $7.50 from Jan 1, 2027 | No separate long-context tier listed |
 | Anthropic Claude Opus 5.5 | $4 / $20 | Standard pricing across the 1M window |
 | Anthropic Claude Sonnet 5.5 | $2 / $10 | Standard pricing across the 1M window (Anthropic pricing page, read 10 December 2026: no prompt-length tier) |
