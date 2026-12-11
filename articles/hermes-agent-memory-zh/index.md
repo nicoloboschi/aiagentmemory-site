@@ -2,7 +2,7 @@
 
 > Hermes Agent 用 MEMORY.md（2,200 字符）和 USER.md（1,375 字符）记住内容，每次会话开始时加载一次，并用 SQLite 搜索历史会话。说明它的 9 个外部记忆插件怎么选，以及 Hermes 为什么会忘事。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory-zh/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Hermes Agent 的记忆由两个小文件加一份可搜索的历史组成。** 这两个文件都由 agent 自己管理：`MEMORY.md`（2,200 字符）存 agent 的笔记，`USER.md`（1,375 字符）存你的资料。两者在会话开始时加载进系统提示词。较早的对话存在 SQLite 里，需要时再搜索。还可以再加一个外部插件。
@@ -184,6 +184,8 @@ Hindsight 插件读取 `~/.hermes/hindsight/config.json`。它不读取 `config.
 | `idle_timeout` | `300` | 本地守护进程停止前的秒数（仅 `local_embedded`） |
 
 实际意思是：除非你改这些设置，否则定时任务或 kanban 工作者不会让 Hermes 学到任何东西。`hindsight_retain` 工具在 cron 运行中仍然可用。Hindsight 的文档把召回默认值的变化称为行为变化：以前召回会返回三种事实类型，现在默认只返回 observation。只有设置更宽的列表，才会返回原始事实。
+
+**Hindsight 在 Hermes 里的限制（Hindsight 文档，2026 年 12 月 3 日和 8 日核对）。** 写入比内置文件更贵：默认情况下，每保存一轮对话都会调用一次 LLM 从文本里提取事实，整合也会在每次保存后在后台运行。想关掉自动整合，可以设置 `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`，然后自己运行。召回返回的内容也更多：按 Mem0 自家对比页的测量，Hindsight 默认每次检索返回的 token 是 Mem0 的 3.6 到 6.5 倍。如果上下文预算紧，先降低 `recall_max_tokens`。
 
 ## Hermes v0.23.0 的记忆变化
 

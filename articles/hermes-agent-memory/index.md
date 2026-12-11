@@ -206,6 +206,8 @@ The Hindsight plugin reads `~/.hermes/hindsight/config.json`. It does not read a
 
 What this means in practice: a scheduled job or kanban worker does not teach Hermes anything unless you change those settings. The `hindsight_retain` tool still works in cron runs. Hindsight's doc calls the recall default a behavior change: recall used to return all three fact types, and now the default returns only observations. Raw facts come back only if you set the wider list.
 
+**Hindsight's limits in Hermes (Hindsight's docs, checked 3 and 8 December 2026).** Writes cost more than the built-in files: by default each saved turn calls an LLM to pull facts out of the text, and consolidation runs in the background after each save. You can turn the automatic consolidation off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false` and run it yourself. Recall is also bigger: by Mem0's own measurement on its comparison page, Hindsight returns 3.6 to 6.5 times more tokens per retrieval by default. If the context budget is tight, lower `recall_max_tokens` first.
+
 ## What changed for memory in Hermes v1.0.0
 
 The v1.0.0 release (GitHub, published 8 December 2026, re-read 10 December 2026) has three memory items. Its notes list no change to `MEMORY.md` or `USER.md` themselves:
