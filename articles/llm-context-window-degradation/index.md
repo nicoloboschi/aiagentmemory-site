@@ -64,9 +64,9 @@ A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-con
 
 **Latency rises too.** Self-attention compares tokens with each other, so its cost grows with the square of sequence length ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)). [Google's guide](https://ai.google.dev/gemini-api/docs/long-context) notes that "longer queries will have higher latency (time to first token)."
 
-## Advertised window vs input limit, checked 10 December 2026
+## Advertised window vs input limit, checked 11 December 2026
 
-The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs, read on 10 December 2026:
+The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs. The OpenAI and Google rows were re-read on 11 December 2026 and match; the Anthropic row was read on 8 December:
 
 | Model | Window or input limit | Other limit the page lists | Source |
 |---|---|---|---|
@@ -265,7 +265,7 @@ A long window keeps the whole text in view, but it costs more on every call and 
 
 ### Why are LLM context windows still around 1 million tokens?
 
-The top models sit at about one million tokens: OpenAI's model page lists a 1,050,000-token window for GPT-6.2 Sol and Google's lists a 1,048,576-token input limit for Gemini 3.1 Pro (both read 10 Dec 2026). We found no vendor that explains its window size in one place, so the reason below is our reading, not a stated reason. A bigger window costs more on every call, accuracy drops well before the advertised size, and attention cost grows with the square of the length. A larger window moves the limit; it does not remove it.
+The top models sit at about one million tokens: OpenAI's model page lists a 1,050,000-token window for GPT-6.2 Sol and Google's lists a 1,048,576-token input limit for Gemini 3.1 Pro (both re-read 11 Dec 2026). We found no vendor that explains its window size in one place, so the reason below is our reading, not a stated reason. A bigger window costs more on every call, accuracy drops well before the advertised size, and attention cost grows with the square of the length. A larger window moves the limit; it does not remove it.
 
 ### What are the AI memory optimization techniques in 2026?
 

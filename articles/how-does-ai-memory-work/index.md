@@ -191,7 +191,7 @@ No. ChatGPT keeps saved memories you or it chose to store, and it can draw on pa
 
 ### Is a memory system better than searching old chats?
 
-Not always. In an October 2026 paper (Bao et al.), plain search over the raw chat history ranked first against the memory systems it tested on LoCoMo and LongMemEval, 0.13 to 5.53 points ahead of the strongest, because extracting facts drops some evidence. Those histories are short; memory systems make their case on much longer ones. In a 7 December 2026 test run by Hindsight's own team, Hindsight passed 71.3% of 600 DolphinBench tests and a raw log with search passed 70.3%, a tie. Keep the raw messages next to whatever you extract.
+Not always. In an October 2026 paper (Bao et al.), plain search over the raw chat history ranked first against the memory systems it tested on LoCoMo and LongMemEval, 0.13 to 5.53 points ahead of the strongest, because extracting facts drops some evidence. Those histories are short; memory systems make their case on much longer ones. In a 7 December 2026 test run by Hindsight's own team, Hindsight passed 71.3% of 600 DolphinBench tests and a raw log with search passed 70.3%, a tie. Keep the raw messages next to whatever you extract. On DolphinBench, the benchmark Mem0's team made, Mem0 leads: 70.67% against Hindsight's 69.50% (arXiv 2609.24971, Table 2, read 27 November 2026). Hindsight's team disputes the 69.5 figure.
 
 ### What apps keep long-term memory for AI?
 
