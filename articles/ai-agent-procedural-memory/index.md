@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-As of 10 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
+As of 11 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
 
 It's the memory type agents use on every single step, and the one developers change most carefully. This page covers what counts as procedural memory, how research agents learn new procedures, and how to optimize prompts from feedback. For the full set of memory types, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -123,8 +123,9 @@ Mem0 is not in the table because its docs describe no procedure store. Its docs 
 - **Win: standing answers are cheap to read.** A mental model is kept up to date in the background, and reading it is a database read with no retrieval or LLM call. A skill file has to be found and loaded first.
 - **Win: standing answers can load at session start.** Hindsight's Coding Agents setting `sessionContext` puts the full content of chosen pages and mental models into the agent's context when a session starts (Coding Agents 0.9.0 post, 30 November 2026, read 10 December 2026; the post does not say in what order they load). The rule is in context before the first prompt, so the model does not have to search for it.
 - **Win: one package covers many coding agents.** Hindsight's Coding Agents package works with 22 CLI agents, including Claude Code, Codex and Cursor, so the same memory can reach more than one tool.
-- **Limit: writes cost more.** Retain and consolidation both call an LLM. Its docs say consolidation runs "in the background" and don't say when, so you can't schedule when a procedure changes.
+- **Limit: writes cost more.** Retain and consolidation both call an LLM. Consolidation runs in the background after each retain, and also after a delete or update (observations and retain docs, checked 8 December 2026). No delay is documented, so you can't schedule when a procedure changes.
 - **Limit: review what the system wrote.** People don't edit mental models by hand the way they edit a SKILL.md. Check them before they steer the agent, and delete any that are wrong.
+- **Limit: no procedural type.** Hindsight's README names four memory types (world facts, experiences, observations and mental models) and no procedural or skill type; the closest are mental models and pages. Checked 11 December 2026. If you need a skill file the agent reads on demand, write it yourself, as above.
 
 ## Procedural memory in production agents
 
