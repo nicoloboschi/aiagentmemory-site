@@ -102,7 +102,15 @@ Anthropic's [context window article](https://support.claude.com/en/articles/8606
 | 500K tokens | Fable 5, Opus 4.8, Opus 4.7, Opus 4.6; Sonnet 4.6 on Team and Enterprise plans only |
 | 200K tokens | Other models |
 
-Claude Code and Cowork have their own per-model limits. On paid plans with code execution enabled, Claude **automatically summarizes earlier messages** when a chat nears its limit, which "allows conversations to continue indefinitely in most cases" ([Anthropic's context window article](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans), read 9 December 2026). The full history stays available to reference, but these long chats use more of your usage limit.
+Claude Code and Cowork have their own limits, and they differ from chat. The same help article (read again 11 December 2026) lists them per surface:
+
+| Surface (11 Dec 2026 copy) | 1M tokens | Other sizes and notes |
+|---|---|---|
+| Chat | Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5 | 500K: Fable 5, Opus 4.8, 4.7, 4.6, Sonnet 4.6 (Team and Enterprise only). Other models 200K |
+| Claude Code | Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, Opus 4.8, 4.7, Sonnet 5.5, Sonnet 5, Haiku 5.5 | Opus 4.6 and Sonnet 4.6 reach 1M only with the `[1m]` model name (for example `claude-opus-4-6[1m]`) set with `/model`; on Pro, usage credits must be on. The page gives no size for them without it |
+| Cowork | Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, Opus 4.8, 4.7, Sonnet 5.5, Sonnet 5 (which compacts at 500K) | 500K: Haiku 5.5. 200K: Opus 4.6, Sonnet 4.6 (Team and Enterprise only), Haiku 4.5 |
+
+On paid plans with code execution enabled, Claude **automatically summarizes earlier messages** when a chat nears its limit, which "allows conversations to continue indefinitely in most cases" ([Anthropic's context window article](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans), read 9 December 2026). The full history stays available to reference, but these long chats use more of your usage limit.
 
 ## Memory for developers: the Claude API and Claude Code
 
@@ -190,7 +198,7 @@ Yes. Open Settings > Your Claude, select Manage next to Your memory, and the sav
 
 ### How large is Claude's context window?
 
-In the Claude apps on paid plans it depends on the model. Per Anthropic's context window article (re-read 9 December 2026), Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5 and Haiku 5.5 have 1M tokens; Fable 5, Opus 4.8, 4.7 and 4.6 have 500K, and Sonnet 4.6 has 500K on Team and Enterprise plans only; other models have 200K. With code execution on, Claude summarizes older messages in long chats so they can continue.
+In the Claude apps on paid plans it depends on the model. Per Anthropic's context window article (re-read 9 December 2026), Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5 and Haiku 5.5 have 1M tokens; Fable 5, Opus 4.8, 4.7 and 4.6 have 500K, and Sonnet 4.6 has 500K on Team and Enterprise plans only; other models have 200K. Claude Code and Cowork have their own lists (Cowork gives Opus 4.6 and Haiku 5.5 smaller windows than chat). With code execution on, Claude summarizes older messages in long chats so they can continue. Anthropic's help article was re-read 11 December 2026.
 
 ### Does Claude's memory carry into Cowork and Claude Code?
 

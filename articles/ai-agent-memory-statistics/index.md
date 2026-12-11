@@ -24,7 +24,9 @@ Four repositories, GitHub REST API, pulled 10 December 2026 at 05:29 UTC. The ra
 | Hindsight | 68,626 | 8,245 | 3 |
 | MemPalace | 60,893 | 7,683 | 4 |
 
-Hindsight rose 290 stars since the 10 December 00:14 UTC pull (68,336). Download counts are in the 10 December table below; the benchmark scores are in Table 4, with who ran each one.
+Hindsight rose 290 stars since the 10 December 00:14 UTC pull (68,336).
+
+**Check on 11 December 2026 (GitHub REST API, about 04:36 UTC):** claude-mem had 122,525 stars and 10,709 forks, and Mem0 had 70,327 stars and 8,412 forks. The calls for Hindsight and MemPalace hit GitHub's unauthenticated rate limit, so their counts stay at the 10 December pull until the next run. Download counts are in the 10 December table below; the benchmark scores are in Table 4, with who ran each one.
 
 ## 9 December update (stars, collected 2026-12-09)
 

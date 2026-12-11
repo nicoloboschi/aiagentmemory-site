@@ -72,11 +72,11 @@ Every row is vendor-run. Hindsight's README adds that research collaborators at 
 
 **Note on Hindsight's BEAM figures (9 December 2026).** past.dev's BEAM page credits Hindsight with 86.2 at 100K, 80.1 at 500K, 79.1 at 1M and 64.1 at 10M, and cites agentmemorybenchmark.ai for them. The same page lists its own 92.08 at 100K and 89.63 at 500K, and Graphon 83.3 and Exabase M-1 76.9 at 100K (all as past.dev lists them; the 100K column is not in our table). The Agent Memory Benchmark result file we read on 6 December gives 73.4, 71.1, 73.9 and 64.1 for the same sizes. Exabase's blog also uses 73.4, 73.9 and 64.1 as Hindsight's previous best. We could not tell which run past.dev used, so the table keeps Hindsight's own 73.9 and 64.1 and does not show the past.dev figures for Hindsight.
 
-Two things stand out. On LongMemEval and LoCoMo, the top four systems are within about five points of each other, which is less than the effect of changing the answer model. On BEAM 10M, the gap to Mem0 is larger: Hindsight reports 64.1 against 48.6 for Mem0 and 40.9 for Honcho, and Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) shows the same Hindsight and Mem0 figures. Two other vendors report more than Hindsight at 10M: Graphon 73.0 and Exabase M-1 68.0. past.dev reports far higher BEAM scores than the other vendors, from a run where one model both answers and judges; no other source has reproduced them. Cognee's own report gives 0.79 on BEAM 100K and 0.67 on an exploratory 10M run. Both are above Hindsight's 75 and 64.1 on paper, but Cognee's 10M run chose its settings on the same questions it scored, and the report says the two scales are not a controlled comparison.
+Two things stand out. On LongMemEval and LoCoMo, the top four systems are within about five points of each other, which is less than the effect of changing the answer model. On BEAM 10M, the gap to Mem0 is larger: Hindsight reports 64.1 against 48.6 for Mem0 and 40.9 for Honcho, and Mem0's [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) shows the same Hindsight and Mem0 figures. Two other vendors report more than Hindsight at 10M: Graphon 73.0 and Exabase M-1 68.0. past.dev reports far higher BEAM scores than the other vendors, from a run where one model both answers and judges; no other source has reproduced them. Cognee's own report gives 0.79 on BEAM 100K and 0.67 on an exploratory 10M run. Both are above Hindsight's 73.4 and 64.1 on paper, but Cognee's 10M run chose its settings on the same questions it scored, and the report says the two scales are not a controlled comparison.
 
 ### Hindsight's own result files (Agent Memory Benchmark, read 6 December 2026)
 
-The Agent Memory Benchmark (AMB) publishes the raw run files behind its results. We read them on 6 December 2026. Hindsight's memory rows match its published figures, except BEAM 100K: the file gives 73.4, and Hindsight's benchmarks site lists 75 (not re-opened on 6 December, because the site loads its numbers with scripts). Vectorize ran all of these, so the table is not independent. The file also has runs of a plain hybrid search and of Cognee. This page does not quote those rows or the context sizes, because we have not checked them against a Hindsight source yet.
+The Agent Memory Benchmark (AMB) publishes the raw run files behind its results. We read them on 6 December 2026. Hindsight's memory rows match its published figures, and BEAM 100K now matches too: the file gives 73.4, and the benchmark's results API, read 11 December 2026, also gives 73.4 (our earlier copy of the site showed 75). Vectorize ran all of these, so the table is not independent. The file also has runs of a plain hybrid search and of Cognee. This page does not quote those rows or the context sizes, because we have not checked them against a Hindsight source yet.
 
 | Benchmark (AMB file) | Questions | Hindsight |
 |---|---|---|
@@ -263,7 +263,7 @@ No. The 94.6 on LongMemEval S is Hindsight's own figure, from its [benchmarks si
 
 ### Does Hindsight's own result file match its published scores?
 
-Mostly. Read on 6 December 2026, the Agent Memory Benchmark result files give LongMemEval S 94.6, LoCoMo 92.0, BEAM 1M 73.9 and BEAM 10M 64.1, the same as Hindsight's published figures. BEAM 100K is the exception: the file gives 73.4, and Hindsight's benchmarks site lists 75, which we did not re-open on 6 December. Vectorize ran all of these, so none is independent.
+Mostly. Read on 6 December 2026, the Agent Memory Benchmark result files give LongMemEval S 94.6, LoCoMo 92.0, BEAM 1M 73.9 and BEAM 10M 64.1, the same as Hindsight's published figures. BEAM 100K matched after all: the file gives 73.4, and the benchmark's results API gives 73.4 too, read 11 December 2026. Hindsight's benchmarks site showed 75 in our earlier copy. Vectorize ran all of these, so none is independent.
 
 ### Which memory system is best at temporal reasoning and multi-session questions on LongMemEval?
 
@@ -271,7 +271,7 @@ The only per-type comparison we found is Table 3 of the Hindsight paper (arXiv 2
 
 ### Does any memory system lead the leaderboards by a wide margin?
 
-No, not on LongMemEval or LoCoMo: the top self-reported scores sit within about five points of each other. The widest published gap is on BEAM 1M. past.dev reports 90.65 for its own run, about 17 points above Hindsight's self-reported 73.9, but that run has one model both answer and judge, and no other source has reproduced it. In the nine-row same-harness table on this page, MemOS is first on LoCoMo (88.83) and LongMemEval S (89.20), in a harness its maker runs. Checked 8 December 2026.
+No, not on LongMemEval or LoCoMo: the top self-reported scores sit within about five points of each other. The widest published gap is on BEAM 1M. past.dev reports 90.65 for its own run, about 17 points above Hindsight's Vectorize-run 73.9, but that run has one model both answer and judge, and no other source has reproduced it. In the nine-row same-harness table on this page, MemOS is first on LoCoMo (88.83) and LongMemEval S (89.20), in a harness its maker runs. Checked 8 December 2026.
 
 ### Is there a LoCoMo leaderboard?
 
