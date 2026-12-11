@@ -2,12 +2,12 @@
 
 > 用一条 curl 命令在 Linux、macOS 或 WSL2 上安装 Hermes Agent，运行 hermes setup，然后设置它的内置记忆和 Hindsight 插件。内容来自官方文档，2026-11-10 核对。
 
-Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-zh/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Hermes Agent** 是 Nous Research 开发的开源 AI Agent。它在终端里运行，也能接入 Telegram、Discord、Slack 等聊天应用。你可以用一条命令切换模型，它还会把过去工作中的技能和笔记保存下来。它的内置记忆是两个很小的文本文件，加上一份可以搜索的历史会话记录。如果需要更大的记忆层，可以再接入外部提供商，比如 [Hindsight](https://github.com/vectorize-io/hindsight)。
 
-本指南介绍安装、首次运行、消息网关和记忆。官方文档在 [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)。内容于 2026 年 12 月 9 日核对，最新稳定版本为 v1.0.0（2026 年 12 月 8 日发布）。英文版有更完整的版本表，这里只同步了部分内容。
+本指南介绍安装、首次运行、消息网关和记忆。官方文档在 [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)。内容于 2026 年 12 月 11 日核对，最新稳定版本为 v1.0.1（GitHub 上 2026 年 12 月 11 日 00:41 UTC 发布，补丁版本，发布说明未提及记忆）。v1.0.0 于 2026 年 12 月 8 日发布。英文版有更完整的版本表，这里只同步了部分内容。
 
 ## 什么是 Hermes Agent？
 

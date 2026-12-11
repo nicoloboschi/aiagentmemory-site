@@ -2,7 +2,7 @@
 
 > Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-10.
 
-Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 8 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
@@ -13,7 +13,7 @@ This guide covers the install, first run, gateway, updates and memory. The offic
 
 | Fact | Value | Date | Source |
 |---|---|---|---|
-| Latest Hermes Agent release | v1.0.0 | 8 Dec 2026 | GitHub releases, NousResearch/hermes-agent |
+| Latest Hermes Agent release | v1.0.1 (patch; v1.0.0 was 8 Dec 2026) | 11 Dec 2026, 00:41 UTC | GitHub releases, NousResearch/hermes-agent |
 | ByteRover and RetainDB memory | Removed from core in v0.23.6 (2 Dec 2026); Hermes Labs plugins in v1.0.0 (8 Dec 2026) | `hermes plugins install byterover` or `retaindb` | v1.0.0 release notes; plugin-catalog entries at the v1.0.0 tag |
 | Hindsight plugin for Hermes | 2.0.0 | 26 Nov 2026 | Hindsight release notes |
 | Hindsight server | 1.3.2 | 10 Dec 2026 | GitHub releases, hindsightai/hindsight (published 17:25 UTC) |
@@ -160,7 +160,7 @@ FAQ, for quick reference:
 - **How do I install Hermes Agent?** Run the install script for your system, then `hermes setup`.
 - **Where is its memory?** In `~/.hermes/memories/`, with past sessions in `~/.hermes/state.db`.
 - **Does it work with Hindsight?** Yes, through the Hindsight plugin. It needs a Hindsight cloud account or your own server.
-- **What is the latest Hermes Agent version?** v1.0.0, released 8 December 2026.
+- **What is the latest Hermes Agent version?** v1.0.1, a patch published on GitHub on 11 December 2026 (00:41 UTC). Its notes name no memory change. v1.0.0 came out on 8 December 2026.
 
 **See also:** [hermes memory providers](/articles/hermes-memory-provider-statistics/) for which external memory providers people use with Hermes Agent, with stars, downloads and DolphinBench results.
 

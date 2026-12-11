@@ -1,16 +1,17 @@
-# Hermes Agent Release Notes: Memory Changes (v0.22 to v1.0, 2026)
+# Hermes Agent Release Notes: Memory Changes (v0.22 to v1.0.1, 2026)
 
-> Hermes Agent stable releases from v0.22.0 (14 Oct 2026) to v1.0.0 (8 Dec 2026), with every memory-related change: ByteRover and RetainDB moved to Hermes Labs plugins, the memory provider move to catalog plugins. Updated with each release.
+> Hermes Agent stable releases from v0.22.0 (14 Oct 2026) to v1.0.1 (11 Dec 2026), with every memory-related change: ByteRover and RetainDB moved to Hermes Labs plugins, the memory provider move to catalog plugins. Updated with each release.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-release-notes-memory/ · Updated 2026-12-08 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-release-notes-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 ## What changed in Hermes Agent memory, release by release
 
-This page tracks the stable Hermes Agent releases that touch memory, from v0.22.0 (14 October 2026) to v1.0.0 (8 December 2026). It was read from the GitHub releases API on 8 December 2026. Canary builds, which are test builds, are skipped. Each release's notes were searched for the word "memory". Releases with no hit are listed below, so you can see they were checked.
+This page tracks the stable Hermes Agent releases that touch memory, from v0.22.0 (14 October 2026) to v1.0.1 (11 December 2026). It was read from the GitHub releases API on 11 December 2026. Canary builds, which are test builds, are skipped. Each release's notes were searched for the word "memory". Releases with no hit are listed below, so you can see they were checked.
 
 | Version | Published (UTC) | Memory change | Where it is |
 |---|---|---|---|
+| v1.0.1 | 11 Dec 2026 (00:41; release says 10 Dec) | No memory change: the word "memory" does not appear in its notes. It is a patch that rolls up about 311 PRs; the curated notes are promised with v1.1.0. | Release notes |
 | v1.0.0 | 8 Dec 2026 | ByteRover and RetainDB moved out of core into Hermes Labs plugins. Install with `hermes plugins install byterover` or `retaindb`. Existing users are switched over with a one-time notice. Providers now get the model, the previous message and whether a session was resumed. Idle compaction arrives with `compression.idle_compact_after_seconds`; the notes say idle chats are compacted in the background, and the example config says the compaction runs when a session resumes after that many idle seconds, before the first reply. | Release notes; plugin-catalog entries at the v1.0.0 tag |
 | v0.23.6 | 2 Dec 2026 | "The ByteRover and RetainDB memory providers are removed." This was the only memory line in its notes. The v1.0.0 entry above brings both back as Labs plugins. | Release notes |
 | v0.23.2 | 16 Nov 2026 | UI fix only: a reply that streamed beside a memory tool call no longer leaves the Stop button on. | Release notes |

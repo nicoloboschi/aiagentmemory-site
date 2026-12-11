@@ -2,7 +2,7 @@
 
 > Hermes agent memory uses MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its 9 memory providers and why Hermes forgets.
 
-Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **Hermes Agent memory** is, as of 10 December 2026, two small, agent-curated files plus a searchable history. `MEMORY.md` (2,200 characters) holds the agent's own notes and `USER.md` (1,375 characters) holds your profile. Both load into the system prompt at session start. Older conversations live in SQLite and are searched on demand. One optional external provider can add more.
@@ -26,7 +26,7 @@ Each number below was read from its source on 6 December 2026. The memory-file r
 | Consolidate once a file is above | 80% of its cap, shown in the memory header | same page, "best practice" in the full-memory section |
 | Usage shown in the memory header (example) | 67%, 1,474 of 2,200 characters | same page, system prompt example |
 | Background review input budget | 75% of the model's context window, capped at 600,000 tokens | same page, review settings |
-| Latest stable Hermes release | v1.0.0, published 8 December 2026 (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 8 December 2026 |
+| Latest stable Hermes release | v1.0.1, published 11 December 2026 00:41 UTC; v1.0.0 was 8 December (canary builds are prereleases) | [GitHub releases API](https://api.github.com/repos/NousResearch/hermes-agent/releases), read 8 December 2026 |
 | Hindsight recall cap per turn in Hermes | 4,096 tokens (`recall_max_tokens`) | [Hindsight's Hermes integration docs](https://github.com/vectorize-io/hindsight/blob/main/hindsight-docs/docs-integrations/hermes.md), read 7 December 2026; default 4096 and `recall_types` default `observation` both confirmed |
 | Old session pruning | Off by default (`sessions.auto_prune`). When on, ended sessions idle for `sessions.retention_days` (default 90, at least 24 hours) are pruned at startup | [Hermes sessions docs](https://hermes-agent.nousresearch.com/docs/user-guide/sessions), read 9 December 2026 |
 
@@ -128,7 +128,7 @@ OpenViking has published a test against Hermes's own built-in memory. In its May
 
 How these provider plugins install, update and hook into each turn, plus the 79 Memory-shelf entries in the catalog at v0.23.0, is covered in [Hermes Agent plugins](/articles/hermes-agent-plugins/). Stars and PyPI/npm downloads for the providers, and their DolphinBench results, are in [hermes memory providers](/articles/hermes-memory-provider-statistics/).
 
-Setup is the same for each. Update Hermes first. The latest stable release is v1.0.0 (8 December 2026), the newest non-canary entry on GitHub's releases list, checked 9 December 2026 (canary builds in that list are prereleases, not stable releases). Per the v0.23.1 release notes, v0.23.0 and older clients read a plugin catalog capped at 2 MiB, so `hermes plugins install` could quietly install an old pinned copy of a plugin added after your last update. v0.23.1 raised the cap to 16 MiB (PR #151860), so anything from v0.23.1 on is enough.
+Setup is the same for each. Update Hermes first. The latest stable release is v1.0.1 (a patch, published 11 December 2026 at 00:41 UTC; its notes name no memory change), the newest non-canary entry on GitHub's releases list, checked 11 December 2026. v1.0.0 (8 December 2026) is the release that moved ByteRover and RetainDB to Hermes Labs plugins. Canary builds in that list are prereleases, not stable releases. Per the v0.23.1 release notes, v0.23.0 and older clients read a plugin catalog capped at 2 MiB, so `hermes plugins install` could quietly install an old pinned copy of a plugin added after your last update. v0.23.1 raised the cap to 16 MiB (PR #151860), so anything from v0.23.1 on is enough.
 
 ```bash
 hermes plugins install honcho   # or mem0, hindsight, supermemory, openviking

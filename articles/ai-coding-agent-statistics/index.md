@@ -149,7 +149,7 @@ On 2026-12-10 at 12:23 UTC, OpenClaw had the most GitHub stars of the 12 coding 
 
 ### What is the newest release of Claude Code, Codex CLI, Gemini CLI and Hermes Agent?
 
-As of 11 December 2026, from each project's GitHub 'latest' release page: Claude Code v2.1.345 (published 10 December, 22:04 UTC), Codex CLI rust-v0.176.0 (10 December, 19:52 UTC), Gemini CLI v0.73.0 (8 December, 22:45 UTC) and Hermes Agent v1.0.0 (8 December, 12:23 UTC). Star and download counts on this page are from the 10 December pull, so they can lag these releases.
+As of 11 December 2026, from each project's GitHub 'latest' release page: Claude Code v2.1.345 (published 10 December, 22:04 UTC), Codex CLI rust-v0.176.0 (10 December, 19:52 UTC), Gemini CLI v0.73.0 (8 December, 22:45 UTC) and Hermes Agent v1.0.1 (11 December, 00:41 UTC; a patch, the v1.0.0 release was 8 December). Star and download counts on this page are from the 10 December pull, so they can lag these releases.
 
 ### What is the install command for Codex CLI?
 
