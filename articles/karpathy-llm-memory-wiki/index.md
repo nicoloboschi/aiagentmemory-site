@@ -145,7 +145,7 @@ Anthropic tested the same pattern at scale in November 2026: a wiki that Claude 
 | The latest Basic Memory release is v1.1.0 (6 Dec 2026). It has breaking changes from 1.0: `bm_project` and `bm_schema` are split into one tool per operation, and `bm_move` is marked destructive | Its GitHub releases API, `releases/latest` (tag v1.1.0, published 18:01 UTC on 6 Dec), and its "Breaking changes from 1.0.0" list | 8 Dec 2026 (release re-read 9 Dec) |
 | Hindsight's latest release is v1.3.2 (10 December 2026); v1.3.1 (2 December) is the one before | [v1.3.2 release notes](https://github.com/hindsightai/hindsight/releases/tag/v1.3.2) (`hindsightai/hindsight`, GitHub releases API read 10 Dec: published 17:25 UTC) | 10 Dec 2026 |
 | The Obsidian plugin is in beta, one-way sync, chat not stored by default, headless `hindsight-obsidian-sync` command | [Plugin README](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) | 8 Dec 2026 |
-| Exclude tags keeps notes tagged `private` out of the bank; the API URL default is `https://api.hindsight.ai`, and `http://localhost:8888` for a self-hosted server | The same plugin README, settings table | 10 Dec 2026 |
+| Exclude tags keeps notes tagged `private` out of the bank; the API URL default is `https://api.hindsight.vectorize.io`, and `http://localhost:8888` for a self-hosted server | The same plugin README, settings table | 10 Dec 2026 |
 | Obsidian CLI needs the current installer, the Command line interface switch in Settings → General, and the app running | [obsidian.md/cli](https://obsidian.md/cli) | 10 Dec 2026 |
 
 The gist is an idea, not a tool, so none of these rows is a benchmark. The Claude wiki test in the section above is the only measured result on this page.
