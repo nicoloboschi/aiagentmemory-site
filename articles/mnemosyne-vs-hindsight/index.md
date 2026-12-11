@@ -71,7 +71,7 @@ Mnemosyne publishes one end-to-end result, BEAM at 100K tokens, measured on v3.0
 The README says it directly: "Hindsight leads on this benchmark as published." It is fair about the limits, and so should this page be:
 
 - **Different judges.** Mnemosyne's run used Llama 3.3 70B with a DeepSeek V4 Flash judge; the Hindsight figure it quotes used Llama-4-Maverick. Scores under different judges aren't directly comparable.
-- **Borrowed, and a little out of date.** Mnemosyne took 73.4% from Hindsight's April 2026 results. Hindsight's [benchmarks site](https://benchmarks.hindsight.vectorize.io/) now lists 75 at 100K.
+- **Borrowed, and current.** Mnemosyne took 73.4% from Hindsight's April 2026 results. Hindsight's [benchmarks site](https://benchmarks.hindsight.ai/benchmarks) lists the same 73.4 at 100K (read 11 December 2026).
 - **Old build.** The BEAM numbers predate several Mnemosyne recall features and have not been re-run, per the README.
 - **Vendor-run on both sides.** Nobody independent has run both systems under one setup. Hindsight's README says research collaborators reproduced its results; that is not an independent audit.
 
