@@ -2,7 +2,7 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 **OpenClaw memory** (checked 9 December 2026) is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search. The default embedding provider is OpenAI, and `memory.search.provider: "none"` turns embeddings off for keyword-only search.
@@ -43,7 +43,7 @@ The default memory-core plugin gives the agent three tools:
 
 With an embedding provider configured, search is **hybrid**. A vector search (meaning) and a BM25 keyword search (exact tokens like IDs, env vars and code symbols) run in parallel, plus a filename search. If one path fails, the other runs alone.
 
-The final score multiplies three things: hybrid relevance, a **recency decay** and an importance score set at write time. Decay has a 30-day half-life, so a note from last month counts half as much. `MEMORY.md`, `USER.md` and undated files never decay. A fixed MMR step (lambda 0.7) then removes near-duplicate snippets so results aren't five copies of one note. The memory-search docs (read 10 December 2026) give the 30-day half-life, an MMR lambda of `0.7`, and 200 candidates per retrieval leg by default, at most 400 unique candidates before MMR. The default source list is `["memory"]`, so transcripts stay out unless you add them.
+The final score multiplies three things: hybrid relevance, a **recency decay** and an importance score set at write time. Decay has a 30-day half-life, so a note from last month counts half as much. `MEMORY.md`, `USER.md` and undated files never decay. A fixed MMR step (lambda 0.7) then removes near-duplicate snippets so results aren't five copies of one note. The memory-search docs (re-read 11 December 2026) give the 30-day half-life, an MMR lambda of `0.7`, and 200 candidates per retrieval leg by default, at most 400 unique candidates before MMR. The default source list is `["memory"]`, so transcripts stay out unless you add them.
 
 Transcripts are opt-in: add `"sessions"` to `sources` and set `experimental.sessionMemory: true`. For more on how ranking by time works in memory systems, see [temporal reasoning in AI memory](/articles/temporal-reasoning-ai-memory/).
 
@@ -145,9 +145,13 @@ OpenClaw 2026.10.10 shipped on 3 November 2026. Its [changelog](https://github.c
 
 The changelog is careful to say the ranking change is "not a guarantee that every exact match comes first". The [report on exact recall](https://github.com/openclaw/openclaw/issues/162764) is still open. If your agent looks up exact tokens such as ticket numbers or env var names, test those queries after upgrading.
 
+### OpenClaw 2026.12.8 (10 December 2026, 21:49 UTC)
+
+The newest stable release is [2026.12.8](https://github.com/openclaw/openclaw/releases/tag/v2026.12.8), published 10 December 2026 at 21:49 UTC (GitHub releases API, read 11 December 2026). Its release notes have no memory line.
+
 ### OpenClaw 2026.12.7 (9 December 2026, 23:57 UTC)
 
-The newest stable release is [2026.12.7](https://github.com/openclaw/openclaw/releases/tag/v2026.12.7), published 9 December 2026 at 23:57 UTC (GitHub releases API, read 10 December 2026). Its one memory change: role restrictions now apply to agent workspace and memory lookups (a permissions fix, listed under "Workspace and tool permissions"). The only other notes line that mentions memory is a fix that cuts RAM use on the idle Welcome screen, which is not agent memory.
+The release before it was [2026.12.7](https://github.com/openclaw/openclaw/releases/tag/v2026.12.7), published 9 December 2026 at 23:57 UTC (GitHub releases API, read 10 December 2026). Its one memory change: role restrictions now apply to agent workspace and memory lookups (a permissions fix, listed under "Workspace and tool permissions"). The only other notes line that mentions memory is a fix that cuts RAM use on the idle Welcome screen, which is not agent memory.
 
 ### OpenClaw 2026.12.6 (9 December 2026)
 
