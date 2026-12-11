@@ -7,6 +7,16 @@ Source: https://aiagentmemory.org/articles/how-to-give-local-llm-memory/ · Upda
 
 A **local LLM has no memory of its own**. Ollama, LM Studio and llama.cpp process each request and keep nothing. To give a local LLM memory (as of 11 December 2026), use a chat app with a memory feature (Open WebUI, AnythingLLM), connect a local MCP memory server, or build it: save facts to SQLite or a local vector store, embed them with a local model, and add the relevant ones to each prompt. For a lightweight open-source agent in Python with SQLite memory on Ollama, use [Agno](#lightweight-open-source-agents-with-sqlite-memory) (Apache-2.0) or the [short script below](#example-1-local-memory-from-scratch-with-ollama-and-sqlite). Every tool here is free to run locally, with no usage limits beyond your hardware ([licenses](#licenses-and-cost-of-local-memory-tools)). To run the Claude Code coding agent on a local Ollama model, see [Claude Code with Ollama](/articles/claude-code-ollama/).
 
+## Which local option to pick (checked 11 December 2026)
+
+| If you want | Use | Stored in | Watch out for |
+|---|---|---|---|
+| A chat app that remembers you | Open WebUI (Memory switch in Settings) or AnythingLLM (turn on Personalization) | The app's own database | Small models save little or nothing ([details](#local-ai-apps-with-long-term-memory)) |
+| Memory in code you write, no library | SQLite plus a local embedding model ([Example 1](#example-1-local-memory-from-scratch-with-ollama-and-sqlite)) | One `memory.db` file | You write the extraction and deletion yourself |
+| A memory library on Ollama | Mem0 with Ollama as LLM and embedder ([Example 2](#example-2-mem0-fully-local-with-ollama)) | A Qdrant folder on disk, plus a history file | Set `embedding_model_dims` to match the embedder |
+| A Python agent with SQLite memory | Agno with `update_memory_on_run=True` ([details](#lightweight-open-source-agents-with-sqlite-memory)) | One SQLite file | A small model may save no memories at all |
+| A full memory server you run | Hindsight with Ollama, LM Studio or llama.cpp ([details](#other-memory-systems-that-run-locally)) | PostgreSQL (embedded `pg0` or your own) | Its LLM runs on every write, so a small local model extracts less |
+
 ## Does a local LLM have memory?
 
 **Local LLM memory is information your app stores on your machine and puts back into the model's prompt, since the model itself retains nothing between calls.** There are two kinds: the current chat history, which the app resends each turn, and long-term memory, which survives a new chat or a restart.
@@ -189,16 +199,16 @@ Run locally, none of these tools has a free tier or a usage cap: you pay only fo
 
 | Tool | What it is | License | GitHub stars (date we collected them) |
 |---|---|---|---|
-| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,842 (10 Dec 2026) |
+| [Ollama](https://github.com/ollama/ollama) | Runs the model | MIT | 189,885 (11 Dec 2026) |
 | SQLite | Stores the memory file | [Public domain](https://sqlite.org/copyright.html) | n/a |
-| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,453 (10 Dec 2026) |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT (per its LICENSE file; GitHub does not classify it) | 270,053 (10 Dec 2026) |
-| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,305 (10 Dec 2026) |
-| [Hindsight](https://github.com/hindsightai/hindsight) | Memory server | MIT, full server in the open-source release | 69,467 (10 Dec 2026) |
-| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 69,074 (10 Dec 2026) |
-| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License: BSD-3-style terms plus a branding rule once a deployment passes 50 end users in any 30-day period (licence text, read 7 Dec 2026; GitHub does not classify it) | 160,736 (10 Dec 2026) |
+| [Agno](https://github.com/agno-agi/agno) | Python agent framework with SQLite memory | Apache-2.0 | 43,458 (11 Dec 2026) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Full agent, SQLite session store | MIT (per its LICENSE file; GitHub does not classify it) | 270,356 (11 Dec 2026) |
+| [Mem0](https://github.com/mem0ai/mem0) | Memory library | Apache-2.0 | 70,327 (11 Dec 2026) |
+| [Hindsight](https://github.com/hindsightai/hindsight) | Memory server | MIT, full server in the open-source release | 69,838 (11 Dec 2026) |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Chat app with memories | MIT | 69,084 (11 Dec 2026) |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Chat app with memory | Open WebUI License: BSD-3-style terms plus a branding rule once a deployment passes 50 end users in any 30-day period (licence text, read 7 Dec 2026; GitHub does not classify it) | 160,774 (11 Dec 2026) |
 
-The star counts are from GitHub API pulls on 10 December 2026 at about 17:00 UTC (the same pull as the best-framework page). The wider tables sit on our statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them, except Open WebUI, which GitHub does not classify; its licence text is quoted in the table.
+The star counts are from GitHub API pulls on 11 December 2026 at about 05:30 UTC. The wider tables sit on our statistics pages: [local LLM statistics](/articles/local-llm-statistics/), [AI agent framework statistics](/articles/ai-agent-framework-statistics/), [AI coding agent statistics](/articles/ai-coding-agent-statistics/) and [AI agent memory statistics](/articles/agent-memory-statistics/). The licenses are as GitHub reports them, except Open WebUI, which GitHub does not classify; its licence text is quoted in the table.
 
 Mem0 and Hindsight also sell hosted cloud versions with their own pricing; the self-hosted versions above don't need them.
 
