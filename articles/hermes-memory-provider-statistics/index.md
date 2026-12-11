@@ -70,14 +70,14 @@ The Hermes docs (read 8 December 2026) describe what each provider writes and wh
 | Honcho | Messages are saved to the Honcho API | Messages, and a model of each peer built from them | `saveMessages` is true |
 | OpenViking | Extracts memories when a session commits | Six categories: profile, preferences, entities, events, cases, patterns | Automatic |
 | Mem0 | An LLM extracts facts from each turn (server-side on Mem0 Cloud) | Facts, with automatic deduplication; each message is cut to `sync_max_chars` (450) before extraction | Automatic |
-| Hindsight | Each turn is retained; recall runs before each turn | Full conversation turns, including tool calls, with entity extraction (`hindsight_retain`) | `auto_recall` is true; `retain_cron` is false |
+| Hindsight | Each turn is retained, and the server processes the retain in the background; recall runs before each turn | Full conversation turns, including tool calls, with entity extraction (`hindsight_retain`) | `retain_async` and `auto_recall` are true; `retain_cron` is false |
 | Holographic | The agent saves explicitly, or facts are extracted at session end | Facts in local SQLite | `auto_extract` is false |
 | Supermemory | Each completed turn is written as it happens | One document per session per 4-hour window | `auto_capture` is true |
 | Memori | Completed turns are captured in the background | Structured memory in Memori Cloud | Automatic capture |
 
 Hindsight's retain step calls an LLM to extract facts, so each saved turn has a model cost. Mem0 and OpenViking also call a model you supply for extraction, so their writes cost model calls too.
 
-Before any provider sees a turn, Hermes runs the same secret scrub it uses for chat delivery. A key echoed into tool output is masked before a provider can store it, and credential-named URL parameters (such as `?api_key=`) are masked too. The docs say a credential with no recognisable shape, such as an arbitrary password, is not detected, and your local transcript keeps the original text. This is Hermes's own rule, read on 11 December 2026 from the [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers); none of the seven providers adds it.
+Before any provider sees a turn, Hermes runs the same secret scrub it uses for chat delivery. A key echoed into tool output is masked before a provider can store it, and credential-named URL parameters (such as `?api_key=`) and the user name and password in a URL are masked too. Tool arguments keep their URLs whole, because a tool may fetch the link it is given. The docs say a credential with no recognisable shape, such as an arbitrary password, is not detected, and your local transcript keeps the original text. This is Hermes's own rule, read on 11 December 2026 from the [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers); none of the seven providers adds it.
 
 ## How each one installs in Hermes
 
@@ -152,6 +152,9 @@ Each source below was opened on 8, 9, 10 or 11 December 2026 for this update. Th
 | [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 9 Dec 2026 | Seven "Best for" lines, one per provider | Yes: the "best for" column matches all seven |
 | [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers) | Seven catalog providers and the Hermes Labs ByteRover and RetainDB plugins; "best for", install and storage lines | Yes: the "What the Hermes docs say" table copies them |
 | [Hermes v1.0.0 release](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0), published 8 Dec 2026 12:23 UTC | ByteRover and RetainDB moved to Hermes Labs plugins; new users run `hermes plugins install byterover` or `retaindb` | Yes: the FAQ on removed providers |
+| GitHub releases API for `NousResearch/hermes-agent`, read 11 Dec 2026 (evening, CET) | v1.0.1 (dated 10 Dec 2026; GitHub published it 11 Dec 00:41 UTC) rolls up about 311 PRs; its notes name no memory-provider change | Yes: no change to the provider rows |
+| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 11 Dec 2026 (Hindsight config table, secret-scrub paragraph) | Hindsight defaults: `mode` cloud, `memory_mode` hybrid, `recall_budget` mid, `retain_async` true, `auto_retain` and `auto_recall` true; the scrub also covers URL user names and passwords | Yes: the "How each one saves memory" row and the scrub note |
+| [Hindsight Hermes integration page](https://hindsight.vectorize.io/sdks/integrations/hermes), opened 11 Dec 2026 | `recall_max_tokens` 4096, `recall_types` observation, `retain_cron` false; the old `hindsight-hermes` pip plugin is deprecated and its tools fail on current Hermes builds; no removal date for the bundled copy | Yes: the cost FAQ and the hindsight-hermes FAQ (the 23 September date was dropped: this page does not give it) |
 | Hermes repo, `plugins/memory` at tag v0.23.5 | Folders `byterover` and `retaindb` present | Yes |
 | Hermes repo, `plugins/memory` at tag v0.23.6 | Both folders gone; only `__init__.py`, `config_schema.py`, `query_rewrite.py` | Yes |
 | Stars and downloads | Pulled 10 Dec 2026, 12:23 UTC (table above; the 06:57 UTC table is in git history) | Yes |
@@ -210,7 +213,7 @@ Honcho is one of the seven external providers. The Hermes docs (read 8 December 
 
 ### Is hindsight-hermes still how to install Hindsight in Hermes?
 
-No. The standalone hindsight-hermes pip plugin is deprecated. Install Hindsight from the Hermes catalog with `hermes plugins install hindsight`, then run `hermes memory setup` and select hindsight. Nous removed the copy bundled in Hermes on 23 September 2026. The catalog plugin reads the same `~/.hermes/hindsight/config.json`, and your memories stay in the bank (Hindsight's Hermes integration page, read 10 December 2026).
+No. The standalone hindsight-hermes pip plugin is deprecated, and on current Hermes builds its tools fail with a timeout error. Install Hindsight from the Hermes catalog with `hermes plugins install hindsight`, then run `hermes memory setup` and select hindsight. The catalog plugin reads the same `~/.hermes/hindsight/config.json`, and your memories stay in the same bank. Hindsight's Hermes integration page (read 11 December 2026) names the migration steps and does not give a removal date for the bundled copy.
 
 ### Does Hermes have memory without installing a provider?
 
@@ -218,7 +221,7 @@ Yes. MEMORY.md and USER.md are built in and always on. An external provider is o
 
 ### How do I cut the memory cost or prompt size of a Hermes provider?
 
-Lower how much context the provider injects each turn. For Hindsight, recall_max_tokens defaults to 4,096 and recall_types defaults to observation only; in plugin 2.0.0 cron runs no longer recall memory automatically. For Honcho, contextTokens caps the context injected per turn (uncapped by default), and contextCadence and dialecticCadence set how often it calls the API and its LLM (Hermes Honcho docs, read 7 December 2026; Hindsight's Hermes plugin docs and 2.0.0 release notes).
+Lower how much context the provider injects each turn. For Hindsight, recall_max_tokens defaults to 4,096 and recall_types defaults to observation only (Hindsight's Hermes integration page, read 11 December 2026). The Hermes docs default memory_mode to hybrid, which both injects recall and gives the agent its tools; memory_mode tools turns off the automatic recall and leaves it to the agent. In plugin 2.0.0 cron runs no longer recall memory automatically. For Honcho, contextTokens caps the context injected per turn (uncapped by default), and contextCadence and dialecticCadence set how often it calls the API and its LLM (Hermes Honcho docs, read 7 December 2026; Hindsight's Hermes plugin docs and 2.0.0 release notes).
 
 ### How do I install a memory provider for Hermes Agent?
 
