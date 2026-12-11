@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Context window limitations** are the ways an LLM falls short as its prompt grows. As of 10 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
+**Context window limitations** are the ways an LLM falls short as its prompt grows. As of 11 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
 
-A 1M-token window doesn't remove these problems. It moves them. Anthropic's docs (read 8 December 2026) give a 1M-token window to Claude Fable 5.x, Claude Mythos, Opus 4.6 and newer, Sonnet 4.6 and newer, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
+A 1M-token window doesn't remove these problems. It moves them. Anthropic's docs (read 11 December 2026) give a 1M-token window to Claude Fable 5.2, 5.1 and 5, Claude Mythos 5.2, 5.1, 5 and Preview, Opus 5.5 back to Opus 4.6, Sonnet 5.5, 5 and 4.6, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
 
 ## What are context window limitations?
 
@@ -23,7 +23,7 @@ Their result: "performance is often highest when relevant information occurs at 
 
 What this means in practice:
 
-- **Order your prompt.** Put instructions and the question at the end, with key material near the start or end. [Google's long-context guide](https://ai.google.dev/gemini-api/docs/long-context) says performance is better with the query at the end of the prompt, after all the other context (read 8 December 2026).
+- **Order your prompt.** Put instructions and the question at the end, with key material near the start or end. [Google's long-context guide](https://ai.google.dev/gemini-api/docs/long-context) says that "in most cases, especially if the total context is long," performance is better with the query at the end of the prompt, after all the other context (read 11 December 2026).
 - **Don't trust a single needle test.** A model that finds one fact anywhere may still miss facts that need combining across the middle.
 
 ## Effective vs advertised context window
@@ -58,7 +58,7 @@ A long context costs money and time on every call, not once.
 - Google Gemini 3.1 Pro (preview, paid tier): $2 input and $12 output per million tokens for prompts up to 200K; $4 and $18 above 200K.
 - xAI grok-4.3: $1.25 input and $2.50 output per million tokens under 200K prompt tokens; $2.50 and $5.00 at 200K and above, billed at the higher rate for every token in the request.
 - OpenAI GPT-6.2 Sol: prompts over 272K input tokens are priced at 2x input and cache rates and 1.5x output, for the full request ([OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), read 6 December 2026).
-- Anthropic: on its 1M-token models, long-context requests are billed at the standard price, with one exception. On Claude Haiku 5.5, prompts over 100,000 tokens cost more ([Anthropic context windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows), read 7 December 2026).
+- Anthropic: on its 1M-token models, long-context requests are billed at the standard price, with one exception. On Claude Haiku 5.5, prompts over 100,000 tokens cost more ([Anthropic context windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows), read 11 December 2026).
 
 A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-context rate ($4 per million). Twenty agent steps at that size is $40 of input. Current figures for every provider are in the [LLM context window comparison](/articles/context-window-llm-ranking/).
 
@@ -66,7 +66,7 @@ A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-con
 
 ## Advertised window vs input limit, checked 11 December 2026
 
-The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs. The OpenAI and Google rows were re-read on 11 December 2026 and match; the Anthropic row was read on 8 December:
+The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs. The OpenAI and Google rows were re-read on 11 December 2026 and match; the Anthropic row was re-read on 11 December too:
 
 | Model | Window or input limit | Other limit the page lists | Source |
 |---|---|---|---|
@@ -177,11 +177,13 @@ Each row is from that system's own page, opened on 4 December 2026; the Letta an
 | ChatGPT | Saved memories are stored separately from chat history; OpenAI states no separate storage limit for what ChatGPT can reference from chat history, and gives no number | [ChatGPT Memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq) |
 | Claude (chat app) | Saves memory as separate topics while you chat, and loads past chats by search (RAG), not by summary | [Claude chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) |
 | OpenAI API (Responses compaction) | Compacts the conversation inside the window. With `context_management` and `compact_threshold` set (the guide's example: 200,000), the server runs compaction once the input crosses it and returns an encrypted compaction item to carry into the next turn. Its state is kept in that item, not as readable text. A standalone `/responses/compact` call also exists | [OpenAI compaction guide](https://developers.openai.com/api/docs/guides/compaction) |
-| Claude API (compaction) | Claude writes a summary of the older turns on the server, and the summary replaces them. You either send a compaction request when you want one (on demand), or set a token threshold and the API compacts when input reaches it. Both are in beta; on-demand compaction uses the header `compact-2026-09-04` | [Claude compaction overview](https://platform.claude.com/docs/en/build-with-claude/compaction) |
+| Claude API (compaction) | Claude writes a summary of the older turns on the server, and the summary replaces them. Three modes, all in beta: on demand (you send a request when you want one); background (the same request, but it runs while the conversation carries on, and the summary is swapped in when it arrives; header `compact-2026-09-04`); and at a token threshold (the API compacts when input reaches a number you set). Each mode has its own beta header | [Claude compaction overview](https://platform.claude.com/docs/en/build-with-claude/compaction), [background compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-background), read 11 December 2026 |
 
 In the six memory systems above, the full history is kept outside the prompt and only a part of it is pulled back per call. The two compaction rows work the other way: they shrink the history that stays in the window. A bigger window does not change either design.
 
 ## Numbers checked 6 to 9 December 2026
+
+On 11 December 2026 the Anthropic context-window docs (the 1M list, the Haiku 5.5 rule, the "context rot" quote), the Claude compaction docs (three modes, all in beta) and Google's long-context guide (query at the end; "does not perform with the same accuracy") were re-read, and each matches the rows below or the text above.
 
 Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the Anthropic and Claude Code pages were read again on 8 December 2026, and the 1M-model list, the Haiku 5.5 rule, the "context rot" quote, the 400 error and the Claude Code token rows all matched. The Mem0 comparison page and the Letta memory guide were re-opened on 8 December 2026; their figures matched. The RULER and NoLiMa abstracts were also re-opened on 8 December 2026, and their figures match. The Zep row was read on 9 December 2026. The rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
 

@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-11 · aiagentmemory.org
 
 
-**Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. As of 8 December 2026, the best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt. Its own WebArena result with GPT-4 is 35.5% task success against 23.5% for BrowserGym; later work found the gain shrinks with newer models.
+**Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. As of 11 December 2026, the best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt. Its own WebArena result with GPT-4 is 35.5% task success against 23.5% for BrowserGym; later work found the gain shrinks with newer models.
 
-For web navigation with GPT-4 (tables re-read 6 December 2026), the paper reports WebArena task success of 35.5% against 23.5% for the BrowserGym agent, and Mind2Web step success of 45.1% against 36.2% for MindAct. Later work found the gain shrinks or disappears with newer models. This page explains how AWM builds workflows, the difference between its online and offline modes, the full results, the limits found by the authors and by later work, and how to build workflow memory into an agent today. Sources: the [arXiv paper](https://arxiv.org/abs/2409.07429), the ICML 2025 proceedings version, and the [official repo](https://github.com/zorazrw/agent-workflow-memory). The arXiv abstract was checked on 8 December 2026: it still gives 24.6% and 51.1% relative success rate on Mind2Web and WebArena. The ICML venue and volume (PMLR 267, 2025) were read on the PMLR page the same day.
+For web navigation with GPT-4 (tables re-read 6 December 2026), the paper reports WebArena task success of 35.5% against 23.5% for the BrowserGym agent, and Mind2Web step success of 45.1% against 36.2% for MindAct. Later work found the gain shrinks or disappears with newer models. This page explains how AWM builds workflows, the difference between its online and offline modes, the full results, the limits found by the authors and by later work, and how to build workflow memory into an agent today. Sources: the [arXiv paper](https://arxiv.org/abs/2409.07429), the ICML 2025 proceedings version, and the [official repo](https://github.com/zorazrw/agent-workflow-memory). The arXiv abstract was checked again on 11 December 2026: it still gives 24.6% and 51.1% relative success rate on Mind2Web and WebArena. The ICML venue and volume (PMLR 267, 2025) were read on the PMLR page the same day.
 
 For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-term-memory/), with tested Python.
 
@@ -24,9 +24,9 @@ For the build steps, see [ai agent long-term memory](/articles/ai-agent-long-ter
 | Extra compute | 10.8% on top of action generation (ICML version, Table 11, checked 8 Dec) |
 | With newer models | ReasoningBank's Table 1, overall WebArena success vs no memory: +3.6 points on Gemini 2.5 Flash (44.1 vs 40.5), -0.9 on Claude 3.7 Sonnet (40.8 vs 41.7) |
 | Learns from failures | No, failed runs are discarded |
-| Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 491 GitHub stars (10 December 2026, GitHub API), research scripts, last pushed 22 December 2025, not archived |
+| Code | [zorazrw/agent-workflow-memory](https://github.com/zorazrw/agent-workflow-memory), Apache-2.0, 491 GitHub stars (11 December 2026, GitHub API), research scripts, last pushed 22 December 2025, not archived |
 
-All results are the authors' own unless marked; the newer-model row is another team's own run (ReasoningBank, Table 1, read 11 December 2026) in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026. On 8 December 2026 the ICML PDF's Tables 3 to 6 and Table 11 were re-read; all match the figures here. The GitHub API gave 490 stars on 7 December 2026 and 491 on 8, 9 and 10 December 2026 (Apache-2.0, last push 22 December 2025, not archived; the repo metadata was read again on 10 December). Details and sources are in the sections below.
+All results are the authors' own unless marked; the newer-model row is another team's own run (ReasoningBank, Table 1, read 11 December 2026) in a different setup. Tables 1, 3 and 4 were re-read from the arXiv HTML on 6 December 2026, and the WebArena and Mind2Web rows were read again on 7 December 2026. On 8 December 2026 the ICML PDF's Tables 3 to 6 and Table 11 were re-read; all match the figures here. The GitHub API gave 490 stars on 7 December 2026 and 491 on 8, 9, 10 and 11 December 2026 (Apache-2.0, last push 22 December 2025, not archived; the repo metadata was read again on 11 December). Details and sources are in the sections below.
 
 ## What is agent workflow memory?
 
@@ -143,7 +143,7 @@ AWM is a strong idea with clear limits. Some come from the paper, some from late
 
 ## How to implement workflow memory today
 
-The [official repo](https://github.com/zorazrw/agent-workflow-memory) (Apache 2.0, 491 stars on 10 December 2026, last pushed 22 December 2025) is research code: `pipeline.py` scripts for WebArena and Mind2Web, not a library. For your own agent, the pattern is small enough to build yourself:
+The [official repo](https://github.com/zorazrw/agent-workflow-memory) (Apache 2.0, 491 stars on 11 December 2026, last pushed 22 December 2025) is research code: `pipeline.py` scripts for WebArena and Mind2Web, not a library. For your own agent, the pattern is small enough to build yourself:
 
 1. **Log every run** as instruction plus steps (state, reasoning, action).
 2. **Judge the outcome.** Use real signals first (tests passed, API returned 200, user confirmed). Fall back to an LLM judge only when you have nothing better.
@@ -267,11 +267,11 @@ An LLM reads one or more past runs, finds the steps that repeat across them, and
 
 ### Is Agent Workflow Memory an ICML 2025 paper, and where is the code?
 
-Yes. Agent Workflow Memory by Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried and Graham Neubig is in the ICML 2025 proceedings (PMLR volume 267). The official code is github.com/zorazrw/agent-workflow-memory: Apache-2.0, research scripts for WebArena and Mind2Web, 491 GitHub stars on 10 December 2026 (GitHub API), last push 22 December 2025. It is research code, not a library.
+Yes. Agent Workflow Memory by Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried and Graham Neubig is in the ICML 2025 proceedings (PMLR volume 267). The official code is github.com/zorazrw/agent-workflow-memory: Apache-2.0, research scripts for WebArena and Mind2Web, 491 GitHub stars on 11 December 2026 (GitHub API), last push 22 December 2025. It is research code, not a library.
 
 ### Is the Agent Workflow Memory code still maintained?
 
-The official repo (zorazrw/agent-workflow-memory, Apache 2.0) is not archived, but its last push was 22 December 2025, so no push in almost a year. On 10 December 2026 the GitHub API showed 491 stars. It holds research scripts for WebArena and Mind2Web, not a package you install, so you would copy the pattern rather than depend on the code.
+The official repo (zorazrw/agent-workflow-memory, Apache 2.0) is not archived, but its last push was 22 December 2025, so no push in almost a year. On 11 December 2026 the GitHub API showed 491 stars. It holds research scripts for WebArena and Mind2Web, not a package you install, so you would copy the pattern rather than depend on the code.
 
 ### Can Hindsight store Agent Workflow Memory workflows?
 
