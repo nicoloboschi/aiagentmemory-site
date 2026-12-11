@@ -159,7 +159,7 @@ Graphiti is the closest, since it is the graph framework inside Zep, but you run
 
 ### Do unused Zep credits roll over?
 
-Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for 60 days. Free plan credits do not roll over. Both paid plans top up automatically when the balance drops below 20%. Zep's pricing page, read 10 December 2026.
+Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for 60 days. Free plan credits do not roll over. Both paid plans top up automatically when the balance drops below 20%. Zep's pricing page, read 10 and again 11 December 2026, says the same.
 
 ### Is there a free Zep alternative?
 
