@@ -1,13 +1,13 @@
 # AI Memory Pricing 2026: Mem0, Zep, Supermemory, Hindsight
 
-> What agent memory products cost as of 10 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
+> What agent memory products cost as of 11 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
 
 Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-11 · aiagentmemory.org
 
 
 ## Which memory products cost what?
 
-**Short answer (checked 10 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Letta Pro at $20 (with $20 of credits), Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
+**Short answer (checked 11 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Letta Pro at $20 (with $20 of credits), Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
 
 **Quick answer by case (prices from the table below, 10 December 2026):**
 
@@ -40,9 +40,10 @@ Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same
 - **Mem0:** the free limits (10,000 adds and 1,000 retrievals for 30 days; 50,000 and 10,000 with your own LLM key) match the table; the pricing page (read 10 December) lists only Free and Custom. The FAQ line below was read 9 December. Its FAQ says the open-source library (Apache 2.0) is self-hosted, so the self-hosting cell now says that (the earlier cell said on-prem only).
 - **Supermemory, Cognee and Letta:** the plan prices in the table match the pages read on 10 December. Letta's page also lists its credit price and sandbox rate, now in the table.
 - **Re-read 11 December 2026:** Supermemory (Pro $19, Max $100, Scale $399), Zep Flex $125 and Flex Plus $375, and Cognee Premium $99 all match the table. Zep's own page says Enterprise can run in your VPC, and Cognee's Business plan is $499. Letta's docs page (docs.letta.com/letta-code/pricing) says Pro is $20 a month with $20 of credits and Free covers 3 stateful agents, as the table says. letta.com/pricing returned 403 to our fetch, so the docs page is the source.
-- **Mem0, open point (11 December 2026):** a fetch of mem0.ai/pricing returned FAQ text that names a Hobby plan ("permanently free") and a Pro plan at $249 a month, and says paid plans "start at $19/month". That does not match the Free and Custom cards described above, and we could not open the rendered page to settle it. The table keeps no Mem0 plan price until a person checks the page in a browser.
+- **Re-read 11 December 2026:** Hindsight's pricing page (every rate in its row matches the table); Zep's pricing page (Flex $125 for 50,000 credits, Flex Plus $375 for 200,000, overage $25 per 10,000 and $75 per 40,000, Free 10,000 credits a month with no rollover); Supermemory's pricing page (Pro $19, Max $100, Scale $399, memory $5 per 1M plain-text tokens, search $5 per 1M queries); Cognee's pricing page (Standard $0 with $10 of free usage, Premium $99, Business $499 with $250 of free usage each month). Mem0's pricing page is covered in the next paragraph.
+- **Supermemory's own example (its pricing page, read 11 December 2026):** 20M tokens of memory a month at $5 per 1M is $100, the Max plan's price. Supermemory also publishes its own cost comparison of other setups on that page, with Claude Haiku 5.5 keeping its own files at $28 a month and Graphiti on Neo4j at $776 at 20M tokens of new text. Those are Supermemory's figures for its own comparison, not an independent test.
 
-Mem0's pricing page (read 10 December 2026) shows only a Free card and a Custom card, with no price on either, so this table gives no Mem0 plan price. Mem0's comparison pages (read 10 December 2026) still say "Starting from $19/month", but its pricing page shows no price, so the table gives no Mem0 plan price. Check the vendor page before you budget.
+Mem0's pricing page (read 11 December 2026) lists Free and Custom only, with no dollar price on either card. Its comparison pages say "Starting from $19/month". The page source also carries FAQ text with plan names and prices that its cards do not show. We have not confirmed that text, so this table leaves it out. So this table gives no Mem0 plan price. Check the vendor page before you budget.
 
 ## Where Hindsight is strongest on cost
 
@@ -94,7 +95,7 @@ Mem0 has a Free plan. For the first 30 days it gives 10,000 adds and 1,000 retri
 
 ### Does Mem0 cost $19 a month?
 
-Not on Mem0's own pricing page. Read on 11 December 2026, it shows only two cards, Free and Custom, and neither has a dollar price. Mem0's pricing page lists Free and Custom; its comparison pages say 'Starting from $19/month'. Check the live page before you budget.
+Not on its plan cards. Read on 11 December 2026, Mem0's pricing page shows two cards, Free and Custom, and neither has a dollar price. Its comparison pages say 'Starting from $19/month'. The page source also has FAQ text with other plan names and prices that we have not confirmed, so we do not count it. Check the live page before you budget.
 
 ### Can I compare these memory products by cost per call?
 
