@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/github-copilot-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**Yes, on paid Copilot plans.** Copilot Memory became generally available on 28 October 2026. It saves repository facts and your personal preferences, and a memory expires after 90 days unless it gets an upvote. Personal preferences are on by default on Pro, Pro+ and Max; on Business and Enterprise an admin has to turn them on. The VS Code default is disputed: GitHub's docs say off, VS Code's own memory page says it is enabled automatically (both read 11 December 2026).
+**Yes, on paid Copilot plans.** Copilot Memory became generally available on 28 October 2026. It saves repository facts and your personal preferences, and a memory expires after 90 days unless it gets an upvote. Personal preferences are on by default on Pro, Pro+ and Max; on Business and Enterprise an admin has to turn them on. The VS Code default is disputed: GitHub's docs say off, [VS Code's own memory page](https://code.visualstudio.com/docs/agents/memory) says it is enabled automatically (both read 11 December 2026).
 
 **Copilot Memory** is GitHub's automatic memory for Copilot's agentic features. It saves two things as Copilot works: **repository facts** (conventions, architecture decisions, build commands) and **user preferences**. Each fact stores citations to the code that supports it, Copilot revalidates those citations before using the fact, votes on whether it still holds, and anything that goes 90 days without an upvote expires.
 

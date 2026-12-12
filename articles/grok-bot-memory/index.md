@@ -37,7 +37,7 @@ xAI publishes no memory size, expiry or price. This is what the sources do and d
 | What | Figure | Source |
 |---|---|---|
 | Grok Bot beta launch | 11 August 2026 | xAI's launch post (read 7 December 2026) |
-| Bots page date | "Last updated December 9, 2026" (read 11 December 2026; a 10 December read said December 8) | xAI's Bots page |
+| Bots page date | "Last updated December 9, 2026" (read 11 and 12 December 2026; a 10 December read said December 8) | xAI's Bots page |
 | Memory size limit | None published | xAI's Bots page (read 12 December 2026: no size figure in its memory text) |
 | How long a memory is kept | None published | same |
 | Export of memory | None documented | same |
@@ -119,7 +119,7 @@ The limits, from Hindsight's own docs:
 - **The Bot's name is its bank ID.** Setup won't start while a Bot is still named "Grok Bot". The docs say the name becomes the bank ID, but not what happens to the old bank if the Bot is renamed later, so name it before setup (Hindsight's Grok Bot docs, read 7 December 2026).
 - **Bots can't delete memory.** You remove things in the Hindsight dashboard.
 - **No marketplace listing yet.** Hindsight's Grok Bot page, read 6 December 2026, says it is "not in the Grok Bot or Cursor marketplace yet", so setup is the pasted prompt, `connect-prompt.md`.
-- **Cost.** Each retain sends the text to an LLM to extract facts (Hindsight's retain docs, read 8 December 2026), and Hindsight returns more context per recall than Mem0 by default (by Mem0's own figures, 3.6x to 6.5x: 23.9K to 43.6K tokens against 6.7K). Set a lower token budget if that matters.
+- **Cost.** In its default concise mode, each retain sends the text to an LLM to extract facts (Hindsight's retain docs, read 8 December 2026). The `chunks` mode skips that call but stores no extracted facts. Hindsight also returns more context per recall than Mem0 by default (by Mem0's own figures, 3.6x to 6.5x: 23.9K to 43.6K tokens against 6.7K). Set a lower token budget if that matters.
 
 For a wider view of Hindsight's design, see [Hindsight AI memory](/articles/ai-memory-hindsight/).
 
