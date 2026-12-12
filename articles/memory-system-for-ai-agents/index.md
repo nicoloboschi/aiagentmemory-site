@@ -100,7 +100,7 @@ Most memory approaches fall into one of six families. Real systems often mix the
 | Graph and temporal | Entities and relations with validity times | Graph search plus text search | Graphiti / Zep, Hindsight | Extraction cost and errors |
 | Self-organizing | Linked notes the LLM structures | Search plus link traversal | [A-MEM](https://arxiv.org/abs/2502.12110) | Young, few production deployments |
 
-Graph and temporal memory answers "what was true in March?", which flat vector stores can't. [Hindsight](https://github.com/vectorize-io/hindsight) combines graph links with vector, keyword and time search. Hindsight's BEAM 10M score is 64.1 on its own site, a Vectorize-run number. Mem0's 48.6 on the same test comes from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight).
+Graph and temporal memory answers "what was true in March?", which flat vector stores can't. [Hindsight](https://github.com/vectorize-io/hindsight) combines graph links with vector, keyword and time search. Hindsight's BEAM 10M score is 64.1 on its own site, a Vectorize-run number. Mem0's 48.6 on the same test comes from [Mem0's own comparison page](https://mem0.ai/compare/mem0-vs-hindsight). That page also gives BEAM 1M: Hindsight 73.9 (its own site) against Mem0 64.1. The limit: on LongMemEval the two are level, 94.6 against 94.4, so the gap shows up on long histories, not on the short ones.
 
 ### What to keep: raw logs vs extracted memories
 
