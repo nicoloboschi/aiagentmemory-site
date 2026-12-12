@@ -2,7 +2,7 @@
 
 > What agent memory products cost as of 11 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
 
-Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 ## Which memory products cost what?
@@ -34,6 +34,7 @@ Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same
 
 **What changed on the vendor pages, 11 November to 10 December 2026:**
 
+- **Re-read 12 December 2026:** Hindsight's pricing page (retain $10.00, recall $0.75, the $5 of new-account credit and the 30 free days all match the table); Supermemory's pricing page (Pro $19, Max $100, Scale $399); Zep's pricing page (Free 10,000 credits and 2 projects, Flex $125 for 50,000, Flex Plus $375 for 200,000). No price changed since 11 December.
 - **Hindsight, re-read 11 December 2026:** every rate in the table matches its pricing page: retain $10.00 per 1M tokens, recall $0.75, reflect $0.05 a call, Iris Extract $7.50, mental model retrieve $0.25 and refresh $0.05, storage $0.25 per 1M tokens a month after the first 30 days, knowledge search $0.002 ($0.0045 with reranking), knowledge ingest $0.25, knowledge storage $0.10, and the $5 of starting credit.
 - **Zep:** Agent Skills are free on every plan until 4 January 2027. The Flex ($125) and Flex Plus ($375) prices did not change.
 - **Hindsight:** the pricing page read on 10 December says "New accounts start with $5 of free credit" and "Memories are free to store for their first 30 days". The rates match the table. Three rates from an earlier draft (knowledge-bank ingest, a per-search price and a reranker model) were removed, because the facts we check against do not show them.
