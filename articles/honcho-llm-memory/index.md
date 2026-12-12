@@ -333,6 +333,10 @@ Honcho 3.8.0 (4 December 2026) lets peer cards hold durable work facts, such as 
 
 Yes, if a filter puts a '*' wildcard or an empty {} inside AND, OR or NOT. Before 3.4.1 that clause was dropped; now it counts as TRUE. An OR of id '*' and id 'bob' used to return only bob and now returns every row. A NOT of id '*' used to return every row and now returns none. source_ids ['a', '*'] now returns conclusions linked to a instead of every conclusion. Top-level wildcards and the workspace boundary are unchanged.
 
+### How does Honcho compare with Zep?
+
+They solve different problems. Zep is a managed temporal graph: each fact has a validity window, so it can say what was true on a given date. Its Flex plan is $125 a month for 50,000 credits (Zep pricing page, read 12 December 2026). Honcho is a peer model: it stores messages, reasons about each user and agent in the background, and answers questions about them. Its managed price is $2 per 1M ingested tokens with free context reads (honcho.dev home page, read 12 December 2026). Honcho's docs describe no validity windows. Its server is AGPL-3.0; Zep's open-source path is Graphiti (Apache 2.0). Compare both on the same facts before you choose; see Zep alternatives for the full table.
+
 ### Who makes Honcho?
 
 Plastic Labs makes Honcho. The server is open source under AGPL-3.0 at github.com/plastic-labs/honcho, and Plastic Labs runs a managed service at honcho.dev (home page and README, read 7 December 2026).

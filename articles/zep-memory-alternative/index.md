@@ -159,11 +159,15 @@ Graphiti is the closest, since it is the graph framework inside Zep, but you run
 
 ### Do unused Zep credits roll over?
 
-Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for 60 days. Free plan credits do not roll over. Both paid plans top up automatically when the balance drops below 20%. Zep's pricing page, read 10 and again 11 December 2026, says the same.
+Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for 60 days. Free plan credits do not roll over. Both paid plans top up automatically when the balance drops below 20%. Zep's pricing page, read 10, 11 and 12 December 2026, says the same.
 
 ### Is there a free Zep alternative?
 
 Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan is $0 with $10 of free usage to start, Supermemory's Free plan gives $5 of credits a month, Zep's own free tier gives 10,000 credits a month, and Hindsight Cloud gives new accounts $5 of free credit (hindsight.ai/pricing, read 6 December 2026). Pricing pages read 10 December 2026 (Cognee, Supermemory, Zep); Letta's pricing page (docs.letta.com/pricing, read 10 December) lists the same Free plan with 3 stateful agents.
+
+### Is Honcho a Zep alternative?
+
+For managed memory that models each user, yes; for fact history, not really. Honcho (Plastic Labs) stores messages and reasons about each peer in the background. Its managed service charges $2 per 1M ingested tokens, with free context reads (honcho.dev home page, read 12 December 2026). Its server is AGPL-3.0 and self-hosts on PostgreSQL with pgvector plus one LLM key. Its docs describe no validity windows, so if you must know what was true on a given date, pick Zep or Graphiti. Pick Honcho if you want a model of each person and can accept the AGPL.
 
 ### What is the cheapest hosted Zep alternative?
 
@@ -171,7 +175,7 @@ It depends on how much you write and read. Zep bills per ingested episode, with 
 
 ### How much does Zep cost?
 
-As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Where available, a webhook invocation uses 1/8 of a credit. Zep's Agent Skills are free on every plan until 4 January 2027, which does not change the credit prices. Zep's pricing page, read 11 December 2026.
+As of 7 December 2026, Zep has a free tier with 10,000 credits a month, Flex at $125/month (50,000 credits, then $25 per 10,000) and Flex Plus at $375/month (200,000 credits, then $75 per 40,000), plus custom Enterprise. A credit covers ingesting up to 350 bytes; retrieval and storage are unmetered. Where available, a webhook invocation uses 1/8 of a credit. Zep's Agent Skills are free on every plan until 4 January 2027, which does not change the credit prices. Zep's pricing page, read 12 December 2026.
 
 ### Can I move from Zep users and threads to Hindsight banks?
 
