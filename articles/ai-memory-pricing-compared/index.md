@@ -1,13 +1,13 @@
 # AI Memory Pricing 2026: Mem0, Zep, Supermemory, Hindsight
 
-> What agent memory products cost as of 11 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page.
+> What agent memory products cost as of 12 December 2026: free tiers, paid plans, usage prices and which ones you can self-host. Read from each vendor's pricing page, plus one cost-per-task benchmark run by Mem0's team.
 
 Source: https://aiagentmemory.org/articles/ai-memory-pricing-compared/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 ## Which memory products cost what?
 
-**Short answer (checked 11 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Letta Pro at $20 (with $20 of credits), Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
+**Short answer (checked 12 December 2026):** every product here has a free tier. The lowest fixed paid plans are Supermemory Pro at $19 a month, Letta Pro at $20 (with $20 of credits), Cognee Premium at $99 and Zep Flex at $125. Mem0's paid plan is Custom, priced by Mem0. Hindsight has no plan fee: its Cloud bills per token, new accounts get $5 of free credit, and its open-source server is free to self-host under the MIT license.
 
 **Quick answer by case (prices from the table below, 10 December 2026):**
 
@@ -19,7 +19,7 @@ Agent memory pricing comes in three shapes: a free tier with monthly limits, a f
 
 ## Price table
 
-Prices and limits as shown on each vendor's pricing page. Read on 11 November 2026 and re-read on 10 December 2026 (all six pages: Hindsight, Mem0, Zep, Supermemory, Cognee and Letta). Since 11 November, Supermemory's page dropped the free-tier token and query limits this table had, and Zep's plan card no longer shows the Free plan's project count. Zep's limits FAQ still lists 2 projects, so the Zep row keeps it.
+Prices and limits as shown on each vendor's pricing page. Read on 11 November 2026, re-read on 10 December 2026 and again on 12 December 2026 (all six pages: Hindsight, Mem0, Zep, Supermemory, Cognee and Letta). Since 11 November, Supermemory's page dropped the free-tier token and query limits this table had, and Zep's plan card no longer shows the Free plan's project count. Zep's limits FAQ still lists 2 projects, so the Zep row keeps it.
 
 | Product | Free tier | Paid plans | Usage prices | Self-hosting |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ Units differ. A Mem0 add, a Zep credit and a Supermemory credit are not the same
 
 **What changed on the vendor pages, 11 November to 10 December 2026:**
 
-- **Re-read 12 December 2026:** Hindsight's pricing page (retain $10.00, recall $0.75, the $5 of new-account credit and the 30 free days all match the table); Supermemory's pricing page (Pro $19, Max $100, Scale $399); Zep's pricing page (Free 10,000 credits and 2 projects, Flex $125 for 50,000, Flex Plus $375 for 200,000). No price changed since 11 December.
+- **Re-read 12 December 2026, all six vendor pages, every row in the table matches:** Hindsight's pricing page (retain $10.00, recall $0.75, the $5 of new-account credit and the 30 free days); Mem0's pricing page (visible cards Free and Custom only; its page source still holds the FAQ text we leave out); Zep's pricing page (Free 10,000 credits and 2 projects, Flex $125 for 50,000, Flex Plus $375 for 200,000, SOC 2 Type II and HIPAA BAA with Enterprise, VPC deployment on Enterprise); Supermemory's pricing page (Pro $19, Max $100, Scale $399, self-hosting in your own cloud on Scale and Enterprise, its FAQ); Cognee's pricing page (Standard $10 to start, Premium $99, Business $499 with $250 of free usage a month, $0.10 per 1M tokens after that); Letta's docs pricing page (Free 3 stateful agents, Pro $20 with $20 of credits).
 - **Hindsight, re-read 11 December 2026:** every rate in the table matches its pricing page: retain $10.00 per 1M tokens, recall $0.75, reflect $0.05 a call, Iris Extract $7.50, mental model retrieve $0.25 and refresh $0.05, storage $0.25 per 1M tokens a month after the first 30 days, knowledge search $0.002 ($0.0045 with reranking), knowledge ingest $0.25, knowledge storage $0.10, and the $5 of starting credit.
 - **Zep:** Agent Skills are free on every plan until 4 January 2027. The Flex ($125) and Flex Plus ($375) prices did not change.
 - **Hindsight:** the pricing page read on 10 December says "New accounts start with $5 of free credit" and "Memories are free to store for their first 30 days". The rates match the table. Three rates from an earlier draft (knowledge-bank ingest, a per-search price and a reranker model) were removed, because the facts we check against do not show them.
@@ -49,11 +49,13 @@ Mem0's pricing page (read 11 December 2026) lists Free and Custom only, with no 
 ## Where Hindsight is strongest on cost
 
 - **Self-hosting with the full feature set.** The open-source Hindsight server is MIT licensed, with no usage limits and no telemetry, according to its [pricing page](https://hindsight.ai/pricing). Its graph, temporal recall, consolidation, reflect and mental models are in that free version. Mem0 keeps graph memory and Dream on its paid Custom plan. Zep's self-hosting is Enterprise only. Supermemory's free self-hosted binary covers up to 10,000 stored documents. Its pricing page lists a self-hosted option on the $399 Scale plan without details, and its FAQ puts running it in your own cloud or on a dedicated instance on Scale and Enterprise ([pricing page](https://supermemory.ai/pricing), [local vs enterprise docs](https://supermemory.ai/docs/self-hosting/local-vs-enterprise)).
+- **Lowest total cost among the external memory systems in one benchmark.** In DolphinBench (arXiv 2609.24971, Table 2; Hermes with GPT-5.6-Luna, 600 tasks; read 12 December 2026), Hindsight scored 69.50% at $84.65 total cost. Mem0 scored 70.67% at $96.21, Honcho 68.50% at $142.85, and Supermemory 59.17% at $345.64. Mem0's team ran this benchmark and Mem0 leads on accuracy, so read it as one data point, not a verdict.
 - **Pay per token, start free.** New Cloud accounts get $5 of free credit to start, and stored memories are free for their first 30 days. After that, storage is $0.25 per 1M tokens a month (Hindsight pricing page, read 10 December 2026). There is no monthly seat fee.
 - **Model calls are cheap.** Hindsight Models are billed per million input tokens: hs-embed-1 at $0.005, hs-decide-1-flash at $0.02, and hs-rerank-1 at $0.015. hs-decide-1-flash also reranks, at $0.02 per 1M input tokens. Two more, checked on Hindsight's pricing page on 11 December 2026: hs-decide-1-flash-mm, the reranker for text and images, at $0.05, and embeddinggemma-2, the embedder that knowledge banks use, at $0.05. Output tokens for these models are free.
 
 ## Honest limits
 
+- **Hindsight was the slowest in that same run.** Its median reply took 55.31 seconds, against 37.69 for Mem0 and 44.66 for Honcho (same DolphinBench table). Cheaper per task is not faster.
 - **Writes cost the most.** Retain costs $10.00 per 1M tokens, far more than recall at $0.75. By default, retain and consolidation call an LLM; the `chunks` retain mode does not. Heavy write workloads will cost more than read-heavy ones.
 - **Two settings cut the write bill (Hindsight's docs, checked 8 December 2026).** For async retain with OpenAI, Groq or Gemini, `HINDSIGHT_API_RETAIN_BATCH_ENABLED=true` sends fact extraction to the provider's Batch API, which costs 50% less and can take up to 24 hours. Sync retain is not covered. Automatic consolidation can be switched off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`, and you can then call consolidation yourself.
 - **Each recall returns more context.** On Mem0's own comparison page, Hindsight used about 27K tokens per retrieval on BEAM 10M, and Mem0 under 7K. Those are Mem0's measurements, not Vectorize's. Lower `max_tokens` to cut the cost of each recall.
@@ -84,7 +86,7 @@ Self-hosting is free. The Hindsight server is MIT licensed, with no usage limits
 
 ### Is Hindsight cheaper than Mem0?
 
-Hindsight has no plan fee. Mem0's pricing page lists only Free and Custom, with no price, while its comparison pages say 'Starting from $19/month'. Hindsight Cloud bills per token (retain $10.00 per 1M tokens, recall $0.75 per 1M), gives new accounts $5 of free credit, and its open-source server is free to self-host under MIT. The units differ: Mem0 bills adds and retrievals, Hindsight bills tokens, so the pricing pages give no cost per call for either. Test your own workload on both (pricing pages read 11 December 2026).
+Hindsight has no plan fee. Mem0's pricing page lists only Free and Custom, with no price, while its comparison pages say 'Starting from $19/month'. Hindsight Cloud bills per token (retain $10.00 per 1M tokens, recall $0.75 per 1M), gives new accounts $5 of free credit, and its open-source server is free to self-host under MIT. The units differ, so the pricing pages give no cost per call for either. In one benchmark run by Mem0's team (DolphinBench, 600 tasks, Hermes with GPT-5.6-Luna), Hindsight's total cost was $84.65 against Mem0's $96.21, with 1.2 points less accuracy. Test your own workload on both (pricing pages read 12 December 2026).
 
 ### Can I self-host Mem0 for free?
 
@@ -96,7 +98,7 @@ Mem0 has a Free plan. For the first 30 days it gives 10,000 adds and 1,000 retri
 
 ### Does Mem0 cost $19 a month?
 
-Not on its plan cards. Read on 11 December 2026, Mem0's pricing page shows two cards, Free and Custom, and neither has a dollar price. Its comparison pages say 'Starting from $19/month'. The page source also has FAQ text with other plan names and prices that we have not confirmed, so we do not count it. Check the live page before you budget.
+Not on its plan cards. Read on 12 December 2026, Mem0's pricing page shows two cards, Free and Custom, and neither has a dollar price. Its comparison pages say 'Starting from $19/month'. The page source also has FAQ text with other plan names and prices that we have not confirmed, so we do not count it. Check the live page before you budget.
 
 ### Can I compare these memory products by cost per call?
 
