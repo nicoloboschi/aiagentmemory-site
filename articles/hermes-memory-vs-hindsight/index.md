@@ -2,7 +2,7 @@
 
 > Hermes built-in memory (MEMORY.md and USER.md, 2,200 and 1,375 characters) vs adding Hindsight as a Hermes plugin. Hermes docs and Hindsight docs read 2026-11-29, DolphinBench numbers from its paper, when the built-in files are enough.
 
-Source: https://aiagentmemory.org/articles/hermes-memory-vs-hindsight/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-memory-vs-hindsight/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer:** Keep the built-in files for a few standing facts about you and your setup. Add Hindsight when you need the agent to find things from many past sessions, not only what fits in 2,200 characters. On the one head-to-head number we have, the gain is small (about 4 points) and it costs more and runs slower.
@@ -89,6 +89,9 @@ Cloud mode asks for an API key from ui.hindsight.vectorize.io. For a server you 
 - **Something else:** if you want the most accuracy on this benchmark, DolphinBench ranks Mem0 first. Compare on your own tasks before you choose.
 
 ## Related
+
+- Past sessions are Hermes's closest thing to episodic memory. For what that memory type is and how other systems keep events, see [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/).
+
 
 - [Hermes Agent memory](/articles/hermes-agent-memory/): the built-in layers in detail, and the external providers list.
 - [Hermes Agent plugins](/articles/hermes-agent-plugins/): how plugins are installed and updated.

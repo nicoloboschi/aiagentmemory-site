@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agent-procedural-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-As of 11 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
+As of 12 December 2026, **procedural memory in AI agents** is the agent's knowledge of how to do things: the rules and skills that shape how it acts. For LLM agents it lives in three places: the model's weights, the agent's code and its prompts. Most current work on learning procedures edits the text parts, because rewriting text is cheaper and safer than retraining the model.
 
 It's the memory type agents use on every single step, and the one developers change most carefully. This page covers what counts as procedural memory, how research agents learn new procedures, and how to optimize prompts from feedback. For the full set of memory types, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -101,12 +101,14 @@ ARISE ([arXiv 2611.23588](https://arxiv.org/abs/2611.23588), Zhang et al., 17 No
 
 ## How shipped tools store procedures
 
-Each row comes from the vendor's own docs, opened 5 to 7 December 2026 (Hindsight's row from its README).
+Each row comes from the vendor's own docs, opened 5 to 7 December 2026 (Hindsight's row from its README). The Hermes Agent and OpenClaw rows were read on 12 December 2026. Hermes's docs URL redirects to hermesagent.com, and we read the page there.
 
 | System | Where the procedure lives | Who writes it | When it reaches the model |
 |---|---|---|---|
 | [Claude Code skills](https://code.claude.com/docs/en/skills) (re-read 9 December 2026) | `~/.claude/skills/<name>/SKILL.md` (personal) or `.claude/skills/<name>/SKILL.md` (project) | People. Claude can record a `/verify` recipe and edit it after a run it steered wrong | Name and description always, with the description and `when_to_use` cut at 1,536 characters (changeable with the `skillListingMaxDescChars` setting, docs read 9 Dec 2026); the full file when Claude invokes the skill (chosen by its description), or when the user types `/<name>` |
 | [Codex skills](https://learn.chatgpt.com/docs/build-skills) (re-read 9 December 2026) | `.agents/skills` folders from the working directory up to the repo root; `$HOME/.agents/skills`; `/etc/codex/skills` | People | Name, description and file path in a list capped at 2% of the context window (8,000 characters when the window size is unknown); the full file when Codex uses the skill |
+| [Hermes Agent skills](https://hermesagent.com/docs/user-guide/features/skills) (read 12 December 2026) | `~/.hermes/skills/`, one `SKILL.md` per skill; bundled and hub-installed skills go there too | The agent, through its `skill_manage` tool (create, update, delete), and people. With `skills.write_approval` on, agent changes wait for review; the setting is off by default | A list of each skill's name, description and category (`skills_list`, about 3k tokens) is part of the system prompt, fixed for the session; the full skill loads when the agent needs it |
+| [OpenClaw skills](https://docs.openclaw.ai/tools/skills) (read 12 December 2026) | `SKILL.md` folders in the workspace (`skills/`, then `.agents/skills/`), then `~/.agents/skills`, the state directory, and bundled or plugin skills | You, with `openclaw skills install`, or the agent through Skill Workshop, which saves to the state directory and applies each change at once | Eligible skills are compiled into a compact XML block in the system prompt, snapshotted when a session starts |
 | [Hindsight mental models](https://github.com/hindsightai/hindsight) | Stored in the memory bank | Hindsight, in the background, from retained memories | Read as a database lookup, with no retrieval or LLM call at read time. The Hermes plugin 2.0.0 (26 November 2026) puts a mental model or page in the system prompt, and the Coding Agents `sessionContext` setting pins them at session start (Hindsight release notes, read 12 December 2026) |
 | [Azure AI Foundry memory stores](/articles/azure-ai-foundry-long-term-memory/) (preview; the API needs the `MemoryStores=V1Preview` flag) | A memory item with kind `procedural`: "a procedure extracted from conversations", per the API reference | The create-item call takes `content` and `kind`; the reference does not say when a procedure is extracted | Not stated in the create-item reference (Azure API reference read 6 December 2026) |
 | [LangGraph memory docs](https://docs.langchain.com/oss/python/langgraph/memory) (read 9 December 2026; the "modify their own prompts" line still matches) | The agent's system prompt, kept in the store | The agent, or the developer; the docs say it is "more common for agents to modify their own prompts" | Read as the current prompt on each run |
@@ -187,7 +189,7 @@ LangGraph's docs describe the same loop without a library: store the instruction
 Because procedural memory runs on every future task, treat updates like code changes:
 
 1. **Version every change.** Keep prompts and skills in git or a store with history, so you can diff and roll back.
-2. **Separate proposal from approval.** Let the agent propose prompt or skill edits; have a person or an evaluation gate approve them.
+2. **Separate proposal from approval.** Let the agent propose prompt or skill edits; have a person or an evaluation gate approve them. Check the default: Hermes Agent's `skills.write_approval` switch is off by default, so agent-written skills apply at once unless you turn it on. OpenClaw's Skill Workshop applies each agent change immediately (both docs, read 12 December 2026).
 3. **Evaluate before shipping.** Run the new prompt on a fixed test set and compare it with the old one. ARISE builds this gate into the loop: a learned rule is kept only if held-out accuracy rises (arXiv 2611.23588).
 4. **Scope updates.** A rule learned from one user's feedback shouldn't silently change the agent for everyone.
 5. **Watch for poisoning.** An attacker who can get text into the agent's learned instructions controls future behavior. Don't let untrusted content write procedural memory directly.

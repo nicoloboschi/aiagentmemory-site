@@ -2,7 +2,7 @@
 
 > OpenClaw's built-in memory (MEMORY.md, daily notes, memory_search, dreaming) vs the Hindsight OpenClaw plugin. Sources: OpenClaw memory docs and Hindsight plugin docs, both read 2026-11-29. When the built-in files are enough.
 
-Source: https://aiagentmemory.org/articles/openclaw-memory-vs-hindsight/ · Updated 2026-12-10 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-memory-vs-hindsight/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer:** Keep OpenClaw's built-in files for a small, stable memory on one machine. Add the Hindsight plugin when you want memory to come back on every turn, when several channels or agents should share memory, or when you want a server you control. We found no benchmark that compares the two inside OpenClaw, so the choice rests on how you use the agent, not on a score.
@@ -79,6 +79,9 @@ The setup wizard offers cloud, external API and embedded daemon modes. For CI, t
 - **Test both:** no benchmark we checked compares them inside OpenClaw. Run each on a week of your own tasks before you commit.
 
 ## Related
+
+- OpenClaw's dated daily notes are its closest thing to episodic memory. For the general idea, see [episodic memory in AI agents](/articles/episodic-memory-in-ai-agents/), and for the four types, [types of AI agent memory](/articles/ai-agents-memory-types/).
+
 
 - [OpenClaw memory guide](/articles/openclaw-ai-agent-memory/): the built-in files, search and embedding models in detail.
 - [OpenClaw guide](/articles/openclaw-guide/): install, onboarding and the Gateway.
