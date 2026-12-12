@@ -7,6 +7,14 @@ Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 
 
 There is no official **agent memory leaderboard**, as of 12 December 2026. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
 
+## Short answer (12 December 2026)
+
+- **No system leads every leaderboard.** On LongMemEval S and LoCoMo the top self-reported scores sit within about five points: Hindsight 94.6 and 92.0 (Vectorize-run), Mem0 94.4 and 92.5 (Mem0-run), Zep 90.2 and 94.7, Honcho 90.4 and 89.9.
+- **BEAM spreads the systems more.** Hindsight reports 73.9 at 1M and 64.1 at 10M. Mem0's comparison page shows 64.1 and 48.6 for Mem0. past.dev reports 90.65 and 85.03 from its own run, where one model both answers and judges.
+- **Where Hindsight leads:** long histories (its BEAM lead is over Mem0 and Honcho), and open source: graph, temporal recall, consolidation and reflect are in its MIT-licensed server. It does not hold the top published BEAM score at any size, and it returns more tokens per retrieval than Mem0 by default.
+- **Same harness, competitor-run:** in MemTensor's OmniMemEval snapshot (answer model gpt-4.1-mini, judge gpt-4o-mini), Hindsight scores 72.20 on LongMemEval S and 59.75 on BEAM 10M, and Mem0 cloud scores 56.00 and 43.33.
+- **To decide:** pick the benchmark that matches your data, check who ran the number, and run your shortlist yourself with one answer model and one judge. The table and FAQ below give the details.
+
 So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Each source below was read on the date shown, and the numbers on this page match those reads. Competitor pages are written by the competitor, so they are its own figures, not a neutral source. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
 
 **Source check dates** (one line per source; the numbers each one gives are in the tables below)
@@ -234,7 +242,7 @@ Both are covered in [LLM memory evaluation](/articles/llm-memory-evaluation/).
 **[Hindsight](https://github.com/vectorize-io/hindsight)** is an MIT-licensed agent memory server from Vectorize. On the published data it's a strong choice when:
 
 - **Histories are long.** It reports 73.9 on BEAM 1M and 64.1 on BEAM 10M, 9.8 and 15.5 points over Mem0 by Mem0's own page, and in MemTensor's OmniMemEval run it scores 59.75 on BEAM 10M, behind Maasv (65.09) and LCM-X (63.32), where a competitor set up every system. Other vendors' BEAM figures are higher at these sizes (see the BEAM table), so "long histories" is a fair reason to pick it, not a claim that it tops BEAM.
-- **You want every feature open source.** Graph and temporal recall, consolidation into observations, mental models and `reflect` are all in the MIT release. Mem0's pricing page lists graph memory and Dream as features (read 11 December 2026).
+- **You want every feature open source.** Graph and temporal recall, consolidation into observations, mental models and `reflect` are all in the MIT release. Mem0's pricing page puts graph memory and Dream on its Custom plan (read 12 December 2026).
 - **The agent should reason over memory.** `reflect` answers questions that need thinking across many memories, not only lookup.
 
 Its limits on the same data: it returns more tokens per retrieval than Mem0 or Zep, by default writes cost more, because retain and consolidation call an LLM (the `chunks` retain mode makes no LLM call, and consolidation can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`), and its README says it "may be overkill" for simple workflows. It also has no published compliance certifications, where Mem0 lists SOC 2 Type 1 and HIPAA. On LongMemEval and LoCoMo the self-reported gaps are small: Hindsight is 0.2 points ahead of Mem0 on LongMemEval and 0.5 behind on LoCoMo, and 2.7 behind Zep's self-reported LoCoMo (94.7). More in [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) and the [Hindsight explainer](/articles/ai-memory-hindsight/); for every system's license and storage model, see the [LLM memory comparison](/articles/llm-memory-comparison/).
