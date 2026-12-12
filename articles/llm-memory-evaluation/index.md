@@ -1,6 +1,6 @@
 # LLM Memory Evaluation: Benchmarks and How to Run One
 
-> How to evaluate memory in an LLM agent (checked 12 December 2026): LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus a minimal setup to run one yourself.
+> How to evaluate memory in an LLM agent, checked 12 Dec 2026: LongMemEval, LoCoMo, BEAM and 8 more benchmarks compared, with a minimal test to run.
 
 Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-12 · aiagentmemory.org
 
