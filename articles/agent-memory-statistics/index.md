@@ -2,7 +2,7 @@
 
 > AI agent memory statistics for 23 projects: GitHub stars (top four pulled 11 Dec 2026 at 15:10 UTC), PyPI and npm downloads for nine memory libraries (11 Dec 2026), and benchmark scores with who ran each one.
 
-Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-statistics/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer (11 December 2026, 15:10 UTC pull):** claude-mem has the most GitHub stars of the 23 agent memory repositories we track (122,575). Hindsight is second (70,447), just ahead of Mem0 (70,355), which led on every earlier pull. Mem0's `mem0ai` package has the most PyPI downloads of the nine memory libraries (2,272,526 last month), and Hindsight's `hindsight-client` is second (1,165,700). Its sourced wins are an MIT license with the full server open source, and a BEAM lead over Mem0 (Vectorize-run: 73.9 against 64.1 at 1M). Its limits: by default each write calls an LLM, and it returns more context per retrieval than Mem0. The benchmark scores are vendor-run, not ours, and Table 4 names who ran each one.
@@ -546,4 +546,8 @@ A pull on 10 December at 00:14 UTC gave claude-mem 122,377 GitHub stars, Mem0 70
 ### Which agent memory npm package is downloaded the most?
 
 In the 11 December 2026 pull (npm downloads for the last month, one package per project, Table 2a), Supermemory's supermemory package had 1,056,392, the most, then Mem0's mem0ai with 968,375 and Zep's @getzep/zep-cloud with 713,109. Hindsight's @vectorize-io/hindsight-client had 293,401, fifth of the six memory libraries with an npm package (Letta's client had 364,145), so on npm Hindsight trails the others. The Supermemory and Zep packages are SDKs for hosted services, and npm counts include CI and automated installs. On PyPI, Hindsight's hindsight-client is second of the nine libraries (1,165,700), behind Mem0's mem0ai.
+
+### When was each agent memory project last released?
+
+Read on 12 December 2026 (UTC). Hindsight's server had its latest GitHub release, v1.3.2, on 10 December 2026. Cognee's latest was v1.6.12 on 4 December, Graphiti's Python library graphiti-core 0.32.1 on 24 November, Letta's server 0.16.8 on 14 May 2026, and Mem0's Python library mem0ai 2.2.1 on 25 September 2026. The table, with the source of each version, is in memory-library-statistics. Star counts do not show this, so check the release date before you rely on a project.
 

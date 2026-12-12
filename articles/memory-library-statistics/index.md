@@ -2,7 +2,7 @@
 
 > Memory library statistics for 9 agent memory projects: Mem0, Hindsight, Graphiti, Cognee, Supermemory, Letta, Honcho, Zep and LangMem. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-11 at 15:10 UTC.
 
-Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/memory-library-statistics/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 On 2026-12-11 at 15:10 UTC, Hindsight had the most GitHub stars of the 9 agent memory projects we checked (70,447), just ahead of Mem0 (70,355). Mem0 had led on every earlier pull. Mem0's `mem0ai` package had the most PyPI downloads, 2,272,526 last month. On npm, Supermemory's package led at 1,056,392, ahead of `mem0ai` at 968,375. Hindsight is second on PyPI (1,165,700). Its sourced wins are an MIT license with the full server open source, and a BEAM lead over Mem0 (Vectorize-run: 73.9 against 64.1 at 1M). Its limits: by default each write calls an LLM, and it returns more context per retrieval than Mem0. These memory library statistics were collected by aiagentmemory.org from the GitHub REST API, pypistats.org and the npm registry on 2026-12-11 at about 15:10 UTC. We did not run any of these projects ourselves.
@@ -48,6 +48,20 @@ The packages counted are: `mem0ai` (PyPI and npm), `graphiti-core` (PyPI), `cogn
 - **Licences and the wider list.** The same projects, with licences and the other open-source memory repos, are in [open source agent memory on GitHub](/articles/open-source-memory-systems-compared/).
 
 Download counts include CI runs, container builds and packages installed as dependencies, so they are not user counts. Monthly counts also swing from one month to the next. Read a change of a few tens of percent as a signal, not a trend.
+
+## Latest releases (read 12 December 2026)
+
+Release dates show how recently each project shipped, which the star and download counts do not. Times are UTC.
+
+| Project | Latest release | Published | Where the version comes from |
+|---|---|---|---|
+| Hindsight | v1.3.2 (server) | 10 Dec 2026, 17:25 | GitHub latest release, `hindsightai/hindsight` |
+| Cognee | v1.6.12 | 4 Dec 2026, 17:22 | GitHub latest release, `topoteretes/cognee` |
+| Graphiti | graphiti-core 0.32.1 (library) | 24 Nov 2026, 16:30 | PyPI, `graphiti-core` |
+| Mem0 | mem0ai 2.2.1 (library) | 25 Sep 2026, 17:36 | PyPI, `mem0ai` |
+| Letta | 0.16.8 (server) | 14 May 2026, 17:14 | GitHub latest release, `letta-ai/letta` |
+
+Mem0's GitHub "latest" tag is for its TypeScript SDK (ts-v3.3.1, 25 Sep 2026), so the Python library's PyPI version is used here. Hindsight's client packages have their own version numbers; this table shows the server release.
 
 ## Memory: where Hindsight fits
 

@@ -2,7 +2,7 @@
 
 > GitHub stars, forks, licenses and monthly npm and PyPI downloads for 12 AI coding agents, including Claude Code, Codex CLI and OpenClaw. Collected 11 December 2026, 16:42 UTC.
 
-Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-coding-agent-statistics/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 OpenClaw has the most GitHub stars of 12 AI coding agents we checked: 396,009 on 2026-12-11 (16:42 UTC pull). Codex CLI has the most npm downloads: 120,881,010 in the last month. Stars show interest, not how well an agent works, and downloads count installs, not active users.
@@ -81,7 +81,7 @@ Limits to know:
 
 **Does Hermes Agent have an npm package?** An npm package named `hermes-agent` exists, but its repository is a third-party wrapper, so we did not count it. See the methodology below.
 
-**What is the newest release of the big three?** On 11 December 2026, from each project's GitHub releases API (latest stable): Claude Code v2.1.345 (10 December 2026, 22:04 UTC), Codex CLI rust-v0.176.0 (10 December 2026, 19:52 UTC) and Gemini CLI v0.73.0 (8 December 2026, 22:45 UTC). OpenClaw's latest stable is v2026.12.7 (9 December 2026, 23:57 UTC), after v2026.12.6 (9 December, 05:44 UTC). Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
+**What is the newest release of the big three?** On 12 December 2026 at 02:54 UTC, from each project's GitHub releases API (latest stable): Claude Code v2.1.346 (11 December 2026, 19:54 UTC), Codex CLI rust-v0.177.3 (11 December 2026, 23:26 UTC) and Gemini CLI v0.73.0 (8 December 2026, 22:45 UTC). OpenClaw's latest stable is v2026.12.9 (11 December 2026, 21:59 UTC). Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
 
 ## Methodology
 
@@ -153,7 +153,7 @@ On 2026-12-11 at 16:42 UTC, OpenClaw had the most GitHub stars of the 12 coding 
 
 ### What is the newest release of Claude Code, Codex CLI, Gemini CLI and Hermes Agent?
 
-As of 11 December 2026, from each project's GitHub 'latest' release page: Claude Code v2.1.345 (published 10 December, 22:04 UTC), Codex CLI rust-v0.176.0 (10 December, 19:52 UTC), Gemini CLI v0.73.0 (8 December, 22:45 UTC) and Hermes Agent v1.0.2 (published 11 December, 08:05 UTC; a patch with desktop builds and no memory change; v1.0.1 came out the same day at 00:41 UTC). Star and download counts on this page are from the 11 December 10:02 UTC pull, so they can lag these releases.
+As of 12 December 2026, 02:54 UTC, from each project's GitHub 'latest' release page: Claude Code v2.1.346 (published 11 December, 19:54 UTC), Codex CLI rust-v0.177.3 (11 December, 23:26 UTC), Gemini CLI v0.73.0 (8 December, 22:45 UTC) and Hermes Agent v1.0.2 (published 11 December, 08:05 UTC; a patch with desktop builds and no memory change; v1.0.1 came out the same day at 00:41 UTC). Claude Code v2.1.346 adds `sandbox.allowNewRepositories` for macOS and fixes long conversations failing with 'Prompt is too long' after a large CLAUDE.md change. Star and download counts on this page are from the 11 December 10:02 UTC pull, so they can lag these releases.
 
 ### What is the install command for Codex CLI?
 

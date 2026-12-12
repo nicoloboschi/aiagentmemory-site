@@ -2,7 +2,7 @@
 
 > Statistics for 10 memory tools for coding agents: claude-mem, agentmemory, MemPalace, OpenViking, TencentDB Agent Memory, Mnemosyne, Basic Memory, Everything Claude Code, Mem0 and Hindsight. GitHub stars, licenses and last-month PyPI and npm downloads. Collected 2026-12-07, re-pulled up to 2026-12-11 16:33 UTC.
 
-Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/coding-agent-memory-statistics/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer: among the memory tools for coding agents, claude-mem has the most GitHub stars (122,584 on 2026-12-11).** Everything Claude Code has more (321,216), but it is a whole agent setup, so its stars are not only for memory. Then come Hindsight (70,561) and Mem0 (70,359): on this pull Hindsight is third of these ten, just ahead of Mem0. Hindsight's PyPI client is second on downloads (1,165,700 last month, after Mem0's 2,272,526). These numbers come from the newest pull, on 2026-12-11 at 16:33 UTC. Table 1 keeps the pull of 2026-12-07 at 05:49 UTC. aiagentmemory.org collected both from the GitHub REST API, pypistats.org and the npm registry. We did not run any of these tools ourselves.
@@ -297,7 +297,7 @@ Not out of the box. Mem0's README (read 9 December 2026) describes a library: yo
 
 ### What is the newest claude-mem release?
 
-v17.3.5, published 11 December 2026 at 00:43 UTC (its GitHub release page, read 11 December). It finishes the Windows fix from v17.3.4 (10 December, 23:26 UTC): if a launcher was already on disk before Smart App Control blocked it, session start now removes it and switches the hooks to run through Node, then asks you to restart Claude Code once. v17.3.4 had added the `CLAUDE_MEM_LAUNCHER` setting (`auto`, `node` or `compiled`). The release says the fix has not been tested on a Windows 11 machine with Smart App Control on. The star counts in the table are from the 6 December pull.
+v17.3.7, published 11 December 2026 at 22:59 UTC (its GitHub release page, read 12 December 2026 at 02:54 UTC). It follows v17.3.6 (11 December, 20:44 UTC). v17.3.6 stops observer capture from failing with 'Not logged in' before each OAuth refresh when `CLAUDE_MEM_OBSERVER_CLAUDE_CONFIG_DIR` is set. v17.3.7 stops the My Work refresh from hanging when an installed gemini-cli has an expired Google sign-in, and keeps timeline and CLAUDE.md facts that were stored as a plain string. v17.3.5 (11 December, 00:43 UTC) was the Windows launcher fix; its release says it is untested on Windows 11 with Smart App Control on. The star counts in the table are from the 11 December 16:33 UTC pull.
 
 ### What is claude-mem and how does it store memory?
 

@@ -2,7 +2,7 @@
 
 > How to evaluate memory in an LLM agent (checked 11 December 2026): LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus a minimal setup to run one yourself.
 
-Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer (checked 11 December 2026):** to judge an agent's memory, write a small set of questions with the facts they depend on, run every system on the same list with the same answer model and judge, and score retrieval, the decision and the answer as separate numbers. For a public benchmark, use **LongMemEval**, whose data and judge script are open. **LoCoMo** is the most cited but has labelling errors (see the FAQ).
@@ -337,7 +337,7 @@ Treat them as self-reported claims. Each vendor picks its own answer model, judg
 
 ### Are the LoCoMo scores reliable?
 
-Treat them with care. A public audit (github.com/dial481/locomo-audit, read 8 December 2026) found 99 of 1,540 non-adversarial LoCoMo questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, and 16 debatable or incomplete answers. Its README reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says the author works on a competing memory product; we did not confirm that. Read its AUDIT_REPORT.md before quoting it, and rerun on a fixed set of questions.
+Treat them with care. A public audit (github.com/dial481/locomo-audit, read 8 December 2026) found 99 of 1,540 non-adversarial LoCoMo questions (6.4%) with answer-key errors that change the score: 33 hallucinated facts, 26 wrong dates, 24 wrong speakers, and 16 debatable or incomplete answers. Its README reports that the LLM judge accepted 62.81% of intentionally wrong answers that were vague but on-topic. A search summary says the author works on a competing memory product; we did not confirm that. Read its AUDIT_REPORT.md before quoting it, and rerun on a fixed set of questions. The LoCoMo repository (github.com/snap-research/locomo, GitHub API read 12 December 2026) was last pushed on 13 August 2024, against 11 May 2026 for LongMemEval and 25 September 2026 for MemoryAgentBench.
 
 ### How do I run an ablation on my agent memory?
 
