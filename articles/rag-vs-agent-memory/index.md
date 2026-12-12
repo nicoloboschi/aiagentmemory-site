@@ -2,7 +2,7 @@
 
 > RAG vs agent memory: what retrieval-augmented generation is, how long-term memory differs (writes, updates, time, per-user scope) and how to combine both.
 
-Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 As of 11 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
@@ -219,6 +219,7 @@ Hindsight now keeps documents too. Its knowledge banks (v1.3.0, 24 November 2026
 - **Open source.** Its graph, temporal recall, consolidation, reflect and mental models are free to self-host, under MIT.
 - **Agents that learn.** Observations and mental models are refined as facts arrive, and `reflect` answers from stored memories.
 - **Coding agents and integrations.** One Coding Agents package covers 22 CLI agents, plus MCP and 60+ integrations.
+- **Documents and memory together.** A knowledge bank holds files, and one `reflect` call can read it with a linked memory bank. When a document and a memory disagree, the document wins (Hindsight v1.3.0 release, 24 November 2026).
 - **Model freedom.** It works with 25+ model providers, and can run fully local.
 
 **Where it is weaker:**

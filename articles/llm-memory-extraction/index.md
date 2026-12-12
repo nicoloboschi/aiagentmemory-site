@@ -2,7 +2,7 @@
 
 > Do AI agents have memory? Not by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
 
-Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer (as of 10 December 2026):** AI agents have no memory by default. An agent has memory only if its code stores facts outside the model and searches them before each model call. Most setups use four memory types (working, episodic, semantic, procedural). Pick a tool by job: LangMem if you run LangGraph, Mem0 for an open-source library with one LLM call per write, Hindsight for long histories and agents that learn from past runs (its costs are an LLM call per write and more tokens per retrieval).
@@ -117,7 +117,7 @@ LangGraph's docs name two patterns:
 - **Hot path:** the agent writes memory during the conversation, often through a tool call. Updates are immediate and visible, but "the process of reasoning about what to save to memory can impact agent latency."
 - **Background:** a separate job processes conversations after the fact. It adds no latency to the user's turn, but memory lags slightly behind.
 
-Many systems mix both. Letta Code's "dreaming" uses background subagents to review recent conversations and update memory. Hindsight consolidates retained facts into **observations** in the background. Honcho stores messages first and reasons over them from a background queue. ChatGPT's memory also updates its saved memories on its own, as chats go on, according to OpenAI's memory help pages (undated; read 7 December 2026).
+Many systems mix both. Letta Code's "dreaming" uses background subagents to review recent conversations and update memory. Hindsight consolidates retained facts into **observations** in the background, after each retain, update and delete. Its docs give no schedule or delay for this (checked 8 December 2026). Honcho stores messages first and reasons over them from a background queue. ChatGPT's memory also updates its saved memories on its own, as chats go on, according to OpenAI's memory help pages (undated; read 7 December 2026).
 
 ### In what shape: storage models
 

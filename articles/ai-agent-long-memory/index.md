@@ -2,7 +2,7 @@
 
 > AI agent long-term memory: how to design it for a conversational AI. Tested Python with LangMem, Mem0 and Pydantic AI, plus LongMemEval and BEAM numbers checked 11 Dec 2026.
 
-Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/ai-agent-long-term-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **AI agent long-term memory** is information an agent keeps across sessions: facts about users, past events, and lessons from earlier tasks. The model can't hold it, because LLMs forget each conversation when the call ends. So the agent's code writes memories to an external store and, on each new turn, retrieves the few that matter into the prompt.
@@ -297,7 +297,7 @@ The design choices that break first are the scope key, who writes, and who delet
 
 The pattern: the libraries (Mem0, LangGraph, Hindsight banks) leave the scope to your code, so a call with no key must fail. ChatGPT hides the scope from you, and its help page says deleting a chat leaves the saved memory in place. Zep and Hindsight handle changes in the store itself; with Mem0 and LangGraph, updates and deletes are your code's job.
 
-History length is the biggest split. On the BEAM benchmark, Hindsight's own site reports 73.9 at 1M tokens and 64.1 at 10M (Vectorize-run), against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight)). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval (its benchmark cards, re-read 11 December 2026) against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+History length is the biggest split. On the BEAM benchmark, Hindsight's own site reports 73.9 at 1M tokens and 64.1 at 10M (Vectorize-run), against 64.1 and 48.6 for Mem0's Platform (Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight)). On shorter tests the two are close: 94.6 vs 94.4 on LongMemEval, 92 vs 92.5 on LoCoMo. Hindsight's tradeoff is size: by Mem0's measurement it returns 24K-44K tokens per retrieval (its benchmark cards, re-read 11 December 2026) against under 7K, so cap `max_tokens` if prompt cost matters. Every write also calls an LLM. Hindsight can cut that bill: with async retain and OpenAI, Groq or Gemini, `HINDSIGHT_API_RETAIN_BATCH_ENABLED=true` sends the fact extraction to the provider's batch API, at 50% less, with results up to 24 hours later. Sync retain is not covered (Hindsight's retain docs, checked 8 December 2026). See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 Checked numbers for long-term memory, re-read 11 December 2026: Mem0's comparison page lists both systems, and Hindsight's benchmark page (benchmarks.hindsight.ai) gives its own BEAM figures. The scores and the Mem0 token figures (6.7K, 6.9K, 23.9K, 36.2K, 43.6K, and about 27K on BEAM 10M) match today's read of the Mem0 page. Hindsight's figures are Vectorize-run; Mem0's are the numbers Mem0 published for itself on its page:
 
