@@ -101,7 +101,7 @@ Zep's prices below were re-read on getzep.com/pricing on 9 and 10 December 2026 
 |---|---|---|---|
 | Free | 10,000 credits/month | Free: 10,000 adds and 1,000 retrievals a month for 30 days | Open source free to self-host; Cloud starts with $5 of free credit for new accounts |
 | First paid plan | Flex: $125/month, 50,000 credits (30-day rollover), then $25 per 10,000 | Custom (sales-led) | Cloud: usage-based, no seat fee |
-| Next tier | Flex Plus: $375/month, 200,000 credits, then $75 per 40,000 | Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
+| Next tier | Flex Plus: $375/month, 200,000 credits (60-day rollover), then $75 per 40,000 | Custom plans (sales-led): graph memory, Dream, user profiles, SSO | No feature tiers; graph and temporal recall are in the MIT release |
 | Billing unit | 1 credit per episode up to 350 bytes, +1 per extra 350 bytes; retrieval unmetered | Requests: adds and retrievals counted separately | Usage-based (Cloud); self-hosted costs your LLM calls |
 | Enterprise | Custom; BYOC, BYOK, SLA | Custom; on-prem, SSO, SLA | Self-host anywhere (Docker, Helm) |
 
@@ -157,7 +157,7 @@ Neither page mentions Hindsight. The Hindsight figures in this article come from
 | GPT-6 Luna | 92% | 80% | 51% |
 | Claude Opus 5.5 | 95% | 95% | 87% |
 
-Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti marked Kuzu deprecated in v0.29.2 (8 June 2026) and removed the driver in 0.32.0 (breaking change #2151 in its release notes; GitHub has no separate 0.32.0 release, because the 0.32.1 patch replaced it on 24 November 2026; checked 11 December 2026), so that exact setup is no longer one Graphiti ships. The paper's own summary: Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
+Zep was tested as Graphiti on the Kuzu database, not as Zep Cloud. Graphiti marked Kuzu deprecated in v0.29.2 (8 June 2026) and removed the driver in 0.32.0 (breaking change #2151 in its release notes; its 0.32.1 release notes (24 November 2026) say that patch replaces the 0.32.0 GitHub release; checked 12 December 2026), so that exact setup is no longer one Graphiti ships. The paper's own summary: Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout. Mem0's managed Platform and Hindsight were not tested. The authors name their limits: one conversation, one run per cell and a GPT-4o-mini judge. Mem0's side of the same study is in [the Mem0 paper breakdown](/articles/mem0-building-production-ready-ai-agents/#how-todays-mem0-did-in-an-outside-test).
 
 ## Temporal questions in LongMemEval
 
