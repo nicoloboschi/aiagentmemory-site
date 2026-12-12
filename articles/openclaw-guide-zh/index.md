@@ -2,7 +2,7 @@
 
 > 如何安装 OpenClaw、完成入门引导、打开控制界面并连接聊天应用，以及它的记忆存在哪里、Hindsight 插件如何工作。内容来自 OpenClaw README 和官方文档。
 
-Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-guide-zh/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **OpenClaw** 是一个开源 AI 助手，运行在你自己的电脑上，通过 Telegram、Discord、Slack、WhatsApp 等聊天应用和你交流。一个叫 Gateway 的进程负责运行会话、工具和聊天连接。它的记忆是 agent 工作区里的纯 Markdown 文件。如果需要几个月的历史记录，可以再接入 [Hindsight](https://github.com/vectorize-io/hindsight) 这样的外部记忆插件。
@@ -111,7 +111,7 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列�
 | 问题 | README 的说法 | 核对日期 |
 |---|---|---|
 | 在 macOS、Linux 或 WSL2 上安装 | `curl -fsSL https://openclaw.ai/install.sh` 命令，通过管道交给 bash | 2026 年 12 月 6 日 |
-| 包安装所需的 Node.js 版本 | 24.x 系列需 24.16.0 或更新，或 26.1.0 或更新；为安全起见推荐 24.22.1+ 或 26.12.1+ | 2026 年 12 月 6 日 |
+| 包安装所需的 Node.js 版本 | 24.x 系列需 24.16.0 或更新，或 26.1.0 或更新；为安全起见推荐 24.22.1+ 或 26.12.1+ | 2026 年 12 月 12 日 |
 | npm 参数 | npm 12 和 npm 11.16 及更新版本使用 `--allow-scripts=openclaw`；npm 11.15 及更旧版本省略该参数 | 2026 年 12 月 6 日 |
 | 包安装后的引导 | `openclaw onboard --install-daemon` | 2026 年 12 月 6 日 |
 | 付费版本 | 没有：“no paid tier, hosted service, or token”（没有付费版、托管服务或代币） | 2026 年 12 月 6 日 |
@@ -154,6 +154,10 @@ OpenClaw 的记忆概览（docs.openclaw.ai，2026 年 12 月 8 日读取）列�
 ### 如何安装 OpenClaw？
 
 在 macOS、Linux 或 WSL2 上运行 curl -fsSL https://openclaw.ai/install.sh | bash。在 Windows 上，安装文档推荐原生的 Windows Hub 应用（签名安装包）；openclaw.ai 提供的 PowerShell 安装脚本是命令行方式。安装脚本会在缺少 Node.js 时自动安装它，然后启动入门引导。如果你自己管理 Node.js，运行 npm install -g openclaw@latest，然后运行 openclaw onboard --install-daemon。
+
+### OpenClaw 需要哪个 Node.js 版本？
+
+用包安装（npm、pnpm 或 Bun）时，需要 24.x 系列的 Node.js 24.16.0 或更新版本，或者 26.1.0 或更新版本。README 强烈建议为了安全修复使用 24.22.1 或更新版本，或 26.12.1 或更新版本。一行安装脚本在缺少 Node.js 时会自动安装受支持的版本。2026 年 12 月 12 日对照 GitHub 上的 OpenClaw README 核对。
 
 ### OpenClaw 把记忆存在哪里？
 

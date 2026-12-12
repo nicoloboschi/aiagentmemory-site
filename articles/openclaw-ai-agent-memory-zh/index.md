@@ -2,7 +2,7 @@
 
 > OpenClaw 记忆如何工作：MEMORY.md 与每日笔记、混合 memory_search、嵌入模型、dreaming，以及 8 个记忆插件的对比（OpenViking、Hindsight）。
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory-zh/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **OpenClaw 的记忆是一组文件。** agent 写下它要记住的内容，再读回来。`MEMORY.md` 存持久的事实和决定，`USER.md` 存你的偏好，按日期命名的每日笔记存正在进行的上下文。前两个文件在会话开始时加载。所有内容都会被存入 SQLite 建立索引，agent 通过 `memory_search`（向量搜索和关键词搜索的混合）找回更早的笔记。
@@ -213,6 +213,10 @@ memory.search.fallback 可以指定备用提供方（默认 "none"）。如果�
 ### OpenClaw 的 Active Memory 是什么？
 
 Active Memory 是 OpenClaw 的深度召回通道。它的默认 escalate 模式只在消息问到过去的事、且基于规则的记忆通道没有找到强触发匹配时，才运行一个阻塞式的召回子 agent，所以普通回复保持快速。它读取你选定的记忆后端（内置记忆、LanceDB 或 Lossless Claw）。来源：OpenClaw 的 Active Memory 文档（docs.openclaw.ai/concepts/active-memory），2026 年 12 月 8 日读取。
+
+### OpenClaw 记忆需要向量数据库吗？
+
+不需要。默认的 memory-core 插件把索引存在智能体工作区的 SQLite 里，不需要额外服务。它也可以改为索引 PostgreSQL 智能体数据库，这需要 unaccent 和 pg_trgm 扩展，向量搜索还需要 pgvector。把 memory.search.provider 设为 none 时只做关键词搜索，不需要向量扩展。LanceDB、Honcho 等插件自带存储。来源：OpenClaw 记忆和 memory-search 文档，2026 年 12 月 12 日阅读。
 
 ### Hindsight 能把密钥挡在 OpenClaw 记忆之外吗？
 

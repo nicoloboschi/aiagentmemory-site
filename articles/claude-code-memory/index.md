@@ -5,13 +5,13 @@
 Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 10 December 2026 against Anthropic's memory docs.
+**Claude Code has two built-in memory layers** (checked 12 December 2026). **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 10 December 2026 against Anthropic's memory docs.
 
 | Number (checked 9-11 Dec 2026) | Value | Source |
 |---|---|---|
 | Advised length of one CLAUDE.md | Under 200 lines | Claude Code memory docs |
 | Largest CLAUDE.md file read | Files over 4 MiB are skipped | Claude Code memory docs |
-| CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window; the limit applies from Claude Code v2.1.309 (before that, on-demand files were not limited) | Claude Code memory docs, "Claude isn't following my CLAUDE.md" and "My CLAUDE.md is too large" |
+| CLAUDE.md in a subfolder (loads on demand) | 40,000 characters in a 200K context window; 200,000 in a 1M window on Opus 4.6 and Sonnet 4.6, 150,000 on later models. Applies from Claude Code v2.1.309 (before that, on-demand files were not limited) | Claude Code memory docs, "Claude isn't following my CLAUDE.md" and "My CLAUDE.md is too large" |
 | Same limit in a 1M context window | 200,000 characters on Claude Opus 4.6 and Sonnet 4.6; 150,000 on later models | Claude Code memory docs, same section |
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
 | `MEMORY.md` over its limit | The write still succeeds, but Claude gets an error to rewrite the index, because everything past the limit is dropped on the next load | Claude Code memory docs, "How it works" (read 11 Dec 2026) |
@@ -305,6 +305,10 @@ Only for what Hindsight stores. Its Memory Defense option is opt-in per bank: it
 ### Do Claude Code git worktrees share auto memory?
 
 Yes. The memory folder belongs to the git repository, so all worktrees and subdirectories of one repo use one folder under ~/.claude/projects/. Claude Code 2.1.339 (7 December 2026) fixed a Windows case: in VS Code, a worktree now uses the main checkout's auto memory and MCP servers, so an MCP server you added in a worktree has to be added again. A gitignored CLAUDE.local.md exists only in the worktree where you created it.
+
+### How big can a CLAUDE.md file be before Claude Code ignores part of it?
+
+The limit depends on your context window. With a 200K window it is 40,000 characters per file; with a 1M window it is 200,000 characters on Claude Opus 4.6 and Sonnet 4.6, and 150,000 on later models. Claude Code warns when a file loaded at session start is over the limit. For files that load on demand (CLAUDE.md in a subfolder, its @imports, and rules files), Claude sees only the first part, and the limit applies from v2.1.309. To count yours, run wc -m path/to/CLAUDE.md, then trim the file or move part of it into rules files, which each count on their own. Checked 12 December 2026 against Anthropic's memory docs.
 
 ### How do I check my CLAUDE.md for outdated or conflicting instructions?
 
