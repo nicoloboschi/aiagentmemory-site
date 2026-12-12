@@ -2,7 +2,7 @@
 
 > How Claude Code memory works: CLAUDE.md locations and load order, @imports, auto memory and how to turn it off, /memory, plus memory MCP servers, claude-mem and Hindsight.
 
-Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Claude Code has two built-in memory layers.** **CLAUDE.md files** hold instructions you write, and Claude Code loads them in full at the start of every session. **Auto memory** holds notes Claude writes for itself in `~/.claude/projects/<project>/memory/`; only the first 200 lines or 25 KB of its `MEMORY.md` index load at start. You manage both with `/memory`. For more than notes, add a memory MCP server or a plugin such as claude-mem or Hindsight. Checked 10 December 2026 against Anthropic's memory docs.
@@ -16,7 +16,7 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | Auto memory index loaded at start | First 200 lines or 25 KB of `MEMORY.md`, whichever comes first | Claude Code memory docs |
 | `MEMORY.md` over its limit | The write still succeeds, but Claude gets an error to rewrite the index, because everything past the limit is dropped on the next load | Claude Code memory docs, "How it works" (read 11 Dec 2026) |
 | Path-scoped rules, budget per `paths` list | 1,000 expanded glob patterns and 4 MiB; each brace group multiplies the patterns | Claude Code memory docs, "Path-specific rules" (read 11 Dec 2026) |
-| Latest Claude Code release read | 2.1.345 (10 Dec 2026, 22:04 UTC; still the newest release in the GitHub API on 11 Dec 2026): turning auto memory off also stops saves in open conversations. Before it, 2.1.341 (9 Dec, 20:25 UTC; RAM use and faster compaction only), 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC) | Claude Code GitHub releases API, read 11 Dec 2026 |
+| Latest Claude Code release read | 2.1.346 (11 Dec 2026, 19:54 UTC; read 12 Dec 2026): no change to auto memory in its notes; it fixes "Prompt is too long" after a large CLAUDE.md change and moves background MCP results over 50,000 characters into a file. Before it, 2.1.345 (10 Dec 2026, 22:04 UTC): turning auto memory off also stops saves in open conversations. Then 2.1.341 (9 Dec, 20:25 UTC; RAM use and faster compaction only), 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC) | Claude Code GitHub releases API, read 11 Dec 2026 |
 | claude-mem GitHub stars | 122,582 (GitHub API, read 11 Dec 2026, about 16:15 UTC); 122,479 on 10 Dec (18:38 CET); 122,338 on 9 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 9 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
