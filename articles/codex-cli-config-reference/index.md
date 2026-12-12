@@ -151,7 +151,7 @@ Codex ships a stable release every few days, and some keys appear first in its r
 
 | Release (date) | Change | Where |
 |---|---|---|
-| 0.177.3 (11 Dec 2026, 23:26 UTC) | Notes: GPT-6.3 Astra is the default model in the bundled catalog (also on Amazon Bedrock and Google Vertex AI); no config key named. Persistent reasoning options and Fast mode are hidden on Bedrock and Vertex AI | Bundled model catalog; release notes (#67276) |
+| 0.177.3 (11 Dec 2026, 23:26 UTC) | Notes: GPT-6.3 Astra is the default model in the bundled catalog (also on Amazon Bedrock and Google Vertex AI); no config key named. Hides Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI only (release notes, read 12 Dec) | Bundled model catalog; release notes (#67276) |
 | 0.177.1 (11 Dec 2026, 05:52 UTC) | Patch release; its release page has a changelog link only, no notes | — |
 | 0.177.0 (11 Dec 2026) | No config key in its feature or fix notes | — |
 | 0.176.0 (10 Dec 2026) | Approval requests now go to you by default; automatic review is still set with `approvals_reviewer` | `config.toml` (#66480) |

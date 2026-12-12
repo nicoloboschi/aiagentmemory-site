@@ -50,6 +50,8 @@ Claude Code's [memory docs](https://code.claude.com/docs/en/memory) describe two
 
 **Auto memory** is notes Claude writes itself, in four types: `user`, `feedback`, `project` and `reference`. They live in `~/.claude/projects/<project>/memory/`, shared across worktrees of the same repo, with a `MEMORY.md` index plus one file per memory. Only the first 200 lines or 25 KB of `MEMORY.md` load at start; topic files are read on demand. Auto memory is machine-local and not shared across machines. Toggle it in `/memory`, or set `autoMemoryEnabled: false` or `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`.
 
+Claude Code 2.1.346 (11 December 2026) fixed long conversations failing with "Prompt is too long" after a large `CLAUDE.md` change (its release notes, read 12 December 2026, GitHub releases API). Keep instruction files short for this reason too.
+
 Claude Code also reads `AGENTS.md`, but only by default when no `CLAUDE.md` or `CLAUDE.local.md` sits in the working folder or above it. Adding a `CLAUDE.local.md` for your own notes therefore stops Claude from reading a shared `AGENTS.md`. The **Project instructions** setting in `/config` changes this; `claude-md-and-agents-md` reads both (Claude Code memory docs, read 11 December 2026).
 
 The docs stress one limit: CLAUDE.md is context, "not enforced configuration." To block an action, use a hook or permission rule. For Claude's chat-app memory, which is separate, see [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).

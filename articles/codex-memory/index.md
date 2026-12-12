@@ -1,6 +1,6 @@
-# Codex Memory: AGENTS.md, Memories and Add-ons
+# Codex Memory: How It Works, Limits and How to Turn It On
 
-> How OpenAI Codex memory works, checked 12 Dec 2026 against Codex 0.177.3: AGENTS.md 32 KiB limit, memories and their default limits, how to erase a chat's memory, config keys, Claude Code import, and Hindsight with measured coding results.
+> Codex memory in plain words: AGENTS.md files, Codex memories (off by default; memories = true turns them on), the 32 KiB AGENTS.md cap and how to erase a chat's memory. Checked 12 Dec 2026 against Codex 0.177.3.
 
 Source: https://aiagentmemory.org/articles/codex-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
@@ -249,7 +249,7 @@ Start Codex in the folder you work in and ask it: codex --ask-for-approval never
 
 ### Where are Codex memory files stored?
 
-Under your Codex home folder, which is ~/.codex by default. On Windows that is the .codex folder in your user profile, for example C:\Users\<you>\.codex, unless CODEX_HOME points somewhere else. A fresh home uses memories_v2/; an existing memories/ folder stays in use. The ChatGPT desktop app checks both folders. OpenAI's memories page gives ~/.codex and names no Windows path or memory.md file, so check the folder on your own machine. OpenAI calls these files generated state: you can read them when troubleshooting, but don't use hand edits as your main control. Codex redacts secrets from the generated fields, and you should still review them before you share your Codex home. Checked 7 December 2026.
+Under your Codex home folder, which is ~/.codex by default, or the folder CODEX_HOME points to if you set it. A fresh home uses memories_v2/; an existing memories/ folder stays in use. The ChatGPT desktop app checks both folders. OpenAI's memories page and config reference give ~/.codex and name no Windows path or memory.md file, so on Windows find the folder on your own machine. OpenAI calls these files generated state: you can read them when troubleshooting, but don't use hand edits as your main control. Codex redacts secrets from the generated fields, and you should still review them before you share your Codex home. Checked 12 December 2026.
 
 ### Do MCP tools or web search keep a Codex chat out of memory?
 
