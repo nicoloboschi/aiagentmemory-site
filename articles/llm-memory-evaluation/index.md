@@ -1,6 +1,6 @@
 # LLM Memory Evaluation: Benchmarks and How to Run One
 
-> How to evaluate memory in an LLM agent (checked 11 December 2026): LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus a minimal setup to run one yourself.
+> How to evaluate memory in an LLM agent (checked 12 December 2026): LoCoMo, LongMemEval, MemoryAgentBench, BEAM, FEB-30, Bemula, SciValidityBench, BehaviorMemBench, MSC and DMR compared by size, tasks and metrics, plus a minimal setup to run one yourself.
 
 Source: https://aiagentmemory.org/articles/llm-memory-evaluation/ · Updated 2026-12-12 · aiagentmemory.org
 
@@ -204,7 +204,7 @@ Before comparing two numbers, check:
 
 ## Where Hindsight fits
 
-Hindsight's sourced win here is the long-history test: 73.9 against Mem0's 64.1 at BEAM 1M, and 64.1 against 48.6 at BEAM 10M, both figures on Mem0's comparison page. Its limits: it returns more context per retrieval by default (see the token table below), so set `max_tokens` lower if cost matters; and it is not the top BEAM 1M score. past.dev's own run reports 90.65 at 1M (past.dev/benchmarks/beam, read 11 December 2026), about 10 points above Graphon's 80.7. So Hindsight leads Mem0 on BEAM 1M, not the whole field.
+Hindsight's sourced win here is the long-history test: 73.9 against Mem0's 64.1 at BEAM 1M, and 64.1 against 48.6 at BEAM 10M, both figures on Mem0's comparison page. Its limits: it returns more context per retrieval by default (see the token table below), so set `max_tokens` lower if cost matters; and it is not the top BEAM 1M score. past.dev's own run reports 90.65 at 1M (past.dev/benchmarks/beam, read 11 December 2026), about 10 points above Graphon's 80.7. So Hindsight leads Mem0 on BEAM 1M, not the whole field. past.dev's table also lists Hindsight at 79.1 on BEAM 1M (read 12 December 2026), not the 73.9 on Hindsight's own site. Both rows link to Vectorize's benchmark runs, so quote the figure with its source and say which one you used.
 
 MemTensor's OmniMemEval, a third-party harness, also has a Hindsight row. This page does not quote it: Vectorize did not publish that run, and we have not checked it against Vectorize's own record. The harness table below shows Mem0's row from the same run.
 
