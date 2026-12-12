@@ -281,7 +281,7 @@ Usually not. It is the size the model accepts. Input over the limit fails with a
 
 ### How does a context window limit affect long-document processing? Give an example.
 
-Take 500K tokens of contracts. Sent whole to Gemini 3.1 Pro, the input alone costs $2.00 per call at the above-200K rate of $4 per million (Google's pricing page, read 7 December 2026). Accuracy can also drop for a clause in the middle. Retrieval sends only the matching passages, which is cheaper, but a passage retrieval misses is never seen by the model.
+Take 500K tokens of contracts. Sent whole to Gemini 3.1 Pro, the input alone costs $2.00 per call, because prompts over 200K tokens cost $4 per million input tokens (Google's pricing page, read 12 December 2026; the page lists this model as gemini-3.1-pro-preview). Accuracy can also drop for a clause in the middle. Retrieval sends only the matching passages, which is cheaper, but a passage retrieval misses is never seen by the model.
 
 ### Why do deep research agents miss sources?
 
