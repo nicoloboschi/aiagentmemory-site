@@ -1,6 +1,6 @@
 # OpenClaw Memory: Files, Search and Embedding Models
 
-> How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
+> How OpenClaw memory works: MEMORY.md, memory_search, embedding models, dreaming and plugins (Hindsight too). Checked 12 Dec 2026.
 
 Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-12 · aiagentmemory.org
 

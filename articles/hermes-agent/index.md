@@ -1,6 +1,6 @@
 # Hermes Agent Install (2026): Linux, macOS and Windows
 
-> Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-11.
+> Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, then run hermes setup. Checked 12 Dec 2026.
 
 Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-12 · aiagentmemory.org
 

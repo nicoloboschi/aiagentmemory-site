@@ -1,6 +1,6 @@
 # OpenClaw Guide: Install, Onboarding, Gateway and Memory
 
-> How to install OpenClaw, finish onboarding, open the Control UI and connect a chat app, plus where its memory lives and how the Hindsight plugin works. Sourced from the OpenClaw README and docs.
+> Install OpenClaw in one command on macOS, Linux, WSL2 or Windows, finish onboarding, connect a chat app, and find its memory files. Checked 12 Dec 2026.
 
 Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-12 · aiagentmemory.org
 
