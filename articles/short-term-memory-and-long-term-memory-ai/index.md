@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/ai-agents-memory-types/ · Updated 20
 
 As of 12 December 2026, the **types of AI agent memory** are usually split four ways: **working memory** for the current step, and three long-term stores, **episodic** (what happened), **semantic** (what is true) and **procedural** (how to act). The split comes from cognitive science. The CoALA paper mapped it onto LLM agents in 2023. LangGraph and LangMem use these names directly. Most other tools map onto them loosely, and several (Mem0, Google ADK, CrewAI, the OpenAI Agents SDK) use none of the labels. LangGraph's memory overview, re-read on 7 December 2026, still splits long-term memory into semantic, episodic and procedural.
 
-That four-way split is not the only useful one. You can also sort memory by where it lives (model weights, the prompt, or an external store) and by scope (one thread or many). This page covers all three views and shows how real frameworks name their memory types. For the bigger picture of how memory systems store and retrieve data, see the pillar guide, [AI agent memory](/articles/ai-agent-memory-explained/).
+That four-way split is not the only useful one. You can also sort memory by where it lives (model weights, the prompt, or an external store) and by scope (one thread or many). This page covers all three views and shows how real frameworks name their memory types. For the bigger picture of how memory systems store and retrieve data, see the pillar guide, [AI agent memory](/articles/ai-agent-memory-explained/). For the write, store, retrieve and inject steps that every type goes through, see [how does memory work in AI](/articles/how-ai-memory-works/).
 
 ## What are the types of AI agent memory?
 

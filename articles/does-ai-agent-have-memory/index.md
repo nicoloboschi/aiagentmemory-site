@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**Short answer (as of 10 December 2026):** AI agents have no memory by default. An agent has memory only if its code stores facts outside the model and searches them before each model call. Most setups use four memory types (working, episodic, semantic, procedural). Pick a tool by job: LangMem if you run LangGraph, Mem0 for an open-source library with one LLM call per write, Hindsight for long histories and agents that learn from past runs (its costs are an LLM call per write and more tokens per retrieval).
+**Short answer (as of 12 December 2026):** AI agents have no memory by default. An agent has memory only if its code stores facts outside the model and searches them before each model call. Most setups use four memory types (working, episodic, semantic, procedural). Pick a tool by job: LangMem if you run LangGraph, Mem0 for an open-source library with one LLM call per write, Hindsight for long histories and agents that learn from past runs (its costs are an LLM call per write and more tokens per retrieval).
 
 **AI agent memory** is the part of an agent that saves information outside the language model and brings the right pieces back into the prompt later. The model itself forgets everything between calls. Memory is what lets an agent remember a user's preferences, recall what happened last week, and stop repeating the same mistakes.
 
@@ -165,7 +165,7 @@ Hindsight runs all four in parallel, merges results with reciprocal rank fusion,
 
 ## The main agent memory tools in 2026
 
-The table below lists the most used memory systems. On 9 December 2026 we checked the licenses, archive status and push dates through the GitHub API, and the storage and hosting columns against each project's current README (Mem0, Graphiti, Letta Code, Cognee, LangMem, Supermemory, Honcho and Hindsight). Every license matches, and none of the repos is archived. The star count for Mem0 is from 11 December; the statistics pages hold the full pulls. Features change often, so check the repo before you commit.
+The table below lists the most used memory systems. On 12 December 2026 we checked the licenses, archive status and push dates through the GitHub API for Mem0, Graphiti, Letta Code, Cognee, LangMem and Hindsight: every license matches the table, and none is archived. Supermemory and Honcho were checked on 9 December, and the storage and hosting columns come from each project's current README (9 December). The statistics pages hold the full star pulls. Features change often, so check the repo before you commit.
 
 | Tool | What it is | License | Storage approach | Self-host | Hosted |
 |---|---|---|---|---|---|
@@ -180,7 +180,7 @@ The table below lists the most used memory systems. On 9 December 2026 we checke
 
 A few short notes on where each one fits, based on what the projects say about themselves:
 
-- **Mem0** has 70,357 GitHub stars (GitHub API, read 11 Dec 2026 at 15:32 UTC; 70,293 on 10 Dec; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
+- **Mem0** has 70,379 GitHub stars (GitHub API, read 12 Dec 2026; 70,357 on 11 Dec; 70,293 on 10 Dec; 66.8k on 8 Oct), and [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/) compares it with Hindsight point by point and its README aims it at assistants, customer support and other personalization use cases. Note that graph memory was removed from the open-source SDK in v3 and is now a platform feature (Mem0's v3 migration guide, read 7 December 2026).
 - **Zep/Graphiti** fits data where facts change and you need to know what was true when. Zep's own README says to choose Graphiti if you're comfortable operating the surrounding system yourself. Graphiti 1.0 is in prerelease: `graphiti-core` 1.0.0rc1 (GitHub release, 9 December 2026) has breaking API changes, requires a group ID on every ingest, read, update, delete and search, and pip installs it only when you pin the version. Read the migration guide before you upgrade from 0.x (release page, read 11 December 2026).
 - **Letta** is a full agent runtime, not a plug-in memory library. Its current code lives in `letta-ai/letta-code`. The older `letta-ai/letta` repo is not archived (GitHub API, 6 Dec 2026), but its last push was 18 Oct 2026.
 - **Cognee** suits teams turning documents, code and conversations into a shared knowledge graph, and it can run locally without an LLM key. Its README says Postgres as the graph store is a demo feature, and the production version is a licensed product (read 9 December 2026).
