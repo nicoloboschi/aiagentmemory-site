@@ -1,8 +1,8 @@
 # Episodic Memory in AI Agents (2026): Recall Events, FAISS
 
-> Episodic memory in AI agents stores past events with their time and context. Covers what an episode holds, Reflexion and Generative Agents, and a FAISS build.
+> Episodic memory in AI: a record of past events with their time and context. What an episode holds, how agents recall it, and a FAISS build.
 
-Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/episodic-memory-in-ai-agents/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 As of 11 December 2026, **episodic memory in AI agents** (also called episodic memory in agentic AI) is a store of specific past events, each tied to when it happened and in what context. It lets an agent answer "what happened last time?" and reuse what worked. LLMs don't have it built in: the agent's code saves episodes outside the model and retrieves the relevant ones into the prompt. The systems compared below differ on how each event keeps its time and outcome. Hindsight stores the time each event occurred; Mem0 stores each memory with the metadata you send; Zep keeps each source episode and stores the time a fact became invalid. Their docs were checked on 6 to 11 December 2026. On 11 December 2026 the Hindsight retain docs (the five retain modes and the mission heading), the Hindsight 7 December post (every number quoted on this page matches), Mem0's comparison page (94.4, 92.5, 64.1 and 48.6) and the Mem-∞ abstract (95.0, 77.0 and "above Hindsight, Zep and Mem0") were read again. On 10 December the EMemBench abstract was read again.
