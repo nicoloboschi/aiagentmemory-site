@@ -1,15 +1,15 @@
 # Ollama Launch Codex (2026): Local Models Setup and Memory
 
-> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama's Codex page re-read 11 December 2026; Hindsight's Codex sdebench numbers, dated.
+> ollama launch codex starts OpenAI's Codex CLI on Ollama's local or cloud models. Also codex --oss, the 64k context rule, and how memory works. Ollama's Codex page re-read 12 December 2026; Hindsight's Codex sdebench numbers, dated.
 
-Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/codex-ollama/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 11 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
+**`ollama launch codex`** runs OpenAI's Codex CLI against a model that Ollama serves, either on your own machine or in Ollama's cloud. As of 12 December 2026, Ollama's Codex page says you can start it with one command, `ollama launch codex`, or with `codex --oss`, which uses Ollama as the local provider. Codex still edits your files and runs your commands. The model decides how well it does that, so pick one that handles tool calls.
 
 ## Quick setup
 
-Ollama's Codex integration page (docs.ollama.com/integrations/codex, re-read 11 December 2026: the commands, the `--config` and `--restore` flags, the 64k note, web search through `ollama signin`, and the profile file all match) gives two ways in. Install the Codex CLI first; the page uses `npm install -g @openai/codex`.
+Ollama's Codex integration page (docs.ollama.com/integrations/codex, re-read 12 December 2026: the commands, the `--config` and `--restore` flags, the 64k note, web search through `ollama signin`, and the profile file all match) gives two ways in. Install the Codex CLI first; the page uses `npm install -g @openai/codex`.
 
 The launch command sets up Codex for you:
 
@@ -115,7 +115,7 @@ Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS
 
 If you want facts to carry across sessions and tools, a separate memory store is the usual route. [Hindsight](https://github.com/vectorize-io/hindsight) is one option. Its Coding Agents package covers Codex CLI, along with 21 other CLI agents. Install it from your repo folder with `npx @vectorize-io/hindsight-coding-agents install all`, or name one agent, per the [Hindsight coding agents docs](https://hindsight.vectorize.io/sdks/integrations/coding-agents), read 2026-11-12. For Codex alone, `npx @vectorize-io/hindsight-coding-agents install codex` adds three hooks in `~/.codex/hooks.json` and an MCP entry in `config.toml`. On a terminal the installer asks where memory lives: Hindsight Cloud, a server you run, or a local daemon on this machine (Hindsight's coding-agents page, read 8 December 2026). For a fully local setup, pick the server you run or the local daemon, not Cloud. Hindsight's page says the hooks need `codex_hooks = true`. OpenAI's hooks page (read 8 December 2026) says hooks are enabled by default, turned off with `[features]` and `hooks = false`, and that `codex_hooks` still works as a deprecated alias. OpenAI's config reference lists the same key. Check that the hooks fire on your Codex version before you rely on them. Each repo gets its own memory bank, and every agent in that package shares it.
 
-Hindsight's README lists Ollama among its 25+ LLM providers. So if you host the Hindsight server yourself, its memory writes can run on a local Ollama model. Hindsight 1.3.1 (2 December 2026) also fixed consolidation stalls with Ollama, per its release notes. The newest server release is 1.3.2 (10 December 2026, GitHub release in hindsightai/hindsight). Its Coding Agents package covers 22 CLI agents, Codex CLI among them. This page did not test how well a small local model extracts facts, so check the result on your own sessions.
+Hindsight's README lists Ollama among its 25+ LLM providers. So if you host the Hindsight server yourself, its memory writes can run on a local Ollama model. Hindsight 1.3.1 (2 December 2026) also fixed consolidation stalls with Ollama, per its release notes. The newest server release is 1.3.2 (10 December 2026, GitHub release in hindsightai/hindsight). Its Coding Agents package covers 22 CLI agents, Codex CLI among them. The 1.3.2 release notes also make reflect treat Ollama's context overflow as an overflow, and send images to Ollama in Ollama's own API format. This page did not test how well a small local model extracts facts, so check the result on your own sessions.
 
 Where Hindsight fits, with its sourced strengths:
 
@@ -149,6 +149,10 @@ Sources: [Ollama, Codex integration](https://docs.ollama.com/integrations/codex)
 ### What is the difference between ollama launch codex and codex --oss?
 
 ollama launch codex refreshes Ollama's model list and starts Codex on its own Ollama profile. codex --oss only tells Codex to use Ollama as the model provider, and you name the model yourself with -m. Use ollama launch codex --config to save the setup without starting Codex. Ollama's Codex page, read 7 December 2026, describes both.
+
+### What is ollama codex?
+
+It is not a separate product. People use the phrase for running OpenAI's Codex CLI on Ollama's models. Run ollama launch codex to set it up and start it, or codex --oss -m <model> to name the model yourself. Ollama's Codex page, re-read 12 December 2026, gives both commands and the 64k context note.
 
 ### How do I run Codex CLI with Ollama?
 

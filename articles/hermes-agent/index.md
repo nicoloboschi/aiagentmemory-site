@@ -2,12 +2,12 @@
 
 > Install Hermes Agent with one command on Linux, macOS, WSL2 or Windows PowerShell, run hermes setup, and set up its memory and Hindsight plugin. Sourced from the official docs, checked 2026-12-11.
 
-Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/hermes-agent/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Hermes Agent** is Nous Research's open-source (MIT) AI agent, as of 11 December 2026. You install it with one command (`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash` on Linux, macOS or WSL2), then run `hermes setup`. It runs in your terminal and in chat apps such as Telegram, Discord and Slack. You can switch its model with one command, and it saves skills and notes from past work. Its built-in memory is two small text files plus a searchable log of past sessions. For a larger memory layer, you can add an external provider such as [Hindsight](https://github.com/vectorize-io/hindsight), which is also MIT-licensed.
 
-This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 11 December 2026: the installer addresses, the latest stable release (v1.0.2, published 11 December 2026 at 08:05 UTC, on the GitHub API) and the memory docs. v1.0.0 (8 December 2026) moved the ByteRover and RetainDB memory providers into Hermes Labs plugins. Canary builds are test builds, not releases. Every release's memory change is listed in the [hermes agent release notes](/articles/hermes-agent-release-notes-memory/).
+This guide covers the install, first run, gateway, updates and memory. The official docs are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/). Checked on 11 December 2026: the installer addresses. Checked on 12 December 2026 (03:37 UTC): the latest stable release, still v1.0.2 (published 11 December 2026 at 08:05 UTC, on the GitHub API), and the memory docs. v1.0.0 (8 December 2026) moved the ByteRover and RetainDB memory providers into Hermes Labs plugins. Canary builds are test builds, not releases. Every release's memory change is listed in the [hermes agent release notes](/articles/hermes-agent-release-notes-memory/).
 
 **Hermes agent in short:** install it with the one-line script below, run `hermes setup` (or `hermes setup --portal` for a single Nous Portal sign-in that covers a model and four tools), and keep its built-in memory on. Add the Hindsight plugin only when you need a store the agent can search across many sessions.
 
@@ -135,7 +135,7 @@ In this test Hindsight beats Hermes's built-in memory on accuracy (69.50% agains
 - In the v1.2.0 plugin release notes, retries for failed saves live only in memory. If the Hindsight server is down and Hermes crashes, those saves are lost.
 - Kanban workers and sub-agents created by `delegate_task` are not saved to memory, per the same release notes.
 - Hindsight does not replace the built-in files. Both run side by side.
-- More context per retrieval: by Mem0's measurement, Hindsight returns 23.9K tokens on LongMemEval, against 6.7K for Mem0 on the same test (3.6 times more). On BEAM 1M it is 43.6K. Lower `recall_max_tokens` if that is too much for your prompt.
+- More context per retrieval: by Mem0's measurement, Hindsight returns 23.9K tokens on LongMemEval, against 6.7K for Mem0 on the same test (3.6 times more). On BEAM 1M it is 43.6K. Lower `recall_max_tokens` if that is too much for your prompt. Hermes's own memory docs (read 12 December 2026) say an external provider returns its full prefetched context by default, up to a ceiling of 10 times `hooks.output_spill.max_chars` (at least 100,000 characters), and tell you to prefer the provider's own recall budget when it has one.
 - What the provider sees (Hermes's memory providers page, read 11 December 2026, applies to every provider): each turn, tool output included, goes to the provider. Secrets with a known shape are masked first, even with `security.redact_secrets: false`. A password with no known shape is not caught. Hindsight can keep the store on your own machine (`local_external` or `local_embedded`). Its fact extraction still calls an LLM, though: `local_embedded` needs an LLM key, and a local model through Ollama is the way to keep that call local too.
 
 For a full comparison of how Hermes and OpenClaw handle memory, see [OpenClaw vs Hermes Agent memory](/articles/openclaw-vs-hermes-agent-memory/). New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/). For the plugin, see [Hermes Agent plugins](/articles/hermes-agent-plugins/).
