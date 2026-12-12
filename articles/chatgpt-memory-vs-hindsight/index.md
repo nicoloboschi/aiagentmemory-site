@@ -2,12 +2,12 @@
 
 > ChatGPT memory (saved memories, chat history, memory summary) vs Hindsight, an open-source memory server for your own agent. What OpenAI's Memory FAQ says (read 2026-12-09), what Hindsight stores, the limits of each, and which one fits.
 
-Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/chatgpt-memory-vs-hindsight/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**Short answer (checked 11 December 2026):** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
+**Short answer (checked 12 December 2026):** ChatGPT memory is for you as a ChatGPT user. It works with no setup, and you manage it in the app. Hindsight is for an agent you build. It is a memory server your code calls, you control where the data lives, and you can run it yourself. If you only use ChatGPT, keep ChatGPT memory. If you build an agent that must remember things across its own sessions, look at Hindsight.
 
-Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 8, 9, 10 and 11 December 2026 via the Jina reader; on 11 December the temporary-chat section adds the Unpersonalized choice; on 10 December it adds the Dot note and the Improved Memory wording; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
+Sources: OpenAI's [Memory in ChatGPT help page](https://help.openai.com/en/articles/8590148-memory-faq) (read 2026-11-29, again 5 and 6 December, and on 8, 9, 10, 11 and 12 December 2026 via the Jina reader (12 December: the wording of the deletion, temporary-chat, training and Dot rules is unchanged); on 11 December the temporary-chat section adds the Unpersonalized choice; on 10 December it adds the Dot note and the Improved Memory wording; the deletion rules, temporary-chat rule and Regulated Workspace default still match), OpenAI's [Projects in ChatGPT help page](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) (read 6 December 2026), and the [Hindsight README](https://github.com/vectorize-io/hindsight) and [docs](https://hindsight.vectorize.io/) (checked in October and November 2026; the Hindsight coding-agents and Hermes pages were re-read 2026-11-29).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 10 December 2026).
 
@@ -20,21 +20,21 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 | **Setup** | Turn it on in Settings, Personalization, Memory | Run a server (one `docker run` from the README) or sign up for Hindsight Cloud, then connect your agent |
 | **What it remembers from** | Past chats, saved memories, custom instructions, saved files, connected apps such as Gmail (depends on plan and region) | Whatever your agent sends it with `retain`: facts, experiences, observations, mental models |
 | **How it is read back** | ChatGPT chooses what is relevant to each reply | Your agent calls `recall` (semantic, keyword, graph and time search) or `reflect` (a reasoned answer) |
-| **Documents** | Files in Library or Space can feed memory, per OpenAI's Memory help page | Knowledge banks (since Hindsight v1.3.0, 24 November 2026) keep PDFs and Office files as written and are kept apart from memory; on Cloud, a search costs $2 per 1,000, or $4.50 with reranking (hindsight.ai/pricing, read 10 Dec 2026) |
+| **Documents** | Files in Library or Space can feed memory, per OpenAI's Memory help page | Knowledge banks (since Hindsight v1.3.0, 24 November 2026) keep PDFs and Office files as written and are kept apart from memory; on Cloud, a search costs $2 per 1,000, or $4.50 with reranking (hindsight.ai/pricing, re-read 12 Dec 2026) |
 | **Where data lives** | OpenAI's service | Your machine or server, or Hindsight Cloud |
 | **Review and delete** | Memory settings, memory summary, Sources panel | Through the API, the web UI, or by deleting the bank |
-| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 9 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, read 10 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
+| **Cost** | Part of ChatGPT; memory features vary by plan and region (OpenAI's Memory help page, read 9 Dec 2026) | Self-hosting is free (MIT). Cloud is usage-based: $5 of free credit for new accounts, then retain $10 and recall $0.75 per 1M tokens (hindsight.ai/pricing, re-read 12 Dec 2026). Retain calls an LLM; recall uses embedding and rerank models; reflect calls an LLM and is billed per call |
 
-## Checked numbers (10 December 2026)
+## Checked numbers (12 December 2026)
 
 | Item | Value | Source, read 10 Dec 2026 |
 |---|---|---|
-| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing, read 10 Dec 2026 |
+| Hindsight free credit | $5 for new accounts | hindsight.ai/pricing, re-read 12 Dec 2026 |
 | Hindsight retain | $10 per 1M tokens | hindsight.ai/pricing |
 | Hindsight recall | $0.75 per 1M tokens | hindsight.ai/pricing |
 | Hindsight reflect | $0.05 per call | hindsight.ai/pricing |
 | Hindsight storage | Memories free for 30 days, then $0.25 per 1M tokens a month | hindsight.ai/pricing |
-| Hindsight knowledge banks (documents) | Search $2 per 1,000 ($0.002 a search), or $4.50 per 1,000 with the optional reranking; ingest $0.25 per 1M tokens; storage $0.10 per 1M tokens a month after the first 30 days | hindsight.ai/pricing, read 10 Dec 2026 (the reranked price also matches the knowledge-bank post of 24 Nov 2026) |
+| Hindsight knowledge banks (documents) | Search $2 per 1,000 ($0.002 a search), or $4.50 per 1,000 with the optional reranking; ingest $0.25 per 1M tokens; storage $0.10 per 1M tokens a month after the first 30 days | hindsight.ai/pricing, re-read 12 Dec 2026 (the reranked price also matches the knowledge-bank post of 24 Nov 2026) |
 | Hindsight self-hosting | Free, MIT, no usage limits and no telemetry, per its pricing FAQ | hindsight.ai/pricing |
 | ChatGPT memory price | No separate price on the help page; features depend on plan and region | OpenAI Memory help page |
 | Deleted saved memories | OpenAI may keep logs for up to 30 days for safety and debugging | OpenAI Memory help page |
@@ -68,7 +68,7 @@ The other direction exists. A third-party memory store can be added to ChatGPT a
 - **Export.** Hindsight can export a whole bank (facts, observations, mental models, bank settings) to a transfer archive and import it on another server. Import re-embeds the facts with no LLM extraction. The archive is Hindsight's own format, not a standard. The ChatGPT memory help page describes no export.
 - **Coding agents.** One npm package, `@vectorize-io/hindsight-coding-agents`, installs memory into 22 CLI agents, Codex CLI and Claude Code among them (Hindsight's coding-agents page, read 12 Nov 2026). OpenAI's Memory help page describes no link between ChatGPT memory and those tools.
 - **Facts that change.** Consolidation refines an observation instead of overwriting it, and each observation keeps a proof count, the number of facts behind it. Consolidation runs after each retain and can be turned off with `HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false`.
-- **Structure you can query.** Hindsight extracts facts, times, entities and relations, and builds observations and mental models. `reflect` answers a question by reasoning over the bank.
+- **Structure you can query.** Hindsight extracts facts, times, entities and relations, and builds observations and mental models. `reflect` answers a question by reasoning over the bank. Since v1.3.2 (GitHub release, 10 December 2026) mental models have hybrid search, and an MCP tool, `search_mental_models`, lets an assistant query them directly.
 - **Memory defense.** An opt-in scan checks each retained item against 45 secret and PII patterns and redacts or blocks a match before it is stored. It is off until you turn it on per bank. Hindsight's docs say the open-source version has it, but its pricing page lists it under Enterprise (both read 10 December 2026). ChatGPT memory has no equivalent setting that its help page describes.
 
 ## What ChatGPT memory does that Hindsight does not
@@ -158,7 +158,7 @@ No import tool exists for it, and OpenAI's Memory help page describes no export.
 
 ### How much does ChatGPT memory cost compared with Hindsight?
 
-ChatGPT memory has no separate price: it comes with your ChatGPT plan, and OpenAI's Memory help page (read 11 December 2026) lists no fee for it, only that features vary by plan and region. Hindsight is free to self-host under MIT. Hindsight Cloud is pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, with $5 of free credit for new accounts (hindsight.ai/pricing, read 10 December 2026). Retain calls an LLM, so your own model bill is on top.
+ChatGPT memory has no separate price: it comes with your ChatGPT plan, and OpenAI's Memory help page (read 11 December 2026) lists no fee for it, only that features vary by plan and region. Hindsight is free to self-host under MIT. Hindsight Cloud is pay as you go: retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, with $5 of free credit for new accounts (hindsight.ai/pricing, re-read 12 December 2026). Retain calls an LLM, so your own model bill is on top.
 
 ### Does ChatGPT memory train OpenAI's models?
 
