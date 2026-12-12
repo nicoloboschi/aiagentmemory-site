@@ -81,7 +81,7 @@ Limits to know:
 
 **Does Hermes Agent have an npm package?** An npm package named `hermes-agent` exists, but its repository is a third-party wrapper, so we did not count it. See the methodology below.
 
-**What is the newest release of the big three?** On 12 December 2026 at 02:54 UTC, from each project's GitHub releases API (latest stable): Claude Code v2.1.346 (11 December 2026, 19:54 UTC), Codex CLI rust-v0.177.3 (11 December 2026, 23:26 UTC) and Gemini CLI v0.73.0 (8 December 2026, 22:45 UTC). OpenClaw's latest stable is v2026.12.9 (11 December 2026, 21:59 UTC). Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
+**What is the newest release of the big three?** On 12 December 2026 at 02:54 UTC, from each project's GitHub releases API (latest stable): Claude Code v2.1.346 (11 December 2026, 19:54 UTC), Codex CLI rust-v0.177.3 (11 December 2026, 23:26 UTC) and Gemini CLI v0.73.0 (8 December 2026, 22:45 UTC). OpenClaw's latest stable is v2026.12.10 (12 December 2026, 03:48 UTC). Checked again at 08:12 UTC: Claude Code, Codex CLI and Gemini CLI had no newer release than the ones above. Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
 
 ## Methodology
 
