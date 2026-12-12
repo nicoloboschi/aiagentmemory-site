@@ -141,7 +141,7 @@ It also leads Mem0 on long histories. On BEAM, a test with up to 10 million toke
 
 ### Coding agents
 
-Most memory vendors now ship plugins for Claude Code, Codex and Cursor. **Hindsight**'s `@vectorize-io/hindsight-coding-agents` package covers 22 CLI agents, including Claude Code, Codex CLI, Cursor CLI, GitHub Copilot CLI, opencode and Cline. It builds a per-repo bank from git history and past sessions, and injects it as the agent starts. Others include Supermemory (open-source plugins), Cognee (Claude Code and Codex plugins), Honcho, and Mem0 (agent skills). Letta Code is itself a coding-capable agent harness. [claude-mem](/articles/claude-mem/) is a free plugin that records Claude Code sessions in a local store; its limits and cost are on its own page. The right pick here usually depends on whether you want local storage or a cloud account. See [AI coding agent memory](/articles/ai-coding-agent-memory/) and [AI memory MCP servers](/articles/ai-memory-mcp-server/).
+Most memory vendors now ship plugins for Claude Code, Codex and Cursor. **Hindsight**'s `@vectorize-io/hindsight-coding-agents` package covers 22 CLI agents, including Claude Code, Codex CLI, Cursor CLI, GitHub Copilot CLI, opencode and Cline. It builds a per-repo bank from git history and past sessions, and injects it as the agent starts. Others include Supermemory (open-source plugins), Cognee (Claude Code and Codex plugins), Honcho, and Mem0 (agent skills). Letta Code is itself a coding-capable agent harness. [claude-mem](/articles/claude-mem/) is a free plugin that records Claude Code sessions in a local store; its limits and cost are on its own page. Its README (read 12 December 2026) says it works with Claude Code, Codex, Cursor, OpenCode and 11 more agents, and that Copilot CLI, Goose, Roo Code, Warp, Zed and Amp can search its memory but their sessions aren't recorded. The right pick here usually depends on whether you want local storage or a cloud account. See [AI coding agent memory](/articles/ai-coding-agent-memory/) and [AI memory MCP servers](/articles/ai-memory-mcp-server/).
 
 ### Many users, agents and groups
 
@@ -185,7 +185,7 @@ For what each memory product charges, plan by plan, see [AI memory pricing](/art
 
 ### What is the best AI memory framework?
 
-There isn't one winner. Hindsight is a strong choice for long histories and for a fully open-source server, and its Coding Agents package covers 22 CLI agents, more than the 15 that claude-mem's README lists. Mem0 and Supermemory are quick to add for chat personalization, Zep and Graphiti fit facts that change over time, LangMem fits LangGraph apps, Letta fits agents that manage their own memory, and Cognee fits knowledge graphs built from documents. Pick by use case, license and hosting needs, then test on your own data. Checked 10 December 2026.
+There isn't one winner. Hindsight is a strong choice for long histories and for a fully open-source server, and its Coding Agents package covers 22 CLI agents, more than the 15 that claude-mem's README lists (it names Claude Code, Codex, Cursor, OpenCode and 11 more). Mem0 and Supermemory are quick to add for chat personalization, Zep and Graphiti fit facts that change over time, LangMem fits LangGraph apps, Letta fits agents that manage their own memory, and Cognee fits knowledge graphs built from documents. Pick by use case, license and hosting needs, then test on your own data. Checked 12 December 2026.
 
 ### What is the best AI agent memory in 2026?
 

@@ -119,6 +119,18 @@ If your notes are journals or running logs that you keep appending to, switch to
 
 More options are compared on [AI memory MCP servers](/articles/ai-memory-mcp-server/).
 
+## Obsidian's AI plugins: which ones remember
+
+Three community plugins put a model next to your notes. They do different jobs, so read the README of the one you try. Each row is from that plugin's own README, read 12 December 2026.
+
+| Plugin | What it does with your notes | Memory | Models | Source |
+|---|---|---|---|---|
+| [Smart Connections](https://github.com/brianpetro/obsidian-smart-connections) | Builds embeddings of your vault on your machine by default. Chat moved to [Smart Chat](https://smartconnections.app/smart-chat/?utm_source=connections-readme), a separate plugin | None named in the README | A local embedding model is built in; cloud and local chat models are in Smart Chat Pro | Its README |
+| [Obsidian Copilot](https://github.com/logancyang/obsidian-copilot) | Chat and agents that inspect notes, use tools and create files; Projects add Markdown context | None named in the README | Its own hosted models, your own key, or a local model | Its README |
+| [Hindsight's Obsidian plugin](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) | Syncs your vault one way into a Hindsight memory bank and answers with citations to the notes (beta) | Yes: a bank of the synced notes; chat is not stored unless you turn that on | A Hindsight server, which can run Ollama, LM Studio or llama.cpp | Plugin README |
+
+If you want the agent to remember facts and conversations across sessions, only the last row names that feature. The first two are for searching and chatting with the notes you already have. Hindsight's plugin has the limits listed above: it is beta, and each synced note can cost a model call.
+
 ## LLM wiki vs RAG vs memory servers
 
 | | LLM wiki (Obsidian) | RAG over documents | Agent memory server |
@@ -148,6 +160,7 @@ Anthropic tested the same pattern at scale in November 2026: a wiki that Claude 
 | The Obsidian plugin is in beta, one-way sync, chat not stored by default, headless `hindsight-obsidian-sync` command | [Plugin README](https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/obsidian) | 8 Dec 2026; re-read 12 Dec 2026 (beta, BRAT, one-way sync, "Remember conversations" off by default, Exclude tags, Date facts by) |
 | Exclude tags keeps notes tagged `private` out of the bank; the API URL default is `https://api.hindsight.vectorize.io`, and `http://localhost:8888` for a self-hosted server | The same plugin README, settings table | 10 Dec 2026 |
 | Obsidian CLI needs the current installer, the Command line interface switch in Settings → General, and the app running | [obsidian.md/cli](https://obsidian.md/cli) | 10 Dec 2026; re-read 11 and 12 Dec 2026, same text |
+| Smart Connections builds local embeddings by default and moved its chat to Smart Chat; Obsidian Copilot runs chat and agents with your own key or a local model; neither README names a memory feature | Their GitHub READMEs, [Smart Connections](https://github.com/brianpetro/obsidian-smart-connections) and [Obsidian Copilot](https://github.com/logancyang/obsidian-copilot) | 12 Dec 2026 |
 
 The gist is an idea, not a tool, so none of these rows is a benchmark. The Claude wiki test in the section above is the only measured result on this page.
 
@@ -207,4 +220,8 @@ The wiki pattern can. Any agent that reads and writes files in your vault works 
 ### Can I keep private notes out of Hindsight?
 
 Yes. In the plugin settings, Exclude tags keeps any note whose frontmatter tags include a tag you name, such as private, out of the memory bank, and removes it if it was already synced. Include and exclude folder settings limit what syncs at all. The headless sync command has the same tag filter, --exclude-tag. These are the plugin README's settings, checked 10 December 2026. Hindsight also has an opt-in Memory Defense setting for each bank: it scans every retain against 45 secret and PII patterns and redacts or blocks a match before storage. We did not check whether the plugin's sync goes through that scan, and Hindsight's pricing page lists Memory Defense under Enterprise, so check your plan before you rely on it.
+
+### Which Obsidian plugin puts an LLM in my notes?
+
+Three community plugins do it, each checked from its own README on 12 December 2026. Smart Connections builds embeddings of your vault on your machine by default, and its chat moved to a separate plugin, Smart Chat; its README names no memory feature. Obsidian Copilot runs chat and agents over your vault with your own key or a local model; its README names no memory feature either. Hindsight's plugin syncs notes into a memory bank that answers with citations (beta). Use the first two to search and chat with your notes, and the Hindsight plugin when answers should build on what you saved before.
 
