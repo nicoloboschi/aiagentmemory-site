@@ -158,6 +158,18 @@ Most memory products store only what the agent learns from chats. Hindsight, Sup
 
 Read the table as what each product stores, not as a score. Hindsight's knowledge-bank results (85% against 75% and 71%) come from its own support-agent test, run by Vectorize, so they are its claim. Its limit: a knowledge bank does not learn about people, so chats and user facts stay in a memory bank.
 
+## Managed RAG and managed memory, side by side
+
+The big clouds sell both, and each keeps them as two products. Rows below come from each vendor's own docs, read 12 December 2026.
+
+| Vendor | Managed RAG: your documents | Managed memory: what the agent learns | What the vendor says |
+|---|---|---|---|
+| Google Cloud | [RAG Engine](https://cloud.google.com/vertex-ai/generative-ai/docs/rag-overview) "creates an index called a corpus" over the data you add, and retrieves from it | [Memory Bank](https://cloud.google.com/agent-builder/memory-bank/overview) "enables agents to have persistent memory and recall information across multiple sessions" | Two products, one for shared data and one for agent memory |
+| AWS | [Knowledge Bases for Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html): you connect data sources, and Bedrock manages embedding and reranking | [AgentCore Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html): long-term memory "automatically extracts and stores key insights from conversations across multiple sessions, including user preferences, important facts, and session summaries" | Its short-term memory keeps turn-by-turn context within one session |
+| OpenAI | [File search](https://platform.openai.com/docs/guides/tools-file-search): a hosted tool that searches "vector stores" of files you upload, by semantic and keyword search | [ChatGPT memory](https://help.openai.com/en/articles/8590148-memory-faq) is a ChatGPT feature for end users: it "can remember relevant preferences and details from your chats and other available sources" | No memory API for developers in these docs; the developer side is file search |
+
+Reading the table: the RAG side indexes documents and searches them. The memory side extracts facts and summaries from conversations. Each vendor keeps the two in separate products, so the practical rule is the one above: documents go in the RAG store, and what the user said goes in the memory store.
+
 ## How to use RAG and agent memory together
 
 Most production assistants need both. RAG answers "what's true in general?" (the refund policy). Memory answers "what's true about this user?" (their flight was cancelled last week). The usual pattern is two stores, searched in parallel, with results placed in separate sections of the prompt.

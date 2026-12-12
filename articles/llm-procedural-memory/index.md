@@ -34,7 +34,7 @@ LangGraph's docs add a practical note: agents rarely change their weights or cod
 
 ## How skill files load
 
-The open Agent Skills format, a folder with a `SKILL.md` file, sets out three stages (per the [Agent Skills specification](https://agentskills.io/specification), read 2026-11-29):
+The open Agent Skills format, a folder with a `SKILL.md` file, sets out three stages (per the [Agent Skills specification](https://agentskills.io/specification), read 12 December 2026: the ~100-token, under-5,000-token and under-500-line limits all still stand):
 
 - **Metadata, about 100 tokens:** the `name` and `description` fields load at startup for every skill. This is how the agent knows which skill exists.
 - **Instructions, under 5,000 tokens recommended:** the full `SKILL.md` body loads only when the skill is activated.
@@ -226,7 +226,7 @@ Claude Code reads personal skills from ~/.claude/skills/ and project skills from
 
 ### What is progressive disclosure for AI agent skills?
 
-It is how an agent loads a skill in three steps, so a long library costs little. The name and description (about 100 tokens) load at startup for every skill. The full SKILL.md body (under 5,000 tokens recommended) loads only when the task matches. Bundled scripts and reference files load only when needed. The Agent Skills specification sets out these three levels (read 29 November 2026). The catch: a skill the agent never matches is never used, so its description decides whether the procedure helps.
+It is how an agent loads a skill in three steps, so a long library costs little. The name and description (about 100 tokens) load at startup for every skill. The full SKILL.md body (under 5,000 tokens recommended) loads only when the task matches. Bundled scripts and reference files load only when needed. The Agent Skills specification sets out these three levels (read 12 December 2026). The catch: a skill the agent never matches is never used, so its description decides whether the procedure helps.
 
 ### What do the Wang et al. papers say about procedural memory?
 
