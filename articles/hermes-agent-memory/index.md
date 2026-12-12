@@ -1,6 +1,6 @@
 # Hermes Agent Memory: 2,200-Char Limit and Full Fix (2026)
 
-> Hermes agent memory uses MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its 9 memory providers and why Hermes forgets.
+> Hermes agent memory uses MEMORY.md (2,200 chars) and USER.md (1,375 chars), loaded once per session. If it says memory is full, the store hit that limit and new adds fail until the agent consolidates it. Also covers its external memory providers and why Hermes forgets.
 
 Source: https://aiagentmemory.org/articles/hermes-agent-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
