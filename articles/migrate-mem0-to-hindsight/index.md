@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**As of 11 December 2026, there is no official migration tool from Mem0 to Hindsight.** Hindsight's full documentation (read 8 December 2026) does not mention Mem0, and Mem0's documentation index does not mention Hindsight. You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. By default each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. If you need the exact wording, set the bank to `chunks` mode first: it stores the text as-is with no LLM call (see the FAQ below). This page shows the steps, the field mapping, and what does not carry over.
+**As of 12 December 2026, there is no official migration tool from Mem0 to Hindsight.** Hindsight's full documentation (read 8 December 2026) does not mention Mem0, and Mem0's documentation index does not mention Hindsight. You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. By default each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. If you need the exact wording, set the bank to `chunks` mode first: it stores the text as-is with no LLM call (see the FAQ below). This page shows the steps, the field mapping, and what does not carry over.
 
 ## How to switch from Mem0 to Hindsight in six steps
 
