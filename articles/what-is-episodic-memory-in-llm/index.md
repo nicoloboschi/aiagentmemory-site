@@ -239,7 +239,7 @@ Not quite. Chat history is the raw log of every message, in order, and it grows 
 
 ### Does Hindsight have episodic memory?
 
-Hindsight keeps a separate type for the agent's own experiences, next to world facts, observations and mental models. It records when an event occurred (for example 'Alice got married in June 2024'), and when it was told the fact. Recall can filter by time range. Two limits: retain extracts facts by default, so the event's wording is not kept unless you use the verbatim or chunks mode; and with a tight retain mission, extraction can return no facts, so the document is stored but cannot be recalled. Sources: Hindsight's retain docs, read 8 and 9 December 2026 (developer/retain, 'Understanding Time' and the mission note; the mission wording was re-checked on 9 December). Its benchmark scores are vendor-run.
+Hindsight keeps a separate type for the agent's own experiences, next to world facts, observations and mental models. It records when an event occurred (for example 'Alice got married in June 2024'), and when it was told the fact. Recall can filter by time range. Two limits: retain extracts facts by default, so the event's wording is not kept unless you use the verbatim or chunks mode; and with a tight retain mission, extraction can return no facts, so the document is stored but cannot be recalled. Sources: Hindsight's retain docs, read 12 December 2026 ('When You Learned It' for the occurred-and-told split, and 'When a mission excludes everything in a document' for the zero-memory case). Its benchmark scores are vendor-run.
 
 ### Which benchmarks test episodic memory in agents?
 
