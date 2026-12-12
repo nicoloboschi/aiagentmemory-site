@@ -76,7 +76,7 @@ The entry describes these as part of the chat list. It doesn't say they change w
 
 ## Janitor memory and context changes in 2026, dated
 
-Janitor's [changelog](https://janitorai.com/news/changelog/), read 11 December 2026. Only the entries that touch memory or context are listed. None gives a new context size except the January test note.
+Janitor's [changelog](https://janitorai.com/news/changelog/), read 12 December 2026. Only the entries that touch memory or context are listed. None gives a new context size except the January test note.
 
 | Date (2026) | Change | What it means for memory |
 |---|---|---|
@@ -86,6 +86,7 @@ Janitor's [changelog](https://janitorai.com/news/changelog/), read 11 December 2
 | 19 Aug | A chat memory test "leaked" to every user; memory is back to normal | "Memory replaces old messages" is now opt-in and off by default |
 | 20 Aug | Deleting a message that memory covered also cleared the memory; fixed, and memory restored on about 15,000 chats. Also fixed: long memories that failed to summarize with a "context exceeds the limit" error (20 August entry, read 11 Dec 2026) | Memories made after 18 August that had been overwritten are not restored |
 | 27 Oct | Chat list redesign: rename chats, short chat summaries (off by default) | Summaries do not change what the bot reads |
+| 1 Nov | JLLM replies failing or timing out on the regular model; Janitor says it is "moving things around" | No context change; the changelog gives no cause or fix date |
 | 4 Dec | Custom character bio layouts (newest entry) | No memory change |
 
 ## What to put in Chat Memory
@@ -108,7 +109,7 @@ Its tips: keep one verb tense, because switching "confuses the model's understan
 3. **Refresh it with summaries** every so often, using "summarize since last update" or an out-of-character recap.
 4. **Decide on the replace toggle.** Leave "memory replaces old messages" off for the most faithful replies; turn it on only in very long chats where you'd rather keep more history summarized.
 5. **Start a new chat when it degrades.** If the bot repeats itself or loses the plot, the help center suggests a fresh chat that carries over only the essentials.
-6. **Consider more context.** Janitor+ includes '5x more context for better memory', per its subscription FAQ, but gives no token figure. A proxy to an external model uses that model's own window.
+6. **Consider more context.** Janitor+ includes '5x more context for better memory', per [Janitor's subscription FAQ](https://help.janitorai.com/en/article/faq-subscription-janitorai-1o8ccf2/) (updated 25 June 2026, read 12 December 2026), but gives no token figure. A proxy to an external model uses that model's own window.
 7. **Use scripts for lore.** Janitor's help center describes scripts as "sticky notes that appear just for the current message": an entry loads when its keywords appear in the chat, so it is not sent with every message the way permanent tokens are. Both sides of the chat can trigger it by default; set the depth to 1 if only you should (What Are Scripts, read 7 December 2026).
 8. **Try shorter replies if the bot runs long.** Janitor+ users on web can turn on the jllm-short beta in Janitor+ settings (26 June 2026 changelog). Bot replies count as temporary tokens, so shorter replies leave more of the window for your chat.
 
