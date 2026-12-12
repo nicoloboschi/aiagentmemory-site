@@ -204,7 +204,7 @@ Yes, with limits. A Team Bot can learn things for the whole team, but the owner 
 
 ### How do I improve my Grok Bot's memory?
 
-Tell the Bot a lasting rule in chat and ask it to remember, for example 'From now on, never send external messages without approval.' Personal Bots have no settings page for rules, so chat is the place to change them (xAI's Bots page, read 7 December 2026). Put the Bot's job, sources and approval limits in its first message, and ask it to remember them. Check what it saved with 'What do you remember about me?', and correct stale facts with 'That's out of date.'
+Tell the Bot a lasting rule in chat and ask it to remember, for example 'From now on, never send external messages without approval.' xAI's Bots page (read 12 December 2026) says the Bot keeps lasting rules in its memory, and that personal Bots no longer have a description or a Bot settings page: to change what a Bot does, tell it in chat. Put the Bot's job, sources and approval limits in its first message, and ask it to remember them. Check what it saved with 'What do you remember about me?', and correct stale facts with 'That's out of date.'
 
 ### Does claude-mem send Grok Bot memories to a server?
 
