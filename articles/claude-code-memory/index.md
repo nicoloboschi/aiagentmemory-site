@@ -17,7 +17,7 @@ Source: https://aiagentmemory.org/articles/claude-code-memory/ · Updated 2026-1
 | `MEMORY.md` over its limit | The write still succeeds, but Claude gets an error to rewrite the index, because everything past the limit is dropped on the next load | Claude Code memory docs, "How it works" (read 11 Dec 2026) |
 | Path-scoped rules, budget per `paths` list | 1,000 expanded glob patterns and 4 MiB; each brace group multiplies the patterns | Claude Code memory docs, "Path-specific rules" (read 11 Dec 2026) |
 | Latest Claude Code release read | 2.1.346 (11 Dec 2026, 19:54 UTC; read 12 Dec 2026): no change to auto memory in its notes; it fixes "Prompt is too long" after a large CLAUDE.md change and moves background MCP results over 50,000 characters into a file. Before it, 2.1.345 (10 Dec 2026, 22:04 UTC): turning auto memory off also stops saves in open conversations. Then 2.1.341 (9 Dec, 20:25 UTC; RAM use and faster compaction only), 2.1.340 (8 Dec, 22:05 UTC) and 2.1.339 (7 Dec, 21:23 UTC) | Claude Code GitHub releases API, read 11 Dec 2026 |
-| claude-mem GitHub stars | 122,613 (GitHub API, read 12 Dec 2026); 122,582 on 11 Dec (about 16:15 UTC); 122,479 on 10 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
+| claude-mem GitHub stars | 122,664 (GitHub API, 12 Dec 2026, about 13:50 UTC); 122,582 on 11 Dec (about 16:15 UTC); 122,479 on 10 Dec; 101,326 on 17 Oct 2026 | GitHub API for thedotmack/claude-mem |
 
 Each Claude Code session starts with an empty context window, so anything Claude should know has to come from a file that loads back in. This page covers how Claude Code's built-in memory works, from Anthropic's [Claude Code memory docs](https://code.claude.com/docs/en/memory), then the add-on options and how they compare. Claude Code facts were re-checked on 12 December 2026 against Anthropic's memory docs. For how other coding agents (Cursor, Copilot) handle memory, see [AI coding agent memory](/articles/ai-coding-agent-memory/), or [GitHub Copilot Memory](/articles/github-copilot-memory/) for Copilot's citation-checked repository facts in detail. The Claude chat app at claude.ai has its own, separate memory feature, covered in [Claude AI long-term memory](/articles/claude-ai-long-term-memory/).
 
@@ -194,7 +194,7 @@ Set `MEMORY_FILE_PATH`, because the default file sits in the server's own instal
 
 ### claude-mem
 
-**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,613 GitHub stars on 12 December 2026 (GitHub API, read 12 December; 122,582 on 11 December; 122,479 on 10 December; 122,338 on 9 December; 122,217 on 8 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
+**[claude-mem](https://github.com/thedotmack/claude-mem)** is an Apache 2.0 plugin by Alex Newman (GitHub account `thedotmack`), with 122,664 GitHub stars on 12 December 2026 (GitHub API, about 13:50 UTC; 122,582 on 11 December; 122,479 on 10 December; 122,338 on 9 December; 122,217 on 8 December; 101,326 on 17 October). Its README says "a second agent beside it takes notes while it works," and the next session "starts with a short index of what matters, and pulls in the details only when it needs them." Each agent's events run its hooks, so capture is automatic. Our [claude-mem install and cost guide](/articles/claude-mem/) covers setup, the sign-in step and the limits.
 
 How it works, per the README:
 
@@ -251,7 +251,7 @@ OpenAI's Codex uses the same two-layer idea with different files:
 |---|---|---|
 | Instruction file | `CLAUDE.md` (reads `AGENTS.md` if no CLAUDE.md) | `AGENTS.md`, `AGENTS.override.md`, fallback names |
 | Global file | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` (or `AGENTS.override.md`) |
-| Size limit | Under 200 lines advised; files over 4 MiB skipped | Capped by `project_doc_max_bytes`: 32 KiB in an earlier read; today's config reference gives no default |
+| Size limit | Under 200 lines advised; files over 4 MiB skipped | Capped by `project_doc_max_bytes`: 32 KiB (32,768 bytes) by default, per OpenAI's AGENTS.md guide (read 12 Dec 2026) |
 | Automatic memory | Auto memory, **on** by default | Memories, **off** by default |
 | Stored in | `~/.claude/projects/<project>/memory/` | `~/.codex/memories_v2/` (older setups: `memories/`) |
 | When it writes | During the session | In the background, after a chat has been idle |

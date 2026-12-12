@@ -243,7 +243,7 @@ Set oss_provider = "ollama" to make codex --oss use a local Ollama server. The r
 
 ### What are the default Codex memory limits in config.toml?
 
-In OpenAI's config reference (read 9 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.175.0 (read 9 December) and at rust-v0.177.1 (read 11 December) sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
+In OpenAI's config reference (read 9 December 2026): a chat must sit idle 6 hours before it can become a memory (allowed 1 to 48), chats older than 30 days are skipped (allowed 0 to 90), each startup pass handles 16 chats (capped at 128), memories unused for 30 days drop out (allowed 0 to 365), and generation waits until 25% of the rate limit is left. The Codex source at rust-v0.175.0 (read 9 December) and at rust-v0.177.3 (read 12 December) sets two of these lower (2 chats per pass, 10 days), so the reference and the code disagree. We could not tell which one a running Codex uses; the Codex memory guide has the detail.
 
 ### How do I pick the Windows sandbox in Codex CLI?
 
