@@ -5,9 +5,9 @@
 Source: https://aiagentmemory.org/articles/context-window-limitations-solutions/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**Context window limitations** are the ways an LLM falls short as its prompt grows. As of 11 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
+**Context window limitations** are the ways an LLM falls short as its prompt grows. As of 12 December 2026, no major model has removed them: it misses facts buried in the middle, its accuracy drops long before the advertised limit, and every extra token adds cost and latency. The fixes all do the same thing: keep the window small and relevant through retrieval, summarization and external memory.
 
-A 1M-token window doesn't remove these problems. It moves them. Anthropic's docs (read 11 December 2026) give a 1M-token window to Claude Fable 5.2, 5.1 and 5, Claude Mythos 5.2, 5.1, 5 and Preview, Opus 5.5 back to Opus 4.6, Sonnet 5.5, 5 and 4.6, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
+A 1M-token window doesn't remove these problems. It moves them. Anthropic's docs (read 12 December 2026) give a 1M-token window to Claude Fable 5.2, 5.1 and 5, Claude Mythos 5.2, 5.1, 5 and Preview, Opus 5.5 back to Opus 4.6, Sonnet 5.5, 5 and 4.6, and Haiku 5.5; other Claude models have 200K. This page covers what the research shows and which fixes work for which problem.
 
 ## What are context window limitations?
 
@@ -64,9 +64,9 @@ A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-con
 
 **Latency rises too.** Self-attention compares tokens with each other, so its cost grows with the square of sequence length ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)). [Google's guide](https://ai.google.dev/gemini-api/docs/long-context) notes that "longer queries will have higher latency (time to first token)."
 
-## Advertised window vs input limit, checked 11 December 2026
+## Advertised window vs input limit, checked 12 December 2026
 
-The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs. The OpenAI and Google rows were re-read on 11 December 2026 and match; the Anthropic row was re-read on 11 December too:
+The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs. The OpenAI row was re-read on 12 December 2026 and matches (1,050,000 window, 922,000 input). The Google and Anthropic rows were re-read on 11 December and match:
 
 | Model | Window or input limit | Other limit the page lists | Source |
 |---|---|---|---|
@@ -185,7 +185,7 @@ In the six memory systems above, the full history is kept outside the prompt and
 
 ## Numbers checked 6 to 9 December 2026
 
-On 11 December 2026 the Anthropic context-window docs (the 1M list, the Haiku 5.5 rule, the "context rot" quote), the Claude compaction docs (three modes, all in beta) and Google's long-context guide (query at the end; "does not perform with the same accuracy") were re-read, and each matches the rows below or the text above.
+On 12 December 2026 the Anthropic context-window docs were read again: the 1M default, the Haiku 5.5 rule (prompts over 100,000 tokens cost more) and the "context rot" quote all match. The OpenAI GPT-6.2 Sol model page matches too (1,050,000-token window, 922,000 max input). On 11 December 2026 the Anthropic context-window docs (the 1M list, the Haiku 5.5 rule, the "context rot" quote), the Claude compaction docs (three modes, all in beta) and Google's long-context guide (query at the end; "does not perform with the same accuracy") were re-read, and each matches the rows below or the text above.
 
 Each number was read from the source named in its row. Rows for Anthropic, Claude Code, Gemini, Haiku 5.5 and the Mem0 comparison page were re-opened on 7 December 2026; the Anthropic and Claude Code pages were read again on 8 December 2026, and the 1M-model list, the Haiku 5.5 rule, the "context rot" quote, the 400 error and the Claude Code token rows all matched. The Mem0 comparison page and the Letta memory guide were re-opened on 8 December 2026; their figures matched. The RULER and NoLiMa abstracts were also re-opened on 8 December 2026, and their figures match. The Zep row was read on 9 December 2026. The rest were read on 6 December. The pricing rows are list prices for the paid tier, per million tokens.
 
