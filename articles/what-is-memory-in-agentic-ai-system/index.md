@@ -1,6 +1,6 @@
-# AI Agent Memory Explained (2026): Types, Storage and Tools
+# AI Agent Memory Explained (2026): Do Agents Have Memory?
 
-> Do AI agents have memory? Not by default. Agent memory is a store outside the model that brings facts back into the prompt: four types, storage and 2026 tools.
+> Do AI agents have memory? Not by default. A store outside the model brings facts back into the prompt. Four types, and 8 systems from their docs (Dec 2026).
 
 Source: https://aiagentmemory.org/articles/ai-agent-memory-explained/ · Updated 2026-12-12 · aiagentmemory.org
 
