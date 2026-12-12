@@ -66,7 +66,7 @@ A 500K-token prompt to Gemini 3.1 Pro costs $2.00 in input alone at the long-con
 
 ## Advertised window vs input limit, checked 12 December 2026
 
-The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs. The OpenAI row was re-read on 12 December 2026 and matches (1,050,000 window, 922,000 input). The Google and Anthropic rows were re-read on 11 December and match:
+The number in a model's name is not always the largest input the API takes. Each row is from the vendor's own docs. All three rows were re-read on 12 December 2026 and match: OpenAI's model page (1,050,000 window, 922,000 max input), Google's model page (1,048,576 input limit) and Anthropic's context window docs (the list of 1M-token models below):
 
 | Model | Window or input limit | Other limit the page lists | Source |
 |---|---|---|---|

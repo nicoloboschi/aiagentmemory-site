@@ -244,7 +244,7 @@ lessons = hs.reflect(bank_id="web-agent-gitlab",
 print(lessons.text)
 ```
 
-You can also store your induced AWM workflows in a bank and recall them by similarity instead of loading a whole JSON file. Use the `chunks` retain mode for this: it stores the text as-is with no LLM call. The default `concise` mode has an LLM pull facts out of the text, so the exact steps may come back paraphrased. The retain docs (read 8 December 2026) list five modes: concise (default), verbose, verbatim, custom and chunks. chunks skips the LLM call; verbatim keeps the original text but still has an LLM extract entities and dates. Source: [Hindsight's retain docs](https://hindsight.ai/oss/developer/retain).
+You can also store your induced AWM workflows in a bank and recall them by similarity instead of loading a whole JSON file. Use the `chunks` retain mode for this: it skips the retain LLM call, so no facts are extracted. The default `concise` mode has an LLM pull facts out of the text, so the exact steps may come back paraphrased. Source: [Hindsight's retain docs](https://hindsight.ai/oss/developer/api/retain), read 8 December 2026.
 
 Hindsight is ahead of Mem0 on long histories (the BEAM figures are in the section above). In Vectorize's own Agent Memory Benchmark run it scores 94.6 on LongMemEval S (Vectorize-run, not independent). past.dev's own run reports 90.65 at 1M, above Hindsight's 73.9. past.dev's BEAM leaderboard, read 11 December 2026, says it ranks first at every size among published results. These are conversation-memory benchmarks, not web-agent tests, and they're vendor-run. The limits for this use: in its default modes every `retain` and consolidation calls an LLM, so log once per task, not per click, and it returns more context per retrieval than Mem0 by default, so set `max_tokens`. For a single agent on one website, a JSON file of workflows like the one above may be all you need. More in [Hindsight explained](/articles/ai-memory-hindsight/).
 
@@ -275,7 +275,7 @@ The official repo (zorazrw/agent-workflow-memory, Apache 2.0) is not archived, b
 
 ### Can Hindsight store Agent Workflow Memory workflows?
 
-Hindsight does not induce workflows the way AWM does, but it can hold them. Retain each workflow text in a bank with the chunks mode, which stores it as-is with no LLM call, and recall by similarity. In the default concise mode an LLM extracts facts from the text, so the exact steps may come back paraphrased. Source: Hindsight's retain docs, read 8 December 2026: the chunks mode is described as storing chunks as-is with no LLM call or extracted metadata.
+Hindsight does not induce workflows the way AWM does, but it can hold them. Retain each workflow text in a bank with the chunks mode, which skips the retain LLM call, and recall by similarity. In the default concise mode an LLM extracts facts from the text, so the exact steps may come back paraphrased. Source: Hindsight's retain docs, read 8 December 2026.
 
 ### How much does Agent Workflow Memory improve agents?
 
