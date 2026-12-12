@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/gemini-ai-long-term-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**Yes, if Memory is on.** Gemini AI can use details from your **past chats** to personalize answers, and it keeps the facts you ask it to **remember**. Past-chat memory needs you to be 18 or older, signed in with a personal Google Account, and **Keep Activity** on. You switch it in Gemini's personalization settings and erase it by deleting chats.
+**As of 12 December 2026, yes, if Memory is on.** Gemini AI can use details from your **past chats** to personalize answers, and it keeps the facts you ask it to **remember**. Past-chat memory needs you to be 18 or older, signed in with a personal Google Account, and **Keep Activity** on. You switch it in Gemini's personalization settings and erase it by deleting chats.
 
 For a long time there was no list of saved memories to scroll through and prune, unlike ChatGPT or Claude. That has started to change: Google's help pages now describe a **Memory summary** you can view, edit and delete, with a change history. It works in the web and mobile apps. Google's Memory summary help page names no excluded countries (read 11 December 2026). For the separate "Remember that..." feature, the limits are stricter: that one needs a Google AI plan and is US-only, per Google's memory management page. Checked 11 December 2026: Google's past-chats page was re-opened and still says 18 or over, Keep Activity on, and not in Live chats. Re-checked 12 December 2026: the same page does not say whether Memory is on by default (new FAQ), and the release notes' newest entry is still 17 November. Each other Google page is dated where it is cited. The newest Gemini release note is 17 November 2026 (no memory change). Google's pages differ slightly by device and region, which is noted where it matters.
 
@@ -124,10 +124,16 @@ Ultra doesn't raise the window over Pro; it raises usage limits. When a chat or 
 
 ## Google's long-term memory for developers
 
-The app's memory isn't available through the Gemini API, which is stateless: each request only sees what you send. Developers who want an agent to remember users on Google's stack use:
+The app's memory isn't available through the Gemini API, which is stateless: each request only sees what you send. Developers who want an agent to remember users on Google's stack have three options. Each row is from Google's own docs, read 12 December 2026:
 
-- **Google ADK** session state (with `user:` and `app:` prefixes for cross-session values) and its memory services.
-- **Memory Bank** on Google's Agent Platform ([Google's docs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank), read 10 December 2026). Your app sends events, Memory Bank generates memories from them, and your agent fetches the memories later. See also our [Vertex AI Agent Engine Memory Bank](/articles/vertex-ai-agent-engine-memory-bank/) page.
+| Option | What it does | Source |
+|---|---|---|
+| ADK session state | Values with a `user:` prefix are shared across all sessions of one user in the same app; `app:` values are shared across all users and sessions | [ADK state docs](https://adk.dev/sessions/state/) |
+| ADK memory service | Searchable long-term memory, separate from session state. The Python ADK ships three: `InMemoryMemoryService`, `VertexAiMemoryBankService` and `VertexAiRagMemoryService` | [ADK memory docs](https://adk.dev/sessions/memory/) |
+| Memory Bank on Google's Agent Platform | An LLM extracts the important parts of your events and merges them with existing memories. Your app uploads events and retrieves memories later. You pick a regional or multi-regional location (such as `us` or `eu`); CMEK is not available on the `global` endpoint. See also our [Vertex AI Agent Engine Memory Bank](/articles/vertex-ai-agent-engine-memory-bank/) page | [Memory Bank docs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) |
+
+Outside Google's stack:
+
 - **An open-source memory server** if you want to self-host or switch models later. [Hindsight](https://github.com/vectorize-io/hindsight) (MIT) has a Google ADK integration and works with 25+ LLM providers, including local ones through Ollama, LM Studio and llama.cpp. Its strengths here: the open-source server stores memory in PostgreSQL that you run, and each consolidated observation keeps the quotes it came from and a count of the facts behind it, so you can audit what the agent believes. Its limits: by default it calls an LLM on every write, so it costs more than a simple chatbot needs (the `chunks` retain mode skips that call, and consolidation can be turned off), and by default it returns more context per retrieval than Mem0. Mem0's comparison page (re-read 10 December 2026, same figures) measured 23.9K to 43.6K tokens per Hindsight retrieval, against under 7K for Mem0; set `max_tokens` lower to cap it. Its benchmark result for long histories: 73.9 on BEAM 1M against Mem0's 64.1. Vectorize ran the Hindsight number, and Mem0 ran its own.
 
 People searching "Google long-term memory AI" often mean Google Research's **Titans** architecture, which adds a learned memory module inside the model. That's research, not a product feature; the [parametric memory guide](/articles/llm-parametric-memory/) covers it.

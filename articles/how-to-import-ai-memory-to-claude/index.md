@@ -2,10 +2,10 @@
 
 > Yes, Claude remembers in two ways: Memory keeps topics you can edit, and chat search looks up past chats. Plans, settings, ChatGPT import and the API.
 
-Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/claude-ai-long-term-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**Yes, Claude AI has long-term memory.** It works in two ways. **Memory** saves what you tell it and what it learns as **individual topics** you can edit, and uses them in later chats. **Chat search** lets paid plans look up **past chats** on request. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Check the **Generate memory from chats** toggle there: Anthropic's article, read on 8 December, says memory is on by default for Free, Pro, Max and Ultra.
+**As of 12 December 2026, yes: Claude AI has long-term memory.** It works in two ways. **Memory** saves what you tell it and what it learns as **individual topics** you can edit, and uses them in later chats. **Chat search** lets paid plans look up **past chats** on request. You control both in **Settings > Your Claude** (Settings > Memory in the older layout), where you can view and edit each topic, pause memory or reset it. Check the **Generate memory from chats** toggle there: Anthropic's article, read on 8 December, says memory is on by default for Free, Pro, Max and Ultra.
 
 That covers the chat apps. Developers building on the Claude API get a different tool, and Claude Code has its own memory files. All three are below. Checked 11 December 2026: Anthropic's chat search and memory article (re-opened today; it gives 8 December 2026 for the Team and Enterprise chat-search default and 31 October 2026 for memory), the context window article (read 11 December), and the Claude Code memory docs (10 December: auto memory loads the first 200 lines or 25KB of MEMORY.md). The import article is dated 2 November 2026; the Claude Code paths were checked 1 November 2026.
 
@@ -117,7 +117,7 @@ The app memory above isn't exposed through the API. Developers have two separate
 
 ### The memory tool in the Claude API
 
-The [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) (read 5 December 2026) lets Claude create, read, edit and delete files in a `/memories` directory across conversations. It runs **client-side**: Claude asks for an operation and your code executes it against storage you control. It's available on all Claude 4 and later models; the tools entry is `{"type": "memory_20250818", "name": "memory"}`. The Python SDK ships a local-filesystem implementation:
+The [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) (read 12 December 2026; the entry type, helper name and example match) lets Claude create, read, edit and delete files in a `/memories` directory across conversations. It runs **client-side**: Claude asks for an operation and your code executes it against storage you control. It's available on all Claude 4 and later models; the tools entry is `{"type": "memory_20250818", "name": "memory"}`. The Python SDK ships a local-filesystem implementation:
 
 ```python
 import anthropic
@@ -130,7 +130,7 @@ runner = client.beta.messages.tool_runner(
     model="claude-opus-5-5",
     max_tokens=1024,
     messages=[{"role": "user",
-               "content": "Remember that Acme Corp prefers email follow-ups."}],
+               "content": "Remember that customer Acme Corp prefers email follow-ups."}],
     tools=[memory],
 )
 print(runner.until_done().content)

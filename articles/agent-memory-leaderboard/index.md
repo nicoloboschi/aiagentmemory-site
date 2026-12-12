@@ -15,7 +15,7 @@ So every ranking has an owner, and every score depends on the answer model, judg
 |---|---|---|
 | Hindsight AMB result files (agentmemorybenchmark.ai) | Hindsight's LongMemEval S, LoCoMo, BEAM 100K, 1M and 10M | 6 Dec 2026; BEAM 100K re-read 11 Dec through the results API (73.4) |
 | OmniMemEval results snapshot (MemTensor) | Nine rows of the same-harness table, the full 19-backend snapshot, Hindsight's PersonaMem v2 and HaluMem ranks | 8 Dec; full snapshot 11 Dec |
-| Mem0 research and compare pages | LongMemEval 94.4, LoCoMo 92.5, BEAM 64.1 / 48.6 (1M / 10M), tokens per retrieval | 9 Dec; compare page re-read 11 Dec, all match |
+| Mem0 research and compare pages | LongMemEval 94.4 (only in the research page's description; its body shows LoCoMo 92.5 and a mean of 6,956 tokens), BEAM 64.1 / 48.6 (1M / 10M), tokens per retrieval | Research page re-read 12 Dec (its metadata says published 8 Dec 2026); compare page 11 Dec, all match |
 | Zep memory benchmarks page | LoCoMo 94.7 (5,760 tokens), LongMemEval 90.2 (4,408 tokens), auto mode 2,680 tokens | 9 Dec; re-read 11 and 12 Dec, all match (reader and judge gpt-5.4) |
 | Honcho evals page | LongMemEval S 90.4, LoCoMo 89.9, BEAM 1M 0.618 and 10M 0.409 (shown here as 61.8 and 40.9) | 11 and 12 Dec; all match |
 | past.dev BEAM page | Its BEAM rows, including its own run and the Hindsight row it lists (86.2 at 100K, 79.1 at 1M, 64.1 at 10M) | 8 Dec and 9 Dec; re-read 11 Dec, all match |
