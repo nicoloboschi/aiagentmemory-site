@@ -11,7 +11,7 @@ Lifecycle hooks capture what the agent does, an LLM compresses that into observa
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
-## The numbers, checked 11 December 2026
+## The numbers, checked 12 December 2026
 
 | Fact | Value | Where it comes from |
 |---|---|---|

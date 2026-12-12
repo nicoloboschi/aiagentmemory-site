@@ -253,3 +253,7 @@ Five levers, each from a vendor's own docs. (1) Cap what comes back: Hindsight r
 
 Start with the facts you can check on each vendor's own page: license, where memories are stored, whether you can self-host, and the price (the tables above, read 8 December 2026). Treat every benchmark as the vendor's own run, with its own answer model, judge and settings. Then test two candidates on your own data, with the same write and read calls your agent makes, and compare cost and latency as well as answer accuracy.
 
+### Which companies sell hosted long-term memory for AI agents?
+
+The hosted options in this table, each from its own product or pricing page (read 7 to 12 December 2026): Mem0 Platform, Zep Cloud (the managed product built on Graphiti), Letta Cloud, Cognee Cloud, Supermemory's API, Hindsight Cloud, Honcho's managed API at api.honcho.dev, MemOS Cloud and Memori Cloud. Google's Vertex AI Agent Engine Memory Bank is covered on its own page. Most of them have a free tier or free starting credit; Memori's pricing page lists none. Graphiti and LangMem are open-source libraries with no hosted price. The price section above gives each plan.
+

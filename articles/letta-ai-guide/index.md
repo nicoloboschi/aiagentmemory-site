@@ -86,7 +86,7 @@ Both still exist in the Letta REST API. The Python client exposes `agents.passag
 
 ### Sleep-time agents, now called dreaming
 
-**Sleep-time compute** comes from a 2025 Letta paper ([Lin et al., arXiv 2504.13171](https://arxiv.org/abs/2504.13171)). The model does work between queries, so less work is needed when a question arrives. The paper reports about 5x less test-time compute for the same accuracy on its stateful math benchmarks.
+**Sleep-time compute** comes from a 2025 Letta paper ([Lin et al., arXiv 2504.13171](https://arxiv.org/abs/2504.13171)). The model does work between queries, so less work is needed when a question arrives. The paper's abstract (read 12 December 2026) reports about 5x less test-time compute for the same accuracy on Stateful GSM-Symbolic and Stateful AIME, both math benchmarks.
 
 In the old API this was the `enable_sleeptime` flag, which moved memory management to a background agent. In Letta Code it's called **dreaming**. Background subagents "review recent conversations, consolidate useful lessons, and update memory" (Letta memory docs). You configure it with `/sleeptime`, and it can run after a set number of agent steps or when the context window is compacted. There's an optional second review pass before updates apply, which costs more tokens. Anthropic adopted the same word and credits the sleep-time paper; its Managed Agents version writes the result to a new store instead of editing in place, compared in [Claude dreaming and Managed Agents memory](/articles/claude-dreaming-agent-memory/).
 
@@ -316,4 +316,8 @@ Yes. Run letta server --backend local --listen ws://127.0.0.1:4500 to start the 
 ### How do I run Letta in Docker?
 
 Letta's deployment repo, letta-ai/letta-app-server-deployment, runs a Letta computer in a container. Its README (read 8 December 2026) lists Docker Compose and a Railway button, not Fly.io, and says the container connects out to Letta Cloud. The self-hosting docs (read 9 December 2026) say the Compose file exposes port 4500, creates volumes for /root/.letta and /workspace, and needs LETTA_APP_SERVER_TOKEN and a model key in .env. Copy .env.example to .env, then run docker compose up --build -d. Set LETTA_API_KEY to skip the sign-in link the logs print. This container is not a full local server; for that, run letta server on your own machine (see the self-hosting question). The Docker guide for the letta/letta image (read 11 December 2026) says that image 'is no longer an actively maintained or supported Letta product surface', so do not start a new deployment on it without checking that page first.
+
+### Does Letta publish a memory benchmark score?
+
+No, not for its memory. The Letta Code README and the letta server README (both read 12 December 2026) list no LoCoMo, LongMemEval or BEAM score. The only published number is from the 2025 sleep-time compute paper (Lin et al., arXiv 2504.13171, abstract read 12 December 2026): sleep-time compute cuts the test-time compute needed for the same accuracy by about 5x on Stateful GSM-Symbolic and Stateful AIME. Those are math tasks, not memory tests. To compare Letta with another system, run both on your own data.
 
