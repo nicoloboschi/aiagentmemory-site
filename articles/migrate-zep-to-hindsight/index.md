@@ -32,7 +32,7 @@ Each row comes from the vendor's own docs, read 7 December 2026.
 | Bulk load | `zep-ingest` is "the recommended path for backfills and other bulk imports" (its docs, read 8 Dec 2026). Zep's Mem0-migration guide points to the Batch API, directly or through `zep-ingest`. The Batch API takes up to 50,000 items per batch and up to 350 per `batch.add_items` call (Zep's batch docs, read 11 Dec 2026). | `retain_batch`, which Hindsight's docs call "the recommended approach". No maximum item count is documented. |
 | Graph address | The graph UUID, which is not the user's uuid (v3-to-v4 guide, read 8 Dec 2026). | A `bank_id` you name. Our loader uses one bank per graph. |
 | Order | Items in a batch are processed in the order added. Zep's guide says to submit each graph in chronological order. | Not stated in the docs we read. Each item's `timestamp` sets the date its facts carry. |
-| Same item twice | Not covered in the batch docs we read. | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed. A re-run does not duplicate. |
+| Same item twice | `zep-ingest` says rerunning the same export creates new episodes, and it has no content-hash deduplication or resume checkpoint (its limitations, read 12 Dec 2026). A failed item shows status `failed`, and a batch can end `partial` (batch docs, read 12 Dec 2026). | The same `document_id` is an upsert: the old document and its memories are deleted, then the new content is processed. A re-run does not duplicate. |
 | Timestamps | `zep-ingest` rejects a `created_at` with no timezone offset before any call. If an item has no original time, Zep uses the ingestion time (its Mem0-migration guide, read 11 Dec 2026). | ISO 8601. If `timestamp` is omitted, the import time is used. The value `"unset"` stores text with no time. |
 
 ## Step 1: Export the episodes from Zep
@@ -158,14 +158,14 @@ Hindsight's sourced points come first. The server is open source under MIT, with
 - **Long histories.** Hindsight's clearest published lead is on BEAM, against Mem0: 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6. Both pairs are on Mem0's comparison page, which Mem0 published (read 7 December 2026). Hindsight's own site shows the same 73.9 and 64.1; those are Vectorize's runs. past.dev's BEAM leaderboard (read 10 December 2026) lists its own system at 90.65 on BEAM 1M and 85.03 on BEAM 10M, both above Hindsight's, so the BEAM lead is over Mem0 only. Hindsight reports 73.9 on BEAM 1M; other vendors self-report higher scores under their own settings. We found no Zep BEAM score on the pages we read, so no BEAM comparison with Zep is made here.
 - **LongMemEval S, not like-for-like.** Zep's own paper (arXiv 2501.13956, Table 2, read 10 December 2026) gives the Zep rows below, from Zep's own setup. Its four rows match the page table below. Hindsight's paper lists the Zep GPT-4o and full-context scores in its Table 3, copied from Supermemory's report, which used a GPT-4o judge. Hindsight's own rows, judged by GPT-OSS-120B, are 83.6 with an open 20B model, 89.0 with an open 120B model and 91.4 with Gemini-3 (arXiv 2512.12818, Table 3). The judges differ, so read the gap with that in mind. Hindsight's paper is its own report, not an independent test.
 
-| Zep's paper, Table 2 (LongMemEval S) | Accuracy | Avg. context tokens | Latency (IQR) |
+| Zep's paper, Table 2 (LongMemEval S) | Score | Avg. context tokens | Latency (IQR) |
 |---|---|---|---|
 | Zep, gpt-4o | 71.2% | 1.6k | 2.58 s (0.684 s) |
 | Full context, gpt-4o | 60.2% | 115k | 28.9 s (6.01 s) |
 | Zep, gpt-4o-mini | 63.8% | 1.6k | 3.20 s (1.31 s) |
 | Full context, gpt-4o-mini | 55.4% | 115k | 31.3 s (8.76 s) |
 
-These are Zep's numbers from Zep's run. We did not run either setup. Re-read on 11 December 2026 from the arXiv HTML of 2501.13956: all four rows, including the latencies, match Table 2.
+These are Zep's numbers from Zep's run. We did not run either setup. Re-read on 12 December 2026 from the arXiv HTML of 2501.13956: all four rows, including the latencies, match Table 2. The paper's column is "Score", not "accuracy".
 
 The limits: Hindsight returns more context per retrieval by default, so check your token budget and set `max_tokens` lower if your prompt is small. Mem0's comparison page (read 10 December 2026) measures Hindsight at 23.9K tokens per retrieval on LongMemEval, against the 1.6k in Zep's table; that is Mem0's measurement, not ours. Every write calls an LLM, so the import and each new memory cost model calls. Zep's own fact validity dates do not move over.
 
