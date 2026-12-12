@@ -2,7 +2,7 @@
 
 > What Letta is today: the MemGPT successor, how its memory works (MemFS, memory blocks, dreaming, archival memory), when dreaming runs (after a set number of steps or at context compaction), how to use it from Python, and its pricing.
 
-Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/letta-ai-guide/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Letta** is an open-source platform for stateful AI agents, built by the team behind **MemGPT**. As of 10 December 2026, its memory is a set of Markdown files kept in a git repository (MemFS). The agent rewrites those files as it learns, and background "dreaming" subagents review recent conversations and update them. Its main product, **Letta Code**, is free under Apache 2.0 and runs on your own model keys. Letta Cloud hosting starts at $20 a month. Letta Code is an agent harness with a CLI, desktop app and TypeScript SDK.
@@ -19,8 +19,8 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 |---|---|---|
 | Newest Letta Code release | v0.34.98, published 8 December 2026 at 18:56 UTC; still the newest on 10 Dec | releases API (10 Dec) |
 | Letta Code licence | Apache 2.0 | GitHub API (10 Dec) |
-| Letta Code stars | 4,003 (11 Dec 2026, 21:07 UTC); 4,000 at about 22:30 UTC on 10 Dec | GitHub API (10 and 11 Dec) |
-| `letta` server repository | 25,718 stars (11 Dec 2026, 21:07 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (11 Dec) and README |
+| Letta Code stars | 4,004 (12 Dec 2026, about 03:15 UTC); 4,003 at 21:07 UTC on 11 Dec | GitHub API (10, 11 and 12 Dec) |
+| `letta` server repository | 25,719 stars (12 Dec 2026, about 03:15 UTC); last push 18 October 2026; its README says the V1 server is retired | GitHub API (12 Dec) and README |
 | Python client | `letta-client` 1.12.1, uploaded 2 June 2026; its docs page says it is deprecated (read 5 Dec) | PyPI and Letta docs |
 | Hosted plans | Free $0 (up to 3 agents); Pro $20 a month; Teams Pro $20 per seat | docs.letta.com/pricing (re-read 9 Dec; no self-hosting fee listed) |
 | npm package | `@letta-ai/letta-code`, dist-tag `latest` = 0.34.98 | npm registry (9 Dec) |
@@ -284,6 +284,10 @@ Yes, in two ways. In the classic Letta API, memory blocks could be shared betwee
 ### Which model does Letta use for memory and dreaming?
 
 The model you pick with /model, using your own keys from /connect. Background dreaming workers can use only the models on an allowlist (Letta Code release 0.34.95, 7 December 2026, PR 6217). The release note does not list the models, so check the release or the /sleeptime settings on your install before you assume one.
+
+### How do I set up memory in Letta AI?
+
+Install the CLI with `npm install -g @letta-ai/letta-code` or `uv tool install letta`, then run `letta` in your project folder. On first launch choose Letta Cloud or local mode (change it later with `letta backend cloud` or `letta backend local`). Run `/connect` to add your own model keys and `/model` to pick a model. The agent's memory is a set of Markdown files in MemFS, a git repository, and dreaming, the background review, is set with `/sleeptime`. The Letta Code README (read 12 December 2026) has these steps. It also warns that if `npm install -g` fails with EACCES, you should not use sudo; use uv, pipx or a user-owned npm prefix.
 
 ### Is there a Letta Code 2.0?
 

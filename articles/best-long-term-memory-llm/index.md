@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 202
 
 **Short answer (checked 10 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Pick by need: Hindsight if you want an MIT server with the full feature set and the largest published lead over Mem0 on long histories (73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page). Mem0 if the smallest prompt per retrieval matters most (under 7K tokens by its own measure, against Hindsight's 24K to 44K). Zep, a managed temporal graph, or Letta, agents that edit their own memory files, if you want a hosted service or a different shape of memory.
 
-This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 10 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 11:30 UTC), the Mem0 plan cards (Free and Custom, matching the table below), and the Letta and Hindsight pricing pages (plans and free credits match). On 10 December: the pricing pages of Mem0, Zep, Letta, Hindsight, Supermemory and Cognee (table in the section on cost; every price there matches). Honcho's pricing page had no text when we read it, so its prices come from its home page (read 10 December). On 11 December: Mem0's pricing page (its free plan has two tiers: 30 days with Mem0's model calls, then your own key), Zep's pricing page (Flex $125 for 50,000 credits, free 10,000 credits a month, Agent Skills free until 4 January 2027) and the star counts of Honcho and Letta Code; all match the tables. At 21:07 UTC the same day, the star counts and last push dates of all eleven repos were pulled again from the GitHub API, and the repo table below uses that one pull. On 8 December: the Honcho evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Hindsight and Honcho. On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
+This **LLM memory comparison** puts eleven memory systems for LLM agents side by side: what license they use, how they store memories, how they retrieve them, whether you can self-host, and which benchmarks they publish. Each table row was checked against the project's GitHub README or docs on 8 October 2026, and the rows marked with a date were re-read on 4 to 7 December 2026. On 10 December: the stars, licences and last push dates of all eleven repos (GitHub API, about 11:30 UTC), the Mem0 plan cards (Free and Custom, matching the table below), and the Letta and Hindsight pricing pages (plans and free credits match). On 10 December: the pricing pages of Mem0, Zep, Letta, Hindsight, Supermemory and Cognee (table in the section on cost; every price there matches). Honcho's pricing page had no text when we read it, so its prices come from its home page (read 10 December). On 11 December: Mem0's pricing page (its free plan has two tiers: 30 days with Mem0's model calls, then your own key), Zep's pricing page (Flex $125 for 50,000 credits, free 10,000 credits a month, Agent Skills free until 4 January 2027) and the star counts of Honcho and Letta Code; all match the tables. At 21:07 UTC on 11 December, the star counts and last push dates of all eleven repos were pulled again from the GitHub API. On 12 December, about 03:15 UTC, they were pulled once more, and the repo table below uses that pull. On 8 December: the Honcho evals page, the Mem0 README and comparison page (ADD-only extraction, LoCoMo, LongMemEval, BEAM 1M and 10M), and the pricing pages of Hindsight and Honcho. On 6 December: Supermemory's README and docs (95% Recall@15, local binary). Where a number is self-reported, the table says so.
 
 This page is the reference table. For advice on which one to pick, see [how to choose the best AI memory framework](/articles/best-ai-memory-framework/). For the concepts behind the columns, see [AI agent memory explained](/articles/ai-agent-memory-explained/).
 
@@ -47,8 +47,8 @@ Each price below is from the vendor's own pricing page, read on 7 to 10 December
 |---|---|---|
 | Mem0 | Free: 50,000 adds and 10,000 retrievals a month with your own LLM key. For the first 30 days the free plan gives 10,000 adds and 1,000 retrievals with Mem0's model calls (mem0.ai/pricing, read 10 December 2026) | Custom, by contact, with a monthly cap you set: graph memory, user profiles and Dream (consolidation) are on Custom. The pricing page's plan cards list Free and Custom only; its comparison page still says "Starting from $19/month" (both read 10 December 2026) |
 | Graphiti | Free, Apache-2.0 framework you run yourself | None (Zep is the hosted product) |
-| Zep | Free: "Start free with 10,000 credits a month. Limits apply" (the pricing page does not say about rollover) | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, re-read 9 December 2026) |
-| Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits and up to 20 stateful agents; Teams Pro $20 a seat (docs.letta.com/pricing, re-read 9 December 2026) |
+| Zep | Free: "Start free with 10,000 credits a month. Limits apply" (the pricing page does not say about rollover) | Flex $125 a month for 50,000 credits; Flex Plus $375 for 200,000; Agent Skills free until 4 January 2027 (Zep pricing page, re-read 12 December 2026: Flex and Flex Plus prices and credits unchanged) |
+| Letta | Free: $0, up to 3 stateful agents, Letta Code is Apache-2.0 | Pro $20 a month with $20 of credits and up to 20 stateful agents; Teams Pro $20 a seat (docs.letta.com/pricing, re-read 12 December 2026, unchanged) |
 | Honcho | Self-hosting is free apart from your own LLM and database | Managed: $2.00 per 1M tokens stored (ingestion, storage and reasoning); context() reads free; every new account gets $5 of credits, and adding a card adds $5 a month (honcho.dev, read 10 December 2026) |
 | Hindsight | Self-hosting is free, MIT | Cloud: retain $10 per 1M tokens, recall $0.75 per 1M; $5 of free credit for new accounts |
 | Cognee | Open source, run it yourself | Standard: $0 a month with $10 of free usage to start, then $0.10 per 1M tokens; Premium $99 a month |
@@ -60,23 +60,23 @@ Each price below is from the vendor's own pricing page, read on 7 to 10 December
 
 Sources: mem0.ai/pricing, the Zep pricing page, docs.letta.com/pricing (the older letta-code/pricing address redirects there), honcho.dev (home page prices), hindsight.ai/pricing, Cognee's pricing page and supermemory.ai/pricing.
 
-### Repo check, 11 December 2026
+### Repo check, 12 December 2026
 
-Stars, licences and last-push dates were read on 11 December 2026 from the GitHub API for all eleven repos (21:07 UTC; the API's own last-push times are in UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. Hindsight's count rose from 69,002 at about 11:30 UTC on 10 December to 70,744 at 21:07 UTC on 11 December.
+Stars, licences and last-push dates were read on 12 December 2026 for all eleven repos, between about 03:10 and 03:25 UTC (GitHub API; part of the run was read through the gh CLI after the API's rate limit stopped it; the API's last-push times are in UTC). Stars move daily and measure attention, not quality. "Last push" is the last commit to the default branch. Hindsight's count rose from 69,002 at about 11:30 UTC on 10 December to 70,744 at 21:07 UTC on 11 December and 70,892 on 12 December.
 
-| Project (GitHub repo) | Stars (11 Dec) | License | Last push (11 Dec pull) |
+| Project (GitHub repo) | Stars (12 Dec) | License | Last push |
 |---|---|---|---|
-| mem0ai/mem0 | 70,363 | Apache-2.0 | 11 Dec 2026 |
-| getzep/graphiti | 33,484 | Apache-2.0 | 11 Dec 2026 |
-| letta-ai/letta-code | 4,003 | Apache-2.0 | 11 Dec 2026 |
-| topoteretes/cognee | 33,959 | Apache-2.0 | 11 Dec 2026 |
-| langchain-ai/langmem | 1,820 | MIT | 10 Dec 2026 |
-| supermemoryai/supermemory | 32,175 | MIT | 11 Dec 2026 |
-| hindsightai/hindsight (old vectorize-io link redirects) | 70,744 | MIT | 11 Dec 2026 |
-| plastic-labs/honcho | 8,466 | AGPL-3.0 | 11 Dec 2026 |
-| MemTensor/MemOS | 12,622 | Apache-2.0 | 11 Dec 2026 |
-| MemoriLabs/Memori | 18,437 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
-| volcengine/OpenViking | 43,557 | AGPL-3.0 | 11 Dec 2026 |
+| mem0ai/mem0 | 70,372 | Apache-2.0 | 11 Dec 2026 |
+| getzep/graphiti | 33,489 | Apache-2.0 | 11 Dec 2026 |
+| letta-ai/letta-code | 4,004 | Apache-2.0 | 12 Dec 2026 |
+| topoteretes/cognee | 33,965 | Apache-2.0 | 11 Dec 2026 |
+| langchain-ai/langmem | 1,822 | MIT | 10 Dec 2026 |
+| supermemoryai/supermemory | 32,176 | MIT | 11 Dec 2026 |
+| hindsightai/hindsight (old vectorize-io link redirects) | 70,892 | MIT | 11 Dec 2026 |
+| plastic-labs/honcho | 8,469 | AGPL-3.0 | 11 Dec 2026 |
+| MemTensor/MemOS | 12,623 | Apache-2.0 | 11 Dec 2026 |
+| MemoriLabs/Memori | 18,440 | None shown by GitHub (its LICENSE file is Apache 2.0 text) | 3 Oct 2026 |
+| volcengine/OpenViking | 43,563 | AGPL-3.0 | 11 Dec 2026 |
 
 Three notes the table can't hold. Mem0's open-source README does not describe graph memory, so the table lists its SDK without one. Letta's main repo now points to `letta-ai/letta-code`; the Letta V1 API server lives on an archive branch. And Memori's GitHub page shows no license name, but its LICENSE file is the Apache 2.0 text (checked 6 December 2026). For download counts of the memory libraries in this table, see [memory library statistics](/articles/memory-library-statistics/).
 
@@ -187,15 +187,19 @@ Mem0 is a library you call, or a hosted platform, that extracts facts into a vec
 
 ### What is OpenViking, and how does it compare?
 
-OpenViking (volcengine/OpenViking, AGPL-3.0, 43,557 GitHub stars on 11 December 2026, 21:07 UTC) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is open source. Its own page is /articles/openviking-agent-memory/.
+OpenViking (volcengine/OpenViking, AGPL-3.0, 43,563 GitHub stars on 12 December 2026, about 03:15 UTC) organizes context as a virtual filesystem under viking:// instead of a flat fact store. Agents browse memories, documents and skills as files, and the server needs an embedding model and a vision-language model (VLM), per its README. Its server is AGPL, so a modified copy run as a network service must publish its changes. Hindsight is MIT, and its full server is open source. Its own page is /articles/openviking-agent-memory/.
 
 ### What is Honcho's memory, and how does it score?
 
-Honcho (Plastic Labs, AGPL-3.0, 8,466 GitHub stars on 11 December 2026, 21:07 UTC) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
+Honcho (Plastic Labs, AGPL-3.0, 8,469 GitHub stars on 12 December 2026, about 03:15 UTC) models each user, agent or group as a peer and reasons about them in the background, so its answers describe the peer rather than a list of facts. Its own evals page gives LongMemEval-S 90.4 and LoCoMo 89.9, and says those tests are no longer well suited to memory systems. These are Honcho's own runs, not independent ones. Compare systems on your own data.
 
 ### Where does claude-mem fit in an LLM memory comparison?
 
-It is not in the table above, because it is a Claude Code plugin, not a memory service your own agent calls. Its hooks record what Claude Code does, a local worker compresses that into summaries and stores them in SQLite, and the next session starts with the relevant parts. The repository (thedotmack/claude-mem) is Apache-2.0 with 122,605 GitHub stars on 11 December 2026 (GitHub API, 21:07 UTC). For its install steps and limits, see [claude-mem](/articles/claude-mem/).
+It is not in the table above, because it is a Claude Code plugin, not a memory service your own agent calls. Its hooks record what Claude Code does, a local worker compresses that into summaries and stores them in SQLite, and the next session starts with the relevant parts. The repository (thedotmack/claude-mem) is Apache-2.0 with 122,613 GitHub stars on 12 December 2026 (GitHub API, about 03:15 UTC). For its install steps and limits, see [claude-mem](/articles/claude-mem/).
+
+### Which LLM memory project has the most GitHub stars?
+
+On 12 December 2026 (GitHub API, about 03:15 UTC), Hindsight had 70,892 stars and Mem0 had 70,372, so the two are almost level, with Hindsight 520 ahead. OpenViking has 43,563, Cognee 33,965, Graphiti 33,489 and Supermemory 32,176. Letta Code has 4,004. Stars measure attention, not quality, and they change every day, so check the repo on the day you need the number.
 
 ### What is an AI agent memory engine?
 
