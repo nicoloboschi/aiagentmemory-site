@@ -48,6 +48,35 @@ Downloads can rise from CI runs, not only from people using the tool. Treat a ga
 
 Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 10 December 2026 (the page's install commands name 22 agents; opencode and opencode2 are two of them). Its docs describe one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in ten agents, Claude Code, Codex and Cursor among them. These are Hindsight's own release claims.
 
+**The 22 install targets, by name.** These are the agents the Coding Agents package installs into, with the install name each one uses on Hindsight's coding-agents page (`npx @vectorize-io/hindsight-coding-agents install <name>`). Read on 12 December 2026. The last column says whether the agent is also a row in the table above.
+
+| Agent | Install name | In our table above |
+|---|---|---|
+| Claude Code | claude-code | Yes, row 4 |
+| Codex CLI | codex | Yes, row 5 |
+| opencode | opencode | Yes, row 3 (OpenCode) |
+| opencode 2 | opencode2 | No |
+| DeepAgents Dcode | dcode | No |
+| Kilo CLI | kilo | No |
+| Cursor CLI | cursor-cli | No |
+| GitHub Copilot CLI | copilot-cli | No |
+| Grok Build | grok-build | No |
+| Qwen Code | qwen-code | No |
+| Kimi Code | kimi-code | No |
+| Factory Droid | factory-droid | No |
+| ZCode | zcode | No |
+| TraeCode | traecode | No |
+| Antigravity CLI | agy | No |
+| Devin CLI | devin-cli | No |
+| Cline CLI | cline-cli | Yes, row 8 (Cline) |
+| pi | pi | No |
+| Prime Agent | prime-agent | No |
+| DeepSeek Harness | dsh | No |
+| WorkBuddy | workbuddy | No |
+| CodeBuddy | codebuddy | No |
+
+Gemini CLI is not in this list. The page's install commands also include `all` and `changes`, which are commands, not agents, so they are not counted.
+
 **Coding benchmark (SDE-Bench, Vectorize-run).** Hindsight's docs cite one coding benchmark: [SDE-Bench on Agent Memory Benchmark](https://agentmemorybenchmark.ai/dataset/sdebench), read 2026-12-06. It gives a coding agent 61 bug-fix tasks, where the obvious fix fails a hidden test, three runs each, with and without Hindsight. Vectorize runs Agent Memory Benchmark, so these numbers are Vectorize's, not independent ones. Every row solved 99% or 100% of the tasks, with or without memory. What moved is how often the agent had to be corrected, and what each task cost. Its clearest win is corrections: they fell in all six rows. Its limit is that solved tasks barely moved (opencode with flash-lite went from 100% to 99%), and every saved memory costs a model call.
 
 | Agent (model) | Hindsight setup | Solved, no memory → with | Corrections per task, no memory → with | Agent cost per task, no memory → with |
@@ -109,40 +138,7 @@ Limits to know:
 
 ## December 2026 update
 
-**Table replaced: 12 December, 08:08 UTC.** The same script (`repo_stats.py`), about 15 hours after the 16:42 UTC table on 11 December, which stays in the git history. Stars rose for five of the six large projects: OpenClaw +20, Hermes Agent +158, OpenCode +68, Claude Code +42, Codex CLI +51. Gemini CLI fell by one (109,908 to 109,907). No last-month npm count in the table changed. PyPI: OpenHands rose to 292,933 (258,574 on 11 December) and Aider fell to 285,697 (298,386), so OpenHands is now the top PyPI package in the table. The monthly figures are a rolling 30-day window.
-
-**Table replaced: 11 December, 16:42 UTC.** The same script (`repo_stats.py`), about 6.5 hours after the 10:02 UTC table. Stars rose for all six large projects: OpenClaw +9, Hermes Agent +97, OpenCode +67, Claude Code +37, Codex CLI +21, Gemini CLI +12. Last-month npm downloads: Codex CLI 120,881,010 (10:02 UTC: 120,057,138), Claude Code 66,733,735 (67,950,463), OpenClaw 13,254,816 (13,426,498), OpenCode 4,442,575 (4,407,549), Gemini CLI 2,375,683 (2,347,276), Cline 324,412 (325,650). PyPI: Aider 298,386 and OpenHands 258,574, unchanged from the 10:02 UTC table. The monthly figures are a rolling 30-day window. The 10:02 UTC table stays in the git history of this page. The earlier text in this section named 307,611 for Aider, a number from an older pull; it now matches the table.
-
-**Table replaced: 11 December, 10:02 UTC.** The same script (`repo_stats.py`), about 22 hours after the 12:23 UTC table on 10 December, which stays in the git history. Stars rose for all six large projects: OpenClaw +47, Hermes Agent +641, OpenCode +202, Claude Code +180, Codex CLI +96, Gemini CLI +38. Claude Code's last-month npm count fell to 67,950,463 (68,988,487 on 10 December); Codex CLI's, OpenClaw's, OpenCode's, Gemini CLI's and Cline's did not change, and OpenHands (258,574) and Aider (298,386) changed on PyPI. Hermes Agent's latest release (v1.0.2) is covered in the FAQ above.
-
-**Table replaced: 10 December, 12:23 UTC.** The same script, about six hours after the 06:58 UTC re-check below. Stars rose for all six large projects against the 06:58 UTC pull: OpenClaw +8, Hermes Agent +114, OpenCode +66, Claude Code +39, Codex CLI +27, Gemini CLI +12. Codex CLI's last-month npm count rose to 120,057,138 (06:58 UTC: 118,911,511), and Gemini CLI's to 2,347,276. Claude Code's npm count did not change. OpenClaw's npm count fell to 13,426,498 (13,499,376 on 9 December). The monthly figures are a rolling 30-day window. The 9 December table is in the git history of this page.
-
-**Re-check: 10 December, 06:58 UTC.** The same script (`repo_stats.py`), one hour after the 05:39 UTC table. Stars: OpenClaw 395,946; Hermes Agent 269,770; OpenCode 232,135; Claude Code 158,728; Codex CLI 137,817; Gemini CLI 109,846. npm and PyPI last-month counts match the 05:39 UTC table (Codex CLI 118,911,511; Claude Code 68,988,487; OpenClaw 13,499,376; Gemini CLI 2,295,916; OpenHands 258,292 on PyPI; Aider 307,611 on PyPI). Read it as a snapshot.
-
-**Re-check: 10 December, 05:39 UTC.** The same script (`repo_stats.py`), about eleven hours after the 9 December table, which stays as collected. Stars rose for all six large projects against that table: OpenClaw +23, Hermes Agent +143, OpenCode +84, Claude Code +73, Codex CLI +40, Gemini CLI +14. Several npm totals match the 9 December pull to the digit.
-
-| Project | Stars | Forks | PyPI/month | npm/month |
-|---|---|---|---|---|
-| OpenClaw | 395,946 | 83,134 | - | 13,499,376 |
-| Hermes Agent | 269,749 | 61,599 | - | - |
-| OpenCode | 232,114 | 31,795 | - | 4,337,470 |
-| Claude Code | 158,718 | 25,257 | - | 68,988,487 |
-| Codex CLI | 137,805 | 21,821 | - | 118,911,511 |
-| Gemini CLI | 109,844 | 15,126 | - | 2,295,916 |
-| OpenHands | 95,259 | 12,791 | 258,292 | - |
-| Cline | 72,157 | 8,077 | - | 327,732 |
-| Goose | 57,492 | 6,780 | - | - |
-| Aider | 50,410 | 5,171 | 307,611 | - |
-| Continue | 36,646 | 5,623 | - | 25,705 |
-| Roo Code | 24,227 | 3,443 | - | - |
-
-**Table replaced: 9 December, 18:27 UTC.** The same script, about two days after the 7 December table. Stars rose for all six large projects: OpenClaw +116, Hermes Agent +604, OpenCode +401, Claude Code +217, Codex CLI +219, Gemini CLI +85. Last-month npm downloads: Codex CLI 118,911,511 (7 December: 115,771,003), Claude Code 68,988,487 (68,031,453), OpenClaw 13,499,376 (13,755,301, down), OpenCode 4,337,470 (4,152,515), Gemini CLI 2,295,916 (2,170,517), Cline 327,732 (330,750, down). PyPI: OpenHands 249,513 (232,190) and Aider 314,075 (322,153, down). The monthly figures are a rolling 30-day window, so a fall is normal. The 7 December table is in the git history of this page.
-
-Compared with the 11:54 UTC pull earlier on 7 December, the order by stars did not change. In about ten hours OpenClaw gained 46 stars, Hermes Agent 113, OpenCode 96, Claude Code 34, Codex CLI 28 and Gemini CLI 21. The npm and PyPI counts were the same in both pulls. The monthly count is a rolling 30-day window, so old days drop out. Read these as the latest pull, not as a trend. The 5:50 UTC, 6 December, 1 December, 4 December and 20 November numbers are in the git history of this page.
-
-**Re-check at 15:24 UTC on 8 December.** The same script, four hours after the pull in the table. Stars: OpenClaw 395,859, Hermes Agent 269,206, OpenCode 231,796, Claude Code 158,500, Codex CLI 137,632, Gemini CLI 109,770. Last-month npm downloads: Codex CLI 117,007,173, Claude Code 68,451,134, OpenClaw 13,594,788, Gemini CLI 2,231,081. PyPI: OpenHands 237,337 and Aider 317,788. The 7 December table is in the git history of this page.
-
-**Re-check at 01:32 UTC on 9 December.** The same script, about 27 hours after the table. Stars: OpenClaw 395,878, Hermes Agent 269,375, OpenCode 231,869, Claude Code 158,541, Codex CLI 137,672, Gemini CLI 109,790. Last-month npm downloads: Codex CLI 117,007,173, Claude Code 68,451,134, OpenClaw 13,594,788, Gemini CLI 2,231,081, OpenCode 4,197,155, Cline 328,096. PyPI: OpenHands 249,513 and Aider 314,075. The 7 December table is in the git history of this page.
+**Table replaced: 12 December, 08:08 UTC.** This is the table above, from the same script (`repo_stats.py`) as every pull this month. Earlier tables are in the git history of this page: 7 December (11:54 and 22:26 UTC), 9 December (18:27 UTC), 10 December (05:39, 06:58 and 12:23 UTC) and 11 December (10:02 and 16:42 UTC). Between pulls, star counts rose for the six large projects, except Gemini CLI on 12 December (down by one). Last-month npm and PyPI counts are a rolling 30-day window, so a fall from one pull to the next is normal. Compare numbers from the same pull, not from two pulls on different days.
 
 **Hermes Agent's license changed in GitHub's data.** The table now shows NOASSERTION, as GitHub's license detector reported from 8 December on. The 7 December table showed MIT. We read the repository's LICENSE file that day: it is the MIT text, followed by a notice that forks need their own Google Cloud OAuth client. Read that file before you reuse the code.
 

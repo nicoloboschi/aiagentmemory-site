@@ -126,6 +126,7 @@ Limits to weigh:
 
 - Hindsight's Hermes plugin adds recalled memory to every turn. It caps recall at 4,096 tokens by default (`recall_max_tokens`, and `recall_types` defaults to `observation`; Hindsight's Hermes page, checked 7 December 2026). We did not measure how that compares with the size of your built-in files. Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
 - Each write calls an LLM to extract facts, so writes cost more than a local file store.
+- In `local_embedded` mode, Hindsight runs its own daemon with built-in PostgreSQL. It needs an LLM key for memory extraction and synthesis, and it stops after 5 minutes of inactivity (`idle_timeout` 300) and starts again on the next use (Hindsight's Hermes integration page, read 12 Dec 2026).
 - On a plain event log, the same memory test was a tie: a raw log with SQL search matched Hindsight within 1 point on Hindsight's own run (Claude Haiku 5.5). The benchmarks mostly test single answers, which the post itself says.
 - On DolphinBench, Mem0 scored 1.2 points higher on accuracy with GPT-5.6-Luna and was faster (37.69 s median per task against Hindsight's 55.31 s).
 - With MiniMax M3, Hindsight costs more than the built-in files ($158.33 against $107.03) and takes longer (144.28 s median against 51.40 s). It still scored higher on accuracy (41.00% against 26.50%).
@@ -141,27 +142,17 @@ Limits to weigh:
 
 ## What we re-checked on 8 to 12 December 2026
 
-Each source below was opened between 8 and 12 December 2026 for this update. The table says what we saw.
+Each source below was opened between 8 and 12 December 2026. The table says what we saw. Earlier rows are in the git history of this page.
 
-| Source (opened 8 Dec 2026 unless marked) | What it says | Matches this page |
-|---|---|---|
-| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 12 Dec 2026 | The "best for" line of each of the seven providers, including Holographic and Memori | Yes: the "What the Hermes docs say" table; no change |
-| GitHub releases API for `NousResearch/hermes-agent`, read 12 Dec 2026 (about 09:00 CET) | Latest stable is still v1.0.2 (11 Dec 2026, 08:05 UTC). A canary build (12 Dec, 07:26 UTC) is not a stable release, so this page does not use it | Yes: no change to the provider rows |
-| Stars, forks, downloads (the same seven projects as above) | Pulled 12 Dec 2026, 08:08 UTC (the table above) | Yes: the table above |
-| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 11 Dec 2026 | Seven catalog providers plus Memori in the comparison table; Hindsight's config defaults (`mode` cloud, `memory_mode` hybrid); the secret-scrub paragraph; the docs do not describe Hindsight's local daemon mode in detail; the FAQ on local mode cites Hindsight's own Hermes page | Yes: the comparison table, the Hindsight rows, and the new secret-scrub note |
-| Stars, forks, downloads (the same seven projects as above) | Pulled 11 Dec 2026, 16:41 UTC (the table is in git history; the 12 Dec 08:08 UTC pull replaces it) | Superseded by the 12 Dec row above |
-| GitHub releases API for `NousResearch/hermes-agent`, read 11 Dec 2026 (about 10:00 UTC) | Latest stable is v1.0.2 (published 11 Dec 2026, 08:05 UTC; release notes dated 10 Dec): a patch that ships desktop builds and a backup/import fix. Its notes name no memory-provider change, so the provider rows above are unchanged | Yes: no change to the provider rows |
-| [arXiv 2609.24971](https://arxiv.org/html/2609.24971v2), Table 2 (HTML, opened 9 Dec 2026) | All 15 accuracy, cost and median-latency values for the five Hermes rows with GPT-5.6-Luna and MiniMax M3, plus the three Claude Code accuracy values (26.33, 32.33, 35.83); Hindsight has no Claude Code row | Yes: every value in the DolphinBench table and the Claude Code sentence |
-| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 9 Dec 2026 | Seven "Best for" lines, one per provider | Yes: the "best for" column matches all seven |
-| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers) | Seven catalog providers and the Hermes Labs ByteRover and RetainDB plugins; "best for", install and storage lines | Yes: the "What the Hermes docs say" table copies them |
-| [Hermes v1.0.0 release](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0), published 8 Dec 2026 12:23 UTC | ByteRover and RetainDB moved to Hermes Labs plugins; new users run `hermes plugins install byterover` or `retaindb` | Yes: the FAQ on removed providers |
-| GitHub releases API for `NousResearch/hermes-agent`, read 11 Dec 2026 (evening, CET) | v1.0.1 (dated 10 Dec 2026; GitHub published it 11 Dec 00:41 UTC) rolls up about 311 PRs; its notes name no memory-provider change | Yes: no change to the provider rows |
-| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 11 Dec 2026 (Hindsight config table, secret-scrub paragraph) | Hindsight defaults: `mode` cloud, `memory_mode` hybrid, `recall_budget` mid, `retain_async` true, `auto_retain` and `auto_recall` true; the scrub also covers URL user names and passwords | Yes: the "How each one saves memory" row and the scrub note |
-| [Hindsight Hermes integration page](https://hindsight.vectorize.io/sdks/integrations/hermes), opened 11 Dec 2026 | `recall_max_tokens` 4096, `recall_types` observation, `retain_cron` false; the old `hindsight-hermes` pip plugin is deprecated and its tools fail on current Hermes builds; no removal date for the bundled copy | Yes: the cost FAQ and the hindsight-hermes FAQ (the 23 September date was dropped: this page does not give it) |
-| Hermes repo, `plugins/memory` at tag v0.23.5 | Folders `byterover` and `retaindb` present | Yes |
-| Hermes repo, `plugins/memory` at tag v0.23.6 | Both folders gone; only `__init__.py`, `config_schema.py`, `query_rewrite.py` | Yes |
-| Stars and downloads | Pulled 10 Dec 2026, 12:23 UTC (table above; the 06:57 UTC table is in git history) | Yes |
-| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers), opened 10 Dec 2026 (the old nousresearch.com address redirects here) | Seven catalog and Memori rows with storage, cost, tool count, install and unique feature; ByteRover and RetainDB listed as Hermes Labs, unsupported; Mem0 pricing page shows Free and Custom plans | Yes: the new comparison table, and the Mem0 pricing line |
+| Source | Opened | What it says | Matches this page |
+|---|---|---|---|
+| [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers) | 12 Dec 2026 | Seven "best for" lines and the comparison table (12 Dec); the Hindsight config defaults and secret-scrub paragraph (read 11 Dec) | Yes: no change |
+| [Hindsight Hermes integration page](https://hindsight.vectorize.io/sdks/integrations/hermes) | 12 Dec 2026 | `local_embedded` daemon stops after 5 minutes idle (`idle_timeout` 300) and needs an LLM key for extraction; `recall_max_tokens` 4,096 and `recall_types` `observation` were checked on 11 Dec | Yes: 5-minute line added to the limits |
+| GitHub releases API for `NousResearch/hermes-agent` | 12 Dec 2026 | Latest stable is v1.0.2 (11 Dec 2026, 08:05 UTC). A canary build is not a stable release, so this page does not use it | Yes: no change |
+| Stars, forks, downloads (seven projects) | 12 Dec 2026, 08:08 UTC | The table above | Yes |
+| [arXiv 2609.24971](https://arxiv.org/html/2609.24971v2), Table 2 (HTML) | 9 Dec 2026 | All 15 accuracy, cost and median-latency values for the five Hermes rows with GPT-5.6-Luna and MiniMax M3, plus the three Claude Code accuracy values | Yes: every value in the DolphinBench table |
+| [Hermes v1.0.0 release](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0) | 8 Dec 2026 | ByteRover and RetainDB moved to Hermes Labs plugins | Yes: the FAQ on removed providers |
+| Hermes repo, `plugins/memory` at tags v0.23.5 and v0.23.6 | 7 Dec 2026 | `byterover` and `retaindb` folders present at v0.23.5, gone at v0.23.6 | Yes |
 
 ## Related
 
