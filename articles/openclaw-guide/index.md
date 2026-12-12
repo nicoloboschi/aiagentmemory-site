@@ -9,18 +9,18 @@ Source: https://aiagentmemory.org/articles/openclaw-guide/ · Updated 2026-12-11
 
 **Short answer, install:** on macOS, Linux or WSL2, run `curl -fsSL https://openclaw.ai/install.sh | bash`. On Windows, the install docs recommend the native Windows Hub app; the PowerShell installer from openclaw.ai is the command-line route. Onboarding starts after either. If you already manage Node.js, install the package and then run `openclaw onboard --install-daemon`. The README's install lines were checked on 9 December 2026.
 
-This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 11 December 2026, with the latest stable release at v2026.12.8 (10 December 2026, 21:49 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
+This guide covers the install, first run, the Gateway, and memory. The official docs are at [docs.openclaw.ai](https://docs.openclaw.ai). Checked on 12 December 2026, with the latest stable release at v2026.12.9 (11 December 2026, 21:59 UTC), read from the [release page on GitHub](https://github.com/openclaw/openclaw/releases).
 
 **Short answer:** OpenClaw keeps its memory as Markdown files in `~/.openclaw/workspace` (MEMORY.md, USER.md and dated daily notes). Its search over those notes uses an embedding model, OpenAI by default. For months of history, add the Hindsight plugin.
 
 | Fact | Value | Date | Source |
 |---|---|---|---|
-| Latest stable release | v2026.12.8 (21:49 UTC) | 10 Dec 2026 | GitHub releases API, openclaw/openclaw (read 11 Dec 2026) |
+| Latest stable release | v2026.12.9 (21:59 UTC) | 11 Dec 2026 | GitHub releases API, openclaw/openclaw (read 12 Dec 2026) |
 | Earlier release with a memory-search fix | v2026.12.3 | 5 Dec 2026 | Changelog, GitHub |
 | License | MIT | 7 Dec 2026 | README and LICENSE file |
 | Paid tier | None | 7 Dec 2026 | README: "no paid tier, hosted service, or token" |
 | GitHub stars, openclaw/openclaw | 396,000 (last push 11 Dec 09:33 UTC) | 11 Dec 2026, about 09:40 UTC | GitHub API (repos endpoint), read 11 Dec 2026 |
-| Hindsight plugin on npm, latest version | 1.2.3 (published 25 Nov 2026; still the latest) | 11 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
+| Hindsight plugin on npm, latest version | 1.2.3 (published 25 Nov 2026; still the latest) | 12 Dec 2026 | npm registry, @vectorize-io/hindsight-openclaw |
 | Dreaming (memory consolidation) | Enabled by default; full sweep cron `0 3 * * *` | 11 Dec 2026 | Dreaming docs, docs.openclaw.ai/concepts/dreaming |
 | Node.js needed for a package install | 24.16.0+ on the 24.x line, or 26.1.0+ | 11 Dec 2026 | Install docs, docs.openclaw.ai/install |
 | Windows install | Windows Hub app recommended; PowerShell CLI installer as the alternative | 11 Dec 2026 | Install docs, docs.openclaw.ai/install |
@@ -112,10 +112,12 @@ OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three 
 
 | Release | Date (UTC) | Channel | Memory change |
 |---|---|---|---|
-| v2026.12.9-beta.3 | 10 Dec 2026 (18:01) | Prerelease, newest | Memory-search debug details are kept out of the text the model sees; no other memory change in the notes |
+| v2026.12.12-beta.1 | 12 Dec 2026 (02:44) | Prerelease, newest | Eligible chats now compact while idle by default and still run the pre-compaction memory flush; the notes (read 12 Dec 2026) name no other memory change. A beta: check the notes again before you rely on it |
+| v2026.12.9 | 11 Dec 2026 (21:59) | Stable, newest stable | Its release notes (read 12 Dec 2026) have no memory line, so no memory change is claimed |
+| v2026.12.9-beta.3 | 10 Dec 2026 (18:01) | Prerelease | Memory-search debug details are kept out of the text the model sees; no other memory change in the notes |
 | v2026.12.9-beta.1 | 11 Dec 2026 (05:14) | Prerelease | Session history: find commands, failures and file activity in past conversations; the notes name no change to MEMORY.md or USER.md (read 11 Dec 2026) |
 | v2026.12.9-beta.2 | 9 Dec 2026 (23:49) | Prerelease | Managed llama.cpp setup enables local memory; semantic memory search says when embeddings are unavailable |
-| v2026.12.8 | 10 Dec 2026 (21:49) | Stable, newest stable | Its release notes (read 11 Dec 2026) have no memory line, so no memory change is claimed |
+| v2026.12.8 | 10 Dec 2026 (21:49) | Stable | Its release notes (read 11 Dec 2026) have no memory line, so no memory change is claimed |
 | v2026.12.7 | 9 Dec 2026 (23:57) | Stable | Role restrictions now apply to agent workspace and memory lookups; no other memory change in the notes |
 | v2026.12.6 | 9 Dec 2026 | Stable | Active Memory recognizes Italian and Portuguese questions about the past; ClawRouter memory search can use Voyage, Cohere, Google and Bedrock embeddings; `sharedUserDir` shares USER.md; MEMORY.md and USER.md come back into context after an edit that follows an untrusted write |
 | v2026.12.5 | 8 Dec 2026 | Stable | No memory change in the notes. Highlights: Gateway keeps the last usable certificate during renewals, tool permissions follow the session, and context engines can request compaction between tool calls |
@@ -125,7 +127,7 @@ OpenClaw's memory overview (docs.openclaw.ai, read 8 December 2026) lists three 
 | v2026.12.2 | 3 Dec 2026 | Stable | Long chats resume on small-context models by summarizing more of the older conversation; manual compaction works for CLI sessions |
 | v2026.12.6-beta.1 | 5 Dec 2026 | Prerelease (beta.3 came on 8 Dec) | Search and browse Knowledge records from Memory Wiki |
 
-Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2026.12.4.md, read 7 December 2026, and v2026.12.2), read 6 to 7 December 2026. The newest rows (v2026.12.8 and the 2026.12.9 betas) come from the GitHub release feed, read 10 and 11 December 2026.
+Source: the GitHub releases and the changelogs of openclaw/openclaw (CHANGELOG/2026.12.4.md, read 7 December 2026, and v2026.12.2), read 6 to 7 December 2026. The newest rows (v2026.12.12-beta.1, v2026.12.9 and the 2026.12.9 betas) come from the GitHub release feed, read 10 to 12 December 2026.
 
 ## How do you add Hindsight to OpenClaw?
 
@@ -224,7 +226,7 @@ On macOS, Linux or WSL2, run curl -fsSL https://openclaw.ai/install.sh | bash. O
 
 ### What changed in the latest OpenClaw release for memory?
 
-OpenClaw v2026.12.8 (10 December 2026, 21:49 UTC) is the newest stable release, and its notes name no memory change. Before it, v2026.12.7 (9 December 2026, 23:57 UTC) changed one memory thing: role restrictions now apply to agent workspace and memory lookups. Before that, v2026.12.6 (9 December 2026, 05:44 UTC) had these memory changes: Active Memory recognizes Italian and Portuguese questions about the past; memory search through ClawRouter can use Voyage, Cohere, Google and Bedrock embedding offers; USER.md can be shared between agents with sharedUserDir; and MEMORY.md or USER.md that were held out of context after an untrusted write come back once you edit them. v2026.12.5 (8 December) names no memory change. v2026.12.4 (7 December) changed one memory thing: an embedding command run without a provider or model now uses the selected agent's embedding provider and model. Source: the GitHub releases of openclaw/openclaw and the 2026.12.6 changelog, read 9 December 2026; the 2026.12.8 release notes, read 11 December 2026.
+OpenClaw v2026.12.9 (11 December 2026, 21:59 UTC) is the newest stable release, and its notes name no memory change. Before it, v2026.12.8 (10 December 2026, 21:49 UTC) also named none, and v2026.12.7 (9 December 2026, 23:57 UTC) changed one memory thing: role restrictions now apply to agent workspace and memory lookups. Before that, v2026.12.6 (9 December 2026, 05:44 UTC) had these memory changes: Active Memory recognizes Italian and Portuguese questions about the past; memory search through ClawRouter can use Voyage, Cohere, Google and Bedrock embedding offers; USER.md can be shared between agents with sharedUserDir; and MEMORY.md or USER.md that were held out of context after an untrusted write come back once you edit them. v2026.12.5 (8 December) names no memory change. v2026.12.4 (7 December) changed one memory thing: an embedding command run without a provider or model now uses the selected agent's embedding provider and model. Source: the GitHub releases of openclaw/openclaw and the 2026.12.6 changelog, read 9 December 2026; the 2026.12.8 release notes, read 11 December 2026.
 
 ### How do I update OpenClaw, and can I go back to an older version?
 

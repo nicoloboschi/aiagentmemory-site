@@ -2,12 +2,12 @@
 
 > How OpenClaw memory works: MEMORY.md and daily notes, hybrid memory_search, embedding models, dreaming, and 8 memory plugins compared (OpenViking, Hindsight).
 
-Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/openclaw-ai-agent-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**OpenClaw memory** (checked 11 December 2026) is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search. The default embedding provider is OpenAI, and `memory.search.provider: "none"` turns embeddings off for keyword-only search.
+**OpenClaw memory** (checked 12 December 2026) is a folder of Markdown files the agent writes and reads. `MEMORY.md` holds durable facts and decisions, `USER.md` holds your preferences, and dated daily notes hold running context. The first two load at session start. Everything is indexed in SQLite, and the agent finds older notes with `memory_search`, a hybrid of vector and keyword search. The default embedding provider is OpenAI, and `memory.search.provider: "none"` turns embeddings off for keyword-only search.
 
-[OpenClaw](https://github.com/openclaw/openclaw) is an open-source (MIT) personal AI assistant built by Peter Steinberger and contributors and now stewarded by the OpenClaw Foundation. It runs on your own machine and talks to you through WhatsApp, Telegram, Slack, Discord, iMessage and 20+ other channels. Facts on this page come from the official [memory docs](https://docs.openclaw.ai/concepts/memory) and [memory search docs](https://docs.openclaw.ai/concepts/memory-search), re-read on 9 December 2026. The memory docs changed since October: dreaming can now merge and replace entries, and untrusted memory files are kept out of context. New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/) for install, onboarding and the Gateway.
+[OpenClaw](https://github.com/openclaw/openclaw) is an open-source (MIT) personal AI assistant built by Peter Steinberger and contributors and now stewarded by the OpenClaw Foundation. It runs on your own machine and talks to you through WhatsApp, Telegram, Slack, Discord, iMessage and 20+ other channels. Facts on this page come from the official [memory docs](https://docs.openclaw.ai/concepts/memory) and [memory search docs](https://docs.openclaw.ai/concepts/memory-search), re-read on 12 December 2026 (the memory, memory-search and dreaming pages match the numbers below; the fallback default is not on those pages and rests on the config reference, read 8 December). The memory docs changed since October: dreaming can now merge and replace entries, and untrusted memory files are kept out of context. New to OpenClaw? Start with the [OpenClaw guide](/articles/openclaw-guide/) for install, onboarding and the Gateway.
 
 ## What is OpenClaw memory?
 
@@ -128,7 +128,7 @@ For that months-of-history case, [Hindsight](https://github.com/vectorize-io/hin
 
 For a side-by-side of the built-in files and the plugin, including what the plugin takes over from `memory_search`, see [OpenClaw built-in memory vs Hindsight](/articles/openclaw-memory-vs-hindsight/).
 
-**What changed in the OpenClaw plugin (Hindsight v1.2.0, 3 November 2026).** The plugin now gives OpenClaw the same three tools as the Hermes plugin, `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`, with the same names and parameters ([#5965](https://github.com/vectorize-io/hindsight/pull/5965)). A `memoryMode` setting picks `hybrid` (the default: automatic recall plus tools), `context` (automatic recall only) or `tools` (tools only). Seven knowledge-base tools were added, and deleting needs `allowKnowledgeDelete: true` ([#6004](https://github.com/vectorize-io/hindsight/pull/6004)). Cron, heartbeat and sub-agent sessions stay out of memory unless you set `skipOperationalSessions: false` ([#5963](https://github.com/vectorize-io/hindsight/pull/5963)). Source: the [Hindsight v1.2.0 release notes](https://github.com/vectorize-io/hindsight/releases/tag/v1.2.0), read 2026-11-05. The npm package's latest version is 1.2.3, published 25 November 2026 (npm registry, read 11 December 2026); this section covers 1.2.0. The same release's retry change (failed saves re-sent up to 5 times, held in memory only) is in the Hermes plugin's notes; the OpenClaw plugin's retry behavior is not in them, so check it before you rely on it.
+**What changed in the OpenClaw plugin (Hindsight v1.2.0, 3 November 2026).** The plugin now gives OpenClaw the same three tools as the Hermes plugin, `hindsight_retain`, `hindsight_recall` and `hindsight_reflect`, with the same names and parameters ([#5965](https://github.com/vectorize-io/hindsight/pull/5965)). A `memoryMode` setting picks `hybrid` (the default: automatic recall plus tools), `context` (automatic recall only) or `tools` (tools only). Seven knowledge-base tools were added, and deleting needs `allowKnowledgeDelete: true` ([#6004](https://github.com/vectorize-io/hindsight/pull/6004)). Cron, heartbeat and sub-agent sessions stay out of memory unless you set `skipOperationalSessions: false` ([#5963](https://github.com/vectorize-io/hindsight/pull/5963)). Source: the [Hindsight v1.2.0 release notes](https://github.com/vectorize-io/hindsight/releases/tag/v1.2.0), read 2026-11-05. The npm package's latest version is 1.2.3, published 25 November 2026 (npm registry, read 12 December 2026); this section covers 1.2.0. The same release's retry change (failed saves re-sent up to 5 times, held in memory only) is in the Hermes plugin's notes; the OpenClaw plugin's retry behavior is not in them, so check it before you rely on it.
 
 ## What changed in OpenClaw 2026.10.10 (November 2026)
 
@@ -150,9 +150,11 @@ OpenClaw 2026.10.10 shipped on 3 November 2026. Its [changelog](https://github.c
 
 The changelog is careful to say the ranking change is "not a guarantee that every exact match comes first". The [report on exact recall](https://github.com/openclaw/openclaw/issues/162764) is still open. If your agent looks up exact tokens such as ticket numbers or env var names, test those queries after upgrading.
 
-### OpenClaw 2026.12.8 (10 December 2026, 21:49 UTC)
+### OpenClaw 2026.12.9 (11 December 2026, 21:59 UTC) and the newest prerelease
 
-The newest stable release is [2026.12.8](https://github.com/openclaw/openclaw/releases/tag/v2026.12.8), published 10 December 2026 at 21:49 UTC (GitHub releases API, read 11 December 2026). Its release notes have no memory line. The newest prerelease, 2026.12.9-beta.1 (11 December 2026, 05:14 UTC), adds search over past conversations (commands, failures and file activity); its notes name no change to `MEMORY.md` or `USER.md`.
+The newest stable release is [2026.12.9](https://github.com/openclaw/openclaw/releases/tag/v2026.12.9), published 11 December 2026 at 21:59 UTC (GitHub releases API, read 12 December 2026). Its release notes have no memory line. The one before it, [2026.12.8](https://github.com/openclaw/openclaw/releases/tag/v2026.12.8) (10 December 2026, 21:49 UTC), has no memory line either.
+
+The newest prerelease, 2026.12.12-beta.1 (12 December 2026, 02:44 UTC), changes the memory flush: eligible chats now compact while idle by default and still run the pre-compaction memory flush (changelog item #217081). It is a beta, not a stable release, so check its notes again before you rely on it.
 
 ### OpenClaw 2026.12.7 (9 December 2026, 23:57 UTC)
 
