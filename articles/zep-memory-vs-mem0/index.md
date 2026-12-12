@@ -2,7 +2,7 @@
 
 > Zep vs Mem0 compared (Dec 2026): temporal context graph vs extracted facts, open source, self-hosting, APIs, pricing, the benchmark dispute, how to pick.
 
-Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-memory-vs-mem0/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer (checked 10 December 2026):** pick Mem0 for simple per-user preference memory that you want to run yourself, with the smallest API. Pick Zep when facts change and you need to know what was true on a given date, or Graphiti if you want that graph open source and can run a graph database. Every LoCoMo score here is the vendor's own. The one outside test, MemoryTax (one conversation), had Mem0 OSS ahead of Graphiti with all three models.
@@ -252,6 +252,10 @@ Each vendor's own numbers favour itself. Zep's page, read 8 December 2026, repor
 ### What does Mem0 cost?
 
 Mem0's pricing page, read on 10 December 2026, shows a Free plan (10,000 adds and 1,000 retrievals a month for 30 days, then 50,000 adds and 10,000 retrievals with your own LLM key) and Custom plans in its plan cards. Its comparison pages say 'Starting from $19/month'. We list only Free and Custom in our tables. Custom plans are sales-led, so check the live page before you budget.
+
+### Is there a third option besides Zep and Mem0?
+
+Yes, Hindsight, an agent memory server made by Vectorize. Its server is MIT-licensed and open source in full, including the graph, temporal recall and mental models, so self-hosting it is free. Its hosted option, Hindsight Cloud, is usage-based and gives new accounts $5 of free credit (Hindsight pricing page, read 6 December 2026). On its own site Hindsight reports 94.6 on LongMemEval S and 92 on LoCoMo. Vectorize ran those, so they are not independent tests. Test it next to Zep and Mem0 on your own facts before you choose.
 
 ### Which does better on temporal questions, Zep or Hindsight?
 

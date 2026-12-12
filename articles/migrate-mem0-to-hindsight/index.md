@@ -2,7 +2,7 @@
 
 > Move Mem0 memories to Hindsight (Dec 2026): export with get_all, load with batch retain, the side-by-side API table, what does not carry over, and the LLM cost of the import.
 
-Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/migrate-mem0-to-hindsight/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **As of 11 December 2026, there is no official migration tool from Mem0 to Hindsight.** Hindsight's full documentation (read 8 December 2026) does not mention Mem0, and Mem0's documentation index does not mention Hindsight. You export your memories from Mem0 with its `get_all` call, then load them into Hindsight with batch retain. By default each old memory is read again by an LLM, so the import costs model calls, and the facts Hindsight stores are extracted from your old text, not copied as-is. If you need the exact wording, set the bank to `chunks` mode first: it stores the text as-is with no LLM call (see the FAQ below). This page shows the steps, the field mapping, and what does not carry over.
@@ -202,6 +202,10 @@ No. Hindsight ranks results with its own recall, which runs four strategies in p
 ### What date does a Mem0 memory get in Hindsight if I skip the timestamp?
 
 The day you import it. Hindsight uses the import time when timestamp is left out, so map created_at to timestamp on every item, as the code above does. For text with no real date, Hindsight's retain docs (read 3 December 2026) say the value "unset" stores it with no time.
+
+### Can I move a whole Hindsight bank to another server instead?
+
+Yes, with Hindsight's own bank transfer, not retain. POST /v1/default/banks/{bank_id}/transfer/export writes the bank to a ZIP with its documents, facts, observations, mental models and bank config. Embeddings and database ids are not included. transfer/import re-embeds with the target bank's model and does no LLM extraction, so it costs no tokens. Use restore for a new bank id on another server, or merge when documents conflict. The archive is Hindsight's own format, not a standard other products read (OpenAPI spec, checked 8 November 2026).
 
 ### Can a big Mem0 import run in the background?
 
