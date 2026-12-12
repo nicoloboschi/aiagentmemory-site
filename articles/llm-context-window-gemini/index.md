@@ -2,12 +2,12 @@
 
 > Yes, if Memory is on: Gemini uses past chats for 18+ users with a personal Google Account and Keep Activity on. How to turn it off, delete chats, or see its Memory summary.
 
-Source: https://aiagentmemory.org/articles/gemini-ai-long-term-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/gemini-ai-long-term-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Yes, if Memory is on.** Gemini AI can use details from your **past chats** to personalize answers, and it keeps the facts you ask it to **remember**. Past-chat memory needs you to be 18 or older, signed in with a personal Google Account, and **Keep Activity** on. You switch it in Gemini's personalization settings and erase it by deleting chats.
 
-For a long time there was no list of saved memories to scroll through and prune, unlike ChatGPT or Claude. That has started to change: Google's help pages now describe a **Memory summary** you can view, edit and delete, with a change history. It works in the web and mobile apps. Google's Memory summary help page names no excluded countries (read 11 December 2026). For the separate "Remember that..." feature, the limits are stricter: that one needs a Google AI plan and is US-only, per Google's memory management page. Checked 11 December 2026: Google's past-chats page was re-opened and still says 18 or over, Keep Activity on, and not in Live chats. Each other Google page is dated where it is cited. The newest Gemini release note is 17 November 2026 (no memory change). Google's pages differ slightly by device and region, which is noted where it matters.
+For a long time there was no list of saved memories to scroll through and prune, unlike ChatGPT or Claude. That has started to change: Google's help pages now describe a **Memory summary** you can view, edit and delete, with a change history. It works in the web and mobile apps. Google's Memory summary help page names no excluded countries (read 11 December 2026). For the separate "Remember that..." feature, the limits are stricter: that one needs a Google AI plan and is US-only, per Google's memory management page. Checked 11 December 2026: Google's past-chats page was re-opened and still says 18 or over, Keep Activity on, and not in Live chats. Re-checked 12 December 2026: the same page does not say whether Memory is on by default (new FAQ), and the release notes' newest entry is still 17 November. Each other Google page is dated where it is cited. The newest Gemini release note is 17 November 2026 (no memory change). Google's pages differ slightly by device and region, which is noted where it matters.
 
 ## Does Gemini have long-term memory?
 
@@ -150,6 +150,10 @@ That makes Gemini simple to wipe (delete chats) but, for most users, hard to ins
 ### Does Gemini remember across chats?
 
 Yes, if Memory is on. Gemini can use details from your past chats to personalize answers when you're 18 or older, signed in with a personal Google Account, and have Keep Activity on. Gemini Live (voice) can use it too, in English and only in the US, per Google's Gemini Live help page (read 10 December 2026). But Google's past-chats page (read 11 December 2026) lists Live chats among the features where it is not available, so the two pages disagree. You can ask Gemini 'Did you use any info from past chats?' to check.
+
+### Is Gemini memory on by default?
+
+Google's past-chats page (read 12 December 2026) does not say whether Memory starts on or off, so check the switch yourself: on the web, Menu, Settings, Personal context; on mobile, Menu, your profile picture, Personal context. Past-chat memory also needs a personal Google Account, age 18 or over, and Keep Activity on. When Memory is on, Google says Gemini may suggest topics or tools based on previous conversations.
 
 ### How do I make Gemini remember past chats?
 

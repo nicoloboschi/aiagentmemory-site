@@ -2,10 +2,10 @@
 
 > Agent memory leaderboard guide: where to find LongMemEval, LoCoMo and BEAM results, who runs each leaderboard, a score table with sources, and why scores differ.
 
-Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-memory-leaderboard/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-There is no official **agent memory leaderboard**, as of 11 December 2026. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
+There is no official **agent memory leaderboard**, as of 12 December 2026. The benchmark authors (LongMemEval, LoCoMo, BEAM) publish datasets, not rankings. The leaderboards you can find are run by memory vendors: **agentmemorybenchmark.ai** by Vectorize, the company that makes Hindsight; **OmniMemEval** by MemTensor, the company that makes MemOS; and score pages from Mem0, Zep, Honcho and past.dev.
 
 So every ranking has an owner, and every score depends on the answer model, judge and token budget that owner chose. This page lists where the leaderboards are, what each benchmark measures, the published scores with who reported each one, and how to read them. Each source below was read on the date shown, and the numbers on this page match those reads. Competitor pages are written by the competitor, so they are its own figures, not a neutral source. For GitHub stars and PyPI and npm download counts for 23 memory projects, see [AI agent memory statistics](/articles/agent-memory-statistics/).
 
@@ -16,8 +16,8 @@ So every ranking has an owner, and every score depends on the answer model, judg
 | Hindsight AMB result files (agentmemorybenchmark.ai) | Hindsight's LongMemEval S, LoCoMo, BEAM 100K, 1M and 10M | 6 Dec 2026; BEAM 100K re-read 11 Dec through the results API (73.4) |
 | OmniMemEval results snapshot (MemTensor) | Nine rows of the same-harness table, the full 19-backend snapshot, Hindsight's PersonaMem v2 and HaluMem ranks | 8 Dec; full snapshot 11 Dec |
 | Mem0 research and compare pages | LongMemEval 94.4, LoCoMo 92.5, BEAM 64.1 / 48.6 (1M / 10M), tokens per retrieval | 9 Dec; compare page re-read 11 Dec, all match |
-| Zep memory benchmarks page | LoCoMo 94.7 (5,760 tokens), LongMemEval 90.2 (4,408 tokens), auto mode 2,680 tokens | 9 Dec; re-read 11 Dec, all match (reader and judge gpt-5.4) |
-| Honcho evals page | LongMemEval S 90.4, LoCoMo 89.9, BEAM 1M 0.618 and 10M 0.409 (shown here as 61.8 and 40.9) | 11 Dec; all match |
+| Zep memory benchmarks page | LoCoMo 94.7 (5,760 tokens), LongMemEval 90.2 (4,408 tokens), auto mode 2,680 tokens | 9 Dec; re-read 11 and 12 Dec, all match (reader and judge gpt-5.4) |
+| Honcho evals page | LongMemEval S 90.4, LoCoMo 89.9, BEAM 1M 0.618 and 10M 0.409 (shown here as 61.8 and 40.9) | 11 and 12 Dec; all match |
 | past.dev BEAM page | Its BEAM rows, including its own run and the Hindsight row it lists (86.2 at 100K, 79.1 at 1M, 64.1 at 10M) | 8 Dec and 9 Dec; re-read 11 Dec, all match |
 | Graphon and Exabase M-1 | BEAM 1M and 10M rows (Exabase's blog: 75.0 at 1M, 68.0 at 10M, Gemini 3 Flash) | 8 Dec; re-read 11 Dec, all match |
 | Hindsight benchmarks site and Hindsight's notes | Hindsight's headline scores and the judge named in the notes | 10 Dec (the site loads scores by script; the notes are plain text) |
@@ -27,7 +27,7 @@ So every ranking has an owner, and every score depends on the answer model, judg
 | Cognee BEAM report (GitHub) | 0.79 on BEAM 100K and 0.67 on BEAM 10M (exploratory), both 0 to 1 | 27 Nov; re-read 11 Dec, both match |
 | AMB sdebench results API | Coding-agent corrections and cost per task | 6 Dec |
 
-Mem0's research page and compare page were re-read on 9 December and match this page. past.dev's BEAM page and all nine rows of OmniMemEval's table were re-read this week and match. Honcho's row was last read on 6 December.
+Mem0's research page and compare page were re-read on 9 December and match this page. past.dev's BEAM page and all nine rows of OmniMemEval's table were re-read this week and match. Honcho's evals page was re-read on 12 December and matches: 90.4 LongMemEval S, 89.9 LoCoMo, 0.618 BEAM 1M, 0.409 BEAM 10M, and 92.6 LongMemEval S with Gemini 3 Pro. Its BEAM 100K (0.630) and 500K (0.646) are not in the table above.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
