@@ -263,5 +263,5 @@ Mem0 is the project and the company. mem0ai is the Python package on PyPI: versi
 
 ### Mem0 or Hindsight: which should I pick?
 
-Pick Mem0 for the smallest prompt per call, the cheapest writes and, per Mem0's own comparison page, a hosted Platform with SOC 2 and HIPAA. Pick Hindsight for long histories (73.9 vs 64.1 on BEAM 1M, and 64.1 vs 48.6 on BEAM 10M, both from Mem0's own comparison page) and for graph links, temporal recall and reflect, all free to self-host under MIT. Hindsight returns more tokens per retrieval, about 24K to 44K against under 7K on Mem0's measurement, and its default writes call an LLM. All scores are vendor-run. See the Mem0 vs Hindsight page for the full comparison.
+Pick Mem0 for the smallest prompt per call, the cheapest writes and, per Mem0's own comparison page, a hosted Platform with SOC 2, HIPAA and GDPR (page read 12 December 2026). Pick Hindsight for long histories (73.9 vs 64.1 on BEAM 1M, and 64.1 vs 48.6 on BEAM 10M, both from Mem0's own comparison page) and for graph links, temporal recall and reflect, all free to self-host under MIT. Hindsight returns more tokens per retrieval, about 24K to 44K against under 7K on Mem0's measurement, and its default writes call an LLM. All scores are vendor-run. See the Mem0 vs Hindsight page for the full comparison.
 
