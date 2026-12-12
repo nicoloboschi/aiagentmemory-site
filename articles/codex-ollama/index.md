@@ -196,7 +196,7 @@ Yes. Web-search requests sent through the Ollama profile are run by Ollama, for 
 
 ### Does Codex memory work with Ollama models?
 
-Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS.md files, but a store that keeps facts across sessions and tools needs a separate tool. Hindsight's Coding Agents package covers Codex CLI and can run its LLM through Ollama if you host the server yourself.
+Ollama's Codex page does not mention memory. Codex has its own memory and AGENTS.md files, but a store that keeps facts across sessions and tools needs a separate tool. Hindsight's Coding Agents package covers Codex CLI and can run its LLM through Ollama if you host the server yourself. For the wider set of local options, see [how to give a local LLM memory](/articles/how-to-give-local-llm-memory/).
 
 ### Can I use Ollama models in the Codex app or ChatGPT desktop?
 
