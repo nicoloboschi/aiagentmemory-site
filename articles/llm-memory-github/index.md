@@ -176,6 +176,14 @@ For how to test these systems yourself, and why a score moves with the harness, 
 
 Yes, about twenty. The table above lists 20 open-source projects with their license and stars as of 12 December 2026 (GitHub API, about 08:27 UTC). The most starred are Mem0 (70,376), Hindsight (71,054, MIT) and MemPalace (60,919). If you want memory kept as plain files you can read and edit, look at Basic Memory (AGPL-3.0, Markdown files) and OKF Agent Memory (MIT, git-versioned files in the repo). Stars show attention, not fit: run two or three of them on your own data before you pick one.
 
+### Is claude-mem an open-source GitHub memory project?
+
+Yes. claude-mem (thedotmack/claude-mem) is Apache-2.0. Its repo describes it as a plugin that captures what a coding agent does in a session, compresses it with AI and injects relevant context into future sessions, for Claude Code, OpenClaw, Codex, Gemini, Hermes and others. It is a plugin for coding agents, so it sits outside the table above. GitHub API, read 12 December 2026 at 13:50 UTC: 122,664 stars, not archived, last push 12 December at 03:43 UTC. The compression step calls a model on your sessions, so it has a model cost. Install steps and costs are on our claude-mem page.
+
+### What is OpenViking, and is it a memory project?
+
+OpenViking (volcengine/OpenViking) describes itself as a self-evolving context database for AI agents that unifies agent memory, knowledge RAG and skills. GitHub API, read 12 December 2026 at 13:50 UTC: 43,579 stars, AGPL-3.0, not archived, last push 11 December. Under AGPL, a modified copy run as a network service must publish its changes. Memory is one of its three jobs, so it sits outside the table above. Our OpenViking page covers what it stores and its limits.
+
 ### What is the most popular open-source AI memory system on GitHub?
 
 As of 12 December 2026, 08:27 UTC, Hindsight (hindsightai/hindsight) has the most GitHub stars of the dedicated memory projects at 71,054, just ahead of Mem0 (70,376), then MemPalace (60,919), Cognee (33,965), Graphiti (33,496) and Supermemory (32,177). The lead is 678 stars on the 08:27 UTC pull, up from 376 on the 11 December evening pull. The two swapped places during 11 December: Mem0 was ahead on the 05:00 UTC pull. Hindsight is growing fastest: 17,087 new stars since 26 October, more than the next five projects combined (about 7,700). Stars measure attention, not quality or fit.

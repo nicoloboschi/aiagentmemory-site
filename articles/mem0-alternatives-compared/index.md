@@ -7,7 +7,7 @@ Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Update
 
 **Pick by job.** Pick Hindsight for long histories and for a full memory server you can self-host for free under MIT. Pick Graphiti or Cognee for self-hosted graph memory (both Apache 2.0). Pick Zep for managed temporal memory. Pick Letta if the agent should edit its own memory. Pick LangMem if you already run LangGraph. Stay with Mem0 for per-user memory in a chat app, where the prompt stays small.
 
-**Mem0 alternatives** (as of 10 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing. If Zep is the other option you are weighing, read [Zep vs Mem0](/articles/zep-memory-vs-mem0/) first.
+**Mem0 alternatives** (as of 12 December 2026) are other memory layers that give AI agents long-term memory: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem. Teams usually look for one when they need self-hosted graph memory (removed from open-source Mem0 in v3), temporal facts, an agent that edits its own memory, or different pricing. If Zep is the other option you are weighing, read [Zep vs Mem0](/articles/zep-memory-vs-mem0/) first.
 
 For long histories, Hindsight reports the widest lead over Mem0 on BEAM, the long-history benchmark. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) puts it 9.8 points ahead of Mem0 Platform on BEAM at 1M tokens and 15.5 points ahead at 10M, with the two level on LongMemEval. Other vendors self-report BEAM scores too, under their own settings; the table below lists them.
 
@@ -42,7 +42,7 @@ Mem0 is still a solid default for user-preference memory in chat apps. It also s
 | **Zep** | Managed context graph service | Proprietary service | Enterprise BYOC only | Temporal context graph per user or account | Free 10,000 credits/mo; Flex $125/mo (50,000 credits, then $25 per 10,000) |
 | **Graphiti** | Zep's open-source graph framework | Apache 2.0 | Yes, with Neo4j, FalkorDB or Neptune | Bi-temporal knowledge graph with episodes | None (library) |
 | **Letta** | Stateful agent harness | Apache 2.0 | Yes, local or App Server | Agent-edited memory files (MemFS), message search, dreaming | Free (3 stateful agents); Pro $20/mo with $20 of credits, up to 20 agents |
-| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Graph + vector + relational stores | $0 plan with $10 of free usage to start, then $0.10 per 1M tokens; $99/mo plan with $250 of free usage a month, and $499/mo plan |
+| **Cognee** | Knowledge graph memory engine | Apache 2.0 | Yes, pip or Docker | Graph + vector + relational stores | Standard $0 with $10 of free usage to start, then $0.10 per 1M tokens; Premium $99/mo ($10 of usage to start); Business $499/mo ($250 of usage every month) |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, full server included | Yes, Docker, pip, Helm or embedded; every feature included | Facts, experiences, observations, mental models | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, $5 of free credit to start |
 | **Supermemory** | Memory, RAG and user-profile API | Engine closed source; plugins MIT, SDKs Apache 2.0 | Free local binary up to 10,000 documents (not open source); self-hosted option on Scale ($399/mo) and Enterprise | Extracted facts, user profiles, hybrid search | Free ($5 usage); Pro $19/mo ($20 usage); Max $100/mo; Scale $399/mo |
 | **LangMem** | Memory library for LangGraph | MIT | Yes (library) | Extracted memories in LangGraph's store | None (library) |
@@ -80,7 +80,7 @@ Details, setup and pricing are in our [letta ai guide](/articles/letta-ai-guide/
 
 ## Cognee
 
-**Cognee** turns documents, code and conversations into a self-hosted knowledge graph plus vector index. Its API is four verbs: `remember`, `recall`, `improve` and `forget`. Since v1.6 (September 2026) it can build and search text memory with local models and no LLM key, per the [Cognee README](https://github.com/topoteretes/cognee). Its pricing page, read on 12 December 2026, starts at $0 with $10 of free usage, then $0.10 per 1M tokens, and its $99 "Most popular" plan lists $250 of free usage a month, so a small test costs little. Its latest release, v1.6.12 (4 December 2026), adds an Azure Blob Storage backend and limits databases kept on object storage to LanceDB or server-hosted databases. That change is breaking, per the release notes.
+**Cognee** turns documents, code and conversations into a self-hosted knowledge graph plus vector index. Its API is four verbs: `remember`, `recall`, `improve` and `forget`. Since v1.6 (September 2026) it can build and search text memory with local models and no LLM key, per the [Cognee README](https://github.com/topoteretes/cognee). Its pricing page, read on 12 December 2026, starts at $0 with $10 of free usage, then $0.10 per 1M tokens, and its $499 Business plan lists $250 of free usage every month (its $99 Premium plan starts with $10), so a small test costs little. Its latest release, v1.6.12 (4 December 2026), adds an Azure Blob Storage backend and limits databases kept on object storage to LanceDB or server-hosted databases. That change is breaking, per the release notes.
 
 - **Pick Cognee** if your memory is mostly documents and code, you want graph retrieval, and you want it open source and self-hosted. It can also import memory from Mem0, Letta, Zep and Graphiti.
 - **Look elsewhere** if you only need per-user chat facts. A graph pipeline is more machinery than that job needs.
@@ -131,7 +131,7 @@ See our [Supermemory alternatives](/articles/supermemory-alternatives/) for its 
 
 ## Published benchmark scores, and who ran them
 
-Each vendor's own scores, as of 8 December 2026. Vendor-run, different models and judges, so read across rows with care.
+Each vendor's own scores, as of 12 December 2026 (Zep's paper and Letta's blog re-read that day). Vendor-run, different models and judges, so read across rows with care.
 
 | System | LongMemEval S | LoCoMo | BEAM (long histories) | Who ran it |
 |---|---|---|---|---|
@@ -146,7 +146,7 @@ LangMem and Graphiti have no score in the sources checked for this table, so non
 
 - **Same comparison page:** only the Hindsight and Mem0 rows come from one page, and that page is Mem0's. Its Hindsight figures match Vectorize's.
 - **Copied numbers:** the Supermemory row is Supermemory's own report, which Hindsight's paper copies (Table 3). Its judge is GPT-4o or Gemini-3, not the same judge as the others. The Zep row is Zep's own paper, and its LongMemEval setup uses about 1.6k context tokens against 115k for full context (Table 2).
-- **Letta's number is a test of files, not of a memory tool.** Letta's blog gives the 74.0 for an agent that reads the LoCoMo history from files, and says current memory benchmarks "may not be very meaningful."
+- **Letta's number is a test of files, not of a memory tool.** Letta's blog gives the 74.0 for an agent that searches LoCoMo history stored as files, and says that comparing agent frameworks and memory tools "is like comparing apples to oranges."
 - **Other BEAM runs:** past.dev reports 90.65 on BEAM 1M with its own setup (GPT-5.6 Luna answers and judges), so Hindsight does not lead BEAM at every size. Read the [BEAM benchmark notes](/articles/memory-benchmark-statistics/) before you quote a BEAM lead.
 
 ### DolphinBench: the one test run by Mem0's team
