@@ -106,7 +106,7 @@ DolphinBench is a benchmark made and run by Mem0's team, so it is not an indepen
 | Hindsight | 69.50 | 84.65 | 55.31 | 41.00 | 158.33 | 144.28 |
 | Supermemory | 59.17 | 345.64 | 52.68 | 20.00 | 497.70 | 137.52 |
 
-Bold marks the best value in each column. Hindsight's team disputes the 69.50% figure, because Mem0's setup let no recalled memory reach the agent; its own run on the same tests with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run). With Claude Code and Claude Sonnet 5 (a different harness), the paper reports the built-in files at 26.33%, Mem0 at 32.33% and Honcho at 35.83%, the best of the three. Hindsight was not run on that setup.
+Bold marks the best value in each column. Hindsight's team disputes the 69.50% figure; its own run on the same tests with Claude Haiku 5.5 scored 71.3% (a different model, vendor-run). With Claude Code and Claude Sonnet 5 (a different harness), the paper reports the built-in files at 26.33%, Mem0 at 32.33% and Honcho at 35.83%, the best of the three. Hindsight was not run on that setup.
 
 What the table says: Mem0 has the best accuracy and speed on both Hermes setups. Hindsight beats the built-in files on accuracy in both, and it is the cheapest external provider with GPT-5.6-Luna. On MiniMax M3 it costs more than the built-in files and is the slowest external provider.
 
@@ -126,7 +126,7 @@ Limits to weigh:
 
 - Hindsight's Hermes plugin adds recalled memory to every turn. It caps recall at 4,096 tokens by default (`recall_max_tokens`, and `recall_types` defaults to `observation`; Hindsight's Hermes page, checked 7 December 2026). We did not measure how that compares with the size of your built-in files. Hermes prefetches memory every turn, so lower that cap if prompt cost matters.
 - Each write calls an LLM to extract facts, so writes cost more than a local file store.
-- In `local_embedded` mode, Hindsight runs its own daemon with built-in PostgreSQL. It needs an LLM key for memory extraction and synthesis, and it stops after 5 minutes of inactivity (`idle_timeout` 300) and starts again on the next use (Hindsight's Hermes integration page, read 12 Dec 2026).
+- In `local_embedded` mode, Hindsight runs its own daemon with built-in PostgreSQL. It needs an LLM key for memory extraction and synthesis, and it stops after 5 minutes of inactivity and starts again on the next use (Hindsight's Hermes integration page, read 12 Dec 2026).
 - On a plain event log, the same memory test was a tie: a raw log with SQL search matched Hindsight within 1 point on Hindsight's own run (Claude Haiku 5.5). The benchmarks mostly test single answers, which the post itself says.
 - On DolphinBench, Mem0 scored 1.2 points higher on accuracy with GPT-5.6-Luna and was faster (37.69 s median per task against Hindsight's 55.31 s).
 - With MiniMax M3, Hindsight costs more than the built-in files ($158.33 against $107.03) and takes longer (144.28 s median against 51.40 s). It still scored higher on accuracy (41.00% against 26.50%).
@@ -147,7 +147,7 @@ Each source below was opened between 8 and 12 December 2026. The table says what
 | Source | Opened | What it says | Matches this page |
 |---|---|---|---|
 | [Hermes memory providers docs](https://hermesagent.com/docs/user-guide/features/memory-providers) | 12 Dec 2026 | Seven "best for" lines and the comparison table (12 Dec); the Hindsight config defaults and secret-scrub paragraph (read 11 Dec) | Yes: no change |
-| [Hindsight Hermes integration page](https://hindsight.vectorize.io/sdks/integrations/hermes) | 12 Dec 2026 | `local_embedded` daemon stops after 5 minutes idle (`idle_timeout` 300) and needs an LLM key for extraction; `recall_max_tokens` 4,096 and `recall_types` `observation` were checked on 11 Dec | Yes: 5-minute line added to the limits |
+| [Hindsight Hermes integration page](https://hindsight.vectorize.io/sdks/integrations/hermes) | 12 Dec 2026 | `local_embedded` daemon stops after 5 minutes idle and needs an LLM key for extraction; `recall_max_tokens` 4,096 and `recall_types` `observation` were checked on 11 Dec | Yes: 5-minute line added to the limits |
 | GitHub releases API for `NousResearch/hermes-agent` | 12 Dec 2026 | Latest stable is v1.0.2 (11 Dec 2026, 08:05 UTC). A canary build is not a stable release, so this page does not use it | Yes: no change |
 | Stars, forks, downloads (seven projects) | 12 Dec 2026, 08:08 UTC | The table above | Yes |
 | [arXiv 2609.24971](https://arxiv.org/html/2609.24971v2), Table 2 (HTML) | 9 Dec 2026 | All 15 accuracy, cost and median-latency values for the five Hermes rows with GPT-5.6-Luna and MiniMax M3, plus the three Claude Code accuracy values | Yes: every value in the DolphinBench table |
@@ -207,7 +207,7 @@ Honcho is one of the seven external providers. The Hermes docs (read 8 December 
 
 ### Is hindsight-hermes still how to install Hindsight in Hermes?
 
-No. The standalone hindsight-hermes pip plugin is deprecated, and on current Hermes builds its tools fail with a timeout error. Install Hindsight from the Hermes catalog with `hermes plugins install hindsight`, then run `hermes memory setup` and select hindsight. The catalog plugin reads the same `~/.hermes/hindsight/config.json`, and your memories stay in the same bank. Hindsight's Hermes integration page (read 11 December 2026) names the migration steps and does not give a removal date for the bundled copy.
+No. The old `hindsight-hermes` pip plugin is deprecated, and Nous removed the copy bundled in Hermes on 23 September 2026. Install Hindsight from the Hermes catalog with `hermes plugins install hindsight`, then run `hermes memory setup` and select hindsight. The catalog plugin reads the same `~/.hermes/hindsight/config.json`, and your memories stay in the same bank (Hindsight's Hermes integration page, read 12 December 2026).
 
 ### Does Hermes have memory without installing a provider?
 

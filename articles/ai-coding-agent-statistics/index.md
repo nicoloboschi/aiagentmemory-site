@@ -46,7 +46,7 @@ Downloads can rise from CI runs, not only from people using the tool. Treat a ga
 
 ## Where Hindsight fits
 
-Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 10 December 2026 (the page's install commands name 22 agents; opencode and opencode2 are two of them). Its docs describe one memory bank per repo, shared by every agent that runs in it. Its 0.9.0 release (November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in ten agents, Claude Code, Codex and Cursor among them. These are Hindsight's own release claims.
+Hindsight (https://github.com/vectorize-io/hindsight) is an open-source memory server under the MIT license. The full server is included, so you can self-host it for free. Its Coding Agents package, `@vectorize-io/hindsight-coding-agents`, lists 22 install targets for CLI agents, including Claude Code, Codex CLI, Cline and opencode, according to its coding-agents page, checked on 10 December 2026 (the page's install commands name 22 agents; opencode and opencode2 are two of them). Its 0.9.0 release (November 2026) lets one bank serve many repos, with branch-aware memories, and brings memory back after a context compaction in ten agents, Claude Code, Codex and Cursor among them. These are Hindsight's own release claims.
 
 **The 22 install targets, by name.** These are the agents the Coding Agents package installs into, with the install name each one uses on Hindsight's coding-agents page (`npx @vectorize-io/hindsight-coding-agents install <name>`). Read on 12 December 2026. The last column says whether the agent is also a row in the table above.
 
@@ -110,7 +110,7 @@ Limits to know:
 
 **Does Hermes Agent have an npm package?** An npm package named `hermes-agent` exists, but its repository is a third-party wrapper, so we did not count it. See the methodology below.
 
-**What is the newest release of the big three?** On 12 December 2026 at 02:54 UTC, from each project's GitHub releases API (latest stable): Claude Code v2.1.346 (11 December 2026, 19:54 UTC), Codex CLI rust-v0.177.3 (11 December 2026, 23:26 UTC) and Gemini CLI v0.73.0 (8 December 2026, 22:45 UTC). OpenClaw's latest stable is v2026.12.10 (12 December 2026, 03:48 UTC). Checked again at 08:12 UTC: Claude Code, Codex CLI and Gemini CLI had no newer release than the ones above. Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
+**What is the newest release of the big three?** On 12 December 2026 at 02:54 UTC, from each project's GitHub releases API (latest stable): Claude Code v2.1.346 (11 December 2026, 19:54 UTC), Codex CLI rust-v0.177.3 (11 December 2026, 23:26 UTC) and Gemini CLI v0.73.0 (8 December 2026, 22:45 UTC). OpenClaw's latest stable is v2026.12.10 (12 December 2026, 03:48 UTC). Checked again at 08:12 UTC and at 14:54 UTC on 12 December (GitHub releases API): Claude Code, Codex CLI and Gemini CLI had no newer release than the ones above, and OpenClaw's latest stable was still v2026.12.10. Release dates are in UTC. Each project ships updates often, so check the releases page before you rely on a version number.
 
 ## Methodology
 

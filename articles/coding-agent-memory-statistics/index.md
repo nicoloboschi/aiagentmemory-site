@@ -209,7 +209,7 @@ The same script (`repo_stats.py`), with the same list of ten projects, run on 12
 
 - **Stars are spread across very different projects.** Everything Claude Code has 321,484 stars, but it is a whole agent setup, not only a memory tool. Among the memory tools, claude-mem leads with 122,630 (12 December, 08:04 UTC).
 - **Hindsight is third on stars and second on PyPI downloads.** Its repository was created on 2025-10-30, so its 71,045 stars (12 December) came in about 13 months. It has been ahead of Mem0 on stars since the 16:33 UTC pull on 11 December. Its `hindsight-client` had 1,191,743 PyPI downloads last month, about half of Mem0's `mem0ai` (2,285,053).
-- **MemPalace is new and growing fast.** Its repository was created on 2026-04-05. It has 60,907 stars in about eight months, the fifth-highest count in this table.
+- **MemPalace is new and growing fast.** Its repository was created on 2026-04-05. It has 60,918 stars (12 December pull) in about eight months, the fifth-highest count in this table.
 - **claude-mem's npm count is not a plugin count.** Its README says that `npm install -g claude-mem` installs the SDK and library only. The plugin is installed with `npx claude-mem install` or the `/plugin` commands, and those are not in this count.
 - **Check the licenses before you build on them.** OpenViking and Basic Memory are AGPL-3.0. That license requires you to share your changes if you run a modified version as a network service. GitHub detects no license for TencentDB Agent Memory. Read each repository before you use it in a product.
 - **Download counts are not like for like.** Mem0's `mem0ai` and Basic Memory's `basic-memory` are full packages. Hindsight's count is its client package. Compare the trend within a row more than the numbers across rows.
@@ -222,12 +222,12 @@ The table below comes from each project's README or docs page. The first six row
 
 | Tool | How memory is captured | Where it is kept | Install (from its README) | License |
 |---|---|---|---|---|
-| claude-mem | Nine Claude Code hook events (session start, prompts, tool use, stop, session end) send activity to a local worker | `~/.claude-mem/claude-mem.db` (SQLite), with Chroma for semantic search | `npx claude-mem install` or `/plugin install claude-mem` | Apache-2.0 |
+| claude-mem | Claude Code lifecycle hooks (session start, prompts, tool use, stop, session end) send activity to a local worker | `~/.claude-mem/claude-mem.db` (SQLite), with Chroma for semantic search | `npx claude-mem install` or `/plugin install claude-mem` | Apache-2.0 |
 | agentmemory | 12 automatic hooks in its Claude Code plugin, plus MCP; other agents connect by MCP or REST | A data folder on your machine (macOS: `~/Library/Application Support/agentmemory`) | `npx -y @agentmemory/agentmemory@latest` | Apache-2.0 |
 | MemPalace | Auto-save hooks for Claude Code, Codex CLI and Cursor; `mempalace mine` imports old transcripts | A local palace; ChromaDB by default, SQLite or pgvector as options | `uv tool install mempalace` or `pip install mempalace` | MIT |
 | OpenViking | Its plugin installer hooks Claude Code, Codex and Cursor (with MCP): each one recalls context before a prompt and captures every turn. Memory is a virtual filesystem (`viking://`) you can browse | A server you run (`openviking-server`), settings in `~/.openviking/ov.conf`; or hosted by Volcengine or BytePlus | `uv tool install openviking --upgrade`, then `openviking-server init` | AGPLv3 server; SDKs and CLI Apache 2.0 |
 | Basic Memory | Markdown notes the agent reads and writes over MCP; its Claude Code plugin adds hooks and skills | Plain Markdown files on your disk; cloud sync is optional | `uv tool install basic-memory`, then `bm install claude-code` | AGPL-3.0 |
-| Hindsight Coding Agents | Three hooks for Claude Code (in `~/.claude/settings.json`), plus an MCP server and a skill | Hindsight Cloud (the default), a Hindsight server you run, or a local daemon on 127.0.0.1:9077 | `npx @vectorize-io/hindsight-coding-agents install claude-code` (22 agent targets) | MIT |
+| Hindsight Coding Agents | Hooks for Claude Code, plus MCP support | Hindsight Cloud (the default), a Hindsight server you run, or a local daemon on 127.0.0.1:9077 | `npx @vectorize-io/hindsight-coding-agents install claude-code` (22 agent targets) | MIT |
 | Everything Claude Code | Memory persistence hooks save session summaries, learned skills and instincts when a session ends | Under `~/.claude` by default (a separate root for Cursor, per its README) | `npx ecc-universal@2.2.3 setup`, then check `ecc@ecc` in `/plugin list` | MIT |
 | Mnemosyne | In Claude Code it is an MCP server the agent calls; in Hermes it has lifecycle hooks that inject context automatically | One SQLite database (sqlite-vec and FTS5) | `pip install mnemosyne-memory`, then `claude.json` for MCP | MIT |
 | Mem0 | No coding-agent hooks in its README. Your own code calls `add` and `search` on a library | A vector store (its README's migration note names Qdrant) and an LLM for extraction | `pip install mem0ai` or `npm install mem0ai` | Apache-2.0 |
@@ -235,7 +235,7 @@ The table below comes from each project's README or docs page. The first six row
 
 Notes from the READMEs:
 
-- **Seven of the ten tools capture without a command** through hooks: claude-mem, agentmemory, MemPalace, OpenViking (for Claude Code, Codex and Cursor), Basic Memory, Hindsight's Coding Agents package and Everything Claude Code. Mnemosyne in Claude Code needs the agent to call it. Mem0 is a library with no coding-agent hooks. For TencentDB Agent Memory we did not work out how capture happens.
+- **Seven of the ten tools capture without a command** through hooks: claude-mem, agentmemory, MemPalace, OpenViking (for Claude Code, Codex and Cursor), Basic Memory, Hindsight's Coding Agents package (hooks for Claude Code) and Everything Claude Code. Mnemosyne in Claude Code needs the agent to call it. Mem0 is a library with no coding-agent hooks. For TencentDB Agent Memory we did not work out how capture happens.
 - **MemPalace's README warns** that Claude Code sessions expire after 30 days without its auto-save hooks.
 - **claude-mem** keeps anonymous usage analytics on by default. Its README says `npx claude-mem telemetry disable` turns them off. Cloud sync is opt-in.
 - **MemPalace's own number:** its README reports 96.6% R@5 on LongMemEval in raw mode, with no LLM at any stage. That is MemPalace's run, not an independent test.
@@ -286,7 +286,7 @@ Self-hosting is free. Hindsight's server is MIT licensed with the full feature s
 
 ### Do coding agent memory tools save memories automatically?
 
-Seven of the ten do, through hooks the agent runs: claude-mem (nine Claude Code hook events), agentmemory (12 hooks in its Claude Code plugin), MemPalace (Claude Code, Codex CLI and Cursor), OpenViking (hooks for Claude Code, Codex and Cursor, per its README), Basic Memory (its Claude Code plugin), Hindsight's Coding Agents package (three Claude Code hooks: session start, prompt and stop, per its coding-agents page, read 10 December 2026) and Everything Claude Code (memory persistence hooks). Mnemosyne in Claude Code is an MCP server the agent must call. Mem0 is a library with no coding-agent hooks. We did not work out how TencentDB Agent Memory captures. MemPalace warns that Claude Code sessions expire after 30 days without its hooks.
+Seven of the ten do, through hooks the agent runs: claude-mem (Claude Code lifecycle hooks), agentmemory (12 hooks in its Claude Code plugin), MemPalace (Claude Code, Codex CLI and Cursor), OpenViking (hooks for Claude Code, Codex and Cursor, per its README), Basic Memory (its Claude Code plugin), Hindsight's Coding Agents package (hooks for Claude Code) and Everything Claude Code (memory persistence hooks). Mnemosyne in Claude Code is an MCP server the agent must call. Mem0 is a library with no coding-agent hooks. We did not work out how TencentDB Agent Memory captures. MemPalace warns that Claude Code sessions expire after 30 days without its hooks.
 
 ### Does memory make a coding agent cheaper to run?
 
@@ -318,7 +318,7 @@ v17.3.7, published 11 December 2026 at 22:59 UTC (its GitHub release record, rea
 
 ### What is claude-mem and how does it store memory?
 
-claude-mem is an Apache-2.0 memory plugin for Claude Code. Nine Claude Code hook events send activity to a local worker, which keeps it in `~/.claude-mem/claude-mem.db` (SQLite), with Chroma for semantic search (its README, read 8 December 2026). Install with `npx claude-mem install`. Its README says analytics are on by default and `npx claude-mem telemetry disable` turns them off. Its npm package installs only the SDK, so its npm count is not a plugin count.
+claude-mem is an Apache-2.0 memory plugin for Claude Code. Claude Code lifecycle hooks (session start, prompts, tool use, stop, session end) send activity to a local worker, which keeps it in `~/.claude-mem/claude-mem.db` (SQLite), with Chroma for semantic search (its README and hooks docs, read 12 December 2026; the docs name the hooks, not a count). Install with `npx claude-mem install`. Its README says analytics are on by default and `npx claude-mem telemetry disable` turns them off. Its npm package installs only the SDK, so its npm count is not a plugin count.
 
 ### Can Claude Code and Codex read Hindsight memory as plain files?
 
