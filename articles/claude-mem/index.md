@@ -1,11 +1,11 @@
 # claude-mem: What It Is, Install, Cost and Limits
 
-> claude-mem, a Claude Code memory plugin (Apache-2.0, 122,613 GitHub stars on 12 Dec 2026): what it stores, install, cost and limits.
+> claude-mem, a Claude Code memory plugin (Apache-2.0, 122,664 GitHub stars on 12 Dec 2026): what it stores, install, cost and limits.
 
 Source: https://aiagentmemory.org/articles/claude-mem/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-**claude-mem (also written claude mem) is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 12 December 2026 the latest release is **v17.3.7** (published 22:59 UTC on 11 December, per the GitHub API) and the repo has **122,613 stars** (GitHub API, 12 December 2026, about 03:20 UTC).
+**claude-mem (also written claude mem) is a free, Apache 2.0 plugin that gives Claude Code, and some other coding agents, a memory of their past sessions.** Install it with `npx claude-mem install`. The code costs nothing. The compression step calls a model on your sessions, and the installer's hosted observer starts with a 30-day trial. As of 12 December 2026 the latest release is **v17.3.7** (published 22:59 UTC on 11 December, per the GitHub API) and the repo has **122,664 stars** (GitHub API, 12 December 2026, about 13:50 UTC).
 
 Lifecycle hooks capture what the agent does, an LLM compresses that into observations and summaries, a local worker stores them in SQLite, and the next session starts with the relevant parts already in context. The repo was created on 31 August 2025 by Alex Newman ([@thedotmack](https://github.com/thedotmack)). Every fact below comes from the [claude-mem README](https://github.com/thedotmack/claude-mem) and [docs.claude-mem.ai](https://docs.claude-mem.ai/), checked on 17 October 2026 (the install and trial wording re-read on 8 November, and the search, viewer and release lines re-read on 5 December 2026, and the trial, release and issue lines on 7 December 2026, and the stars, latest release and Claude Code memory docs on 8 December 2026; the install commands, the npm-only warning and the agent list on 11 December 2026); the release changes through v15.12.0 come from the [release notes](https://github.com/thedotmack/claude-mem/releases), checked on 8 November 2026, and v15.17 to v17.2.6 from the same page on 5 and 7 December. For Claude Code's own built-in memory, which is a separate thing, see [Claude Code memory](/articles/claude-code-memory/).
 
@@ -15,14 +15,14 @@ For a side-by-side of the main systems, see [best AI agent memory](/articles/bes
 
 | Fact | Value | Where it comes from |
 |---|---|---|
-| Stars | 122,613 (12 Dec 2026, about 03:20 UTC) | GitHub API, `thedotmack/claude-mem` |
+| Stars | 122,664 (12 Dec 2026, about 13:50 UTC) | GitHub API, `thedotmack/claude-mem` |
 | License | Apache-2.0 | GitHub API and README |
 | Latest release | v17.3.7, published 11 Dec 2026 (22:59 UTC) | GitHub API, latest release (read 12 Dec 2026) |
 | Agents it works with | 15 by the README's count, including Claude Code, Codex, Cursor and OpenCode | README |
 | Requirements | Node.js 20.19+ or 22.12+; Bun and uv, installed if missing; SQLite 3 | README, System Requirements |
 | Where memory lives | `~/.claude-mem` on your machine; cloud sync is opt-in | README |
 | RAM or disk use | Not published in the README or the docs we read | README, docs.claude-mem.ai |
-| Cloud Sync price | $12 a month with 30 days free and no card; $99 a year with no trial | cmem.ai/pricing, read 10 Dec 2026 (the 16.1.1 release notes gave the same $12 and $99) |
+| Cloud Sync price | $12 a month with 30 days free and no card; $99 a year with no trial | cmem.ai/pricing, read 12 Dec 2026, unchanged (the 16.1.1 release notes gave the same $12 and $99) |
 
 ## What is claude-mem?
 
@@ -99,7 +99,7 @@ To avoid the account step entirely, pass an explicit `--provider` flag, set `CLA
 
 Storage is local by default. Optional [cloud sync](https://docs.claude-mem.ai/cloud-sync) backs memories up to cmem.ai, with the worker syncing on write rather than through a daemon. **TeamBrain** adds an optional shared workspace with team work lists, member attribution and linked findings, where each person chooses what to share. For privacy, `<private>` tags keep content out of storage.
 
-Prices on cmem.ai/pricing (read 10 December 2026): Cloud Sync is $12 a month with 30 days free and no card to start, or $99 a year with no trial (the trial belongs to the monthly offer). Hosted tokens are a separate subscription, paid from day one with no trial: Pro $30 a month with a $30 monthly generation allowance, Heavy $70 with $49, and Max $100 with $70.
+Prices on cmem.ai/pricing (read 12 December 2026, unchanged from 10 December; Heavy and Max hosted-token prices re-read too): Cloud Sync is $12 a month with 30 days free and no card to start, or $99 a year with no trial (the trial belongs to the monthly offer). Hosted tokens are a separate subscription, paid from day one with no trial: Pro $30 a month with a $30 monthly generation allowance, Heavy $70 with $49, and Max $100 with $70.
 
 One oddity worth knowing: the README ends by noting that **CMEM**, a token created by a third party, is "officially embraced" by the author. The plugin does not require it, but it explains some of the project's promotion.
 
@@ -148,7 +148,7 @@ Releases after 7 November, from the [release notes](https://github.com/thedotmac
 | 17.2.5 (7 Dec, 15:06 UTC) | A 30-day **Cloud Sync** trial that needs no card, started on its own. The notes say nothing about the observer trial, which the README (read 7 Dec) still describes with a checkout page that asks for a payment method | Two trials, two different terms. Read the checkout page for the one you pick |
 | 17.2.6 (7 Dec, 19:10 UTC) | Observations were failing to save on databases created before the observation types grew (`security_alert`, `security_note`, `sensitive`); migration v79 fixes the table. Hooks read the local API token from the worker's own settings when `CLAUDE_MEM_DATA_DIR` is set in settings (before, every request got 401). Tunable fact granularity for Chroma indexing (#6819) | If you upgraded from 17.2.x before 7 Dec, check that new observations are being saved. The Chroma change is the one aimed at the memory-use report above |
 
-Stars: 122,613 on 12 December 2026 (GitHub API, about 03:20 UTC; the release API gave v17.3.7, published 22:59 UTC on 11 December, as the latest). The star count above is the only pull this page uses; earlier pulls are in the git history. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
+Stars: 122,664 on 12 December 2026 (GitHub API, about 13:50 UTC; the release API gave v17.3.7, published 22:59 UTC on 11 December, as the latest). The star count above is the only pull this page uses; earlier pulls are in the git history. The table keeps only the memory-relevant changes. Licence re-read the same day: Apache-2.0.
 
 ## claude-mem vs built-in memory vs Hindsight
 
