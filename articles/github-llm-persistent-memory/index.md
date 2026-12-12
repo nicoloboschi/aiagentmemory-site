@@ -1,8 +1,8 @@
-# Open-Source Agent Memory on GitHub (2026): Stars, Licenses
+# GitHub Persistent Memory Projects for AI Assistants (2026)
 
-> Agent memory on GitHub, compared (11 Dec 2026): license, stars, last push and free self-hosting for 20 open-source projects. Hindsight (MIT), Mem0, MemPalace, Graphiti, Cognee.
+> 20 GitHub projects that give an AI assistant persistent memory: license, stars, last push and self-hosting, as of 11 Dec 2026. Hindsight, Mem0, MemPalace.
 
-Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/open-source-memory-systems-compared/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer (11 December 2026):** for GitHub projects that give an AI assistant persistent memory, start with Hindsight if you want every feature open source (MIT, 70,739 stars). Start with Mem0 for per-user memory in a chat app (Apache-2.0, 70,363 stars), and with MemPalace for a local, verbatim archive of coding-agent sessions (MIT, 60,909 stars). Stars show attention, not quality. The table below lists the open-source projects we checked, with license and last push.
@@ -80,7 +80,7 @@ Extracts facts from conversations and stores them per user, session or agent. Ru
 
 Built by Vectorize. Organizes memory into world facts, the agent's experiences, consolidated observations and mental models, with `retain`, `recall` and `reflect` operations. Recall runs semantic, BM25, graph and temporal search in parallel. Ships as Docker, pip, Helm or an embedded Python package, with clients for Python, Node.js, Go and a CLI, and a built-in MCP server. It works with 25+ LLM providers, local ones included, and has 60+ integrations, including one Coding Agents package for 22 CLI agents (Claude Code, Codex, Cursor, Copilot and more). Its opt-in Memory Defense scans every retain against 45 secret and PII patterns and redacts or blocks a match before it is stored. Described in the paper [Hindsight is 20/20](https://arxiv.org/abs/2512.12818).
 
-Its strongest case is long histories: on BEAM it scores 73.9 at 1M tokens and 64.1 at 10M, against Mem0's 64.1 and 48.6, numbers that Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists. Cognee's README self-reports 0.79 (100K) and 0.67 (10M) on a 0-1 scale, from its own exploratory runs. On LongMemEval it reports 94.6. The costs: by Mem0's measurement it returns 3.6x to 6.5x more context per retrieval than Mem0 (23.9K against 6.7K tokens on LongMemEval, 43.6K against 6.7K on BEAM 1M; you set `max_tokens`), writes call an LLM twice (retain and consolidation), and its README says it may be overkill for simple workflows. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
+Its strongest case is long histories: on BEAM it scores 73.9 at 1M tokens against Mem0's 64.1, and 64.1 at 10M against Mem0's 48.6. Mem0's own [comparison page](https://mem0.ai/compare/mem0-vs-hindsight) lists the Mem0 numbers. Cognee's README self-reports 0.79 (100K) and 0.67 (10M) on a 0-1 scale, from its own exploratory runs. On LongMemEval it reports 94.6. The costs: by Mem0's measurement it returns 3.6x to 6.5x more context per retrieval than Mem0 (23.9K against 6.7K tokens on LongMemEval, 43.6K against 6.7K on BEAM 1M; you set `max_tokens`), writes call an LLM twice (retain and consolidation), and its README says it may be overkill for simple workflows. See [Mem0 vs Hindsight](/articles/mem0-vs-hindsight/).
 
 Since v1.3.0 (24 November 2026) its knowledge banks also hold documents: PDFs and other files are stored as written and searched without an LLM at ingest. In Vectorize's own runs it ranks first on LegalBench-RAG (87.2). A knowledge bank does not learn about people or connect chats; that is the memory bank's job. See [Hindsight knowledge banks](/articles/hindsight-knowledge-banks/).
 

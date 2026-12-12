@@ -231,6 +231,10 @@ Read it with care. The BEAM and LongMemEval rows come from Mem0's own comparison
 
 Hindsight and Cognee. Hindsight's server works with 25+ LLM providers, including Ollama, LM Studio and llama.cpp, and its self-hosted embedding default is a local model (BAAI/bge-small-en-v1.5). Its decision model, hs-decide-1-flash (0.8B), has open weights you can run yourself. Cognee's README says since v1.6 (September 2026) it can build and search text memory with local models and no LLM key. Mem0's open-source library also runs on Ollama, with a local Qdrant store. Zep's self-hosting is enterprise-only.
 
+### Is Honcho a Mem0 alternative, and can I self-host it?
+
+Yes, for peer-centric memory. Honcho models users, agents, groups and projects as 'peers' and reasons over their stored messages in the background. Its code is AGPL-3.0 (its README and GitHub API, read 12 December 2026), so a modified copy run as a network service must publish its changes. Self-hosting needs PostgreSQL with the pgvector extension; a managed service is at api.honcho.dev. In DolphinBench, a test run by Mem0's team, Honcho scores 68.50%, against Mem0's 70.67% and Hindsight's 69.50%, at $142.85 total cost against Hindsight's $84.65 (arXiv 2609.24971, Table 2). Honcho's README calls its own results a 'Pareto Frontier'; that is its claim, not a test we ran.
+
 ### Can I move my Mem0 memories into Hindsight?
 
 Yes, but as a re-import, not a copy. Hindsight has no official import tool from Mem0 (checked its docs and README, 3 December 2026). Export the memories from Mem0 first, then load them with batch retain. By default retain does not store the text as written: it splits it, an LLM extracts facts, and those facts are stored, so the import costs LLM calls. Set each item's timestamp to the old date and reuse a document_id so a re-run does not duplicate. The steps are on the migrate page.
