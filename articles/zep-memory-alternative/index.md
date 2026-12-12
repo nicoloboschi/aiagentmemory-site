@@ -23,12 +23,29 @@ Three changes drive most searches for alternatives:
 2. **Self-hosting means Enterprise.** Zep's [pricing page](https://www.getzep.com/pricing) lists "Bring Your Own Cloud" (deployment in your VPC) as Enterprise only.
 3. **Pricing is credit-based.** Free gives 10,000 credits a month. Flex costs $125/month for 50,000 credits; Flex Plus is $375/month for 200,000. Each data object you send costs 1 credit per 350 bytes. Retrieval, storage and users are unmetered, so cost tracks how much you ingest.
 
+Zep's own plans, from its pricing page (getzep.com/pricing, read 12 December 2026):
+
+| | Free | Flex | Flex Plus | Enterprise |
+|---|---|---|---|---|
+| Price | $0 | $125/month | $375/month | Custom |
+| Credits per month | 10,000 | 50,000 | 200,000 | Negotiated |
+| Then (overage) | Not listed; no auto top-up | $25 per 10,000 credits | $75 per 40,000 credits | Negotiated |
+| Auto top-up when below 20% | No | Yes, 10,000 credits ($25) | Yes, 40,000 credits ($75) | Custom |
+| Credits roll over | No | 30 days | 60 days | Custom |
+| Requests per minute | Varies with service load | 600 | 1,000 | Guaranteed |
+| Projects | 2 | 5 | 10 | Unlimited |
+| API logs kept | Not listed | 1 day | 7 days | 1 year |
+| Where it runs | Zep Cloud | Zep Cloud | Zep Cloud | Zep Cloud, Cloud with your own keys, or your VPC |
+
+Every plan has unlimited memories, retrieval and users; you pay only for the Episodes you ingest. Agent Skills are free on every plan until 4 January 2027.
+
 If you're happy with a managed service and those numbers, Zep is a strong temporal memory option. If not, read on.
 
 ## Zep alternatives at a glance
 
 | Tool | What it is | License | Self-host | Temporal facts | Hosted pricing (checked 10 Dec 2026) |
 |---|---|---|---|---|---|
+| **Zep** (for reference) | Managed context service with a temporal context graph | No; Community Edition stopped | Enterprise only (your VPC) | Yes, temporal context graph (its pricing page) | Free 10,000 credits a month; Flex $125 (50,000 credits); Flex Plus $375 (200,000) (getzep.com/pricing, read 12 Dec 2026) |
 | **Graphiti** | Open-source temporal graph framework (Zep's core) | Apache 2.0 | Yes, bring Neo4j, FalkorDB or Neptune, or embedded Relate | Yes, bi-temporal with validity windows | None (library) |
 | **Hindsight** | Memory server with retain/recall/reflect | MIT, every feature included | Yes, Docker, pip, Helm or embedded | Yes, time data extracted; time-range recall | Hindsight Cloud: pay as you go, retain $10 and recall $0.75 per 1M tokens, reflect $0.05 per call, $5 free credit for new accounts (hindsight.ai/pricing, read 10 Dec 2026) |
 | **Mem0** | Memory layer for user, session and agent facts | Apache 2.0 | Yes, library or Docker server | Time-aware ranking; facts appended, not invalidated | Free (10,000 adds and 1,000 retrievals a month for 30 days, then your own LLM key with 50,000 adds and 10,000 retrievals); Custom (mem0.ai/pricing, read 10 Dec 2026: plan cards show Free and Custom only; its comparison pages say "Starting from $19/month") |

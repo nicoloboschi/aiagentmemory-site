@@ -196,7 +196,7 @@ If you want Letta's "learns over time" idea but keep your own agent loop, look a
 | Secret and PII scan on writes | Not described in the MemFS page we read (10 Dec) | Memory Defense: opt-in per bank, scans each write against 45 secret and PII patterns, then redacts or blocks. Hindsight's pricing page lists it under Enterprise |
 | BEAM 1M and 10M | Not in the Letta pages we read for this update (7 Dec) | 73.9 and 64.1 (Hindsight's runs) |
 | Cost of each write | The agent edits its own files as it works; dreaming runs in background subagents, and Letta publishes no token figure for it | Retain and consolidation each call an LLM by default. `chunks` mode skips the retain call, and consolidation can be turned off (Hindsight docs, checked 8 Dec) |
-| Context per recall | Root memory files load on every turn; subfolders load only when the agent opens them (Letta MemFS docs) | About 24K to 44K tokens per retrieval by default, against under 7K for Mem0, by Mem0's own measure (its comparison page). Set `max_tokens` lower |
+| Context per recall | Root memory files load on every turn; subfolders load only when the agent opens them (Letta MemFS docs) | About 24K to 44K tokens per retrieval by default, against about 7K or less for Mem0, by Mem0's own measure (its comparison page: 6.7K to 6.9K). Set `max_tokens` lower |
 
 The main limit of Hindsight: it does not run the agent or its schedule, which Letta does. It is a memory layer you call from your own agent. Its BEAM numbers above are Vectorize's own runs, so check them against the leaderboard before you rely on them.
 
@@ -239,7 +239,7 @@ Not by default. The MemFS page says it has no semantic or vector index: agents r
 
 ### How do I set up memory in Letta?
 
-Install Letta Code with npm install -g @letta-ai/letta-code, or uv tool install letta. Run letta in your project folder and choose Letta Cloud or local mode. Run /connect to add your model keys, then /init so the agent inspects the repository and writes its first memory. Teach it durable facts with /remember, and review what it saved with /palace. The Letta Code README (read 9 December 2026) covers /connect, /model and /palace; /init and /remember are in Letta's slash-command docs (read 9 December 2026).
+Install Letta Code with npm install -g @letta-ai/letta-code, or uv tool install letta. Run letta in your project folder and choose Letta Cloud or local mode (change it later with letta backend cloud or letta backend local). Run /connect to add your model keys, then /init so the agent inspects the repository and writes its first memory. Teach it durable facts with /remember, and review what it saved with /palace. The Letta Code README (read 9 December 2026) covers /connect, /model and /palace; /init and /remember are in Letta's slash-command docs (read 9 December 2026). If npm install -g fails with EACCES, do not use sudo; use uv, pipx or a user-owned npm prefix (README, read 12 December 2026).
 
 ### Как настроить память в Letta AI?
 
@@ -285,13 +285,13 @@ Yes, in two ways. In the classic Letta API, memory blocks could be shared betwee
 
 The model you pick with /model, using your own keys from /connect. Background dreaming workers can use only the models on an allowlist (Letta Code release 0.34.95, 7 December 2026, PR 6217). The release note does not list the models, so check the release or the /sleeptime settings on your install before you assume one.
 
-### How do I set up memory in Letta AI?
+### Do my model calls use Letta credits if I bring my own keys?
 
-Install the CLI with `npm install -g @letta-ai/letta-code` or `uv tool install letta`, then run `letta` in your project folder. On first launch choose Letta Cloud or local mode (change it later with `letta backend cloud` or `letta backend local`). Run `/connect` to add your own model keys and `/model` to pick a model. The agent's memory is a set of Markdown files in MemFS, a git repository, and dreaming, the background review, is set with `/sleeptime`. The Letta Code README (read 12 December 2026) has these steps. It also warns that if `npm install -g` fails with EACCES, you should not use sudo; use uv, pipx or a user-owned npm prefix.
+No. With your own keys (added with /connect in Letta Code), usage goes straight to your provider account instead of your Letta credits. Client-side tools, such as bash in Letta Code, run on your machine and cost no credits. Server-side tools on the Letta API cost $0.00015 per second of CPU time. Remote MCP tools run at the MCP provider, so they carry no Letta credit cost, and Letta's built-in tools are free except web search and fetch (Letta's pricing page, read 12 December 2026).
 
 ### Is there a Letta Code 2.0?
 
-Not as of 9 December 2026. Letta Code's newest release is v0.34.98, published 8 December 2026 at 18:56 UTC (GitHub releases API, read 9 December 2026). The npm package @letta-ai/letta-code has the same latest tag, 0.34.98. The 100 most recent releases, back to v0.32.19 in late September, are all 0.3x tags, so searches for '2.0' most likely mean the memory and dreaming changes listed in this guide. Letta's deprecation notes say AgentFile (.af) import and export were removed.
+Not as of 12 December 2026. Letta Code's newest release is v0.34.98, published 8 December 2026 at 18:56 UTC (GitHub releases API, read 12 December 2026). The npm package @letta-ai/letta-code has the same latest tag, 0.34.98. The 100 most recent releases, back to v0.32.19 in late September, are all 0.3x tags, so searches for '2.0' most likely mean the memory and dreaming changes listed in this guide. Letta's deprecation notes say AgentFile (.af) import and export were removed.
 
 ### What is the Letta AgentFile (.af) format, and is it still supported?
 

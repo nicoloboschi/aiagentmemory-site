@@ -9,6 +9,17 @@ Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12
 
 In short: Honcho memory is a peer model, not a fact list. It is AGPL-3.0, self-hostable on Postgres with pgvector, priced at $2 per million ingested tokens on the managed service, and built into Hermes Agent as a memory provider. The latest server is **3.8.0** (4 December 2026). It needs an LLM key to start; by default that is OpenAI's gpt-5.4-mini. If you want a permissive license, Hindsight (MIT) is the closest alternative: it reports 73.9 on BEAM 1M against Honcho's 61.8, each from its own vendor's run, and its whole server is open source.
 
+## Honcho at a glance (checked 12 December 2026)
+
+| Fact | Value | Where it comes from |
+|---|---|---|
+| Server licence | AGPL-3.0 | GitHub README (read 9 Dec 2026) |
+| Latest server release | v3.8.0, 4 December 2026; still the newest release on 12 Dec | GitHub releases API (read 12 Dec 2026) |
+| Managed ingestion | $2.00 per 1M tokens stored, covering storage and reasoning | honcho.dev home page (read 12 Dec 2026) |
+| Managed reads | `context()` is free and unlimited; the home page says about 200 ms | honcho.dev home page (read 12 Dec 2026) |
+| New-account credit | $5 at sign-up, then $5 a month once a card is on file | honcho.dev home page (read 12 Dec 2026) |
+| Self-hosting needs | Postgres with pgvector and one LLM key; the default LLM is OpenAI's gpt-5.4-mini | v3.8.0 `.env.template` and README (read 5 to 6 Dec 2026) |
+
 This page covers Honcho's data model, how its reasoning pipeline works, the Python SDK, self-hosting, what changed in 3.4, 3.4.1 and 3.5.0, pricing and its benchmark claims. Source read dates, by source: the GitHub README, releases and the v3.4.0 to v3.8.0 release notes (5 to 11 Dec 2026); the honcho.dev home page and evals page (6 to 11 Dec; the honcho.dev/pricing address still returned 404 on 9 Dec); PyPI honcho-ai (2.11.0 on 4 Dec, still the latest on 11 Dec); the GitHub API for stars (8,469 at about 03:16 UTC on 12 Dec). The Hindsight BEAM 100K figure is 73.4, the number on its benchmark site (checked 11 Dec); an earlier version said 75.
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
