@@ -5,7 +5,7 @@
 Source: https://aiagentmemory.org/articles/rag-vs-agent-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
-As of 11 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
+As of 12 December 2026, **RAG vs agent memory** comes down to who writes the data. **Retrieval-augmented generation (RAG)** searches a corpus of documents someone curated, like product docs or policies, and adds the best matches to the prompt. **Agent memory** searches information the agent wrote itself from its interactions, like a user's preferences or what happened last week. RAG is mostly read-only and shared; memory is read-write, per user, and keeps changing.
 
 **Short answer:** use RAG for knowledge that is the same for everyone (docs, policies, manuals). Use agent memory for what the agent learns about each user or task. Most production assistants need both, with two stores searched side by side. In an October 2026 paper, plain RAG over the raw messages scored first on LoCoMo and LongMemEval, two benchmarks with short histories. So measure a RAG baseline before you add a memory system (details below).
 
@@ -88,7 +88,7 @@ The paper is [Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Tha
 | Mem0 | 66.88 | 64.20 | 66.40 |
 | Full context | 72.30 | 80.60 | 65.60 |
 
-Every figure in the table matches the paper's Table 3 (both LoCoMo columns and the LongMemEval column; re-checked 10 December 2026 in the paper's arXiv HTML). The paper also tested MemOS, MemU, Nemori, MemoryOS, A-MEM and RecMem; all scored below Raw-RAG. Across seven benchmark and model settings (adding MEME and MemoryAgentBench), Raw-RAG came first in six. The paper's abstract puts its lead over the best memory system at 0.13 to 5.53 points.
+Every figure in the table matches the paper's Table 3 (both LoCoMo columns and the LongMemEval column; re-checked 10 December 2026 in the paper's arXiv HTML; the same HTML still carries these figures on 12 December 2026). The paper also tested MemOS, MemU, Nemori, MemoryOS, A-MEM and RecMem; all scored below Raw-RAG. Across seven benchmark and model settings (adding MEME and MemoryAgentBench), Raw-RAG came first in six. The paper's abstract puts its lead over the best memory system at 0.13 to 5.53 points.
 
 Why it won, per the authors: raw history keeps more of the evidence a question needs, and extraction throws some away. Even given full access to their own stores, the memory systems trailed raw evidence. So **keep the raw messages** next to whatever you extract.
 
@@ -215,7 +215,7 @@ Hindsight now keeps documents too. Its knowledge banks (v1.3.0, 24 November 2026
 
 **Where it is strongest:**
 
-- **Long histories.** On BEAM 10M it reports 64.1 against Mem0's 48.6 (Mem0's own comparison page; Hindsight's own site uses the same Vectorize-run score).
+- **Long histories.** On BEAM 1M it reports 73.9 against Mem0's 64.1, and on BEAM 10M 64.1 against 48.6. Mem0's figures come from its own comparison page; Hindsight's come from its own site, and are Vectorize-run.
 - **Open source.** Its graph, temporal recall, consolidation, reflect and mental models are free to self-host, under MIT.
 - **Agents that learn.** Observations and mental models are refined as facts arrive, and `reflect` answers from stored memories.
 - **Coding agents and integrations.** One Coding Agents package covers 22 CLI agents, plus MCP and 60+ integrations.
