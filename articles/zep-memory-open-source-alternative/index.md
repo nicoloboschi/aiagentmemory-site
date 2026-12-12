@@ -2,7 +2,7 @@
 
 > Zep alternatives compared, including open-source options after Zep Community Edition: Graphiti, Mem0, Letta, Cognee, Hindsight and Supermemory (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/zep-alternatives/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Zep alternatives** are other ways to give AI agents long-term memory: Graphiti (Zep's own open-source core), Hindsight, Mem0, Letta, Cognee and Supermemory. Most people searching for one want a **self-hosted, open-source** option, because Zep stopped maintaining its Community Edition in 2025 and is now a managed, credit-priced service. Graphiti is the closest match to Zep's model; Hindsight is a full open-source memory server, with graph and time-range recall, consolidation and `reflect` all in its MIT release. For the head-to-head with Mem0 specifically, see [Zep vs Mem0](/articles/zep-memory-vs-mem0/).
@@ -163,7 +163,7 @@ Only on paid plans. Flex credits roll over for 30 days and Flex Plus credits for
 
 ### Is there a free Zep alternative?
 
-Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan is $0 with $10 of free usage to start, Supermemory's Free plan gives $5 of credits a month, and Zep's own free tier gives 10,000 credits a month. Pricing pages read 10 December 2026 (Cognee, Supermemory, Zep); Letta's pricing page (docs.letta.com/pricing, read 10 December) lists the same Free plan with 3 stateful agents.
+Yes. Graphiti (Apache 2.0) and Hindsight (MIT) are free to self-host; you pay only your own LLM and database. Hosted, Cognee's Standard plan is $0 with $10 of free usage to start, Supermemory's Free plan gives $5 of credits a month, Zep's own free tier gives 10,000 credits a month, and Hindsight Cloud gives new accounts $5 of free credit (hindsight.ai/pricing, read 6 December 2026). Pricing pages read 10 December 2026 (Cognee, Supermemory, Zep); Letta's pricing page (docs.letta.com/pricing, read 10 December) lists the same Free plan with 3 stateful agents.
 
 ### What is the cheapest hosted Zep alternative?
 

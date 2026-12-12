@@ -2,7 +2,7 @@
 
 > Mem0 alternatives compared: Zep, Graphiti, Letta, Cognee, Hindsight, Supermemory and LangMem: licenses, self-hosting, memory models and pricing (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-alternatives-compared/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Pick by job.** Pick Hindsight for long histories and for a full memory server you can self-host for free under MIT. Pick Graphiti or Cognee for self-hosted graph memory (both Apache 2.0). Pick Zep for managed temporal memory. Pick Letta if the agent should edit its own memory. Pick LangMem if you already run LangGraph. Stay with Mem0 for per-user memory in a chat app, where the prompt stays small.
@@ -200,7 +200,7 @@ Start from the shape of your memory, not from benchmark charts. Mem0, Supermemor
 Two practical checks before you switch:
 
 1. **Who runs it?** A library (LangMem, Mem0 OSS), a server you deploy (Hindsight, Cognee, Graphiti plus a graph DB), or a hosted API (Zep, Supermemory, Mem0 Platform).
-2. **What does a write cost?** Mem0 v3 makes one LLM call per add. Graphiti and Hindsight's default retain also use an LLM to extract facts (Hindsight's `chunks` mode skips it), and Hindsight's consolidation adds more LLM calls. Cognee can extract with a small local model when no LLM key is set. At high message volume, extraction is usually the biggest bill.
+2. **What does a write cost?** Mem0 v3 makes one LLM call per add. Graphiti and Hindsight's default retain also use an LLM to extract facts (Hindsight's `chunks` mode skips it), and Hindsight's consolidation adds more LLM calls. Cognee can extract with a small local model when no LLM key is set. At high message volume, extraction is usually the biggest bill. Hindsight's batch retain mode (`HINDSIGHT_API_RETAIN_BATCH_ENABLED=true`, async retain with OpenAI, Groq or Gemini) sends those extraction calls to the provider's Batch API: 50% less, up to 24 hours, sync retain not covered (its retain docs, read 8 December 2026).
 
 **See also:** [best AI agent memory](/articles/best-ai-memory-framework/) for a verdict by use case, [ai memory pricing](/articles/ai-memory-pricing-compared/) for every product's plans side by side, and [migrate mem0 to hindsight](/articles/migrate-mem0-to-hindsight/).
 

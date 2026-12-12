@@ -2,7 +2,7 @@
 
 > Mem0 vs Hindsight, or Hindsight vs Mem0, compared (Dec 2026): how each stores and retrieves memory, open-source vs hosted features, benchmarks and token cost, pricing, and which fits.
 
-Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-vs-hindsight/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer (11 December 2026): pick Hindsight for long histories and for a full feature set you can self-host for free. Pick Mem0 for the smallest prompt per call, the cheapest writes and hosted SOC 2 / HIPAA.** Mem0's own comparison page shows Hindsight ahead on the two BEAM long-history tests, and Mem0 returning 3.6 to 6.5 times fewer tokens per retrieval. Every score is vendor-run.
@@ -242,4 +242,8 @@ We did not test Mem0's language support, so this page cannot say which is better
 ### Which works better as a Hermes Agent memory provider, Mem0 or Hindsight?
 
 Hermes runs one external memory provider at a time, and both are in its plugin catalog. Mem0: hermes plugins install mem0, with Platform, a self-hosted Mem0 server or open source in-process modes, and four tools (mem0_search, mem0_add, mem0_update, mem0_delete). Hindsight: hermes plugins install hindsight, with cloud, local_embedded and local_external modes, and tools hindsight_retain, hindsight_recall and hindsight_reflect. Its local_embedded mode needs an LLM key and stops after 5 minutes idle. Pick Mem0 for a lean per-user store and Hindsight for reflect and long histories. Sources: Hermes memory providers docs (read 8 December 2026) and Hindsight's Hermes plugin doc.
+
+### Can Hindsight cut what a write costs, and does it work for every write?
+
+Partly. Hindsight's retain docs (read 8 December 2026) describe a batch mode: with async retain and OpenAI, Groq or Gemini as the model provider, setting HINDSIGHT_API_RETAIN_BATCH_ENABLED=true sends the fact-extraction calls to the provider's Batch API. Those calls cost 50% less and can take up to 24 hours. The API calls you make do not change. Sync retain is not covered, so a write you wait on still pays the normal price. The docs do not limit it to self-hosted setups. Hindsight's default write still calls an LLM; if you want no extraction call at all, use chunks mode.
 
