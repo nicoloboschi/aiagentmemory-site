@@ -2,7 +2,7 @@
 
 > LLM memory comparison table: Mem0, Zep/Graphiti, Letta, Cognee, LangMem, Supermemory, Hindsight, Honcho: license, storage, retrieval, hosting, benchmarks.
 
-Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/llm-memory-comparison/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer (checked 10 December 2026):** No memory system wins on every axis, and every benchmark score here is the vendor's own. Pick by need: Hindsight if you want an MIT server with the full feature set and the largest published lead over Mem0 on long histories (73.9 vs 64.1 on BEAM 1M, both figures from Mem0's own comparison page). Mem0 if the smallest prompt per retrieval matters most (under 7K tokens by its own measure, against Hindsight's 24K to 44K). Zep, a managed temporal graph, or Letta, agents that edit their own memory files, if you want a hosted service or a different shape of memory.
@@ -243,7 +243,7 @@ It depends on the job. Fact extraction systems like Mem0 or Supermemory suit use
 
 ### How do I cut memory cost and prompt size in an LLM memory system?
 
-Four levers, each from a vendor's own docs. (1) Cap what comes back: Hindsight returns about 24K to 44K tokens per retrieval by default, by Mem0's own measure, so set max_tokens lower; Mem0 measures under 7K. (2) Skip the LLM call on write: Hindsight's chunks retain mode stores text without an extraction call, while its default modes call an LLM on every write. (3) Turn off background consolidation: HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false stops it, and you call its consolidate endpoint yourself when you want it. (4) Keep the always-loaded part small: Letta loads only the root memory files on every turn and opens subfolders on demand, and Honcho's context() reads are free on its pricing page. Measure each change on your own workload. The only cost-per-task figures on this page come from one harness each: DolphinBench (run by Mem0's team) and Vectorize's coding benchmark.
+Five levers, each from a vendor's own docs. (1) Cap what comes back: Hindsight returns about 24K to 44K tokens per retrieval by default, by Mem0's own measure, so set max_tokens lower; Mem0 measures under 7K. (2) Skip the LLM call on write: Hindsight's chunks retain mode stores text without an extraction call, while its default modes call an LLM on every write. (3) Turn off background consolidation: HINDSIGHT_API_ENABLE_AUTO_CONSOLIDATION=false stops it, and you call its consolidate endpoint yourself when you want it. (4) Keep the always-loaded part small: Letta loads only the root memory files on every turn and opens subfolders on demand, and Honcho's context() reads are free on its pricing page. (5) Batch the extraction calls: with async retain and OpenAI, Groq or Gemini, Hindsight's HINDSIGHT_API_RETAIN_BATCH_ENABLED=true sends fact extraction to the provider's Batch API, which costs 50% less and can take up to 24 hours; sync retain is not covered (retain docs, checked 8 December 2026). Measure each change on your own workload. The only cost-per-task figures on this page come from one harness each: DolphinBench (run by Mem0's team) and Vectorize's coding benchmark.
 
 ### How do I compare LLM memory systems fairly?
 

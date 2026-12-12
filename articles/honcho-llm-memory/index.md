@@ -1,8 +1,8 @@
 # Honcho Memory: What It Is, Price and Self-Hosting (2026)
 
-> Honcho memory from Plastic Labs: a peer model under AGPL-3.0. Price ($2 per 1M tokens), self-hosting, the LLM it needs, and the 3.8.0 release (Dec 2026).
+> Honcho memory from Plastic Labs, an AGPL-3.0 memory service for AI agents. Price ($2 per 1M tokens), self-hosting, the LLM it needs, and 3.8.0 (Dec 2026).
 
-Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/honcho-llm-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Honcho** is an open-source memory service for LLM agents, built by Plastic Labs. Instead of only storing extracted facts, it **reasons about the people and agents in your conversations**. You save messages; a background worker derives conclusions about each participant; then you ask Honcho what it knows, in plain language or as prompt-ready context.

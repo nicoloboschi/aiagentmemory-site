@@ -2,7 +2,7 @@
 
 > Agent Workflow Memory (ICML 2025): an LLM agent reuses routines from past runs. Paper: 35.5% vs 23.5% on WebArena, GPT-4 (authors' numbers), limits and code.
 
-Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/agent-workflow-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Agent workflow memory** means an LLM agent keeps reusable routines learned from its own past runs and follows them on new tasks. As of 11 December 2026, the best-known version is **Agent Workflow Memory (AWM)** by Wang, Mao, Fried and Neubig (CMU and MIT, [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html)). AWM induces workflows from past trajectories and puts the relevant ones in the agent's prompt. Its own WebArena result with GPT-4 is 35.5% task success against 23.5% for BrowserGym; later work found the gain shrinks with newer models.
@@ -98,7 +98,7 @@ WebArena has 812 tasks across five self-hosted websites. It has no training set,
 | BrowserGym (accessibility tree only) | 15.0 | 17.2 | 14.8 | 20.2 | 19.0 | 25.5 | 7.9 |
 | **AWM (online)** | **35.5** | 30.8 | 29.1 | 50.9 | 31.8 | 43.3 | **5.9** |
 
-The 51.1% relative gain is 35.5 against BrowserGym's 23.5. Against BrowserGym with the same page input as AWM (accessibility tree only), the gap is wider: 15.0 to 35.5. AWM also beat SteP, which uses human-written workflows, though SteP stays ahead on Shopping and Reddit. The ICML abstract puts the gain over SteP at 7.9% relative; the table's rounded values (35.5 against 33.0) give 7.6%. On a cross-template subset (one task per template, so workflows can't just copy a twin task) AWM scored 33.2% against 32.1% for SteP and 20.5% for BrowserGym.
+The 51.1% relative gain is 35.5 against BrowserGym's 23.5. The official repo's README (read 12 December 2026) quotes 35.6% as its "state-of-the-art" WebArena result; the paper's tables say 35.5, and this page uses 35.5. Both are the authors' own figures. Against BrowserGym with the same page input as AWM (accessibility tree only), the gap is wider: 15.0 to 35.5. AWM also beat SteP, which uses human-written workflows, though SteP stays ahead on Shopping and Reddit. The ICML abstract puts the gain over SteP at 7.9% relative; the table's rounded values (35.5 against 33.0) give 7.6%. On a cross-template subset (one task per template, so workflows can't just copy a twin task) AWM scored 33.2% against 32.1% for SteP and 20.5% for BrowserGym.
 
 The ICML version's Section D and Table 11 give the cost breakdown, checked on the PMLR PDF on 8 December 2026. Trajectory evaluation and workflow induction add **10.8%** on top of action generation: about 3,640 extra tokens against 33,718 for the action step, with per-task counts that match WebArena's 5.9 steps. The same section gives the accuracy gain as 51.5%, while the abstract and Table 1 give 51.1%; this page uses 51.1%.
 
