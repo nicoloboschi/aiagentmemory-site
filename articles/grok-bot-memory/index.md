@@ -2,7 +2,7 @@
 
 > How Grok Bot memory works: what each Bot remembers, what all Bots share, what xAI hasn't documented, and the Hindsight, Supermemory and claude-mem plugins.
 
-Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/grok-bot-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Grok Bot memory** is per Bot. xAI's docs say each Bot keeps its own "stable preferences, important facts, and summaries from its work". Bots share a cloud computer, a skill library and connected apps, but not learned memory. For memory shared across Bots and other tools, you add a plugin such as Hindsight, Supermemory or claude-mem. (Checked 11 December 2026.)
@@ -38,7 +38,7 @@ xAI publishes no memory size, expiry or price. This is what the sources do and d
 |---|---|---|
 | Grok Bot beta launch | 11 August 2026 | xAI's launch post (read 7 December 2026) |
 | Bots page date | "Last updated December 9, 2026" (read 11 December 2026; a 10 December read said December 8) | xAI's Bots page |
-| Memory size limit | None published | xAI's Bots page (read 9 December 2026) |
+| Memory size limit | None published | xAI's Bots page (read 12 December 2026: no size figure in its memory text) |
 | How long a memory is kept | None published | same |
 | Export of memory | None documented | same |
 | Token cost of memory | None published | same |

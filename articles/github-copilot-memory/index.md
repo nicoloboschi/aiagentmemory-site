@@ -1,8 +1,8 @@
-# GitHub Copilot Memory: What It Stores and Where
+# GitHub Copilot Memory: 90 Days, Settings, Delete
 
-> How GitHub Copilot Memory works after its October 2026 GA: repository facts, user preferences, voting and the 90-day expiry, the ten surfaces, including VS Code and Copilot Chat, Copilot dreaming, bulk import, and how to manage or replace it.
+> Copilot Memory keeps repo facts and preferences 90 days unless upvoted. GA since 28 Oct 2026: where to delete, the VS Code default, how to turn it off.
 
-Source: https://aiagentmemory.org/articles/github-copilot-memory/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/github-copilot-memory/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Yes, on paid Copilot plans.** Copilot Memory became generally available on 28 October 2026. It saves repository facts and your personal preferences, and a memory expires after 90 days unless it gets an upvote. Personal preferences are on by default on Pro, Pro+ and Max; on Business and Enterprise an admin has to turn them on. The VS Code default is disputed: GitHub's docs say off, VS Code's own memory page says it is enabled automatically (both read 11 December 2026).
