@@ -1,13 +1,13 @@
-# Mem0: Building Production-Ready AI Agents (2025 Paper)
+# Mem0 Paper: Scalable Long-Term Memory for AI Agents (2025)
 
 > Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory, the arXiv 2504.19413 paper. Authors' LoCoMo scores: Mem0 66.88%, full context 72.90%.
 
-Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-11 · aiagentmemory.org
+Source: https://aiagentmemory.org/articles/mem0-building-production-ready-ai-agents/ · Updated 2026-12-12 · aiagentmemory.org
 
 
 **Short answer:** "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory" is the Mem0 team's preprint on arXiv (2504.19413), submitted 28 April 2025. It describes how Mem0 extracts, updates and retrieves memories, and it introduces a graph variant, **Mem0g**. Both beat the memory baselines on the LoCoMo benchmark with far fewer tokens than full-context prompting. Full context still scored highest on accuracy (72.90% against 66.88%).
 
-The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked, and all its results are the authors' own. Checks, as of 11 December 2026: the arXiv abstract (one submission, 28 April 2025, no journal); the arXiv HTML tables (read 10 and 11 December; Table 1 J scores and Table 2 values, latency and tokens match the tables below, and the text's 7k and 14k footprint and 91% and 26% claims match); the Mem0 README and migration guide (11 December; 92.5, 94.4, 71.4, 91.6 and 93.4 match, and the README's BEAM 1M figure of 64.1 at 6.7K tokens matches); the Mem0 pricing page (9 December; Free and Custom only); Zep's rebuttal and Letta's post (9 December).
+The paper is [arXiv 2504.19413](https://arxiv.org/abs/2504.19413), by Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav, submitted on 28 April 2025. Everything below comes from that paper unless another source is linked, and all its results are the authors' own. Checks, as of 12 December 2026: the arXiv abstract (one submission, 28 April 2025, no journal; re-read 12 December); the Mem0 README (12 December: 92.5 LoCoMo, 94.4 LongMemEval and 71.4 for the old algorithm all match); the arXiv HTML tables (read 10 and 11 December; Table 1 J scores and Table 2 values, latency and tokens match the tables below, and the text's 7k and 14k footprint and 91% and 26% claims match); the Mem0 README and migration guide (11 December; 92.5, 94.4, 71.4, 91.6 and 93.4 match, and the README's BEAM 1M figure of 64.1 at 6.7K tokens matches); the Mem0 pricing page (9 December; Free and Custom only); Zep's rebuttal and Letta's post (9 December).
 
 For a side-by-side of the main systems, see [best AI agent memory](/articles/best-ai-memory-framework/) (checked 3 December 2026).
 
